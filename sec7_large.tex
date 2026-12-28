@@ -1,38 +1,52 @@
 \section{Large spins at equal weights}\label{sec:large}
 
-The slices of \cref{sec:tone} fix $j_1$. This section asks how the gap at $t=1$ grows,
-and in which spin. The answer is that it grows linearly in the distinguished spin
-$j_1$, with a sharp slope that we compute exactly, but only like $M/\ln M$ in the
-largest spin $M=2j_{\max}$ when $j_1$ is fixed. The first statement is proved on the
-class where three of the other legs are bounded; the second is proved as an upper bound.
+In \cref{sec:tone} the distinguished spin $j_1$ was fixed. Here the spins grow, and we ask
+how fast the gap at $t=1$ grows with them. The answer depends on which spin grows. Take
+first the tuples $(s;\frac12,1,1,s-\frac12)$, in which the distinguished spin $s=j_1$
+grows. There $\qm$ is $7.4763$ at $s=\frac32$ and $10.5410$ at $s=2$, and for every
+$s\ge\frac32$ it is $4\sqrt{10-6\sqrt2}\,s$ plus a bounded term. The slope is $4.92296$.
+Now fix $j_1=\frac12$ and take $(\frac12;j-\frac12,j,j,j)$, in which the largest spin $j$
+grows. Write $M=2j_{\max}$. There the ratio $\qm\ln M/M$ changes little: it is $2.97$ at
+$M=60$ and $3.13$ at $M=4096$.
+
+These two families show the two growth laws. The gap grows linearly in the distinguished
+spin $j_1$, with a sharp slope that we compute exactly, but only like $M/\ln M$ in the
+largest spin when $j_1$ is fixed. The first statement is proved on the class where three
+of the other legs are bounded (\cref{thm:C6}). The second is proved as an upper bound
+(\cref{thm:N1}).
 
 \subsection{The guiding picture}
 
-\Cref{fig:growth} shows the two growth laws. Along $(\frac12;j-\frac12,j,j,j)$, the
-per-level minimisers of the exhaustive surveys, $\qm\ln M/M$ rises slowly, from $2.97$ at
-$M=60$ to $3.13$ at $M=4096$.
-Along $(s;\frac12,1,1,s-\frac12)$, the per-$j_1$ minimisers, $\qm$ is a line of slope
-$4\sqrt{10-6\sqrt2}$ in $s$ up to a bounded correction.
+\Cref{fig:growth} shows the two growth laws. The left panel follows $\qm$ along
+$(\frac12;j-\frac12,j,j,j)$, the per-level minimisers of the exhaustive surveys. There
+$\qm\ln M/M$ rises slowly, from $2.97$ at $M=60$ to $3.13$ at $M=4096$. The right panel
+follows $\qm$ along $(s;\frac12,1,1,s-\frac12)$, the per-$j_1$ minimisers. There $\qm$ is
+a line of slope $4\sqrt{10-6\sqrt2}$ in $s$ up to a bounded correction.
 
-Both laws have a structural explanation. When $j_1$ is large and three of the other
-legs are small, the fourth leg is forced to within a bounded distance of $j_1$, and
-$T/j_1$ converges spectrally to an operator of the three small spins alone: minus the
-$z$-component of $U=J_2\times J_3+J_2\times J_4+J_3\times J_4$ on one weight space. Its smallest
-nonzero eigenvalue is the slope. When $j_1$ is fixed and the other spins are large,
-the low modes sit in the corner $u\approx s$ of the grid, where the links
-$\frac14h\sqrt{F}\sqrt G$ look like $\frac n8$ times the matrix elements of $J_x$ in
-spin $s$ (the $\sqrt F$) times those of a non-compact $\mathfrak{su}(1,1)$ generator
-$K_1$ (the $\sqrt{G}$, with Bargmann index $s+1$). The generalised eigenfunctions of
-$K_1$ are $u^{-1/2+i\varkappa}$, and cutting $u$ to $[s,n]$ quantises
-$\varkappa\approx\pi/(2\ln n)$; with the smallest $|J_x|$-eigenvalue $\frac12$ (half-integer
-$s$) or $1$ (integer $s$) this predicts growth like $\pi M/\ln M$ or $2\pi M/\ln M$. The
-data confirm the order $M/\ln M$, and at the sizes we can compute the constants are close
-to $\pi$ and $2\pi$, but they do not settle them (see the end of this section). This is
-a heuristic, but it is also where the upper bound of
-\cref{thm:N1} comes from: on the chain of $j_1=\frac12$ the site index $i$ plays the role
-of $u$, and the test vector there is $i^{-1/2}\sin(\varkappa\ln i)$ with
-$\varkappa=\pi/(2\ln K)$, the real form of the generalised eigenfunction, up to a
-slowly varying weight.
+Each law has a reason in the structure of the operator. Take the linear law first. Let
+$j_1$ be large and three of the other legs small. The five spins must couple to zero, so
+the fourth leg is forced to within a bounded distance of $j_1$. In
+$(s;\frac12,1,1,s-\frac12)$ it is $s-\frac12$. Then $T/j_1$ converges spectrally to an
+operator of the three small spins alone. This operator is minus the $z$-component of
+$U=J_2\times J_3+J_2\times J_4+J_3\times J_4$ on one weight space, and its smallest
+nonzero eigenvalue is the slope.
+
+Now the second law. Let $j_1$ be fixed and the other spins large. The low modes sit in
+the corner $u\approx s$ of the grid. There the links $\frac14h\sqrt{F}\sqrt G$ look like
+$\frac n8$ times a product of two matrix elements. The first, from the $\sqrt F$, is that
+of $J_x$ in spin $s$. The second, from the $\sqrt{G}$, is that of a non-compact
+$\mathfrak{su}(1,1)$ generator $K_1$ with Bargmann index $s+1$. The generalised
+eigenfunctions of $K_1$ are $u^{-1/2+i\varkappa}$, and cutting $u$ to $[s,n]$ quantises
+$\varkappa\approx\pi/(2\ln n)$. The smallest $|J_x|$-eigenvalue is $\frac12$ for
+half-integer $s$ and $1$ for integer $s$, so this predicts growth like $\pi M/\ln M$ or
+$2\pi M/\ln M$. The data confirm the order $M/\ln M$. At the sizes we can compute, the
+constants are close to $\pi$ and $2\pi$, but the data do not settle them (see the end of
+this section).
+
+This is a heuristic, but the upper bound of \cref{thm:N1} comes from it. On the chain of
+$j_1=\frac12$ the site index $i$ plays the role of $u$. The test vector there is, up to a
+slowly varying weight, $i^{-1/2}\sin(\varkappa\ln i)$ with $\varkappa=\pi/(2\ln K)$, the
+real form of the generalised eigenfunction.
 
 \begin{schemfigure}
 \begin{tikzpicture}
@@ -59,26 +73,35 @@ slowly varying weight.
 \end{tikzpicture}
 \end{schemfigure}
 \esfiglabel{fig:growth}%
-\schemcap{FIG.\ \theesfig}{The two growth laws at $t=1$. Left: at fixed $j_1=\frac12$
-the gap grows only like $M/\ln M$ in the largest spin ($M$ up to $4096$); the dashed line
-$\pi M/\ln M$ is the heuristic of the text, which the data cross near $M=2^{14}$, beyond
-the plot. Right: along
-the per-$j_1$ minimisers it grows linearly in $j_1$, with the slope
-$4\sqrt{10-6\sqrt2}=4.92296$ of \cref{thm:slope}.}
+\schemcap{FIG.\ \theesfig}{The two growth laws at $t=1$. Left: $\qm$ at fixed
+$j_1=\frac12$ against the largest spin, on logarithmic axes, with $M$ up to $4096$. The
+gap grows only like $M/\ln M$. The dashed line $\pi M/\ln M$ is the heuristic of the
+text. The dots stay below it on the plot. The data cross it near $M=2^{14}$, beyond the plot.
+Right: along the per-$j_1$ minimisers the gap grows linearly in $j_1$, with the slope
+$4\sqrt{10-6\sqrt2}=4.92296$ of \cref{thm:slope}. The dashed line has this slope, and the
+dots run a bounded distance above it.}
 
 \subsection{The three-spin pencil}
 
-The idea is to remove the distinguished leg altogether. Removing it turns $T$ into an
-operator on the other four legs, restricted to the highest-weight vectors of weight
-$s=j_1$; removing a fifth leg as well leaves an operator on three spins. The price is
-the projector onto highest-weight vectors, the extremal projector of
-$\mathfrak{su}(2)$, which is an explicit series in the lowering and raising operators;
-its matrix elements are the alternating Pochhammer sums below. The result is a
-generalised eigenvalue problem on a space whose size does not depend on $j_1$.
+A pencil is a generalised eigenvalue problem $\mathsf Av=\lambda\mathsf Bv$ for two
+matrices $\mathsf A$ and $\mathsf B$. The pencil of this subsection gives the spectrum of
+$T$ (\cref{thm:pencil}), and its matrices act on three of the spins only, so its size
+does not depend on $j_1$. For $(s;\frac12,1,1,s-\frac12)$, for example, it lives on a space of dimension
+five for every $s$.
+
+We get there by removing the distinguished leg altogether. An invariant vector of the
+five legs is fixed by one of its components, a highest-weight vector of weight $s=j_1$
+of the other four legs. So removing leg $1$ turns $T$ into an operator on the other four
+legs, restricted to these highest-weight vectors. Removing one more leg as well leaves an
+operator on three spins. The price is the projector onto highest-weight vectors, the
+extremal projector of $\mathfrak{su}(2)$. It is an explicit series in the lowering and
+raising operators, and its matrix elements are the alternating Pochhammer sums below.
 
 Single out one of the legs $2$--$5$ and call it leg $5$. Write $V=j_2\otimes j_3\otimes
 j_4$, $\mathsf G=J_2+J_3+J_4$, $U=J_2\times J_3+J_2\times J_4+J_3\times J_4$,
-$M_0=s-j_5$, and $V[M_0]$ for the weight space $\mathsf G_z=M_0$. Put
+$M_0=s-j_5$, and $V[M_0]$ for the weight space $\mathsf G_z=M_0$. As usual
+$U_\pm=U_x\pm iU_y$ and $\mathsf G_\pm=\mathsf G_x\pm i\mathsf G_y$, and
+$(a)_k=a(a+1)\cdots(a+k-1)$ is the Pochhammer symbol. Put
 $\chi_k=(-1)^k/(k!(2s+2)_k)$, $\chi_k'=(-1)^k/(k!(2s+3)_k)$,
 $\mathsf X=sU_z+\frac12(U_+\mathsf G_-+U_-\mathsf G_+)$ and
 \[
@@ -96,14 +119,15 @@ multiplicities, is the spectrum of $-\mathsf B^{-1/2}\mathsf A\mathsf B^{-1/2}$ 
 range of $\mathsf B$.
 \end{theorem}
 
-The proof is in \cref{app:bounded}; the theorem was also checked against the full
+The proof is in \cref{app:bounded}. The theorem was also checked against the full
 tensor-product construction on $15$ tuples (\cref{sec:computer}).
 
-As $s\to\infty$ with the three spins and $M_0$ fixed, $\chi_k=O(s^{-k})$ for $k\ge1$, so
-$\mathsf B\to1$ and, by the second form of $\mathsf A$, $\mathsf A/s\to U_z$. So the
-spectrum of $T/j_1$ converges to that of $-U_z$, where $U_z$ is the \emph{three-spin
-chirality} on $(j_2\otimes j_3\otimes j_4)_{M_0}$; the sign does not matter for the
-moduli, because the spectrum of $U_z$ is symmetric.
+Now let $s\to\infty$ with the three spins and $M_0$ fixed. Then $\chi_k=O(s^{-k})$ for
+$k\ge1$, so $\mathsf B\to1$. By the form
+$\mathsf A=(sU_z+\frac12U_+\mathsf G_-)\mathsf B$ of the theorem, $\mathsf A/s\to U_z$. So the spectrum of $T/j_1$ converges to
+that of $-U_z$, where $U_z$ is the \emph{three-spin chirality} on
+$(j_2\otimes j_3\otimes j_4)_{M_0}$. The sign does not matter for the moduli, because the
+spectrum of $U_z$ is symmetric.
 
 \begin{theorem}{The sharp slope}{slope}
 On $(\frac12\otimes1\otimes1)_{M_0=1/2}$, $U_z$ has characteristic polynomial
@@ -119,17 +143,20 @@ spins can have $c>8\nu_0=4\sqrt{10-6\sqrt2}=4.92296$.
 
 \begin{proof}
 For $s\ge\frac32$ the grid has five sites and a single plaquette whose product is a
-perfect square of a polynomial in $s$; its characteristic polynomial is
-$x(16x^4-(80s^2+48s-72)x^2+28s^4+36s^3-29s^2-36s+1)/16$, identically in $s$, and the
+perfect square of a polynomial in $s$. The characteristic polynomial of this grid
+is $x(16x^4-(80s^2+48s-72)x^2+28s^4+36s^3-29s^2-36s+1)/16$, identically in $s$, and the
 stated roots follow. The value at $s=\frac32$ is $7.4763$ and at $s=2$ is $10.5410$, the
 minima of these two slices over all spins at most $19$.
 \end{proof}
 
+The two parts of the theorem agree: as $s\to\infty$ the formula for $x_\pm$ gives
+$x_-^2/s^2\to\frac52-\frac34\sqrt8=\nu_0^2$.
+
 \subsection{Three bounded legs}
 
 Let $\Cl_K$ be the set of tuples in which three of the legs $2$--$5$ have $2j\le K$, with
-$j_1$ and the fourth leg arbitrary. By \cref{prop:S4} the bounded legs may be taken to
-be $2,3,4$.
+$j_1$ and the fourth leg arbitrary. For example, $(s;\frac12,1,1,s-\frac12)$ lies in
+$\Cl_2$ for every $s$. By \cref{prop:S4} the bounded legs may be taken to be $2,3,4$.
 
 \begin{theorem}{Linear law on three bounded legs}{C6}
 On $\Cl_6$, every nonzero eigenvalue of $8T$ satisfies $q\ge4.5579607$ and
@@ -140,16 +167,16 @@ The same holds on $\Cl_2$ and $\Cl_4$ with $1370$ replaced by $97$ and $453$. By
 \cref{thm:slope} the slope cannot be larger.
 \end{theorem}
 
-So on these classes the gap grows linearly in $j_1$ with the sharp slope; the additive
-constants are crude. The proof (\cref{app:bounded}) has a picture behind it: for $s$
-beyond an explicit threshold the grid of a tuple in $\Cl_6$ has a fixed shape, its links
-are $s$ times a limit matrix plus a correction bounded in Frobenius norm, and the limit
-matrix is injective with smallest singular value at least $\nu_0$. For all but two limit
-matrices this is certified in interval arithmetic with room to spare; the two exceptions
-are the extremal triple $(1,1,\frac12)$ of \cref{thm:slope}, where the smallest singular
-value is exactly $\nu_0$. Weyl's inequality does the rest. Below the threshold there are
-finitely many tuples, certified individually, and there the linear bound is negative
-anyway.
+So on these classes the gap grows linearly in $j_1$ with the sharp slope. The additive
+constants are crude. The proof (\cref{app:bounded}) has three steps for $s$ beyond an
+explicit threshold and a finite check below it. First, beyond the threshold the grid of
+a tuple in $\Cl_6$ has a fixed shape, and its links are $s$ times a limit matrix plus a correction bounded in Frobenius norm. Second,
+the limit matrix is injective with smallest singular value at least $\nu_0$. For all but
+two limit matrices this is certified in interval arithmetic with room to spare. The two
+exceptions are the extremal triple $(1,1,\frac12)$ of \cref{thm:slope} with
+$M_0=\pm\frac12$, where the smallest singular value is exactly $\nu_0$. Third, Weyl's inequality carries the bound
+from the limit matrix to the grid. Below the threshold there are finitely many tuples.
+They are certified individually, and there the linear bound is negative anyway.
 
 \subsection{The largest spin}
 
@@ -180,15 +207,17 @@ The second family is the same computation on the pencil of \cref{prop:pencil1} w
 identical pairs, where $A^-_e=0$ and the corner end is Dirichlet.
 \end{proof}
 
-Numerically both families grow like $M/\ln M$, but the constants are not settled by the
-sizes we can reach. On the first family $\qm\ln M/M$ is $2.97$ at $M=60$ and $3.13$ at
-$M=4096$, the end of \cref{fig:growth}; it passes $\pi$ near $M=2^{14}$ and is $3.151$ at
+Numerically both families grow like $M/\ln M$, but the sizes we can reach do not settle
+the constants. On the first family $\qm\ln M/M$ is $2.97$ at $M=60$ and $3.13$ at
+$M=4096$, the end of \cref{fig:growth}. It passes $\pi$ near $M=2^{14}$ and is $3.151$ at
 $M=2^{16}$ and $3.154$ at $M=2^{18}$, still rising. On the second family it is $5.52$ at
 $M=60$, $5.87$ at $M=4096$, $5.97$ at $M=2^{16}$ and $6.00$ at $M=2^{18}$, below $2\pi$ and
 still rising. So the heuristic constants $\pi$ and $2\pi$ are the right size, and we do not
 know whether they are the limits. The test vector of the proof overestimates the first
-family's $\qm$ by a factor $1.31$ at $M=60$, $1.15$ at $M=4096$ and $1.11$ at $M=2^{16}$. For half-integer $j_1\ge\frac52$ the same corner mechanism is visible in a single
-one-dimensional chain at the wall: if some ordered pairing has an injective block, then
+family's $\qm$ by a factor $1.31$ at $M=60$, $1.15$ at $M=4096$ and $1.11$ at $M=2^{16}$.
+
+For half-integer $j_1\ge\frac52$ the same corner mechanism is visible in a single
+one-dimensional chain at the wall. If some ordered pairing has an injective block, then
 $\lambda(T)$ is at most the smallest singular value of the chain on the rows $d=j_1-1$
 and the columns $d=j_1$, because the wall columns meet no other rows. We know the
 decay rate of that chain only numerically.

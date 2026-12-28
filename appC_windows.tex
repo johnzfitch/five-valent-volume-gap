@@ -2,9 +2,10 @@
 
 This appendix proves \cref{lem:onesided}, the window identity used in
 \cref{cor:ladder}, and \cref{thm:SW}. All three are statements about one Stark matrix
-$H=H(n,m)$ of dimension $N$, with eigenvectors $v_\lambda$ ($\lambda=N-1-2k$), and both
-rest on the end components of its eigenvectors. Write $w_0(\lambda)=v_\lambda(0)^2$ and
-$w_N(\lambda)=v_\lambda(N-1)^2$ for the squared components at the two ends.
+$H=H(n,m)$ of dimension $N$, with eigenvectors $v_\lambda$ ($\lambda=N-1-2k$).
+\Cref{lem:onesided} and \cref{thm:SW} rest on the end components of the eigenvectors.
+Write $w_0(\lambda)=v_\lambda(0)^2$ and $w_N(\lambda)=v_\lambda(N-1)^2$ for the squared
+components at the two ends. We call them the end weights.
 
 \begin{lemma}[End weights]\label{lem:endweights}
 $w(\lambda)=w(-\lambda)$ at both ends, and with $\lambda_k=N-1-2k$,
@@ -20,27 +21,29 @@ $\binom{N-1}k/\binom{N-1}{k_c}$.
 
 \begin{proof}
 $H\cong-H$ through $(-1)^k$, which gives the symmetry. For integer $m$, $H$ is
-$J^{(a)}_z-J^{(b)}_z$ on $(j\otimes j)_{M=m}$ with $2j+1=n$ (\cref{blem:starkspec}); its
+$J^{(a)}_z-J^{(b)}_z$ on $(j\otimes j)_{M=m}$ with $2j+1=n$ (\cref{blem:starkspec}). Its
 eigenvectors are product states, the bottom site is $|m,m\rangle$ and the top site
-$|2j,m\rangle$, and the end weights are squared Clebsch--Gordan coefficients with the
-stated product forms. For fixed $N$ both sides are rational in $m$ (the end weights of a
+$|2j,m\rangle$. So the end weights are squared Clebsch--Gordan coefficients, and these
+have the stated product forms. For fixed $N$ both sides are rational in $m$ (the end weights of a
 Jacobi matrix are rational functions of its squared links), and they agree at every integer
 $m\ge0$, so they agree for all real $m\ge0$. The monotonicity statements follow factor by
 factor.
 \end{proof}
 
 \begin{proof}[Proof of \cref{lem:onesided}]
-Let $Q=(H-1)^2-1=H(H-2)$. Its eigenvalues are $\lambda(\lambda-2)$, which is $-1$ at
-$\lambda=1$ and at least $3$ otherwise, so $Q$ is nonsingular with exactly one negative
-eigenvalue. For such a form, $Q\succeq0$ on $e^\perp$ if and only if $e^TQ^{-1}e\le0$: with
+Let $Q=(H-1)^2-1=H(H-2)$. We have to show that $Q\succeq0$ on the vectors that vanish
+at one end site, that is, on $e^\perp$ for the end vector $e$. The eigenvalues of $Q$ are
+$\lambda(\lambda-2)$, which is $-1$ at $\lambda=1$ and at least $3$ otherwise. So $Q$ is
+nonsingular with exactly one negative eigenvalue. For such a form, $Q\succeq0$ on
+$e^\perp$ if and only if $e^TQ^{-1}e\le0$: with
 $y=Q^{-1}e$, the space splits $Q$-orthogonally as $e^\perp\oplus\mathbb Ry$ and $y^TQy=e^Ty$.
 For the end vector $e$, with $\mathcal G(z)=\sum_\lambda w(\lambda)/(\lambda-z)$,
 $e^TQ^{-1}e=\frac12[\mathcal G(2)-\mathcal G(0)]$, and $\mathcal G(0)=0$ by symmetry. Pairing $\lambda$ with $-\lambda$,
 \[
   -\mathcal G(2)=\tfrac43w(1)-\sum_{k\ge1}\frac{4\,w(2k+1)}{(2k-1)(2k+3)},
 \]
-and the coefficients sum to $\frac43-\frac1{2K+1}-\frac1{2K+3}<\frac43$, so $-\mathcal G(2)>0$ as soon as
-$w(2k+1)\le w(1)$, which \cref{lem:endweights} gives. Hence $\|(H-1)\psi\|^2-\|\psi\|^2=
+and the coefficients sum to $\frac43-\frac1{2K+1}-\frac1{2K+3}<\frac43$. So $-\mathcal G(2)>0$ as soon as
+$w(2k+1)\le w(1)$, and \cref{lem:endweights} gives this. Hence $\|(H-1)\psi\|^2-\|\psi\|^2=
 \psi^TQ\psi\ge0$ for $\psi\perp e$. The case $H+1$ follows by the gauge $(-1)^k$.
 \end{proof}
 
@@ -54,12 +57,12 @@ that the block is a shifted window of $H'+1$.
 
 \begin{proof}
 On the rail $b$ the sites are the positions $c\in V\cap[|b-s|,b+s]$. Since $\beta-s\in\ZZ$,
-either $\beta\ge s$ or $\beta+1\le s$, so before intersecting with $V$ the two rail intervals
-differ by exactly one position at each end. Let $I$ be their common part inside $V$; the
+either $\beta\ge s$ or $\beta+1\le s$. So before intersecting with $V$ the two rail intervals
+differ by exactly one position at each end. Let $I$ be their common part inside $V$. The
 remaining positions are at most one $p$ below $I$ and one $q$ above it. At each position the
 two rails carry opposite colours, so $p$ and $q$ each join one class, and each class is $I$
-plus its extras. The rung has weight $1$, and a site at $c$ and the opposite-colour site at
-$c\pm1$ lie on the same rail, because colour alternates along a rail; so the block is
+plus its extras. The rung has weight $1$. A site at $c$ and the opposite-colour site at
+$c\pm1$ lie on the same rail, because colour alternates along a rail. So the block is
 $P_{J'}(H'+1)P_J$. If one class receives both extras or the other receives none, the other
 class sits on $I$, all its rectangle neighbours lie in $R$, and it is closed. Otherwise
 $J=I\cup\{p\}$ and $J'=I\cup\{q\}$, intervals of equal length shifted by one. Finally
@@ -68,7 +71,9 @@ $H'+1\cong-(H'-1)$ by $(-1)^k$, and the gauge preserves windows.
 
 \subsection*{Proof of the window theorem}
 
-This is the proof of \cref{thm:SW}.
+This is the proof of \cref{thm:SW}. It has four parts. First every window is reduced to
+the largest one, $W$. Then $\|W\psi\|^2$ is written through $H-1$. The last two parts
+treat even $N$ and odd $N$, where the bounds differ.
 
 \emph{Reduction to one window.} $(H-1)_{rc}=0$ for $|r-c|\ge2$. If $B_{a,b}$ denotes rows
 $[a+1,b+1]$ by columns $[a,b]$, then $B_{a,N-2}=\bigl(\begin{smallmatrix}B_{a,b}&*\\0&*\end{smallmatrix}\bigr)$,
@@ -90,7 +95,7 @@ with $\rho_i=\binom{N-1}{K-i}/\binom{N-1}K$, uniformly in $m$, and
 \begin{equation}\label{eq:gammaN}
   \Gamma_N\ \ge\ \frac{2R_N^2(N-1)}{N(N+1)}
 \end{equation}
-holds for all even $N$. For $N\le400$ it is checked exactly in rationals. For $N=2P$ with
+holds for all even $N$. We show this in two overlapping ranges. For $N\le400$ it is checked exactly in rationals. For $N=2P$ with
 $P\ge100$, let $k=\lceil\sqrt P\,\rceil$. Since $\log(1-x)\le-x$,
 \[
   \rho_i=\prod_{r=1}^i\frac{P-r}{P+r}\le\exp\Bigl(-\sum_{r=1}^i\frac{2r}{P+r}\Bigr)\le e^{-i(i+1)/(P+i)},
@@ -120,7 +125,7 @@ analytic constant). For $N=3$ the window is $\bigl(\begin{smallmatrix}g_1&-1\\0&
 with $g_1^2=4(m+2)/(2m+3)$, $g_2^2=4(m+1)/(2m+3)$, so
 $\smin^2=\frac12\bigl(5-\sqrt{9+16/(2m+3)^2}\bigr)$, increasing in $m$ and equal to $c_*^2$ at
 $m=0$. For odd $5\le N\le149$: $S_0$ decreases and $S_N$ increases in $m$, so on an interval
-$[m_a,m_b]$ it suffices that $\theta^2\,S_0(m_a)S_N(m_b)<\Xi_N$; the certificate bisects $[0,2^{24}]$
-at rational breakpoints, evaluates the weights exactly and $\rho$, $\Xi$ in 40-digit interval
-arithmetic at $\theta^2=c_*^2$, and uses the binomial limit of $S_N$ on $[2^{24},\infty)$.
+$[m_a,m_b]$ it suffices that $\theta^2\,S_0(m_a)S_N(m_b)<\Xi_N$. The certificate bisects $[0,2^{24}]$
+at rational breakpoints. It evaluates the weights exactly and $\rho$, $\Xi$ in 40-digit interval
+arithmetic at $\theta^2=c_*^2$, and it uses the binomial limit of $S_N$ on $[2^{24},\infty)$.
 As a check, at $\theta^2=0.93$, above the computed value $0.9249$ at $N=5$, it fails, as it must.

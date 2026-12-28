@@ -1,6 +1,7 @@
 \section{The slice \texorpdfstring{$j_1=2$}{j1 = 2}}\label{app:jtwo}
 
-This appendix proves \cref{thm:jtwo}. Tuples whose legs $2$--$5$ are not all integers or all
+This appendix proves \cref{thm:jtwo}. Two classes of tuples are already covered. Tuples
+whose legs $2$--$5$ are not all integers or all
 half-integers at least $\frac32$ are covered by \cref{thm:closed} with $q\ge4\sqrt{12/\pi}>7.8$,
 and tuples with spins at most $19$ by the finite certificate. It remains to treat the
 \emph{even-sum class} (legs all integers, or all half-integers at least $\frac32$) with
@@ -10,7 +11,7 @@ $2j_{\max}\ge39$. Throughout, $\lambda_0=(4.5579607/8)^2$.
 
 For any $j_1$ and a colour class $C$ of columns, let $Z(\delta,\rho)$ be the block of $B$
 from column diagonal $\delta$ to an adjacent row diagonal $\rho=\delta\pm1$. A row meets at
-most two columns of $\delta$, consecutive in $u$, so $Z(\delta,\rho)$ is a path matrix and
+most two columns of $\delta$, and they are consecutive in $u$. So $Z(\delta,\rho)$ is a path matrix and
 $Z^TZ$ is tridiagonal.
 
 \begin{lemma}\label{lem:rowdiag}
@@ -25,8 +26,9 @@ $N^TN-\mathsf r_\delta D^TD=\diag(\Lambda)$, where at the column $(b,c)$
 \end{lemma}
 
 \begin{proof}
-$T$ links only adjacent diagonals. The off-diagonal entries are the plaquette argument of
-\cref{prop:zigzag}; the diagonal is the difference of the two sums of squared links at
+$T$ links only adjacent diagonals, which gives the first formula. In the second, the
+off-diagonal entries vanish by the plaquette argument of
+\cref{prop:zigzag}. The diagonal is the difference of the two sums of squared links at
 $(b,c)$, read off \cref{prop:grid}.
 \end{proof}
 \enlargethispage{-2\baselineskip}% avoids a two-line continuation of Theorem F.2 (history section reflow)
@@ -49,23 +51,23 @@ Apply $\|a+b\|^2\ge(1-\theta)\|a\|^2-(\theta^{-1}-1)\|b\|^2$ to each owned row d
 owner's part, and discard dropped rows.
 \end{proof}
 
-Each $\mathrm{Stage}_\delta-\lambda$ is tridiagonal with rational diagonal and off-diagonal
-entries that are rational multiples of one square root (by the proportionality of
-\cref{lem:rowdiag}), so its $LDL^T$ pivots are rational: \emph{stage certificates} are exact.
+Each $\mathrm{Stage}_\delta-\lambda$ is tridiagonal. Its diagonal is rational, and its off-diagonal
+entries are rational multiples of one square root (by the proportionality of
+\cref{lem:rowdiag}). So its $LDL^T$ pivots are rational, and \emph{stage certificates} are exact.
 
 \paragraph{Count forms.}
 Let $D$ be a square path matrix with a perfect matching of rows to columns that follows the
 path from its Dirichlet end, matched link $\ell_k$ at row $k$. Then
 $|(D^{-1})_{c,k}|=\ell_k^{-1}\prod(\text{unmatched}/\text{matched ratios from }k\text{ to }c)$,
-and if every ratio is at most $1$, $\smin(D)^2\ge1/\sum_k(\#\text{columns reached by }k)/\ell_k^2$;
-grouping by columns gives the same with column ratios. The row norms obey the same bounds,
+and if every ratio is at most $1$, $\smin(D)^2\ge1/\sum_k(\#\text{columns reached by }k)/\ell_k^2$.
+Grouping by columns gives the same with column ratios. The row norms obey the same bounds,
 and $\sup_xx^T\Lambda^+x/\|Dx\|^2\le\sum_c\Lambda^+_cR_c$. A tall path is split by deleting one row.
 Chains are typed by their ends as before: RC, CR (square), RR (tall), CC (wide, never used).
 
 \subsection{The proof for \texorpdfstring{$j_1=2$}{j1 = 2}}
 
-In the even-sum class all $n_i,m_i$ are integers and $N_i\ge3$. Take $C=\{d=\pm1\}$; the row
-diagonals are the walls $d=\pm2$ and the middle $d=0$. Write $W_-=Z(-1,-2)$, $W_+=Z(1,2)$,
+In the even-sum class all $n_i,m_i$ are integers and $N_i\ge3$. Take $C=\{d=\pm1\}$. The row
+diagonals are then the walls $d=\pm2$ and the middle $d=0$. Write $W_-=Z(-1,-2)$, $W_+=Z(1,2)$,
 $M_-=Z(-1,0)$, $M_+=Z(1,0)$, so that
 \begin{equation}\label{eq:j2split}
   \|Bx\|^2=\|W_-x_-\|^2+\|M_-x_-+M_+x_+\|^2+\|W_+x_+\|^2 .
@@ -89,10 +91,10 @@ $m_2\le m_1+1$ and $n_2\le n_1+1$.
 \end{lemma}
 
 The proof needs a pairing in which the wall chain $W_-$ is not \emph{wide} (more columns
-than rows), so that it is injective. The routing lemma finds one in three ways: in
-case NN neither wall chain is wide; in cases C1 and C3 only $W_-$ is used, and the
+than rows), so that it is injective. The routing lemma finds one in three ways. In
+case NN neither wall chain is wide. In cases C1 and C3 only $W_-$ is used. There the
 pair $(n_2,m_2)$ is far from $(n_1,m_1)$ in its upper end (C1) or close to it (C3),
-which decides how the middle row is handled.
+and this decides how the middle row is handled.
 
 \begin{lemma}[Routing]\label{lem:routing}
 Sort $j_2\le j_3\le j_4\le j_5$ with integer gaps $g_1,g_2,g_3$. Some ordered pairing gives
@@ -104,7 +106,7 @@ not used. If $2j_{\max}\ge39$, then $n_2\ge22$ in C1 and $\min(n_1,n_2)\ge21$ in
 
 \begin{proof}
 For $(23|45)$, $(n_2-n_1,m_1,m_2)=(g_1+2g_2+g_3,g_1,g_3)$; for $(45|23)$ the negatives and
-swap; for $(34|25)$, $(g_3-g_1,g_2,g_1+g_2+g_3)$. If $|g_1-g_3|\le1$ and $g_1+g_3\ge2$, then
+swap; for $(34|25)$, $(g_3-g_1,g_2,g_1+g_2+g_3)$. Now go through the cases. If $|g_1-g_3|\le1$ and $g_1+g_3\ge2$, then
 $(34|25)$ is C3; if $(g_1,g_3)=(0,0)$, $(23|45)$ is NN; if $(g_1,g_3)=(1,0)$, $(23|45)$ is NN
 when $g_2\ge1$ and $(45|23)$ is C3 otherwise; if $(g_1,g_3)=(0,1)$, $(23|45)$ is C3 when
 $g_2=0$ and C1 otherwise; if $g_3\ge g_1+2$, $(23|45)$ is C1; if $g_1\ge g_3+2$, $(45|23)$ is
@@ -115,7 +117,7 @@ The ratio conditions that the count forms need (same-row ratio of $W_-$ at least
 same-column ratio at most $1$ in type CR, monotone same-row ratio in type RR, and the same for
 $M_+$), the bounds on $N_c$, and the telescoping of the coupling are $24$ exact polynomial
 certificates (S1--S10). The same script also runs three negative controls, false variants
-of S1, S2 and S7 that must fail and do; they are checks, not part of the proof. With
+of S1, S2 and S7 that must fail and do. They are checks, not part of the proof. With
 $S(m)=\sum_{i\ge1}1/(i(i+2m))$ ($=\pi^2/6$ for $m=0$, $H_{2m}/(2m)$ otherwise) and
 $\Theta_0=\sum_{k\ge1}\varphi(k)/(k+1)^2\le2.21190$, $\varphi(k)=(2k+1)(2k+3)/((k+2)(2k-1))$, they
 give:
@@ -140,8 +142,8 @@ $\lambda_M\ge\lambda_0\bigl(1+\bar{\mathsf C}\,\lambda_W/(\lambda_W-\lambda_0)\b
 \end{lemma}
 
 \begin{proof}
-For the last statement apply \cref{thm:ownership} to \eqref{eq:j2split}: the walls are owned by
-their own diagonals, the middle row by $x_+$ with $1-\theta=\lambda_0/\lambda_M$; then $x_-$ receives
+For the last statement apply \cref{thm:ownership} to \eqref{eq:j2split}. The walls are owned by
+their own diagonals, the middle row by $x_+$ with $1-\theta=\lambda_0/\lambda_M$. Then $x_-$ receives
 $(1-(\theta^{-1}-1)\bar{\mathsf C})\lambda_W\ge\lambda_0$ and $x_+$ receives $(1-\theta)\lambda_M=\lambda_0$, and
 $x\mapsto x/(x-\lambda_0)$ is decreasing, so lower bounds may be substituted.
 \end{proof}
@@ -166,7 +168,7 @@ are fixed together by the case: $(\nu,a)=(1,1)$ for $n_2=n_1-1$, $(2,0)$ for $n_
 $(4,0)$ for $n_2=n_1+1$. So $\mathsf W\le\bar{\mathsf W}(n_1)=12\nu H(5a+1+3/n_1+
 (2H+2.6)/n_1)$ with $H=H_{n_1}$, which at $n_1=1000$ is $540.8$, $183.3$ and $366.7$ in the
 three cases, while the requirement allows
-$\bar{\mathsf C}\le1043.4$ there. This comparison persists for every $n_1\ge1000$. With
+$\bar{\mathsf C}\le1043.4$ there. This comparison persists for every $n_1\ge1000$, as we now show. With
 $\lambda_M\ge3(n_1+2)/(4\Theta_0)$ (from \cref{lem:j2bounds}(iv), whose second term is the
 smaller one for $n_1\ge1000$, and $m_2\ge1$) and $\lambda_W\ge3(n_1+1)/(2\pi^2)$ (from (i),
 as $S(m_1)\le\pi^2/6$) the allowance is at least
@@ -179,6 +181,6 @@ $H'=H+1/(n_1+1)$, $n_1(n_1+1)$ times its increment is at most
 $-24H^2-19.2H+67.2+24/(n_1+1)<0$, as $H>2$.
 \end{proof}
 
-As independent checks, the closed forms were compared with the actual chain matrices on random
-configurations (never exceeded; the coupling bound is within $0.1\%$ in places), and every
+There are two independent checks. The closed forms were compared with the actual chain matrices on random
+configurations (never exceeded; the coupling bound is within $0.1\%$ in places). And every
 even-sum tuple with $39\le2j_{\max}\le44$ was given an exact stage certificate directly.

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or these certificates, please cite the paper below."
 title: "Code and certificates for: The Volume Gap at Five-Valent Vertices"
 abstract: >-
-  The paper's LaTeX sources, its own code, and the exact, interval and rigorously
+  The paper's LaTeX sources, its own code, Lean proofs of some of its results, and the exact, interval and rigorously
   bounded floating-point certificates behind its computer-assisted proofs, with
   stored outputs and SHA-256 checksums.
 type: software
@@ -12,8 +12,8 @@ authors:
     email: zack@internetuniverse.org
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0007-7953-1531"
-version: 1.0.1
-date-released: 2026-10-23
+version: 1.1.0
+date-released: 2026-12-28
 doi: 10.5281/zenodo.23589733
 repository-code: "https://github.com/johnzfitch/five-valent-volume-gap"
 license: MIT

@@ -6,7 +6,13 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 **DOI:** [10.5281/zenodo.23589733](https://doi.org/10.5281/zenodo.23589733) (all versions; resolves to the latest). Release `v1.0.1` is archived as [10.5281/zenodo.23589734](https://doi.org/10.5281/zenodo.23589734).
 
-This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 80 pages, version of 22 October 2026.
+This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 83 pages, release v1.1.0 of December 2026.
+
+**What changed in v1.1.0 (December 2026).**
+
+- Sections 7 to 11 and Appendices A to I are rewritten to be easier to read. All definitions, theorems, propositions, lemmas, corollaries and conjectures were compared with v1.0.1: their words and numbers are the same. One remark, on parallel tangents in Section 8, is reworded.
+- The folder [`lean/`](lean/README.md) is new. It has machine-checked proofs of some of the results.
+- The code, the certificates and the stored outputs are unchanged.
 
 ## What the paper proves
 
@@ -24,7 +30,9 @@ The LaTeX sources are `lqg_volume_gap.tex`, `sec*.tex`, `app*.tex` and `refs.tex
 
 `certificates/` holds the computer-assisted steps on which the proofs rest (Section 10.2), one subfolder for each. [`certificates/MANIFEST.txt`](certificates/MANIFEST.txt) says which statement each folder proves, in which arithmetic, how to run it and how long it takes. Most folders were copied from the research folders where the computations were first run, and keep the checksum list of their source as `SOURCE_SHA256SUMS.txt`. [`certificates/PATH_FIXES.md`](certificates/PATH_FIXES.md) lists the 17 scripts whose file paths were changed so that they run inside this tree.
 
-`SHA256SUMS.txt` lists a SHA-256 checksum for every file of the paper, its code and its certificates. Verify with `sha256sum -c SHA256SUMS.txt`. Git stores the files byte for byte (`.gitattributes`), so the checksums hold on every platform.
+`lean/` holds Lean 4 proofs. They are a beginning: for the explicit matrices of the paper, the sharp four-valent law (Theorem 3.1), the gap for one triple product (Theorem 5.4) and one identity of the recoupling grid. That these matrices are the volume operator in a recoupling basis is not proved there, and the other theorems are not formalized. [`lean/VolumeGap/README.md`](lean/VolumeGap/README.md) has the list.
+
+`SHA256SUMS.txt` lists a SHA-256 checksum for every file of the paper, its code, its certificates and its Lean proofs. Verify with `sha256sum -c SHA256SUMS.txt`. Git stores the files byte for byte (`.gitattributes`), so the checksums hold on every platform.
 
 ## Large outputs
 
@@ -67,4 +75,4 @@ The full runs `r3 … 30` and `r4 … 9` write `repro_r3.txt` and `repro_r4.txt`
 
 ## License
 
-The paper (the LaTeX sources and the PDF) and the stored outputs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code (all `.py` files) is licensed under the MIT License. See [`LICENSE`](LICENSE).
+The paper (the LaTeX sources and the PDF) and the stored outputs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code (all `.py` files and the folder `lean/`) is licensed under the MIT License. See [`LICENSE`](LICENSE).

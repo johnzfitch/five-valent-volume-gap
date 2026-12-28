@@ -6,16 +6,18 @@
 This is the proof of \cref{thm:pencil}. Write $\mathcal H_{2345}=j_2\otimes j_3\otimes j_4\otimes j_5$,
 $L=J_2+J_3+J_4+J_5=\mathsf G+J_5$, and
 $H_s=\{h\in\mathcal H_{2345}:\ L_zh=sh,\ L_+h=0\}$ for the highest-weight vectors of weight
-$s=j_1$. All adjoints are taken in the natural inner products.
+$s=j_1$. All adjoints are taken in the natural inner products. The proof has seven steps.
+Steps~1 to~3 remove leg $1$ and then leg $5$. Steps~4 to~6 compute the two matrices of the
+pencil. Step~7 reads off the spectrum.
 
 \begin{proof}
 \emph{Step 1: removing the distinguished leg.} By \cref{lem:collapse},
 $J_1\cdot(J_4\times J_5)=J_1\cdot(J_2\times J_4+J_3\times J_4)$ on invariant vectors, so
 $T=J_1\cdot U$ there. $U$ acts on legs $2$--$4$ and commutes with $J_1$, and on an
 invariant $\psi$ we have $J_1^a\psi=-L^a\psi$; hence $T\psi=-\sum_aU^aL^a\psi$. The two
-orders of the product agree, $\sum_aU^aL^a=\sum_aL^aU^a=:L\cdot U$, because $U$ is a vector
+orders of the product agree, $\sum_aU^aL^a=\sum_aL^aU^a=:L\cdot U$. This is because $U$ is a vector
 operator for $\mathsf G$ and commutes with $J_5$, so
-$\sum_a[L^a,U^a]=\sum_a[\mathsf G^a,U^a]=i\sum_a\epsilon_{aab}U^b=0$; for the same reason
+$\sum_a[L^a,U^a]=\sum_a[\mathsf G^a,U^a]=i\sum_a\epsilon_{aab}U^b=0$. For the same reason
 $L\cdot U$ is Hermitian and commutes with $L$. Write an invariant as
 $\psi=\sum_m|s,m\rangle\otimes w_m$. The component $w_{-s}$ has weight $s$ and is
 annihilated by $L_+$ (the $|s,-s\rangle$ component of $(J_1+L)_+\psi=0$), and
@@ -33,9 +35,9 @@ onto $H_s$~\cite{AST1971}. It is a polynomial in $L_\pm$, so it commutes with $L
 
 \emph{Step 3: three spins suffice.} Let $t_5=|j_5,j_5\rangle$ and
 $\iota v=v\otimes t_5$ for $v\in V[M_0]$; $\iota$ is an isometry into $\mathcal H_{2345}[s]$.
-Put $R=P\iota:V[M_0]\to H_s$. $R$ is onto: if $h\in H_s$ is orthogonal to $R(V[M_0])$,
-then $\langle h,\iota v\rangle=\langle Ph,\iota v\rangle=0$ for all $v$, so $h$ has no
-component with $m_5=j_5$; its top nonzero component in $m_5$ then sits below $j_5$, and
+Put $R=P\iota:V[M_0]\to H_s$. We claim that $R$ is onto. Let $h\in H_s$ be orthogonal to $R(V[M_0])$.
+Then $\langle h,\iota v\rangle=\langle Ph,\iota v\rangle=0$ for all $v$, so $h$ has no
+component with $m_5=j_5$. Its top nonzero component in $m_5$ then sits below $j_5$, and
 $L_+=\mathsf G_++J_{5+}$ maps it to a nonzero component one step higher in $m_5$, which
 nothing else in $L_+h$ can cancel, contradicting $L_+h=0$ unless $h=0$.
 
@@ -86,8 +88,8 @@ $-\mathsf B^{-1/2}\mathsf A\mathsf B^{-1/2}$ there.
 \end{proof}
 
 The theorem was also checked numerically, against $T$ built on the full tensor product
-with no recoupling theory, on $15$ tuples with doubled spins up to $8$, including one
-($j_1=1$, all spins $1$) where $\mathsf B$ has a kernel: the two forms of $\mathsf A$
+with no recoupling theory, on $15$ tuples with doubled spins up to $8$. They include one
+($j_1=1$, all spins $1$) where $\mathsf B$ has a kernel. The two forms of $\mathsf A$
 agree to $1.1\times10^{-15}$ and the spectra, with multiplicities, to $1.8\times10^{-15}$
 (\texttt{certificates/pencil71}).
 
@@ -95,9 +97,11 @@ agree to $1.1\times10^{-15}$ and the spectra, with multiplicities, to $1.8\times
 
 
 The rest of this appendix proves \cref{thm:C6}. By \cref{prop:S4} the bounded legs may
-be taken to be legs $2$, $3$ and $4$. Call the fourth leg $j_5$, put $M_0=j_1-j_5$ (so $|M_0|\le j_2+j_3+j_4$ when the invariant
-space is nonzero), use the pairing $(j_2j_3|j_4j_5)$ and the coordinates $(b,\gamma)$ with
-$c=s+\gamma$.
+be taken to be legs $2$, $3$ and $4$. Call the fourth leg $j_5$ and put $M_0=j_1-j_5$,
+so that $|M_0|\le j_2+j_3+j_4$ when the invariant space is nonzero. Use the pairing
+$(j_2j_3|j_4j_5)$ and the coordinates $(b,\gamma)$ with $c=s+\gamma$. Keep the three
+bounded legs and $M_0$ fixed and let $s=j_1$ grow. In these coordinates the set of sites
+does not change once $s$ is large enough, and the links grow like $s$:
 
 \begin{lemma}[Structural stability]\label{lem:stable}
 For $s\ge s_{\min}:=\max\bigl(M_0+j_4,\ \frac12(j_2+j_3+M_0+j_4),\ \max|\gamma|+1,\ 1\bigr)$ the
@@ -112,11 +116,11 @@ $\mathcal N(s)=(2s+j_4+1-M_0+\gamma)(2s+\gamma-M_0-j_4)(2s+\gamma-b)(2s+b+\gamma
 \end{lemma}
 
 \begin{proof}
-The region conditions are linear in $s$. The condition $c\in[|j_4-j_5|,j_4+j_5]$ becomes
+The region conditions are linear in $s$. There are four. The condition $c\in[|j_4-j_5|,j_4+j_5]$ becomes
 $\gamma\in[-M_0-j_4,j_4-M_0]$ once $j_5\ge j_4$, that is once $s\ge M_0+j_4$; $c-b\le s$
 becomes $\gamma\le b$; $s\le b+c$ becomes $\gamma\ge-b$; and $b-c\le s$ becomes
 $b\le2s+\gamma$, which holds once $2s\ge j_2+j_3+M_0+j_4$. Substituting $c=s+\gamma$ into
-\cref{prop:grid} gives the links, and every factor is positive for $s\ge s_{\min}$; the
+\cref{prop:grid} gives the links, and every factor is positive for $s\ge s_{\min}$. The
 condition $s>|\gamma|$ keeps $4(s+\gamma)^2-1>0$.
 \end{proof}
 
@@ -126,8 +130,8 @@ shape, and $Y(s)/s\to Y_\infty$ entrywise.
 \paragraph{Error bounds.}
 For $s\ge s_0$ each link satisfies $|w(s)-s\,w_\infty|\le$ an exact rational multiple of
 $\sqrt{k}$, where $k$ is the rational squared limit link ($k=h_1(b)^2(b^2-\gamma^2)$ for an
-$X$-link and $k=k_D$ for a $D$-link, so that $w_\infty=\frac12\sqrt k$): for $X$-links, $|\sqrt{(2s+1+\gamma)^2-b^2}-2s|\le2|1+\gamma|+|(1+\gamma)^2-b^2|/(2s_0)$;
-for $D$-links, $\mathcal N(s)-4s^2(4(s+\gamma)^2-1)$ is a cubic in $s$ whose coefficients are
+$X$-link and $k=k_D$ for a $D$-link, so that $w_\infty=\frac12\sqrt k$). For $X$-links, $|\sqrt{(2s+1+\gamma)^2-b^2}-2s|\le2|1+\gamma|+|(1+\gamma)^2-b^2|/(2s_0)$.
+For $D$-links, $\mathcal N(s)-4s^2(4(s+\gamma)^2-1)$ is a cubic in $s$ whose coefficients are
 bounded termwise, and $2s(4(s+\gamma)^2-1)\ge8s^3[(1-|\gamma|/s_0)^2-1/(4s_0^2)]$. Summing gives
 an exact rational $E(s_0)^2\ge\|Y(s)-sY_\infty\|_F^2$ for all real $s\ge s_0$.
 
@@ -136,49 +140,49 @@ $Y_\infty$ is in general rectangular, and its nonzero singular values are the po
 eigenvalues of the three-spin chirality $U_z$ on $V[M_0]$, with multiplicity
 (\cref{thm:pencil} as $s\to\infty$). For every triple with $2j\le6$ and every $M_0$ with
 nonzero invariant space, $Y_\infty$ is injective in at least one of the three choices of which
-bounded leg pairs with $j_5$ (the only exceptions are $|M_0|=j_2+j_3+j_4$, where $T\equiv0$),
-and a lower bound $\sigma_\infty\le\smin(Y_\infty)$ is certified by an interval Cholesky
+bounded leg pairs with $j_5$ (the only exceptions are $|M_0|=j_2+j_3+j_4$, where $T\equiv0$).
+A lower bound $\sigma_\infty\le\smin(Y_\infty)$ is certified by an interval Cholesky
 factorisation of $Y_\infty^TY_\infty-\sigma_\infty^2$ in $40$-digit interval arithmetic.
-Weyl's inequality then gives $q=8\smin(Y(s))\ge8(s\sigma_\infty-E(s_0))$ for all $s\ge s_0$;
-in particular $Y(s)$ is injective, so this is the smallest nonzero eigenvalue. We take $s_0$
+Weyl's inequality then gives $q=8\smin(Y(s))\ge8(s\sigma_\infty-E(s_0))$ for all $s\ge s_0$.
+In particular $Y(s)$ is injective, so this is the smallest nonzero eigenvalue. We take $s_0$
 to be the least half-integer at least $s_{\min}$ with $s_0\sigma_\infty-E(s_0)\ge4.5579607/8$.
 There are $532$ cases $(j_2,j_3,j_4;M_0)$ for $\Cl_6$, with $s_0\le113$ ($s_0\le9.5$ for $\Cl_2$
 and $s_0\le38.5$ for $\Cl_4$).
 
 For all but two of the $532$ cases the certified $\sigma_\infty$ exceeds
 $\nu_0=\sqrt{(5-3\sqrt2)/2}=0.6153695\ldots$, and is in fact at least $0.7087$ (at least
-$0.8660$ on $\Cl_2$); we compared each certified value with $\nu_0$ in exact arithmetic. The
+$0.8660$ on $\Cl_2$). We compared each certified value with $\nu_0$ in exact arithmetic. The
 two exceptions are the triple $(1,1,\frac12)$ on legs $(2,3,4)$ with $M_0=\pm\frac12$, the
 extremal triple of \cref{thm:slope}, where the interval certificate gives only
-$\sigma_\infty=0.6153689<\nu_0$. There the limit matrix has five sites, for $M_0=\frac12$ the
+$\sigma_\infty=0.6153689<\nu_0$. There the limit matrix has five sites. For $M_0=\frac12$ they are the
 sites $(b,\gamma)=(0,0),(1,-1),(1,0),(2,-1),(2,0)$, with colour classes of sizes $3$ and $2$, and
 its characteristic polynomial is exactly $x(4x^4-20x^2+7)/4$, as for $U_z$ in \cref{thm:slope}.
 So $Y_\infty$ is $3\times2$ with singular values $\nu_0$ and $\sqrt{(5+3\sqrt2)/2}=2.1497$, and
-$\smin(Y_\infty)=\nu_0$ exactly; the same holds for $M_0=-\frac12$. Hence $\smin(Y_\infty)\ge\nu_0$
+$\smin(Y_\infty)=\nu_0$ exactly. The same holds for $M_0=-\frac12$. Hence $\smin(Y_\infty)\ge\nu_0$
 in every case, and Weyl's inequality gives
 \[
   q\ \ge\ 8\nu_0\,s-8E(s_0)\qquad(s\ge s_0)
 \]
-in every case; for the extremal case $M_0=\frac12$ this reads $q\ge8\nu_0s-15.64$ for $s\ge4.5$.
+in every case. For the extremal case $M_0=\frac12$ this reads $q\ge8\nu_0s-15.64$ for $s\ge4.5$.
 
 \paragraph{The finite part.}
 For $s<s_0$ there are finitely many tuples. Those with spins at most $19$ ($17\,376$ tuples)
-are certified exactly by rational $LDL^T$ with exact rank; the remaining $6\,137$ are
-certified individually: their site and link structure is first checked to equal the
-formulas of \cref{lem:stable} at that $s$, then $Y(s)^TY(s)-(c/8)^2$ with
+are certified exactly by rational $LDL^T$ with exact rank. The remaining $6\,137$ are
+certified individually. Their site and link structure is first checked to equal the
+formulas of \cref{lem:stable} at that $s$. Then $Y(s)^TY(s)-(c/8)^2$ with
 $c=\max(4.5579607,\ 8\sigma_Ks-C_K)$ is shown positive definite by interval Cholesky.
 
 \paragraph{Assembly.}
 $C_K=\max\bigl(8\max E(s_0),\ 8\sigma_K\max s_0-4.558\bigr)$ rounded up, with $\sigma_K$ the
-smallest certified $\sigma_\infty$, is $97$, $453$ and $1370$ for $K=2,4,6$; in each class the
+smallest certified $\sigma_\infty$, is $97$, $453$ and $1370$ for $K=2,4,6$. In each class the
 first term decides ($8\max E(s_0)=96.05$, $452.08$ and $1369.52$). For $s\ge s_0$ the display
 above gives $q\ge8\nu_0s-C_K$. For $s<s_0$ the finite part gives $q\ge4.5579607$, while
-$8\nu_0s-C_K<8\nu_0\max s_0-C_K<0$ ($8\nu_0\max s_0<46.8$, $189.6$ and $556.3$); so
+$8\nu_0s-C_K<8\nu_0\max s_0-C_K<0$ ($8\nu_0\max s_0<46.8$, $189.6$ and $556.3$). So
 $q\ge8\nu_0s-C_K$ for every tuple of $\Cl_K$, which is \cref{thm:C6}. (The finite certificates
 were run against the slightly smaller target $\max(4.5579607,\,8\sigma_Ks-C_K)$, which is
-never below $4.5579607$; only that is used here.) The class constant is crude (a
-Frobenius-norm Weyl bound); the individual bounds in the shipped outputs are much better.
+never below $4.5579607$; only that is used here.) The class constant is crude: it is a
+Frobenius-norm Weyl bound. The individual bounds in the shipped outputs are much better.
 The exact comparison with $\nu_0$ and the characteristic polynomials of the two exceptional
 limits are checked by \texttt{certificates/lj/scripts/lj\_exact\_slope\_check.py}. For $K=8$ only the part $s\ge s_0$
-was run ($1\,500$ cases, $s_0\le253$); the finite part, about $10^5$ interval certificates,
-was not, and $\Cl_8$ is not claimed.
+was run ($1\,500$ cases, $s_0\le253$). The finite part, about $10^5$ interval certificates,
+was not run, and $\Cl_8$ is not claimed.

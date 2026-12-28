@@ -1,35 +1,45 @@
 \section{The computer-assisted steps}\label{sec:computer}
 
-Several proofs end in a finite computation. This section says what each computation
+Several proofs end in a finite computation. For example, \cref{thm:jone} is proved by
+hand when one of the two pairs is large, and the finitely many cases that are left are
+settled by exact $LDL^T$ factorisations. This section says what each computation
 decides, in which arithmetic, and where its script is. The scripts and outputs are at
-\url{https://github.com/johnzfitch/five-valent-volume-gap} (release \texttt{v1.0}, which
-also carries the outputs too large for the repository): \texttt{code/} holds the code
-written for this paper, \texttt{certificates/} the certificates on which the proofs rest,
-each subfolder with the checksums of its source, and \texttt{SHA256SUMS.txt} the
-checksums of everything.
+\url{https://github.com/johnzfitch/five-valent-volume-gap} (release
+\texttt{v1.1.0}; the outputs too large for the repository are attached to release
+\texttt{v1.0}). The folder \texttt{code/} holds
+the code written for this paper. The folder \texttt{certificates/} holds the certificates
+on which the proofs rest, each subfolder with the checksums of its source, and
+\texttt{SHA256SUMS.txt} holds the checksums of everything.
 
 \subsection{Three kinds of certificate}
 
-An \emph{exact} certificate decides a statement in rational arithmetic: the signs of the
-pivots of an $LDL^T$ factorisation (Sylvester's law of inertia), the rank of a rational
-matrix, or the signs of the coefficients of a polynomial after substituting nonnegative
-shift variables that encode the constraints. An \emph{interval} certificate evaluates
-an inequality with outward rounding (mpmath's interval type or Arb balls, or binary64
-with every operation followed by one step of \texttt{nextafter} in the safe direction)
-and checks it strictly. A \emph{rigorous-float} certificate computes in binary64 and
-bounds the error a priori: the matrix is perturbed by the rounding of square roots
-(Weyl's inequality), a congruence $X^T(\widehat A-tI)X$ is formed and its entrywise error
-bounded with Higham's $\gamma_k$~\cite[Lemma~3.5]{Higham}, and strict Gershgorin
-separation of the computed matrix then fixes the inertia of $A-tI$ by Sylvester's law;
-the kernel dimension it is compared with is computed exactly.
+An \emph{exact} certificate decides a statement in rational arithmetic. It computes one
+of three things: the signs of the pivots of an $LDL^T$ factorisation (Sylvester's law of
+inertia), the rank of a rational matrix, or the signs of the coefficients of a
+polynomial after substituting nonnegative shift variables that encode the constraints.
+For example, in \cref{app:fourvalent} the constraint $K\ge m_>+3$ is encoded by
+$K=m_>+3+x$ with $x\ge0$, and a polynomial in such variables with no negative coefficient
+is nonnegative.
+
+An \emph{interval} certificate evaluates an inequality with outward rounding and checks
+it strictly. The rounding is done by mpmath's interval type, by Arb balls, or in
+binary64 with every operation followed by one step of \texttt{nextafter} in the safe
+direction.
+
+A \emph{rigorous-float} certificate computes in binary64 and bounds the error a priori.
+The matrix is perturbed by the rounding of square roots (Weyl's inequality). A congruence
+$X^T(\widehat A-tI)X$ is formed and its entrywise error is bounded with Higham's
+$\gamma_k$~\cite[Lemma~3.5]{Higham}. Strict Gershgorin separation of the computed matrix
+then fixes the inertia of $A-tI$ by Sylvester's law. The kernel dimension it is compared
+with is computed exactly.
 
 The error model of the rigorous-float certificates needs each floating-point entry
 $y$ of the matrix to approximate the exact square root of its rational squared link $r$
-with relative error at most $2.0001u$, where $u=2^{-53}$ is the unit roundoff. The certificates of \cref{thm:tone}(h) verify
-this rather than assume it: each entry is computed as \texttt{math.sqrt} of the
-rational, and is then checked in exact rational arithmetic,
-$r(1-E)^2\le y^2\le r(1+E)^2$ with $E=2.0001\cdot2^{-53}$, before it is used; the run
-stops if any check fails. All $1\,843\,571$ tuples with spins at most $19$ and the
+with relative error at most $2.0001u$, where $u=2^{-53}$ is the unit roundoff. The
+certificates of \cref{thm:tone}(h) check this and do not assume it. Each entry is
+computed as \texttt{math.sqrt} of the rational. Before it is used, it is checked in exact
+rational arithmetic, $r(1-E)^2\le y^2\le r(1+E)^2$ with $E=2.0001\cdot2^{-53}$, and the
+run stops if any check fails. All $1\,843\,571$ tuples with spins at most $19$ and the
 $430\,481$ tuples with $j_1=\frac52$ and $39\le2j_{\max}\le70$ pass, with the same
 kernel dimensions and level minima as an earlier run that computed the square roots
 differently.
@@ -37,7 +47,7 @@ differently.
 
 \subsection{The list}
 
-The first table lists the computations on which a proof rests; the last column names an
+The first table lists the computations on which a proof rests. Its last column names an
 independent computation of the same statement, which is a check and not part of the
 proof. All of them ran on a CPU except the interval box for $j_1=\frac32$, which ran on a
 GPU with the same outward rounding.
@@ -67,17 +77,20 @@ GPU with the same outward rounding.
 \end{longtable}}
 
 \noindent Both finite boxes are certified in outward-rounded interval arithmetic. For
-$j_1=2$ the smallest margin is $3.2356$ (truncated), at $(n_1,m_1,n_2,m_2)=(21,0,22,1)$; for
+$j_1=2$ the smallest margin is $3.2356$ (truncated), at $(n_1,m_1,n_2,m_2)=(21,0,22,1)$. For
 $j_1=\frac32$ the smallest certified cancellation margin $1-\tau(\frac43+C_\Lambda)$ is
 $3.02\times10^{-5}$ (truncated), at the regime Tm, and the smallest certified value of the
 bound is $3.7774$. Here and below, certified lower bounds are printed truncated and
-certified upper bounds rounded up. Tuples are counted in two conventions: \cref{thm:z32}'s $54\,019$ are leg
-multisets (legs $2$--$5$ sorted, $\dim\Inv\ge2$), while the exhaustive certificates of
+certified upper bounds rounded up.
+
+Tuples are counted in two conventions. The $54\,019$ of \cref{thm:z32} are leg multisets
+(legs $2$--$5$ sorted, $\dim\Inv\ge2$). The exhaustive certificates of
 \texttt{certificates/refB} enumerate pairings, with $j_2\le j_3$, $j_4\le j_5$ and
 $(j_2,j_3)$ not after $(j_4,j_5)$, which gives $147\,480$ tuples with nonzero spectrum
 for the same range.
 
 The second table lists computations that only check statements proved by hand.
+
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{8.9cm}}
@@ -95,12 +108,13 @@ The second table lists computations that only check statements proved by hand.
 \subsection{Our own code}
 
 The constructions of \cref{sec:operator} were written for this paper and import
-nothing from the certificate folders: \texttt{code/su2.py} builds the operators from
-the Hermitian generators on the tensor product, with the invariant space realised as
-the highest-weight vectors of weight $j_N$ in the first $N-1$ legs, and evaluates
-Racah's formula for $6j$ symbols in exact rationals; \texttt{code/grid.py} builds the
-grid of \cref{prop:grid}. \texttt{code/validate.py} checks the four-valent closed form
-against brute force and against Racah recoupling, the identity
+nothing from the certificate folders. The script
+\texttt{code/su2.py} builds the operators from the Hermitian generators on the tensor
+product, with the invariant space realised as the highest-weight vectors of weight $j_N$
+in the first $N-1$ legs, and it evaluates Racah's formula for $6j$ symbols in exact
+rationals. \texttt{code/grid.py} builds the grid of \cref{prop:grid}.
+\texttt{code/validate.py} checks the four-valent closed form against brute
+force and against Racah recoupling, the identity
 $\hat q_{IJK}=-4iJ_I\cdot(J_J\times J_K)$, the reduction \eqref{eq:sigma}, and the grid
 against the full ten-triple operator built from integer tangents of each orbit
 ($1\,332$ cases, relative agreement $3\times10^{-15}$). \texttt{code/checks.py} checks
