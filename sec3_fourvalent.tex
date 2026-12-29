@@ -1,8 +1,13 @@
 \section{The four-valent law}\label{sec:fourvalent}
 
-This section proves the sharp lower bound for the four-valent operator. It is
-needed for $t=0$ in \cref{sec:closing}, and its proof introduces the object that
-carries the rest of the paper: the hydrogen Stark matrix.
+At a four-valent vertex the operator is the chain with the links $a_k$ of
+\eqref{eq:ak}. For four spins $\frac12$ the chain has two sites and the link
+$\sqrt3/4$, so the eigenvalues are $\pm\sqrt3/4$ and $\lambda^2=\frac3{16}$.
+For the spins $(\frac12,\frac12,1,1)$ it has two sites and the link $1/\sqrt2$, so
+$\lambda^2=\frac12$. In both cases $\lambda^2=\frac14j_{\max}(j_{\max}+1)$. The theorem
+of this section says that for all spins no nonzero eigenvalue lies below this value. We
+need it for $t=0$ in \cref{sec:closing}. Its proof uses the hydrogen Stark matrix, which
+returns at $t=1$.
 
 \begin{theorem}{Sharp four-valent law}{sharp4}
 Let $j_1,\dots,j_4\ge\frac12$ with $\dim\Inv(j_1\otimes\cdots\otimes j_4)\ge2$.
@@ -14,33 +19,37 @@ satisfies
 with equality exactly when the sorted spins are $(\frac12,\frac12,j,j)$.
 \end{theorem}
 
-The constant and the minimisers are not new: Brunnemann and Thiemann found
+The constant and the minimisers are not new. Brunnemann and Thiemann found
 numerically that the lowest eigenvalue series of $\hat q_{123}$ is $2\sqrt{j(j+1)}$, at
 the spins $(\frac12,\frac12,j,j)$, for all spins up to $50$~\cite[table on
-p.~38]{BT2006}, which is \cref{thm:sharp4} in their normalisation. What is new is the
-proof, and the Stark structure it exposes. In particular $|\lambda|\ge\sqrt3/4$, with equality only at four spins $\frac12$.
-The eigenvalues of $\hat q_{123}=-4iJ_1\cdot(J_2\times J_3)$ have modulus at least
-$2\sqrt{j_{\max}(j_{\max}+1)}>2j_{\max}$, twice the bound that Brunnemann and Rideout
+p.~38]{BT2006}. This is \cref{thm:sharp4} in their normalisation. The proof is new, and
+so is the Stark matrix that it finds in the operator. The theorem has three
+consequences. First, $|\lambda|\ge\sqrt3/4$, with equality only at four spins $\frac12$.
+Second, the eigenvalues of $\hat q_{123}=-4iJ_1\cdot(J_2\times J_3)$ have modulus at least
+$2\sqrt{j_{\max}(j_{\max}+1)}>2j_{\max}$. This is twice the bound that Brunnemann and Rideout
 derived at leading order in $j_{\max}$ under assumptions on the scaling of the
-spins~\cite[(7.56)]{BR2008b};
-and
+spins~\cite[(7.56)]{BR2008b}.
+Third,
 $\frac{\sqrt2}3\sqrt{\sqrt3/4}=0.3102$ is Bianchi and Haggard's smallest
 volume~\cite{BH2011}.
 
 \subsection{The picture: a hydrogen atom in an electric field}
 
-The matrix entries \eqref{eq:ak} are a product of two triangle factors, one for each
-pair of edges. Each triangle factor, divided by $4k^2-1$, is a matrix element that
-every student of the Stark effect has met. In the shell of principal quantum number
-$n$ of hydrogen, the component $A_z$ of the Runge--Lenz vector connects the states
-$|L,m\rangle$ and $|L-1,m\rangle$ with squared modulus
-$(n^2-L^2)(L^2-m^2)/(4L^2-1)$, and its eigenvalues are Pauli's parabolic quantum
-numbers, the integers $n_1-n_2$, equally spaced by two. So one pair of edges
-contributes a matrix whose spectrum we know exactly and whose smallest positive
-eigenvalue is $1$ or $2$, and the other pair contributes a slowly varying
-multiplier. The four-valent operator is a Stark matrix with stretched links. The
-question becomes how much the stretching can lower the bottom of the spectrum, and
-the answer is: by no more than the stretch at the first link.
+The squared link $a_k^2$ of \eqref{eq:ak} is a product of two triangle factors $\Delta$,
+one for each pair of edges, divided by $16(4k^2-1)$. One triangle factor divided by
+$4k^2-1$ is a matrix element known from the Stark effect. In the shell of principal
+quantum number $n$ of hydrogen, the component $A_z$ of the Runge--Lenz vector connects
+the states $|L,m\rangle$ and $|L-1,m\rangle$ with squared modulus
+$(n^2-L^2)(L^2-m^2)/(4L^2-1)$. Its eigenvalues are the integers $n_1-n_2$, where
+$n_1,n_2$ are Pauli's parabolic quantum numbers, and they are equally spaced by two. For
+$n=3$ and $m=0$, for example, the labels are $L=0,1,2$, the two squared links are
+$\frac83$ and $\frac43$, and the eigenvalues are $2,0,-2$.
+
+So one pair of edges contributes a matrix whose spectrum we know exactly and whose
+smallest positive eigenvalue is $1$ or $2$. The other pair contributes a multiplier
+that varies slowly along the chain. The four-valent operator is a Stark matrix whose
+links are stretched by this multiplier. How much can the stretching lower the smallest
+positive eigenvalue? By no more than the stretch at the first link.
 
 \begin{definition}[Stark matrix]\label{def:stark}
 For real $m\ge0$ and an integer $N\ge1$ put $n=m+N$. The \emph{Stark matrix}
@@ -59,13 +68,13 @@ Its smallest positive eigenvalue is $1$ if $N$ is even and $2$ if $N\ge3$ is odd
 \begin{proof}
 For integer $m$, take two spins $j\otimes j$ with $2j+1=n$, and the sector of total
 $J_z=m$. In the coupled basis $|L,m\rangle$ ($L=m,\dots,2j$) the operator
-$S_z:=J_z^{(1)}-J_z^{(2)}$ is tridiagonal; its diagonal vanishes because $S_z$ is odd
-under exchanging the two equal spins while $|L,m\rangle$ has parity $(-1)^{2j-L}$;
-and its off-diagonal elements are the standard ones,
+$S_z:=J_z^{(1)}-J_z^{(2)}$ is tridiagonal. Its diagonal vanishes, because $S_z$ is odd
+under exchanging the two equal spins while $|L,m\rangle$ has parity $(-1)^{2j-L}$.
+Its off-diagonal elements are the standard ones,
 $|\langle L,m|S_z|L-1,m\rangle|^2=(L^2-m^2)(n^2-L^2)/(4L^2-1)$~\cite{Edmonds}. In
 the product basis $|m_1,m-m_1\rangle$ the same operator is diagonal with eigenvalues
-$2m_1-m$, which are the $N=n-m$ integers $N-1,N-3,\dots$. For real $m$, fix $N$:
-the coefficients of the characteristic polynomial are polynomials in the $h_L^2$,
+$2m_1-m$, which are the $N=n-m$ integers $N-1,N-3,\dots$. For real $m$, fix $N$.
+The coefficients of the characteristic polynomial are polynomials in the $h_L^2$,
 hence rational functions of $m$ with no pole on $m\ge0$, and they agree with those
 of $\prod_k(x-(N-1-2k))$ at every integer $m\ge0$. So they agree identically.
 \end{proof}
@@ -85,13 +94,15 @@ is the Stark matrix $H(n,m_>)$ on exactly the range of the chain, and
 \end{lemma}
 
 \begin{proof}
-$\{|j_1-j_2|,|j_3-j_4|\}=\{m_>,m_<\}$, so the four factors of \eqref{eq:ak} regroup;
-sorting gives $k_{\max}=j_1+j_2=n-1$ and $k_{\min}=m_>$.
+Since $\{|j_1-j_2|,|j_3-j_4|\}=\{m_>,m_<\}$, the four factors of \eqref{eq:ak} regroup.
+Because the spins are sorted, $k_{\max}=j_1+j_2=n-1$ and $k_{\min}=m_>$.
 \end{proof}
 
-The regrouping is the point: putting the larger of the two differences into the
-Stark factor makes the Stark matrix live on exactly the range of the four-valent
-chain. With the natural grouping by pairs it would not.
+The four factors are regrouped for a reason. The chain runs over the sites
+$k=m_>,\dots,n-1$. With the larger of the two differences in the Stark factor, the
+Stark matrix $H(n,m_>)$ has exactly these labels. With the natural grouping by pairs it
+would not: when $|j_1-j_2|<|j_3-j_4|$, the Stark matrix $H(n,|j_1-j_2|)$ of the first
+pair is longer than the chain.
 
 \begin{lemma}[Site scaling]\label{lem:sitescale}
 Let $c_1,\dots,c_L>0$ be the links of a zero-diagonal Jacobi matrix $J(c)$ and
@@ -101,19 +112,21 @@ $\lambda(cg)\ge\sqrt{\min_{\mathrm{odd}}\gamma\cdot\min_{\mathrm{even}}\gamma}\;
 \end{lemma}
 
 \begin{proof}
-$\sqrt{\gamma_s\gamma_{s+1}}=g_s$, so $SJ(c)S$ has links $g_sc_s$. In the bipartite form
-$J=\bigl(\begin{smallmatrix}0&B\\B^T&0\end{smallmatrix}\bigr)$ (odd sites against
-even sites) the nonzero eigenvalues are $\pm$ the singular values of $B$, $B$ has full
-column rank, and $B(cg)=S_{\mathrm{odd}}B(c)S_{\mathrm{even}}$, so
+Since $\sqrt{\gamma_s\gamma_{s+1}}=g_s$, the matrix $SJ(c)S$ has links $g_sc_s$. Write $J$ in the bipartite form
+$J=\bigl(\begin{smallmatrix}0&B\\B^T&0\end{smallmatrix}\bigr)$, with the odd sites against the
+even sites. The nonzero eigenvalues are $\pm$ the singular values of $B$, and $B$ has full
+column rank. Also $B(cg)=S_{\mathrm{odd}}B(c)S_{\mathrm{even}}$, so
 $\smin(B(cg))\ge\smin(S_{\mathrm{odd}})\smin(B(c))\smin(S_{\mathrm{even}})$. The free
 constant $\gamma_1$ cancels in the product.
 \end{proof}
 
-Unwinding the recursion, $\min_{\rm odd}\gamma\cdot\min_{\rm even}\gamma$ is a minimum over
-alternating products of ratios $g_{s+1}/g_s$, so the lemma needs no monotonicity of
-$g$. It needs two facts about the multiplier $f$: that it is large enough at the
-first link, and that it does not dip later in a way the alternating products can
-see. Both are elementary and are proved in \cref{app:fourvalent}.
+The recursion gives $\gamma_{s+1}/\gamma_{s-1}=g_s^2/g_{s-1}^2$. So
+$\min_{\rm odd}\gamma\cdot\min_{\rm even}\gamma$ is a minimum over
+alternating products of ratios $g_{s+1}/g_s$, and the lemma needs no monotonicity of
+$g$. For the four-valent chain it needs two facts about the multiplier $f$. First, $f$
+is large enough at the first link. Second, $f$ does not dip later in a way that the
+alternating products can see. Both are elementary. The next lemma states them, and
+\cref{app:fourvalent} proves it.
 
 \begin{lemma}[The multiplier]\label{lem:multiplier}
 Write $f_s=f(m_>+s)$, $s=1,\dots,L=N-1$, where $N=n-m_>$ is the dimension.
@@ -137,10 +150,10 @@ With $\gamma_1=1$ the weights are $\gamma_{2i+1}=\omega_i:=\prod_{l\le i}f_{2l}/
 odd sites and $\gamma_{2i}=\eta_i:=\frac{f_1}{16}\prod_{l<i}f_{2l+1}/f_{2l}$ at the even
 sites. Pairing each odd step with the following even one gives
 $\log\omega_i\ge\frac12\log(f_{2i+1}/f_1)$, or $\frac12\log(f_L^2/(f_{L-1}f_1))$ at the
-last site; pairing each even step with the following odd one gives
+last site. Pairing each even step with the following odd one gives
 $\log(\eta_i/\eta_1)\ge\frac12\log(f_{2i}/f_2)$, or $\frac12\log(f_L^2/(f_{L-1}f_2))$ at
 the last site. By unimodality, (C0) and (C2), $f_t\ge f_1$ for all $t$ and $f_t\ge f_2$
-for $t\ge2$, and the end terms are at least $1$ by (C3) (for $L=2$ by (C0)). So $\min\omega\ge1$ and $\min\eta\ge f_1/16$, and $\lambda^2\ge(f_1/16)\lambda_H^2\ge\bar\mu\lambda_H^2$. For odd
+for $t\ge2$. The end terms are at least $1$ by (C3) (for $L=2$ by (C0)). So $\min\omega\ge1$ and $\min\eta\ge f_1/16$, and $\lambda^2\ge(f_1/16)\lambda_H^2\ge\bar\mu\lambda_H^2$. For odd
 $N$ this is at least $4\bar\mu$.
 
 It remains to show strictness for even $N\ge4$. Suppose $\lambda^2=\bar\mu$. Then every
@@ -157,13 +170,13 @@ This contradicts $f_L>f_2>f_1$.
 
 \begin{remark}[A cruder route, not used]
 For even dimension the inverse of the bipartite block is the lower-triangular matrix
-of \cref{blem:evenchain}, whose entries factor as $u_iv_j$ for $i\ge j$: a discrete
+of \cref{blem:evenchain}. Its entries factor as $u_iv_j$ for $i\ge j$, so it is a discrete
 Hardy operator. Muckenhoupt's weighted Hardy inequality~\cite{Muckenhoupt1972} then
 places its norm between $\mathsf A$ and $2\mathsf A$, with
 $\mathsf A=\max_k(\sum_{i\ge k}u_i^2)^{1/2}(\sum_{j\le k}v_j^2)^{1/2}$, for every chain
 with positive links. Evaluating $\mathsf A$ for the four-valent links relates the gap
-to the harmonic sum $\sum_k1/a_k$, the discrete form of the zero-volume period of the
-classical tetrahedron, which is the Bohr--Sommerfeld scaling of Bianchi and
-Haggard~\cite{BH2012}. We do not carry this out; it would give only an unspecified
-constant where the Stark factorisation gives the sharp one.
+to the harmonic sum $\sum_k1/a_k$. This sum is the discrete form of the zero-volume
+period of the classical tetrahedron, which is the Bohr--Sommerfeld scaling of Bianchi and
+Haggard~\cite{BH2012}. We do not carry this out. It would give only an unspecified
+constant, where the Stark factorisation gives the sharp one.
 \end{remark}

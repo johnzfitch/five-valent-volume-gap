@@ -5,7 +5,7 @@ hand when one of the two pairs is large, and the finitely many cases that are le
 settled by exact $LDL^T$ factorisations. This section says what each computation
 decides, in which arithmetic, and where its script is. The scripts and outputs are at
 \url{https://github.com/johnzfitch/five-valent-volume-gap} (release
-\texttt{v1.1.0}; the outputs too large for the repository are attached to release
+\texttt{v1.2.0}; the outputs too large for the repository are attached to release
 \texttt{v1.0}). The folder \texttt{code/} holds
 the code written for this paper. The folder \texttt{certificates/} holds the certificates
 on which the proofs rest, each subfolder with the checksums of its source, and
@@ -147,3 +147,26 @@ The priority statements of \cref{sec:intro} are limited accordingly: the two pap
 know only in abstract, \cite{LLLN1965} and \cite{ACC2003}, are where an earlier
 appearance of the Stark structure would be most likely, and our statements do not cover
 them.
+
+\paragraph{Later work.}
+The first version of this paper is of October 2026. In December 2026 Canli published three
+preprints on the same operator~\cite{Canli2026a,Canli2026b,Canli2026c}. Canli writes there
+that this paper came to light only after their first versions were public, and credits it
+for the results that the two have in common.
+
+The first preprint~\cite{Canli2026a} proves the gap closing of \cref{thm:closing}(ii) a
+second time, on the same spins. It factors the matrix exactly, which gives its determinant
+and its inverse in closed form. It also has a formal proof in Lean~4 that starts from the
+spin matrices. The formal proof covers the upper bound and the limit of
+\cref{thm:closing}(ii), a lower bound that is weaker than ours, and a lower bound for the
+other eigenvalues, which we do not have. The preprint also describes the vertices by their
+shape: for tangents in general position, $\sigma$ contains $\pm4$ exactly when the tangents
+do not lie in a closed half-space. That the gap closes at every such vertex is proved in
+Lean too. Our lower bound, the other values of $t$, and the results of the other sections
+are not part of the formal proof.
+
+The second preprint~\cite{Canli2026b} is about equal weights, $t=1$. It announces a gap for
+each fixed $j_1$, with a constant that depends on $j_1$. For $j_1\ge\frac52$ this goes
+beyond \cref{thm:tone}. The third~\cite{Canli2026c} is about vertices with four to seven
+edges. We have not checked the proofs in these two preprints, and nothing in this paper
+depends on them.

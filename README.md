@@ -6,7 +6,14 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 **DOI:** [10.5281/zenodo.23589733](https://doi.org/10.5281/zenodo.23589733) (all versions; resolves to the latest). Release `v1.1.0` is archived as [10.5281/zenodo.25731794](https://doi.org/10.5281/zenodo.25731794), and `v1.0.1` as [10.5281/zenodo.23589734](https://doi.org/10.5281/zenodo.23589734).
 
-This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 83 pages, release v1.1.0 of December 2026.
+This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 85 pages, release v1.2.0 of December 2026.
+
+**What changed in v1.2.0 (December 2026).**
+
+- The abstract and Sections 1 to 6 are rewritten to be easier to read, and have small worked examples. All 71 numbered statements were compared with v1.1.0: their numbers are the same, and so are their words, except for two remarks that are split into shorter sentences (Sections 3 and 4) and a full stop in Theorem 7.3.
+- Section 10.4 describes later work by Arhan Canli: [a second proof](https://github.com/arhancanli/quantavane-volume-gap) that the gap closes at t = ½, with a formal proof in Lean 4, and two further preprints, on [equal weights](https://github.com/arhancanli/quantavane-volume-gap-five-edges) and on [vertices with four to seven edges](https://github.com/arhancanli/quantavane-volume-gap-many-edges). We have not checked the proofs in the last two.
+- The abstract says more exactly which constants are new: those of the decay and of the slope.
+- The code, the certificates, the stored outputs and the Lean proofs are unchanged.
 
 **What changed in v1.1.0 (December 2026).**
 
