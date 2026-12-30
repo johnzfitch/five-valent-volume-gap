@@ -1,0 +1,7 @@
+Doubled spins; (degree, enclosing millionths) for triangular and transfer maxima
+41 43 49 (19, (439590, 439591)) (20, (424667, 424668))
+56 58 64 (27, (427209, 427210)) (28, (415604, 415605))
+72 74 80 (37, (417895, 417896)) (37, (408144, 408145))
+90 92 98 (46, (409638, 409639)) (46, (401569, 401570))
+110 112 118 (56, (402469, 402470)) (56, (395477, 395478))
+PASS. Every degree, both maps, every node; five wrong monic lifts rejected.

@@ -1,0 +1,8 @@
+Through b = 10 {'first row': 110, 'triples': 110}
+Through b = 20 {'first row': 1095, 'triples': 1095}
+Through b = 30 {'degrees': 5147, 'extensions': 200, 'first row': 3755, 'nodes': 133437, 'triples': 3955}
+Through b = 40 {'degrees': 33179, 'extensions': 1045, 'first row': 8645, 'nodes': 1070769, 'triples': 9690}
+Final {'degrees': 43979, 'extensions': 1335, 'first row': 9935, 'nodes': 1475051, 'triples': 11270}
+First maximizer (a,b,c,r) (39, 41, 49, 19)
+Largest ratio in [405/1000, 406/1000)
+PASS

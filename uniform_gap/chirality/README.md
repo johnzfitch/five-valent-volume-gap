@@ -9,7 +9,7 @@ Let the common spin s and one outer spin of the equal-weight operator T grow wit
 - **The next term (Section 7).** It is given by the scalar triple product of the three spins.
 - **An arithmetic spectrum (Appendix B).** When U is invertible, a matrix pencil belonging to T is singular exactly at an explicit list of numbers with spacing one. These numbers are values of the parameter and not volumes.
 
-**Open.** The bound for three distinct spins that agree modulo one, 20 < A < B < C < 3B, with B < A² and C − B ≥ 3. The inequality of Lemma 6.2 would settle it.
+**Left open here, proved since.** The bound for three distinct spins that agree modulo one, 20 < A < B < C < 3B, with B < A² and C − B ≥ 3. A later draft, [*The Sharp Slope on Every Fixed-Difference Ray*](../slope/slope.pdf), proves the inequality of Lemma 6.2 in this range, and so the bound for every triple.
 
 The paper uses the pencil of Section 7 of v1.2.0, and the grid and the spectrum of one pair from Sections 2 and 3 of *A Uniform Volume Gap at Equal Weights*, which is also a draft.
 

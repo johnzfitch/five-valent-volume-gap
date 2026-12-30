@@ -1,0 +1,1497 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={The Sharp Slope on Every Fixed-Difference Ray},pdfauthor={John Zachary Fitch},
+  pdfsubject={The sharp three-spin bound for all triples, and the linear lower bound for the equal-weight five-valent volume operator at finite spins},
+  pdfkeywords={loop quantum gravity, volume operator, chirality, orthogonal polynomials, interval arithmetic,
+  MSC 2020 81Q10, 47B36, 83C45}}
+
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\begin{document}
+
+\begin{center}
+\estitle{The Sharp Slope\\[2pt] on Every Fixed-Difference Ray}\\[4pt]
+\essubtitle{The three-spin bound for all triples, a region of five finite spins, and the least cost of a polynomial extension}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} The least positive modulus of three-spin chirality, over all
+positive spins and all weights, is $\sqrt{(5-3\sqrt2)/2}$. This gives
+the sharp lower bound on the limiting slope across all fixed-difference
+rays of the equal-weight volume operator. Two half-unit shifts control the
+recurrence coefficients of a modified binomial measure. Moving its
+quadratic factors one at a time then proves the weighted polynomial
+estimate left open in the companion paper. Two elementary inequalities
+are certified by interval arithmetic. We also obtain the sharp linear
+lower bound in a region allowing all five spins to grow. At fixed
+spin differences we identify the logarithmic cost of an extension
+of one total degree and prove its leading coefficient optimal.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 47B36, 83C45.
+\end{quote}
+
+\section{The slope}
+
+Work in units $\hbar=1$. On a space of total magnetic weight $M$
+in the tensor product of three positive spins, put
+\[
+ U_z=(\mathbf J_B\times\mathbf J_C+\mathbf J_B\times\mathbf J_A
+                       +\mathbf J_C\times\mathbf J_A)_z .
+\]
+The subscripts distinguish factors even for equal spins. Write
+$\nu_*=\sqrt{(5-3\sqrt2)/2}$.
+
+\begin{theorem}{The sharp bound for every triple}{main}
+Every nonzero eigenvalue modulus of $U_z$ is at least $\nu_*$.
+Equality occurs precisely at $(1/2,1,1)$ up to order, with $|M|=1/2$.
+Every other positive modulus exceeds $\sqrt{1.53}/2$.
+\end{theorem}
+
+On the invariant space of five positive spins let $J=j_1$ and write $q$ for
+any nonzero eigenvalue modulus of
+\[
+ 8T=8\,\mathbf J_1\cdot
+   (\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5).
+\]
+On a ray the outer spins are $B,C,A,J-M$, with $A,B,C,M$ fixed.
+The limit of $T/J$ in spectrum is $-U_z$ \cite[Section 7]{Fitch}.
+By \cite[Proposition 2.2]{Three} every limiting zero already occurs
+at finite $J$ once $J$ is sufficiently large. Thus on each ray
+with nonzero levels,
+\[
+ \lim_{J\to\infty}\frac{q_{\min}}J=8\min_{\nu>0}\nu
+       \ \ge\ 8\nu_*=4\sqrt{10-6\sqrt2}=4.922956\ldots ,
+\]
+where $\nu$ runs over the moduli of the limiting operator. The
+theorem specifies all rays attaining this slope.
+
+\begin{theorem}{A finite-spin region}{finite}
+For five positive spins, order the outer four as $A\le B\le C\le D$. If
+\[
+             J\ge 1000 C,\qquad D\ge100 A^2,
+\]
+then $q>8\nu_* J$. In fact $q>4.93J$ unless
+$(A,B,C)=(1/2,1,1)$ and $|J-D|=1/2$.
+\end{theorem}
+
+The factors $1000$ and $100$ are convenient margins. In particular
+all three smaller spins can grow on the scale $\sqrt J$ with small
+enough coefficients, and the middle two can grow faster. The general
+growth law in \cite[Section 11]{Fitch} and the sharp constant for the
+unrestricted finite gap are separate questions.
+
+\subsection{What has to be extended}
+
+By \cite[Theorem 1.1]{Three} the only remaining triples have
+$20<A<B<C<3B$ in one residue class modulo one and $m=C-B\ge3$.
+Set
+\[
+ w(x)=\prod_{b=B+1}^{C}(b^2-x^2),\qquad
+ z(x)=\binom{2A}{A+x},\qquad \Delta=m(B+C+1).
+\]
+The weights $w,z$ live on the unit grids of radii $B,A$,
+respectively. Use positive-leading orthonormal polynomials
+$P_i,Q_j,F_r$ for $w,z,wz$, the last on the smaller grid. Rescaling
+either weight by a positive constant, with the corresponding change
+in $wz$, has no effect on the coefficients below.
+
+\Needspace{13\baselineskip}
+\begin{theorem}{Weighted extension}{extension}
+Let $0<A<B<C$ agree modulo one, $B\ge43/2$ and $1\le m<2B$.
+For each $0\le r\le 2A$ there are real $e_0,\ldots,e_r$ with
+\begin{equation}\label{eq:target}
+ F_r(x)=\sum_{i=0}^r e_iP_i(x)Q_{r-i}(x),\qquad
+ \sum_{i=0}^r (m+i)(m+i+1)e_i^2
+                 \le\Delta^{5/4}\sqrt m .
+\end{equation}
+\end{theorem}
+
+This is exactly the test in \cite[Lemma 6.2]{Three} throughout the
+missing range, since $A\ge20.5$ forces $B\ge21.5$. That lemma gives
+$2\nu>5/4$ there. This proves \cref{thm:main} subject to
+\cref{thm:extension}. \Cref{sec:finite} will use the
+stronger range of the extension theorem. \Cref{sec:tail,sec:optimal} explain the slow decay of the observed costs
+by determining the leading minimum at fixed gaps and central degrees.
+
+The degree constraint has a geometric meaning. In the coupled-spin
+grid a product of degrees $i,j$ is a site at distances $i,j$ from
+two edges. A line $i+j=r$ stays outside the allowed triangle if its
+first site does. Distinct lines are disjoint, so extensions on
+successive degrees cost only the largest of their squared norms.
+The extra weight in \eqref{eq:target} is the horizontal Casimir.
+
+\paragraph{Plan of proof.}
+Start with counting measure in the first coordinate and the whole
+product $wz$ in the second. The desired polynomial then costs just
+one coefficient. Move each factor $1-x^2/s^2$ of the rescaled $w$
+to the first coordinate, keeping the trace on the diagonal fixed.
+There is an exact conservation law, but its weights do not cover
+the Casimir. We put a second weight on the variables used to solve
+the transfer equations. It cancels on summation and pays for the
+growth of the horizontal degree. Two inequalities on the vertical
+polynomials make this possible. We prove those first.
+
+\section{Two shifts by half a unit}\label{sec:vertical}
+
+Write $D_b(x)=\Gamma(b+1+x)\Gamma(b+1-x)$. In this section $s-A$
+is a positive integer, and $C-s$ is a nonnegative integer. On the
+unit grid of radius $A$ put
+\[
+ \nu_{A,s,C}(x)=\frac{D_C(x)}{D_A(x)D_s(x)} .
+\]
+Up to an irrelevant factor this is the binomial measure times the
+quadratics still to move after the step at $s$.
+
+For an even measure $\omega$ positive on a symmetric grid of $N$
+points, use monic polynomials $M_j$, including the node polynomial
+$M_N$. Set $M_{N+i}=x^i M_N$ for $i=1,2$. Then
+\[
+ M_{j+1}=xM_j-u_j M_{j-1},\qquad
+ u_j=\norm{M_j}^2/\norm{M_{j-1}}^2\quad(1\le j<N),
+\]
+with $u_0=u_N=u_{N+1}=0$. Write $R_j^\omega(d)=M_{j+1}(d)/M_j(d)$
+whenever defined. To the right of the grid $0<R_j(d)\le d$ for
+$0\le j\le N$, by the location of the zeros and the recurrence.
+At the right endpoint of a nontrivial grid the same holds through
+$j=N-2$, with $R_{N-1}=0$. Indeed the zeros below the node degree
+are interior, by testing against the product of the linear factors
+at which the polynomial changes sign.
+
+\begin{lemma}\label{lem:vertical}
+Put $a=A+1/2$, $N=2A+1$ and
+$p_j(s)=2R_j^{\nu_{A,s,C}}(s)-s$. Then
+\begin{equation}\label{eq:vertical}
+ \sqrt{s^2-a^2}\le p_j(s)\le s\quad (0\le j\le N),\qquad
+ p_{j+1}(s)-p_j(s)\ge-1\quad (0\le j<N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We compare the coefficient one below the leading term under two
+changes of weight. For degree zero take this coefficient to be zero.
+Let $e>d>0$ with $d$ at or to the right of the endpoint, and omit
+any zero mass after changing the weight.
+
+For $(d-x)\omega$, the monic polynomial in the coordinate $y=x+1/2$
+is
+\[
+ \frac{M_{j+1}(x)-R_j^\omega(d)M_j(x)}{x-d}.
+\]
+Its next coefficient in $y$ is $d-R_j^\omega(d)-j/2$.
+For $(d+x)(e-x)\omega$, the next coefficient in $x$ is $-q_j$, where
+\[
+ Y_j=R_j^\omega(d),\quad Z_j=R_j^\omega(e),\qquad
+ q_j=\frac{dZ_j-eY_j}{Y_j+Z_j}.
+\]
+Indeed $M_{j+2}+(d-e-q_j)M_{j+1}+bM_j$ vanishes at $-d$ and $e$
+for the same $b$, since $(e+q_j)Y_j=(d-q_j)Z_j$.
+Divide by $(x+d)(x-e)$. In both constructions orthogonality follows
+by cancelling the denominator against the weight. This includes
+the new node degree, which is $N-1$ if a mass was lost and $N$
+otherwise. In the latter case $Y_N=d$, $Z_N=e$.
+
+Put $X_j=d-Y_j$. Substitution of
+$Z_j=e-X_jY_{j-1}/Z_{j-1}$ gives the scalar recursion
+\begin{equation}\label{eq:map}
+ q_0=0,\qquad q_j=f_{d,e}(q_{j-1},X_j),\qquad
+ f_{d,e}(q,X)=\frac{(e-d+q)X}{e+q-X}.
+\end{equation}
+On $q\ge0$, $0\le X\le d$ its partial derivatives are nonnegative,
+and their sum has a useful form,
+\[
+ f_q=\frac{X(d-X)}{(e+q-X)^2},\quad
+ f_X=\frac{(e-d+q)(e+q)}{(e+q-X)^2},\quad
+ f_q+f_X=1+\frac{2X-d}{e+q-X}.
+\]
+
+\paragraph{Return to the same grid.}
+Set $c=C+1/2$ and let
+$\rho=D_{C-1/2}/(D_a D_{s-1/2})$ on the grid of radius $a$.
+Cancellation of factorials gives
+\begin{align*}
+ (s-x)\nu_{A,s,C}(x)&=(a+y)(c-y)\rho(y),
+            & y&=x+1/2,\\
+ (a-y)\rho(y)&=(s+z)(C-z)\nu_{A,s,C-1}(z),
+            & z&=y+1/2 .
+\end{align*}
+The first line omits $y=-a$, the second $y=a$. When $C=s$, read
+the second right side after cancellation as $1/D_A(z)$.
+It is then even. This observation starts induction on $C-s$.
+
+Write $g_j$ for the scalar $q_j$ on the first right side and $h_j$
+for that on the second, taking $h_j=0$ when $C=s$. Comparing next
+coefficients through degree $N$ gives, with $g_0=h_0=0$,
+\begin{equation}\label{eq:feedback}
+ \begin{aligned}
+ p_j(s)&=s-j+2g_j, & X_j&=a-R_j^\rho(a)=j/2-h_j,\\
+ g_j&=f_{a,c}(g_{j-1},X_j), &
+ h_j&=f_{s,C}(h_{j-1},T_j),\qquad T_j=(s-p'_j)/2 .
+ \end{aligned}
+\end{equation}
+The recursions start at one. Only for $C>s$ do we use the recursion
+for $h_j$, with $p'_j$ from the preceding value $C-1$.
+In particular $g_N=a$, $h_N=0$.
+
+\paragraph{Increments.}
+By induction $0\le T_j\le s/2$ and $T_j-T_{j-1}\le1/2$. Thus
+$h_j-h_{j-1}\le1/2$ by induction on $j$. Indeed along the segment
+between successive arguments of $f_{s,C}$, both displacements are
+at most $1/2$ and the partial derivatives sum to at most one.
+Start with $h_{-1}=T_0=0$.
+For $C=s$ the same conclusion holds directly. Hence $X_j$ is
+nondecreasing and so is $g_j$, by \eqref{eq:map}.
+This proves the increment bound in \eqref{eq:vertical}.
+
+\paragraph{The lower barrier.}
+Put
+\[
+ V=\frac{s-\sqrt{s^2-a^2}}2,\qquad
+ W=\frac{C-\sqrt{C^2-a^2}}2 .
+\]
+Then $W\le V$ and $V(s-V)=W(C-W)=a^2/4$.
+We have $h_j\le V-W$. For $C>s$ use $T_j\le V$ and
+$f_{s,C}(V-W,V)=V-W$. For $C=s$ both sides are zero.
+
+We claim $g_j\ge t=j/2-V$. This holds for $t\le0$.
+Otherwise $X_j\ge t+W$ and by induction $g_{j-1}\ge t-1/2$.
+The two derivatives of $f_{a,c}$ stay nonnegative down to
+$q=t-1/2$ since $c-a+q\ge C-a+t>0$. Hence
+\[
+ g_j\ge f_{a,c}(t-1/2,t+W)
+ =\frac{(C-a+t)(t+W)}{C-W}
+ =t+\frac{(t+W-a/2)^2}{C-W}.
+\]
+The first identity in \eqref{eq:feedback} gives the desired lower
+bound. The upper bound follows from $R_j(s)\le\nobreak s$.
+\end{proof}
+
+\section{The transfer and its energy}\label{sec:transfer}
+
+Let $\sigma_s(x)=1-x^2/s^2$ and $s=B+k$, $1\le k\le m$.
+Use the measures
+\[
+ \mu_s=\prod_{b=B+1}^{s}\sigma_b,\qquad
+ \nu_s=\frac{1}{D_A}\prod_{b=s+1}^C\sigma_b
+\]
+on the larger and smaller grids, respectively. Their product on
+the diagonal is fixed. The starting measure $\mu_B$ is counting
+measure. We give the whole argument, which also fixes the
+normalisation.
+
+\subsection{One quadratic factor}
+
+The change is from $\mu\otimes(\sigma_s\nu)$ to
+$(\sigma_s\mu)\otimes\nu$ with $\mu=\mu_{s-1}$, $\nu=\nu_s$.
+Write $P_i,Q_j$ for the orthonormal polynomials before multiplication
+by $\sigma_s$ in the individual measures $\mu,\nu$ and put tildes on
+the systems after multiplication. Let
+$a_i=R_i^\mu(s)/s$, $b_j=R_j^\nu(s)/s$. Then
+\begin{equation}\label{eq:pair}
+ \begin{aligned}
+ \sqrt{a_{i+1}}\,\widetilde P_i
+       -(x/s)\sqrt{1-a_i}\,\widetilde P_{i-1}
+     &=\sqrt{a_i}\,P_i,\\
+ (x/s)\sqrt{a_{i+1}}\,\widetilde P_i
+       -\sqrt{1-a_i}\,\widetilde P_{i-1}
+     &=\sqrt{1-a_{i+1}}\,P_{i+1},
+ \end{aligned}
+\end{equation}
+and likewise for $Q$. Terms at negative indices vanish.
+In monic notation one has
+\[
+ \sigma_s\widetilde M_i=a_i a_{i+1} M_i-M_{i+2}/s^2
+                        =a_iM_i-xM_{i+1}/s^2,\qquad
+ \widetilde h_i=a_i a_{i+1}h_i ,
+\]
+where $h_i$ is the monic squared norm. The first expression on the
+right vanishes at $\pm s$, and the quotient is monic and orthogonal
+for the modified weight. Pairing with $M_i$ gives the norm.
+Using $u_i=s^2(1-a_i)a_{i-1}$ and the monic recurrence gives the
+second expression and \eqref{eq:pair}. At the last grid degree
+interpret $\sqrt{1-a_{i+1}}P_{i+1}$ as
+$M_{i+1}/(s\sqrt{a_i h_i})$, which vanishes on the grid.
+
+For $0\le i\le r+1$ put
+\[
+ D_i=\sqrt{a_i b_{r+1-i}},\quad
+ E_i=\sqrt{(1-a_i)(1-b_{r+1-i})},\qquad V_i=D_i^2-E_i^2 .
+\]
+Given old coefficients $o_i$, solve successively for $z_i$ and read
+off the new coefficients $n_i$ by
+\begin{equation}\label{eq:step}
+ o_i=D_i z_i-E_i z_{i-1},\qquad n_{i-1}=D_i z_{i-1}-E_i z_i ,
+ \qquad z_{-1}=z_{r+1}=o_{r+1}=n_{-1}=0 .
+\end{equation}
+The endpoints agree since $E_0=E_{r+1}=0$, and each $D_i>0$.
+The diagonal polynomial is unchanged,
+\[
+ \sum_{i=0}^r o_i P_i\widetilde Q_{r-i}
+       =\sum_{i=0}^r n_i\widetilde P_i Q_{r-i}.
+\]
+Indeed for $j=r-i$ the coefficient of $z_i$ on the left is
+$D_i P_i\widetilde Q_j-E_{i+1}P_{i+1}\widetilde Q_{j-1}$.
+Using \eqref{eq:pair} on the two $P$ terms gives the coefficients
+of $\widetilde P_i,\widetilde P_{i-1}$. The same identities for
+$Q$ give $D_{i+1}\widetilde P_i Q_j-E_i\widetilde P_{i-1} Q_{j+1}$
+as required.
+
+\subsection{Two comparisons}
+
+Set $t=k+i$ for a local equation. Write
+\begin{equation}\label{eq:args}
+ A_i=2a_i-1=1-\frac{i(2B+1-i)}{s(2t-1)},\qquad
+ Z_i=2b_{r+1-i}-1=\frac{p_{r+1-i}(s)}s,\qquad V_i=(A_i+Z_i)/2.
+\end{equation}
+For the formula for $A_i$, substitute the displayed $a_i$ into
+$s^2(1-a_i)a_{i-1}$. It gives
+\[
+ \frac{i(i+2k-2)(2B+1-i)(2s-1+i)}
+          {4(4(i+k-1)^2-1)}\quad(i\ge1),
+\]
+the monic link for the pair $(B,s-1)$ read from its lower
+endpoint \cite[Section 3]{Uniform}. This determines $a_i$ from
+$a_0=1$. The numerator of $s(2t-1)A_i$ is
+$t(t-1)+(2k-1)s-k(k-1)>0$. Thus $V_i>0$. \Cref{lem:vertical}
+gives
+\begin{equation}\label{eq:slope}
+ Z_i\ge\sqrt{1-(B-1/2)^2/s^2},\qquad Z_i-Z_{i-1}\le1/s ,
+\end{equation}
+where the second inequality starts at $i=1$.
+
+For $k\ge2$ let $V^{\mathrm{old}}$ denote the preceding step's array.
+For $0\le i\le r$ we have
+\begin{equation}\label{eq:metric}
+ V^{\mathrm{old}}_{i+1}\le \frac{s}{s-1}(V_i-\beta_t),\qquad
+ \beta_t=\frac{1-1/(2s)}{2t-1}.
+\end{equation}
+Indeed, $sA_i-(s-1)A^{\mathrm{old}}_{i+1}=(2s-1)/(2t-1)$.
+For the second coordinate abbreviate $p_j=p_j(s)$,
+$p'_j=p_j(s-1)$. We need $p_{j+1}\ge p'_j$ for $j=r-i$.
+The norm formula following \eqref{eq:pair} evaluates the monic link
+of $\sigma_s\nu_s$ in two ways,
+\[
+ (s-p_j)(s+p_{j+1})=(s-1-p'_j)(s-1+p'_{j-1})\quad(j\ge1).
+\]
+Set $h_j=1+p_{j+1}-p_j\ge0$, $d_j=p_{j+1}-p'_j$.
+Then $d_0=h_0$ and for $j\ge1$ the identity rearranges to
+\[
+ d_j=h_j+\frac{s-p_j}{s-1+p'_{j-1}}(h_j+d_{j-1})\ge0 .
+\]
+
+\subsection{The energy to propagate}
+
+Subtracting squares in \eqref{eq:step} gives
+\[
+ \frac{|o_i|^2-|n_{i-1}|^2}{V_i}=|z_i|^2-|z_{i-1}|^2 .
+\]
+The sum is zero. The first summand of the weight below retains this
+inverse factor, while the second pays for horizontal degree. Put
+$c_0=3/20$ and define
+\begin{equation}\label{eq:energy}
+ \begin{aligned}
+ W_k(t,v)&=\sqrt{\frac{B+1}s}\left(
+   \frac{c_0\sqrt{t/k}}v+\frac{t(t-1)}{k^{7/4}s^{1/4}}\right),\\
+ \mathcal{E}_k&=\sum_{i=0}^r W_k(k+i+1,V_{i+1})|n_i|^2 .
+ \end{aligned}
+\end{equation}
+The output at index $i-1$ has argument $t=k+i$. This is also the
+argument of the old weight for input $i$.
+
+Start the first transfer with $o_0=\sqrt{2B+1}$ and the other
+coefficients zero. This represents the unit degree-$r$ polynomial
+for the diagonal measure, since the first orthonormal constant is
+$1/\sqrt{2B+1}$. We prove
+\begin{equation}\label{eq:propagation}
+ \mathcal{E}_1\le 4(B+1)\frac{579}{1000},\qquad
+ \mathcal{E}_k\le\mathcal{E}_{k-1}\quad (2\le k\le m).
+\end{equation}
+To see why these suffice, keep only the second summand of $W_m$.
+The final coefficients $e_i=n_i$ then satisfy
+\[
+ \frac{\sum_i(m+i)(m+i+1)e_i^2}{\Delta^{5/4}\sqrt m}
+ \le 4\frac{579}{1000}\frac{b^{3/4}}{(1+b)^{5/4}}<.999,
+ \qquad b=\frac{C}{B+1}.
+\]
+The maximum is at $b=3/2$ and the fourth power of the last fraction
+there is $108/3125$. This will prove \cref{thm:extension}.
+
+\section{The first transfer}\label{sec:first}
+
+Here $s=B+1$. Put $h=1/s$, $\tau=h^{1/4}$,
+$d=\sqrt{3h-9h^2/4}$, $\rho=(1-d)/(1+d)$ and
+\[
+ A_i=\frac{1+i(i+1)h}{2i+1},\qquad
+ f_i(y)=c_0\sqrt{i+1}+\frac{\tau}2 i(i+1)(A_i+y).
+\]
+Divide the initial coefficient by $\sqrt{2B+1}$ for this calculation.
+Then $z_0=1/D_0$ and, for $i\ge1$, $z_i=(E_i/D_i)z_{i-1}$.
+Define $P_i^*$ by
+\[
+ P_0^*=1,\qquad
+ \frac{P_i^*}{i+1}=\prod_{j=1}^i(E_j/D_j)^2,\qquad
+ P_i^*=P_{i-1}^* R_i\frac{1-Z_i}{1+Z_i},\quad
+ R_i=\frac{2-(i+1)h}{2+ih}.
+\]
+The last identity follows from
+$(1-A_i)/(1+A_i)=iR_i/(i+1)$. In particular $P_{r+1}^*=0$.
+Since $|n_{i-1}|^2=V_i(|z_{i-1}|^2-|z_i|^2)$ for this input,
+\begin{equation}\label{eq:initial}
+ \frac{D_0^2\mathcal{E}_1}{2B+1}
+ = f_1(Z_1)+\sum_{i=1}^r\frac{P_i^*}{i+1}
+                         \big(f_{i+1}(Z_{i+1})-f_i(Z_i)\big).
+\end{equation}
+Here and below $\mathcal E_1$ refers to the original input.
+
+\paragraph{Why the smallest vertical ratio suffices.}
+Put $b_i=((i+2)A_{i+1}-i A_i)+(i+2)h$, so
+\[
+ b_i=\frac{2(i+1)}{(2i+1)(2i+3)}
+  +(i+1)h\left(\frac32-\frac{1}{2(2i+1)(2i+3)}\right)+(i+2)h .
+\]
+By \eqref{eq:slope}, the increment divided by $i+1$ in
+\eqref{eq:initial} is at most
+\[
+ L_i+\tau Z_i,\qquad
+ L_i=\frac{c_0}{(i+1)(\sqrt{i+2}+\sqrt{i+1})}+\frac{\tau}2 b_i .
+\]
+The term in $Z_i$ is the only one not immediately controlled by
+replacing the ratios by their lower bounds. The recursion gives
+\[
+ 2Z_i P_i^*=(1-Z_i)(R_iP_{i-1}^*-P_i^*)
+           \le(1-d)(R_iP_{i-1}^*-P_i^*).
+\]
+Add the nonnegative term at $r+1$ before summing this inequality.
+The coefficient left at $P_i^*$ for $1\le i\le r$ is then
+$L_i-\tau(1-d)(1-R_{i+1})/2>0$, since
+$1-R_{i+1}\le (2i+3)h/2$.
+
+Set $N=2s-1$ and $\bar P_0=1$, $\bar P_i=\rho R_i\bar P_{i-1}$
+for $1\le i\le N$. These numbers dominate $P_i^*$, and
+$\bar P_N=0$. Thus we may extend the sum with the positive
+coefficients through $N-1$ and undo the summation using equality
+for constant $Z_i=d$. With $Z_1\le Z_0+h$ this gives
+\begin{equation}\label{eq:univariate}
+ \frac{D_0^2\mathcal{E}_1}{2B+1}
+ \le \tau(Z_0-d)+U,\quad
+ U=f_1(d+h)+\sum_{i=1}^{N-1}\bar P_i(L_i+\tau d).
+\end{equation}
+
+\paragraph{A short uniform bound for the sum.}
+Keep the first eight terms. For $i=8+j$, $j\ge1$, use
+$\bar P_i\le\bar P_8\rho^j$ and
+$b_i\le1/(2i+1)+(3i+4)h$.
+The sum of $1/(2(i+1)^{3/2})$ for $i>8$ is at most $1/3$ by
+integration. Cauchy--Schwarz gives
+\[
+ \sum_{j\ge1}\frac{\rho^j}{2(8+j)+1}
+ \le \frac{\rho}{2\sqrt{8(1-\rho^2)}}=\frac{1-d}{4\sqrt{8d}} .
+\]
+Summing the other two geometric series, with
+$Q=\sqrt{3-9h/4}$ so $d=\tau^2 Q$, yields
+\[
+ \begin{aligned}
+ U&\le f_1(d+h)+\sum_{i=1}^8\bar P_i(L_i+\tau d)+\bar P_8\,T_8
+       =:U_8,\\
+ T_8&=\frac{c_0}{3}+\frac{1-d}{8\sqrt{8Q}}
+       +\frac{\tau}{2}(1-d)
+        \left(1+\frac{56d+3(1+d)}{4Q^2}\right).
+ \end{aligned}
+\]
+The first interval check in \cref{sec:check} gives
+$(1-h/2)U_8/(1+d)<579/1000$ for $0\le\tau\le59/128$,
+which includes $s\ge45/2$. Since $D_0^2=(1+Z_0)/2$ and
+$(1-h/2)\tau<579/1000$, \eqref{eq:univariate} proves the
+first assertion of \eqref{eq:propagation}.
+
+\section{A weight on the auxiliary variables}\label{sec:local}
+
+Take $2\le k\le m$. Suppress the common factor
+$\sqrt{(B+1)/s}$ in \eqref{eq:energy}. In equation $i$ put
+\[
+ \begin{aligned}
+ t&=k+i,\qquad V=V_i,\qquad X=c_0\sqrt{t/k},\qquad
+ Y=\frac{t(t-1)}{k^{7/4}s^{1/4}},\\
+ l&=(1-1/k)^{-1/2}(1-1/s)^{1/2},\qquad
+ q=(1-1/k)^{-7/4}(1-1/s)^{-3/4}.
+ \end{aligned}
+\]
+The letter $q$ is local to this calculation. The weight on $n_{i-1}$
+is $a/V$, and that on $o_i$ is at least $b/V$, where
+\[
+ a=X+YV,\qquad b=\frac{lX}{1-\beta_t/V}+qYV .
+\]
+This follows from \eqref{eq:metric}. Use these expressions also at
+the two absent entries. Indeed $V>\beta_t$ throughout, since
+$(2k-1)s-k(k-1)\ge 2s$ in the formula for $A_i$.
+
+Here is the auxiliary weight. Its first term avoids any dependence
+on the vertical polynomial. Its second interpolates between the
+old and new factors with coefficient $(1+V)/2$.
+\begin{equation}\label{eq:aux}
+ H_i=\frac{lX}{1-\beta_t}
+          +YV\left(1+\frac{q-1}{2}(1+V)\right).
+\end{equation}
+Put
+\[
+ T=H_i-a>0,\qquad
+ U=\frac{lX\beta_t}{(V-\beta_t)(1-\beta_t)}+\frac{q-1}{2}YV>0.
+\]
+Then $b-H_i=(1-V)U$. We seek a local inequality
+\begin{equation}\label{eq:local}
+ \frac bV |o_i|^2+H_{i-1}|z_{i-1}|^2
+ \ \ge\ \frac aV |n_{i-1}|^2+H_i|z_i|^2 .
+\end{equation}
+At $i=0$ omit the term with $H_{-1}$. This inequality holds there
+since $E_0=0$ and $b\ge H_0$. Summing it will prove the second
+part of \eqref{eq:propagation}, because both exterior $z$'s vanish.
+
+For $1\le i\le r+1$, $V<1$ since $i<2B+1$. Write
+$\delta=H_i-H_{i-1}$. The difference in \eqref{eq:local} is
+\[
+ \frac{b-a}{V}|D_i z_i-E_i z_{i-1}|^2
+                  -T|z_i|^2+(T-\delta)|z_{i-1}|^2 .
+\]
+The diagonal entry on $z_i$ is $J_*=(1-V)U+(b-a)E_i^2/V>0$.
+The determinant is $T(1-V)U-J_*\delta$. In particular any
+upper bound for $\delta$ can replace it. Since
+$4E_i^2=(1-V)^2-(A_i-V)^2$, the precise inequality we need is
+\begin{equation}\label{eq:det}
+ 4VTU\ge\delta\left[
+ (1+V)^2 U+(1-V)T-\frac{(A_i-V)^2}{1-V}(b-a)\right].
+\end{equation}
+The last term will matter in a small part of the proof.
+
+\subsection{Scaling out the small parameters}
+
+Set
+\[
+ \begin{gathered}
+ u=t-1,\quad n=1/k,\quad x=k/u,\quad z=\sqrt{u/\sqrt{ks}},
+ \quad w=x^2z^4=k/s,\\
+ \alpha=nx=1/u,\quad h=1+\alpha,\quad
+ d=\frac{1-nw/2}{2+\alpha},\qquad d_-=\frac{1-nw/2}{2-\alpha}.
+ \end{gathered}
+\]
+In this subsection $n,z$ without indices are scalars. We have
+$0<n\le1/2$, $0<x\le1$, $3w<2$, $(2+43n)w\le2$, and
+$\beta_t=\alpha d$, $\beta_u=\alpha d_-$.
+Write $V=xv$. By \eqref{eq:args} and \eqref{eq:slope},
+\begin{align}
+ \frac{A_i}{x}&=\frac{z^4 h+2-n-w(1-n)}{2+\alpha},\qquad
+ v\ge v_0=\frac12\left(\frac{A_i}x+
+        z^2\sqrt{2+n-(1+n/2)^2 w}\right),\label{eq:v0}\\
+ V_i-V_{i-1}&\le n x^2 g,\qquad
+ g=\frac{(3-\alpha^2/2)z^4-2+n+w(1-n)}{4-\alpha^2}.\label{eq:g}
+\end{align}
+Indeed the difference of the horizontal contributions in $V$ is
+$(u^2-(2k-1)s+k(k-1))/(s(4u^2-1))$ and the vertical contribution
+increases by at most $1/(2s)$. We may therefore use
+$V_-=V-\alpha xg=(A_{i-1}+Z_i-1/s)/2$ in place of $V_{i-1}$
+to bound $\delta$ from above. It is positive by \eqref{eq:slope}
+and $s\ge23.5$.
+
+Introduce the following scalars, all independent of $v$,
+\[
+ \begin{aligned}
+ L&=(l-1)/n,& Q&=(q-1)/n,& J_0&=\frac{ld}{1-\alpha d},&
+ F&=L+xJ_0,\\
+ C_0&=\frac{z}{c_0\sqrt h},& K&=Qh,& W&=C_0 K ,
+ \end{aligned}
+\]
+\[
+ G=\frac{l}{(1-\alpha d)\sqrt h}
+       \left(\frac1{1+\sqrt h}-\frac{d_--d}{1-\alpha d_-}\right).
+\]
+In particular $0<G<1$, since $d_--d\le4/15$,
+$1-\alpha d_-\ge2/3$, $1/(1+\sqrt h)>2/5$,
+$l\le\sqrt2$ and $\alpha d\le1/4$.
+Define
+\[
+ \begin{aligned}
+ P(v)&=v[Q(v-n)-2]-(1-\alpha)g
+             \left(1+\frac{nQ}{2}(1+2xv-\alpha xg)\right),\\
+ R(v)&=C_0P(v)-G,\qquad
+ \delta_0(v)=Wv^2-R(v).
+ \end{aligned}
+\]
+Then
+\begin{equation}\label{eq:scaled}
+ \frac{T}{nX}=F+(1+V)\frac{Wv}{2},\quad
+ \frac{U}{nX}=\frac{J_0}{v-nd}+\frac{Wv}{2},\quad
+ \frac{\delta}{nxX}\le\delta_0(v).
+\end{equation}
+For the last bound, $Y/X=C_0 h/x$ and the preceding $X,Y$ are
+$X/\sqrt h,Y(1-\alpha)/h$. The first difference in \eqref{eq:aux},
+divided by $nxX$, is $G$. The second, using $V_-$, becomes
+\[
+ C_0\left[2v+nQv(1+V)+(1-\alpha)g
+                \left(1+\frac{nQ}{2}(1+V+V_-)\right)\right]
+       =Wv^2-C_0P(v).
+\]
+
+\subsection{A polynomial and one square}
+
+Use the following polynomials in $v$, with $V=xv$,
+\[
+ \begin{aligned}
+ D(v)&=(1+V)^2 J_0+(1-V)(v-nd)F+W(1+V)v(v-nd),\\
+ I(v)&=(v-nd)F+(1-V)J_0,\qquad S(v)=v^2(1+V),\\
+ N(v)&=R(v)D(v)+4vFJ_0+WS(v)I(v),\\
+ M(v)&=\delta_0(v)\,[I(v)+Wv(v-nd)] .
+ \end{aligned}
+\]
+Substitute \eqref{eq:scaled} in \eqref{eq:det}, replacing $\delta$
+by its upper bound. After division by $x(nX)^2$ and multiplication
+by $v-nd>0$, it suffices to prove
+\begin{equation}\label{eq:last}
+ N(v)+\frac{(A_i-V)^2}{1-V}M(v)\ge0 .
+\end{equation}
+Indeed $D$ is $(v-nd)$ times the first two terms in the bracket
+of \eqref{eq:det} divided by $nX$. The terms in $W^2$ from the
+product on the left cancel those from $Wv^2D$.
+We need only consider $\delta_0(v)>0$, since otherwise the original
+determinant is positive. Thus $M(v)>0$.
+
+For $z\ge5/2$ we have $v\ge z^4/4\ge9$,
+$0\le g\le 4z^4/5$ and $0<V_-\le V\le1$. Also $Q\ge7/4$
+by convexity. Hence
+\[
+ P(v)/Q\ge v(v-1/2-8/7)-(4/7+3/4)\,16v/5>v .
+\]
+It follows that $R(v)>0$, which proves \eqref{eq:last} in this case.
+
+For $0<z\le5/2$ write $N_j$ for the coefficients of $N(v)$
+in increasing powers of $v-v_0$. \Cref{sec:check} verifies
+$N_1,\ldots,N_5\ge0$ and either $N_0>0$ or all four inequalities
+\begin{equation}\label{eq:correction}
+ \begin{aligned}
+ \delta_0(v_0)&>0,\qquad M_0=M(v_0)>0,\\
+ N_0+M_0(20A_i-19xv_0-1)/100&>0,\qquad N_1>19xM_0/100 .
+ \end{aligned}
+\end{equation}
+In the second case $M(v)\ge M_0$. Indeed $I$ has slope $L>0$,
+$v_0>nd$ by the same estimate that gave $V>\beta_t$, and
+\[
+ \delta_0'(v)=C_0[2+nQ+2\alpha Qv+(1-\alpha)g\alpha Q]>0
+\]
+since $g\ge-1$ and $\alpha\le n$. First replace $M(v)$ by $M_0$
+in \eqref{eq:last}, using the nonnegative square quotient. With this
+multiplier fixed, use
+\[
+ \frac{(A_i-V)^2}{1-V}
+      \ge \frac{20A_i-19V-1}{100}
+\]
+by completing the square at $(1-V)/10$. The two coefficients of
+this affine lower bound are precisely those used in
+\eqref{eq:correction}. This proves \eqref{eq:last}, hence
+\eqref{eq:local} and the second part of \eqref{eq:propagation}.
+
+\section{The two interval checks}\label{sec:check}
+
+The program \texttt{certificate.py} uses Arb real balls via
+\texttt{python-flint}. No search over physical spins or degree
+cutoffs occurs in this certificate. Here are the precise tests and
+the finite subdivision rules, so either test can be implemented
+independently.
+
+\paragraph{First step.}
+Evaluate $(1-h/2)U_8/(1+d)$ from \cref{sec:first} with
+$h=\tau^4$, $Q=\sqrt{3-9h/4}$, $d=\tau^2Q$ on $[0,59/128]$.
+Accept a closed interval only if the upper bound is less than
+$579/1000$. Otherwise bisect. There are 35 accepted intervals.
+
+\paragraph{Later steps.}
+Use the formulas of \cref{sec:local}, starting with $v_0$
+in \eqref{eq:v0}. For stable evaluation including $n=0$ put
+$b=(1-n)^{1/4}$ and $e=(1-nw)^{1/4}$. Use
+\[
+ L=\frac{1-w}{(1-n)(1+l)},\quad
+ Q=e^{-3}\left(\frac{w(1+e+e^2)}{(1+e)(1+e^2)}
+        +\frac{1+b+\cdots+b^6}{(1+b)(1+b^2)b^7}\right)
+\]
+by factoring $1-e^3$ and $1-b^7$. Write $D_j,S_j$ for the
+coefficients of $D,S$ at $v_0$, and $I_0=I(v_0)$. Put
+$p=P(v_0)$, $p'=P'(v_0)$, $r_0=C_0p-G$,
+$H=x(2v_0-nd)+1+xv_0$. Then $D_2=-xL+WH$, $D_3=Wx$.
+Multiplication gives
+\begin{align*}
+ N_0&=r_0D_0+4v_0FJ_0+WS_0I_0,\\
+ N_1&=r_0D_1+C_0p'D_0+4FJ_0+W(S_1 I_0+S_0L),\\
+ N_2&=r_0D_2+C_0p'D_1+C_0QD_0+W(S_2 I_0+S_1L)\\
+    &=GxL+C_0[pD_2-GKH+p'D_1+QD_0+K(S_2 I_0+S_1L)],\\
+ N_3&=C_0[r_0Kx+p'D_2+QD_1+K(xI_0+S_2L)],\\
+ N_4&=C_0^2 K[p'x+QH]+C_0(K-Q)xL,\qquad N_5=C_0 Q W x.
+\end{align*}
+Check $N_1>0$ and either $N_0>0$ or \eqref{eq:correction}.
+For $N_2$ check positivity of either the coefficient itself or
+the square bracket. For $N_3,N_4$ check the square brackets.
+Since $K\ge Q$, these tests suffice. The last coefficient needs
+no check.
+
+Start with $x\in[0,1]$, $z\in[0,5/2]$ and either $n=1/j$ for
+$j=2,\ldots,63$ or $n\in[0,1/64]$. Each fixed reciprocal is enclosed
+as a ball. Discard a box only if $3w>2$ or $(2+43n)w>2$
+throughout. Accept it only when all tests hold throughout.
+Otherwise bisect the longest nonfixed side after scaling the
+$n,x,z$ lengths by $2,1/2,2$ respectively, with ties in this order.
+Retain both closed children. The recorded run used 80 bits of
+precision. It accepted $405\,443$ boxes and excluded $10\,303$,
+with maximum depth 24. The end of the file
+\texttt{certificate.txt} gives the totals. Thus the tests include
+arbitrarily large $k$, and \eqref{eq:propagation} completes the
+proofs of \cref{thm:extension,thm:main}.
+
+The alternative program \texttt{integers.py} uses the same tests
+with integer endpoints in units of $2^{-72}$. It rounds outwards
+by integer division and integer square root. It accepts 33 initial
+intervals and $371\,488$ later boxes, excluding $3\,408$.
+
+\section{Two long legs at finite spin}\label{sec:finite}
+
+We prove \cref{thm:finite}. Here $A\le B\le C\le D$ are
+the sorted outer spins. Put $M=J-D$. We may assume the invariant
+space is nonzero, so $|M|\le A+B+C$, and
+$D\ge J-3C\ge997C$. The proof keeps the finite vertical chain.
+Only its two endpoint measures have to be close to their limits,
+and only when its smaller spin is $A$.
+
+\subsection{Separating the diagonal factors}
+
+Pair two of the first three spins, denoted locally by $b\le c$,
+with integral difference $m=c-b$. Call the third $a$ and pair
+it with $D$. Put $\ell=m,\ldots,b+c$ and $k=J+g=D-a,\ldots,D+a$.
+By \cite[Section 2]{Uniform} and the stable triangle of
+\cite[Section 2]{Three}, the grid is $|g|\le\ell$.
+The source $S$ consists of the sites with $\ell+g$ odd, and the
+target $P$ of the other sites. The rectangular sum $Z$ is the sum
+of the pair chains $(b,c)$ and $(a,D)$. No source output is lost.
+
+Use the limiting diagonal factor
+\[
+ L_{\ell g}^2=2\gamma((\ell+g)/2)\gamma((\ell-g)/2),\qquad
+ \gamma(t)=\Gamma(t+1)/\Gamma(t+1/2),
+\]
+and let $\lambda$ denote a positive singular value of
+$L_P Z_{PS} L_S$. This operator still uses the finite chain.
+For the singular values $q/(4J)$ of the physical block the
+squared diagonal factor is instead $L_{\ell g}^2$ times
+\[
+ \frac{\gamma(J+(\ell+g+1)/2)\gamma(J-(\ell-g)/2)}J
+ \ge 1-\frac{2C}{J}\ge .998 ,
+\]
+by $\gamma(t)^2\ge t+1/4$ and $\ell\le2C$. The min--max principle
+on multiplying on both sides by invertible diagonal matrices
+therefore gives $q/(4J)\ge .998\lambda$ in singular-value order.
+It suffices to get $\lambda^2>1.53$ outside the exceptional data.
+
+\paragraph{Mixed residues and repetitions.}
+For mixed residues pair the two spins with integral difference.
+If $m\ge1$ the odd spectrum of $Z$ and the minimum weights give
+$\lambda^2\ge2$ just as in \cite[Section 2]{Three}.
+For any repetition pair the two equal spins. The proof of
+\cite[Proposition 3.2]{Three} for $2b+1\ge4$ uses only the flat
+first row, the two node grids and the limiting diagonal factors.
+All are unchanged. For $2b+1=2,3$ the same calculation uses the two
+vertical links at $g=0,1$. We give the details of the comparison.
+
+At an internal link indexed by its higher $g$, the finite squared
+link is the limiting one $(a+1-M-g)(a+M+g)$ times
+\[
+ \frac{(k+D+1/2)^2-(a+1/2)^2}{4k^2-1},\qquad k=J+g .
+\]
+This ratio exceeds $.99$, since $|k-D|\le C$, $a+1/2\le2C$ and
+$D\ge997C$. Set absent links to zero. For $|M|\le a$ their squared
+sum $H$ is at least $.99\cdot 2(a(a+1)-M^2)\ge1.98a$.
+For $2b+1=2$ the only possible column has squared norm $1+2H$.
+For $2b+1=3$, the squared costs in the calculation cited above
+are bounded below by four and by the smaller eigenvalue of
+\[
+ \begin{pmatrix}8+2H&6\sqrt{2H}\\6\sqrt{2H}&4+6H\end{pmatrix}
+\]
+on the respective orthogonal parts. For $a\ge1$, subtracting
+$1.53 I$ leaves a positive determinant increasing for $H\ge1.98$,
+with positive diagonal entries. For $|M|>a$ there are no sources
+in the first case, and in the second the possible columns have
+distinct horizontal outputs of size two. The remaining possibility
+is $b=c=1$, $a=1/2$, $|M|=1/2$.
+
+\paragraph{The exceptional grid.}
+Here the second chain has a single link of size one. For $M=-1/2$
+we have $g=0,1$ and $\ell\le2$. The extra factor on the squared
+diagonal is strictly above one, since
+\[
+ (J+(\ell+g)/2+3/4)(J-(\ell-g)/2+1/4)>J^2.
+\]
+Hence $q>8\nu_*J$ by \cref{thm:main}. For $M=1/2$,
+\cite[Section 7]{Fitch} gives
+\[
+ (q_{\min}/8)^2=\tfrac52 J^2+\tfrac32 J-\tfrac94
+       -\tfrac14(3J+4)\sqrt{8J^2-12J+5}.
+\]
+The square root is at most $2\sqrt2 J-2$ for $J\ge1000$.
+The resulting lower bound exceeds $\nu_*^2J^2$ by
+$(3-2\sqrt2)J-1/4>0$.
+
+\subsection{A large third spin}
+
+It remains to consider $A<B<C$ congruent modulo one.
+If $C\ge3B$, pair $(A,B)$ first. In the kernel of the full
+rectangular sum the two node labels have opposite values.
+Both coordinate marginals are therefore mixtures of the respective
+one-chain distributions, with the same mixing probabilities.
+Fix a common node up to sign $v$, $|v|\le A$.
+Then $\mathbb E\ell(\ell+1)=A(A+1)+B(B+1)-2v^2$.
+
+For the finite chain $(C,D)$ put $\Lambda=k(k+1)$,
+$c_\pm=C(C+1)-v(v\pm1)$ and $d_\pm=D(D+1)-v(v\pm1)$.
+The mean and variance at this node are
+\[
+ \mathbb E\Lambda=C(C+1)+D(D+1)-2v^2,\qquad
+ \operatorname{Var}\,\Lambda=c_+d_++c_-d_- .
+\]
+Indeed the matrix of $\Lambda$ in the node basis has this diagonal
+and adjacent entries of moduli $\sqrt{c_\pm d_\pm}$. This follows
+also by subtracting the difference operator in the proof of
+\cite[Lemma 3.1]{Uniform} from $(C+D)(C+D+1)I$ and conjugating
+by the square root of the top weight.
+
+Since $|k-D|\le C$ and $D\ge997C$, we obtain
+\[
+ \begin{aligned}
+ \operatorname{Var}\, k&\ge\frac{\operatorname{Var}\,\Lambda}{(2D+2C+1)^2}
+        \ge .495\,(C(C+1)-v^2),\\
+ |\mathbb E(k-D)|&=
+ \frac{|C(C+1)-2v^2-\mathbb E[(k-D)^2]|}{2D+1}
+ \le C^2/D .
+ \end{aligned}
+\]
+For the first line use two independent copies of $k$ and
+$d_\pm\ge D^2-C^2$. The second uses $C\ge3B>1$.
+As $g=k-D-M$ and $A(A+1)+B(B+1)\le2B^2$, it follows that
+\[
+ \mathbb E[g^2-\ell(\ell+1)]\ge
+ .495 C^2-2B^2+M^2-(C^2+M^2)/997
+ \ge .27 C^2+.99M^2 .
+\]
+The observable is nonpositive inside the triangle and at most
+$(C+|M|)^2$ elsewhere. Since the last lower bound is at least
+$(C+|M|)^2/5$, each unit vector of the full kernel has squared mass
+at least $1/5$ outside. By taking adjoints the squared norm of the
+projection from the source onto this kernel is at most $4/5$.
+The even spectrum then gives squared cost at least $4/5$ for $Z$
+on $S$. The product of the two minimum squared $L$ factors is at
+least $2(B-A)$ by \cite[Section 6]{Three}. Hence $\lambda^2\ge8/5$.
+
+\subsection{Transferring the extension to finite spin}
+
+Suppose $C<3B$. Pair $(B,C)$ first, so $m=C-B$ and the spectator
+is $A$. Two preliminary tests in \cite[Section 4]{Three} are
+unchanged. The bottom-row estimate
+\begin{equation}\label{eq:row}
+ \lambda^{-2}\le
+ \frac{1}{2m+1}\left(\frac14+
+ \max_{v=-A,\ldots,A}\sum_{u\ne v}
+               \frac{w(u)}{4(u-v)^2w(v)}\right)
+\end{equation}
+uses only the nodes and the horizontal first row. The inverse
+moment estimate (Lemma 4.1 there) uses only the nodes, the
+horizontal Casimir and the limiting diagonal factors. Both
+apply since the free first row persists for the finite chain by
+\cite[Proposition 2.2]{Three}. In particular the proof of
+\cite[Proposition 4.2]{Three} gives $\lambda^{-1}<4/5$ for $m=1$.
+
+For $m\ge2$ the two vertical endpoint weights at node $-2v$ are,
+up to constants,
+\[
+ z_-(v)=z(v)D_D(v),\qquad z_+(v)=z(v)/D_D(v).
+\]
+Here the factorial products are understood via gamma functions.
+The ratio of the largest to smallest value of either multiplier
+is less than $1.02$. Indeed let $v_0$ be the smallest nonnegative
+node. By the unit-step ratio and $\log(1+t)\le t$,
+\[
+ \log\frac{D_D(A)}{D_D(v_0)}
+ \le\sum_{v=v_0+1}^A\frac{2v-1}{D+1-v}
+ \le\frac{A^2}{D+1-A}<.011 ,
+\]
+using $D\ge100 A^2$ and $D\ge997C$.
+
+\paragraph{Why this comparison costs only once.}
+Whenever the test \eqref{eq:target} holds, a polynomial $f$ on
+the smaller grid of fixed parity and degree at most $r\le2A$
+has an extension of the same parity and total degree at most $r$,
+\[
+ f(v)=\sum_i P_i(v)g_i(v),\qquad
+ \sum_i (m+i)(m+i+1)\norm{g_i}_{z}^2
+         \le\Delta^{5/4}\sqrt m\,\norm{f}_{wz}^2 .
+\]
+Expand $f$ in the $F_j$ and use disjoint total degrees in the
+product basis. Replacing $z$ by either $z_\pm$ in both norms costs
+a factor at most $1.02$ by the preceding comparison. Expansion of
+$g_i$ in the new vertical orthogonal polynomials preserves the
+degree cutoff and parity. The norm used on the left charges only
+the horizontal degree.
+
+For clarity, apply the proof of \cite[Lemma 6.2]{Three} to these
+two cutoff spaces. From the lower and upper ends the allowed
+exterior degrees are $r_-=A+M-m-1$ and $r_+=A-M-m-1$,
+respectively, with the parity of the cutoff. A negative cutoff is
+empty, and any degree
+above $2A$ can be reduced by the symmetric node polynomial.
+The diagonal images at opposite ends are orthogonal. The product
+of their endpoint amplitudes is proportional to
+$(-1)^{A+v}z(v)$, by the endpoint cofactor formula in
+\cite[Lemma 3.1]{Uniform}. The alternating binomial sum vanishes
+because $2m+r_++r_-=2A-2$. Thus one lifts the entire diagonal
+component for each end at once. Its preimage is exterior since
+every term respects the total degree cutoff, and the two
+preimages have disjoint support. This is precisely the exterior
+lift in that proof, with squared cost increased by at most $1.02$.
+
+Consequently, with $W=\sqrt m\,\Delta^{1/4}$, the same inverse
+moment estimate gives
+\[
+ \lambda^{-2}\le
+ \frac{(1.02\,\pi^2/12+.25/W)^{3/4}
+       [(\pi/\sqrt{12})(\sqrt{1.02}+1/\sqrt W)]^{1/2}}
+ {d_m\sqrt{b_m/m}},
+\]
+where
+\[
+ d_m=\frac{2\gamma(m)}{\sqrt\pi},\quad
+ b_m=\frac{3m-3/4}{\sqrt{m(m+1)}} .
+\]
+For $m\ge3$ one has $W>3.7$ and $d_m\sqrt{b_m/m}>1.73$
+as in \cite[Lemma 6.2]{Three}. For $m=2$ and $B\ge43/2$
+the same bounds follow from $d_2=16/(3\pi)$ and $\Delta\ge92$.
+The right side is less than $.64$, using $\pi^2/12<.83$ and
+$\pi/\sqrt{12}<.91$. This proves the claim for $B\ge43/2$ by
+\cref{thm:extension}.
+
+\paragraph{The smaller grids.}
+For completeness, the finite comparison needs a slightly different
+set of small triples from the companion paper. In doubled labels
+$a=2A,b=2B$, use
+\[
+ 3\le b\le42,\quad a=b-2,b-4,\ldots>0,\qquad 2\le m<b .
+\]
+The program \texttt{small.py} calls the rational verifier
+\texttt{shells.py} of \cite[Section 6]{Three}. It first checks
+whether the right side of \eqref{eq:row} is below $16/25$.
+This covers $9\,935$ of $11\,270$ triples, including all with
+$m=2$. On the other $1\,335$ triples it checks \eqref{eq:target}
+on all $43\,979$ degrees by $1\,475\,051$ node equalities and
+comparison of fourth powers. These triples have $m\ge3$ so the
+estimate just proved applies. This finishes
+\cref{thm:finite}.
+
+This calculation also gives a shorter route through the finite
+part of \cite{Three} for \cref{thm:main}. Use its analytic
+cases, leaving only $A<B<C<3B$ of common residue with $m\ge3$.
+For $B\ge43/2$ use \cref{thm:extension}. For $B<43/2$
+the very same \texttt{small.py} tests apply directly to the
+limiting grid, by the first-row bound and \cite[Lemma 6.2]{Three}.
+Thus one can omit the larger enumeration of that paper.
+
+\section{Why the cost falls slowly}\label{sec:tail}
+
+The finite calculation in \cite{Three} uses only the first half of
+each line of degrees. The transfer here can use the whole line.
+For this particular extension one can determine the asymptotic
+price, including its leading coefficient. This section is independent
+of the proofs of the three theorems.
+
+\begin{proposition}{The cost of the transfer}{tail}
+Fix $m\ge1$. Let $0<A<B<C=B+m$ agree modulo one. For each
+$0\le r\le2A$ use the coefficients produced by \eqref{eq:step}.
+Put
+\[
+ a=A+1/2,\quad \eta_C=\sqrt{C^2-a^2},\quad
+ N=\frac{B}{\eta_C+|r-a|},\quad
+ \mathcal{C}=\frac1{2B+1}\sum_{i=0}^r(m+i)(m+i+1)e_i^2.
+\]
+Then $\mathcal C=O_m(1+\log(1+N))$. Along any sequence with
+$N\to\infty$,
+\begin{equation}\label{eq:log}
+ \mathcal{C}\sim\frac{m^2}{2}\log N .
+\end{equation}
+In particular, for fixed $B-A$ and $r=A+O(1)$ the fraction of the
+allowance in \eqref{eq:target} is asymptotic to
+\[
+               \frac{m^{1/4}\log B}{4(2B)^{1/4}} .
+\]
+The maximum over $A,r$ at fixed $B,m$ has the same asymptotic.
+\end{proposition}
+
+\begin{proof}
+Constants in this proof may depend on $m$.
+First, for $s=B+1,\ldots,C$ and $0\le j\le2A+1$ we claim
+\begin{equation}\label{eq:profile}
+ p_j(s)\asymp_m\eta_C+|j-a| .
+\end{equation}
+For $s=C$ the binomial monic links are $j(2a-j)/4$
+(equivalently, use $2J_x$ in spin $A$). Thus for
+$D_j^*=\sqrt{\eta_C^2+(j-a)^2}$ we have
+\[
+ p_j(C)=\frac{C p_{j-1}(C)+(D_j^*)^2}{C+p_{j-1}(C)},\qquad
+ D_j^*/2\le p_j(C)\le 2D_j^* .
+\]
+Indeed $p_0(C)=D_0^*=C$, $|D_j^*-D_{j-1}^*|\le1$ and
+$(D_j^*)^2\ge C$ since $C-a\ge3/2$. In the increasing fraction
+substitute $(D_j^*-1)/2$ and $2(D_j^*+1)$, respectively.
+
+For general $s$ use \eqref{eq:feedback}. There $0\le2h_j\le\eta_C$
+by the lower barrier proof. For the binomial comparison at $C$ the
+recursion for $g_j$ uses exactly the same $f_{a,c}$ but with argument
+$j/2$ in place of $j/2-h_j$. Thus with $L=\lceil\eta_C\rceil$,
+monotonicity gives
+\[
+ p_j(s)\le p_j(C)-(C-s),\qquad
+ p_j(s)\ge p_{j-L}(C)-(C-s)-L\quad(j\ge L).
+\]
+For the latter inequality start at $g_L\ge0$ and compare with
+the recursion lagging by $L$ steps. For $j<L$ use $p_j(s)\ge s-j$.
+These bounds give $p_j(s)\ge |j-a|/2-O_m(\eta_C)$.
+Together with $p_j(s)\ge\sqrt{s^2-a^2}\gtrsim_m\eta_C$
+they give \eqref{eq:profile}.
+
+\paragraph{Decay of the coefficients.}
+Normalise the starting coefficient to one. At the $k$th transfer
+write $b_i^{(k)}$ for the output and $o_i=b_i^{(k-1)}$ for the
+input, with $b_i^{(0)}=\mathbf1_{i=0}$.
+Thus $e_i=\sqrt{2B+1}\,b_i^{(m)}$.
+The two elementary identities that control the tail are
+\begin{align}
+ \left(\frac{E_j}{D_j}\right)^2
+ &=\frac{j}{j+2k-1}\,\frac{2B+1-j}{2s+j}\,
+                           \frac{1-Z_j}{1+Z_j},\label{eq:tailproduct}\\
+ b_{i-1}^{(k)}
+ &=\frac{V_i}{D_i}z_{i-1}-\frac{E_i}{D_i}o_i,\qquad
+ z_{i-1}=\sum_{\ell=0}^{i-1}\frac{o_\ell}{D_\ell}
+                    \prod_{j=\ell+1}^{i-1}\frac{E_j}{D_j}.
+ \label{eq:tailsolve}
+\end{align}
+They follow directly from \eqref{eq:args} and \eqref{eq:step},
+with $o_{r+1}=0$. For $1\le j\le r+1$, \eqref{eq:profile} implies
+\[
+ Z_j+j/s\asymp_m 1/N+j/B .
+\]
+Here $Z_j$ uses index $r+1-j$, so the two sides are comparable
+by the triangle inequality and $\eta_C\ge1$. In particular
+$V_j\lesssim_m 1/j+1/N+j/B$ and $D_j\ge1/2$.
+The last two factors in \eqref{eq:tailproduct} have product at
+most $\exp(-c_m/N)$ for some $c_m>0$. The first telescopes over
+a run of $j$'s. Consequently, decreasing $c_m$ if necessary,
+\[
+ \prod_{j=\ell+1}^{i-1}\frac{E_j}{D_j}
+ \lesssim_m \left(\frac{\ell+1}{i}\right)^{k-1/2}
+                         e^{-c_m(i-1-\ell)/N}.
+\]
+
+We obtain by induction, with some $\epsilon_k>0$,
+\begin{equation}\label{eq:decay}
+ |b_{i-1}^{(k)}|\lesssim_m i^{-3/2} e^{-\epsilon_k(i-1)/N}
+                   \qquad(1\le i\le r+1).
+\end{equation}
+Indeed $|z_{i-1}|\lesssim_m i^{-1/2}e^{-c'(i-1)/N}$ for some
+$c'>0$. For $k=1$ only $\ell=0$ contributes. For $k\ge2$ take
+$c'=\min(c_m,\epsilon_{k-1})$ and sum
+$i^{1/2-k}(\ell+1)^{k-2}$.
+Since $N^2\le B$ and $N$ is bounded below in terms of $m$, the
+factor $iV_i\lesssim_m 1+i/N+(i/N)^2$ is absorbed by halving
+$c'$. The last term of \eqref{eq:tailsolve} satisfies the same
+bound. This proves \eqref{eq:decay}, hence the asserted upper bound.
+
+\paragraph{The coefficient of the logarithm.}
+Take $N\to\infty$, $i\to\infty$, $i/N\to0$.
+In particular $A/B\to1$, $r/B\to1$, and $i^2/B\to0$.
+Through index $i$ the product of the last two factors of
+\eqref{eq:tailproduct} tends uniformly to one on every subinterval,
+since the sum of their deficits is $O_m(i/N+i^2/B)$.
+We also have $D_i\to1/2$, $E_i/D_i\to1$ and
+$iV_i\to(2k-1)/4$. We claim
+\[
+                  i^{3/2} b_{i-1}^{(k)}\longrightarrow k/\sqrt2 .
+\]
+For $k=1$, $D_0\to1/\sqrt2$ and the product of the first factors
+from $1$ to $i-1$ is $1/i$. Thus $\sqrt i\,z_{i-1}\to\sqrt2$,
+giving the claim. For $k\ge2$ put $b=(k-1)/\sqrt2$.
+By induction, \eqref{eq:tailsolve} gives
+\[
+ \sqrt i\,z_{i-1}\longrightarrow
+                   2b\int_0^1 t^{k-2}\,dt=2b/(k-1).
+\]
+In detail, on $\ell/i\in[\delta,1]$ the product is
+$(\ell/i)^{k-1/2}(1+o(1))$ by the factorial formula for the first
+factors, uniformly for fixed $\delta>0$. The input asymptotic is
+also uniform there since every such sequence has $\ell\to\infty$
+and $\ell/N\to0$. The remaining scaled sum
+is $O_m((\delta+1/i)^{k-1})$ by \eqref{eq:decay}.
+The first term for $b_{i-1}^{(k)}$ therefore contributes
+$(2k-1)b/(k-1)$ after scaling, and the subtraction contributes
+$-b$. This yields $k/\sqrt2$.
+
+Between $\log N$ and $N/\log N$ the summands in $\mathcal C$
+at index $i-1$ are consequently $(m^2/2+o(1))/i$ uniformly, by
+the same sequential criterion. The rest costs
+$O_m(1+\log\log N)$ by \eqref{eq:decay}. This proves \eqref{eq:log}.
+Finally $N\le\sqrt B$ and $N\asymp_m\sqrt B$ for $B-A=1$ and
+$r$ nearest $A$. The same leading maximum follows by applying
+\eqref{eq:log} along maximising sequences, since a bounded $N$
+would give bounded cost.
+\end{proof}
+
+\paragraph{A comparison at finite sizes.}
+Here $B=A+1$, $C=B+3$. Each entry is the maximum fraction of the
+allowance over \emph{all} degrees in the given triple, rounded down
+to six decimals. The two maxima can occur at different degrees.
+The rational computation \texttt{profiles.py} checks both diagonal
+identities on every node, using monic coefficients in each case.
+The table is a control and no part of the proof depends on it.
+\begin{center}
+\begin{tabular}{r rr rr}
+\toprule
+ &\multicolumn{2}{c}{\estabhead{triangular}~\cite{Three}}&
+    \multicolumn{2}{c}{\estabhead{transfer}~\eqref{eq:step}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ $A$&\estabhead{degree}&\estabhead{fraction}&\estabhead{degree}&\estabhead{fraction}\\
+\midrule
+ $20.5$&19&$.439590$&20&$.424667$\\
+ $28$&27&$.427209$&28&$.415604$\\
+ $36$&37&$.417895$&37&$.408144$\\
+ $45$&46&$.409638$&46&$.401569$\\
+ $55$&56&$.402469$&56&$.395477$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why rational arithmetic suffices.}
+The square roots in \eqref{eq:step} disappear in monic bases.
+In a single step put $j=r-i$ and write $h_i,g_j$ for the
+monic squared norms before multiplying $\mu,\nu$ respectively by
+$\sigma_s$. Divide the three entries $o_i,z_i,n_i$ by
+\[
+ \sqrt{h_i g_j b_j b_{j+1}},\qquad
+ \sqrt{h_i g_j b_j/a_i},\qquad
+ \sqrt{h_i a_i a_{i+1}g_j},
+\]
+respectively, using the ratios $a_i,b_j$ of \cref{sec:transfer}.
+The resulting entries satisfy
+\[
+ \widehat z_i=\widehat o_i+\frac{1-b_{j+1}}{a_{i-1}}\widehat z_{i-1},
+ \qquad
+ \widehat n_i=\frac{b_j}{a_i}\widehat z_i
+        -\frac{1-a_{i+1}}{a_{i+1}}\widehat z_{i+1},
+\]
+with the preceding term omitted at zero and $\widehat z_{r+1}=0$.
+This follows by the monic norm identity and the expressions for
+the links. Starting with the monic target, the initial monic
+coefficient at zero is one. The code doubles the nodes, so monic
+polynomials of degree $j$ acquire a factor $2^j$. All products have
+degree $r$, hence the coefficients are unchanged. Comparing fourth
+powers removes the last radicals in the normalised cost.
+
+\paragraph{The effect of the second gap.}
+The logarithm is the cost of charging horizontal degree to the
+power two against a squared amplitude proportional to $i^{-3}$.
+There is a qualification to the small-gap pattern. For the transfer,
+even the leading coefficient of the normalised maximum increases
+as $m^{1/4}$ for fixed $m$. Thus at sufficiently large $B$ the
+maximum at $m=4$ exceeds that at $m=3$. We next show that this
+reversal persists after optimising over representations of one
+total degree. It implies no ordering of the smallest eigenvalues.
+
+\section{The logarithm is necessary}\label{sec:optimal}
+
+Write $\omega_i=(m+i)(m+i+1)$. For an arbitrary representation in
+\eqref{eq:target}, put $b_i=e_i/\sqrt{2B+1}$ and
+$\mathcal C(b)=\sum_{i=0}^r\omega_i|b_i|^2$. Denote the vector from
+\cref{sec:tail} by $b^*$. Here every product in the representation
+is required to have total degree \emph{exactly} $r$.
+
+\begin{theorem}{The least cost in one degree}{opt}
+Fix $m=C-B\ge1$ and $B-A\ge1$ integral. Let $B\to\infty$ with
+$r=A+O(1)$. Then
+\[
+ \min_b\mathcal C(b)\ \sim\ \mathcal C(b^*)\
+                 \sim\frac{m^2}4\log B .
+\]
+Any representation with this leading cost satisfies
+$\mathcal C(b-b^*)=o(\log B)$. In particular the maximum over
+$A,r$ of the \emph{minimum} fraction of the allowance, at fixed
+$B,m$ with $0<A<B$ in the common residue class, is asymptotic to
+$m^{1/4}\log B/[4(2B)^{1/4}]$.
+\end{theorem}
+
+The grid identity is a polynomial identity since $r\le2A$.
+We test it at a continuum of points just beyond the larger grid.
+At these points the horizontal polynomial grows exponentially
+with its degree. The lost vertical degrees cancel this growth.
+Integration gives a linear functional. On the range accounting
+for the leading logarithm, its Cauchy--Schwarz equality vector
+has the same leading tail as the transfer.
+
+\begin{proof}
+Set
+\[
+ \lambda=m+\tfrac12,\qquad L=B+(m+1)/2,\qquad
+ \xi=L\cosh t,\qquad \frac{(\log B)^2}{\sqrt B}\le t\le\frac1{\log B}.
+\]
+Only large $B$ will be used. The polynomials have positive values
+at $\xi$. Define
+\[
+ H_i(t)=\frac{P_i(\xi)Q_{r-i}(\xi)}{P_0 Q_r(\xi)},\qquad
+ T_i=\int_{(\log B)^2/\sqrt B}^{1/\log B}t^{m-1}H_i(t)\,dt .
+\]
+Thus $\sum_i b_iT_i$ has the same value for every representation.
+The key estimates, with constants allowed to depend on the fixed
+gaps and the bound on $|r-A|$, are
+\begin{align}
+ T_i&\lesssim\min\{\sqrt{i+1},\, B^{1/4}/\log B\},
+                                                    \label{eq:Tupper}\\
+ T_i&=(\kappa_m+o(1))\sqrt i
+ \quad\big((\log B)^2\le i\le\sqrt B/(\log B)^3\big),\label{eq:Tlimit}
+\end{align}
+uniformly for some $\kappa_m>0$.
+
+\paragraph{The dual bound.}
+Grant these estimates for a moment. On the interval in
+\eqref{eq:Tlimit}, $i^{3/2}b_i^*\to m/\sqrt2$ uniformly by
+\cref{sec:tail}. Thus
+\begin{equation}\label{eq:dualnorms}
+ \sum_{i=0}^r b_i^*T_i\sim\frac{m\kappa_m}{\sqrt2}\log\sqrt B,\qquad
+ \sum_{i=0}^r T_i^2/\omega_i\sim\kappa_m^2\log\sqrt B .
+\end{equation}
+Indeed the omitted indices up to $\sqrt B$ contribute
+$O(1+\log\log B)$ to either sum by \eqref{eq:decay} and
+\eqref{eq:Tupper}. Above $\sqrt B$ even the bounds
+$|b_i^*|\lesssim i^{-3/2}$ and $T_i\lesssim B^{1/4}$ give $O(1)$.
+Cauchy--Schwarz gives
+$\mathcal C(b)\ge|\sum_i b_i^* T_i|^2/\sum_i(T_i^2/\omega_i)$.
+This proves the leading minimum. Apply the same bound to the
+midpoint of $b,b^*$ and use the parallelogram identity to get the
+assertion about their difference. For the maximum take $B-A=1$
+for the lower bound and \cref{prop:tail} for the upper.
+
+\paragraph{The two recurrences.}
+Let $h_i,v_j$ be four times the horizontal and vertical monic links
+divided by $L^2$, with link zero at index zero. In the notation
+$a=A+1/2$ the formulas of \cref{sec:transfer,sec:tail} give
+\[
+ \begin{aligned}
+ h_i&=\left(1-\frac{(i+m)^2}{4L^2}\right)h_i^\circ,\qquad
+ h_i^\circ=1-\frac{m^2-1/4}{(i+m)^2-1/4},\\
+ v_j&=\frac{a^2-(j-a)^2}{L^2}.
+ \end{aligned}
+\]
+The horizontal formula uses the pair $(B,C)$, that is,
+$k=m+1$ in the monic link following \eqref{eq:args}.
+All three link arrays have values in $[0,1]$ on the required
+indices. Write $R_i,S_j,R_i^\circ$ for the corresponding monic
+ratios evaluated at $\xi$ and multiplied by $2/L$. For example
+\[
+ R_0=2\cosh t,\qquad R_i=2\cosh t-h_i/R_{i-1}.
+\]
+Each ratio lies in $[e^t,2\cosh t]$ by induction. Normalisation gives
+\begin{equation}\label{eq:quotients}
+ \frac{H_i}{H_{i-1}}=\frac{R_{i-1}}{S_{r-i}}
+                      \sqrt{\frac{v_{r-i+1}}{h_i}}\quad(1\le i\le r).
+\end{equation}
+
+For any fixed $K$ and $i\le K\sqrt B$ we have, uniformly in $i,t$,
+\begin{equation}\label{eq:bulk}
+ H_i(t)=(1+o(1))\,e^{-i t}
+                \prod_{j=1}^i\frac{R_{j-1}^\circ}{\sqrt{h_j^\circ}} .
+\end{equation}
+Here $i$ is an integer and the exponential is real.
+Indeed each step has Lipschitz constant at most $e^{-2t}$ in the
+preceding ratio. For $j\le K\sqrt B$ the horizontal
+link changes by $O_K(1/B)$, so $R_j-R_j^\circ=O_K(1/(Bt))$.
+For $|j-r|\le (K+2)\sqrt B$ we have $1-v_j=O_K(1/B)$.
+Compare $S_{r-i}$ with the fixed point $e^t$ of the unit-link
+recursion over the last $\lfloor\sqrt B\rfloor$ steps. This bounds
+their difference by
+$O_K(1/(Bt)+e^{-2t\lfloor\sqrt B\rfloor})$.
+In \eqref{eq:quotients} the square-root correction relative to
+$1/\sqrt{h_i^\circ}$ is $1+O_K(1/B)$. The sum of all log errors
+through $K\sqrt B$ tends to zero by the lower cutoff on $t$.
+
+\paragraph{No growth further out.}
+For one sufficiently large fixed $K$ we have $H_i\le H_{i-1}$
+at every $i\ge K\sqrt B$ through $r$. In fact, put $d=i^2/L^2$.
+Here $d\le1+O(1/B)$ since $i\le r=A+O(1)$, so $.6d<1$
+for large $B$. The displayed link formulas give
+\[
+ \begin{aligned}
+ 1-h_j&\le .4d &&(\lceil i/2\rceil\le j\le i),\\
+ 1-v_j&\ge .6d &&(0\le j\le r-i+1).
+ \end{aligned}
+\]
+For the first inequality use $(i+m)^2/(4L^2)+O_m(i^{-2})$,
+and for the second $a-(r-i+1)=i+O(1)$.
+The larger fixed point for a link $1-u$ is
+$F(u)=\cosh t+\sqrt{\sinh^2 t+u}$. Thus $S_{r-i}\ge F(.6d)$ by
+induction from $2\cosh t$. On the last $\lfloor i/2\rfloor$ steps
+up to $R_{i-1}$, comparison with link $1-.4d$ and contraction give
+\[
+ R_{i-1}\le F(.4d)+2\cosh(t)e^{-2t\lfloor i/2\rfloor}<F(.6d).
+\]
+Indeed the difference of the fixed points is bounded below by a
+constant times $d\gtrsim 1/B$, while the exponential is smaller
+than every inverse power of $B$. Also $v_{r-i+1}\le h_i$.
+This proves the claim by \eqref{eq:quotients}.
+
+\paragraph{Evaluation of the model.}
+Write $G_i(y)$ for the coefficient of $z^i$ in
+$(1-2yz+z^2)^{-\lambda}$. With $(d)_i=d(d+1)\cdots(d+i-1)$, set
+\[
+ c_i=\sqrt{\frac{(i+\lambda)i!}{\lambda(2\lambda)_i}},\qquad
+ u_j=\frac{(\lambda)_j}{j!}.
+\]
+Differentiating the generating function gives
+$2(i+\lambda)yG_i=(i+1)G_{i+1}+(i+2\lambda-1)G_{i-1}$,
+with $G_{-1}=0$. Thus $c_iG_i$ starts at one and has links
+$\sqrt{h_i^\circ}$ for multiplication by $2y$. It follows that
+the model on the right in \eqref{eq:bulk} equals
+\[
+ H_i^\circ(t)=e^{-i t}c_iG_i(\cosh t)
+             =c_i\sum_{j=0}^i u_j u_{i-j} e^{-2jt} .
+\]
+The factorial ratios give $c_i\sim c\,i^{1-\lambda}$ with $c>0$
+and $u_j\sim j^{\lambda-1}/\Gamma(\lambda)$. Thus
+\[
+ H_i^\circ(t)\lesssim\min\{(i+1)^\lambda,t^{-\lambda}\},\qquad
+ i^{-\lambda}H_i^\circ(y/i)\longrightarrow
+ \Psi(y)=\frac{c}{\Gamma(\lambda)^2}
+ \int_0^1 [s(1-s)]^{\lambda-1}e^{-2sy}\,ds .
+\]
+For the bound use $c_i u_{i-j}\lesssim1$ and either sum the first
+$i+1$ terms or use $(1-e^{-2t})^{-\lambda}$ for $0<t\le1$.
+For the Riemann sum the factorial estimates are uniform on compact
+subintervals of $0<j/i<1$. Within $\epsilon$ of either endpoint
+the scaled terms sum to $O((\epsilon+1/i)^\lambda)$ by those
+same estimates, since $\lambda>1$.
+
+By \eqref{eq:bulk} and the monotonicity beyond $K\sqrt B$,
+the same upper bound holds up to a constant for $H_i$ throughout.
+Integrate it against $t^{m-1}$, either splitting at $1/(i+1)$ or
+using just $t^{-\lambda}$ from the lower cutoff. This proves
+\eqref{eq:Tupper}. For indices in \eqref{eq:Tlimit}, change
+variables to $y=it$. The lower endpoint tends to zero and the
+upper to infinity uniformly. The integrand for $T_i/\sqrt i$
+is dominated by a constant times
+$y^{m-1}\min(1,y^{-\lambda})$, integrable since $\lambda=m+1/2$.
+Thus on every sequence of those indices the limit is
+$\kappa_m=\int_0^\infty y^{m-1}\Psi(y)\,dy>0$.
+This proves \eqref{eq:Tlimit} and completes the proof.
+\end{proof}
+
+\subsection{What the degree condition does}
+Allow arbitrary functions $g_i$ on the smaller grid with
+$\sum_{i=0}^{2B}P_i(v)g_i(v)=F_r(v)$.
+The minimum of $\sum_i\omega_i\norm{g_i}_z^2$ is exactly $\Delta$.
+Indeed the diagonal inverse Casimir identity in
+\cite[Lemma 4.1]{Three} reads
+$w(v)\sum_i P_i(v)^2/\omega_i=1/\Delta$.
+Minimise separately at each node by Cauchy--Schwarz, with equality
+at $g_i(v)=\Delta w(v)F_r(v)P_i(v)/\omega_i$, and sum.
+After division by $2B+1$ the minimum tends to $m$.
+Those functions need not respect the exterior degree cutoffs.
+\Cref{thm:opt} concerns a single total degree. Whether the
+logarithm is necessary when lower degrees of the same parity are
+also allowed is a different question.
+
+\paragraph{Exact comparisons at the same degree.}
+Take the degree maximising the transfer cost in each row of
+\cref{sec:tail}. The entries again give fractions of the
+allowance rounded down to six decimals. Column three uses the
+transfer. The last three columns minimise the cost over products
+of total degree $r$, products of degrees $r,r-2,\ldots$, and
+arbitrary functions as above, respectively. The target $F_r$
+is the same throughout a row.
+\begin{center}
+\begin{tabular}{r r r r r r}
+\toprule
+$A$&$r$&\estabhead{transfer}&\estabhead{exact degree}&\estabhead{with lower degrees}&\estabhead{unrestricted}\\
+\midrule
+$20.5$&20&$.424667$&$.407073$&$.405717$&$.167546$\\
+$28$&28&$.415604$&$.396967$&$.395000$&$.156336$\\
+$36$&37&$.408144$&$.388346$&$.385805$&$.147616$\\
+$45$&46&$.401569$&$.381866$&$.378682$&$.140149$\\
+$55$&56&$.395477$&$.375882$&$.372050$&$.133673$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \texttt{optimum.py} uses monic products and rational arithmetic.
+Let $X$ evaluate the allowed products on $\lfloor r/2\rfloor+1$
+nodes of distinct nonnegative abscissas, taking positive nodes
+for odd $r$. Write $W$ for the diagonal matrix of monic product
+norms squared times the horizontal charges. For target values $f$
+of the monic polynomial the program finds $c,y$ satisfying
+\[
+             Xc=f,\qquad Wc=X^{\mathsf T}y .
+\]
+It checks feasibility on \emph{all} nodes and checks the second
+equality and $c^{\mathsf T}Wc=f^{\mathsf T}y$. Any other feasible
+vector differs by a vector in $\ker X$, perpendicular to $c$ in
+this quadratic form. The reported cost uses the resulting minimum
+divided by the squared norm of the monic target.
+
+\paragraph{Reproduction.}
+The proof computations are \texttt{certificate.py} and
+\texttt{small.py}, with receipts of the same names ending in
+\texttt{.txt}. Use Python with assertions enabled and
+\texttt{python-flint} installed. The guide in the same folder separates
+these computations from the algebraic and numerical controls.
+
+\section{How the results were found, and the use of AI}\label{sec:history}
+The question behind \cref{thm:main} is one of those that \cite[Section 11]{Fitch}
+leaves open, and \cite{Three} had reduced it to one polynomial inequality. OpenAI's
+Codex, which had found the results of \cite{Three}, went on to that inequality. It
+found the proofs of this paper and first wrote them. The transfer of
+\cref{sec:transfer} comes from its earlier notes on the uniform gap. The two shifts of
+\cref{sec:vertical} and the weight of \cref{sec:local} were first drafted as two
+separate tasks. \Cref{sec:tail,sec:optimal} go back to a remark by a session of
+Anthropic's Claude. While checking \cite{Three} it had noticed that the costs fall
+slowly along one family of triples.
+
+\paragraph{Use of AI.}
+Nine further Codex sessions read successive versions, three of them only
+\cref{sec:optimal}. A session of Claude then went through the paper line by line and
+derived its proofs again. For \cref{sec:check} it wrote a third
+certificate from the definitions, with its own interval arithmetic
+(\texttt{independent.py}), and it repeated the other programs. It tested
+\cref{thm:extension} at every degree of the $106\,780$ triples with $43\le2B\le90$, and
+\cref{thm:finite} on the five-spin operator itself in $715\,550$ random draws from its
+region. It also compared the asymptotic statements of \cref{sec:tail,sec:optimal} with
+computed costs up to $B=51\,200$. These tests are not part of the proofs. The same
+session set the paper in its present form. The paper has not yet been read by an
+independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{Fitch}
+J.~Z. Fitch, The volume gap at five-valent vertices, preprint, version 1.2.0 (December 2026);
+doi:\href{https://doi.org/10.5281/zenodo.25735004}{10.5281/zenodo.25735004};\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Three}
+J.~Z. Fitch, The three-spin limit of the five-valent volume operator, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\end{thebibliography}
+
+\end{document}

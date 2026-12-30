@@ -1,0 +1,5 @@
+First transfer, intervals accepted: 33
+Later transfers, k = 2..63: accepted 201475, excluded 3301, greatest depth 17
+Later transfers, k >= 64: accepted 126458, excluded 105, greatest depth 24
+Controls with the vertical bound times .85 and .7: rejected, as they must be
+PASS

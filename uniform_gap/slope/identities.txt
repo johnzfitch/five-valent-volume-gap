@@ -1,0 +1,31 @@
+SymPy 1.14.0
+determinant
+diagonal majorant
+exact diagonal including the retained square
+tangent inequality remainder
+first-step product
+increment of the first-step charge
+geometric tail
+Cauchy tail squared
+horizontal ratio
+vertical lower bound squared
+slope contribution
+Q rationalization
+Q second term
+L rationalization
+tail product
+first weight difference
+second weight difference
+cleared polynomial
+retained square multiplier
+Taylor expansion of D
+Taylor expansion of I
+Taylor expansion of S
+polynomial coefficient 0
+polynomial coefficient 1
+polynomial coefficient 2
+polynomial coefficient 3
+polynomial coefficient 4
+polynomial coefficient 5
+Rational thresholds and finite-spin constants
+PASS
