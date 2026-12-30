@@ -1,0 +1,10 @@
+Tail margins passed. Bound on E 1314650961513/12060357500000 < 11/100.
+Exact leading minors through M = 48 on 105664 sorted nonzero tuples.
+62400 even chains, 43264 odd chains, 47 distinct increasing minima.
+M = 60 ratio strictly between 29656431405 and 29656431406 divided by 10000000000
+M = 4096 ratio strictly between 31323806172 and 31323806173 divided by 10000000000
+M = 10843 ratio strictly between 31415923618 and 31415923619 divided by 10000000000
+M = 10844 ratio strictly between 31415930495 and 31415930496 divided by 10000000000
+M = 16384 ratio strictly between 31443905284 and 31443905285 divided by 10000000000
+M = 65536 ratio strictly between 31506457365 and 31506457366 divided by 10000000000
+M = 262144 ratio strictly between 31538653913 and 31538653914 divided by 10000000000

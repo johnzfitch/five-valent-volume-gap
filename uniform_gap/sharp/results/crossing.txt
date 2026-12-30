@@ -1,0 +1,8 @@
+scale 1000000000000000000000000 pi interval 3141592653589793238462400 3141592653589793238462912
+below 10841 levels in 2154 blocks with 419 retries; 16147289 sites in accepted blocks
+block SHA256 2d2fa189606286160076ed0bba673bdcf73e1e8a3545ab658525415d366f5f8d
+above 39156 levels in 2669 blocks with 0 retries; 49755230 sites in accepted blocks
+block SHA256 a855e24337c306005558559ca2a65f0f35ff20c4d16d641c0d291e95e2639c34
+All integer levels from 2 through 49999 covered.
+First level strictly above pi: 10844
+The tail is analytic; see the appendix of sharp.tex.

@@ -8,6 +8,8 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 85 pages, release v1.2.0 of December 2026.
 
+**After v1.2.0 (draft, not part of a release).** [*The Sharp Five-Valent Gap at Common Spin One Half*](uniform_gap/sharp/sharp.pdf), 17 pages, proves Conjecture 11.1 for common spin ½. There the least nonzero modulus is 2√(18 − 2√41), and the paper finds the least one at each largest spin. It also proves that the two growth constants of Section 7 are π and 2π. The conjecture for every common spin is still open. No independent expert has read the draft. The [guide](uniform_gap/sharp/README.md) describes its check programs.
+
 **What changed in v1.2.0 (December 2026).**
 
 - The abstract and Sections 1 to 6 are rewritten to be easier to read, and have small worked examples. All 71 numbered statements were compared with v1.1.0: their numbers are the same, and so are their words, except for two remarks that are split into shorter sentences (Sections 3 and 4) and a full stop in Theorem 7.3.

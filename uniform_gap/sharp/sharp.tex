@@ -1,0 +1,1022 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={The Sharp Five-Valent Gap at Common Spin One Half},pdfauthor={John Zachary Fitch},
+  pdfsubject={The least nonzero eigenvalue at each largest spin on the slice of common spin one half, and the low spectrum at large spin},
+  pdfkeywords={loop quantum gravity, volume operator, spectral gap, Jacobi matrices,
+  MSC 2020 81Q10, 47B36, 83C45}}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mhalf}{\tfrac{M-1}2}
+\newcommand{\ar}{\operatorname{arg}}
+\newcommand{\Rs}{\operatorname{Re}}
+\newcommand{\Is}{\operatorname{Im}}
+
+\begin{document}
+
+\begin{center}
+\estitle{The Sharp Five-Valent Gap\\[2pt] at Common Spin One Half}\\[4pt]
+\essubtitle{For each largest spin, the one choice of outer spins with the least nonzero volume, and the two constants of its growth}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Fix the largest spin $j$ at a five-valent vertex with two equally
+weighted triple products and common spin $\half$. The smallest
+nonzero eigenvalue modulus is attained exactly when the four outer
+spins are $j-\half,j,j,j$ in some order. This minimum increases
+strictly with $j$. In the normalisation of $8T$ its first value
+is $2\sqrt{18-2\sqrt{41}}$.
+We determine the low spectrum of the minimising family and of
+the equal outer spins at common spin one. The two leading constants in units
+of $2j/\log(2j)$ are $\pi$ and $2\pi$. An explicit phase shift gives all orders in
+inverse powers of the logarithm. An appendix locates the crossing
+of the first limiting value at $2j=10844$.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 47B36, 83C45.
+\end{quote}
+
+\section{The minimum at every largest spin}\label{sec:intro}
+Let $V_s$ denote the spin-$s$ representation of $\mathrm{SU}(2)$.
+On $\mathcal H=\operatorname{Inv}(V_J\otimes V_{j_2}\otimes
+V_{j_3}\otimes V_{j_4}\otimes V_{j_5})$ consider
+\[
+ T=\mathbf J_1\cdot
+ (\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5).
+\]
+The generators are Hermitian, with $[J^a,J^b]=\ii\epsilon_{abc}J^c$.
+Write $j_1=J$. We take $2j_i\in\{1,2,\ldots\}$ and
+$\sum_{i=1}^5 j_i\in\mathbb Z$. We write $q_{\min}$ for the least nonzero eigenvalue
+modulus of $8T$ and consider only tuples where it exists. The
+corresponding dimensionless volume is $\sqrt{q_{\min}}$.
+
+Fitch~\cite[\S\S6--7 and Appendix A]{Fitch} found a four-site chain
+with $q_{\min}=2\sqrt{18-2\sqrt{41}}$ and conjectured it to be the
+minimum over all five spins. The numerical surveys suggested more.
+At each largest spin the same family seemed to win. For $J=\half$
+the previous analytic lower bound was $6\sqrt2/\pi$. We prove the
+stronger, level-by-level assertion on this slice.
+
+\Needspace{17\baselineskip}
+\begin{theorem}{The least gap at each largest spin}{sharp}
+Fix $J=\half$ and $M=2\max_i j_i\ge2$. Put
+\begin{equation}\label{eq:F}
+ (F_M)_{ij}=\frac{\one_{j\le i}}{\sqrt{i(M+1+i)\,j(M+1-j)}},
+ \qquad 1\le i,j\le M.
+\end{equation}
+Then $q_{\min}\ge Q_M\coloneqq2/\norm{F_M}$, where the norm is the Euclidean
+operator norm. Equality holds precisely for the permutations of
+\[
+ (j_2,j_3,j_4,j_5)=
+ \bigl(\mhalf,\tfrac M2,\tfrac M2,\tfrac M2\bigr).
+\]
+The sequence $Q_M$ is strictly increasing. In particular the unique
+minimiser up to outer permutations is $(\half\,;\half,1,1,1)$, with
+$Q_2=2\sqrt{18-2\sqrt{41}}=4.5579607\ldots$.
+\end{theorem}
+
+\noindent
+The sharp bound for unrestricted $J$ remains open. For $J=1$ it was
+known, since every nonzero modulus is then at least $4.558$
+\cite[Theorem 6.1(b)]{Fitch}. \Cref{thm:sharp}
+concerns an infinite slice containing the proposed global minimiser.
+It also reduces the question of growth on this entire slice to one
+sequence of matrices. The sharp bound now holds for $J=\half$ and $J=1$.
+
+\subsection{Two spectra at large spin}
+Write $j=M/2$. We study the following two families, indexed by $d$.
+\[
+\begin{array}{ccc}
+ \toprule
+ d&J&(j_2,j_3,j_4,j_5)\\ \midrule
+ 1&\half&(j-\half,j,j,j)\\
+ 2&1&(j,j,j,j)\\ \bottomrule
+\end{array}
+\]
+Each has $M$ positive eigenvalues of $8T$, denoted by
+$q_{d,1}\le\cdots\le q_{d,M}$. In particular $q_{1,1}=Q_M$.
+Let $H_n=\sum_{i=1}^n 1/i$, $H_0=0$, and let $\gamma$ be Euler's constant.
+All logarithms are natural. Define
+\begin{align}
+ S(r)&=\sum_{n=1}^\infty\bigl(\arctan(r/n)-r/n\bigr),
+ &\Delta_d(r)&=(4+d)S(r)-2S(2r),\label{eq:S}\\
+ \ell_d&=\log M+\gamma-(2-d)\log 2,
+ &\alpha_k&=(k-\half)\pi .\notag
+\end{align}
+The summands in $S$ are $O(n^{-3})$ on bounded intervals.
+
+\Needspace{14\baselineskip}
+\begin{theorem}{The low spectrum at large spin}{phase}
+Put $p=M+1$ and $\omega_{d,k}=q_{d,k}/(2dp)$. For each fixed $W>0$,
+uniformly over $0<\omega=\omega_{d,k}\le W$ as $M\to\infty$,
+\begin{equation}\label{eq:quant}
+ \omega\ell_d+\Delta_d(\omega/d)
+  =\alpha_k+O_W(p^{-1/2}\log p).
+\end{equation}
+There are $W\ell_d/\pi+O_W(1)$ such positive eigenvalues.
+For each fixed $k$,
+\begin{equation}\label{eq:next}
+ \frac{2d\alpha_k p}{q_{d,k}}
+  =\ell_d+\frac{(12-d)\zeta(3)\alpha_k^2}{3d^3\ell_d^2}
+       +O_k(\ell_d^{-4}).
+\end{equation}
+\end{theorem}
+
+In particular the limits of $q_{d,1}\log M/M$ are $\pi$ and $2\pi$,
+as suggested in \cite[\S7]{Fitch}. The first ratio eventually lies
+above its limit and the second below. Indeed $0<\gamma<\log2$.
+Integral comparison gives $\gamma\ge1-\log2$, and convexity gives
+$H_n-1\le\int_{3/2}^{n+1/2}\dd x/x$, so $\gamma\le1-\log(3/2)$.
+
+\Cref{sec:cross} proves that the first ratio crosses $\pi$
+at $M=10844$ and the second stays below $2\pi$ for all $M\ge2$.
+Only the crossover calculation uses a finite computer check.
+
+Two different arguments enter. In \cref{sec:chains} we retain
+the full triangular inverse of a chain. Its Gram entries involve
+averages of convex functions over consecutive labels. In the odd case
+a monotone difference of coefficients lets us discard one boundary
+condition.
+In \cref{sec:shoot,sec:left}, the length $\ell_d$ comes
+from a sum of masses. The correction $\Delta_d$ comes from the two
+ends of the interval. A generating function at $d=1$ and Legendre
+moments at $d=2$ turn the left endpoint problem into the right one.
+
+\section{Two comparisons of chain inverses}\label{sec:chains}
+
+\subsection{The chain and its two ends}
+Use doubled outer spins $1\le a\le b\le c\le M$, with $a+b+c+M$ odd,
+and pair $(a,M)$ with $(b,c)$. The permutation symmetry and chain
+formula are the inputs from \cite[\S4 and Appendix A]{Fitch}.
+For clarity, a pair $P=(u,v)$ has endpoints
+$m_P=|u-v|$ and $n_P=u+v+2$. Set
+\[
+ m=\max_P m_P=M-a,\qquad n=\min_P n_P,\qquad N=n-m.
+\]
+The two lower endpoints have opposite parity, as do the upper
+endpoints. There are $N$ sites, with links labelled in order by
+$l=m+1,\ldots,n-1$. The link at $l$ belongs to the pair $P$ of
+the same parity as $l$ and has squared modulus
+\begin{equation}\label{eq:links}
+ c_{l-m}^2=\tfrac14(n_P^2-l^2)(l^2-m_P^2).
+\end{equation}
+Indeed, the two intermediate angular momenta differ by $\half$,
+so their doubled labels are consecutive integers. Moving along the
+chain alternately changes one or the other label by two, with $l$
+the larger of the two values of the changing label.
+We need only $N\ge2$.
+
+Colour the sites alternately. After a choice of phases the block from
+the even sites to the odd sites is lower bidiagonal, with $c_{2i-1}$
+on the diagonal and $-c_{2i}$ immediately below, wherever present.
+Call this block $B$. It has $K=\lfloor N/2\rfloor$ columns and
+$\lceil N/2\rceil$ rows. Every diagonal entry is positive, so $B$
+has full column rank. The positive eigenvalues in question are the
+singular values of $B$, since the full matrix has blocks $B,B^*$
+off the diagonal and zero diagonal blocks.
+
+We will use a simple strict comparison. If $0\le G\le H$ entrywise
+for symmetric matrices and $H$ has all entries positive, then
+$\lambda_{\max}(G)\le\lambda_{\max}(H)$ by taking absolute values
+in the Rayleigh quotient. When comparing with a proper principal
+submatrix of $H$, the bound by $\lambda_{\max}(H)$ is strict.
+A nonnegative unit vector extended by zeros cannot be a top
+eigenvector of $H$, since its image has no zero coordinates.
+
+\subsection{Even dimension. Moving an interval}
+Here $a+M<b+c$, so $K=a+1\le M$ and $m=M+1-K$.
+The pair $(a,M)$ owns both endpoints $m,n$. The other pair supplies
+the diagonal links. Its endpoints satisfy $m_P\le m-1$, $n_P\ge n+1$.
+Move them to $m-1,n+1$. This leaves the subdiagonal unchanged
+and can only decrease the diagonal. Hence it increases $B^{-1}$
+entrywise in the weak sense. Indeed each nonzero entry is a product
+of subdiagonal moduli divided by a product of diagonal entries.
+
+Write $\widetilde B$ for the resulting block. Put
+$u_i=i(M+1+i)$ and $v_i=(K+1-i)(M-K+i)$.
+By \eqref{eq:links} the squared diagonal and subdiagonal entries in
+column $i$ of $\widetilde B/2$ are $u_iv_i$ and $u_iv_{i+1}$,
+respectively, the latter for $i<K$. Thus
+\[
+ (2\widetilde B^{-1})_{ij}
+ =\frac{\one_{j\le i}}{\sqrt{u_i v_j}} .
+\]
+When $K=M$ this is $F_M$. To compare the row Gram matrices in
+general, fix two row indices $i,k$ and put $l=\min(i,k)$. Apart from
+the common factor $1/\sqrt{u_i u_k}$, the entries are
+\[
+ \sum_{j=1}^{l} f(M-K+j)\quad\text{and}\quad
+ \sum_{j=1}^{l} f(j),\qquad f(t)=\frac1{t(M+1-t)} .
+\]
+The sum of $l$ consecutive values is convex in its starting point.
+By reflection the two extreme starting points give equal sums, so
+the first sum is at most the second. This proves
+$2\norm{B^{-1}}\le\norm{F_M}$, strictly if $K<M$.
+If $K=M$, then $a=M-1$ and $b+c>a+M$ forces $b=c=M$.
+The endpoints already agree with the moved endpoints, so equality holds.
+
+\subsection{Odd dimension. Centring an interval}
+Now $a+M>b+c$. Writing $N=2K+1$ gives
+\[
+ (a,b,c,M)=(K+x,K+y,K+z,K+1+x+y+z),\qquad 0\le x\le y\le z .
+\]
+In fact $2x=a+M-b-c-1$. Put $D=K+1$, $h=y+z$. The block has
+one extra row. It would be possible to delete a row at the outset,
+but a useful sign appears if we keep both endpoints for one more step.
+
+\begin{lemma}\label{lem:odd}
+For $\xi_i=v_i/\sqrt{i(D-i)}$, $1\le i<D$, with $v_i\ge0$ and
+$v_0=v_D=0$, there are weights $W_j$ such that
+\begin{equation}\label{eq:odd}
+ \norm{B\xi}^2/4\ \ge\ \sum_{j=2}^D W_j(v_{j-1}-v_j)^2,\qquad
+ W_j>t_j(M+1+t_j),\quad t_j=j-1+\frac{M+1-D}{2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $s_j=M+j$, $b_j=D+1-j$. Substitution in \eqref{eq:links} gives
+row $j$ of $B\xi/2$, up to sign, as
+$\sqrt{A_j}v_{j-1}-\sqrt{C_j}v_j$, where
+\[
+ A_j=s_j(j+h)(1+x/b_j),\qquad
+ C_j=(s_j-x)(j+h+yz/j).
+\]
+We use the same formulas for the two unused coefficients at the ends.
+The difference
+\[
+ A_j-C_j=x(j+h)(1+s_j/b_j)-yz\bigl(1+(M-x)/j\bigr)
+\]
+is nondecreasing. With $W_j=(A_j+C_j)/2$, the square of row $j$ is
+\begin{align*}
+ W_j(v_{j-1}-v_j)^2
+ +\tfrac12(A_j-C_j)(v_{j-1}^2-v_j^2)
+ +(\sqrt{A_j}-\sqrt{C_j})^2 v_{j-1}v_j .
+\end{align*}
+The middle terms have nonnegative sum by summation by parts. The
+last terms are nonnegative individually. We may now discard the
+first difference at $j=1$.
+
+For the bound on the mean, write $t=t_j$, $b'=b_j$ and
+$u=(M+1-D)/2-x=(1+h-x)/2$. Then $s_j=2t+b'$ and $j+h=t+u$.
+These substitutions give
+\[
+ W_j-t(M+1+t)=
+ ub'+(u-x)t+\frac{xt(t+u)}{b'}+\frac{yz(s_j-x)}{2j}.
+\]
+Since $h\ge2x$, we have $u\ge(x+1)/2$. The right side is at least
+$(b'+t)/2+x(b'/2-t/2+t^2/b')>\nobreak0$.
+\end{proof}
+
+Taking absolute values of $\xi$ can only decrease $\norm{B\xi}$.
+Thus we can apply the lemma when estimating the least singular value.
+Sum the differences in \eqref{eq:odd} from the right, using $v_D=0$.
+This gives $\norm{\xi}\le\norm{R}\norm{B\xi}/2$ with
+\[
+ R_{ik}=\frac{\one_{i\le k}}{\sqrt{i(D-i)W_{k+1}}},\qquad
+ 1\le i,k<D.
+\]
+We compare $RR^*$ with $F_M^*F_M$. For $l=\max(i,j)$ let
+$g(t)=1/[t(M+1+t)]$, convex for $t>0$. Then
+\begin{equation}\label{eq:convex}
+ \frac1{D-l}\sum_{k=l}^{D-1}\frac1{W_{k+1}}
+ <\frac1{D-l}\sum_{k=l}^{D-1}g\bigl(k+(M+1-D)/2\bigr)
+ \le\frac1{M+1-l}\sum_{k=l}^M g(k).
+\end{equation}
+The two grids have spacing one and the same midpoint. To increase
+the size by one, extend each end by half a step. Every old point is
+the midpoint of two new points, so the old average is bounded by the
+average of the new values taken with half weight at the two ends.
+Restoring full weight only increases that average, by the chord
+inequality. Iteration proves the second comparison.
+
+Since $(M+1-i)/(D-i)$ increases with $i$, \eqref{eq:convex} gives
+\[
+ (RR^*)_{ij}
+ =\frac{\sum_{k=l}^{D-1}1/W_{k+1}}{\sqrt{i(D-i)j(D-j)}}
+ < \frac{\sum_{k=l}^{M}g(k)}{\sqrt{i(M+1-i)j(M+1-j)}}
+ =(F_M^*F_M)_{ij}.
+\]
+As $D-1<M$, this proves $\norm R<\norm{F_M}$, excluding equality
+in odd dimension.
+
+\subsection{The cost of adding the last row}
+It remains to prove $\norm{F_M}<\norm{F_{M-1}}$ for $M\ge3$.
+The old block of $F_M$ contracts entrywise. Each nonzero squared
+entry is multiplied by at most
+\[
+ (1-1/(2M))(1-1/M)=1-\epsilon,\qquad
+ \epsilon=\frac{3M-1}{2M^2}.
+\]
+The last column is zero above the new row. By nonnegativity of the
+entries and addition of squared output norms,
+\[
+ \norm{F_M}^2\le (1-\epsilon)\norm{F_{M-1}}^2+
+ \frac{2H_M}{(M+1)M(2M+1)} .
+\]
+The added term is the squared norm of the last row. The first column
+alone gives
+\[
+ \norm{F_{M-1}}^2\ge
+ \frac{H_M-\sum_{i=M}^{2M-1}1/i}{(M-1)M}>
+ \frac{H_M-1}{(M-1)M}.
+\]
+The added term is smaller than $\epsilon$ times this last bound, since
+\[
+ \frac{4M^2(M-1)}{(3M-1)(M+1)(2M+1)}
+ <\frac{2(M-1)}{3(M+1)}\le 1-\frac1{H_M}.
+\]
+For the last step $H_M\ge3(M+1)/(M+5)$ by induction from $M=1$,
+using $12(M+1)<(M+5)(M+6)$.
+
+At $M=2$ the minimising chain has squared links $32,32,80$.
+Its characteristic polynomial is $\lambda^4-144\lambda^2+2560$.
+The smaller squared eigenvalue is $72-8\sqrt{41}$. This completes
+the proof of \cref{thm:sharp}.\hfill\qedsymbol
+
+\section{Measuring the phase from both ends}\label{sec:shoot}
+The matrix in \eqref{eq:F} takes weighted partial sums.
+Its inverse is a first difference. The same difference, with
+different weights, occurs at $J=1$.
+
+\subsection{The two difference equations}
+For $i=1,\dots,M$, use the following resistances $\rho_i$, masses
+$\mu_i$ and initial lengths $h$.
+\begin{equation}\label{eq:weights}
+\renewcommand{\arraystretch}{1.55}
+\begin{array}{c c c c}
+\toprule
+ d&\rho_i&\mu_i&h\\ \midrule
+ 1&\dfrac1i+\dfrac1{p-i}&\dfrac1i-\dfrac1{p+i}&0\\[5pt]
+ 2&\dfrac1i+\dfrac{i}{p^2-i^2}&
+ \dfrac12\left(\dfrac1i+\dfrac1{i+1}\right)&\half\\[3pt]
+\bottomrule
+\end{array}
+\end{equation}
+The squared frequencies $\omega_{d,k}^2$ are the eigenvalues of
+\begin{equation}\label{eq:pencil}
+ \frac{\sum_{i=1}^M (Y_i-Y_{i-1})^2/\rho_i}
+      {\sum_{i=1}^M\mu_iY_i^2},\qquad Y_0=0 .
+\end{equation}
+Indeed for $d=1$ the matrix with entries
+$\sqrt{\mu_i}\one_{j\le i}\sqrt{\rho_j}$ is $p F_M$.
+Its inverse takes the mass-normalised coordinates $\sqrt{\mu_i}Y_i$
+to $(Y_i-Y_{i-1})/\sqrt{\rho_i}$. For $d=2$ the spin-one pencil of
+\cite[\S6]{Fitch} has coinciding pairs with endpoints $0,p$ in
+ordinary spin units. Its coefficients for $(q/8)^2$ are
+$A_i^-=0$, $A_i^+=i(p^2-i^2)/2=p^2/(2\rho_i)$, and its mass is
+$(2i+1)/(i(i+1))=2\mu_i$. The final coefficient $A_p^+$ vanishes.
+This gives \eqref{eq:pencil} with $\omega=q/(4p)$.
+In either case the form is positive definite and has $M$ eigenvalues.
+
+For a trial frequency $\omega>0$ start at $Y_0=0$, $Z_1=1$ and set
+\begin{equation}\label{eq:shoot}
+ Y_i=Y_{i-1}+\omega\rho_i Z_i,\qquad
+ Z_{i+1}=Z_i-\omega\mu_i Y_i .
+\end{equation}
+The end condition is $Z_{M+1}=0$. Eliminating $Z$ gives precisely the
+eigenvalue equation of \eqref{eq:pencil} including the free right
+end. An eigenvector with $Y_1=0$ would vanish by the recurrence, so
+normalising $Z_1=1$ loses no solutions. This also proves simplicity.
+
+\subsection{A continuous angle for a discrete problem}
+Put $u_0=h$, $u_i=h+\sum_{j\le i}\mu_j$ and $L=u_M$. Directly,
+\begin{equation}\label{eq:length}
+ L=\begin{cases}
+ H_M+H_p-H_{p+M},&d=1,\\
+ H_M+1/(2p),&d=2,
+ \end{cases}
+ \qquad L=\ell_d+O(p^{-1}).
+\end{equation}
+Here $H_n=\log n+\gamma+O(1/n)$ by integral comparison.
+Let $I_i=(u_{i-1},u_i)$ and define a function $D$ up to its values
+at the jump points by
+\[
+ D(x)=\sum_{j=1}^i\rho_j-x\quad (x\in I_i),\qquad
+ D(x)=-x\quad(0<x<h).
+\]
+On $I_i$ hold $Y=Y_i$ constant and interpolate $Z$ linearly
+from $Z_i$ to $Z_{i+1}$. Before the first interval use $Y=0$, $Z=1$.
+At $u_{i-1}$ the jumps of $Y$ and $\omega DZ$ coincide. Thus
+\[
+ U=Y-\omega DZ
+\]
+is continuous, including the initial value $U(0)=0$. The end condition
+$Z(L)=0$ is unchanged. Between jumps,
+\begin{equation}\label{eq:shear}
+ U'=\omega Z+\omega^2D(U+\omega DZ),\qquad
+ Z'=-\omega(U+\omega DZ).
+\end{equation}
+The vector never vanishes, by uniqueness. Its continuous angle
+$\theta=\ar(Z+\ii U)$, starting at zero, satisfies
+\begin{equation}\label{eq:theta}
+ \theta'=\omega+\omega^2 D\sin(2\theta)+\omega^3 D^2\cos^2\theta .
+\end{equation}
+One can also shoot from the right, with $Z(L)=0$, $U(L)=1$.
+Measuring the complementary angle $\varphi$ backwards from zero
+in the variable $y=L-x$ replaces $D$ by $D(L-y)$ and $\cos^2$
+by $\sin^2$ in \eqref{eq:theta}. The two solutions are proportional
+at $L/2$ exactly when
+\begin{equation}\label{eq:match}
+ \Psi_M(\omega)\coloneqq \theta(L/2)+\varphi(L/2)
+       \ \in\ \tfrac\pi2+\pi\mathbb Z .
+\end{equation}
+
+\subsection{The two limiting coefficients}
+For the left end take $v_i=H_i+h/(i+1)$ for $i\ge0$. For the right
+end measure distance $y$ from that end. Define
+\begin{equation}\label{eq:ends}
+ a(x)=\begin{cases}
+ -x,&0<x<h,\\
+ H_i-x,&v_{i-1}<x<v_i,\quad i\ge1,
+ \end{cases}
+ \qquad b(y)=-\frac1d\log(1-e^{-dy}) .
+\end{equation}
+Both coefficients decay exponentially at infinity. Indeed
+$|a(x)|\le 2/i$ on the $i$th interval and $v_i\le 2+\log i$.
+The logarithmic singularity of $b$ at zero is square integrable.
+
+\begin{lemma}\label{lem:approx}
+For $(E,f)=(D(x),a(x))$ or $(D(L-x),b(x))$ one has
+\[
+ \int_0^{L/2}\bigl(|E-f|+|E^2-f^2|\bigr)\dd x
+       =O(p^{-1/2}\log p).
+\]
+\end{lemma}
+
+\begin{proof}
+Uniformly for $1\le i\le M$, $u_i=\log i+O(1)$.
+On the left half the indices are $O(\sqrt p)$, since
+$L=\log p+O(1)$. Replacing the partial resistance sum by $H_i$
+costs $O(i/p)$ pointwise there, by \eqref{eq:weights}.
+The remaining two step functions have jumps $1/i$ at $u_{i-1}$
+and $v_{i-1}$. The endpoints differ by at most $i/p$. Hence the
+integrated cost of moving them is at most
+$\sum_{i\le C\sqrt p}(1/i)(i/p)=O(p^{-1/2})$.
+Both functions after subtraction of $x$ are bounded on this half,
+so the same estimates control the squares.
+
+On the right half $i\ge c\sqrt p$ for some absolute $c>0$.
+For $x\in I_i$, write $t=i/p$, $y=L-x$ and put
+\[
+\begin{array}{c cc}
+ d&Y_*(t)&B_*(t)\\ \midrule
+ 1&\log((1+t)/(2t))&\log((1+t)/(1-t))\\[2pt]
+ 2&-\log t&-\frac12\log(1-t^2).
+\end{array}
+\]
+The table is chosen so that $B_*(t)=b(Y_*(t))$. We have
+\begin{equation}\label{eq:rightapprox}
+ y=Y_*(t)+O(1/i),\qquad
+ D(x)=B_*(t)+O\bigl(1/i+1/(p-i)\bigr).
+\end{equation}
+For the first estimate compare $\sum_{j=i}^{p-1}\mu_j$ with the
+integral from $i$ to $p$ of $1/s-1/(p+s)$ or $1/s$.
+For the second, at $u_i$ the value from the left is
+$\sum_{j\le i}(\rho_j-\mu_j)-h$. It equals
+\[
+ \frac1p\sum_{j=1}^i B_*'(j/p)
+ \quad\text{for }d=1,\qquad
+ \frac1p\sum_{j=1}^i B_*'(j/p)-\frac1{2(i+1)}
+ \quad\text{for }d=2 .
+\]
+The increasing integrands give errors bounded by $B_*'(t)/p$,
+and moving inside the cell costs at most $1/i$.
+
+If $i\le p-2$, then $y$ and $Y_*(t)$ are both at least
+$(p-i)/(4p)$. For $y$ use the $p-i-1$ full remaining masses,
+each at least $1/(2p)$. For $Y_*$ use the same lower bound on the
+integrand over $[i,p]$. The derivative bound $|b'(y)|\le1/y$
+therefore shows that $|D(x)-b(y)|=O(1/i+1/(p-i))$.
+The two functions are $O(\log p)$ on these cells. As $\mu_i\le1/i$,
+the integrated error before the square is
+\[
+ O\left(\sum_{c\sqrt p\le i\le p-2}
+          \left(\frac1{i^2}+\frac1{i(p-i)}\right)\right)
+ =O(p^{-1/2}).
+\]
+The final cell has length $O(1/p)$ and $D=O(\log p)$. Integrating
+$1+|\log y|^2$ there contributes $O(p^{-1}\log^2 p)$.
+\end{proof}
+
+\subsection{Adding the endpoint phases}
+Let $\theta_a$ and $\varphi_b$ solve the respective angle equations
+on the half-line with coefficients $a,b$, starting at angle zero.
+Set
+\[
+ \delta_L(\omega)=\lim_{x\to\infty}(\theta_a(x)-\omega x),\qquad
+ \delta_R(\omega)=\lim_{y\to\infty}(\varphi_b(y)-\omega y).
+\]
+The next lemma isolates the only approximation in the proof.
+
+\begin{lemma}\label{lem:match}
+The limits exist and are continuous for $\omega\ge0$, vanishing
+at zero. Uniformly on $[0,W]$,
+\[
+ \Psi_M(\omega)=\omega\ell_d+\delta_L(\omega)+\delta_R(\omega)
+               +O_W(p^{-1/2}\log p),\qquad
+ \Psi_M'(\omega)=L+O_W(1).
+\]
+\end{lemma}
+\begin{proof}
+With coefficient $E$ write either angle as $\omega x+\beta(x)$.
+The right side of the equation for $\beta$ has modulus and
+Lipschitz constant in $\beta$ bounded by $C_W(|E|+E^2)$.
+These bounds are integrable, giving unique absolutely continuous
+solutions, by the integral equation on successive intervals of
+small integral. They give the limits and continuity by uniform
+convergence on bounded frequency intervals. The tails of the
+limiting integrals beyond $L/2$ are $O_W(e^{-L/2})$.
+For two coefficients the difference at a common angle is bounded
+by $C_W(|E-f|+|E^2-f^2|)$. Gronwall's inequality,
+\cref{lem:approx} and \eqref{eq:length} give the first estimate.
+
+For the derivative, the partial derivative of the equation's right
+side with respect to $\omega$ at fixed $\beta$ is bounded by
+$C_W(1+x)(|E|+E^2)$. Its integral is uniformly bounded, since the
+limiting coefficients have finite first moments in this estimate,
+and multiplying the error of \cref{lem:approx} by $1+L$ still
+gives a bounded quantity. Differentiating the finite interval
+equations on each cell and applying Gronwall again gives
+$\partial_\omega\beta=O_W(1)$ at the midpoint from either end.
+\end{proof}
+
+Since $\Psi_M(0)=0$, for all large $M$ the crossings in
+\eqref{eq:match} up to $W$ occur once each, at $\Psi_M=\alpha_k$
+in order. This gives the count in \cref{thm:phase}. It remains
+to evaluate the two limiting phases.
+
+\section{A single equation for the two ends}\label{sec:left}
+
+\subsection{The right solution and its moments}
+Fix $\omega>0$ and put $r=\omega/d$.
+At the right end solve \eqref{eq:shear} in the backwards coordinate
+$y$ with $D=b(y)$, $U(0)=1$, $Z(0)=0$. Thus the continuous argument
+of $U+\ii Z$ is $\varphi_b$. Undo the change of variable $U$ and set
+\[
+ t=e^{-dy},\qquad F(t)=U(y)+\omega b(y)Z(y),\qquad G(t)=Z(y).
+\]
+Near $y=0$ the continuous vector is bounded and
+$Z=O_\omega(y(1+|\log y|))$ by integration. Thus $bZ\to0$.
+Using $b'(y)=-t/(1-t)$ in the backwards equations gives
+\begin{equation}\label{eq:FG}
+ F'=\frac{rG}{t(1-t)},\qquad G'=-\frac{rF}{t},
+ \qquad F(1)=1,\quad G(1)=0 .
+\end{equation}
+These data determine the bounded solution uniquely. In fact the
+difference of two solutions satisfies
+$|G(t)|\le C_r(1-t)\sup_{s\in[t,1]}|F(s)|$ near one, and integrating
+the first equation makes the supremum zero on a sufficiently short
+interval. Ordinary uniqueness applies elsewhere.
+
+At zero there is a nonzero complex number $C=C(r)$ with
+\begin{equation}\label{eq:out}
+ F(t)+\ii G(t)=C t^{-\ii r}+O_r(t).
+\end{equation}
+Indeed $(t^{\ii r}(F+\ii G))'=r t^{\ii r}G/(1-t)$.
+On $(0,\half]$ its modulus is bounded by a constant times the
+modulus of the rotated vector. Both upper and positive lower bounds
+follow by integrating the logarithmic norm derivative. The bounded
+derivative then gives the limit with the stated error.
+Since $b(y)=O(t)$, $\delta_R$ is a continuous argument of $C$.
+
+\begin{lemma}\label{lem:moment}
+The right phase is
+\[
+ \delta_R=2S(r)-S(2r).
+\]
+\end{lemma}
+\begin{proof}
+From \eqref{eq:FG},
+\begin{equation}\label{eq:leg}
+ -\bigl(t(1-t)F'\bigr)'=r^2 F/t .
+\end{equation}
+For $\Rs z>0$ put $m(z)=\int_0^1 t^{z-1}F(t)\dd t$.
+Testing \eqref{eq:leg} against $t^z$ and integrating twice by parts
+gives
+\[
+ (z+1)m(z+1)=(1+r^2/z^2)\,z m(z).
+\]
+The boundary terms vanish by \eqref{eq:FG}, boundedness and
+$\Rs z>0$. Since $(z+n)m(z+n)\to F(1)=1$ by concentration at one,
+\[
+ m(z)=\frac{z}{z^2+r^2}\prod_{j=1}^\infty
+                 \frac{(j+z)^2}{(j+z)^2+r^2}.
+\]
+Multiply by $z-\ii r$ and take $z=\ii r+\varepsilon$,
+$\varepsilon\downarrow0$. Equation~\eqref{eq:out} gives $C/2$ on the
+left, by writing $F$ as the real part of the leading term plus
+$O_r(t)$. The product converges locally uniformly at $\ii r$, so
+\begin{equation}\label{eq:C}
+ C(r)=\prod_{j=1}^\infty\frac{(1+\ii r/j)^2}{1+2\ii r/j}.
+\end{equation}
+The sum of arguments is $2S(r)-S(2r)$. It agrees with $\delta_R$
+modulo $2\pi$, hence exactly by continuity from zero.
+\end{proof}
+
+\subsection{The discrete solution at the left}
+With coefficient $a$, undoing the same change of variable gives the
+infinite recurrence \eqref{eq:shoot} with
+\[
+ \rho_n=1/n,\qquad
+ \mu_n=v_n-v_{n-1}=
+ \begin{cases}
+ 1/n,&d=1,\\
+ (1/n+1/(n+1))/2,&d=2 .
+ \end{cases}
+\]
+In particular, for some $A>0$,
+\begin{equation}\label{eq:amp}
+ Z_n+\ii Y_n=A\exp\bigl(\ii\omega H_n+\ii\delta_L\bigr)+o(1).
+\end{equation}
+To see the amplitude assertion, the leading part of
+\eqref{eq:shear} is a rotation. The logarithmic derivative of the
+norm of $(U,Z)$ is bounded in absolute value by
+$C_\omega(|a|+a^2)$, so the norm has a finite positive limit.
+At the start of cell $n$ we have $v_{n-1}=H_n+O(1/n)$ and
+$Y_n-U(v_{n-1})=\omega(H_n-v_{n-1})Z_n=O_\omega(1/n)$.
+This proves \eqref{eq:amp} with the phase of \cref{lem:match}.
+
+For both values of $d$ introduce
+\[
+ P_n=\prod_{j=1}^n(1+\ii r/j),\qquad
+ B(r)=\lim_{n\to\infty}P_n e^{-\ii rH_n},\qquad P_0=1.
+\]
+The limit is nonzero since the logarithms after removal of the
+linear terms are $O_r(j^{-2})$. Its continuous argument is $S(r)$.
+We will prove
+\begin{equation}\label{eq:left}
+ \delta_L=\delta_R+d S(r).
+\end{equation}
+
+\subsection{Spin one half. A generating function}
+Here $\omega=r$. For $0<w<1$ put
+\[
+ f(w)=(1-w)\sum_{n\ge1}Y_n w^n,\qquad
+ g(w)=(1-w)\sum_{n\ge1}Z_n w^{n-1}.
+\]
+Their coefficients are first differences, so \eqref{eq:shoot} gives
+$f'=r g/(1-w)$ and $g'=-r f/[w(1-w)]$. At $w=0$ we have
+$f=0$, $g=1$. By uniqueness in \eqref{eq:FG},
+\[
+ g(w)+\ii f(w)=F(1-w)+\ii G(1-w).
+\]
+On the other hand,
+\[
+ (1-w)\sum_{n\ge0}P_n w^n=(1-w)^{-\ii r},
+\]
+by the binomial series or the recurrence for $P_n$.
+By \eqref{eq:amp}, $Z_n+\ii Y_n=A e^{\ii\delta_L}P_n/B(r)+o(1)$.
+Take the same weighted sum. The error tends to zero as $w\uparrow1$.
+Shifting the bounded $Z$ series by one place costs $O(1-w)$.
+Thus \eqref{eq:out} gives $A e^{\ii\delta_L}=C(r)B(r)$ and
+\eqref{eq:left} follows for $d=1$.
+
+\subsection{Spin one. Legendre moments}
+Here $\omega=2r$. The factor $(2n+1)/(2n(n+1))$ in the mass
+suggests using the three-term recurrence and the differential
+equation of the Legendre polynomials together. Take
+\[
+ L_n(t)=\frac1{n!}\frac{\mathrm d^n}{\mathrm dt^n}
+                   \bigl[t^n(1-t)^n\bigr].
+\]
+We use $L_n(0)=1$ and the identities
+\begin{align}
+ -(t(1-t)L_n')'&=n(n+1)L_n,\label{eq:poly}\\
+ (2n+1)(1-2t)L_n&=(n+1)L_{n+1}+nL_{n-1}\qquad(n\ge1).
+ \label{eq:polyrec}
+\end{align}
+For completeness, integration by parts gives orthogonality to
+polynomials of lower degree. The differential operator in
+\eqref{eq:poly} is symmetric on polynomials and preserves degree,
+so its leading coefficient action proves \eqref{eq:poly}.
+In $(1-2t)L_n$ orthogonality and reflection about $\half$ leave
+only $L_{n+1}$ and $L_{n-1}$. The leading coefficient
+$(-1)^n\binom{2n}{n}$ of $L_n$ and the value at zero fix both
+coefficients. Integrating the defining formula by parts $n$ times gives
+$\norm{L_n}_{L^2(0,1)}^2=\binom{2n}{n}\int_0^1t^n(1-t)^n\dd t=1/(2n+1)$.
+
+Set
+\[
+ W_n=\int_0^1 (1-L_n(t))F(t)\frac{\dd t}{t}.
+\]
+These moments are finite since $1-L_n$ vanishes at zero.
+By \eqref{eq:leg} and \eqref{eq:poly},
+$r^2 W_n=-n(n+1)\int_0^1 L_n F\dd t$. The factor $1-L_n$ kills
+the boundary term with $t(1-t)F'$ at zero, and $G(1)=0$ kills it
+at one. Using \eqref{eq:polyrec} now gives
+\begin{align*}
+ n(W_n-W_{n-1})-(n+1)(W_{n+1}-W_n)
+ &=-2(2n+1)\int_0^1 L_n F\dd t\\
+ &=\omega^2\mu_n W_n .
+\end{align*}
+This is exactly the recurrence for $Y_n$. Since $W_0=0$ and
+$W_1=2m(1)>0$ by the moment product, $Y_n=\omega W_n/(2m(1))$.
+
+To extract the phase, for $z\ne0$ on the imaginary axis we have
+\begin{equation}\label{eq:polyM}
+ \int_0^1(1-L_n(t))t^{z-1}\dd t
+ =\frac1z\left(1-\prod_{j=1}^n\frac{j-z}{j+z}\right).
+\end{equation}
+Indeed for real $z>n$, integrating the defining formula by parts
+$n$ times reduces the $L_n$ integral to
+$(-1)^n\binom{z-1}{n}\int_0^1 t^{z-1}(1-t)^n\dd t$.
+Evaluating the last integral by parts gives the product divided by
+$z$. Both sides of \eqref{eq:polyM} are rational in $z$, since the
+constant term of $1-L_n$ vanishes.
+
+Write $F_0+\ii G_0=Ct^{-\ii r}$. By \eqref{eq:out} the function
+$(F-F_0)/t$ is bounded, and its $L_n$ moment tends to zero by the
+norm formula above. Its integral is $\Is C/r$, by integrating
+$(G-G_0)'=-r(F-F_0)/t$ and using the values at both ends.
+Taking $z=-\ii r$ in \eqref{eq:polyM} therefore gives the cancellation
+\begin{align*}
+ W_n&=\Rs\left[\frac{C}{-\ii r}
+                \left(1-\frac{P_n}{\overline{P_n}}\right)\right]
+           +\frac{\Is C}{r}+o(1)\\
+    &=\frac1r\Is\left(C\,\frac{P_n}{\overline{P_n}}\right)+o(1).
+\end{align*}
+This is a positive multiple of
+$\sin(\omega H_n+\delta_R+2S(r))$ up to $o(1)$.
+The imaginary part of \eqref{eq:amp} gives the same sequence up to
+a positive factor. Since $\omega H_n$ increases without bound with
+increments tending to zero, it approaches every angle modulo $2\pi$
+along subsequences. The two phases agree modulo $2\pi$.
+Continuity from zero removes that ambiguity here and in the
+generating function argument, proving \eqref{eq:left}.
+
+\subsection{The first nonconstant correction}
+Adding the two phases gives
+$\delta_L+\delta_R=2(2S(r)-S(2r))+dS(r)=\Delta_d(r)$.
+\Cref{lem:match} now gives \eqref{eq:quant}.
+For $|2r|<1$, absolute convergence permits the expansion
+\[
+ \Delta_d(r)=\sum_{m=1}^\infty
+   \frac{(-1)^m(4+d-2^{2m+2})}{2m+1}\,\zeta(2m+1)r^{2m+1}.
+\]
+The leading term is $(12-d)\zeta(3)r^3/3$.
+For fixed $k$, the count for each $W>0$ implies $\omega\to0$.
+Hence $\omega=\alpha_k/\ell_d+O_k(\ell_d^{-4})$
+by \eqref{eq:quant} and $\Delta_d(r)=O(r^3)$ near zero.
+Dividing \eqref{eq:quant} by $\omega$ gives \eqref{eq:next}.
+Successive substitution gives every algebraic order in $1/\ell_d$,
+since the derivative of the left side is $\ell_d+O(1)$ and the
+error in \eqref{eq:quant} is smaller than every such power.
+This proves \cref{thm:phase}.\hfill\qedsymbol
+
+\section{How the proof was found, and the use of AI}\label{sec:history}
+The sharp constant is the first conjecture of \cite[Section 11]{Fitch}. Whether
+$\pi$ and $2\pi$ are the limits is a question of its Section 7. In late December
+2026 a session of OpenAI's Codex took up both. It found the proofs and first wrote
+them, partly through separate tasks that could not see each other's work. The
+comparison of averages in \cref{sec:chains} was found twice in this way. One task
+derived the two limits and their first corrections by perturbation of an integral
+operator, and its result agrees with \cref{thm:phase}.
+
+\paragraph{Use of AI.}
+Five further Codex sessions read successive versions of the paper. A session of
+Anthropic's Claude then went through the proofs of \cref{thm:sharp,thm:phase} and
+of \cref{prop:cross} line by line. It compared the chain with the spin operators
+for $M\le4$ and tested \cref{thm:sharp} on all $75\,504$ assignments of outer spins
+with $M\le44$ that have a nonzero eigenvalue. It also recomputed the table in \cref{sec:cross} with $40$
+digits, repeated the four programs, and set the paper in its present form.
+These tests are not part of the proofs. The one computation that a proof uses is
+\texttt{crossing.py}, for the levels $M<50000$ in \cref{prop:cross}. The paper has
+not yet been read by an independent human expert, and it has not been formalised.
+
+\appendix
+\crefalias{section}{appendix}
+\section{The crossing at 10844}\label{sec:cross}
+The phase formula explains the eventual signs. This appendix locates
+the crossing exactly, using one finite calculation for $d=1$.
+
+\begin{proposition}{The two ratios and their limits}{cross}
+For $M\ge2$ the two lowest positive eigenvalues in the respective
+families satisfy
+\[
+ \frac{q_{1,1}\log M}{M}
+ \begin{cases}<\pi,&2\le M\le10843,\\ >\pi,&M\ge10844,\end{cases}
+ \qquad \frac{q_{2,1}\log M}{M}<2\pi .
+\]
+Only the first comparison for $M<50000$ uses the computer.
+\end{proposition}
+
+\subsection{The family at spin one}
+Use $Y_i=f(H_i)$ in \eqref{eq:pencil}, where
+$f(x)=\sin(\pi x/(2H_M))$. Since $\rho_i\ge 1/i$, Cauchy--Schwarz
+bounds the numerator by $\int_0^{H_M} (f')^2\dd x$.
+The denominator is at least the trapezoidal sum of $f^2$ on the
+harmonic mesh, with an extra positive half weight at the last site.
+
+That sum is at least $\int_0^{H_M} f^2\dd x$.
+Indeed let $g(x)=\cos(\pi x/H_M)=1-2f^2(x)$. On the $i$th interval
+the trapezoidal sum of $g$ equals its integral multiplied by
+$z_i\cot z_i$, where $z_i=\pi/(2iH_M)$. This factor increases with
+$i$ because $\sin z\cos z\le z$. The partial integrals of $g$ from
+zero are nonnegative and its full integral is zero. Summation by
+parts gives a nonpositive trapezoidal sum for $g$, as claimed.
+Consequently
+\[
+ q_{2,1}\le\frac{2\pi p}{H_M}<\frac{2\pi M}{\log M}.
+\]
+Here $H_M-\log M>\gamma>1/e\ge(\log M)/M$.
+
+\subsection{A sign test for the first family}
+For \eqref{eq:shoot} let $\mathcal A_\omega$ be the matrix of the
+numerator of \eqref{eq:pencil} minus $\omega^2$ times its denominator.
+Then $\mathcal A_\omega Y=\omega Z_{M+1}e_M$.
+If all $Y_i>0$ and $Z_{M+1}>0$, this matrix is positive definite.
+Indeed for $\xi_i=Y_i v_i$ we have
+\[
+ \xi^t\mathcal A_\omega\xi
+ =\sum_{i=2}^M\frac{Y_{i-1}Y_i}{\rho_i}(v_i-v_{i-1})^2
+       +\omega Z_{M+1}Y_M v_M^2 .
+\]
+Conversely, if $Y_i>0$ and $Z_{i+1}<0$ at any site, the vector
+$Y_1,\ldots,Y_i$ extended constantly to the right gives a negative
+value. Its contribution through site $i$ is $\omega Z_{i+1}Y_i$.
+Thus these two tests put the trial frequency strictly below and
+strictly above the first frequency, respectively.
+
+\subsection{An upper bound for the angle at the trial frequency}
+Now take $M\ge50000$, $d=1$ and
+\[
+ \omega=\frac{\pi M}{2p\log M},\qquad
+ E_*=\frac{\pi}{2\omega}-L .
+\]
+On $I_i$, with $y=L-x$, write $D(x)=A(x)+B(x)$, where
+\[
+ A=u_i-x,\qquad B=B_i=\sum_{j=1}^i\beta_j,\qquad
+ \beta_j=\frac1{p-j}+\frac1{p+j}.
+\]
+Both terms are nonnegative. In the following estimates integrals
+without limits run from $0$ to $L$.
+\begin{lemma}\label{lem:finite}
+For these parameters,
+\begin{align*}
+ &0.115<E_*<0.117,\qquad \omega<0.146,\qquad
+ \omega^2(2+E_* B_M)<0.077,\\
+ &2\int A\le1.65,\qquad
+ \int (2xA+A^2)<2.005,\qquad 2\int AB<0.002,\\
+ &\int B<1.66,\qquad 2\int yB<2.43,\qquad yB\le2 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+The numerical margins here need only elementary sums. We have
+$0.1156<\log2-\gamma<0.1162$ by comparing
+$\log(2n)-H_n$ and $\log(2n)-H_n+1/n$ at $n=2048$.
+Use $0<H_n-\log n-\gamma<1/n$ in \eqref{eq:length},
+$B_M\le 2+\log p$ and $10.8<\log50000<10.9$.
+For example, writing $s=\log M$ gives
+\[
+ |E_*-(\log2-\gamma)-s/M|<4/M,\qquad
+ \omega^2(2+E_* B_M)
+ <\left(\frac{11}{7s}\right)^2\bigl(2+0.117(3+s)\bigr).
+\]
+The last expression decreases for $s\ge10.8$.
+The bounds $\zeta(2)<1.65$ and $\zeta(3)<1.203$ follow by summing
+ten terms and integrating the tails.
+
+The first estimate for $A$ follows from $\mu_i\le1/i$. With $a=u_i-x$,
+the integrand $2xA+A^2$ is $2u_i a-a^2$. As $u_i\le H_i$,
+\[
+ \int (2xA+A^2)\le\sum_{i\ge1}
+ \left(\frac{H_i}{i^2}-\frac1{3i^3}\right)=\frac53\zeta(3).
+\]
+Indeed $\sum H_i/i^2=\sum_{i,j\ge1}1/[ij(i+j)]$ by telescoping in
+$j$. Grouping by $i+j$ gives $2\sum H_{i-1}/i^2$, proving the equality.
+Also
+\[
+ 2\int AB\le\sum_i B_i/i^2\le 2\sum_{j=1}^M\beta_j/j
+       \le8H_M/p<0.002 .
+\]
+
+Put $T_j=\sum_{i=j}^M\mu_i$. Then $B_i\le 2i/(p-i)$ and
+$y\le T_i\le(p-i)/i$, proving $yB\le2$. Interchanging sums gives
+\[
+ \int B=\sum_j\beta_j T_j,\qquad 2\int yB=\sum_j\beta_j T_j^2 .
+\]
+For $t=j/p$ we have $T_j\le Y_*(t)+1/j$ by integral comparison,
+and $\beta_j=f(t)/p$ with $f(t)=2/(1-t^2)$.
+For $a=1,2$, the function $fY_*^a$ decreases on $(0,1)$.
+For $a=1$ differentiate and use $Y_*(t)\le(1-t)/(2t)$,
+and for $a=2$ multiply by the decreasing $Y_*$. Thus
+\[
+ \sum_j\beta_j Y_*(j/p)^a
+ \le\int_0^1 f(t)Y_*(t)^a\dd t
+ =\int_0^\infty \frac{y^a}{e^y-1}\dd y=a!\,\zeta(a+1)
+\]
+by the substitution $y=Y_*(t)$ and the geometric series.
+The extra costs are at most $4H_M/p$ and
+$(2\log p+1)4H_M/p$, respectively, since $Y_*(j/p)\le\log p$.
+They are less than $0.001$ and $0.023$ for $M\ge50000$,
+by $H_M\le 1+\log M$. This proves the remaining bounds.
+\end{proof}
+
+Suppose $\theta$ first reaches $\pi/2$ at $x_0\le L$, and set
+$E=\pi/(2\omega)-x_0\ge E_*$. Up to $x_0$, \eqref{eq:theta} gives
+$\theta'\ge\omega$ and hence
+\[
+ \omega x\le\theta(x)\le\omega(x+E),\qquad
+ \pi/2-\theta(x)\le\omega(y+E_*).
+\]
+Integrate $\theta'-\omega$ and divide by $\omega$.
+For $A\sin(2\theta)$ use $2A\theta$ and for $B\sin(2\theta)$
+use $2B(\pi/2-\theta)$. In the term with $B^2\cos^2\theta$ use
+$B(y+E_*)\le 2+E_* B_M$. Extending the resulting nonnegative
+integrals to $L$ yields
+\begin{align*}
+ E\left(1-2\omega^2\int A\right)
+ &\le \omega^2\left\{
+ \int(2xA+A^2)+2\int AB+
+ [2+\omega^2(2+E_*B_M)]\int(y+E_*)B\right\}.
+\end{align*}
+By \cref{lem:finite},
+\[
+ E\le \frac{0.146^2\{2.005+0.002+2.077(2.43/2+0.117\cdot1.66)\}}
+                {1-1.65\cdot0.146^2}<0.110 .
+\]
+This contradicts $E\ge E_*>0.115$. Hence the angle stays below
+$\pi/2$ and all the $Z_i$ are positive. So are the $Y_i$ by
+\eqref{eq:shoot}. The sign test proves $Q_M>\pi M/\log M$.
+
+\subsection{The finite calculation}
+The included script \texttt{crossing.py} uses only integer arithmetic.
+For a rational trial $q$ the recurrence at $d=1$ is
+\[
+ Y_i=Y_{i-1}+\frac{qZ_i}{2i(p-i)},\qquad
+ Z_{i+1}=Z_i-\frac{qY_i}{2i(p+i)} .
+\]
+Starting with exact $0,1$, the script rounds each increment outwards
+to multiples of $10^{-24}$, reversing endpoints for a negative
+coefficient. It checks positivity of every $Y_i$ it uses and applies
+the sign test only with strict bounds.
+
+Both $Q_M$ and $P(M)=\pi M/\log M$ increase for $M\ge3$.
+On a block $[a,b]$ below the proposed crossing it suffices to
+check $Q_b<P(a)$, using a lower bound for $P(a)$. Above the crossing
+one checks $Q_a>P(b)$ with an upper bound for $P(b)$. The script halves the width of a failed block. A failed singleton
+would stop the calculation.
+The run gave the following complete cover.
+\[
+\begin{array}{crrl}
+\toprule
+ \text{\estabhead{levels}}&\text{\estabhead{count}}&\text{\estabhead{blocks}}&\text{\estabhead{conclusion}}\\ \midrule
+ 3\text{--}10843&10841&2154&Q_M<P(M)\\
+ 10844\text{--}49999&39156&2669&Q_M>P(M)\\ \bottomrule
+\end{array}
+\]
+For the rational bounds use
+$\pi/4=\arctan(1/2)+\arctan(1/3)$ with 64 alternating terms each.
+Reduce logarithms by powers of two to $\log(a/b)$ with
+$1\le a/b\le2$, then sum the first 32 terms of
+$2\sum_{k\ge0}z^{2k+1}/(2k+1)$, $z=(a-b)/(a+b)$.
+The omitted tails are each smaller than $10^{-24}$, by the alternating
+series bound or $3(1/3)^{65}$, respectively. The code includes
+the rounding costs of all retained terms.
+Finally $Q_2<Q_3$ and $P(2)>P(3)$ since $3^2>2^3$.
+This proves \cref{prop:cross}.\hfill\qedsymbol
+
+\subsection{How close is the crossing?}
+The two successive ratios straddle $\pi$ by less than
+$4\cdot10^{-7}$ on each side. Here are strict enclosures for
+$R_M=Q_M\log M/M$. Each interval has width $10^{-10}$.
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+ $M$&\estabhead{lower bound for} $R_M$&\estabhead{upper bound for} $R_M$\\
+\midrule
+ 60&$2.9656431405$&$2.9656431406$\\
+ 4096&$3.1323806172$&$3.1323806173$\\
+ 10843&$3.1415923618$&$3.1415923619$\\
+ 10844&$3.1415930495$&$3.1415930496$\\
+ 16384&$3.1443905284$&$3.1443905285$\\
+ 65536&$3.1506457365$&$3.1506457366$\\
+ 262144&$3.1538653913$&$3.1538653914$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row, \texttt{check.py} applies the sign test at both
+endpoints, rounding the trial $q$ up for the lower bound and down
+for the upper bound. The table is supplementary. The proof of the
+crossing uses the full interval cover and the analytic tail.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{Fitch}
+J.~Z. Fitch, The volume gap at five-valent vertices, preprint, version 1.2.0 (December 2026);
+doi:\href{https://doi.org/10.5281/zenodo.25735004}{10.5281/zenodo.25735004};\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\end{thebibliography}
+
+\end{document}

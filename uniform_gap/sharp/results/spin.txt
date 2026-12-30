@@ -1,0 +1,9 @@
+d 1 M 2 spin and pencil coefficients [1, 0, 144, 0, 2560]
+d 1 M 3 spin and pencil coefficients [1, 0, 728, 0, 115344, 0, 2903040]
+d 1 M 4 spin and pencil coefficients [1, 0, 2448, 0, 1651968, 0, 318062592, 0, 10701766656]
+d 1 M 5 spin and pencil coefficients [1, 0, 6468, 0, 13145264, 0, 9711704256, 0, 2278419251200, 0, 98099527680000]
+d 2 M 2 spin and pencil coefficients [1, 0, 768, 0, 65536, 0, 0]
+d 2 M 3 spin and pencil coefficients [1, 0, 3712, 0, 2985984, 0, 339738624, 0, 0, 0]
+d 2 M 4 spin and pencil coefficients [1, 0, 12032, 0, 40173568, 0, 38050725888, 0, 5566277615616, 0, 0, 0, 0]
+d 2 M 5 spin and pencil coefficients [1, 0, 30912, 0, 302526464, 0, 1083095384064, 0, 1222642971443200, 0, 222651104624640000, 0, 0, 0, 0, 0]
+All eight full characteristic polynomials agree.
