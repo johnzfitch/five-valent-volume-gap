@@ -1,0 +1,11 @@
+# A Uniform Volume Gap at Equal Weights
+
+Draft of December 2026, 46 pages: [`equal_weight_gap.pdf`](equal_weight_gap.pdf). Not part of a release.
+
+Let T = J₁·(J₂×J₃ + J₄×J₅) on the invariant space of five spins. Every nonzero eigenvalue of 8T has modulus at least 10⁻¹², whatever the five spins are. This was the case left open in *The Volume Gap at Five-Valent Vertices*, v1.2.0. With the earlier results it says exactly which five-valent vertices in general position have a gap.
+
+The source is `equal_weight_gap.tex` with `sec*.tex`, `app*.tex` and `refs.tex`. It uses the etch-and-sketch style files and LuaLaTeX. Section 10 says how the proof was found and what AI did.
+
+The proof uses no computer. `code/` has exact checks of its formulas (`signs.py` needs only Python, `identities.py` and `verify.py` need SymPy), and `outputs/` has their results. The three were run again on 30 December 2026 and gave the same output.
+
+No independent expert has read the proof, and there is no formal proof.

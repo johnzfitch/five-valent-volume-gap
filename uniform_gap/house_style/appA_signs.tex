@@ -1,0 +1,79 @@
+\clearpage
+\section{Recognising the four classes by hand}\label{sec:signs}
+
+\paragraph{An upper bound of 384.}
+To check the count of \cite{BR,BRorbits,Fitch}, send the first
+three tangents to the coordinate axes, recording the orientation
+of the map. The fourth has no zero coordinate. Positive rescaling
+of the axes and first three vectors gives
+\[
+ \begin{pmatrix}
+  1&0&0&a_1&a_1 t_1\\
+  0&1&0&a_2&a_2 t_2\\
+  0&0&1&a_3&a_3 t_3
+ \end{pmatrix},\qquad a_i\in\{-1,1\}.
+\]
+The minors using both last columns are signed products
+$a_i a_j(t_j-t_i)$, and those using just one read off signed
+coordinates. So the order of $0,t_1,t_2,t_3$ and the three $a_i$
+suffice. Including orientation gives at most $2\cdot8\cdot24=384$
+labelled sign configurations.
+
+\paragraph{A construction that attains the bound.}
+Choose an oriented cyclic order of the five labels. In that order
+assign vectors $(1,t,t^2)$ with $t=1,2,3,4,5$. Every triple read
+cyclically has positive determinant by the Vandermonde formula.
+Reverse at most two vectors, marking them by filled dots.
+If $s_i=-1$ at the marks and $+1$
+elsewhere, the resulting signs on cyclic triples are $s_i s_j s_k$.
+
+We can recover both choices. Omit $i$ and multiply the four triple
+signs on the remaining labels. An adjacent swap of these labels
+reverses two determinants, so the product is independent of their
+order. Computing it in cyclic order gives
+\[
+ p_i=\prod_{j<k<l,\ i\notin\{j,k,l\}}\epsilon_{jkl}
+     =\prod_{j\ne i}s_j=\left(\prod_j s_j\right)s_i .
+\]
+The minority sign among the $p_i$ identifies the marks, with none
+when all agree. Removing $s_i s_j s_k$ from each triple recovers
+the cyclic order. Indeed after one label is fixed first, the triples
+through it compare every pair of remaining labels. We have obtained
+$4!\,(1+5+10)=384$ distinct configurations, hence all of them.
+
+\begin{schemfigure}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \xx/\cl/\ii/\jj/\order/\ct in
+ {0/5.0/0/0/12345/24,3.7/5.1/1/2/34512/120,7.4/5.2/1/0/12543/120,11.1/5.3/1/3/23145/120}{
+ \begin{scope}[xshift=\xx cm]
+ \draw[esPlotInk!45] (0,0) circle (.69);
+ \foreach \i in {1,2,3,4,5}{
+  \pgfmathtruncatemacro{\marked}{(\i==\ii)||(\i==\jj)}
+  \ifnum\marked=1
+    \fill[esPlotAmber] ({90-72*(\i-1)}:.69) circle (.118);
+  \else
+    \draw[draw=esPlotInk,fill=white,line width=.7pt] ({90-72*(\i-1)}:.69) circle (.085);
+  \fi
+ }
+ \node[text=esPlotInk] at (0,0) {\cl};
+ \node[font=\footnotesize] at (0,-1.12) {\ct\ configurations};
+ \node[font=\footnotesize] at (0,-1.56) {Order $\order$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:signs}%
+\schemcap{FIG.\ \theesfig}{The four classes as marks on an oriented cycle. A filled dot is a reversed vector. Only two marks that are not neighbours give a vertex whose tangents lie in no closed half-space.}
+
+In \cref{fig:signs} number the positions clockwise from the top. The digits give the old
+positions to use for new edges $1$ to $5$, in order. Substitution gives
+the reduced signs in \cref{sec:intro}. Each placement of the marks
+gives $24$ cyclic orders.
+Finally $T_{124}+T_{134}=T_{145}$ on invariants by closure, with the
+two repeated-index terms cancelling as in \cref{lem:grid}.
+Thus $(\alpha,\beta,\beta,0)$ gives exactly the two claimed weights.
+
+The geometric criterion is visible too. On a cyclically ordered
+four-subset, the alternating minors have one sign exactly when
+marked and unmarked positions alternate. Such a subset exists
+precisely for two nonadjacent marks, the last picture.

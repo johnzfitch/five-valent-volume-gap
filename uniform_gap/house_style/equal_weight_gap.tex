@@ -1,0 +1,67 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, so the review notes keep pointing at the right one.
+\numberwithin{equation}{section}
+
+% Figures sit on the kit's non-floating plates; this counter makes them citable.
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={A Uniform Volume Gap at Equal Weights},pdfauthor={John Zachary Fitch},
+  pdfsubject={A lower bound, uniform in all five spins, for the last sign class of the Ashtekar-Lewandowski volume operator at five-valent vertices},
+  pdfkeywords={loop quantum gravity, volume operator, spectral gap, recoupling theory, Jacobi matrices, commutator method,
+  MSC 2020 81Q10, 47B36, 83C45}}
+
+\begin{document}
+
+\begin{center}
+\estitle{A Uniform Volume Gap at Equal Weights}\\[4pt]
+\essubtitle{One lower bound for all five spins settles the last sign class of the
+five-valent Ashtekar--Lewandowski volume. In general position, nonzero volumes
+accumulate at zero exactly when no closed half-space contains the edge
+tangents.}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} At a gauge-invariant five-valent vertex, fix the outgoing
+tangents in general position and let all five positive spins vary. We prove that
+nonzero Ashtekar--Lewandowski volumes accumulate at zero exactly when the tangents
+lie in no closed half-space through the origin. An earlier paper~\cite{Fitch}
+proved that the gap closes for those tangents and reduced the converse to one
+operator, a sum of two equally weighted triple products that share an edge. For
+that operator Canli~\cite{Canli} proved a gap at each fixed spin on the common edge
+and excluded gap closing with a bounded outer spin. Here a single lower bound holds
+for all five spins together: every nonzero volume in this class is at least
+$10^{-6}$ in dimensionless units. The proof uses a bounded commutator and the
+freedom to prescribe one row of a zero mode. By Canli's reductions~\cite{Many}, six
+more sign classes, at valences six and seven, have a gap.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 47B36, 83C45.
+\end{quote}
+
+\input{sec1_intro}
+\input{sec2_grid}
+\input{sec3_row}
+\input{sec4_join}
+\input{sec5_source}
+\input{sec6_neighbours}
+\input{sec7_middle}
+\input{sec8_outer}
+\input{sec9_bound}
+\input{sec10_history}
+\appendix
+\crefalias{section}{appendix}
+\input{appA_signs}
+\input{appB_index}
+\input{refs}
+
+\end{document}

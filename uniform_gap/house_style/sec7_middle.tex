@@ -1,0 +1,610 @@
+\section{The middle range}\label{sec:middle}
+
+\begin{proposition}{The lower estimate in the middle range}{middle}
+Suppose \(B\ge4\), \(c=|Q-h|\le A\), and put
+\[
+ e=A-c,\qquad R=A+c,\qquad T_i=e+s+\delta,\qquad b_i^0=\min(x,T_i).
+\]
+For either parity one can choose the lower multiplier with coefficient
+bound \(b_i\le5b_i^0\) and
+\begin{equation}\label{eq:mid-comparisons}
+ W_-\ge3\cdot10^{-7}M,\qquad
+ \frac{b_i^2 N_i}{K^2 W_-(i)}
+ \le 10^{10}\left(1+\frac hK\chi+\frac{\min(A,Q)}B\right).
+\end{equation}
+Here \(N_i\) uses the base upper multiplier. If \(h\le A/100\), then
+\begin{equation}\label{eq:mid-inf}
+ \rho_i W_-(i)\ge10^{-9} BK\max\{h/A,1/\sqrt h\}.
+\end{equation}
+For \(h\ge A/100\) the multiplier satisfies all of
+\eqref{eq:cornerhyp}.
+\end{proposition}
+
+Throughout this section \(A+h\le K\le2(A+h)\). There is no bend of
+the upper line since \(Q\le A+h=P+H\). We use \(1/2\le\tau\le1\)
+and the bound \eqref{eq:nearN} with constant \(5\cdot10^4\) for \(x\ge A/8\).
+The margin estimate in \eqref{eq:scales} gives
+\(M\ge3B-15/4\ge2B\ge8\). We will use also
+\begin{equation}\label{eq:mid-sizes}
+ 0.8m(B+m)\le A^2\le2m(B+m),\qquad
+ 1\le\chi,\qquad \chi^2\le4\sqrt B .
+\end{equation}
+Indeed \(P^2\ge\sqrt{a^2-1/4}\sqrt{m^2-1/4}\ge0.8am\)
+and \(P^2\le am+1/2\). Use \(P>m+1/2\) and bound \(\chi^2\)
+by \(A^{2/3}\) when \(m\le\sqrt B\), by \(A^2/m^2\) otherwise.
+
+\subsection{The quadratic and its positive terms}
+
+The identities
+\[
+ R-r=\delta+\eta,\qquad s=e+\eta-\delta,\qquad
+ 2A-r=2\delta+s
+\]
+give \(|\eta|\le 2A\), \(1\le T_i\le 3A\) and \(\eta=T_i-2e\).
+To choose the quadratic, try \(F_0(r)=r-\mu r^2\) in \eqref{eq:lower}.
+Replace \(X,Y\) by the linear terms \(4\delta,4(Q-w)\) and the
+centred average of \(F_0\) by its centre value. On \(\delta=0\)
+the part of \(2W_-\) independent of \(M\), divided by four, is
+\[
+ (1-\mu r)eR-r(2A-r)(1-\mu R).
+\]
+At \(r=R\) it vanishes and its derivative is \(2c-\mu R^2\).
+Making the derivative zero gives the square \(e(R-r)^2/R\).
+We therefore set
+\begin{align*}
+ a_*&=\frac{2c}{R^2}, &g&=1-2Aa_*=\frac{e^2}{R^2},\\
+ d_*&=2(1-a_*r)=2g+2a_*(2\delta+s),&
+ C_y&=h d_*+\sigma a_*rs .
+\end{align*}
+In particular \(0\le a_*\le1/(2A)\),
+\(d_*\ge(2\delta+s)/A\ge1/A\).
+For \(\sigma=-1\) we have
+\begin{equation}\label{eq:mid-cy}
+ C_y=2hg+4ha_*\delta+a_*s(2h-r),\qquad
+ 2h-r=2w-s\ge1 .
+\end{equation}
+Thus in both orientations \(C_y\ge2hg+4ha_*\delta\ge2h\delta/A\).
+We retain the nonnegative sum
+\begin{equation}\label{eq:mid-gains}
+ \mathcal E=d_* M+e(\delta+\eta^2/A)+d_*X_2+
+             C_y\bigl([Y_2]_++V\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:mid-quadratic}
+Take \(F_0(t)=t-a_*t^2\), \(G(t)=t\) on \([0,2A]\)
+in \eqref{eq:lower}, with weight \(W_0\). Then \(2W_0\ge\mathcal E/4\).
+\end{lemma}
+\begin{proof}
+All arguments \(r\pm1,s\pm1\) lie in this interval, since \(r,s\ge1\)
+and \(r+s=2x\le2A\). Both functions are nonnegative and vanish at zero.
+Using \(1+F_0'=d_*\) and \(\bar F_0=r-a_*(r^2+1)\) gives
+\begin{equation}\label{eq:mid-exact}
+\begin{aligned}
+ 2W_0={}&d_*(M+X_2/2)
+  +\frac{4e}{R}\bigl((R-r)^2+2r\delta\bigr)\\
+ &+a_*(rs-1)X_2+(C_y+\sigma a_*)Y_2-4a_*(\delta-\eta).
+\end{aligned}
+\end{equation}
+Indeed, with \(\bar F_0\) first replaced by \(r-a_*r^2\), the two
+tangents and the coordinate squares combine to
+\(2d_*(eR-rs)+4a_*rs(R-r)\). Use \(1-a_*R=e/R\).
+Now
+\[
+ (R-r)^2+2r\delta=\eta^2+2R\delta-\delta^2
+                    \ge\eta^2+R\delta .
+\]
+The final term in \eqref{eq:mid-exact} costs only when \(e>s\ge1\).
+Then \(A\ge2\) and
+\[
+ 4a_*(\delta-\eta)\le \frac{2\delta}A+\frac{2|\eta|}A
+ \le e\delta+\frac{e\eta^2}{2A}+2d_*.
+\]
+
+For \(w\ge2\) and \(w\le Q\), \eqref{eq:tangent} gives \(Y_2\ge V\).
+At \(w=1\) we have \(Y_2=Y\ge0=V\).
+For \(v=w-Q>0\), \eqref{eq:profile} gives
+\[
+ Y_2\ge V+2v^2/w-2v/(w^2-1)
+ \ge V-w^{-3}\mathbf1_{\{v<w/(w^2-1)\}},
+\]
+by completing the square. Write \(C'=C_y+\sigma a_*\).
+We have \(C'\ge C_y/2\). In the minus orientation with \(w\ge2\),
+use \(s(2w-s)\ge2w-1\) in \eqref{eq:mid-cy}. For \(w=1\) in that
+orientation \(e=\delta+s\ge1\), so \(2hg/a_*=he^2/c\ge1\)
+and \(s(2w-s)\ge1\).
+
+It remains to bound the loss \(C'/w^3\) in replacing \(C'Y_2\)
+by \(C_y([Y_2]_++V)/4\) when \(0<v<w/(w^2-1)\).
+Indeed \(Y_2+w^{-3}\ge\max([Y_2]_+,V)\) on this interval.
+If \(\sigma=1\), then \(h<w\), \(x\le h+w\),
+\(a_*s\le d_*/2\), and \(C'\le(3w+1/2)d_*\).
+If \(\sigma=-1\), then \(e=\delta+s-v\ge\delta+1/3\) and
+\(e\le\delta+s\). Since \(h\le A+w\), \eqref{eq:mid-cy} gives
+\[
+ C'\le wd_*+2e^2/A+2\delta
+     \le5wd_*+6\delta .
+\]
+For the second inequality, \(e-s=\delta-v\le\delta\) and \(0\le e\le A\)
+give \(e^2-s^2=2e(e-s)-(e-s)^2\le2A\delta\), and we use
+\(s\le2w\) and \(s/A\le d_*\).
+Hence the loss is at most \(5d_*/4+9e\delta/4\) in either case.
+The square contributed at least \(4e\delta+2e\eta^2/A\), leaving
+at least \(3e\delta/4+3e\eta^2/(2A)\) after both losses.
+Since \(M-2-5/4\ge M/4\) and \(rs\ge1\), this proves the claim.
+\end{proof}
+
+\subsection{Restoring the margin near the endpoint}
+
+\begin{lemma}\label{lem:mid-weight}
+If \(A\ge100\) and \(e\le A/20\), take
+\[
+ F(t)=F_0(t)+10^{-6}\varphi(t/A)(t-R)
+ \qquad(0\le t\le2A),
+\]
+where \(\varphi\) is zero up to \(1.51\), one from \(1.79\) on,
+and affine between. Otherwise take \(F=F_0\). The resulting
+weight \(W_1\) with \(G(t)=t\) satisfies
+\begin{equation}\label{eq:mid-weight}
+ 2W_1\ge0.14\,\mathcal E+8\cdot10^{-7}M .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(1.5A\le t\le R\),
+\(F_0(t)\ge t(2A-t)/(2A)\ge3(R-t)/4\), so \(F\) stays
+nonnegative and vanishes at zero. If no addition is made, then
+\(d_*\ge1/A>0.01\) or \(d_*\ge2g\ge1/800\), and the preceding
+lemma suffices. Assume now \(A\ge100\), \(e\le A/20\).
+Then \(a_*\ge0.49/A\). For \(r<1.5A\) the addition vanishes at
+both arguments and \(d_*\ge1/2\).
+
+\paragraph{Bounds for the two profiles.}
+For \(r\ge1.5A\) we have \(\delta\le A/4\), \(z\ge0.745A\) and
+\(\delta-e\le\eta\le A/2\). If \(\sigma=1\), then
+\(w=h+r-x\ge h+A/2\).
+Write \(p_z=P/z\), \(q_w=Q/w\),
+\(L_1(v)=1+v+v^2+v^3\), \(L_2(v)=(1+v)^2\), and
+\(E(v,t)=v^2(v^2-1)/(1-t^{-2})\).
+For \(w\ge2\) put \(E_z=E(p_z,z)\), \(E_w=E(q_w,w)\).
+The exact profiles are
+\begin{equation}\label{eq:mid-profiles}
+\begin{aligned}
+ X&=\delta L_1(p_z)+E_z/z,\qquad
+ \sigma Y=\eta L_1(q_w)+\sigma E_w/w,\\
+ \mathcal D&=M-\delta^2L_2(p_z)+\eta^2 L_2(q_w)-E_z+E_w .
+\end{aligned}
+\end{equation}
+Here \(p_z\le1.35\), \(0\le E_z\le2\) and \(0\le X\le7\delta\)
+by the factorisation
+\(X=\delta(1+p_z)(1+P^2/(z^2-1))\).
+If \(\sigma=1\), then \(q_w\le2\), \(|E_w|\le16\).
+If \(\sigma=-1\) and \(\eta>0\), then \(q_w<1\), \(w\ge2\) and
+\(|E_w|\le1/3\). In general \(E_w\ge-1/3\) for \(w\ge2\).
+Consequently \(\mathcal D\ge M-6\delta^2-3\), also at \(w=1\)
+since \(2(w^2-Q^2)+wY\ge0\) there.
+
+\paragraph{The transition interval \(1.5A\le r\le1.8A\).}
+Let \(D_r=R-r=\delta+\eta\).
+Here \(0.15A\le D_r\le0.5A\), \(\eta\ge(D_r-e)/2\ge D_r/3\)
+and \(d_*\ge1/5\). For \(f(t)=\varphi(t/A)(t-R)\),
+\(|f'|\le1+D_r/(0.28A)\le3\) and \(|\bar f|\le D_r\).
+Thus the change in \(2W_1\), divided by \(10^{-6}\), has modulus
+at most
+\[
+ 3|\mathcal D|+3\eta|X-\sigma Y| .
+\]
+We bound this expression by \(10^5\mathcal E\).
+
+First let \(\sigma=-1\) or \(h\ge A\).
+If \(\sigma=-1\), then \(h\ge0.95A\), \(2h-r\ge0.1h\),
+\(w\le h\) and \(2\delta+s\ge0.2A\), so \eqref{eq:mid-cy}
+gives \(C_y\ge0.0098h\).
+For \(\sigma=1\), \(h\ge A\), use \(C_y\ge h/5\), \(w\le2h\).
+In both cases \(\mathcal E\ge M/5+0.0098\eta^2\).
+By \eqref{eq:mid-profiles}, \(\delta\le2\eta\) and \(\eta\ge5\),
+\[
+ |\mathcal D|\le M+18+33\eta^2,\qquad |X-\sigma Y|\le30\eta .
+\]
+These bounds suffice.
+
+For \(\sigma=1\), \(h<A\), we have \(|\delta-\eta|\le2h+e\)
+and
+\[
+ p_z-q_w=\frac{Q(\delta-\eta)+(Q-P)\eta}{zw},\qquad
+ |p_z-q_w|\le8(h+e)/A ,
+\]
+using \(Q-P=h-e+1/2\), \(q_w\le2\), \(\eta\le w\).
+The derivatives of \(L_1,L_2\) are bounded by \(17,6\) on
+\([0,2]\). Subtracting the terms in \eqref{eq:mid-profiles} gives
+\[
+ |X-\sigma Y|\le83(h+e),\qquad
+ |\mathcal D|\le M+64\eta(h+e).
+\]
+Indeed the first costs \(7|\delta-\eta|+17\eta|p_z-q_w|+1\),
+and the second at most
+\(M+6D_r|\delta-\eta|+6\eta^2|p_z-q_w|+18\).
+Now \(C_y\ge h/5\), \(w\le2A\), \(\eta\ge A/20\) give
+\(\mathcal E\ge M/5+\eta(h+e)/200\).
+This proves the stated change bound. Hence \(2W_1\ge0.15\mathcal E\mkern3mu\)
+in the transition, sufficient for \eqref{eq:mid-weight}.
+
+\paragraph{The endpoint \(r>1.8A\).}
+The change in \(2W_1\) is exactly \(10^{-6}\Pi\), where
+\[
+ \Pi=\mathcal D+(\delta+\eta)(\sigma Y-X).
+\]
+Here \(\delta\le0.1A\), \(z\ge0.895A\), \(p_z\le1.12\) and
+\(\eta\le0.2A\). Thus \(E_z\le1/3\), improving our bound to
+\(\mathcal D\ge M-6\delta^2-2/3\) also at \(w=1\).
+We prove \(\Pi\ge M-1-150\mathcal E\).
+
+When \(\eta\le\delta/2\), we have \(\delta\le2e\). For
+\(\eta\le-\delta\) the added product in \(\Pi\) is nonnegative.
+Otherwise \(0<\delta+\eta\le1.5\delta\).
+For \(\sigma=1\), \(\sigma Y\ge-7\delta\) by factoring \(Y\)
+when \(w>Q\). For \(\sigma=-1\),
+\(\sigma Y=4\eta-Y_2\ge-4\delta-[Y_2]_+\) and \(C_y\ge1.9\delta\).
+Together with \(X\le7\delta\) and the improved bound for
+\(\mathcal D\mkern3mu\) this gives \(\Pi\ge M-1-54e\delta-C_y[Y_2]_+\).
+
+When \(\eta>\delta/2\), \(w\ge2\) and \(q_w\le1.25\), since in
+the plus orientation \(w\ge h+0.8A\). In \eqref{eq:mid-profiles}
+the correction \(\sigma E_w/w\) is favourable, so all adverse
+corrections to \(\Pi\) cost at most \(2/3+(\delta+\eta)/(3z)<1\).
+Replace \(\eta,\eta^2\) multiplying \(L_1(q_w),L_2(q_w)\) by
+\(\delta,\delta^2\), keeping the outer factor \(\delta+\eta\).
+This decreases the expression when \(\eta\ge\delta\), and costs
+at most \(24e\delta\) otherwise since \(\delta-\eta\le e\) and
+both polynomials are at most \(6\) here.
+Their derivatives are nonnegative and bounded by \(10,6\), so
+\[
+ \Pi\ge M-1-24e\delta-42\delta\eta[p_z-q_w]_+ .
+\]
+For \(\sigma=1\) the displayed formula for \(p_z-q_w\) gives
+\([p_z-q_w]_+\le2e/A+2h\eta/(Aw)\).
+For \(\sigma=-1\), \(w\le h\), \(h\ge0.95A\), and
+\(p_z-q_w=\delta/z+\eta/w\le5h\eta/(Aw)\).
+Now \(C_y\ge2h\delta/A\) and \(V\ge\eta^2/w\) give the asserted
+bound on \(\Pi\). Using \(M-1\ge7M/8\) proves \eqref{eq:mid-weight}.
+\end{proof}
+
+\subsection{An additional multiplier when the common spin is small}
+
+We first record estimates at small \(x\) for later use. If \(x\le A/8\),
+then \(A\ge16\) since \(x\ge2\). From \(3x/4\le z<x\),
+\(P=A-1/2\), \(z\ge3/2\), and \eqref{eq:profile},
+\[
+ \frac{A^4}{2x^3}\le X\le\frac{5A^4}{x^3}.
+\]
+Here \(d_*\ge7/4\), \(C_y\ge7h/4\), and \(X_2\ge0.9X\).
+In particular
+\begin{equation}\label{eq:mid-small}
+ \mathcal E\ge M+X+eA/2+hV \qquad (x\le A/8).
+\end{equation}
+
+\begin{lemma}\label{lem:mid-addition}
+If \(h\le A/100\), put \(t=x+w-h=u-J+1\), independently of
+\(\sigma\). Add \(10^{-6} f(t)\) to \(-\alpha_-\), where
+\[
+ f(t)=\frac{t}{h}\varphi_1(t/A)
+\]
+and \(\varphi_1\) equals one up to \(1/2\), zero from \(1\) on,
+and is affine between. For \(h>A/100\) omit this addition.
+With both choices \(b_i\le5b_i^0\) and
+\begin{equation}\label{eq:mid-extra}
+ W_-\ge \mathcal E/20+3\cdot10^{-7}(M+L_i),
+ \qquad
+ L_i=\frac{x(P-Q)_+}{hA}X
+\end{equation}
+where \(L_i\) is set to zero unless \(h\le A/100\), \(x>10h\)
+and \(t\le A/2-1\).
+\end{lemma}
+\begin{proof}
+The addition preserves the signs and the value at zero. Since
+\(1\le x+h-w\le2h-1\), we have \(t+1\le2x\).
+If the addition is active then \(t\le A+1\), hence
+\(x\le A/2+h\le0.51A\) and \(T_i\ge\delta\ge0.49A\).
+Thus \(f(t\pm1)\le2x\) and \(f(t\pm1)\le3T_i\).
+Before either addition the sum of the coefficient maxima is at most
+\(r+s+2\le3x\), and also at most \(4T_i\), since for \(v=r\pm1\)
+\[
+ F_0(v)=v\bigl(g+a_*(2A-v)\bigr)
+ \le2e+2\delta+s+1\le2T_i,\qquad s+1\le2T_i .
+\]
+The first addition before its factor \(10^{-6}\) is bounded by
+\(|v-R|\le2T_i\), and by \(2x\) on its support
+(\(r\ge1.5A\), \(1.51A\le v\le2A\)).
+This proves the coefficient bound. Extend the nonnegative functions by
+zero outside their intervals.
+
+Assume \(h\le A/100\), so \(A\ge100\). By linearity in \(u\),
+the change in twice the weight divided by \(10^{-6}\) is
+\begin{equation}\label{eq:mid-f}
+ f'\mathcal D+\bar f(X-Y).
+\end{equation}
+In particular this formula holds when the original orientation was
+negative. We bound \eqref{eq:mid-f} below by
+\(0.8 L_i-12000\mathcal E\), which suffices by \eqref{eq:mid-weight}.
+
+\paragraph{The transition \(A/2-1<t\le A+1\).}
+We have \(A/4\le x\le0.51A\), so
+\(0.24A\le z,w\le0.52A\), \(d_*\ge0.98\), \(C_y\ge0.98h\).
+When \(Q<h\), the last bound follows from \eqref{eq:mid-cy} since
+\(C_y\ge2h\delta/A\) and \(\delta=A-x\ge0.49A\).
+Also
+\[
+ \mathcal E\ge0.2\bigl(M+A(e+h)\bigr).
+\]
+Indeed \(e\delta\ge0.49eA\) suffices for the second term if
+\(e\ge A/10\). Otherwise \(\sigma=1\), \(Q\ge0.9A\), and
+\(V\ge(0.38)^2 A/0.52\).
+Throughout, \(P,Q\le1.01A\), \(|P-Q|\le e+1.5h\) and \(|z-w|\le h\).
+Consequently
+\[
+ |X-Y|\le1500(e+h),\qquad
+ |\mathcal D|\le M+350A(e+h).
+\]
+To see the first, on \(0\le U\le1.01A\), \(0.24A\le v\le0.52A\)
+the partial derivatives of \(U^4/v^3-v\) have moduli at most
+\(300,950\), respectively. Each profile correction has modulus below
+\(27\) by \eqref{eq:profile}. For the second, \(U^2/v-v\) has
+modulus below \(5A\) and derivatives bounded by \(9,19\), respectively.
+Subtract the squares in \eqref{eq:square}. Each square correction
+has modulus below \(630\).
+Since \(|f'|\le2/h\), \(|\bar f|\le A/h\), this proves the required
+lower bound when \(t>A/2-1\).
+
+\paragraph{The linear part \(t\le A/2-1\).}
+Now \(x\le0.26A\) and \eqref{eq:mid-f} becomes
+\begin{equation}\label{eq:mid-linear}
+ \frac{1}{h}\bigl(M+2(P^2-Q^2+w^2-z^2)
+                   +(w-J)X-(z-J)Y\bigr).
+\end{equation}
+Here \(X\ge0.9A^4/x^3\ge50A\), \(X_2\ge0.9X\) and
+\(d_*\ge1.48\), \(C_y\ge1.48h\), so \(\mathcal E\ge M+X+hV\).
+On \(x\le10h\), \(w\ge2\), the expression
+\((\mathcal D+t(X-Y))/h\) is at least
+\(-10X-1-20[Y]_+\) by \eqref{eq:square}.
+From \eqref{eq:profile}, \([Y]_+\le2000A+20V\).
+Indeed for \(Q\le4w\) factor \(Y\) and use \(|Q-w|\le2A\),
+and otherwise \(V\ge(9/16)Q^4/w^3\).
+At \(w=1\) we have \(Q=1\), and the net coefficient of \(Y\)
+in \eqref{eq:mid-linear} is nonnegative since \(z-w=d\le J-1\).
+These bounds suffice.
+
+On \(x>10h\), \(0.9x\le z,w\le1.1x\), \(0.8x\le w-J\le x\).
+The profile difference satisfies
+\[
+ X-Y\ge\left(\frac{(P-Q)_+}{A}-\frac{10h}{A}
+                         -\frac{12h}{x}\right)X .
+\]
+Indeed the ratio \((V_P(z)-V_Q(z))/X\) equals
+\[
+ \frac{(P-Q)(P+Q)(P^2+Q^2-1)}
+      {P^4-P^2-z^2(z^2-1)}.
+\]
+The fraction after removing \(P-Q\) is at least \(1/P\) and
+at most \(6/A\) since \(P\ge0.995A\), \(Q\le1.01A\),
+\(z\le0.26A\). Use \(Q-P\le1.5h\).
+For \(0.9x\le v\le1.1x\), differentiating \eqref{eq:profile} gives
+\[
+ |V_Q'(v)|=1+\frac{Q^2(Q^2-1)(3v^2-1)}{v^2(v^2-1)^2}
+ \le 10A^4/x^4\le12X/x .
+\]
+Moreover \(|Y|\le2X\), \(2(P^2-Q^2+w^2-z^2)\ge-10hA\).
+Write the last two terms in \eqref{eq:mid-linear} as
+\((w-J)(X-Y)+(w-z)Y\) before division by \(h\).
+This gives the lower bound \(0.8L_i-50X\).
+Above \(t=A+1\) the addition vanishes. This completes the proof.
+\end{proof}
+
+\subsection{Upper weights at neighbours}
+
+\begin{lemma}\label{lem:mid-neighbours}
+The multiplier of \cref{lem:mid-addition} satisfies
+\eqref{eq:mid-comparisons}.
+\end{lemma}
+\begin{proof}
+Suppress \(i\) on \(T_i\) and put \(D_b=(b_i^0/K)^2\).
+By \eqref{eq:mid-extra} and \(b_i\le5b_i^0\), it suffices to prove
+\begin{equation}\label{eq:mid-cost}
+ D_b N_i\le 10^7\mathcal E
+       \left(1+\frac hK\chi+\frac{\min(A,Q)}B\right).
+\end{equation}
+Use primes for coordinates at a neighbouring source.
+Recall that \(\beta=H-d'\), \(1\le\beta\le 2H\le3h\), and that
+the centre of the unclipped upper line is
+\[
+ L=\beta-(1+\tau)(P-z')+(1-\tau)(Q-w').
+\]
+
+\paragraph{Sites with \(x\ge A/8\).}
+By \eqref{eq:nearN}, \(N_i\le5\cdot10^4 N_0\), where
+\[
+ N_0=1+\delta^2+U(\delta+1)+\min(U,\delta+1)V .
+\]
+First suppose \(e\ge T/4\), so \(D_b\le16e^2/K^2\).
+Then \(D_b(\delta^2+U\delta)\le16e\delta\), and
+\(D_b U V\le32C_yV\) since \(C_y\ge 2he^2/R^2\).
+For the other terms,
+\[
+ D_b(1+U)\le32d_*\bigl(2+\min(A,Q)\bigr)+16e\eta^2/A .
+\]
+Indeed \(U\le\min(h,Q)+|\eta|\), \(e^2/A^2\le2d_*\) and
+\(A^2\min(h,Q)/K^2\le\min(A,Q)\).
+Use \(|\eta|\le1+\eta^2\).
+These estimates give \eqref{eq:mid-cost} by \(M\ge B\).
+
+Now suppose \(e<T/4\). Then \(\eta>T/2\), \(s+\delta>3T/4\),
+\(e<2A/3\) and \(a_*\ge3/(8A)\).
+For \(\sigma=-1\) we have \(h\ge A/3\), \(w=Q+\eta\le4h\),
+\(2h-r=2w-s\ge w/2\) since \(s\le\eta+e\).
+It follows from \eqref{eq:mid-cy} that
+\[
+ C_y\ge \frac{9wT}{64A},\qquad
+ \frac{T^2}{4w}\le V\le2T,\qquad
+ \mathcal E\ge\frac{9T^3}{256 A}.
+\]
+Here \(N_0\le6KT\). Thus \(D_b N_0\le 200\mathcal E\).
+
+For \(\sigma=1\), \(C_y\ge h d_*\ge3hT/(4A)\), \(w\le K\), so
+\begin{equation}\label{eq:mid-positive}
+ \mathcal E\ge e\delta+\frac{3hT^3}{16AK}.
+\end{equation}
+If \(h\ge T/32\), then \(N_0\le35hT+hV\).
+Use \(D_b\le T^2/K^2\) for the first term and
+\(D_b\le T/A\) for the second to obtain
+\(D_bN_0\le200\mathcal E\).
+
+It remains to treat \(\sigma=1\), \(h<T/32\). In this case it is
+important to keep the cancellation in \(\mathcal D'\).
+We have \(s\le2h\), \(\delta=T-e-s>11T/16>22h\).
+The unclipped centre satisfies
+\[
+ L\le3h-2\tau\delta+(1-\tau)(s-e)+2
+   \le4h-\delta+2<-1 .
+\]
+Both upper values therefore vanish. Since \(x\ge A/8\) and
+\(A=x+\delta\), we have \(x>3h\). Thus \(z'\ge x/2\),
+\(w'\ge x-h-1\ge x/3>1\) and \(w'\ge2\).
+In particular \(P/z'\le16\), \(Q/w'\le25\).
+Write \(Z_1=P^2/z'-z'\), \(Z_2=Q^2/w'-w'\).
+Since \(|P-z'|,|Q-w'|\le T+1\) and \(T>32\),
+\[
+ |Z_1|,|Z_2|\le27T,\qquad |Z_1-Z_2|\le1000(h+e).
+\]
+For the last bound use
+\[
+ |Z_1-Z_2|\le
+ \frac{(P+Q)|P-Q|}{z'}
+       +\left(1+\frac{Q^2}{z'w'}\right)|z'-w'|,
+ \qquad |P-Q|\le e+1.5h .
+\]
+By \eqref{eq:square} the correction to \(M-Z_1^2+Z_2^2\)
+in \(\mathcal D'\) is at least \(-2\cdot16^4-1\).
+Factoring the profiles gives \(|X'|+|Y'|\le10^5 T\).
+Consequently \eqref{eq:neighbour} gives
+\(N_i\le10^6(h+e)T\). Use \eqref{eq:mid-positive},
+\(D_b\le1\), \(D_b\le T^2/K^2\) and \(T<2\delta\).
+The two terms after multiplication by \(D_b\) are bounded by
+\(10^6(16/3+2)\mathcal E\), proving \eqref{eq:mid-cost}.
+
+\paragraph{Sites with \(x\le A/8\).}
+We first prove the general estimate
+\begin{equation}\label{eq:mid-smallN}
+ N_i\le500\bigl((x+h)X+hV\bigr).
+\end{equation}
+Here \(x/2\le z'\le5x/4\) since \(z'\ge3/2\), so
+\(0\le X'\le15A^4/x^3\le30X\).
+Using \(w'\le z'+J\), \(Q\le A+h\) in the upper line yields
+\[
+ L+\tau\le 2\tau(z'-A)+2h+1+\tau\le2h .
+\]
+Hence \(\bar\alpha+\beta\le5h\).
+For \(w'\ge2\) the second coordinate of \(\mathcal D'\) contributes
+at least \(-1\). When \(Y'<0\) we have \(w'>Q\), and
+\(L+\tau\le\beta\) since \(P-z'\ge1\), so that the last term in
+\eqref{eq:neighbour} is favourable. Otherwise
+\[
+ [Y']_+\le2000A+20V .
+\]
+For \(Q\le4w\) use \(Q/w'\le8\), \(|Q-w'|\le2A+1\) in the
+factorisation of \(Y'\). For \(Q>4w\), use \(w'\ge w/2\),
+\([Y']_+\le4Q^4/(3w'^3)\) and \(V\ge(9/16)Q^4/w^3\).
+At \(w'=1\) the combined \(Y'\) coefficient is nonnegative by
+\eqref{eq:neighbour}. The first coordinate of \(\mathcal D'\)
+contributes at least \(-40xX\). Since \(X\ge256A\), these estimates
+in \eqref{eq:neighbour} give \eqref{eq:mid-smallN}.
+
+If \(e\ge A/4\) or \(h\ge x/8\), then \(\mathcal E\ge A^2/32\).
+Indeed \eqref{eq:mid-small} suffices when \(e\ge A/4\).
+Otherwise \(\eta=s+\delta-e\ge5A/8\), \(w\le9h\), so use \(hV\).
+Since \(x^3X\le5A^4\), we have
+\[
+ D_b xX\le160\mathcal E,\qquad
+ D_b h X\le \frac hK\min\left(\frac{x^2}{A},\frac{160 A}x\right)
+               \mathcal E\le160\frac hK\chi\,\mathcal E .
+\]
+The last estimate uses \(x\ge m\) and a split at \(x=A^{2/3}\).
+Thus \eqref{eq:mid-smallN} proves \eqref{eq:mid-cost} here.
+
+Finally suppose \(e<A/4\) and \(h<x/8\). Then \(\sigma=1\),
+\(3A/4<Q\le1.02A\), and \(L+\tau<0\).
+In particular \(\bar\alpha=0\), and the centred slope also vanishes.
+Here \(x>8\), \(z',w'\ge3x/4\), \(w\le9x/8\),
+and \(V\ge X/33\) by \(\eta\ge5A/8\), \(X\le5A^4/x^3\).
+For the same \(Z_1,Z_2\) as above, direct subtraction gives
+\[
+ |Z_1|,|Z_2|\le2A^2/x,\qquad
+ |Z_1-Z_2|\le4Ae/x+5A^2h/x^2.
+\]
+By \eqref{eq:square} the correction to \(M-Z_1^2+Z_2^2\)
+is at least \(-10A^4/x^4-1\). Thus, keeping this difference
+of squares in place of the term \(-40xX\) above, we obtain
+\[
+ N_i\le10^4\bigl((h+ex/A)X+hV\bigr).
+\]
+Now \(hX\le33hV\) and \(D_b(ex/A)X\le5eA\).
+This proves \eqref{eq:mid-cost} by \eqref{eq:mid-small}.
+\end{proof}
+
+\subsection{The lower infimum}
+
+\begin{proof}[Proof of \Cref{prop:middle}]
+\Cref{lem:mid-neighbours} gives \eqref{eq:mid-comparisons}.
+For \(x\le A/2\) we have \(d_*\ge1\), so \eqref{eq:mid-extra}
+gives \(W_-\ge M/20\). For \(x\le A/8\), use
+\eqref{eq:mid-small} and \(X\ge A^4/(2x^3)\) to get
+\(W_-\ge A^4/(40x^3)\). Thus the hypotheses \eqref{eq:cornerhyp}
+hold whenever \(h\ge A/100\). For smaller \(h\) the corner lemma
+is unnecessary. We use the diagonal bound
+\(2\rho_i\ge(x+h)\sqrt{\min(x,w,h)}\) from \eqref{eq:rho}.
+
+\paragraph{Small \(h\).}
+Let \(h\le A/100\), so \(K\le3A\).
+If \(x\le10h\), then \(x\le A/8\), \(\rho_i\ge h/2\), and
+\eqref{eq:mid-small}, \eqref{eq:mid-extra} give
+\[
+ \frac{\rho_i W_-}{BK}\ge
+ 5\cdot10^{-8}\frac hA+3\cdot10^{-6}\frac{m A}{h^2},
+\]
+using \(A^2\ge0.8mB\). Split at \(h=A^{2/3}\) for
+\eqref{eq:mid-inf}. If \(x>10h\), then \(w\ge x-h+1\),
+\(\rho_i\ge x\sqrt h/2\), and \(W_-\ge6\cdot10^{-7} B\)
+gives
+\[
+ \frac{\rho_i W_-}{BK}\ge10^{-7}\frac{x\sqrt h}A .
+\]
+This gives the \(h/A\) term and also the \(1/\sqrt h\) term when
+\(xh\ge A/100\).
+
+Suppose now \(xh<A/100\), so \(mh<A/100\).
+We show \(P-Q\ge A/(5m)\). Write \(j(v)=\sqrt{v^2-1/4}\).
+The larger roots in \eqref{eq:scales} give
+\[
+ |P^2-a j(m)|\le1,\qquad |Q^2-b j(n)|\le1 .
+\]
+Indeed \(P^2-\sqrt{a^2-1/4}\,j(m)\) lies between zero and one,
+and \(j(m)\le a\), with the same argument for \(Q\).
+The spread bound gives \(|a-b|\le16H\le24h\).
+Since \(A\ge100\), \(am\ge P^2-1/2\ge0.9 A^2\).
+Hence \(b\ge0.89 A^2/m\), and \(Q\le1.01 A\) implies
+\(j(n)\le1.2m\).
+As \(j(v)-v\) increases on \(v\ge1/2\),
+\(|j(m)-j(n)|\ge|m-n|\ge1/2\). Thus
+\[
+ |P^2-Q^2|\ge a/2-24h\cdot1.2m-2\ge0.45a .
+\]
+In the last inequality use \(hm<A/100\), \(a\ge0.9A^2/m>90A\).
+Dividing by \(P+Q\le2.01A\) gives \(|P-Q|\ge A/(5m)\).
+The bound \(Q-P\le h+1/2\) fixes the sign.
+
+Here \(t\le2x\le A/2-1\), so \eqref{eq:mid-extra} yields
+\(W_-\ge6\cdot10^{-8} xX/(hm)\).
+Using \(X\ge A^4/(2x^3)\) gives
+\[
+ \frac{\rho_i W_-}{BK}\ge
+ 5\cdot10^{-9}\frac{A^3}{m B x\sqrt h}
+ \ge4\cdot10^{-9}\frac{A}{x\sqrt h}.
+\]
+This finishes \eqref{eq:mid-inf}.
+\end{proof}

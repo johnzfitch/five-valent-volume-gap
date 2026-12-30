@@ -1,0 +1,42 @@
+SymPy 1.14.0
+trace recurrence zero residual
+grid squared link starting at l zero residual
+grid squared link starting at k zero residual
+coefficient product after magnetic-label shift zero residual
+gamma monotonicity zero residual
+two arbitrary real multipliers zero residual
+simultaneous shift of the two coefficients zero residual
+one-sided shift rejected
+tangent remainder zero residual
+square correction zero residual
+equality of shifted squares zero residual
+middle quadratic, sign -1 zero residual
+corner coefficient zero residual
+trial multiplier on the cut, sign -1 zero residual
+correction if the exact average is retained, sign -1 zero residual
+forced zero, sign -1 zero residual
+slope at the zero, sign -1 zero residual
+square at the chosen slope, sign -1 zero residual
+cubic finite difference, sign -1 zero residual
+middle quadratic, sign 1 zero residual
+trial multiplier on the cut, sign 1 zero residual
+correction if the exact average is retained, sign 1 zero residual
+forced zero, sign 1 zero residual
+slope at the zero, sign 1 zero residual
+square at the chosen slope, sign 1 zero residual
+cubic finite difference, sign 1 zero residual
+affine upper line zero residual
+initial segment zero residual
+clipped case, first derivative zero residual
+clipped case, derivative on the wall zero residual
+last segment, combined signed errors zero residual
+stopping factorization, sign 1 zero residual
+stopping derivative, sign 1 zero residual
+gain at the switch, sign 1 zero residual
+positive stopping profile zero residual
+stopping factorization, sign -1 zero residual
+stopping derivative, sign -1 zero residual
+gain at the switch, sign -1 zero residual
+negative stopping profile zero residual
+Final joining comparison 3200000000000000000000000 < 3999999961600000092160000
+Selected numerical checks passed. Theorem bound 10^-12 for |8T|.

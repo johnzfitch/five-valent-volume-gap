@@ -1,0 +1,250 @@
+\section{The last sign class}\label{sec:intro}
+A fixed assignment of spins gives a finite matrix. The question is
+whether its nonzero eigenvalues can tend to zero as the spins change.
+For the Ashtekar--Lewandowski volume~\cite{AL1998} of a five-valent vertex
+the answer depends on the directions of the five edges. Of the four possible sign classes, just one was left
+to decide. Its two triple products share one angular momentum and
+enter with equal weights.
+
+Let $V_j$ be the spin-$j$ representation of $\mathrm{SU}(2)$, with
+Hermitian generators $[J^a,J^b]=i\epsilon_{abc}J^c$ in units $\hbar=1$.
+Put $T_{ijk}=\mathbf J_i\cdot(\mathbf J_j\times\mathbf J_k)$, with the
+subscripts indicating tensor factors. We study
+\[
+ T=T_{123}+T_{145}\quad\text{on}\quad
+ \mathcal H=\operatorname{Inv}_{\mathrm{SU}(2)}
+          (V_{j_1}\otimes\cdots\otimes V_{j_5}).
+\]
+We call $J=j_1$ the common spin and the other four the outer spins. In
+\cite{Fitch} the common spin is called the distinguished spin.
+
+\begin{theorem}{One bound for all five spins}{gap}
+For every choice of spins
+$j_i\in\{\tfrac12,1,\tfrac32,\ldots\}$ with integral sum,
+\[
+ \mu\in\operatorname{spec}(8T|_{\mathcal H}),\quad \mu\ne0
+ \qquad\Longrightarrow\qquad |\mu|\ge c_*,\qquad c_*=10^{-12}.
+\]
+\end{theorem}
+
+In the dimensionless units of \cite{Fitch} the volume in this class
+is $\sqrt{|8T|}$. Thus each positive volume is at least $10^{-6}$.
+Zero may have arbitrary multiplicity. The theorem is vacuous for an
+empty invariant space or a zero operator.
+
+\subsection{Which vertices have a gap?}
+Fix five outgoing tangents with every three linearly independent.
+For any ordering write $\epsilon_{ijk}$ for the sign of their ordered
+determinant. In the normalisation above the volume is the square root
+of the modulus of the Hermitian operator
+\[
+ \mathcal Q=4\sum_{i<j<k}\epsilon_{ijk}T_{ijk}.
+\]
+On invariants $\sum_i\mathbf J_i=0$. Eliminating edge $5$ gives the
+four reduced signs, in the order $123,124,134,234$,
+\[
+ \sigma_{ijk}=\epsilon_{ijk}-\epsilon_{ij5}
+                       +\epsilon_{ik5}-\epsilon_{jk5}\qquad(i<j<k<5).
+\]
+In the numerical spectra of Brunnemann and Rideout, the smallest
+positive volumes fell as the largest spin increased precisely for
+the vectors with an entry $\pm4$ \cite{BR}. Their later work
+grouped the embeddings by relabellings \cite{BRorbits}. The normal form
+of \cite[Theorem 1.1 and Section 4]{Fitch} turns the four orbits into
+the following list. Up to relabelling and an overall sign,
+$\mathcal Q=4(\alpha T_{123}+\beta T_{145})$. Write $q$ for a nonzero
+eigenvalue modulus of $\mathcal Q$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{lrrll}
+\toprule
+\estabhead{class}&\estabhead{signs} $\sigma$&\estabhead{count}&$(\alpha,\beta)$&\estabhead{spectrum over all spins}\\
+\midrule
+$5.0$&$(0,0,0,0)$&24&$(0,0)$&Identically zero\\
+$5.1$&$(2,0,0,0)$&120&$(2,0)$&$\min q=2\sqrt3$ \cite{Fitch}\\
+\rowcolor{esStickyFill!45}
+$5.2$&$(2,2,2,0)$&120&$(2,2)$&$q\ge c_*$ (\cref{thm:gap})\\
+$5.3$&$(4,2,2,0)$&120&$(4,2)$&$\inf q=0$ \cite{Fitch}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The names follow \cite{Many}. Each vector represents one orbit and the
+counts refer to the $384$ labelled configurations of the ten original
+signs. In class $5.3$ the spins
+$(\tfrac12\,;\,j-\tfrac12,j\,;\,j,j)$ have a positive $q$ of at
+most $4N\sqrt{2N+1}\,2^{-N}$, $N=2j\ge2$ \cite[Section 5]{Fitch}.
+Canli gave a second proof by exact factorisation and a Lean~4 proof
+of the closing result, including its geometric formulation \cite{Closing}.
+The new estimate in the third row supplies the converse.
+\Cref{sec:signs} gives a short way to recover the four classes
+and their counts from the determinant signs alone.
+
+\begin{boxedcorollary}{Five-valent classification}{classification}
+For a fixed gauge-invariant vertex in general position, nonzero volumes
+accumulate at zero over positive spin assignments if and only if the
+tangents lie in no closed half-space through the origin.
+\end{boxedcorollary}
+\begin{proof}
+This geometric condition says that the origin is interior to the
+convex hull. It then lies in a tetrahedron of the tangents by
+Carath\'eodory's theorem, and in its interior by general position.
+Conversely such a tetrahedron rules out a closed half-space.
+For four vectors the coefficients of their dependence are their four
+alternating signed minors. They have one sign exactly for such a
+tetrahedron, equivalently $|\sigma_{ijk}|=4$ after naming one of
+the four vectors $5$. Only class $5.3$ admits such an entry
+\cite[Section 4]{Fitch}. The table proves the assertion.
+\end{proof}
+The quantifier permits every assignment to the fixed edges. We may
+therefore place the spins of the closing sequence on the edges
+specified by the normal form. Sorting the spins first and fixing a
+sign vector in that sorted order imposes an additional constraint
+\cite[Section 5]{Fitch}. Coplanar triples are outside the result.
+
+\subsection{What was known for equal weights}
+The earlier paper proved a gap for $J=\tfrac12,1,\tfrac32,2$, for an outer spin
+$\tfrac12$, and for several other families, including integral $J$
+with two integral and two half-odd outer spins
+\cite[Sections 6 and 7]{Fitch}. Here half-odd means in
+$\tfrac12+\mathbb Z$. Canli's fixed-spin paper \cite{Canli} goes
+further in two distinct directions. Order the outer spins as
+$r_1\le r_2\le r_3\le r_4$ and put $s=r_3+r_4-r_1-r_2$.
+For comparison write $L=q/4$ throughout this subsection.
+This is Canli's eigenvalue modulus since his $C$ is $-T$ by closure
+and his operator is $\pm2C$.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item For \emph{every} fixed $J$, $L\ge c_J>0$ uniformly over the
+outer spins. When $s\le J-1$ and either $J$ is half-odd or the outer
+spins agree modulo one, he obtains the stronger bound
+$c_J r_1/\log^{2J+3}(2+r_1)$ \cite[Theorem 1]{Canli}.
+\item For \emph{every} fixed $N$, $r_1\le N$ implies
+$L\ge c_N(J+\tfrac12)$ with the other spins unrestricted
+\cite[Theorem 3]{Canli}.
+\end{itemize}
+Thus along any sequence closing the gap, \emph{each of the five spins
+would have to tend to infinity}. Canli also restricted how this could
+happen. Here are the main restrictions with $\varepsilon>0$ fixed.
+
+\paragraph{Integral $J$.}
+Mixed residues and repeated outer spins are excluded by bounds
+$(2J+1)/\pi$ and $(2J+1)/\pi^2$, respectively. For one residue class
+Canli gives a product bound and, when $r_3-r_2\ge\varepsilon r_4$,
+a bound $c_\varepsilon(J+\tfrac12)$. He also treats small middle
+differences, with a logarithmic denominator for $r_3-r_2=1$
+\cite[Theorems 4, 8 and 9]{Canli}.
+
+\paragraph{Half-odd $J$.}
+Let $p_1\le p_2\le p_3$ be the three outer spins agreeing modulo one
+and $p_0$ the remaining spin. If $p_3-p_2\ge\varepsilon r_4$, then
+$L\ge c_\varepsilon\sqrt J$, improved to $c_\varepsilon J$ if also
+$J\ge\varepsilon r_4$. The square-root bound holds as well if
+$|p_0-p_1|\ge\varepsilon r_4$ and $J\le\delta_\varepsilon r_4$
+\cite[Theorems 6 and 7]{Canli}. For outer spins $p,p,u,v$ the
+repeated-pair bound here is $2J^2/[19(2p+1)(u+v+1+J)]$
+\cite[Theorem 4(vi)]{Canli}.
+
+\paragraph{Either parity.}
+For pairs with sums $a-1,b-1$ and absolute differences $m,n$,
+put $E=b^2+n^2-a^2-m^2$. When $m$ is integral and $n>0$, Canli
+proves that $E\ge8(J+1)(a+b)$ implies
+$L\ge(2J+1)E/(13\pi b^2)$ \cite[Theorem 5]{Canli}.
+The two multiplier directions behind this bound enter our proof
+in \cref{sec:grid}.
+
+\paragraph{The remaining limit.}
+All five spins can grow while \emph{all} the outer differences stay
+bounded. Take, for instance, a positive integer $k$, $J=k+\tfrac12$ and
+outer spins $k^2,k^2+\tfrac12,k^2+1,k^2+2$. The constants for
+individual $J$ need not give any information along this sequence.
+\Cref{thm:gap} makes the bound independent of $J$ in every
+regime. The conjectured sharp value $\inf q=2\sqrt{18-2\sqrt{41}}$
+for class $5.2$ and the growth conjecture of \cite[Section 11]{Fitch}
+remain open.
+
+\paragraph{Beyond five edges.}
+In his paper on higher valence, Canli proved that each of six
+classes has a gap if and only if class $5.2$ does
+\cite[Theorem 2]{Many}. This settles $6.7$ and $6.9$ at six edges,
+and $7.11$, $7.16$, $7.20$ and $7.30$ at seven. He also showed that
+$7.81$ requires gaps for both $5.2$ and the cubic vertex. Hence
+$7.81$, like $6.14$, now has a gap exactly when the cubic vertex does.
+
+\subsection{Why two colours help}
+Pairing the outer spins gives two labels $\ell,k$ subject to triangle
+inequalities. Each triple changes one label by one. Colouring this
+grid like a chessboard makes $4T$ off diagonal, so we need only the
+positive singular values of one block $\mathcal A$.
+
+For example, take $J=1$ and all outer spins $1/2$. The retained sites
+are $(1,0),(0,1),(1,1)$. The first two couple to the third with
+modulus $\sqrt8$ in $4T$, by the link calculation below. Hence the
+one positive singular value is $4$ and the spectrum of $8T$ is
+$\{-8,0,8\}$. In larger diagrams there can be many independent zero
+modes. Any estimate charging an arbitrary vector for its entire norm
+must account for this freedom.
+
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item \emph{Remove the growing coefficient.}
+A discrete multiplier turns the squared link differences into a
+diagonal form. One coefficient grows like $\ell+k$. After a change
+of diagonal weights its growing part is a commutator with a bounded
+function of $\ell-k$. On a singular pair this costs only the
+\emph{square} of the singular value (\cref{lem:comm}).
+\item \emph{Choose a representative.}
+One link difference changes sign at a computable row. Above this row
+the source multiplier is coercive. Below it we minimise a weighted
+norm, charging exactly for the possible negative contribution.
+The first row can be prescribed by a zero mode
+(\cref{lem:free}), so the minimiser on the short grid extends
+to an admissible vector on the whole grid. Duality puts the estimate
+for this minimum on the other colour (\cref{blem:join}).
+\item \emph{Pay for the change of colour.}
+The troublesome link difference now has the favourable sign.
+It remains to compare the lower weight to the upper losses at
+four neighbours or fewer. The two link differences vanish at
+coordinates $P,Q$ up to an endpoint convention.
+If $|Q-(J+1/2)|\le P+1/2$, a quadratic lower multiplier suffices
+with small corrections (\cref{sec:middle}).
+Otherwise the quadratic must stop earlier.
+An equality of two squared profiles determines where to stop it
+(\cref{sec:outer}).
+\end{enumerate}
+
+\paragraph{Relation to earlier arguments.}
+We use the equal-weight grid and permutation symmetry of
+\cite[Sections 4 and 6]{Fitch}. The diagonal normalisation, the
+integral-spin kernel construction and the two multiplier directions
+come from the fixed-common-spin argument of
+\cite[Sections 4, 10 and 11]{Canli}. We derive the identities used
+here so that no uniform estimate from a fixed-spin result is needed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+\estabhead{symbols}&\estabhead{meaning}&\estabhead{section}\\ \midrule
+$\ell,k\ ;\ u,d$&Coupled spins, their sum and difference&\ref{sec:grid}\\
+$S,\mathcal P\ ;\ D$&Two colours and the diagonal rescaling&\ref{sec:grid}\\
+$m,n\ ;\ a,b$&Pair differences and pair sums plus one&\ref{sec:grid}\\
+$B$&Length of the first chain in the chosen pairing&\ref{sec:pair}\\
+$P,Q\ ;\ M$&Zeros of the profiles and their positive margin&\ref{sec:profiles}\\
+$W_+,W_-\ ;\ B_+,B_-$&Two diagonal forms and their weighted lower bounds&\ref{sec:profiles}\\
+$N_i$&Largest loss at a source next to the lower input $i$&\ref{sec:profiles}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Organisation.}
+\Cref{sec:grid} computes the operator on its grid and proves the commutator bound.
+\Cref{sec:row} removes the spins that one multiplier settles, chooses the two pairs and
+proves that the first row of a zero mode is free. \Cref{sec:profiles} joins the two
+colours in one linear-algebra lemma, and \cref{sec:upper,sec:corner,sec:middle,sec:outer}
+supply its pointwise estimates. \Cref{sec:finish} adds up the constants and proves
+\cref{thm:gap}. \Cref{sec:history} says how the proof was found and how AI was used.
+\Cref{sec:signs} recovers the four sign classes by hand, and \cref{sec:index} lists where
+each local estimate is.

@@ -1,0 +1,249 @@
+\section{The grid and a bounded commutator}\label{sec:grid}
+
+\subsection{Two chains}
+Couple the two outer pairs first. Write
+\[
+ a=j_2+j_3+1,\quad m=|j_2-j_3|,\qquad
+ b=j_4+j_5+1,\quad n=|j_4-j_5|.
+\]
+The rectangle of labels is $\ell=m,\ldots,a-1$, $k=n,\ldots,b-1$,
+in unit steps. Let $L_x$ be the symmetric tridiagonal matrix on the
+first axis with zero diagonal and positive links
+\begin{equation}\label{eq:link}
+ x_\ell^2=\frac{(a^2-\ell^2)(\ell^2-m^2)}{4\ell^2-1}
+ \qquad(m<\ell<a)
+\end{equation}
+between $\ell-1$ and $\ell$. Set $x_m=x_a=0$, even at a removable
+singularity. Define $L_y,y_k$ by replacing $(a,m)$ by $(b,n)$.
+Put
+\[
+ Z=L_x\otimes I+I\otimes L_y,\qquad
+ u=\ell+k,\quad d=\ell-k,\quad H=J+1,\quad h=J+\tfrac12 .
+\]
+Keep the sites $|d|\le J\le u$. Write $S$ for those with $u-J$ odd
+and $\mathcal P\mkern3mu$ for those with $u-J$ even. The two colours are the
+source and target of a rectangular matrix.
+
+\begin{lemma}\label{lem:grid}
+Up to a unitary change of basis, $4T$ is the restriction of $DZD$
+to the retained sites, with $D$ positive diagonal there. Explicitly,
+\begin{align}
+ \gamma(t)&=\frac{\Gamma(t+1)}{\Gamma(t+1/2)},&
+ D^2&=f(u)g_0(d),\label{eq:heron}\\
+ f(u)&=2\gamma((u-J)/2)\gamma((u+J+1)/2),&
+ g_0(d)&=2\gamma((J+d)/2)\gamma((J-d)/2).\notag
+\end{align}
+Thus the nonzero eigenvalue moduli of $8T$ are twice the positive
+singular values of
+\begin{equation}\label{eq:block}
+ \mathcal A=D_{\mathcal P}\mkern2mu Z_{\mathcal P S}D_S .
+\end{equation}
+The spectrum is unchanged under any permutation of the outer spins.
+\end{lemma}
+
+\begin{proof}
+We include the link calculation to fix the normalisation. We use the
+usual spin matrices, with $J_z|\ell,\mu\rangle=\mu|\ell,\mu\rangle$
+and raising coefficient $\sqrt{(\ell-\mu)(\ell+\mu+1)}$.
+The tensor product of spins $v,t$ contains one copy of each spin
+$|v-t|,\dots,v+t$. This follows by counting states of weight $q$
+minus states of weight $q+1$ for $q\ge0$, since each irreducible
+contributes one state at every weight between its extremes.
+
+Write $\mathbf K=\mathbf J_2+\mathbf J_3$ and
+$\mathbf L=\mathbf J_4+\mathbf J_5$. On invariants the first triple
+becomes $-(\mathbf J_2\times\mathbf J_3)\cdot\mathbf L$.
+Indeed move $\mathbf J_1$ to the right and use closure.
+The contraction with $\mathbf K$ vanishes, since the two terms
+from the spin commutation relations cancel. Similarly the second
+triple uses $\mathbf K$ in place of $\mathbf L$. These resulting
+scalars on the four factors can be evaluated on their spin-$J$
+highest vectors. Each such copy couples to spin $J$ on the first
+factor to give one invariant, and a scalar acts on the multiplicity
+space in the same way on each magnetic weight. The triangle conditions
+give precisely the retained sites.
+
+We have
+\[
+ \mathbf J_2\times\mathbf J_3=[\mathbf K^2,\mathbf J_2]/(2i).
+\]
+A vector operator joins only equal or adjacent spins, by the tensor
+product rule with spin one. The commutator eliminates the diagonal.
+Choose phases of the pair irreducibles so that
+\[
+ \langle\ell-1,\mu|J_{2,z}|\ell,\mu\rangle
+       =c_\ell\sqrt{\ell^2-\mu^2},\qquad c_\ell\ge0 .
+\]
+To see the dependence on $\mu$, realise spin $\ell$ on polynomials of
+degree $2\ell$ in $X,Y$, with monomials divided by the square roots
+of the factorials of their exponents. The three second derivatives
+transform as spin one, and $\partial_X\partial_Y$ is their
+weight-zero component. The tensor product rule gives uniqueness up
+to a scalar. Likewise the diagonal vector block for $\ell>0$ is
+$d_\ell\mathbf K$, with
+\[
+ d_\ell=\frac{\ell(\ell+1)+j_2(j_2+1)-j_3(j_3+1)}{2\ell(\ell+1)}
+\]
+by contraction with $\mathbf K$.
+Take the trace of $\mathbf J_2^2$ on that block. The three components
+give equal sums of squares by rotation, and
+$3\sum_{\mu=-\ell}^{\ell}(\ell^2-\mu^2)=\ell(4\ell^2-1)$. Hence
+\[
+ \ell(4\ell^2-1)c_\ell^2+(\ell+1)(4(\ell+1)^2-1)c_{\ell+1}^2
+ =(2\ell+1)\big(j_2(j_2+1)-d_\ell^2\ell(\ell+1)\big).
+\]
+Starting at $c_a=0$ and descending to $\ell>m$ gives
+$c_\ell^2=x_\ell^2/(4\ell^2)$. Indeed substitution reduces the two
+terms on the left to $(a^2-s^2)(s^2-m^2)/(4s)$ at $s=\ell,\ell+1$,
+whose sum is the right side.
+
+On the link $\ell\to\ell-1$, $\mathbf J_2\cdot\mathbf L$ may be
+replaced by $\mathbf J_2\cdot(\mathbf K+\mathbf L)$ since
+$\mathbf J_2\cdot\mathbf K$ is diagonal. As before, on spin $J$ the
+vector block is proportional to the total spin, so this contraction
+equals $J+1$ times the highest-vector matrix element of $J_{2,z}$.
+Put $r=u-J$. The normalised highest vector of the pair $(\ell,k)$
+has coefficients
+\[
+ (-1)^i\sqrt{\binom ri(2\ell-i)!(2k-r+i)!/N}
+ \quad\text{at }(\ell-i,k-r+i),\quad 0\le i\le r ,
+\]
+by annihilation under the total raising operator. Here
+\[
+ N=\frac{(2\ell-r)!(2k-r)!(2\ell+2k-r+1)!}{(2J+1)!},
+ \qquad \mathbb E i=\frac{r(2k-r+1)}{2J+2}
+\]
+for the squared coefficients. Both follow by writing the factorial
+product as $(2\ell+2k-r+1)!\int_0^1 t^{2k-r+i}(1-t)^{2\ell-i}\,dt$
+and summing the binomial.
+
+The other vector has $(\ell-1,r-1,i-1)$ in place of $(\ell,r,i)$.
+Multiplying the two coefficients by $\sqrt{i(2\ell-i)}$ gives the
+first squared coefficient times $-i\sqrt{N/(rN')}$, where here $i$
+is the summation index and
+$N/N'=(2\ell-r)(2u-r+1)/(2k-r+1)$.
+The commutator contributes modulus $\ell$.
+It follows that the modulus of the link in $4T$ is
+\[
+ 4\ell(J+1)c_\ell\sqrt{N/(rN')}\,\mathbb E i
+ =x_\ell\sqrt{(u-J)(u+J+1)(h^2-(d-1/2)^2)} .
+\]
+The other link uses $y_k$ and $d+1/2$. The phases are constant in
+each direction, since interchanging the two labels multiplies the
+highest vector by $(-1)^r$ and adjacent $r$ differ by one.
+A phase geometric in each lattice coordinate makes both links
+positive. Now $\gamma(t)\gamma(t+1/2)=t+1/2$ gives exactly the product
+of the two neighbouring $D$'s. Bipartiteness proves \eqref{eq:block}.
+
+Finally the two triples on the outer factors expand as minus the sum
+of the four cyclic triples in the order $2,3,4,5$, so the four-cycle
+preserves their sum. Transposing $2,3$ reverses the sign of one
+chain, implemented by alternating signs in $\ell$. These permutations
+generate the symmetric group.
+\end{proof}
+
+\subsection{Size of the diagonal}
+We use coordinates $z=\ell+1/2$, $x=\ell+1$ and $w=k+1/2$.
+We replace $D^2$ in estimates by the square root of a polynomial,
+\[
+ \rho=\sqrt{(x+w-h)(x+w+h)(x-w+h)(w+h-x+1)} .
+\]
+The four factors are $u-J+1,u+J+2,J+d+1,J-d+1$. We have
+\begin{align}
+ &\rho/2\le D^2\le\rho,\quad D^2\ge\max(J,(u+1)/2),\quad
+ D_i/D_j\le2\quad(i\sim j),\quad u-J\le f(u)\le u+2,\label{eq:D}\\
+ &\rho\ge\tfrac12(x+h)\sqrt{\min(x,w,h)} .\label{eq:rho}
+\end{align}
+Here $i\sim j$ means adjacent sites. Indeed $t+1/4\le\gamma(t)^2\le t+1/2$ for $t\ge0$.
+Log convexity gives the upper bound. For the lower bound,
+$\gamma(t)^2/(t+1/4)$ decreases under a unit step by the recurrence
+and tends to one by Stirling's formula. In particular
+\[
+ D^4\ge(u-J+1/2)(u+J+3/2)(J+1/4).
+\]
+Minimise at $u=J$ for the bound by $J^2$, or use
+$(u-J+1/2)(J+1/4)\ge(u+1/2)/4$ and
+$(u+1/2)(u+J+3/2)\ge(u+1)^2$ for the other bound.
+On the argument lattice $\gamma(t)^2/(t+1/2)$ equals $2/\pi$ at
+zero, $\pi/4$ at $1/2$, and is at least $5/6$ for $t\ge1$.
+At least two of the four arguments are positive. The product of
+these four ratios is $D^4/\rho^2\ge1/4$. Also
+$\gamma(t+1/2)/\gamma(t)=(t+1/2)/\gamma(t)^2\in[1,\pi/2]$.
+At most three arguments increase on an edge, so
+$D_i/D_j\le(\pi/2)^{3/2}<2$. This proves \eqref{eq:D}.
+For \eqref{eq:rho}, the second factor is at least $x+h$ and the
+other three sum to $x+w+h+1$, so their largest is at least
+$(x+h)/3$. Their smallest is at least one, and any two sum to at
+least $2\min(x,w,h)$.
+
+\subsection{Multipliers on the two colours}
+Let $R_d,R_u$ be the parts of $Z$ raising $d,u$, respectively.
+Each satisfies $R+R^*=Z$. For real functions evaluated at the \emph{output}
+use the matrix
+\[
+ U=\alpha(u)(R_d^*-R_d)+\beta(d)(R_u^*-R_u).
+\]
+Extending inputs by zero on the rectangle, one has
+$\operatorname{Re}\langle Z\psi,U\psi\rangle=\sum W|\psi|^2$, where
+\begin{align}
+ W={}&x_\ell^2[\alpha(u-1)+\beta(d-1)]
+       -x_{\ell+1}^2[\alpha(u+1)+\beta(d+1)]\notag\\
+   &+y_k^2[\beta(d+1)-\alpha(u-1)]
+       +y_{k+1}^2[\alpha(u+1)-\beta(d-1)].\label{eq:W}
+\end{align}
+Indeed for each summand of $U$ the real inner product is a difference
+of weighted squares. The mixed terms cancel on each unit square of the
+rectangle, as the two opposite outputs have equal $u$ for the first
+summand and equal $d$ for the second.
+
+From now on choose the first pair with integral sum. Then $\ell$ is
+integral and $d+J$ has the parity of $u-J$. For inputs on $S$ the only
+possible exterior output is $d=J+1$, absent for integral $J$.
+With $\beta(J+1)=0$ and $\alpha\ge0$ there, its contribution is
+$-\alpha|Z\psi|^2$. For inputs on $\mathcal P\mkern3mu$ with $d\le J-1$
+the exterior outputs are $u=J-1$ and $d=-J-1$.
+Taking $\alpha(J-1)=\beta(-J-1)=0$ and both coefficients nonpositive
+there gives contributions $\beta|Z\psi|^2$ and $\alpha|Z\psi|^2$,
+respectively. Where both apply the contribution is zero.
+Consequently on either specified input set $I$, with $O$ the opposite
+retained colour,
+\begin{equation}\label{eq:diagonal}
+ \sum_I W|\psi|^2\le\operatorname{Re}\langle Z_{OI}\psi,U_{OI}\psi\rangle .
+\end{equation}
+
+\begin{lemma}[Removal of the growing coefficient]\label{lem:comm}
+Use either full colour as input. For the vector $\psi$ below assume
+all exterior contributions are nonpositive. In particular, when the
+input is $\mathcal P\mkern3mu$ we use this lemma only for half-odd $J$, so
+no input lies at $d=J$.
+Write $\mathcal B=D_O Z_{OI}D_I$, and let
+$\mathcal Bv=\lambda e$, $\mathcal B^*e=\lambda v$ be a unit singular
+pair, $\lambda>0$. If $\zeta-v\in\ker\mathcal B$, $\psi=D_I\zeta$
+and $|\alpha-\tau f|+|\beta|\le L$ on retained outputs, then
+\begin{equation}\label{eq:comm}
+ \sum_I W|\psi|^2
+ \le (2L\,\|\,|Z|\,\|\,\lambda+ 2\pi|\tau|\lambda^2)\|\zeta\| .
+\end{equation}
+Here $|Z|$ means entrywise modulus, and the norm is the Euclidean
+operator norm on the rectangle.
+\end{lemma}
+\begin{proof}
+After discarding exterior outputs, subtract $\tau f(u)(R_d^*-R_d)$
+from $U$. For the remainder, conjugation on the left by $D_O^{-1}$
+and on the right by $D_I$ costs at most two entrywise by \eqref{eq:D}.
+For the removed part, give the levels $d=-J,\ldots,J$ a potential
+$g$ with increment $1/g_0(d_O)$ across a step with output level $d_O$.
+This is well defined by parity. Then
+\[
+ D_O^{-1}\big(f(u)(R_d^*-R_d)\big)_{OI}D_I=\mathcal B g_I-g_O\mathcal B
+\]
+by taking the ratio to $\mathcal B_{ij}$ on an edge. Each level is
+used at most twice and $g_0(d)^2\ge h^2-d^2$. The sum of
+$(h^2-d^2)^{-1/2}$ over the levels is at most its integral on
+$[-h,h]$ by convexity on unit intervals with those midpoints.
+Thus $0\le g\le2\pi$ after translation.
+In the inner product the commutator gives
+$\lambda^2(\langle v,g_I\zeta\rangle-\langle e,g_O e\rangle)$.
+Centre $g$ at the midpoint of its range and use $\|\zeta\|\ge1$
+by orthogonality. This proves the bound.
+\end{proof}

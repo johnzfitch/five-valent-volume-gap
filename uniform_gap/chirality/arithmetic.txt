@@ -1,0 +1,5 @@
+Exact pencil tests passed.
+eigenspace dimensions 2982
+invertibility comparisons 7462
+invertible pencils 245
+polynomial rank tests 130

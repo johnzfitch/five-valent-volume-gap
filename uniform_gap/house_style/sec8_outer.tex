@@ -1,0 +1,656 @@
+\section{The outer range}\label{sec:outer}
+
+\begin{proposition}{The lower estimate in the outer range}{outer}
+Suppose \(B\ge4\) and \(c=|Q-h|>A\). Use the upper coefficients
+of \cref{sec:upper}, allowing the simultaneous addition
+of \(B/Q\) only for \(a=b,\ Q>P+2H,\ hQ\le B/128\).
+For either parity there is a transposed multiplier satisfying the
+exterior sign conditions and, at each lower input,
+\begin{equation}\label{eq:out-ratio}
+ \begin{gathered}
+ b_i\le3x,\qquad W_-\ge M/8192+X_2/64,\qquad
+ \rho W_-\ge10^{-10}BK,\\
+ \mathcal R_i:=\frac{b_i^2N_i}{K^2W_-(i)}
+ \le10^{10}\begin{cases}
+ \sqrt h,&h<A/2,\\
+ 1+\chi,&h\ge A/2,
+ \end{cases}\qquad \chi=\min(A^{1/3},A/m).
+ \end{gathered}
+\end{equation}
+If \(h\ge A/2\), then the multiplier satisfies \eqref{eq:cornerhyp}
+when \(Q\le12(A+h)\). For \(Q>12(A+h)\) and \(h\ge A/2\) we have
+\(\rho W_-\ge10^{-10}BK(1+\chi)\) everywhere.
+These bounds precede the corner correction.
+\end{proposition}
+
+The two squared link profiles determine where to stop the multiplier
+in the \(r\) coordinate. A quadratic gives positivity, and a cubic
+correction restores a fixed fraction of \(M\) close to the stopping
+point. One extra term in the quadratic bound controls the cost
+of neighbouring sources even when \(h\) is small.
+
+We record the elementary bounds
+\begin{equation}\label{eq:outer-scale}
+ a\sqrt{m^2-1/4}\le P^2\le am+1/2,\qquad
+ A\ge2,\qquad B/2\le A^2\le 2m(B+m).
+\end{equation}
+The first two inequalities for \(P^2\) follow by substitution in
+the defining equation, and hold also with \(b,n,Q\) in place of
+\(a,m,P\). The remaining bounds follow from \eqref{eq:scales}.
+
+\subsection{The stopping point}
+
+On \(\mathcal T\mkern3mu\) write
+\[
+ t=r/2,\qquad v=s/2,\qquad x=t+v,\qquad w=h+\sigma(t-v),
+ \qquad Y_*=\sigma Y .
+\]
+On the grid \(t,v\) are positive half-odd integers. We have
+\(t\le z=t+v-1/2\le P\) and
+\(\eta=c-t+v>\delta+s\). For \(\sigma=-1\) this gives \(w>Q+1\).
+For \(\sigma=1\) we have \(Q>h+A\), excluding \(w=1\), and
+\(v\le h-1/2\). Thus \(w\ge2\) and \(Y_*\ge\eta\) in both cases,
+by the formula for \(V_Q\).
+
+When \(c>A\), the double zero used in the middle range would lie
+beyond \(r=2A\). To find the point where we can stop \(F\), we
+instead ask where the difference of squares in \(\mathcal D\mkern3mu\)
+becomes favourable on its own. At fixed \(t\), increasing \(v\)
+increases \(z\) and takes \(w\) farther from \(Q\). We can thus
+bound the adverse square from above using \(z\ge t\), and the
+favourable square from below by replacing \(w\) with \(h+\sigma t\).
+For \(0<y\le P\) set
+\[
+ f(y)=P^2/y-y,\qquad
+ g(y)=\sigma\left(\frac{Q^2}{h+\sigma y}-(h+\sigma y)\right),
+ \qquad D_0(y)=g(y)^2-f(y)^2 .
+\]
+Here \(g>0\). Put \(b_*=\sigma(Q^2/w-w)\), so that
+\(b_*\ge g(t)\) and \(b_*\ge\eta\). We will use
+\begin{equation}\label{eq:out-profile}
+ \mathcal D\ge M-1+b_*^2-f(z)^2-X/z .
+\end{equation}
+Indeed in the squared profile identity the correction at \(w\) is
+at least \(-1\). The cost of the correction at \(z\) is
+\(XP^2/[z(z^2+P^2-1)]\le X/z\).
+
+Since \(g-f\) is negative near zero and positive at \(P\), it has a
+zero in \((0,P)\). In this section \(T\) denotes that zero.
+Substitution gives
+\begin{equation}\label{eq:out-zero}
+ Q^2=(h+\sigma T)(h+\sigma P^2/T),\qquad
+ g(y)-f(y)=\frac{h(y-T)(P^2/T-y)}{y(h+\sigma y)} .
+\end{equation}
+Thus \(T\) is unique and \(D_0\ge0\) on \([T,P]\).
+The derivative of \(y^2D_0(y)\) is \(2yG_0(y)\), where
+\begin{align*}
+ G_0(y)&=2(P^2-Q^2)+h^2+3\sigma hy+
+                \frac{hQ^4}{(h+\sigma y)^3},\\
+ G_0'(y)&=3\sigma h\left(1-\frac{Q^4}{(h+\sigma y)^4}\right)<0,
+ &G_0(T)&=\frac{h}{h+\sigma T}f(T)^2 .
+\end{align*}
+In particular,
+\begin{equation}\label{eq:out-integral}
+ t^2[-D_0(t)]_+\le (T^2-t^2)G_0(t)\qquad (t\le T).
+\end{equation}
+
+For small \(T\) we enlarge it slightly before rounding, to separate
+the profiles just beyond the stopping point. Take \(L\) to be the
+nearest integer to \(T\) if \(T>P/100\), and to \(1.01T\) otherwise,
+rounding down at ties. Thus \(L\le A\).
+For \(T\le P/100\) the function \(-G_0'\) is decreasing on
+\([T,1.01T]\), and \eqref{eq:out-zero} gives
+\[
+ \frac{T|G_0'(T)|}{G_0(T)}
+ =\frac{6T^2}{P^2-T^2}+\frac{3\sigma T}{h+\sigma T}\le4 .
+\]
+Consequently \(G_0\ge0.9G_0(T)\) throughout that interval.
+Since \(|t-L|\ge1/2\), we have \(t\ge T\) for \(t>L\),
+and for \(t<L\) we have
+\begin{equation}\label{eq:out-round}
+ t\le1.01T,\qquad T-t\le2(L-t),\qquad
+ G_0(t)\ge0.9G_0(T).
+\end{equation}
+In the latter case \(t\le T\) if \(T>P/100\).
+
+\subsection{The lower weight}
+
+Take \(G(s)=s\). For \(L>0\) put \(\kappa=1/(2L)\) and set
+\begin{equation}\label{eq:out-F}
+ F_0(r)=r(1-\kappa r),\qquad
+ F(r)=(1-\epsilon\kappa r)F_0(r)\qquad (0\le r\le 2L),
+\end{equation}
+where \(\epsilon=1/2048\). Set \(F=0\) elsewhere and everywhere
+if \(L=0\). Both \(F\) and \(G\) are nonnegative and vanish at
+zero, as required at the exterior. The sum of the two coefficient
+maxima at neighbouring outputs is bounded by
+\begin{equation}\label{eq:out-size}
+ b_i=\begin{cases}
+ s+1,&t>L,\\
+ s+2+2\min(t,L-t),&t<L
+ \end{cases}
+ \qquad\le 2x+2\le3x.
+\end{equation}
+Indeed \(F(r)\le\min(r,2L-r)\) on the interval, and \(r\pm1\)
+are both inside it for \(t<L\). For \(t>L\) both evaluations
+vanish, including at \(2L\). The ordinary derivative on the interval
+decreases from \(1\) to \(-1+\epsilon\), so the centred difference
+always satisfies \(\epsilon\le1+F'\le2\).
+
+\begin{lemma}\label{lem:out-weight}
+For \(t>L\) one has
+\begin{equation}\label{eq:out-above}
+ 2W_-\ge M-1+D_0(t)+s(X/3+Y_*).
+\end{equation}
+For \(t<L\) put
+\(\omega=L-t,\ q=t/L,\ d_0=2\omega/L\).
+Write \(R(y)=Q^4/y^3-y-4(Q-y)\) if \(\sigma=1\) and
+\(R(y)=0\) otherwise. Then
+\begin{equation}\label{eq:out-below}
+\begin{aligned}
+ W_- &\ge \frac{M}{8192}+\frac{q^2[D_0(t)]_+}{4096}
+            +\frac{(d_0+qs)X_2}{64}\\
+ &\quad+\frac1{64}\begin{cases}
+ d_0\frac{h}{h+t}g(t)^2+(d_0h+qs)R(w), &\sigma=1,\\[4pt]
+ d_0 b_*^2,&\sigma=-1 .
+ \end{cases}
+\end{aligned}
+\end{equation}
+All terms on the right are nonnegative.
+\end{lemma}
+
+\begin{proof}
+For \(t>L\) insert \eqref{eq:out-profile} into \eqref{eq:lower},
+using \(b_*^2-f(z)^2\ge D_0(t)\) and \(s-1/z\ge s/3\).
+For the rest of the proof take \(t<L\). First let \(W_0\)
+denote the weight with \(F_0\) in place of \(F\). Since
+\(1+F_0'=d_0\) and \(\bar F_0=r-\kappa(r^2+1)\),
+the expression for \(\mathcal D\mkern3mu\) in terms of \(A,x\) gives
+\begin{equation}\label{eq:out-quad}
+\begin{aligned}
+ 2W_0={}&d_0\{M+X_2/2+2(A^2-x^2+w^2-Q^2)+\sigma hY_*\}\\
+ &+\kappa(rs-1)X+\kappa(rs+1)Y_* .
+\end{aligned}
+\end{equation}
+Here \(rs\ge3\) since \(r,s\ge1\) and \(r+s=2x\ge4\).
+Also \(2\kappa\le d_0\) and \(\kappa rs/d_0=tv/\omega\).
+
+\paragraph{The positive sign.}
+Replace \(Y_*\) by its lower bound \(4\eta+R(w)\).
+At \(v=0\) the last two terms inside the braces, after this replacement,
+sum to \(G_0(t)+2(A^2-P^2)\). Increasing \(v\) changes
+\(2(w^2-x^2)\) by \(-4hv-8tv\) and \(4h\eta\) by \(4hv\).
+The remainder \(R\) increases as its argument decreases below \(Q\).
+Moreover
+\[
+ (\kappa rs/d_0)4(\delta+\eta)
+ =4tv(A+c-2t)/\omega\ge8tv .
+\]
+Finally \(4\kappa\delta\le2d_0(A^2-P^2)\).
+Thus \eqref{eq:out-quad} gives
+\begin{equation}\label{eq:out-plus}
+\begin{aligned}
+ 2W_0\ge{}& d_0\big(M+G_0(t)+h(R(w)-R(h+t))\big)\\
+              &+(d_0+\kappa rs)X_2/2+\kappa rs R(w).
+\end{aligned}
+\end{equation}
+
+\paragraph{The negative sign.}
+Put \(\gamma=t-Lv/\omega\), so \(h-tv/\omega=w+\gamma\).
+Since
+\[
+ Y_*=2b_*-b_*^2/w+E,\qquad
+ 0\le wE=\frac{Q^2(w^2-Q^2)}{w^2(w^2-1)}\le1/3,
+\]
+we have, regardless of the sign of \(w+\gamma\),
+\[
+ 2(w^2-Q^2)-(w+\gamma)Y_*
+ \ge (1+[\gamma]_+/w)(b_*^2-1/3)-2[\gamma]_+ b_* .
+\]
+Here \(b_*^2-1/3\ge 2b_*^2/3\) since \(b_*\ge\eta\ge1\).
+The loss \(4\kappa\delta\) is at most
+\(2d_0b_*\le d_0(b_*^2/6+6)\).
+
+If \(T\le P/100\), \eqref{eq:out-zero} gives \(h>P^2/T\) and
+\(c=h-Q\ge P^2/(2T)\), by dividing \(h^2-Q^2\) by \(h+Q\).
+Thus \(b_*\ge c-t\ge12t\) by \eqref{eq:out-round}, so
+\(2[\gamma]_+b_*\le b_*^2/6\).
+If \(T>P/100\) and \(\gamma>0\), then \(t\le T\), \(v<\omega\)
+and we claim
+\[
+ 2(A^2-x^2)+4(tv/\omega)\delta\ge 2\gamma b_* .
+\]
+The left side is at least
+\(2(A^2-L^2)+4t(\omega^2-v^2)/\omega\) since
+\(\delta\ge\omega-v\). For the right side use
+\[
+ b_*\le g(T)+2(T-t+v),\qquad
+ A^2-L^2\ge t g(T)+2t[T-L]_+ .
+\]
+The first follows from the derivative bound \(1+Q^2/y^2\le2\)
+for \(y\ge Q\). For the second, \(t g(T)\le P^2-T^2\).
+If \(T\le L\), use \(A-L\ge P-T\) and \(A+L\ge P+T\).
+If \(T>L\), use \(T+L\ge2t\).
+The claim now follows from \(\gamma\le t(1-v/\omega)\)
+and \(T-t+v\le[T-L]_++\omega+v\).
+When \(\gamma\le0\) there is no such loss. We conclude from
+\eqref{eq:out-quad} that
+\begin{equation}\label{eq:out-minus}
+ 2W_0\ge d_0\big(M-6+(1/3+2[\gamma]_+/(3w))b_*^2\big)
+              +(d_0+\kappa rs)X_2/2 .
+\end{equation}
+
+\paragraph{Restoring the coefficient of \(M\).}
+As \(t/L\) approaches one, \(d_0\) can become small. Differencing
+the cubic in \eqref{eq:out-F} gives the exact identity
+\begin{equation}\label{eq:out-cubic}
+\begin{aligned}
+ 2W_-={}&(1-\epsilon\kappa r)2W_0
+              +\epsilon\kappa^2(r^2+1)\mathcal D\\
+        &+\epsilon\kappa\big((rs-F_0')X+(rs+F_0')Y_*\big).
+\end{aligned}
+\end{equation}
+Insert \eqref{eq:out-profile}. The explicit \(X\) term covers
+the \(X/z\) loss since
+\[
+ \kappa(r^2+1)/z\le rs-F_0' .
+\]
+Indeed \(z\ge r/2\), so the left side is at most
+\(2\kappa r+2\kappa/r\). Use \(F_0'=1-2\kappa r\) and
+\(2\kappa/r\le1\le rs-1\) since \(2L\ge r+1\ge2\).
+
+The remaining profile difference \(b_*^2-f(z)^2\) is at least
+\(D_0(t)\). Thus for \(t\ge T\) we keep the full gain
+\(\epsilon\kappa^2(r^2+1)D_0(t)\). For \(t<T\),
+\eqref{eq:out-integral} and \eqref{eq:out-round} bound the loss by
+\[
+ \epsilon\kappa^2(r^2+1)[f(z)^2-b_*^2]_+
+ \le5\epsilon d_0 G_0(t).
+\]
+Indeed \(L\ge t+1/2\ge1\), \(r^2+1\le8t^2\) and
+\(T^2-t^2\le 2(L-t)(T+t)\le 5L(L-t)\), uniformly even for
+small \(L\). This suffices for \(\sigma=1\) by \eqref{eq:out-plus}.
+For \(\sigma=-1\) we have
+\begin{equation}\label{eq:out-Gminus}
+ G_0(t)\le(3+6t/w)b_*^2 .
+\end{equation}
+In fact put \(w_0=h-t\), \(e_0=w_0-Q\ge P-t\). Then
+\begin{align*}
+ G_0(t)&=2(P^2-t^2)+g(t)^2-t(w_0-Q^4/w_0^3),\\
+ w_0-Q^4/w_0^3&\ge4e_0-6e_0^2/w_0 .
+\end{align*}
+Use \(2(P^2-t^2)=4t(P-t)+2(P-t)^2\), \(g(t)\le b_*\)
+and \(e_0^2/w_0\le(e_0+v)^2/(w_0+v)\le b_*^2/w\).
+If \(w\ge t/12\) or \(\gamma\ge t/12\), it follows that
+\(5\epsilon G_0(t)\le (375/2048)(1+[\gamma]_+/w)b_*^2\).
+
+Suppose then that \(w<t/12\) and \(\gamma<t/12\).
+Since \(A-t\le w\) we have \(L\le A<13t/12\) and
+\(v>11t\omega/(12L)>0.84\omega\).
+On \([t,T]\) the derivative of \(g-f\) is
+\(P^2/y^2-Q^2/(h-y)^2\le1.18\).
+Thus \(f(t)-g(t)\le1.18(\omega+1/2)\).
+Passing from \(t\) to \(z\) decreases \(f\) by at least
+\(2(v-1/2)\), and \(b_*-g(t)\ge v\). Consequently
+\begin{align*}
+ f(z)-b_*&\le1.18(\omega+1/2)-3v+1\\
+ &\le 1.59-(3-1.18/0.84)v<0.8 ,
+\end{align*}
+using \(v\ge1/2\). Thus
+\([f(z)^2-b_*^2]_+\le1.6f(z)\le0.8X\) since
+\(X\ge(1+P^2/z^2)f(z)\). The coefficient of \(\epsilon X\)
+left in \eqref{eq:out-cubic} after covering \(X/z\) satisfies
+\[
+ \kappa(rs-F_0')-\kappa^2(r^2+1)/z
+ \ge t/L-\kappa-(1+\kappa^2)/z>0.85.
+\]
+Indeed \(z\ge t>12w\ge24\), \(\kappa<1/48\) and \(s\ge1\).
+As \(\kappa^2(r^2+1)\le1+\kappa^2\), the remaining \(X\) term
+covers the loss.
+
+Now \((1-\epsilon)/3-375/2048>1/8\), \(M\ge2B\ge8\) and
+\(\kappa rs=qs\). Thus \eqref{eq:out-plus}--\eqref{eq:out-cubic}
+give
+\[
+\begin{aligned}
+ W_-\ge{}&\frac{q^2}{4096}\big(M-1+[D_0(t)]_+\big)
+       +\frac{d_0 M+(d_0+qs)X_2}{16}\\
+ &+\frac1{16}\begin{cases}
+ d_0 G_0(t)+d_0 h(R(w)-R(h+t))+qsR(w),&\sigma=1,\\
+ d_0 b_*^2,&\sigma=-1.
+ \end{cases}
+\end{aligned}
+\]
+Since \(d_0+q^2\ge1\), the first line covers the first line of
+\eqref{eq:out-below}. For the positive sign, the key identity is
+\[
+ G_0(t)=\frac h{h+t}g(t)^2+2t(f(t)-g(t)).
+\]
+For \(t\le T\) the second term is nonnegative. For \(t>T\) use
+\eqref{eq:out-round} and the decrease of \(g\). In both cases
+\(G_0(t)\ge0.9h g(t)^2/(h+t)\). Also
+\(R(y)\le 3(Q^2/y-y)^2/(2y)\) for \(y\le Q\) by
+\eqref{eq:tangent}. Thus half of \(G_0(t)\) covers
+\(h g(t)^2/(4(h+t))\), and the other half covers \(hR(h+t)/4\).
+This proves \eqref{eq:out-below} since \(R(w)\ge R(h+t)\).
+\end{proof}
+
+\subsection{Comparing the two weights}
+
+We use a single estimate for all neighbours. Put
+\(\lambda_x=\min(1,h/x)\), and denote the neighbour cost before
+the simultaneous addition by \(N_i^0\). We shall prove
+\begin{equation}\label{eq:out-sharpN}
+ N_i^0\le768 K\lambda_x(X+Y_*).
+\end{equation}
+The factor \(\lambda_x\) is useful when the two coordinates
+of a source are close. First note the bounds
+\begin{align}
+ &Y_*\le6\eta+2R(w),\qquad X_2\ge3\delta^2/z,\notag\\
+ &X\le36\delta\quad(x\ge A/2),\qquad
+ \frac{A^4}{2x^3}\le X\le\frac{5A^4}{x^3},\quad
+ X_2\ge X/4\quad(x<A/2).\label{eq:out-links}
+\end{align}
+Indeed \(V_U(y)=(U-y)H_U(y)\) with
+\[
+ H_U(y)=(1+U/y)(1+U^2/(y^2-1)).
+\]
+For \(w\ge2\) the continuous expression
+\((Q-w)(1+Q/w)(1+Q^2/w^2)\) differs from \(Y\) in absolute
+size by a factor at most \(4/3\). Use \eqref{eq:tangent} for
+both remainders. If \(x\ge A/2\) then \(P/z\le7/3\) and
+\(z\ge3/2\), giving \(H_P(z)\le36\).
+For \(x<A/2\) we have \(A>4\) since \(x\ge2\).
+Use \(z<P/2,\ P/A\ge7/8,\ z\ge3x/4\) in \eqref{eq:profile}
+and \(\delta>z\) in the bound on \(X_2\).
+In particular \eqref{eq:out-above} and \eqref{eq:out-below} imply
+\begin{equation}\label{eq:out-every}
+ W_-\ge M/8192+(X_2+sR(w))/64 .
+\end{equation}
+Here \(d_0+qs\ge1\) and, for \(\sigma=1\),
+\(d_0h+qs\ge s\) since \(s\le2h\).
+
+\paragraph{The neighbour bound.}
+At a neighbouring source write primes on the profiles and
+coordinates. We have \(w'\ge2\) and
+\begin{equation}\label{eq:out-next}
+ |X'|\le32(X+1),\qquad |Y'|\le8Y_* .
+\end{equation}
+Indeed \(H_P(z')/H_P(z)\le(5/3)(21/5)=7\) since
+\(z,z'\ge3/2\) and \(|z-z'|\le1\). If \(\delta\ge1/3\)
+use \(|P-z'|\le4\delta\). Otherwise \(P\le z'+4/3\) gives
+\(P/z'\le17/9\), hence \(H_P(z')<22\) and
+\(|P-z'|\le4/3\). The ratio for \(H_Q\)
+is at most \((3/2)(8/3)=4\) and \(|Q-w'|\le2\eta\).
+For \(\sigma=1\) we have \(w'<Q\) and \(Q>1\), and for
+\(\sigma=-1\) we have \(w'>Q\), so neither primed site is
+the exceptional endpoint.
+
+Write \(\bar\alpha,\beta,\theta\) as in \eqref{eq:neighbour}.
+The outer hypothesis gives \(H+Q-P>0\). Thus
+\(0\le1-\tau\le1/16\) for the initial line. Both outputs
+are on this segment by the neighbour argument in
+\cref{sec:corner}. We have \(0\le\theta\le1\),
+\(\beta\le3h\) and \(\bar\alpha\le\beta+3+Q/16\le4K\).
+By the squared profiles, \(-\mathcal D'\le K|X'|+5\).
+Indeed \(f(z')^2\le(P-z')X'\) for \(z'\le P\), the discrete
+loss is at most \([X']_+/z'\), and for \(P<z'\le P+1\)
+the square is at most \(4\), extending \(f\) by the same formula.
+Consequently \(2N_i^0\le 8K\cdot32(X+1)+7K\cdot8Y_*+5\).
+As \(Y_*\ge1\), this proves \eqref{eq:out-sharpN} for \(h\ge x/4\).
+
+For \(h<x/4\), necessarily \(\sigma=1\). Then \(w'<Q\), and
+the favourable square in \(\mathcal D'\) dominates
+\([f(w')]_+^2\). If \(z'\le P\), the absolute derivative of
+\([f]_+^2\) on \([z',\infty)\) is at most \(2X'\).
+Since \(w'-z'\le H\), we obtain
+\(-\mathcal D'\le4h|X'|+5\) in both ranges of \(z'\).
+Group the last two terms of \eqref{eq:neighbour} as
+\(\bar\alpha(Y'-X')-\beta(X'+Y')\).
+The first can cost only when \(X'>Y'\ge0\). Then \(z'<P\),
+\(w'\le z'+H\le2z'\) since \(x>4h\ge4\), and
+\[
+ \frac{Q-w'}{P-z'}\le \frac{H_P(z')}{H_Q(w')}
+ \le 2\cdot4\cdot(9/5).
+\]
+Use \(Q>P\) and \(z'\ge3/2\) in the last inequality.
+Hence the unclipped centre lies below \(\beta\), since its excess
+is \(-(1+\tau)(P-z')+(1-\tau)(Q-w')\).
+Clipping gives \(\bar\alpha\le\beta+1\).
+Together with \eqref{eq:out-next} this gives
+\(2N_i^0\le 11h\cdot32(X+1)+7h\cdot8Y_*+5\).
+As \(K\ge x\), this completes \eqref{eq:out-sharpN}.
+
+\paragraph{The cost before the simultaneous addition.}
+Set
+\[
+ J_0=\begin{cases}\sqrt h,&h<A/2,\\ 1+\chi,&h\ge A/2.\end{cases}
+\]
+We claim
+\begin{equation}\label{eq:out-cost}
+ b_i^2\lambda_x(X+Y_*)\le 5\cdot10^6 KJ_0 W_- .
+\end{equation}
+For \(t>L\) use \(b_i\le2s\), \(s\le2K\) and
+\eqref{eq:out-above}. For \(t<L\), first consider
+\(q\le1/2\) or \(s\le4\omega\). Then
+\begin{equation}\label{eq:out-spent}
+ b_i^2\le100d_0\min(x^2,K\eta),\qquad
+ W_-\ge d_0\lambda_x\eta^2/512 .
+\end{equation}
+Indeed for \(q\le1/2\), \(d_0\ge1\) and
+\(b_i\le\min(3x,3s+2\omega)\), with \(s,\omega\le\eta\).
+For \(q>1/2,\ s\le4\omega\) we have \(b_i\le10\omega\)
+and \(\omega=d_0L/2\le d_0x\), \(\omega\le x\).
+The weight bound follows from \eqref{eq:out-below} since
+\(h/(h+t)\ge\lambda_x/2\) and \(g(t)\ge c-t\ge\eta/2\).
+
+The \(6\eta\) in \eqref{eq:out-links}, together with \(36\delta\)
+if \(x\ge A/2\), costs at most \(42\cdot100\cdot512 K W_-\).
+The \(2R(w)\) costs at most \(200\cdot64 K W_-\)
+since \(\lambda_x x^2\le hK\) and
+\(64W_-\ge d_0hR(w)\). For \(x<A/2\) the remaining term is
+\(X\). If \(h\le x\), then \(\sigma=1\) and
+\[
+ g(t)\ge (A-t)^2/(h+t)\ge A^2/(8x),\qquad
+ W_-\ge d_0\lambda_x A^4/(8192 x^2).
+\]
+Thus \(b_i^2\lambda_x X\le500\cdot8192 x W_-\).
+If \(h>x\), put \(j=\min(h,A)\). We have
+\(W_-\ge d_0 A^4/(8192j^2)\). For \(h<A\) use
+\(g(t)\ge A^2/(8h)\), and for \(h\ge A\) use
+\(\eta\ge A/2\) in \eqref{eq:out-spent}.
+Also \(W_-\ge X/256\) by \eqref{eq:out-every}. Thus
+\[
+ b_i^2 X\le
+ \min(9\cdot256 x^2,500\cdot8192 j^2/x)W_- .
+\]
+Now \(\min(x^2,j^2/x)\le\min(j^{4/3},A^2/m)\le KJ_0\).
+For \(h<A/2\) use \(h^{4/3}\le K\sqrt h\), and otherwise use
+\(j\le A\). When \(x<A/2\), only \(6\eta\) occurs in the first cost,
+so its factor \(42\) drops to \(6\). In particular
+\(6\cdot100\cdot512+200\cdot64+500\cdot8192<5\cdot10^6\).
+Adding the costs gives \eqref{eq:out-cost}.
+
+It remains to consider \(q>1/2,\ s>4\omega\). Now \(s\ge3\),
+\(b_i\le3s,\ \bar F\le2\omega<s/2\).
+If \(\mathcal D\ge-sX/4\), \eqref{eq:lower} gives
+\(W_-\ge s(X+Y_*)/4\). Otherwise \eqref{eq:out-profile}
+and \(f(z)^2\le\delta X\) give
+\[
+ sX/4+\eta^2\le(\delta+1/z)X.
+\]
+Hence \(\delta>s/36\) since \(z\ge3/2\), and
+\(\eta\le3X\) since \(X\ge4\delta\) and \(s\ge3\).
+It follows that
+\(X\le(1+4z/(3\delta))X_2\le50KX_2/s\).
+Using \(W_-\ge sX_2/128\) and \(W_-\ge sR(w)/64\) gives
+\[
+ b_i^2(X+Y_*)\le9s^2(19X+2R(w))
+ \le(9\cdot19\cdot50\cdot128+36\cdot64)K W_- .
+\]
+This proves \eqref{eq:out-cost}.
+
+\subsection{Small stopping points}
+
+For \(\sigma=1\) and either \(T\le P/100\) or \(x<A/500\), we claim
+\begin{equation}\label{eq:out-thin}
+ W_-\ge \frac{h\,g(t)^2}{2\cdot10^6(h+t)} .
+\end{equation}
+In fact either \(t<L\) and \(d_0\ge1/250\), giving the claim
+by \eqref{eq:out-below}, or
+\begin{equation}\label{eq:out-separated}
+ T\le P/100,\quad t\ge1.005T,\qquad
+ W_-\ge \frac{hP^2g(t)}{10^6 T(h+t)} .
+\end{equation}
+To see the latter alternative, for \(t>L\) we have \(t\ge T\),
+so \(x<A/500\) also forces \(T\le P/100\). Thus \(t\ge1.01T\)
+by rounding. If \(t<L\) and \(d_0<1/250\), we have
+\(t>0.998L,\ L>250\) and \(T\le L+1/2\), again forcing
+\(T\le P/100\) if \(x<A/500\). Hence
+\(1.01T\le L+1/2\le1.002L\), giving \(t>1.005T\).
+In either case \eqref{eq:out-zero} yields
+\[
+ g(t)-f(t)\ge\frac{0.99}{201}\frac{hP^2}{T(h+t)} .
+\]
+Use \(W_-\ge D_0(t)/4200\) by \eqref{eq:out-above} or
+\eqref{eq:out-below} to obtain \eqref{eq:out-separated}.
+As \((h+t)g(t)\le(2h+t)P^2/T\) by \eqref{eq:out-zero}
+and \(t\ge T\), this implies \eqref{eq:out-thin}.
+
+\subsection{Equal pair sums}\label{sec:equal}
+Under \eqref{eq:upper-shift-condition} the simultaneous addition is
+\begin{equation}\label{eq:add}
+ \alpha_+=\alpha+B/Q,\qquad \beta_+=\beta+B/Q .
+\end{equation}
+Here \(a=b,\ Q>P+2H,\ hQ\le B/128\), so \(n\ge m+2\)
+and \(Q>A+h\). Thus \(\sigma=1,\ h\le A/64\) and \(B/Q\le2K\).
+By \eqref{eq:outer-scale} and \(\sqrt{n^2-1/4}\ge n-1/4\)
+we have \(Q^2-P^2\ge3B/2\). Thus
+\begin{equation}\label{eq:out-Q}
+ Q^2-P^2=h(h+T+P^2/T),\qquad
+ T\le hP^2/B\le P/128 ,
+\end{equation}
+using \(h+T<Q\).
+
+The extra cost in \(N_i\) is at most \((B/Q)|X'|\) at any
+neighbour. For \(h\ge x/4\) this is at most
+\(256K\lambda_x(X+Y_*)\) by \eqref{eq:out-next}, so use
+\eqref{eq:out-cost}. For \(h<x/4,\ t>L\), apply
+\(b_i\le2s,\ W_-\ge s(X+Y_*)/6\) directly, giving an extra
+cost in \(\mathcal R_i\) of at most \(64\cdot24\cdot2\).
+Finally if \(h<x/4,\ t<L\), then
+\[
+ x\le1.01T+h\le4h A^2/B\le A/16 .
+\]
+As \(g(t)\ge(A-t)^2/(h+t)\ge0.8 A^2/(h+t)\),
+\eqref{eq:out-thin} gives \(W_-\ge hA^4/(8\cdot10^6x^3)\).
+By \eqref{eq:out-links} and \eqref{eq:out-next} we have
+\(|X'|\le192 A^4/x^3\). Hence
+\begin{equation}\label{eq:extra}
+ \frac{b_i^2(B/Q)|X'|}{K^2 W_-}
+ \le9\cdot192\cdot8\cdot10^6\frac{x^2 B}{hQ^3}
+ \le9\cdot192\cdot8\cdot10^6\frac{16hQ}{B}<2\cdot10^9 .
+\end{equation}
+Together with \eqref{eq:out-sharpN} and \eqref{eq:out-cost}
+the total is at most
+\((1024\cdot5\cdot10^6+2\cdot10^9)J_0\).
+This proves the ratio in \eqref{eq:out-ratio}, with or without
+the addition.
+
+\subsection{The lower infimum}
+
+\begin{proof}[Completion of the proof of \Cref{prop:outer}]
+We use \(\rho\ge(x+h)\sqrt{\min(x,w,h)}/2\) from \eqref{eq:rho}.
+Recall that \(\chi\ge1\), since \(P\ge m\) by the defining equation
+and \(a=B+m\). Also \(\chi\le2B^{1/4}\). For \(m\le\sqrt B\)
+use \(A\le2B^{3/4}\), and otherwise
+\(A/m\le\sqrt{2(B/m+1)}\), both by \eqref{eq:outer-scale}.
+
+\paragraph{Large \(Q\).}
+Suppose \(Q>12(A+h)\). Then \(\sigma=1\) and
+\[
+ hP^2/T=Q^2-P^2-h(h+T)\ge0.99 Q^2 .
+\]
+Thus \(T\le P/100\) since \(Q^2>576hP\),
+and \(g(t)\ge0.99 Q^2/(h+t)\).
+For \(t<L,\ d_0\ge1/250\), we have
+\(t\le1.01T<h/100\), so \eqref{eq:out-below} applies.
+In all other cases use \eqref{eq:out-separated}. We get
+\begin{equation}\label{eq:out-bigQ}
+ W_-\ge\frac{Q^4}{2\cdot10^6(h+t)^2}.
+\end{equation}
+In particular \(\rho W_-\ge Q^4/(4\cdot10^6(h+x))\),
+which suffices for \(h<A/2\) since \(h+x<Q,\ K\le2Q,\ B\le2Q^2\).
+
+Let \(h\ge A/2\). For \(w\ge h/2\) we have \(x\le2h\),
+\(\rho\ge h\sqrt x/4\) and
+\[
+ 18\cdot10^6 W_-\ge\max(A^4/x^3,Q^4/h^2)
+ \ge (A^4/x^3)^{1/6}(Q^4/h^2)^{5/6}.
+\]
+Indeed the second entry follows from \eqref{eq:out-bigQ}.
+It dominates the first when \(x\ge A/2\), since
+\(A^4/x^3\le8A\le4A^2\) and \(Q>12(A+h)\).
+For \(x<A/2\) use \eqref{eq:out-links} and \eqref{eq:out-every}.
+It follows that
+\[
+ \rho W_-\ge\frac{A^{2/3}Q^{10/3}}{72\cdot10^6 h^{2/3}}
+ \ge\frac{A^{7/3} Q}{72\cdot10^6}.
+\]
+For \(w<h/2\) we have \(s>h,\ x>h/2,\ \rho\ge h\sqrt w/2\).
+Since \(R(w)\ge Q^4/(4w^3)\), \eqref{eq:out-every} gives
+\(\rho W_-\ge Q^4/(512\sqrt h)\).
+Both estimates give the required gain by
+\(B\le2A^2,\ K\le2Q,\ 1+\chi\le2A^{1/3}\).
+
+\paragraph{Bounded \(Q/(A+h)\) and \(h\ge A/2\).}
+Here \(Q\le12(A+h)\), so \(K\le39h\). The basic bound
+follows from \(\rho\ge h/2,\ W_-\ge B/8192\).
+In fact \(W_-\ge M/8192\ge10^{-4}B\), and for \(x\le A/8\)
+we have \(W_-\ge A^4/(512 x^3)\) by \eqref{eq:out-links} and
+\eqref{eq:out-every}. These are the last requirements of
+\eqref{eq:cornerhyp}.
+
+\paragraph{Bounded \(Q/(A+h)\) and \(h<A/2\).}
+We have \(Q\le12(A+h),\ K\le20A,\ \sigma=1\).
+For \(x\ge A/500\) use \(\rho\ge x/2,\ W_-\ge B/8192\).
+For \(x<A/500\), \(g(t)\ge0.99 A^2/(h+t)\), so
+\eqref{eq:out-thin} gives
+\begin{equation}\label{eq:out-xsmall}
+ \rho W_-\ge \frac{h A^4}{6\cdot10^6(h+x)^2}.
+\end{equation}
+This exceeds \(BA/(54\cdot10^6)\) if \(h\ge x/2\),
+using \(h+x\le3h,\ h<A/2,\ B\le2A^2\).
+If \(h<x/2\) but \(hm>B/400\), we have \(B>A\) by
+\(A^2\le2m(B+m)\) and \(m<x<A/500\). Then
+\(hA^2\ge hmB/2>AB/800\), and \(h+x<A/300\),
+again sufficient in \eqref{eq:out-xsmall}.
+
+It remains to take \(h<x/2,\ hm\le B/400\). We use the
+half-step separation \(|m-n|\ge1/2\) to see that
+\begin{equation}\label{eq:out-gap}
+ Q^2-P^2\ge B/8 .
+\end{equation}
+Indeed \(n\le m-1/2\) would give
+\(Q^2\le (B+n)n+1/2<a(m-1/4)\le P^2\) by
+\eqref{eq:outer-scale}. Thus \(n\ge m+1/2\).
+The spread assumption gives \(m<12h,\ b\ge B-24h>0\).
+Consequently
+\[
+ Q^2-P^2\ge(B-24h)(m+1/4)-(B+m)m-1/2
+ \ge B/4-42hm-1/2\ge B/8 ,
+\]
+where \(B\ge400\) follows from \(hm\ge1\).
+Now \(hP^2/T\ge(Q^2-P^2)/3\ge B/24\) since \(h<P,\ T<P\).
+Here the bound \(W_-\ge hP^2g(t)/(10^6 T(h+t))\)
+from \eqref{eq:out-separated} also holds when \(t<L,\ d_0\ge1/250\).
+Indeed
+\(h+t\le2t\le2.02T\) since \(v<h<x/2\), so
+\(g(t)\ge P^2/(3T)\) and \eqref{eq:out-below} suffices.
+In either case
+\[
+ \rho W_-\ge\frac{B g(t)}{48\cdot10^6}
+ \ge\frac{BA}{96\cdot10^6}.
+\]
+This proves the last required bound.
+\end{proof}

@@ -1,0 +1,1327 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={The Three-Spin Limit of the Five-Valent Volume Operator},pdfauthor={John Zachary Fitch},
+  pdfsubject={The large-spin limit of the equal-weight five-valent volume operator on rays with two long legs},
+  pdfkeywords={loop quantum gravity, volume operator, chirality, Jacobi matrices, matrix pencils,
+  MSC 2020 81Q10, 47B36, 83C45}}
+
+
+\begin{document}
+
+\begin{center}
+\estitle{The Three-Spin Limit\\[2pt] of the Five-Valent Volume Operator}\\[4pt]
+\essubtitle{Its zero modes, a sharp lower bound in several classes, and a matrix pencil with an arithmetic spectrum}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Let the common spin and one outer spin grow with their difference
+fixed. A three-spin operator gives the limiting spectrum. All its
+zero modes persist for sufficiently large finite spins on each ray.
+A scalar triple product gives the next term. We prove the conjectured
+sharp lower bound for the limit on several infinite classes, including
+all triples with smallest spin at most $20$. In the invertible case
+the matrix obtained by solving for the parameter has an explicit arithmetic spectrum.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 47B36, 83C45.
+\end{quote}
+
+\section{Two long legs}
+
+Consider the equal-weight operator
+\[
+ T=\mathbf J_1\cdot
+   (\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5)
+\]
+on the invariant space of five positive spins. We use Hermitian
+spin matrices in units $\hbar=1$ and write $q$ for a nonzero
+eigenvalue modulus of $8T$. Put $s=j_1$.
+For three other spins $B,C,A$ put $j_5=s-M$, where $M$ is a
+weight of the triple. A ray keeps $B,C,A,M$ fixed and lets $s$
+grow. On the triple tensor product put
+\[
+ \mathbf U=\mathbf J_B\times\mathbf J_C+
+          \mathbf J_B\times\mathbf J_A+
+          \mathbf J_C\times\mathbf J_A .
+\]
+The subscripts distinguish tensor factors even for equal spins.
+We restrict $U_z$ to weight $M$.
+
+Fitch \cite[Sections 7 and 11]{Fitch} obtained spectral convergence
+of $T/s$ to $-U_z$ on each ray. For the triple $(1/2,1,1)$ at
+$|M|=1/2$ the smallest nonzero modulus of $U_z$ is
+\[
+ \nu_*=\sqrt{(5-3\sqrt2)/2}=0.6153695\ldots .
+\]
+Thus a universal slope cannot exceed $8\nu_*$. Could a nonzero level
+vanish in the limit? Could a larger triple give a smaller slope?
+
+\Cref{prop:rank} answers the first question for every
+triple. Here is a partial answer to the second.
+
+\begin{theorem}{A sharp bound for several classes}{main}
+Every nonzero modulus of $U_z$ is at least $\nu_*$ in the following cases.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+ \item The spins do not all agree modulo one, or two are equal.
+ \item In increasing order $A<B<C$ they agree modulo one and satisfy at least one of
+ \[
+ C-B\le2,\qquad A^2\le B,\qquad C\ge3B,\qquad A+|M|\le C-B .
+ \]
+ \item The smallest spin is at most $20$.
+\end{enumerate}
+Equality occurs exactly for $(1/2,1,1)$ up to order and
+$|M|=1/2$. Every other positive modulus in these classes exceeds
+$\sqrt{1.53}/2$.
+\end{theorem}
+
+The first two parts are analytic. The third uses a finite rational
+calculation, with the other two spins unrestricted. In particular
+on each covered ray with a nonzero level, the least $q$ is
+$8s\nu+O(1)$, where $\nu$ is the least positive modulus of $U_z$
+and $\nu\ge\nu_*$. The constant in this asymptotic can depend on
+the three spins. A bound for rays alone would leave open the
+growth law for general five-spin sequences.
+
+\paragraph{A second question.}
+Once one knows that the zero modes persist, it is natural to ask
+where the rank \emph{can} change. The angular momentum parameter
+in the three-spin pencil may be continued to any complex number.
+\Cref{sec:rank} confines rank drops to a finite interval of
+the spin lattice. In the invertible case we can say exactly where
+they occur, with what multiplicities, and why changing $M$ does
+not move them. The count in \cref{sec:det} uses only
+the two colours in a truncated rectangle.
+
+\section{The triangle at infinity}\label{sec:grid}
+
+Pair two spins $B\le C$ with $m=C-B$ integral. Write $A$ for
+the spectator and $n=B+C+1$. Use the rectangle
+\[
+ \ell=m,\ldots,n-1,\qquad g=-A-M,\ldots,A-M .
+\]
+Let $Z=X\otimes I+I\otimes Y$ be the sum of zero-diagonal Jacobi
+matrices with the following squared links, indexed by the larger
+coordinate. Links out of the rectangle vanish.
+\begin{equation}\label{eq:links}
+ x_\ell^2=\frac{(n^2-\ell^2)(\ell^2-m^2)}{4\ell^2-1},\qquad
+ y_g^2=(A+1-M-g)(A+M+g).
+\end{equation}
+Keep $|g|\le\ell$. Write $S,P$ for retained sites with $\ell+g$
+odd, even respectively. A vector supported on $S$ extends by zero
+to the rectangle \emph{without changing the norm of its image}.
+Indeed every neighbour belongs to $P$.
+
+\begin{lemma}\label{lem:grid}
+The positive singular values of
+\[
+ \mathcal U=D_P Z_{PS}D_S,\qquad
+ D_{\ell g}^2=2\gamma((\ell+g)/2)\gamma((\ell-g)/2),\qquad
+ \gamma(t)=\frac{\Gamma(t+1)}{\Gamma(t+1/2)}
+\]
+are the positive eigenvalues of $2U_z$. The negative eigenvalues
+are their opposites. The spectrum is unchanged by any permutation
+of the three spins.
+\end{lemma}
+
+\begin{proof}
+The three-spin pencil \cite[Section 7]{Fitch} gives spectral
+convergence of $2T/s$ to $-2U_z$ for fixed spins and weight.
+We compute the grid limit to count the zeros even before passing
+to the limit. Use the pairs $(B,C),(A,s-M)$ in the grid formula
+of \cite[Section 2]{Uniform}. For $2s-M\ge A+B+C$ and $s-M\ge A$
+the second label is $k=s+g$. The inequalities
+$|\ell-k|\le s\le\ell+k$ reduce to $|g|\le\ell$ since
+$\ell-g\le A+B+C+M\le 2s$. The colours agree as well.
+
+In $4T$ the diagonal factors have squares
+\[
+ 4\gamma((\ell+g)/2)\gamma((\ell-g)/2)
+    \gamma(s+(\ell+g+1)/2)\gamma(s-(\ell-g)/2).
+\]
+Divide the squares by $2s$ to obtain the grid for $2T/s$.
+Since $\gamma(t)\sim\sqrt t$ the resulting squares converge to
+$D_{\ell g}^2$. The second chain has squared links
+\[
+ \frac{((s-M+A+1)^2-(s+g)^2)((s+g)^2-(s-M-A)^2)}
+ {4(s+g)^2-1},
+\]
+which converge to $y_g^2$ on internal edges. Thus the limit
+is bipartite with the stated block. Its horizontal and vertical
+links are, respectively,
+\begin{equation}\label{eq:actual}
+ x_\ell\sqrt{\ell^2-g^2},\qquad
+ y_g\sqrt{(\ell+g)(\ell-g+1)}
+\end{equation}
+by $\gamma(t)\gamma(t+1/2)=t+1/2$. A sign change on one colour
+reverses the spectrum. Outer permutation symmetry of the finite
+operator \cite[Section 2]{Uniform} passes to the limit.
+\end{proof}
+
+\paragraph{The two spectra.}
+In units of two the nodes of $X,Y$ are the unit grids of radii
+$B,A$. Indeed $Y$ is $2J_x$ in spin $A$ and $X$ is the pair
+chain of \cite[Section 3]{Uniform}. The latter reference gives
+the squared first entries of the unit eigenvectors of $X$.
+Choosing these entries positive, we have
+\begin{equation}\label{eq:weights}
+ X f_u=2u f_u,\qquad f_u(m)^2=\mathrm{const}\cdot
+             \prod_{j=B+1}^{C}(j^2-u^2).
+\end{equation}
+The finite second chain has the same spectrum as $Y$ under the
+size conditions of the proof.
+
+\begin{proposition}{No splitting of zeros}{rank}
+For mixed parities pair the two spins with integral difference.
+Otherwise take $A\le B\le C$. Write
+\[
+ h=\begin{cases}
+ 0 & \text{for mixed parities},\\
+ \#\{g\in[-A-M,A-M]\cap\mathbb Z: |g|<m,\ m+g\ \text{odd}\}
+     & \text{otherwise}.
+ \end{cases}
+\]
+The nullity of $U_z$ and that of $T$ for
+$2s-M\ge A+B+C$, $s-M\ge A$ both equal
+\begin{equation}\label{eq:nullity}
+ |P|-|S|+2h .
+\end{equation}
+For any ordering with $B=C$ one may use $h=0$.
+\end{proposition}
+
+\begin{proof}
+The diagonal factors are invertible. In mixed parities the full
+sum has odd eigenvalues and the source has no exterior outputs.
+Consequently the source block is injective. For equal parities
+solve the kernel equation on successive rows, starting with
+arbitrary source data at $\ell=m$ and zero at $m-1$,
+\begin{equation}\label{eq:propagate}
+ x_{\ell+1}\psi_{\ell+1}=-Y\psi_\ell-x_\ell\psi_{\ell-1}.
+\end{equation}
+One step moves $g$ by at most one, so that the new row is supported
+on the required sites with the required parity. The last equation
+is automatic. After clearing the product of the links its residual
+is, up to sign, $\det(tI-X)$ evaluated at $t=-Y$ on the starting
+row, by the tridiagonal determinant recurrence. The nodes of $Y$
+belong to those of $X$. This construction also proves uniqueness.
+If $B=C$ the first source row is empty, so uniqueness alone suffices
+for any $A$. The argument also applies to the finite second chain.
+The block has rank $|S|-h$, giving \eqref{eq:nullity}.
+\end{proof}
+
+\paragraph{The size of a site.}
+The ratio $\gamma(t+1)/\gamma(t)=(t+1)/(t+1/2)$ decreases.
+At fixed $\ell$ the minimum on each colour is therefore at
+the ends of that colour's full interval. The minima are
+$2\gamma(0)\gamma(\ell)$ on $P$ and
+$2\gamma(1/2)\gamma(\ell-1/2)$ on $S$. In particular
+\begin{equation}\label{eq:size}
+\begin{array}{c|ccc}
+ &\ell=0&\ell=1&\ell\ge2\\ \hline
+ D_P^2&2/\pi&4/\pi&\ge4/\pi\\
+ D_S^2&\text{absent}&\pi/2&\ge3\pi/4
+\end{array}
+\end{equation}
+where the row-one entries apply at all sites of their colours.
+For mixed parities and $m\ge1$ the odd spectrum and
+\eqref{eq:size} give $\|\mathcal Uv\|^2\ge2\|v\|^2$.
+
+\section{Why a repeated spin can be exceptional}\label{sec:flat}
+
+Let $B=C$, so $n=2B+1$, and put
+\[
+ \lambda_*=2\nu_*,\qquad \lambda_*^2=10-6\sqrt2,\qquad
+ t=51/100.
+\]
+The first entries in \eqref{eq:weights} are all $1/\sqrt n$.
+A source vector vanishes in row zero, so in the product
+eigenbasis each column of coefficients has sum zero. The only
+site with unusually small output weight is $(0,0)$. We keep
+track of how much of a column can return there.
+
+\begin{lemma}\label{lem:column}
+Let $q$ run over $n\ge4$ consecutive integers of one parity,
+in steps of two. For $\sum_q a_q=0$ and $a\ne0$,
+\[
+ L=\sum_q(q^2-t)|a_q|^2>0,\qquad
+ \frac1n\left|\sum_q q a_q\right|^2\le\frac{17}{10}L.
+\]
+\end{lemma}
+
+\begin{proof}
+Without zero, weighted Cauchy--Schwarz gives the constant
+$1+(t/n)\sum_q(q^2-t)^{-1}$. For odd integers the sum is at most
+$2/(1-t)+1/2$, by telescoping the tail with denominators
+$(2j+1)^2-1$. For nonzero even integers the sum is smaller than
+$2\sum_{j\ge1}(4j^2-1)^{-1}=1$. Both estimates suffice.
+
+If zero occurs put $K=\sum_{q\ne0}(q^2-t)^{-1}<1$.
+Eliminating $a_0$ gives a positive diagonal form minus
+$t|\sum_{q\ne0}a_q|^2$, positive definite since $tK<1$.
+The squared dual norm of the functional $\sum q a_q$ is
+\[
+ n-1+tK+
+ \frac{\big(\sum_{q\ne0}q/(q^2-t)\big)^2}{1/t-K}.
+\]
+This follows by inverting the diagonal form with the rank-one
+subtraction, or by multiplying the inverse back. Opposite terms
+cancel, leaving a sum of modulus at most
+$\frac23\sum_{j=1}^{n-1}1/j\le\frac23\sqrt n$.
+For the last inequality check $n=4,5$ and use
+$1/n\le\sqrt{n+1}-\sqrt n$ from $n=5$ on.
+The dual norm squared is thus less than $1.7n$.
+\end{proof}
+
+\begin{proposition}{Two equal spins}{flat}
+For $B=C$, every positive singular value of $\mathcal U$ is at least
+$\lambda_*$. Equality occurs exactly for $B=C=1$, $A=1/2$ and
+$|M|=1/2$. All other positive values exceed $\sqrt{3t}$.
+\end{proposition}
+
+\begin{proof}
+For $n\ge4$ let $\psi$ be a nonzero source vector and $r=Z\psi$.
+Take $q=2(u+v)$ in each column of fixed second node $v$.
+By \cref{lem:column},
+\[
+ L_0=\|r\|^2-t\|\psi\|^2>0,\qquad \|r_{0,*}\|^2\le1.7 L_0.
+\]
+Only $(0,0)$ can occur in this output row, with
+$r_{00}=x_1\psi_{10}$, interpreted as zero for missing sites.
+Since $x_1^2=(n^2-1)/3\ge5$, \eqref{eq:size} gives
+\begin{align*}
+ \frac{\pi}{4}\left(\|D_P r\|^2-
+        3t\|D_S^{-1}\psi\|^2\right)
+ &\ge L_0-\left(\frac12+\frac{t}{2x_1^2}\right)|r_{00}|^2>0.
+\end{align*}
+
+For $n=2,3$ use the actual links \eqref{eq:actual}. If $|M|\le A$
+put $y=(y_0,y_1)$ with absent links set to zero, so that
+\[
+ H=\|y\|^2=2(A(A+1)-M^2)\ge2A.
+\]
+For $n=2$ the sole possible source is $(1,0)$ and its squared
+column norm is $1+2H\ge3$. For $n=3$ and $|M|>A$ the only possible
+sources are $(2,\pm1)$, each with its own horizontal link of
+size two to a different output on row one.
+
+For $n=3$ and $|M|\le A$ write $u$ for the input at $(1,0)$
+and $v$ for the pair of inputs at $(2,\pm1)$ in increasing order
+of $g$, extending by zero. Discarding outputs at $(2,\pm2)$
+leaves squared norm
+\[
+ \frac83|u|^2+\|\sqrt2\,y u+2v\|^2+
+       \left|\frac4{\sqrt3}u+\sqrt6\,y\cdot v\right|^2 .
+\]
+The part of $v$ perpendicular to $y$ has squared cost four.
+The other two coordinates give the Gram matrix
+\[
+ \begin{pmatrix}
+ 8+2H&6\sqrt{2H}\\
+ 6\sqrt{2H}&4+6H
+ \end{pmatrix}.
+\]
+After subtracting $d=\lambda_*^2$ on the diagonal its determinant is
+$12H^2-(16+8d)H+(8-d)(4-d)$. At $H=1$ the eigenvalues are $10\pm6\sqrt2$.
+For $H\ge2$ the determinant is positive and increasing even
+with $d$ replaced by $3t$, and both diagonal entries stay positive. The only case below
+two is $A=1/2$, $|M|=1/2$. Here $H=1$, the parallel direction
+is available and there are no discarded outputs. This gives
+equality.
+\end{proof}
+
+\section{Recovering the resonant component}\label{sec:inverse}
+
+Throughout the next two sections $A<B<C$ agree modulo one.
+Use the product eigenbasis with indices $u,v$ at eigenvalues
+$2u,-2v$ of $X,Y$. Put
+\[
+ w(u)=\prod_{j=B+1}^C(j^2-u^2),\quad \Delta=mn,\quad
+ R=\max_{v=-A,\ldots,A}\sum_{\substack{u=-B,\ldots,B\\u\ne v}}
+            \frac{w(u)}{4(u-v)^2 w(v)} .
+\]
+There are two ways to use the free row. Setting all of it to zero
+is particularly simple. Keeping its interior free costs less.
+
+\subsection{A preimage with a zero first row}
+
+Take $r$ in the range of $Z_{PS}$ and extend by zero. We seek a
+source $\psi$ with $Z\psi=r$, estimating the ratio
+$\|D_S^{-1}\psi\|/\|D_P r\|$. An upper bound on this ratio for one
+preimage of every nonzero $r$ is an upper bound on the reciprocal
+of every positive singular value $\lambda$ of $\mathcal U$, by
+minimum-norm inversion.
+
+We may first choose $\psi$ with row $m$ zero by
+\cref{prop:rank}. Then
+\[
+ \widehat r_{uv}=2(u-v)\widehat\psi_{uv},\qquad
+ \sum_u\sqrt{w(u)}\,\widehat\psi_{uv}=0 .
+\]
+Write $\psi=p+\phi$ for its parts off and on the diagonal $u=v$.
+Thus $p=Z^\dagger r$ on the rectangle, and by Cauchy--Schwarz
+\begin{equation}\label{eq:R}
+ \|p\|^2\le\tfrac14\|r\|^2,\qquad \|\phi\|^2\le R\|r\|^2 .
+\end{equation}
+The product of the minimum squared weights on retained output rows
+$\ell\ge m$ and input rows $\ell\ge m+1$ is at least
+$4\gamma(0)\gamma(m)\gamma(1/2)\gamma(m+1/2)=2m+1$.
+By orthogonality we obtain
+\begin{equation}\label{eq:small}
+ \lambda^{-2}\le\frac{R+1/4}{2m+1} .
+\end{equation}
+
+Two consequences will be useful. First, $R\le(\pi^2/12)w(0)/w(A)$,
+where the polynomial can be evaluated off the grid. Thus
+\begin{equation}\label{eq:wedge}
+ \frac{w(0)}{w(A)}\le\frac32 m
+       \quad\Longrightarrow\quad \lambda^{-1}<\frac45 .
+\end{equation}
+This includes $m\ge2$ and $A^2\le B$, since in that case
+\[
+ \log\frac{w(0)}{w(A)}
+ \le\sum_{j=B+1}^C\frac{A^2}{j^2-A^2}
+ \le \sum_{j=B+1}^C\frac{B}{j(j-1)}<1.
+\]
+Second, if $A+|M|\le m$, the full rectangle is retained.
+On the rectangle the nonzero spectrum of $Z$ has modulus at
+least two. Taking $p$ alone then gives $\lambda\ge2\sqrt2$ by
+\eqref{eq:size}.
+
+\subsection{An inverse moment for both pieces}
+
+The following estimate allows any choice of the resonant part
+$\phi$ such that $\psi=p+\phi$ is supported on $S$. It works
+even if the first row is nonzero.
+\begin{lemma}\label{lem:interp}
+If for each $r$ as above we can arrange $\|\phi\|\le L\|r\|$, then
+\begin{equation}\label{eq:large}
+ \lambda^{-2}\le
+ \frac{(L^2+1/4)^{3/4}(L+\pi/\sqrt{12})^{1/2}}
+ {d_m\sqrt{b_m}\,\Delta^{1/4}},
+ \qquad d_m=2\gamma(0)\gamma(m),\quad
+ b_m=\frac{3m-3/4}{\sqrt{m(m+1)}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be multiplication by $\ell(\ell+1)$ in the horizontal
+coordinate. In the node basis of $X$,
+\begin{equation}\label{eq:casimir}
+ (Q^{-1})_{uu}=1/\Delta .
+\end{equation}
+Here is the elimination proof, including the sign convention needed
+later. Put $a_u=B(B+1)-u(u+1)$ and $c_u=a_u+\Delta$.
+The matrix of $Q$ has diagonal $a_{u-1}+c_u=a_u+c_{u-1}$
+and link $-\sqrt{a_uc_u}$ from $u$ to $u+1$. Indeed, on vectors
+$\sqrt{w(u)}F(u)$ divide out $\sqrt{w(u)}$. The proposed matrix
+then acts by
+\begin{align*}
+ m(m+1)F(u)&+(B-u)(C+u+1)(F(u)-F(u+1))\\
+           &+(B+u)(C-u+1)(F(u)-F(u-1)).
+\end{align*}
+It preserves degrees with leading multiplier $(m+i)(m+i+1)$
+in degree $i$. By symmetry its eigenvectors are the orthogonal
+polynomials times $\sqrt w$, precisely the successive rows of the
+eigenvector matrix in \eqref{eq:weights} by the Jacobi recurrence.
+This identifies $Q$. Eliminating from the left gives pivots $c_u$
+since $a_{-B-1}=0$, and from the right $c_{u-1}$ since $a_B=0$.
+Eliminating from both ends down to $u$ leaves $c_u-a_u=\Delta$,
+which proves \eqref{eq:casimir}.
+
+Orthogonality in the second coordinate now gives
+$\|Q^{-1/2}\phi\|=\|\phi\|/\sqrt\Delta$. For $p$, fix $v$ and
+use the triangle inequality for the sum of columns of $Q^{-1/2}$
+with coefficients $\widehat r_{uv}/(2(u-v))$ for $u\ne v$.
+Each column has norm $\Delta^{-1/2}$. Cauchy--Schwarz and summation
+in $v$ yield
+\[
+ \|Q^{-1/2}p\|\le\frac{\pi}{\sqrt{12\Delta}}\|r\| .
+\]
+
+The recurrence for $\gamma$ implies $\gamma(t)^2\ge t+1/4$
+since the ratio to $t+1/4$ decreases under a unit step and tends
+to one. At the source minimum this gives
+$D^4\ge 3(\ell-1/4)\ge b_m\sqrt{\ell(\ell+1)}$, the last
+ratio increasing with $\ell$. Hence
+\[
+ \|D_S^{-1}\psi\|^2\le b_m^{-1/2}
+      \|\psi\|^{3/2}\|Q^{-1/2}\psi\|^{1/2}
+\]
+by H\"older. Use orthogonality for the first norm and the triangle
+inequality for the second. As $D_P^2\ge d_m$, this gives
+\eqref{eq:large}.
+\end{proof}
+
+\begin{proposition}{Two spins differing by one}{one}
+For $m=1$ we have $\lambda^{-1}<4/5$.
+\end{proposition}
+\begin{proof}
+Now $w(u)=(B+1)^2-u^2$. Expand at $v$. The constant term costs
+at most $\pi^2/12$ in $R$ and the quadratic term is nonpositive.
+Opposite distances cancel in the linear term and
+$|v|/(2w(v))\le1/8$ since $|v|\le B-1$. Hence with $N=2B$,
+\[
+ R< F(N)=\frac56+\frac{1+\log N}{8}.
+\]
+For $N\le64$ we have $F(N)<3/2$, so \eqref{eq:small} suffices.
+For $N=64t$, $t\ge1$, we have $F(N)\le(3/2)t^{1/4}$ by
+differentiation. Take $L=\sqrt R$ in \eqref{eq:large}. Using
+$d_1>1.27$, $\sqrt{b_1}>1.26$ and $\Delta=N+2$ yields
+\[
+ \lambda^{-2}<
+ \frac{(7/4)^{3/4}(1.23+.91)^{1/2}}
+ {1.27\cdot1.26\cdot64^{1/4}}<.64 .\qedhere
+\]
+\end{proof}
+
+\section{A pair differing by two}\label{sec:two}
+\begin{proposition}{Two spins differing by two}{two}
+If $m=2$ then $\lambda^{-1}<4/5$.
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+ q(u)=B^2+3B+5/2-u^2,\qquad
+ w(u)=q(u)^2-(B+3/2)^2 .
+\]
+For $|v|\le A$ we have $q(v)\ge 5B+3/2$ and
+$q(v)^2/w(v)\le9/8$ since $B\ge3/2$.
+
+\paragraph{Small $B$.}
+For $B\le16$ replace $w(u)$ by $q(u)^2$ in the numerator of $R$
+and expand $q(u)=q(v)-(u-v)(u+v)$. The cross term has a negative
+constant part and an odd part whose opposite distances cancel.
+The sum of $(u+v)^2$ on the entire grid is
+$(2B+1)(B(B+1)/3+v^2)\le (2B+1)4B^2/3$.
+Consequently
+\[
+ R\le\frac98\left(\frac{\pi^2}{12}
+             +\frac{1+\log(2B)}5+\frac{2B+1}{75}\right)<2.5.
+\]
+Use \eqref{eq:small}.
+
+\paragraph{Use the free data.}
+Suppose $B\ge16$, and put $t=B/16$. To use \cref{lem:interp}
+we now choose the resonant part of least norm that cancels $p$
+on the \emph{exterior} of the first row. This is enough. Subtract
+any reference solution supported on $S$. The difference is a full
+kernel vector whose starting row is interior, hence it stays inside
+by \eqref{eq:propagate}. Here we use source parity. The vector $p$
+has that parity since $Z$ interchanges colours, and the minimising
+correction has it by orthogonal projection onto that parity.
+
+Put $J=-Y/2$. Identify the full kernel isometrically with the
+vertical space by sending the node coefficient at $v$ to $(v,v)$.
+Its first row is then $\sqrt{w(J)}/\sqrt{\sum_u w(u)}$.
+Minimum-norm duality gives
+\begin{equation}\label{eq:dual}
+ \|\phi\|=\sup_f
+ \frac1{\|\sqrt{w(J)}f\|}
+ \left|\sum_{v,\,u\ne v}
+       \frac{\overline{\widehat f_v}\sqrt{w(u)}\,\widehat r_{uv}}
+            {2(u-v)}\right|,
+\end{equation}
+where $f\ne0$ is supported on odd $|g|\ge3$ in the first row.
+An empty supremum here means zero. Indeed the minimum-norm solution
+is in the range of the adjoint restriction map. Taking the scalar
+product with its general range vector gives \eqref{eq:dual}, the
+two normalising factors cancelling.
+
+Write $e(u)=q(u)-\sqrt{w(u)}$, so $0\le e(u)\le B+3/2$.
+In \eqref{eq:dual} use
+\[
+ \sqrt{w(u)}=q(v)-e(u)-(u-v)(u+v).
+\]
+Since $0\le q(v)-e(u)\le q(v)$, its contribution is at most
+$\max_v(q(v)/\sqrt{w(v)})\pi\|r\|/\sqrt{12}<.95\|r\|$.
+Indeed $(B+3/2)/(5B+3/2)\le 17.5/81.5$ in this range.
+The last term leaves a divided difference $-(u+v)/2$.
+It can be summed including $u=v$ since $\widehat r_{vv}=0$.
+
+\paragraph{Two horizontal vectors.}
+Let $\xi_\ell(u)=f_u(\ell)$ from \eqref{eq:weights} and define
+\[
+ c_\ell'=\sum_u\xi_\ell(u),\qquad d_\ell'=\sum_u u\,\xi_\ell(u).
+\]
+They vanish on odd and even rows respectively, by polynomial
+parity. With $N=2B+1$, the matrix of $Q$ above gives
+\[
+ E=\sum_\ell\ell(\ell+1)|c_\ell'|^2
+ =\Delta+\sum_{u=-B}^{B-1}(\sqrt{c_u}-\sqrt{a_u})^2
+ \le\Delta+\frac{\Delta^2}{2N}\sum_{j=1}^{2B}\frac1j .
+\]
+Indeed the row sums are nonnegative, with half the squared
+difference from each incident link and an extra $\Delta/2$
+at either endpoint. Use $\sum_{u=-B}^{B-1}1/a_u=
+(2/N)\sum_{j=1}^{2B}1/j$. For the linear vector, the row sums
+cost at most $B^2 E$. The remaining difference form costs at most
+$N(B+1)(B+2)$ since $\sqrt{a_uc_u}\le(B+1/2)(B+5/2)$.
+Now $\Delta/N\le2.13$ and
+$E/N\le 12.5+2.27\log t\le12.5t^{1/4}$. Thus
+\begin{align}
+ \sum_\ell\ell(\ell+1)|d_\ell'|^2&\le14NB^2 t^{1/4},\notag\\
+ \sum_\ell(\ell^2+2\ell)|c_\ell'|^2&\le E+\sqrt{NE}\le17Nt^{1/4}.
+ \label{eq:energy}
+\end{align}
+
+\paragraph{The missing entries of the test vector.}
+Put $a=B-1/2$ and
+$L_0=\sqrt{(B+1)^2-a^2}+\sqrt{(B+2)^2-a^2}$.
+Then $L_0^2\ge15B$ and $w(J)\ge L_0^2(a^2-J^2)$ by
+$(z+p)(z+q)-z(\sqrt p+\sqrt q)^2=(z-\sqrt{pq})^2$.
+Each link of $J$ is at most $a/2$ in modulus. Extending $f$
+by zero on the integers and using the triangle inequality at
+each output gives
+\[
+ a^2\|f\|^2-\|Jf\|^2\ge
+ \frac{a^2}4\sum_g(|f_{g+2}|-|f_g|)^2 .
+\]
+Since $f_{\pm1}=0$, summing from these two zeros and using
+Cauchy--Schwarz at distance $j$ steps on either side yields
+for odd $k\ge1$
+\[
+ \|f|_{|g|\le k}\|^2\le
+ \frac{k^2-1}{2a^2 L_0^2}\|\sqrt{w(J)} f\|^2.
+\]
+Here $\sum_{j=1}^{(k-1)/2}j=(k^2-1)/8$.
+
+In physical coordinates the last test in \eqref{eq:dual} has
+row $-(d_\ell' f+c_\ell' Jf)/2$. Only $|g|\le\ell$ meets $r$.
+On odd rows take $k=\ell$. On even rows use
+$\|(Jf)|_{|g|\le\ell}\|\le a\|f|_{|g|\le\ell+1}\|$.
+By \eqref{eq:energy}, the squared norm of the restricted test
+divided by $\|\sqrt{w(J)}f\|^2$ is at most
+\[
+ \frac{N}{8L_0^2}\left(14\frac{B^2}{a^2}+17\right)t^{1/4}
+ \le\frac{33}{16}\frac{14(32/31)^2+17}{8\cdot15}t^{1/4}
+ <(.75)^2 t^{1/4}.
+\]
+Thus we may take $L=1.7t^{1/8}$ in \eqref{eq:large}. Since
+$d_2=16/(3\pi)>1.69$, $\sqrt{b_2}>1.46$ and $\Delta=4B+6$,
+\[
+ \lambda^{-2}<
+ \frac{(1.7^2+.25)^{3/4}(1.7+.91)^{1/2}}
+      {1.69\cdot1.46\cdot64^{1/4}}<.64.
+ \qedhere
+\]
+\end{proof}
+
+\section{Two reductions for wider pairs}\label{sec:wider}
+
+\subsection{A second moment with the other pairing}
+Retain the ordering $A<B<C$ and the common parity of the three
+spins. In the next proposition alone, use $(A,B)$ as the pair
+and $C$ as the spectator.
+
+\begin{proposition}{A second-moment test}{moment}
+Write $k=B-A$. If
+\begin{equation}\label{eq:wide}
+ (5k-1)\big(\tfrac12 C(C+1)-A(A+1)-B(B+1)\big)\ge C^2,
+\end{equation}
+then $\lambda^{-1}<4/5$. In particular this holds for $C\ge3B$.
+\end{proposition}
+\begin{proof}
+Let $\phi$ be any unit vector in the full kernel of the
+rectangular sum. Its coefficients are supported on the diagonal
+of equal nodes in the two spectral coordinates as before. Therefore
+either marginal distribution is a mixture of the one-chain
+distributions with the same probabilities. At node $u$ the
+mean of $\ell(\ell+1)$ is $A(A+1)+B(B+1)-2u^2$, by the diagonal
+of the pair Casimir. The mean of $g^2$ in the other chain is
+$M^2+(C(C+1)-u^2)/2$, by rotation of the spin-$C$ weight vector.
+In fact the two components perpendicular to the quantisation axis
+have equal second moments and zero means. Thus, with $D_0$ denoting
+the quantity in parentheses in \eqref{eq:wide},
+\[
+ \langle g^2-\ell(\ell+1)\rangle_\phi\ge D_0+M^2 .
+\]
+This observable is nonpositive on $S$, and at most $(C+|M|)^2$
+elsewhere. The squared mass off $S$ is at least
+\[
+ \frac{D_0+M^2}{(C+|M|)^2}\ge
+ \frac{D_0}{C^2+D_0}\ge\frac1{5k}.
+\]
+By taking adjoints, projection onto the full kernel from the
+source has norm at most $\sqrt{1-1/(5k)}$. Hence
+$\|Z\psi\|^2\ge4\|\psi\|^2/(5k)$ on the source. The product of
+the two minimum squared weights is at least
+$4\gamma(0)\gamma(1/2)\gamma(k)\gamma(k-1/2)=2k$.
+This gives $\lambda^2\ge8/5$. Finally,
+$A(A+1)+B(B+1)\le2B^2$ and $C\ge3B$ imply $D_0\ge C^2/4$.
+\end{proof}
+
+\subsection{A certificate with no magnetic weight}
+
+Return to $(B,C)$ and suppose $m=C-B\ge3$. On the two grids
+of radii $B,A$ take weights $w(u)$ and $z(v)=\binom{2A}{A+v}$,
+respectively. Use positive-leading orthonormal polynomials
+$P_i,Q_j,F_r$ for $w,z,wz$, the last on the smaller grid.
+The product $wz$ is taken pointwise without any new normalisation.
+
+\begin{lemma}[A sufficient polynomial test]\label{lem:lift}
+For each $0\le r\le2A$, suppose there are coefficients $e_i$ such
+that on the smaller grid
+\begin{equation}\label{eq:shell}
+ \begin{aligned}
+ F_r(v)&=\sum_{i=0}^r e_iP_i(v)Q_{r-i}(v),\\
+ \sum_{i=0}^r(m+i)(m+i+1)|e_i|^2
+     &\le\Delta^{5/4}\sqrt m .
+ \end{aligned}
+\end{equation}
+Then $\lambda^{-1}<4/5$ at \emph{every} magnetic weight.
+\end{lemma}
+
+\begin{proof}
+Normalise $w,z$ to probabilities for the proof. This does not
+change the test, since both sides of the first equation scale alike.
+Identify the full kernel with its diagonal coefficients by the
+isometry $I_0$ that puts $h_v$ at $(v,v)$. Take the solution
+$\psi=p+I_0 h$ with $\|h\|$ minimal subject to vanishing on the
+exterior of row $m$, as in \eqref{eq:dual}. Thus $h$ belongs to
+the span of the images under $I_0^*$ of exterior sites on that
+row of source parity.
+
+Choose bottom-positive eigenvectors for both axes. Along the first
+axis the row at distance $i$ from its bottom has entries
+$\sqrt{w(u)}P_i(u)$. On the second axis the entries at distance
+$j$ from the bottom or top are, up to a sign depending on $j$,
+\[
+ \sqrt{z(v)}Q_j(v),\qquad
+ (-1)^{A+v}\sqrt{z(v)}Q_j(v).
+\]
+Indeed the endpoint entries of a spin rotated through $\pi/2$
+are the square roots of the binomial probabilities, with relative
+sign $(-1)^{A+v}$ at eigenvalue $-2v$. This also follows by
+expanding $(X+Y)^{A-v}(X-Y)^{A+v}$ in the normalised monomial
+basis. The Jacobi recurrence starting at either end gives the
+polynomials.
+
+At the bottom end a row-$m$ site is exterior with $g<-m$ just
+when $j\le r_-=A+M-m-1$. At the top end the analogous cutoff is
+$r_+=A-M-m-1$. In each case $j$ must have the parity of its
+cutoff. Thus the span defining $h$ has the following orthonormal
+basis, using degrees $r\le2A$ of the required parity up to the
+respective cutoff,
+\[
+ \sqrt{wz}\,F_r,\qquad (-1)^{A+v}\sqrt{wz}\,F_r .
+\]
+Indeed the polynomial change of basis preserves degree filtrations
+and parity. The two lists are orthogonal to one another because
+$2m+r_-+r_+=2A-2$. Their cross inner products are alternating
+binomial sums of polynomials of degree below $2A$ and hence vanish.
+
+Lift a basis element to the linear combination of sites at
+distances $i,r-i$ from the two specified ends, with coefficients
+$e_i$ and the row signs above. Every such site is still exterior,
+since the first label increases by $i$ as the second distance
+decreases by $i$. Its parity is unchanged. Applying $I_0^*$ to
+the combination gives the basis element by \eqref{eq:shell}.
+Different degrees use disjoint sites, and the two ends lie in
+opposite exterior regions. Therefore we have an exterior vector
+$e$ with $I_0^*e=h$ and
+\[
+ \|Q^{1/2}e\|^2\le \Delta^{5/4}\sqrt m\,\|h\|^2 ,
+\]
+where $Q$ is the horizontal Casimir of \cref{lem:interp}.
+Now $\langle e,\psi\rangle=0$. The estimate for $p$ in that lemma
+gives
+\[
+ \|h\|^2=|\langle e,p\rangle|
+ \le\|Q^{1/2}e\|\,\frac{\pi}{\sqrt{12\Delta}}\|r_{\mathrm{out}}\|.
+\]
+Here $r_{\mathrm{out}}=Z\psi$ denotes the right side, to distinguish it
+from a polynomial degree. Thus we may take
+$L=(\pi/\sqrt{12})\sqrt W$ in \eqref{eq:large}, with
+$W=\sqrt m\,\Delta^{1/4}$. We have $W\ge\sqrt3\,21^{1/4}>3.7$
+and $d_m\sqrt{b_m}\ge (2/\sqrt\pi)\sqrt{m b_3}>1.73\sqrt m$.
+Consequently
+\[
+ \lambda^{-2}\le
+ \frac{(.83+.25/3.7)^{3/4}(.91+.91/\sqrt{3.7})^{1/2}}{1.73}
+ <.64 . \qedhere
+\]
+\end{proof}
+
+
+\subsection{The calculation for smallest spin at most twenty}
+\label{sec:finite}
+
+Here is a reproducible proof of the finite part of
+\cref{thm:main}. By the preceding results we need only
+consider $A<B<C$ in one class modulo one. With doubled labels
+$a=2A,b=2B,c=2C$ the remaining loops are
+\[
+ 1\le a\le40,\quad a+2\le b<a^2/2,\quad
+ b\equiv a\pmod2,\quad 3\le m<b,\quad c=b+2m .
+\]
+Indeed $A^2\le B$ and $C\ge3B$ were disposed of analytically.
+The program \texttt{shells.py} first tests \eqref{eq:wide},
+then \eqref{eq:wedge}, then $(R+1/4)/(2m+1)<16/25$.
+All are rational tests. On the remaining triples it verifies
+\eqref{eq:shell} as follows.
+
+Double the nodes and use the integer weights
+\[
+ W(x)=\prod_{j=1}^m((b+2j)^2-x^2),\qquad
+ Z(y)=\binom a{(a+y)/2}.
+\]
+Rescaling a weight or doubling the argument does not affect
+the criterion. Compute the monic orthogonal polynomials
+$P_i^0,Q_j^0,F_r^0$ for $W,Z,WZ$ and their squared norms
+$h_i,g_j,d_r$. On an even measure the monic polynomials start
+with $1,x$ and satisfy $P_{i+1}^0=xP_i^0-(h_i/h_{i-1})P_{i-1}^0$.
+For a candidate list $t_i$, $0\le i\le\lfloor r/2\rfloor$,
+the verifier checks the following at all nodes $y$ and all degrees.
+\begin{align*}
+ F_r^0(y)&=\sum_i t_i P_i^0(y) Q_{r-i}^0(y),\\
+ \left(\sum_i(m+i)(m+i+1)t_i^2 h_i g_{r-i}\right)^4
+    &\le d_r^4\Delta^5 m^2 .
+\end{align*}
+These are exactly the required identities and inequality with
+$e_i=t_i\sqrt{h_i g_{r-i}/d_r}$ and unused coefficients zero.
+One way to find the list is to pair the first identity against
+$Q_{r-2j}^0$ in the $Z$ inner product. Terms $i<j$ vanish by
+degree, and the coefficient of $t_j$ is $g_{r-j}$ by monicity.
+Solve in decreasing order of $j$.
+The program uses a recurrence from the earlier triangular lift
+calculation in the repository to generate candidates. Only the
+displayed tests on their outputs are needed.
+
+Run \texttt{python -I -B shells.py} from the accompanying directory.
+The file \texttt{shells.txt} records the counts.
+There were $1\,335\,909$ candidates in the displayed loops.
+The moment, ratio and first-row tests disposed of $1\,054\,768$,
+$277\,128$ and $3\,105$ respectively. The remaining $908$ triples
+required $31\,730$ polynomial degrees and $1\,131\,308$ node
+identities. On that last set the largest squared cost divided by
+$\Delta^{5/4}\sqrt m$ lies in $[.405,.406)$, attained for example
+at $(a,b,c,r)=(39,41,49,19)$.
+This finishes the proof of \cref{thm:main}, since
+$5/4>\sqrt{1.53}$ and the mixed and repeated cases were treated
+in \cref{sec:grid,sec:flat}.
+
+\section{What the finite operator remembers}\label{sec:pencil}
+
+The leading term describes a weight space of three spins.
+There is a particularly simple next term. Write $\mathbf G$
+for their total spin, $G^2=\mathbf G\cdot\mathbf G$,
+$R_0=A+B+C$ and
+\[
+ H_s=2s+1-M,\qquad
+ K=\mathbf J_B\cdot(\mathbf J_C\times\mathbf J_A).
+\]
+In this section the order of the small spins in $\mathbf U$ is
+$B,C,A$. Use the orthogonal splitting by total spin $g$ on weight
+$M$. Here $g$ labels an irreducible and no longer denotes the
+grid coordinate.
+
+\begin{theorem}{Symmetric form of the pencil}{symmetric}
+On the blocks $|M|\le g\le 2s-M$ occurring in the triple, $-2T$
+is unitarily equivalent to a Hermitian matrix $\mathcal H$ with
+\begin{align}
+ \mathcal H_{g,g}&=H_s(U_z)_{g,g}+K_{g,g},\notag\\
+ \mathcal H_{g,g-1}&=\sqrt{H_s^2-g^2}\,(U_z)_{g,g-1}.
+ \label{eq:hermitian}
+\end{align}
+All other blocks except the adjoints vanish. If $H_s>R_0$, the
+whole weight space occurs since $H_s-R_0$ is integral. In this case
+\begin{equation}\label{eq:error}
+ \|\mathcal H-H_sU_z-K\|\le
+ \big(H_s-\sqrt{H_s^2-R_0^2}\big)\|U_z\|.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The pencil \cite[Section 7]{Fitch} gives similarity on the stated
+range to the compression of $2sU_z+U_+G_-$. Indeed its second
+matrix is positive there, and the first matrix is
+$(sU_z+\tfrac12\mkern2mu U_+G_-)$ times the second. Now
+\[
+ \tfrac12(U_+G_-+G_+U_-)=K+(1-M)U_z,\qquad
+ [G^2,U_z]=G_+U_--U_+G_- .
+\]
+For the first identity commute $G_+$ past $U_-$ using
+$[G_+,U_-]=2U_z$ and note that $\mathbf U\cdot\mathbf G=K$.
+The two contractions with the factors in each cross product
+cancel, and the other three contribute $K,-K,K$.
+For the second use $G^2=G_+G_-+G_z(G_z-1)$ and the vector
+commutation relations. Thus the matrix before compression is
+\[
+ H_s U_z+K-\tfrac12[G^2,U_z].
+\]
+The scalar $K$ preserves total spin and a vector operator changes
+it by at most one. On the two directions of the link between
+$g-1,g$ the factors on $U_z$ are $H_s-g,H_s+g$, both positive.
+Rescaling successive blocks by positive scalars replaces the two
+factors by their geometric mean, proving \eqref{eq:hermitian}.
+The resulting Hermitian matrix and $-2T$ are similar, hence
+unitarily equivalent.
+
+To bound the difference, removing the diagonal blocks of $U_z$
+is contractive. It amounts to taking half its difference with the
+conjugate by alternating signs on the blocks. Further multiplying
+each pair of adjacent blocks by a real number of modulus at most
+one is contractive too. Independent random signs with the prescribed
+means can be assigned to the links, and their cumulative products
+to the vertices. Average the resulting unitary conjugates.
+This proves \eqref{eq:error}.
+\end{proof}
+
+\paragraph{The intercepts.}
+Fix a positive eigenvalue $\nu$ of $U_z$ and write $P_\nu$
+for its spectral projection. Let $\kappa_i$ be the eigenvalues
+with multiplicity of $P_\nu K P_\nu$ on $\operatorname{ran} P_\nu$, including zeros. For fixed
+spins and weight the positive branch of $8T$ near $8s\nu$ has the values
+\begin{equation}\label{eq:intercept}
+ q_i=4H_s\nu+4\kappa_i+O(H_s^{-1}).
+\end{equation}
+Counting absolute values from both signs would repeat this list
+twice, by spectral symmetry. Indeed in $\mathcal H/H_s$ the off-diagonal blocks between
+$P_\nu$ and its complement are $O(H_s^{-1})$, while the complementary
+block stays separated from $\nu$. Eliminating it changes the
+$\nu$ block by $O(H_s^{-2})$. For multiplicities, the same
+estimate holds while the coupling to the complement varies from
+zero to its full value. Continuity keeps the count in each
+distinct first-order cluster fixed.
+
+In the magnetic basis complex conjugation negates both $U_z$
+and $K$, since every term contains one $y$ component. Combining
+it with a common half-turn around the $y$ axis maps weight $M$
+to $-M$, preserves $U_z$ and negates $K$. Hence the two lists
+of intercepts relative to $4H_s\nu$ are negatives of each other.
+This comparison interchanges the two long spins, keeping $H_s$
+fixed. For a simple level at weight zero the intercept vanishes.
+
+There is also a restriction at the zero level. For \emph{every}
+triple the compression of $K$ to $\ker U_z$ is zero. In fact
+the same perturbation argument applies at zero, and
+\cref{prop:rank} keeps the entire cluster identically
+zero for large $s$. A Hermitian compression with all eigenvalues
+zero must vanish.
+
+
+\paragraph{A bound for moving triples.}
+Writing $R_0=A+B+C$, suppose $2s-M\ge R_0$ and $s-M\ge A$
+in the ordering used for the rank calculation.
+For a nonzero level let $\nu$ be the least positive modulus
+of $U_z$. Weyl's inequality with the exact count of zero modes gives
+\[
+ q\ge 8s\nu-12R_0^3 .
+\]
+Indeed $\|U_z\|\le2(AB+AC+BC)\le R_0^2$,
+$\|K\|\le6ABC\le 2R_0^3/9$, $|1-M|\le 5R_0/3$ and the bound
+in \eqref{eq:error} is at most $R_0^3$. Thus even if the triple
+varies within \cref{thm:main}, $R_0=o(s^{1/3})$ suffices
+for $\liminf q/s\ge8\nu_*$. The isolated value in the theorem
+also shows that a sequence here with $q/s\to8\nu_*$ must eventually
+use the exceptional triple and weight up to the stated symmetries.
+
+\paragraph{The two extremal rays.}
+For the least positive level at $(1/2,1,1)$, expansion of the
+exact formula in \cite[Section 7]{Fitch} for $M=1/2$, followed by
+the weight reversal for $M=-1/2$, gives
+\[
+ q_{\min}=4H_s\nu_*+\operatorname{sign}(M)
+                 \frac{1-1/\sqrt2}{\nu_*}+O(H_s^{-1}).
+\]
+In particular the same leading slope comes with two different
+intercepts even when the length variable $H_s$ is symmetric in
+the long legs.
+
+\section{What remains}\label{sec:remains}
+
+The unresolved triples have a common parity, three distinct spins
+$20<A<B<C<3B$, $B<A^2$ and $C-B\ge3$. Even here the moment
+and first-row tests apply to some of them. One precise sufficient
+question is whether \eqref{eq:shell} holds in this range. It
+eliminates $M$ and involves one polynomial degree at a time.
+The energy in the second line measures exactly the price of using
+the inverse Casimir estimate on the first line. The companion files record attempts at that inequality.
+
+\paragraph{A tempting shortcut.}
+In the product eigenbasis the inverse off the diagonal uses
+$1/(2(u-v))$. This suggests comparing individual lines
+$u-v=h$ with the central line. For a polynomial $E$ write
+\[
+ B_h(E)=\sum_{u-v=h}w(u)z(v)|E(u,v)|^2 .
+\]
+Already at $(A,B,C)=(3,4,5)$ a small example shows why parity
+matters. Take the following extension of
+$1-2v+v^2-63/47$,
+\[
+ E(u,v)=1-2\,\frac{9u+101v}{110}
+       +\frac{25u^2+275uv+1768v^2-2772}{2068}.
+\]
+Here $w(u)=25-u^2$. Direct summation gives
+\[
+ \frac{B_1(E)}{B_0(E)}=\frac{876117267}{863203880}>1,\qquad
+ \frac{B_1(E)+B_{-1}(E)}{2B_0(E)}
+   =\frac{806310987}{863203880}<1 .
+\]
+This example mixes parities. It only rules out contraction without
+a parity restriction for this choice of extension. The separate
+note \texttt{parallel.md} records how the example arose and a
+different family of extensions that fails even on one parity.
+An estimate summed over all $h$ with their inverse-square weights
+could still suffice.
+
+
+\section{How the results were found, and the use of AI}\label{sec:history}
+The question behind \cref{thm:main} is one of those that \cite[Section 11]{Fitch}
+leaves open. A session of OpenAI's Codex, which had worked on the uniform gap
+\cite{Uniform} and on the sharp gap at common spin one half, was then asked to follow
+whatever interested it most. It chose this question, found the results and first
+wrote them. Three separate attempts at the unresolved triples are part of the record.
+One of them is the comparison of single lines in \cref{sec:remains}, which fails.
+
+\paragraph{Use of AI.}
+Eight further Codex sessions read successive versions. Two of their corrections, a
+swapped label in an example and a reversal of the two colours, concerned
+\cref{sec:rank,sec:det}. A session of Anthropic's Claude then went through the final
+version line by line. It derived \cref{sec:grid,sec:flat,sec:inverse,sec:two,sec:wider,sec:det}
+again. It tested \cref{thm:symmetric} against the full five-spin operator on $216$
+assignments, and the count of zeros, the bound and the statements of \cref{sec:rank,sec:det}
+on the $1\,740$ weight spaces of the triples with spins at most $4$. The rational change
+of basis in the proof of \cref{thm:complex} it tested only numerically. It repeated the
+calculation of \cref{sec:finite} with a second arithmetic library, and set the paper in its
+present form. The paper has not yet been read by an independent human expert, and it has
+not been formalised.
+
+\appendix
+\crefalias{section}{appendix}
+\section{Where can the rank change?}\label{sec:rank}
+There is an algebraic reason for the vanishing of the compressed
+triple product. Keep the order $B,C,A$ from
+\cref{prop:rank}, and write, on the full weight space,
+\[
+ X_0=U_z,\qquad N=K-\tfrac12[G^2,U_z],\qquad
+ \mathcal L(H)=H X_0+N,\qquad R_0=A+B+C.
+\]
+In particular $H$ is now a complex parameter. We keep \emph{all}
+total-spin blocks even when the physical formula would discard some.
+
+\begin{theorem}{The rank away from the lattice}{complex}
+For every complex $H$ the rank of $\mathcal L(H)$ is at most
+$\operatorname{rank}X_0$. It is equal to this rank outside
+\[
+ \{-R_0,-R_0+1,\ldots,R_0\}.
+\]
+The exceptional set cannot simply be omitted. For
+$(B,C,A)=(1,1,1/2)$ and $M=1/2$, the rank falls from four to
+three at $H=5/2$.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from \cref{prop:rank} and the
+pencil similarity. Every minor above the limiting rank vanishes
+at infinitely many physical values of $H$, hence identically.
+We need a lower bound. We handle physical large values first,
+then give an algebraic continuation that also works off the lattice.
+
+\paragraph{Positive lattice points beyond $R_0$.}
+Set $s=(H+M-1)/2$ and $D_0=(H-M-1)/2$, so $D_0=s-M$.
+For $H\in R_0+\mathbb Z$, $H>R_0$, these are nonnegative spins
+with $s+D_0\ge R_0$. If either spin is zero then
+$H=R_0+1$ and $|M|=R_0$. This extreme weight space has dimension
+one, so $X_0$ vanishes and the rank bound already gives equality.
+Otherwise the physical pencil acts on the whole weight space. If $D_0\ge A$ we
+are done by \cref{prop:rank}.
+
+If $D_0<A$, the second axis of the physical grid now starts at
+$k=A-D_0$. The retained sites do not change, since the new lower
+endpoint $g=A-D_0-s$ is at most $-B-C$. The upper endpoint is
+$g=A-M$. For equal parities take the
+prescribed order $A\le B\le C$, so
+$M\ge R_0-2D_0>B+C-A\ge A+m$. The first row is empty,
+and uniqueness in \eqref{eq:propagate} suffices. In the optional
+order $B=C<A$ there is no first-row source since $m=0$.
+
+In mixed parities we also need injectivity. Here
+\[
+ A-M\le 2D_0-B-C .
+\]
+For $D_0\le B$ this leaves no sources on row $m$. For $D_0>B$,
+the second chain now has nodes of radius $D_0$. If the two grids
+of nodes do not meet we are done. Otherwise a source kernel vector
+extended by zero is a full kernel vector. Its row $m$ in the
+second spectral coordinate must vanish on the $2(D_0-B)$ nodes
+outside $[-B,B]$. But its physical entries on that row have
+$g\ge-m+1$, so are at distance at most
+$A-M+m-1\le2(D_0-B)-1$ from the top. In spectral coordinates
+they give a polynomial of at most that degree times nonvanishing
+endpoint entries. Hence the row is zero. This proves injectivity.
+The negative lattice points follow by taking adjoints and rotating
+through $\pi$ about the $y$ axis, which identifies
+$\mathcal L(H)$ at $M$ with the adjoint at $-H,-M$ for real $H$.
+
+\paragraph{A rational change of basis.}
+Suppose $H\notin R_0+\mathbb Z$. The point requiring care is that
+equal characteristic polynomials alone do not transfer a rank.
+We describe the change of basis first for large physical spins
+and extend its entries as rational functions.
+
+Use monomials $e_j(t)$ of spin $t$ indexed from the highest vector,
+so $J_+e_j=j e_{j-1}$ and $J_-e_j=(2t-j)e_{j+1}$.
+Projection of a highest vector of spin $s$ in the four outer
+factors onto $e_0(D_0)$ identifies it with a vector $v$ of weight
+$M$ in the triple. Indeed the coefficient at $e_j(D_0)$ is
+$(-1)^jG_+^j v/j!$ by the raising equation, and for large spins
+this sequence ends within the allowed range. By closure, $-2T$
+on these highest vectors is $2(K+\mathbf U\cdot\mathbf J_{D_0})$.
+Its leading coefficient is
+\[
+ (2K+2D_0U_z-U_-G_+)v=(2sU_z+U_+G_-)v=\mathcal L(H)v .
+\]
+Thus projection identifies the operator itself in fixed coordinates.
+
+For a site $(\ell,g)$ put $k=s+g$, $j=A-M-g$, $d=\ell+g$.
+First couple $A,D_0$ to $k$ using the highest vector
+\[
+ v_0=\sum_{r=0}^j(-1)^r\binom jr e_{j-r}(A)\otimes e_r(D_0).
+\]
+Use its lowered vectors $v_p=(J_{A,-}+J_{D_0,-})^p v_0/
+(2k)^{\underline p}$, where the denominator is the falling
+factorial and the zeroth power is one. Coupling $\ell,k$ to $s$
+now uses
+\[
+ \sum_{i=0}^d(-1)^i\binom di e_i(\ell)\otimes v_{d-i}.
+\]
+Both highest-vector formulas follow by cancellation under raising.
+Projecting onto $e_0(D_0)$ replaces $v_p$ by
+\[
+ \frac{(2A-j)^{\underline p}}{(2k)^{\underline p}}e_{j+p}(A),
+\]
+with value zero when $j+p>2A$. For fixed $\ell$ the indices $d$
+run over exactly the indices $i$ of the weight basis
+$e_i(\ell)\otimes e_{\ell+A-M-i}(A)$. Hence the projected columns
+are triangular with diagonal $(-1)^d$. Their only possible poles
+have $2k$ integral and thus $H\in R_0+\mathbb Z$. This gives an
+invertible rational change of basis everywhere under consideration.
+
+\paragraph{Continuing the grid.}
+In that basis $\mathcal L(H)$ is diagonally similar, for all
+large physical spins, to the grid of $-2T$ in
+\cref{lem:grid} before division by $s$. Each coupled line
+is one-dimensional, so normalisation and phases are the only
+changes. We spell out why the similarity persists.
+
+Use the full second axis $-A-M\le g\le A-M$ and the squared
+second links in the proof of \cref{lem:grid}. All internal
+links are nonzero and finite off the lattice. Multiply
+$D_{\ell g}^2$ of the limit grid by $\sigma_{\ell+g}\tau_{\ell-g}$
+where $\sigma_0=\tau_0=1$ and, for positive indices,
+\[
+ \sigma_r\sigma_{r-1}=2s+1+r,\qquad
+ \tau_r\tau_{r-1}=2s+1-r .
+\]
+{\emergencystretch=4em Take square roots of the resulting site weights, apply them on
+both sides of the compressed sum of chains, and multiply the matrix
+by $1/2$. For large real $H$ use positive roots. This gives the
+finite grid in modulus. Indeed relative to \eqref{eq:actual}
+the horizontal link acquires
+$\sqrt{(2s+1+\ell+g)(2s+1-\ell+g)}/2$.
+The vertical link uses the new second chain and acquires
+$\sqrt{(2s+1+\ell+g)(2s-\ell+g)}/2$.
+These are precisely the finite link formulas of
+\cite[Section 2]{Uniform}. A common negative sign is immaterial
+by the two colours. All radicands are rational with no zeros or
+poles off the lattice.\par}
+
+The entries away from the edges vanish identically in the rational
+basis, by vanishing at all large physical values. On any directed
+closed walk the product of entries agrees with that of the new
+symmetric grid for large physical values, since diagonal
+similarities cancel. Both products are rational functions of $H$.
+Indeed each site factor occurs twice per visit, and the walk
+crosses each cut between two rows or two columns an even number
+of times, pairing the chain links. Thus the products agree
+identically, with arbitrary consistent choices of square roots for
+the sites and chain links. Walks of length two show
+that both entries on every edge stay nonzero. All closed products
+agree, so the two matrices are diagonally similar, by multiplying
+the edge ratios along paths from a base vertex in each component.
+
+Finally the characteristic polynomial of the second chain is
+rational in $H$ by the tridiagonal recurrence and has the fixed
+nodes $2v$, $-A\le v\le A$, by agreement at large physical
+values. The site weights are invertible. The free-row argument
+therefore applies in equal parities, and disjoint spectra give
+injectivity in mixed parities. The opposite block is the transpose
+of the source block, so the rank is twice the source rank even
+over the complex numbers.
+
+For the example, use the factor order $B,C,A$. Order the monomials
+by the five index triples $(0,2,0)$, $(1,1,0)$, $(2,0,0)$, $(0,1,1)$,
+$(1,0,1)$. The ladder rules give
+\[
+ 2\mathrm i\,\mathcal L(5/2)=
+ \begin{pmatrix}
+ -2&-3&0&2&0\\
+ 12&4&-4&4&4\\
+ 0&5&6&0&2\\
+ -10&-3&0&-8&-6\\
+ 0&-3&-2&2&0
+ \end{pmatrix}.
+\]
+This matrix has rank three by elimination, while $U_z$ has
+rank four by \cref{prop:rank}.
+\end{proof}
+
+\paragraph{Identities at zero.}
+Let $P$ project onto $\ker X_0$ and write $X_0^\dagger$ for the
+inverse on its orthogonal complement, extended by zero. Then
+\begin{equation}\label{eq:tower}
+ P N (X_0^\dagger N)^j P=0\qquad(j=0,1,2,\ldots).
+\end{equation}
+Indeed for small $z$ the complementary block of $X_0+zN$ stays
+invertible. For $u\in\ker X_0$ the unique vector with $P$ component
+$u$ solving the complementary equations is
+$(I+zX_0^\dagger N)^{-1}u$. By the rank bound it solves the full
+system. Expand the remaining equation in $z$ to obtain
+\eqref{eq:tower}. Its first instance is $PKP=0$.
+
+\section{An arithmetic spectrum}\label{sec:det}
+A counting argument determines all the exceptional parameters
+when $X_0$ is invertible. In this section $M$ is an occurring
+weight, so that its weight space is nonzero.
+
+\begin{theorem}{The arithmetic spectrum}{arithmetic}
+The operator $X_0=U_z$ is invertible exactly in mixed parities
+when, in the pairing with $C-B$ integral,
+\begin{equation}\label{eq:rectangle}
+ C\ge A+B+|M|.
+\end{equation}
+In those cases let $p$ be the integer and $t$ the half-odd-integer
+among $A,B$. The matrix
+\[
+ -X_0^{-1}N
+\]
+is diagonalisable. Its eigenvalues, listed with multiplicities,
+are
+\begin{equation}\label{eq:list}
+ \boxed{\quad \pm(C-A-B+1+i+2j),\qquad
+    0\le i\le2p,\qquad 0\le j\le t-\tfrac12 .\quad}
+\end{equation}
+The indices are integers. In particular the similarity class is
+independent of $M$ throughout \eqref{eq:rectangle}.
+\end{theorem}
+
+\begin{proof}
+First read the nullity formula \eqref{eq:nullity} one column
+at a time. The allowed $g$ form the interval
+$[-A-M,A-M]\cap[-B-C,B+C]$ of integers. On a column with
+$|g|>m$, the first site is even, so its contribution to $|P|-|S|$
+is one if $|g|\equiv B+C\pmod2$, zero otherwise.
+On $|g|\le m$ the column has $2B+1$ sites. It contributes
+$(-1)^{m+g}$ for integral $B$ and zero for half-odd $B$.
+
+When all spins agree modulo one, include the $2h$ term as well.
+For integral $B$ every central column then contributes one.
+For half-odd $B$ the central columns of parity opposite to $m$
+contribute two, the others zero. In this last case the same
+opposite parity gives one on outer columns since $B+C-m=2B$
+is odd. Thus there is always a positive contribution. Indeed
+the interval has consecutive integers unless it consists of a
+single extreme column $|g|=B+C$, which contributes one.
+
+In mixed parities, if the interval stays central the whole
+rectangle is retained and $Z$ is invertible by its odd spectrum.
+This is precisely \eqref{eq:rectangle}. Otherwise, if the interval
+is entirely outer, two consecutive columns or one extreme again
+suffice. If it meets both regions, for half-odd $B$ the first
+outer column contributes one. For integral $B$ the central
+part begins at $-m$ or ends at $m$, so its sum is nonnegative
+and is one for odd length. Two consecutive outer columns give a
+positive contribution. If there is only one outer column on each
+side, the central part is complete and has odd length. If there
+is just one outer column in total, the interval has the full
+even length $2A+1$ since $2B\ge2$ and $A$ is half-odd. The
+central part again has odd length. This completes the
+invertibility criterion.
+
+\paragraph{Count the roots at physical spins.}
+Put $L=C-A-B\ge|M|$. For each integer $0\le d\le 2A+2B-1$
+take $H=L+1+d$, $s=(H+M-1)/2$, $D_0=(H-M-1)/2$. These are
+physical nonnegative spins $s,D_0$. In the full pencil, the
+total-spin blocks $g\le H-1$ form an invariant subspace. Indeed
+the factor on the link from $H-1$ to $H$ is $H-H=0$.
+The restriction is similar to $-2T$ for this choice of $s,D_0$,
+by the pencil formula before symmetrisation.
+
+Write the physical grid as
+\[
+ \ell=C-B+i',\qquad k=A+D_0-j'.
+\]
+The retained sites are exactly
+\[
+ 0\le i'\le2B,\qquad 0\le j'\le2A,\qquad i'+j'\le d .
+\]
+In fact $\ell\le s+k$ gives the last inequality. It also enforces
+$j'\le2D_0$ since $d\le 2D_0$. The other triangle bound holds
+because $|s-k|=|M-A+j'|\le |M|+A\le C-B$.
+Colour by the parity of $d-i'-j'=s+k-\ell$, interchanging the
+colour names when $s$ is half-odd. Every link changes that parity,
+so the nullity is at least the signed excess
+\[
+ b_d=\sum_{i'+j'\le d}(-1)^{d-i'-j'},
+\]
+with the same individual bounds on $i',j'$. If $s$ or $D_0$
+is zero then $d=0$, and this is the single lowest total-spin copy
+at $g=L=|M|$. Its diagonal entries of $U_z$ and $K$ vanish by
+complex conjugation in a real coupled basis, giving the same
+one-dimensional kernel directly.
+
+The count is positive wherever a pair of indices in
+\eqref{eq:list} occurs. Indeed it is the coefficient of $x^d$ in
+\[
+ \frac{(1+x+\cdots+x^{2A})(1+x+\cdots+x^{2B})}{1+x}
+   =(1+x+\cdots+x^{2p})(1+x^2+\cdots+x^{2t-1}).
+\]
+This counts exactly the pairs with $i+2j=d$.
+The negative parameters have the same lower bounds on nullity
+by the adjoint and rotation argument, applied at the opposite
+weight. The sum of these lower bounds is
+$2(2p+1)(t+1/2)=(2A+1)(2B+1)$, the entire dimension.
+Since $\ker\mathcal L(H)$ is precisely the $H$-eigenspace of
+$-X_0^{-1}N$, eigenspaces at different parameters are independent.
+There is no dimension left for another eigenvalue or a Jordan
+block.
+\end{proof}
+
+For example take $(A,B,C)=(5/2,2,6)$. For each of the weights
+$\pm1/2,\pm3/2$, the positive eigenvalues run from $5/2$ to
+$21/2$ in steps of one with multiplicities $1,1,2,2,3,2,2,1,1$.
+The arithmetic progression concerns the parameter $H$ of the pencil.
+
+\paragraph{Reproduction and scope of the checks.}
+The only computer-assisted part of \cref{thm:main} is
+the calculation in \cref{sec:finite}. The programs
+\texttt{magnetic.py} and \texttt{arithmetic.py} are additional
+checks. They build matrices by raising and lowering individual
+spins in the monomial basis. The first compares the pencil with
+the quotient of characteristic polynomials at successive weights
+of the four outer spins. The second tests the rank and the
+arithmetic spectrum directly. See the accompanying
+\texttt{README.md} for the ranges and commands.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{Fitch}
+J.~Z. Fitch, The volume gap at five-valent vertices, preprint, version 1.2.0 (December 2026);
+doi:\href{https://doi.org/10.5281/zenodo.25735004}{10.5281/zenodo.25735004};\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\end{thebibliography}
+
+\end{document}

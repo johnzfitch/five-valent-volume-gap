@@ -1,0 +1,67 @@
+% Keep the opening of this section on one page with its first display.
+\renewcommand{\esheadkeep}{16}
+\section{A uniform numerical bound}\label{sec:finish}
+\renewcommand{\esheadkeep}{8}
+
+We now put the two colours together. The constants will be kept
+separate until the last step. In particular there is no need to
+estimate an extension operator from the first row.
+
+\subsection{The two comparisons}
+We check \eqref{eq:test} with
+\[
+ C=5\cdot10^{22},\qquad B_+\ \text{as in \eqref{eq:upper-infimum}},
+ \qquad G_\pm=B_\pm/(BK).
+\]
+Here $G_+\ge1/192$, with $G_+\ge\sqrt h/192$ if $h\le A/2$.
+We must bound the two quantities
+\[
+ \frac{B b_i^2}{\rho_i K W_-(i)G_-},\qquad
+ \frac{b_i^2N_i}{K^2 W_-(i)G_-G_+}
+\]
+by $C$. In the cases to which \cref{lem:corner} applies,
+both bounds are already included in that lemma.
+
+\paragraph{Middle range, $|Q-h|\le A$.}
+Use \cref{prop:middle}. When $h\ge A/100$ we have
+$Q\le h+A$, so \cref{lem:corner} applies directly.
+
+For $h<A/100$ put $L=\max(h/A,1/\sqrt h)$.
+We may take $G_-=10^{-9}L$. For $x\le2h$ we have
+$x^2/\rho_i\le8h$, and otherwise $w\ge x-h+1$ gives
+$x^2/\rho_i\le2A/\sqrt h$. Thus $b_i\le5x$ and
+$W_-\ge10^{-7}B$ bound the first quantity by $2\cdot10^{18}$.
+Since $m<8H\le12h$, \eqref{eq:scales} gives $A\le2B$. Moreover
+\[
+ 1+\frac hK\chi+\frac{\min(A,Q)}B
+ \le3+\frac h{A^{2/3}}\le4\max(1,h^{3/2}/A)=4L\sqrt h.
+\]
+For the last step split at $h=A^{2/3}$. Now \eqref{eq:mid-comparisons}
+bounds the second quantity by $4\cdot10^{10}\cdot192\cdot10^9<C$.
+
+\paragraph{Outer range, $|Q-h|>A$.}
+Use \cref{prop:outer}, including its estimate for the
+simultaneous addition. For $h\ge A/2$ and $Q\le12(A+h)$, its
+bounds imply \eqref{eq:cornerhyp}. In the remaining cases we may take
+$G_-\ge10^{-10}$. The bounds $b_i\le3x$, $W_-\ge10^{-5}B$,
+$\rho_i\ge x/2$ and $x\le K$ suffice for the first quantity.
+If $h<A/2$, the second is at most
+$10^{10}\sqrt h/(10^{-10}\sqrt h/192)$. If $h\ge A/2$ and
+$Q>12(A+h)$, replace $\sqrt h$ in numerator and denominator of this
+last expression by $1+\chi$, using the gain in $G_-$.
+Both bounds are less than $C$.
+
+\subsection{Conclusion}
+\begin{proof}[Proof of \Cref{thm:gap}]
+By \cref{lem:grid} it suffices to bound $2\lambda$ for positive
+singular values. For $\lambda<10^{-5}$, \cref{sec:row}
+reduces the problem to \eqref{eq:pair} with spread less than $8H$.
+In this pairing \cref{prop:upper} supplies the coefficient bound for
+\cref{blem:join} and the preceding comparisons supply its two
+cost estimates. Thus
+\[
+ 2\lambda\ge\frac{2}{50\cdot192+8\sqrt{5\cdot10^{22}}}
+             >10^{-12}.
+\]
+This gives the same positive lower bound for all five spins.
+\end{proof}

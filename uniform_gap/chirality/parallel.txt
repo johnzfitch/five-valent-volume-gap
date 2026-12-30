@@ -1,0 +1,3 @@
+All 63 transfer entries and seven diagonal entries agree.
+Single shift ratio 876117267/863203880
+Opposite shifts mean ratio 806310987/863203880

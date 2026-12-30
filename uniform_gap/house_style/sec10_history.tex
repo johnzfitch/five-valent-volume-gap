@@ -1,0 +1,30 @@
+\section{How the proof was found, and the use of AI}\label{sec:history}
+
+The first conjecture of \cite[Section 11]{Fitch} asks for a gap at equal weights with a
+sharp constant. In late December 2026 I put the question whether any uniform constant
+exists to several AI agents. They worked from that paper, from Canli's
+preprints~\cite{Canli,Many}, and from the notes that accumulated along the way.
+
+Sessions of Anthropic's Claude wrote three working notes on it. The first,
+\emph{Half-odd \(J\): an exact kernel, and a uniform gap when the two largest like spins
+differ by one}, contains the half-odd part of \cref{lem:free}. The second, \emph{A better
+kernel representative, and a uniform gap for every fixed middle difference}, has the
+bound on the spread used in \cref{sec:row}. The third, \emph{Removing the dependence on
+the difference: gluing the two colours}, proposed to estimate one colour below a cut and
+the other above it, and to join them by duality. It listed three estimates that were
+missing. A session of OpenAI's Codex, which had first settled integral \(J\) by another
+route, proved those estimates. It then joined both parities in one argument, replaced a
+limiting argument by the explicit constant of \cref{thm:gap}, and drafted this paper. The
+argument here includes the proofs it needs from the notes.
+
+\paragraph{Use of AI.} I posed the question, directed the work, and decided what this
+paper claims. The proof was found and first written by the models, as described above.
+Further Codex sessions read successive versions of it without seeing the discussion
+behind them. A Claude session read the final argument line by line. It also tested the
+main inequalities of \cref{sec:profiles,sec:upper,sec:corner,sec:middle,sec:outer} in
+floating point, on the $34\,272$ assignments with distinct outer spins up to $9$ that
+\cref{sec:row} leaves to them, and in a search for counterexamples over $454\,491$ larger
+assignments. None failed. These tests are not part of the proof. The claim rests on the
+written argument and on the cited results for the other sign classes. It has not yet been
+checked by an independent human expert, and it has not been formalised. Responsibility
+for the content, and for any error that remains, is mine.

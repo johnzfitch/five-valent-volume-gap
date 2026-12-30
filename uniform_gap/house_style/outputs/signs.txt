@@ -1,0 +1,6 @@
+Two constructions and unique cyclic decoding agree on 384 words
+5.0 12345 (0, 0, 0, 0) 24 configurations, 1 reduced vectors
+5.1 34512 (2, 0, 0, 0) 120 configurations, 20 reduced vectors
+5.2 12543 (2, 2, 2, 0) 120 configurations, 30 reduced vectors
+5.3 23145 (4, 2, 2, 0) 120 configurations, 120 reduced vectors
+All four orbits and 171 reduced vectors accounted for.

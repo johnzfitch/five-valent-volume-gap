@@ -1,0 +1,287 @@
+\section{The source estimate above the cut}\label{sec:upper}
+
+The source multiplier uses a line of slope $1-\varepsilon$ to keep
+a fraction $\varepsilon$ of the margin $M$. Clipping at zero enforces
+the exterior sign. When $Q>P+2H$ we change the slope at a second
+point to keep the favourable sign of $\Delta$ far from the cut.
+The unit of slack in $H-d\ge1$ will control the discrete corrections.
+
+\subsection{Choice of the lines}
+Use local notation
+\[
+ S'=z+w=u+1,\qquad \Sigma=P+Q,\qquad
+ D_0=H+Q-P,\qquad \varepsilon=1/16 .
+\]
+Set $\beta=H-d$ and $\alpha(u)=[L(S')]_+$. Initially take
+\begin{equation}\label{eq:upperline}
+ L(S')=\tau S'+H-(1+\tau)P+(1-\tau)Q,\qquad
+ \tau=\begin{cases}1/2&D_0<0,\\1-\varepsilon&D_0\ge0.\end{cases}
+\end{equation}
+Only for $Q>P+2H$, choose $s_0$ nearest $2\Sigma$ in $J+1+2\mathbb Z$,
+and continue the line continuously from $s_0$ with slope $1-R$,
+where $R=\varepsilon\operatorname{sign}(\Delta)$ and
+$\operatorname{sign}(0)=0$. Thus $|s_0-2\Sigma|\le1$ and on $S$,
+$|S'-s_0|\ge1$. Both values used in a centred difference belong to
+one affine segment before clipping. Its intercept on the last segment
+is $H-2P+C_1$, where
+\[
+ C_1=\varepsilon\Sigma+(R-\varepsilon)s_0,\qquad
+ |C_1|\le4\varepsilon\Sigma .
+\]
+The bound follows by checking $R=\varepsilon,0,-\varepsilon$ and using
+$\Sigma\ge2$. Write $\tau_\infty$ for the final slope, equal to $\tau$
+when there is no bend.
+
+Call $\alpha,\beta$ the base coefficients. To obtain $\alpha_+,\beta_+$
+add $B/Q$ to both after clipping precisely when
+\begin{equation}\label{eq:upper-shift-condition}
+ a=b,\qquad Q>P+2H,\qquad hQ\le B/128.
+\end{equation}
+This changes $W_+$ by $-(B/Q)X$, nonnegative on $z\ge P$.
+
+\begin{proposition}{The source estimate above the cut}{upper}
+For the pairing \eqref{eq:pair} with $B\ge4$ and spread less than $8H$,
+the source coefficients satisfy the exterior sign and
+$|\alpha_+-\tau_\infty f|+|\beta_+|\le6K$ at retained outputs.
+On $S$ with $z\ge P$ one has
+\[
+ W_+\ge B/256,\qquad
+ \rho W_+\ge\frac{BK}{192}\sqrt{\min(x,w,h)} .
+\]
+In particular one may take
+\begin{equation}\label{eq:upper-infimum}
+ B_+=\frac{BK}{192}\sqrt{\min\{A,h,\max(1,n+1/2,A-h)\}} .
+\end{equation}
+\end{proposition}
+
+The base coefficients give the exterior sign by $\beta(J+1)=0$ and
+$\alpha\ge0$. Equal sums require integral $J$, so there is no exterior
+source output when \eqref{eq:upper-shift-condition} applies.
+On retained outputs $|L(S')-\tau_\infty S'|\le5K/2$. The intercept
+bound suffices except on the first segment of a bent line, where we
+use $H+2P+\Sigma/16+(2\Sigma+1)/8\le5K/2$. Clipping can only
+decrease the difference, since $\tau_\infty S'\ge0$.
+By \eqref{eq:D}, $|f(u)-S'|\le H$. Moreover $|\beta|\le2H$ and
+$B/Q\le4Q/3$ when added, since then $Q>P$ and $P^2\ge3B/4$. Thus
+\[
+ |\alpha_+-\tau_\infty f(u)|+|\beta_+|
+ \le 5K/2+(17/16+2)H+8Q/3\le6K.
+\]
+
+\subsection{Two identities and their continuous parts}
+Fix $z\ge P$. Write $l=z-P$, $y=w-Q$, $t=P/z$, $v=Q/w$ and set
+\[
+ H_1(t)=(1+t)(1+t^2),\qquad H_2(t)=(1+t)(2+t+t^2).
+\]
+Use $V_z=-X$, $V_w=-Y$ locally. The subscript here indicates the
+coordinate, in distinction to the parameter in \eqref{eq:profile}.
+With bars for the continuous parts and $e_z,e_w$ for the corrections,
+\[
+ V_z=lH_1(t)+e_z=\bar V_z+e_z,\qquad
+ e_z=\frac{z(1-t^2)t^2}{z^2-1}\ge0 .
+\]
+The corresponding formula holds with $w,y,v$ for $w\ge2$. Then
+$e_w\le0$ for $y<0$, while $0\le e_w\le1/(3w)$ for $y\ge0$ since
+$v^2(1-v^2)\le1/4$ and $w^2/(w^2-1)\le4/3$. At the remaining
+endpoint $w=Q=1$ put $\bar V_w=0$, $e_w=V_w\le0$.
+
+Define $F_z=2(z^2-P^2)-PV_z$ and $I_z=2(z^2-P^2)-zV_z$.
+Replacing $V_z$ by $\bar V_z$ gives $\bar F_z=l^2H_2(t)$ and
+$\bar I_z=l^2(1+t)^2$, and likewise for the second coordinate.
+For an unclipped line $(1-\gamma)S'+H+C_0$ the base weight $W$
+obeys by \eqref{eq:W} and \eqref{eq:Dprofile}
+\begin{equation}\label{eq:affine}
+ 2W=\gamma(\Delta-2dS')+((2-\gamma)w+2H+C_0)V_z
+                          -((2-\gamma)z+C_0)V_w .
+\end{equation}
+For $C_0=-2P+\gamma\Sigma$, and for the identically zero line,
+respectively, this gives
+\begin{align}
+ 2W_a&=\gamma(M+F_w-F_z)+2D_0V_z+(2-\gamma)(yV_z-lV_w),\label{eq:basicline}\\
+ 2W_0&=M+I_w-I_z+\beta(V_z+V_w).\label{eq:zeroline}
+\end{align}
+
+\subsection{Clipping when \texorpdfstring{$P>Q+H$}{P exceeds Q+H}}
+Set $D_*=-D_0>0$. Then $y=l+D_*+\beta>0$, so $w\ge2$.
+First use the full affine line with $\gamma=1/2$. From \eqref{eq:affine},
+\[
+ \begin{aligned}
+ 4\bar W_a={}&M+2(P^2-Q^2)+4Hz+d(Q-3P-2S')\\
+ &-(3(w-P)+4H+Q)P^4/z^3+(3l+Q)Q^4/w^3 .
+ \end{aligned}
+\]
+At fixed $z$ vary $w\ge z-H$ continuously. Then $v\le t$ since
+$w\ge l+Q$ and $Q\le P$. The derivative in $w$ satisfies
+\[
+ 4w-Q+3P-3P^4/z^3-3(3l+Q)v^4
+ \ge4l+3l(t+t^2+t^3)-9lv^4\ge0 .
+\]
+Here $P(1-t^3)=l(t+t^2+t^3)$. On the minimising boundary $w=z-H$
+the derivative in $l$ becomes $3(2l-D_*)(t^4-v^4)$, whose negative
+part integrates to at most $3D_*^2/4$. At $l=0$ the value is
+$M+D_*^2 H_2(Q/(P-H))\ge M+2D_*^2$ by \eqref{eq:basicline}.
+Thus $4\bar W_a\ge M$. The exact $V_z$ coefficient in $4W_a$ is
+positive, and $3l+Q\le3w$. Since $e_w\le1/(3w)$, $4W_a\ge M-1$.
+
+The centre value $L=l+(\beta-D_*)/2$ needs clipping only for
+$L\le1/2$. Then $D_*\ge2l+\beta-1\ge2l$ and $y\ge3l+1$, giving
+$I_w-I_z\ge y^2-1/3-4l^2\ge0$. For $L\le-1/2$ both output values
+vanish and $W=W_0\ge M/2$. In the transition interval set
+$\theta=L+1/2\in[0,1]$. The clipped outputs $0,\theta$ have the
+same centred slope as the mixture of the zero and affine lines
+with proportions $1-\theta,\theta$. Their average is larger
+by $\theta(1-\theta)$. Hence
+\[
+ 2W=(1-\theta)2W_0+\theta\,2W_a+\theta(1-\theta)(V_z-V_w).
+\]
+Since $\beta\ge1$ and $V_z,V_w\ge0$, the term $(1-\theta)\beta V_w$
+in \eqref{eq:zeroline} covers the only adverse correction.
+This proves $W\ge(M-1)/4$ in the first case.
+
+\subsection{The initial line for nonnegative \texorpdfstring{$D_0$}{D0}}
+If there is a bend take $S'\le s_0-1$, hence $S'\le2\Sigma$.
+In this range and throughout the unbent case,
+$L(S'-1)=\varepsilon D_0+(1-\varepsilon)(2l+\beta-1)\ge0$.
+Thus $W=W_a$ with $\gamma=\varepsilon$.
+
+If $y<0$, then $D_0=l-y+\beta\ge l+|y|$. We have
+$F_w\ge2y^2$, $F_z\le8l^2$ and $V_z\ge l$. Also
+$yV_z-lV_w\ge-2l|y|/(z^2-1)$, since $V_w/y\ge4$ and
+$V_z\le l(4+2/(z^2-1))$. Thus $z^2\ge15/4$ gives in \eqref{eq:basicline}
+\begin{equation}\label{eq:deep}
+ \begin{aligned}
+ 2W&\ge\varepsilon(M+2y^2)+(2-8\varepsilon)l^2
+                      +(2-4/(z^2-1))l|y|\\
+    &\ge\varepsilon(M+2y^2).
+ \end{aligned}
+\end{equation}
+
+Suppose $y\ge0$, so $0\le t,v\le1$. Define
+\[
+ \begin{aligned}
+ k_0&=H-td\ge1,\qquad E=E_0-e_w,\\
+ E_0&=D_0 H_1(t)+y(H_1(t)-H_1(v))
+    =k_0H_1(t)+w(v^4-t^4).
+ \end{aligned}
+\]
+The identity uses $w(v-t)=D_0-k_0$. The coefficient of $e_z$ in
+\eqref{eq:basicline} is nonnegative. As $Qe_w\le1/3$,
+\begin{equation}\label{eq:upper-cross}
+ \begin{aligned}
+ 2W\ge{}&\varepsilon(M-1/3)
+  -\varepsilon\big(l^2H_2(t)-y^2H_2(v)\big)\\
+ &+\varepsilon D_0lH_1(t)+(2-\varepsilon)lE .
+ \end{aligned}
+\end{equation}
+For the negative term use
+\begin{equation}\label{eq:upper-difference}
+ l^2H_2(t)-y^2H_2(v)\le2lD_0H_2(t)+10ly[t-v]_+ .
+\end{equation}
+Indeed if $l\ge y$, separate $(l^2-y^2)H_2(t)$ and use $l-y\le D_0$
+and $y^2\le ly$. If $l<y$, retain only $l^2[H_2(t)-H_2(v)]_+$.
+In both cases $0\le H_2'\le10$.
+
+\paragraph{When $t\ge v$.}
+We claim $E\ge(5/9)(D_0+y(t-v))$.
+For $D_0\ge1/2$, use $e_w\le1/6$ and $H_1'\ge1$. Otherwise
+$w(t-v)=k_0-D_0\ge1/2$. For $w\ge2$,
+\[
+ \begin{aligned}
+ e_w&=\frac{y(1+v)v^2}{w^2-1}
+ \le \frac49\,y(t-v)(1+2v+3v^2)\\
+ &\le \frac49\,y(H_1(t)-H_1(v)).
+ \end{aligned}
+\]
+Indeed $2w/(w^2-1)\le4/3$, and $3(1+v)v^2\le1+2v+3v^2$ since
+$3v^3\le3v\le1+2v$. The second step uses convexity. At $w=1$ there
+is no adverse correction. This proves the claim. Now
+$(2-\varepsilon)5/9=155/144>1$, while
+$\varepsilon\max(2H_2(t),10)\le1$. Thus the last term of
+\eqref{eq:upper-cross} dominates $\varepsilon$ times the right side of
+\eqref{eq:upper-difference}.
+
+\paragraph{When $v>t$.}
+Here $E_0\ge1$ and we claim $E_0\ge D_0 H_2(t)/16$.
+Write $E_0=k_0H_1(t)+(D_0-k_0)T$ with
+$T=v^3+tv^2+t^2v+t^3$. Always $H_1(t)\ge H_2(t)/16$.
+If $t\ge1/2$, then $T\ge4t^3\ge1/2\ge H_2(t)/16$.
+If $t<1/2$ and $Q\le P+2H$, then $D_0\le3H$ and
+$k_0H_1(t)\ge H(1-t^4)\ge15H/16$, enough since $H_2(1/2)=33/8<5$.
+In the remaining case $S'\le2\Sigma$ implies
+$v\ge(tz+vw)/(z+w)\ge1/2$. Hence
+$16T\ge2+4t+8t^2+16t^3\ge H_2(t)$, proving the claim.
+
+It follows that $E\ge(5/6)E_0\ge5D_0H_2(t)/96$.
+Also $H_1(t)\ge4H_2(t)/9$ by $1-4t+5t^2\ge0$. As
+\[
+ \frac49\varepsilon+\frac5{96}(2-\varepsilon)
+ =\frac1{36}+\frac{155}{1536}>\frac18=2\varepsilon,
+\]
+the last two terms of \eqref{eq:upper-cross} cover the adverse
+term by \eqref{eq:upper-difference} also for $v>t$.
+This gives $2W\ge\varepsilon(M-1/3)$ for $y\ge0$.
+
+\subsection{After the bend}
+Here $Q>P+2H$, $S'\ge s_0+1\ge2\Sigma$.
+Both outputs lie on the final line, with $L(s_0)>0$ since
+$s_0\ge2\Sigma-1$. In \eqref{eq:affine} take
+$\gamma=R$, $C_0=-2P+C_1$. As $|d|\le H-1$,
+\[
+ l\ge Q-H/2>\max(3Q/4,P+3H/2),\quad
+ z,w\le2l,\quad S'\le4l,\quad\Sigma\le2l.
+\]
+Thus $t<1/2$. Also $w\ge\Sigma-H/2>2$ and $w(v-t)=Q-P+td>0$.
+Put $U=w(v^4-t^4)>0$. With the same expression for $E_0$ as before,
+\[
+ E_0=(H-td)H_1(t)+U\ge15H/16+U,\qquad
+ \bar V_z-\bar V_w=(1-t^4)d+U .
+\]
+Subtract the line with $\gamma=0,C_0=-2P$ in \eqref{eq:affine}.
+Its continuous weight is $lE_0$ by \eqref{eq:basicline}. Thus
+\[
+ 2\bar W=2lE_0+\varepsilon|\Delta|
+ +\big(-2RS'+C_1(1-t^4)\big)d+(C_1-Rz)U .
+\]
+For $R\ne0$, $C_1$ has the sign of $R$, so the absolute value of
+the coefficient of $d$ is at most
+$\max(2\varepsilon S',4\varepsilon\Sigma)\le8\varepsilon l$.
+The bound holds directly for $R=0$. Likewise $C_1-Rz\ge-8\varepsilon l$.
+The exact coefficients of $V_z,-V_w$ in $2W$ are
+$2(w+H-P)-Rw+C_1$ and $2l-Rz+C_1$. Both are positive since
+$w+H-P=l+\beta\ge l$ and $10\varepsilon<1$. The second is at most
+$3l$. If $w<Q$ the correction improves the bound. Otherwise
+it costs at most $l/w\le l/2$.
+Using $8\varepsilon|d|\le(H-1)/2$, we obtain
+\begin{equation}\label{eq:upper-final-line}
+ 2W\ge \varepsilon|\Delta|+\tfrac{11}{8}lH
+ \ge |\Delta|/16+QH .
+\end{equation}
+If $a\ne b$, the half-step separation and spread imply
+$|\Delta|+64H^2\ge|a^2-b^2|\ge B/2$. Since $Q>2H$,
+\eqref{eq:upper-final-line} gives $2W\ge B/64$.
+If $a=b$ without the shift, $QH\ge Qh>B/128$.
+With the shift the gain in $W$ is $(B/Q)V_z\ge Bl/Q>3B/4$.
+Thus $W_+\ge B/256$ on the last segment.
+Elsewhere the estimates above already give $W_+\ge B/32$.
+
+\subsection{The infimum}
+Put $p_*=\min(x,w,h)$. On every source
+\[
+ \rho^2=(S'-J)(S'+H)(H^2-d^2)\ge (S')^2p_* .
+\]
+If $S'\ge2H$, use $S'-J\ge S'/2$ and $H^2-d^2\ge2h$.
+If $S'<2H$, the factors $S'-J,H-|d|$ are at least $2,1$ and
+their sum is $1+2\min(z,w)\ge2p_*$. Their product is at least
+two thirds of their sum by adding reciprocals. The remaining
+factors have product $(S'+H)(H+|d|)\ge3(S')^2/4$.
+
+On the last segment $K=\Sigma+H\le3S'/4$, giving
+$\rho W_+\ge BK\sqrt{p_*}/192$. Elsewhere with $Q\le2S'$,
+use $H\le S'$, $P\le S'$ and $W_+\ge B/32$ to obtain
+$BK\sqrt{p_*}/128$. Finally if $Q>2S'$, the initial line
+applies with $y<-Q/2$ and $D_0>0$. By \eqref{eq:deep},
+$W_+\ge Q^2/64$. Since $K\le2Q$ and $QS'\ge2P^2\ge B$, the
+same lower bound $BK\sqrt{p_*}/128$ follows.
+Now $x\ge A$, $w\ge n+1/2\ge1$ and $w\ge x-h\ge A-h$
+give \eqref{eq:upper-infimum}, completing the proof of
+\cref{prop:upper}.

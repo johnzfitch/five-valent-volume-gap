@@ -1,0 +1,12 @@
+through doubled smallest spin 5 {'second moment': 12, 'triples': 21, 'weight ratio': 9}
+through doubled smallest spin 10 {'first row': 7, 'second moment': 911, 'triples': 1200, 'weight ratio': 282}
+through doubled smallest spin 15 {'first row': 81, 'second moment': 7649, 'triples': 9834, 'weight ratio': 2104}
+through doubled smallest spin 20 {'first row': 278, 'node identities': 2205, 'second moment': 32898, 'shell triples': 5, 'shells': 105, 'triples': 42003, 'weight ratio': 8822}
+through doubled smallest spin 25 {'first row': 609, 'node identities': 40257, 'second moment': 100976, 'shell triples': 69, 'shells': 1663, 'triples': 128447, 'weight ratio': 26793}
+through doubled smallest spin 30 {'first row': 1144, 'node identities': 168131, 'second moment': 251220, 'shell triples': 218, 'shells': 6023, 'triples': 318906, 'weight ratio': 66324}
+through doubled smallest spin 35 {'first row': 1951, 'node identities': 480989, 'second moment': 542201, 'shell triples': 485, 'shells': 15155, 'triples': 687360, 'weight ratio': 142723}
+through doubled smallest spin 40 {'first row': 3105, 'node identities': 1131308, 'second moment': 1054768, 'shell triples': 908, 'shells': 31730, 'triples': 1335909, 'weight ratio': 277128}
+Exact checks passed through doubled smallest spin 40
+{'first row': 3105, 'node identities': 1131308, 'second moment': 1054768, 'shell triples': 908, 'shells': 31730, 'triples': 1335909, 'weight ratio': 277128}
+Largest normalized shell cost in [405/1000, 406/1000)
+First maximizing doubled triple and degree (39, 41, 49, 19)

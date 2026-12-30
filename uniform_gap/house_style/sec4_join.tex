@@ -1,0 +1,252 @@
+\section{Joining the two colours}\label{sec:profiles}
+
+We now work with \eqref{eq:pair}, distinct spins and spread less than
+$8H$. In particular $B\ge4$.
+We separate the linear algebra from the pointwise estimates.
+The linear algebra needs a lower bound on the source weight only
+\emph{above} a cut. Below it we are free to add a zero mode, and a
+second multiplier bounds the cost of the best such choice.
+
+\subsection{Where to cut}
+Define $P,Q\ge1$ by
+\[
+ P^4-P^2=(a^2-1/4)(m^2-1/4),\qquad
+ Q^4-Q^2=(b^2-1/4)(n^2-1/4).
+\]
+These give the sign changes of the link differences in \eqref{eq:diff}.
+Our scales and the margin between the two profiles are
+\begin{equation}\label{eq:scales}
+ \begin{gathered}
+ A=P+\tfrac12,\qquad K=H+P+Q=A+h+Q,\\
+ \Delta=a^2+m^2-b^2-n^2,\qquad M=\Delta-2P^2+2Q^2,\\
+ 3am/4\le P^2\le am+1/2,\qquad
+ 3am/4\le A^2\le 2am,\\
+ P\le B+m,\qquad Q\le B+n,\qquad M\ge 3B-15/4\ge2B .
+ \end{gathered}
+\end{equation}
+Indeed $P^2\le am+1/2$ by squaring, and
+$P^2\ge\sqrt{(a^2-1/4)(m^2-1/4)}\ge3am/4$ since $a\ge5$, $m\ge1$.
+Use $am\ge5$ for the bounds on $A^2$. Similarly $Q^2\le bn+1/2$ and $b-n\le2p_1+1\le B-2$.
+For the margin, $a^2+m^2-2P^2\ge B^2-1$ while
+\[
+ b^2+n^2-2Q^2\le
+ \left(\sqrt{b^2-1/4}-\sqrt{n^2-1/4}\right)^2+1/2
+ \le (B-3/2)^2+1/2 .
+\]
+
+Define the two sets
+\[
+ \mathcal T=\{i\in\mathcal P:z\le P,\ d\le J-1\},\qquad
+ S_0=\{j\in S:z\le P+1\}.
+\]
+The first condition on $z$ is equivalently $x\le A$.
+Since $x_m=x_a=0$ and the intervening links are positive, the sign
+of \eqref{eq:diff} at the two ends gives $m+1/2<P<a-1/2$.
+Every neighbour in $S$ of $\mathcal T\mkern3mu$ lies in $S_0$.
+More precisely
+\begin{equation}\label{eq:matching}
+ (\ell,k)\longmapsto(\ell+1,k)
+\end{equation}
+is a bijection from $\mathcal T\mkern3mu$ onto $S_0$ minus its first row,
+by the triangle bounds and parity. This is where the deletion of
+$d=J$ for integral $J$ is used. Thus $Z_{\mathcal T S_0}$ is onto.
+With given right side and first row, its equations solve uniquely in
+increasing $\ell$ since their forward links are positive.
+
+\begin{schemfigure}
+\begin{tikzpicture}[x=.80cm,y=.56cm,font=\footnotesize]
+ \fill[esPlotBlue!12] (-.5,2.55) rectangle (9.5,7.44);
+ \foreach \k in {0,...,9}{
+   \pgfmathtruncatemacro{\kk}{2*\k+1}
+   \node[below,esPlotInk] at (\k,2.45) {$\stackfrac{\kk}{2}$};
+ }
+ \node[below,esPlotInk] at (-1,2.45) {$k$};
+ \node[esPlotInk] at (-1,10) {$\ell$};
+ \foreach \l in {3,...,9}{
+   \node[esPlotInk] at (-1,\l) {$\l$};
+   \foreach \k in {0,...,9}{
+     \pgfmathtruncatemacro{\test}{(\l+\k>=4)&&(\l-\k<=5)&&(\k-\l<=4)}
+     \ifnum\test=1
+       \pgfmathtruncatemacro{\parity}{mod(\l+\k,2)}
+       \ifnum\parity=0
+         \ifnum\l<7
+           \draw[esPlotBlue,->,line width=.75pt] (\k,\l+.19) -- (\k,\l+.78);
+           \fill[esPlotBlue] (\k-.11,\l-.15) rectangle (\k+.11,\l+.15);
+         \else
+           \draw[esPlotInk!55] (\k-.11,\l-.15) rectangle (\k+.11,\l+.15);
+         \fi
+       \else
+         \ifnum\l=3
+           \fill[esPlotAmber] (\k,\l) circle (2.5pt);
+         \else
+           \fill[esPlotInk] (\k,\l) circle (2pt);
+         \fi
+       \fi
+     \fi
+   }
+ }
+ \draw[dashed,esPlotAmber] (-.5,6.414) -- (9.5,6.414);
+ \draw[dashed,esPlotAmber] (10.6,9)--(11.3,9);
+ \node[right] at (11.6,9) {Cut at $z=P$};
+ \fill[esPlotInk] (11,7.5) circle (2pt);
+ \node[right] at (11.6,7.5) {Source $S$};
+ \fill[esPlotAmber] (11,6) circle (2.5pt);
+ \node[right] at (11.6,6) {Free first row};
+ \fill[esPlotBlue] (10.89,4.35) rectangle (11.11,4.65);
+ \node[right] at (11.6,4.5) {Equation in $\mathcal T$};
+ \draw[esPlotInk!55] (10.89,2.85) rectangle (11.11,3.15);
+ \node[right] at (11.6,3) {Other equation};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:cut}%
+\schemcap{FIG.\ \theesfig}{The first seven rows for $J=9/2$ and pairs $(6,9),(5,9/2)$.
+Each arrow identifies the new unknown in one equation. The shaded
+rows contain $S_0$, including one source row above the cut.}
+
+For a global right side $Z_{\mathcal P S}\psi_0$, every solution of
+the restricted equations is the restriction of $\psi_0$ plus a global
+kernel vector. Indeed use \cref{lem:free} to match the first row,
+then uniqueness. No bound on the extension itself is needed.
+
+\subsection{A pointwise test}
+Use subscripts $+$ and $-$ for multipliers on $S$ and $\mathcal T$,
+respectively, with weights $W_+,W_-$ from \eqref{eq:W}. For $i\in\mathcal T\mkern3mu$
+let $b_i$ bound the sum of the absolute values of the two lower
+coefficients at each of its four potential outputs, before link
+factors. Put
+\[
+ N_i=\max_{j\sim i,\ j\in S}[-W_+(j)]_+,\qquad [t]_+=\max(0,t).
+\]
+An empty maximum here is zero. We may take any finite positive lower
+bounds
+\[
+ B_+\le\inf_{S,\ z\ge P}\rho W_+,\qquad
+ B_-\le\inf_{\mathcal T}\rho W_-,
+\]
+with an empty infimum interpreted as $+\infty$.
+
+\begin{boxedlemma}{Joining the two colours}{join}
+Suppose the exterior signs of \eqref{eq:diagonal} hold and
+$|\alpha_+-\tau f|+|\beta_+|\le6K$ on retained outputs for some
+$|\tau|\le2$. Put $g=BK/B_+$. If $C\ge1$ and
+\begin{equation}\label{eq:test}
+ \begin{gathered}
+ W_-(i)>0,\qquad
+ B^2 b_i^2/\rho_i\le C B_- W_-(i),\\
+ B^2 b_i^2 N_i\le C B_- B_+ W_-(i)\qquad(i\in\mathcal T),
+ \end{gathered}
+\end{equation}
+then every positive singular value of $\mathcal A$ satisfies
+\begin{equation}\label{eq:loss}
+ \lambda\ge\frac{1}{50g+8\sqrt C}.
+\end{equation}
+\end{boxedlemma}
+\begin{proof}
+Give $S_0$ the weight
+$\omega_j=D_j^{-2}+2[-W_+(j)]_+/B_+$. Set $R=Z_{\mathcal T S_0}^*$,
+and let $V$ be the lower multiplier matrix from $\mathcal T\mkern3mu$ to $S_0$.
+On an edge at most three of the four factors of $\rho^2$ decrease,
+each by a factor at most two. By \eqref{eq:D},
+$\omega_j\le6/\rho_i+2N_i/B_+$. Hence entrywise
+\[
+ |\omega^{1/2}V\phi|\le R\,\operatorname{diag}
+ \bigl(b_i\sqrt{6/\rho_i+2N_i/B_+}\bigr)|\phi| .
+\]
+Since $\|R\|\le\|Z\|\le2B$, \eqref{eq:test} gives
+\[
+ \sum_j\omega_j|(V\phi)_j|^2\le
+ 4 B^2\sum_i b_i^2(6/\rho_i+2N_i/B_+)|\phi_i|^2
+ \le32 C B_-\sum_i W_-(i)|\phi_i|^2 .
+\]
+Apply weighted Cauchy--Schwarz in \eqref{eq:diagonal} to
+$\langle R\phi,V\phi\rangle$, cancel the weight sum and use
+$D_i^{-2}\le2W_-(i)/B_-$. We obtain
+\begin{equation}\label{eq:dual}
+ \sum_i|\phi_i|^2/D_i^2\le64 C\sum_j|(R\phi)_j|^2/\omega_j .
+\end{equation}
+
+Let $\mathcal A v=\lambda e$ be a unit singular pair and
+$r=Z_{\mathcal P S}D_Sv=\lambda D_{\mathcal P}^{-1}e$.
+Minimise $\sum_{S_0}\omega_j|\psi_j|^2$ subject to
+$R^*\psi=r|_{\mathcal T}$. Its minimum equals
+\[
+ \sup_{\phi\ne0}\frac{|\langle\phi,r|_{\mathcal T}\rangle|^2}
+ {\sum_j|(R\phi)_j|^2/\omega_j}\le64 C\lambda^2 .
+\]
+Indeed the minimising vector times $\omega$ lies in the range of $R$
+by orthogonality, giving equality in the dual formula. The bound
+uses \eqref{eq:dual}. For empty $\mathcal T\mkern3mu$ take the zero minimiser.
+
+Extend the minimiser by the matching argument above, writing the
+result as $\psi=D_S\zeta$ with $\zeta-v\in\ker\mathcal A$.
+Set $\Theta=\|\zeta\|\ge1$. The two terms in $\omega$ control,
+respectively, the norm on $S_0$ and the negative part of the upper
+weight. Off $S_0$ we have $D^2W_+\ge B_+/2$. Thus by
+\cref{lem:comm} and $\|Z\|\le2B$,
+\[
+ \tfrac12 B_+(\Theta^2-64 C\lambda^2)
+ \le\sum_S W_+|\psi|^2
+ \le (24 BK\lambda+4\pi\lambda^2)\Theta .
+\]
+We may assume $\lambda\le1$. Divide by $B_+\Theta^2/2$ and use
+$BK\ge16$. This gives $1\le64C\lambda^2+50g\lambda$.
+If $8\sqrt C\lambda<1$, its square is at most itself, proving
+\eqref{eq:loss}. Otherwise \eqref{eq:loss} is immediate.
+\end{proof}
+
+The distinction between the two costs matters. The loss $g$ comes
+from the source estimate on the full grid. The cost $C$ is incurred
+only in choosing a representative and enters through a squared
+norm. For instance, bounds $g,C\le10$ would give $2\lambda>1/263$.
+
+\subsection{The profiles used in the estimates}
+The second test in \eqref{eq:test} can be written as
+\[
+ \frac{b_i^2 N_i}{K^2W_-(i)}\le C\,\frac{B_-}{BK}\,\frac{B_+}{BK}.
+\]
+Thus either colour can pay for a loss on the other. In particular,
+when $h$ is small compared to $A$, the source bound will gain
+$\sqrt h$ and we can afford a lower estimate that loses that factor.
+
+We use the following link differences on both colours.
+\begin{align}
+ X&=2(x_{\ell+1}^2-x_\ell^2)=V_P(z),&
+ Y&=2(y_{k+1}^2-y_k^2)=V_Q(w)\quad(w\ge2),\notag\\
+ V_U(t)&=\frac{U^2(U^2-1)}{t(t^2-1)}-t
+ =\frac{U^4}{t^3}-t+\frac{U^2(U^2-t^2)}{t^3(t^2-1)} .\label{eq:profile}
+\end{align}
+The only other possibility is $w=1$, where $n=1/2$, $Q=1$ and
+$Y=2y_{3/2}^2\ge0$. For $t\ge3/2$ we record the tangent and square
+identities
+\begin{align}
+ U^4/t^3-t-4(U-t)&=(U-t)^2\big((U/t)^2+2U/t+3\big)/t,\label{eq:tangent}\\
+ 2(t^2-U^2)+tV_U(t)&=(t-U^2/t)^2+
+                \frac{U^2(U^2-t^2)}{t^2(t^2-1)} .\label{eq:square}
+\end{align}
+Put $\delta=A-x=P-z$, $X_2=X-4\delta$, $Y_2=Y-4(Q-w)$.
+In particular $X_2\ge0$ below the cut. By \eqref{eq:moment}
+\begin{align}
+ \mathcal D&=2(x_\ell^2+x_{\ell+1}^2-y_k^2-y_{k+1}^2)\notag\\
+ &=M+2(P^2-z^2+w^2-Q^2)-zX+wY\label{eq:Dprofile}\\
+ &=M+2(A^2-x^2+w^2-Q^2)-xX+wY+X_2/2 .\notag
+\end{align}
+
+For the lower multiplier put
+\[
+ \sigma=\begin{cases}1& Q\ge h,\\-1&Q<h,\end{cases}
+ \quad c=|Q-h|,\quad \eta=\sigma(Q-w),\quad
+ r=x+\sigma(w-h),\quad s=x-\sigma(w-h).
+\]
+These last two arguments are $u-J+1$ and $d+J+1$ in that order if
+$\sigma=1$, reversed otherwise. On $\mathcal T\mkern3mu$ they are positive
+odd integers with $r+s=2x$, and $x+h-w\le2h-1$.
+Take $-\alpha_-(u)=F(u-J+1)$, $-\beta_-(d)=G(d+J+1)$ when $\sigma=1$,
+exchanging $F,G$ when $\sigma=-1$. We use nonnegative functions
+vanishing at zero. A bar denotes the average of the values one step
+to either side, and a prime their difference divided by two.
+For $G(s)=s$, \eqref{eq:W} becomes
+\begin{equation}\label{eq:lower}
+ 2W_-=(1+F')\mathcal D+(\bar F+s)X+\sigma(s-\bar F)Y .
+\end{equation}
+The two choices of $F$ will depend on whether the point $(x,w)=(A,Q)$
+lies in $|w-h|\le x$. This is precisely the division at $c=A$.

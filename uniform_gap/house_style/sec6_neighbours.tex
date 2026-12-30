@@ -1,0 +1,201 @@
+\section{Paying for the neighbouring sources}\label{sec:corner}
+
+It remains to estimate the two costs in \eqref{eq:test}. At a lower
+input $i$ put
+\[
+ U=\min(h,w),\qquad
+ V=\frac{(Q-w)^2}{w}\left(1+\frac{Q^2}{w^2}\right),\qquad
+ \chi=\min(A^{1/3},A/m).
+\]
+The quantity $\chi$ measures a loss at small $x$. It satisfies
+$1\le\chi\le2B^{1/4}$ by \eqref{eq:scales}. Indeed for $m\le\sqrt B$
+use $A^2\le 2m(B+m)\le4B^{3/2}$, and otherwise use
+$A/m\le\sqrt{2+2B/m}$.
+
+\subsection{An upper bound on the negative part}
+Write primes on the coordinates and profiles at a source adjacent
+to $i$. We first work with the base upper coefficients, denoting
+the corresponding neighbour cost by $N_i^0$. We have $z'\le P+1$
+and $z'+w'\le2P+2+J$. Thus even if the line bends, both outputs
+for the centred difference are on its initial segment since then
+$Q>P+2H$ and $s_0\ge2(P+Q)-1$.
+
+Write $\theta$ for the centred slope after clipping, $\bar\alpha$
+for the average and $\beta=H-d'$. By \eqref{eq:W} the base weight
+at the source satisfies
+\begin{equation}\label{eq:neighbour}
+ 2W=(1-\theta)\mathcal D'-(\bar\alpha+\beta)X'
+                         +(\bar\alpha-\beta)Y',\qquad 0\le\theta\le\tau .
+\end{equation}
+Put $q'=Q-w'$, $D_1=\delta+1$ and $\gamma=1-\tau\in[1/16,1/2]$.
+The unclipped centre minus $\beta$ equals
+$-(2-\gamma)(P-z')+\gamma q'$. The average after clipping is at
+least the unclipped centre and at most the positive part of that
+centre plus one. Since $1\le\beta\le\min(2h,2w'-1)\le4U$, we have
+\[
+ \bar\alpha+\beta\le11U+\gamma[q']_+,\qquad
+ [\beta-\bar\alpha]_+\le\min(4U,2D_1)\quad(q'\ge0).
+\]
+If $q'<0$ and $\bar\alpha>\beta$, then $|q'|\le3/\gamma$ and
+$\bar\alpha-\beta\le3$. At $w'=1$, $Q=1$ and $\beta=1$.
+The net coefficient of $Y'$ in \eqref{eq:neighbour}, including
+$\mathcal D'$, is then $\bar\alpha-\theta\ge0$.
+
+\begin{lemma}\label{lem:nearN}
+Suppose $x\ge A/2$, or $x\ge A/8$ and $Q\le A+h$. Then
+\begin{equation}\label{eq:nearN}
+ N_i^0\le 5\cdot10^4\bigl(1+\delta^2+U(\delta+1)
+                       +\min(U,\delta+1)V\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $w'\ge2$ the factorisation
+$Y'=q'(1+Q/w')(1+Q^2/(w'^2-1))$ gives
+$|Y'|\le5|q'|$ when $q'<0$. For $q'\ge0$ it gives
+\[
+ Y'\le6q'+8V'\le 6q'+256V+1280,\qquad
+ V'=\frac{(q')^2}{w'}(1+Q^2/w'^2).
+\]
+Indeed with $v=Q/w'\ge1$ one has
+$(1+v)(1+4v^2/3)\le6+8(v-1)(1+v^2)$.
+Use $w'\ge w/2$ and $|q'|\le|Q-w|+1$ for $V'\le32V+160$,
+separating $|Q-w|\ge1$ from $|Q-w|<1$.
+The second coordinate in \eqref{eq:Dprofile} contributes at least
+$(q')^2-1$ by \eqref{eq:square}, also after omitting $Y'$ at $w'=1$.
+
+For the first coordinate $z'\ge x/2$ since $z'\ge3/2$ and
+$z'\ge x-3/2$. Thus $P/z'\le16$. Factoring $X'$ as above gives
+$[X']_+\le8000 D_1$. By \eqref{eq:square},
+\[
+ z'X'-2(P^2-z'^2)\le6000D_1^2 .
+\]
+In fact the square is at most $17^2D_1^2$ and the correction at most
+$256\cdot17\cdot(9/5)D_1/z'$. The terms linear in $[q']_+$ cost
+at most $(\gamma[X']_++12D_1)[q']_+$. When $x<A/2$, use
+$w'\ge h-x$ and $Q\le A+h$ to get $q'\le A+x\le3\delta$.
+This costs at most $12036D_1^2$. When $x\ge A/2$ we have
+$P/z'\le4$, improving the bound on $[X']_+$ to $150D_1$.
+Absorb against $\gamma(q')^2$ at cost at most $4000 D_1^2$,
+since $(150\gamma+12)^2/(4\gamma)\le4000$ on the given interval.
+The remaining losses in $2W$ are bounded by
+\[
+ 6000D_1^2+1+88000UD_1+1024\min(U,D_1)V+5120U+45/\gamma .
+\]
+Use $D_1^2\le 2(1+\delta^2)$ and divide by two.
+\end{proof}
+
+\subsection{A correction at the corner}
+For larger $h$ the product of the two infima usually gains a factor
+from $\rho$. The difficulty is that small $w$ can occur on both
+sides of the cut when $h$ is close to $A$. We give the correction
+once for both lower multipliers. Here $N_i$ includes the shift if
+applicable.
+
+\begin{lemma}\label{lem:corner}
+Suppose $h\ge A/100$, $Q\le12(A+h)$ and a lower multiplier satisfies
+\begin{equation}\label{eq:cornerhyp}
+\begin{gathered}
+ W_-\ge6\cdot10^{-7}B,\qquad b_i\le5x,\qquad
+ \frac{b_i^2 N_i}{K^2 W_-}\le10^{10}\bigl(1+\chi+\min(A,Q)/B\bigr),\\
+ W_-\ge10^{-4} B\quad(x\le A/2),\qquad
+ W_-\ge A^4/(512x^3)\quad(x\le A/8).
+\end{gathered}
+\end{equation}
+With a possible addition to $-\beta_-$ one can take $C=5\cdot10^{22}$
+in \eqref{eq:test} and $B_+$ as in \eqref{eq:upper-infimum}.
+\end{lemma}
+\begin{proof}
+We first keep track of two gains shared by the two multipliers.
+Since $K\le13(A+h)\le1313h$, we have
+\[
+ \frac{(x+h)W_-}{2BK}\ge10^{-8}.
+\]
+Indeed for $x\ge A/2$ use $(x+h)/K\ge1/26$, and for $x<A/2$
+use the stronger $10^{-4}B$ bound in \eqref{eq:cornerhyp}.
+By \eqref{eq:rho} this yields
+\begin{equation}\label{eq:jointgain}
+ \frac{\rho W_-}{BK}\ge10^{-8}\sqrt{\min(x,w,h)},\qquad
+ \frac{\rho W_-}{BK}\ge 2\cdot10^{-10}(1+\chi)
+             \quad(w\ge\sqrt B/128).
+\end{equation}
+For the latter inequality, if $x\ge\chi^2/200$ then
+$\min(x,w,h)\ge\chi^2/512$, since $\chi^2\le4\sqrt B$ and
+$\chi^2\le A^{2/3}\le A$. Use $1+\chi\le2\chi$.
+Otherwise $x< A/200\le h/2$, hence $w\ge h-x+1$ and
+\[
+ \rho W_-\ge\frac{h A^4}{1024x^{5/2}}
+ \ge\frac{h A^{7/3}}{1024}.
+\]
+Use $B\le2A^2$, $K\le1313h$ and $1+\chi\le2A^{1/3}$.
+
+\paragraph{Small $w$ near the cut.}
+Put $R_0=\sqrt B/32$. When $|h-A|\le R_0/4$ we will extend the
+second estimate of \eqref{eq:jointgain} to all $w$. Here \eqref{eq:upper-shift-condition} cannot apply since $h\ge A-R_0/4$
+and that shift requires $Q>P$, so $hQ>B/128$.
+Only $R_0>4$ needs attention since $w\ge1$. Add to $-\beta_-$,
+as a function of $r_-=d+J+1=x+h-w$, the expression
+\begin{equation}\label{eq:corneradd}
+ F_c(r_-)=\sqrt{R_0}\,[\sqrt{R_0}-\sqrt{2h-r_-}]_+
+                       \quad(0\le r_-\le2h)
+\end{equation}
+and zero elsewhere. Since $R_0<h$ it vanishes at zero as required
+for the exterior sign.
+
+At a lower input write $b_*=2h-r_-=J-d$. Then
+$1\le b_*\le2w-1$. Write $f,f'$ for the centred average and slope
+of $F_c$. The exact gain in twice $W_-$ is
+\[
+ f'\mathcal D+f(X+Y).
+\]
+Here $f'\ge0$, $0\le f\le R_0$ and $f\le2R_0 f'$.
+Indeed when both values are positive,
+$f'=\sqrt{R_0}/(\sqrt{b_*+1}+\sqrt{b_*-1})$.
+When just one is positive $f=f'$. On the active set $b_*\le R_0+1$,
+hence $\delta+w=A-h+b_*\le 3R_0/2$ and $P/z\le1.1$.
+
+Write $V_*=(w-Q^2/w)^2$. By \eqref{eq:square}, the first coordinate
+in $\mathcal D\mkern3mu$ contributes at least $-5\delta^2-1$. Indeed the square
+is at most $2.1^2\delta^2$ and the correction at most
+$1.1^2\cdot2.1\cdot(4/3)\delta/z<1$ since $\delta/z\le0.1$
+and $z\ge2$. The second contributes at least $V_*-1$,
+also at $w=1$. Thus $\mathcal D\ge B+V_*$. Since $X\ge0$ and
+$Y\ge-w$, the gain in $W_-$ is at least $f'(B+V_*)/4$.
+For $w\le R_0/4$ both values are positive and
+$f'\ge\sqrt{R_0/w}/3$. Here $\min(x,w,h)=w$ and $x+h\ge K/26$,
+so \eqref{eq:rho} gives $\rho W_-\ge BK\sqrt{R_0}/624$.
+This suffices since $\chi\le2B^{1/4}$.
+
+On the active set $wV\le V_*$, so \eqref{eq:nearN} gives
+$N_i\le5\cdot10^4(B+V_*)$. The additional coefficient is at most
+$2f\le x$, and $f^2\le2R_0^2 f'$. By $(b_i+2f)^2\le2b_i^2+8f^2$
+and the gain just proved, the first line of \eqref{eq:cornerhyp}
+still holds with $6x$ and $2.5\cdot10^{10}$ in the two upper bounds.
+
+\paragraph{Combining the infima.}
+Write $G_\pm=B_\pm/(BK)$ and $D_0'=\min(A,Q)$.
+By \eqref{eq:jointgain} we may take $G_-\ge10^{-8}$.
+Take the best available lower bounds with $G_+$ as in
+\eqref{eq:upper-infimum}. We claim
+\[
+ G_-G_+\ge5\cdot10^{-13}(1+\chi+D_0'/B).
+\]
+If $D_0'\le2B$, it suffices to gain $10^{-12}(1+\chi)$ since
+$\chi\ge1$. For $h\ge A+R_0/4$ all lower sites have $w\ge R_0/4$
+by $x+w-h\ge1$. For $|h-A|\le R_0/4$ use the correction above.
+Either gives $G_-\ge2\cdot10^{-10}(1+\chi)$ and $G_+\ge1/192$.
+For $h<A-R_0/4$ instead, $h\ge A/100\ge\sqrt B/128$ and
+\eqref{eq:upper-infimum} gives
+$G_+\ge B^{1/4}/(192\sqrt{128})\ge (1+\chi)/7000$.
+
+If $D_0'>2B$, then $x\ge m+1\ge A/2$ and $w\ge n\ge Q/2$
+by \eqref{eq:scales}. Hence $\chi\le3$ and
+$\min(x,w,h)\ge D_0'/100$. By \eqref{eq:upper-infimum} and
+\eqref{eq:jointgain} we may take $G_+\ge\sqrt{D_0'}/1920$
+and $G_-\ge10^{-9}\sqrt{D_0'}$. Since $D_0'>2B\ge8$, we have
+$1+\chi+D_0'/B\le D_0'$, proving the claim.
+
+For the second comparison of \eqref{eq:test} the resulting constant
+is $(2.5\cdot10^{10})/(5\cdot10^{-13})=5\cdot10^{22}$.
+The first costs less, since $b_i\le6x$, $\rho\ge x/2$, $x\le K$
+and $G_-\ge10^{-8}$.
+\end{proof}

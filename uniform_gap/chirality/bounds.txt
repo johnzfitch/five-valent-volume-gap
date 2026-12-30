@@ -1,0 +1,2 @@
+Exact constant inequalities passed.
+A wrong monic extension failed the diagonal node test as required.

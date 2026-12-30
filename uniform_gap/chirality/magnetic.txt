@@ -1,0 +1,7 @@
+Exact magnetic tests passed.
+extremal polynomials 2
+full four-factor polynomials 340
+kernel compressions 2560
+nullities 2640
+stable finite ranks 260
+truncated four-factor polynomials 90

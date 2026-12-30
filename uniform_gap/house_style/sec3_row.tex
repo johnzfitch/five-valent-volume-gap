@@ -1,0 +1,217 @@
+\section{Choice of pairs and the free first row}\label{sec:row}
+
+We first separate the cases controlled by a single multiplier.
+For the remaining spins we choose the two pairs so that a zero mode
+can prescribe arbitrary data on one row of the grid.
+
+\subsection{A single chain from either end}
+For $0<q\le t$ take the chain \eqref{eq:link} of the pair $(q,t)$
+on $t-q,\ldots,t+q$. Use nodes $v=-q,\ldots,q$ and write
+$D_s(v)=\Gamma(s+1+v)\Gamma(s+1-v)$ for the product of gamma
+functions used throughout this section.
+
+\begin{lemma}\label{lem:chain}
+The eigenvalues are $2v$. In a unit eigenvector the squared entries
+at the top and bottom labels are respectively proportional to
+\[
+ \frac{1}{D_q(v)D_t(v)},\qquad \frac{D_t(v)}{D_q(v)}
+\]
+with normalisations independent of $v$. Relative to either endpoint
+the entry at distance $i$ is an orthonormal polynomial of degree $i$
+in $v$, of parity $i$, for that endpoint probability measure.
+\end{lemma}
+
+\begin{proof}
+Normalise the first weights to probabilities $\omega(v)$. The operator
+\[
+ \mathcal L F(v)=(q-v)(t-v)(F(v)-F(v+1))
+                  +(q+v)(t+v)(F(v)-F(v-1))
+\]
+is self-adjoint by the ratio $\omega(v+1)/\omega(v)$.
+It preserves degree filtrations and parity. On $v^i$ the leading
+multiplier and the coefficient two degrees lower are
+\[
+ i(2q+2t+1-i),\qquad
+ 2\left((q+t)\binom i3-\binom i4-qt\binom i2\right).
+\]
+Thus every monic orthogonal polynomial $M_i$ is an eigenpolynomial
+by orthogonality to lower degrees. The same is true at $i=2q+1$
+for the monic node polynomial, since the remainder after cancelling
+the leading term vanishes on the grid and has degree at most $2q$.
+Comparing coefficients shows that the coefficient $c_i$ of $v^{i-2}$
+is
+\[
+ c_i=\frac{(q+t)\binom i3-\binom i4-qt\binom i2}{2q+2t+3-2i}
+ \quad (i\ge2),\qquad c_0=c_1=0 .
+\]
+In $vM_i=M_{i+1}+(c_i-c_{i+1})M_{i-1}$ the last coefficient is the
+ratio of successive squared norms. For $k=q+t+1-i$, subtraction gives
+\[
+ \begin{aligned}
+ 4(c_i-c_{i+1})&=
+ \frac{i(2q+1-i)(2t+1-i)(2q+2t+2-i)}
+ {(2q+2t+1-2i)(2q+2t+3-2i)}
+ \\&=\frac{((q+t+1)^2-k^2)(k^2-(t-q)^2)}{4k^2-1}.
+ \end{aligned}
+\]
+Multiplication by $2v$ in the orthonormal basis therefore gives the
+chain read from its top.
+
+The entry of its resolvent between the two ends has constant numerator
+equal up to sign to the product of the links, by cofactors. At $2v$
+the residue is the product of the endpoint entries and has modulus
+proportional to $1/D_q(v)$ by differentiating the node polynomial.
+This gives the bottom weights. The three-term recurrence starting
+at that end gives the polynomial assertion, with orthonormality by
+the orthogonal eigenvector matrix.
+\end{proof}
+
+\subsection{Cases with a direct bound}
+
+Write $N=a+b$, $E=b^2+n^2-a^2-m^2$ and
+$v_x=x_\ell^2-x_{\ell+1}^2$, $v_y=y_k^2-y_{k+1}^2$.
+Let $\lambda>0$ denote a singular value in \eqref{eq:block}.
+We will only have to treat $\lambda<10^{-5}$.
+
+\paragraph{Integral $J$.}
+When the outer spins have two different residues modulo one, pair
+the two integers and the two half-odd integers. Both pair sums are
+integral. The spectrum of $Z$ is odd by \cref{lem:chain}.
+No source output is lost at the triangle, so
+$\|Z_{\mathcal P S}\psi\|\ge\|\psi\|$ and $\lambda\ge J$ by \eqref{eq:D}.
+
+If all residues agree and a spin $p$ is repeated, use $(p,p)$ first.
+There is no source at $\ell=0$ since it would require $k=J$.
+Extend a source $\psi$ by zero and write $r=Z\psi$, supported on
+$\mathcal P$. In the product eigenbasis fix an eigenvalue $2v$ of $L_y$.
+The coefficients satisfy $r_{u,v}=2(u+v)\psi_{u,v}$, where here $u$
+is a node of $L_x/2$. Choose phases positive at the bottom of $L_x$.
+Its bottom weights are flat, so $\sum_u\psi_{u,v}=0$. If the resonant
+node $-v$ occurs, Cauchy--Schwarz gives
+\[
+ |\psi_{-v,v}|^2\le
+ \left(\sum_{l\in\mathbb Z\setminus\{0\}}(2l)^{-2}\right)
+ \sum_u|r_{u,v}|^2\le\sum_u|r_{u,v}|^2 .
+\]
+All other nodes together cost at most a quarter of the last sum.
+Hence $\|\psi\|^2\le(5/4)\|r\|^2$, also sufficient.
+
+\paragraph{Two signs of the spread.}
+For $\ell\ge1$ division of \eqref{eq:link} gives
+\begin{align}
+ 2v_x&=z-\frac{(a^2-1/4)(m^2-1/4)}{z(z^2-1)},\label{eq:diff}\\
+ (2\ell-1)x_\ell^2-(2\ell+3)x_{\ell+1}^2
+ &=2\ell(\ell+1)+1-a^2-m^2.\label{eq:moment}
+\end{align}
+The analogous second identity for $k$ holds also at $k=n=1/2$,
+where $v_y=-y_{3/2}^2$. We have $2v_y\le w$ if $n\ge1/2$.
+For distinct spins the two choices in the table give the weights
+shown by \eqref{eq:W} and \eqref{eq:moment}.
+\[
+\begin{array}{c|cc|l}
+ I&\alpha&\beta&W\\\hline
+ S& u+J+2&d-J-1&E+2d(u+1)-2Hv_y\\
+ \mathcal P&-(u-J+1)&-(d+J+1)&-E-2d(u+1)-v_x-(2J+1)v_y .
+\end{array}
+\]
+Use the first line if
+$E\ge0$ and the second otherwise. For integral $J$ simply exchange
+the pairs to make $E\ge0$. For half-odd $J$ the full second colour
+satisfies $d\le J-1$, as required. In both cases $W\ge|E|-3HN$
+since $u+1\le N$ and $2v_x\le z$. In the first line alone this remains
+true for $m=0$ and $n\ge1/2$, since $\ell=0$ is absent on $S$.
+
+With $\tau$ the slope of $\alpha$, \eqref{eq:D} gives $L\le4H$
+in \cref{lem:comm}, and the link row sums are at most $2N$.
+Thus
+\begin{equation}\label{eq:spread}
+ \min_I WD^2\le24HN\lambda+2\pi\lambda^2.
+\end{equation}
+In particular $|E|\ge4HN$ gives $\lambda\ge J/32$.
+For distinct spins with $\lambda<10^{-5}$ we have $|E|<4HN$ on every
+split. As $E$ is twice the difference of the pair sums of $j(j+1)$,
+combining two splits bounds any single Casimir difference by $2HN$.
+For largest and smallest outer spins $t,q$ this gives
+$t-q<2HN/(t+q+1)<8H$.
+
+\paragraph{A repeated spin for half-odd $J$.}
+Use the repeated pair first, so $m=0$, $n\ge1/2$. If $b>12(a+H)$,
+then $E>4HN$ and the first line applies. Otherwise take
+$\alpha=u+J+1$, $\beta=H-d$ on the source side. By \eqref{eq:diff},
+\[
+ W=2(k+H)v_x-2\ell v_y
+ \ge h\ell+\tfrac12(k+H)+\frac{(k+H)(a^2-1/4)}{4z(z^2-1)} .
+\]
+As $\ell\ge1$ and $k+H\ge\ell$, this is at least $H/2$ and at least
+$J\ell+a^2/(32\ell^2)$. The arithmetic-geometric mean and
+$D^2\ge\sqrt{J\ell/2}$ give $WD^2\ge Ja/4$.
+Consequently $WD^2\ge J(a+H)/8\ge HN/312$, which excludes
+$\lambda<10^{-5}$ by \eqref{eq:spread} with the same coefficient bound.
+
+\subsection{The pairing for distinct spins}\label{sec:pair}
+For half-odd $J$ write the three spins in the same residue class as
+$p_1<p<p+m$ and the fourth as $p_0$. For integral $J$ we have only
+one class left, and use $p_1<p<p+m<p_0$. In both cases take
+\begin{equation}\label{eq:pair}
+ (p,p+m),\quad (p_1,p_0),\qquad
+ B=2p+1,\quad a=B+m,\quad b=p_1+p_0+1,\quad n=|p_1-p_0|.
+\end{equation}
+In particular $B\ge4$ since $p\ge p_1+1\ge3/2$. We have $m\ge1$, $p_1\le p-1$ and $|m-n|\ge1/2$.
+For integral $J$ we even have $n\ge m+2$. By \cref{lem:chain}
+each chain has norm at most $B$.
+
+\begin{lemma}[Free first row]\label{lem:free}
+Restriction to row $\ell=m$ maps $\ker Z_{\mathcal P S}$ bijectively
+onto arbitrary data on the sources of that row.
+\end{lemma}
+\begin{proof}
+Start with one such source $(m,k_0)$. Then
+$J-m+1\le k_0\le J+m-1$. On the full second axis set
+$\phi_{m-1}=0,\ \phi_m=e_{k_0}$ and solve
+\begin{equation}\label{eq:march}
+ x_{\ell+1}\phi_{\ell+1}=-L_y\phi_\ell-x_\ell\phi_{\ell-1}
+\end{equation}
+up to row $a-1$. Its support satisfies $|k-k_0|\le\ell-m$ with the
+corresponding parity, hence $u\ge J+1$, $d\ge-J+1$ and the source
+parity. Each source above the first row has a predecessor
+$(\ell-1,k)\in\mathcal P$. Its equation determines the source
+from the previous two rows, proving uniqueness.
+
+For half-odd $J$, delete entries with $d>J$. This changes no retained
+equation since $d\le J-1$ on $\mathcal P$. Only the last row of
+equations remains. Before deletion its residual, up to a nonzero
+common scalar, is
+\[
+ \Pi(L_y/2)e_{k_0},\qquad \Pi(v)=\prod_{j=-p}^{p}(v-j).
+\]
+Indeed the polynomials in \eqref{eq:march}, multiplied by the links
+crossed, are the leading principal determinants of $-L_y I-L_x$
+with $L_y$ treated as a scalar variable. Use \cref{lem:chain}
+at the full size. If $p_0>p_1$, all nodes of $L_y/2$ are zeros of
+$\Pi$. If $p_0<p_1$, the entry at row label $k$ is the sum of
+$\Pi(v)\omega(v)$ times a polynomial of degree $2(b-1)-k-k_0$,
+by the top weights for $(p_0,p_1)$. The reflection formula gives
+\[
+ \Pi(v)=D_p(v)\sin(\pi(v-p))/\pi,\qquad
+ D_p(v)/D_{p_1}(v)=\prod_{j=p_1+1}^{p}(j^2-v^2).
+\]
+The sine alternates, and $1/D_{p_0}(v)=\binom{2p_0}{p_0+v}/(2p_0)!$.
+Thus the sum is a multiple of a finite difference of order $2p_0$.
+At a retained last output $k\ge a-J$, hence $k+k_0\ge2p+2$.
+The degree $2p+2p_0-k-k_0$ is strictly below $2p_0$, proving vanishing.
+
+For integral $J$ the node inclusion again gives zero last residual.
+We must now prove the support condition at the other wall.
+Let $P_\ell$ be the polynomial from the bottom of $L_x$ in
+\cref{lem:chain}. Equation \eqref{eq:march} gives
+$\phi_\ell=P_\ell(-L_y/2)e_{k_0}$. On the nodes of $L_x/2$ the ratio
+of bottom weights of $L_y$ to those of $L_x$, extended by zero,
+is proportional to
+\[
+ \prod_{j=p_1+1}^{p}(j^2-v^2)
+ \prod_{j=p+m+1}^{p_0}(j^2-v^2).
+\]
+Including the two bottom polynomials for $k,k_0$ gives degree
+$k+k_0-2m$. By orthogonality and parity, a nonzero entry requires
+$\ell-m\le k+k_0-2m$. Thus $d\le k_0-m\le J-1$, as needed.
+\end{proof}
