@@ -28,7 +28,7 @@ They extend the three papers on [the half-strip](../strip/README.md) from the ha
 - Whether q₁/(J√B) has a positive lower bound over all five spins, and where it is least.
 - Which fixed pattern has the smallest gap when J is near 2√B. The first paper gives all these limits but does not put them in order.
 - What happens when the differences grow with B, up to the case where the largest spin runs away.
-- The next term for integral J.
+- The next term for integral J, and for all levels after the first. A note, [`conjecture.md`](conjecture.md), has a formula that agrees with the tests made so far. It is not proved.
 
 ## How soon the limits set in
 
@@ -57,5 +57,13 @@ All five were run again with Python 3.13.18. The first four gave the stored outp
 | [`spectrum.py`](spectrum.py) | The list of the second paper and the harmonic numbers of the third. The check compares two descriptions on 969 patterns. | [`spectrum.txt`](spectrum.txt) |
 | [`masses.py`](masses.py) | The two masses of the third paper, in floating point. | [`masses.txt`](masses.txt) |
 | [`grids.py`](grids.py) | Gaps on finite matrices next to the limits, in floating point. At these sizes many are still far from the limit. | [`grids.txt`](grids.txt) |
+
+Three more programs belong to the note [`conjecture.md`](conjecture.md), and the papers do not use them. `constants.py` needs SymPy and takes about three minutes. `halfodd.py` needs python-flint, NumPy and SciPy. `levels.py` needs NumPy and SciPy.
+
+| Program | What it does | Output |
+|---|---|---|
+| [`constants.py`](constants.py) | The masses at each end of the strip next to the formula of the note, in exact arithmetic. | [`constants.txt`](constants.txt) |
+| [`halfodd.py`](halfodd.py) | The same at the right end for half-odd J, in floating point. | [`halfodd.txt`](halfodd.txt) |
+| [`levels.py`](levels.py) | The first three levels of twelve patterns on matrices next to the formula, in floating point. | [`levels.txt`](levels.txt) |
 
 The sources use the etch-and-sketch style files and LuaLaTeX.
