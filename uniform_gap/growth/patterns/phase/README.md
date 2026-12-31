@@ -2,7 +2,7 @@
 
 Four drafts of 31 December 2026. No independent expert has read them, and there are no formal proofs.
 
-- *One Equation for the Five-Spin Strip*, 10 pages: [`phase.pdf`](phase.pdf), source [`phase.tex`](phase.tex)
+- *One Equation for the Five-Spin Strip*, 11 pages: [`phase.pdf`](phase.pdf), source [`phase.tex`](phase.tex)
 - *Completeness of Separation*, 12 pages: [`complete.pdf`](complete.pdf), source [`complete.tex`](complete.tex)
 - *A Crossing at the Bottom of the Strip*, 9 pages: [`crossing.pdf`](crossing.pdf), source [`crossing.tex`](crossing.tex)
 - *Hearing the Four Outer Spins*, 10 pages: [`inverse.pdf`](inverse.pdf), source [`inverse.tex`](inverse.tex) with the figure [`plot.tex`](plot.tex)
@@ -11,6 +11,7 @@ They continue the three papers in [the folder above](../README.md). Let T be the
 
 - **One phase gives every level (first paper, Theorem 1.1).** The four outer spins can be split into two pairs in three ways. Each way contributes one gamma function to a phase φ_r, one for each angular frequency r. The root p of pL + φ_r(p) = π(j − δ_r/2) gives the level 2rp, with an error of at most a power of L times e^(−L). This holds for integral and half-odd J.
 - **The first level for integral J (first paper, Corollary 6.1).** Four equal outer spins give π/σ₁ = L + 2 − γ + O(L⁻²). The pattern B − ½, B, B, B + ½ gives L + 4 log 2 − γ + O(L⁻²), so its gap is smaller. Compared with any other fixed pattern for integral J, it has the smallest gap once L is large enough.
+- **The next term (first paper, end of Section 6).** After the constant the length changes at order L⁻². This term grows with the square of the leading number of the level. For B − ½, B, B, B + ½ its coefficient for the first level is π²ζ(3)/48.
 - **The ordinary equation is exact at every scale (second paper, Theorem 1.1).** For every c the whole positive list comes from one complex ordinary differential equation and a linear test on four real numbers. It is the confluent Heun equation.
 - **A crossing (third paper, Theorem 1.1).** For the outer spins B − ½, B, B, B + 1 the two lowest levels change places at L = 11.3525353987736…. This is proved with interval arithmetic.
 - **One level determines the spins (fourth paper, Theorem 1.1).** If a single level is known exactly for arbitrarily large L, then the four outer spins are determined up to a common shift.
