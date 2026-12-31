@@ -1,6 +1,6 @@
 # The Sharp Slope on Every Fixed-Difference Ray
 
-Draft of 30 December 2026, 23 pages: [`slope.pdf`](slope.pdf), source [`slope.tex`](slope.tex). No independent expert has read it, and there is no formal proof.
+Draft of 30 December 2026, 23 pages: [`slope.pdf`](slope.pdf), source [`slope.tex`](slope.tex). No independent expert has read it. All its theorems are proved in Lean 4. [`lean/COVERAGE.md`](../../lean/COVERAGE.md) has the list.
 
 It continues *The Three-Spin Limit of the Five-Valent Volume Operator*. Let the common spin J and one outer spin of the equal-weight operator T grow with their difference fixed, while the other three spins A, B, C stay as they are. The eigenvalues of 8T then grow like 8νJ, where ν runs over the levels of an operator on three spins.
 
