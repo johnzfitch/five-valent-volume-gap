@@ -1,0 +1,92 @@
+# What the formalization found in the papers
+
+No main theorem is false.
+
+**Status.** The nineteen places of Sections 1 and 2 were corrected in the papers on 31 December 2026 (commit `ad1c63d` in `five-valent-volume-gap`,
+`7e980ed` in `papers`). The corrected passages were read against the Lean statements and agree with them, and the numbers of the statements are unchanged.
+
+**Which version the line numbers belong to.**
+
+- **Sections 1 and 2** describe the text **before** the correction: commit `614ec3b` of the branch `uniform-gap`, which is not on GitHub. On GitHub, `469989f` has the
+  same text of all the files that these two sections cite.
+- **Sections 3 to 5** use the text that is published now: `main` at `066ec5f`, also merged into `uniform-gap`. This includes `growth.tex` and `diameter.tex`, whose lines
+  in `614ec3b` are different. The drafts are `uniform_gap/chirality/chirality.tex`, `uniform_gap/slope/slope.tex`, `uniform_gap/layers/layers.tex`,
+  `uniform_gap/growth/growth.tex`, `uniform_gap/growth/diameter.tex` and `uniform_gap/sharp/sharp.tex`.
+
+**The texts that were formalized** are in `614ec3b`, except for two that are in no commit: *Sharp Slope* (`uniform_gap/chirality/completion/slope.tex`, SHA-256 `8a42790a…`)
+and *Lower Degrees* (`uniform_gap/chirality/layers/layers.tex`, SHA-256 `d1290f5c…`). The published versions of these two have the same numbered statements, apart from
+notation and headings.
+
+## 1. False as printed, in an edge case
+
+None of these changes a later result.
+
+| Place | Printed | What holds |
+|---|---|---|
+| `appD_z32.tex` 77, Lemma E.2, row R4 | both zigzags have type RR | Zigzag 1 can be empty. Example: spins `(3/2; 1/2, 1/2, 1/2, 2)`. Its imbalance is then `0`, not `+1`. For positive spins this happens exactly when `j₅ > j₂ + j₃ + j₄`. The claim that both imbalances are `0` or `1` stays true. Lean: `lemma_E2`, `lemma_E2_R4_empty` |
+| `appD_z32.tex` 97–99 | the census confirms the types | the same exception, inside the range of the census |
+| `appE_jtwo.tex` 89–90, Lemma F.3 | `W₋` is wide exactly when `m₁ ≥ 1`, `m₂ ≤ m₁+1`, `n₂ ≤ n₁+1` | False for empty chains. Example: spins `(2; 1, 4, 1, 1)`. With `m₁ + 2 ≤ n₂` added it holds, and that condition is automatic when `W₋` has a site. Lean: `F3_wide`, `F3_wide_counterexample`, `F3_wide_condition` |
+| `appH_valence6.tex` 136, proof of Lemma H.2 | `(n+2)/(8√(n(n+1))) ≤ √n/4` | False for `n = 1` (`0.265 > 0.25`), true for `n ≥ 2`. The lemma holds for every odd `n`. Lean: `AppH.lemma_H2` |
+| `appH_valence6.tex` 146, Lemma H.3 | `\|det 𝖳_rest\| = √((n+5)/(2n+2)) ≤ 1` | needs `n ≥ 3`; at `n = 1` the formula gives `√(3/2)`. Lean: `AppH.lemma_H3`, `AppH.lemma_H3_one` |
+| `appC_windows.tex` 59, Lemma B.2 | "Since `β - s ∈ ℤ`" | fails for half-integer `j`; the lemma holds. Lean: `rail_dichotomy` |
+| `sec5_closing.tex` 183 | `E/E_{N1}` has the entries `f_N(a) g_N(b)` | only for `a + b ≤ N - 1`; the other entries are `0`. The limit is the same |
+
+## 2. A condition or a step that the text leaves out
+
+| Place | Point |
+|---|---|
+| `appD_z32.tex` 140, Lemma E.5 | `ℓ_c > 0` is needed (counterexample: one site, `q = 1`, `ℓ = -1`) |
+| `appD_z32.tex` 245, proof of Lemma E.8 | `τ = θ/(4/3 + C_Λ)` is `0` when `λ_* F₀ = 1`, but Corollary E.4 needs `τ > 0`. The lemma is true |
+| `appD_z32.tex` 44, Lemma E.1 | the hypotheses also hold when `T = 0`, where `λ(T)` is not defined |
+| `appE_jtwo.tex` 139, Lemma F.6 | the "explicit `𝖶`" was not printed; Lean used the formula of `certificates/fj/scripts/s2_proof.py` (`bigW`). The formula that is printed now is the same: `bigW_eq_printedW`, `F6_coupling_printed` |
+| `sec6_tone.tex` 148–157, 190–195 | if the region has sites of one colour only, `μ` is a minimum over an empty set (then `T = 0`) |
+| `sec6_tone.tex` 49–51 | "every tuple" means every tuple with an integral sum of spins |
+| `sec2_operator.tex` 60–62 | the terms `J_I·(J_J×J_I)` and `J_I·(J_J×J_J)` must cancel; this is shown only in Lemma 4.3 |
+| `uniform_gap/house_style/sec4_join.tex` 214, `sec6_neighbours.tex` 52 | the text did not say why `w = 3/2` is impossible. It never occurs: for half-odd `J` the pairing makes `w` an integer, and for integral `J` it gives `w ≥ n + 1/2 ≥ 7/2`. The Lean proof does not use this and allows `w = 3/2`, with `54/γ` for `45/γ`, so it proves more than the paper needs |
+| `uniform_gap/house_style/sec6_neighbours.tex` 186 | `A/100 ≥ √B/128` does not follow from `B ≤ 2A²`; it needs `B ≤ 4A²/3`, from (17) |
+| `uniform_gap/house_style/sec5_source.tex` 84, 124 | `e_w ≤ 1/(3w)` needs `w ≥ 2`. The case `w = 3/2` cannot occur, for the same reason |
+| `uniform_gap/house_style/sec4_join.tex`, Lemma 4.1 | the constant `√8` uses `ρ_i ≤ 3ρ_j` on edges, which is not stated |
+| `uniform_gap/sharp/sharp.tex` 225 | "strictly if `K < M`" rests on the remark on principal submatrices at line 192 |
+
+## 3. Shorter arguments and better constants
+
+- **Lemma D.2** (`appB_jone.tex`): the part from "The estimates" on can be replaced by a comparison with the constant `4√2`, without a computation.
+- **Theorems 6.14 and 6.15**: the interval boxes can be replaced by estimates for large spins and a computation of about 13 minutes in Lean's kernel. The second claim
+  of Theorem 6.14 follows from the two-chain inequality of Appendix E with the single value `τ = 3/16`, except for 41 of 55 480 tuples.
+- **Theorem 5.3 (ii)**: the constant `3/8` can be `√3/4 ≈ 0.433`. With `a` first and `b` last links, `P_N² E² ≤ 2·4^(-a)·2^(-b)`, so `P_N² ‖E‖_F² ≤ 16/3`. This is not
+  stated in Lean. In floating point the entry bound holds for `N ≤ 45`, and the least ratio `q_min/P_N` there is `0.712`, at `N = 3`.
+- **Theorem 6.1 (a)**: the constant for `j₁ = 1/2` is `4.5579607`, by the paper on common spin one half.
+- **`sec7_large.tex` 206**, Theorem 7.4: the bound for the second family also holds with `ln K` in place of `ln n` in the numerator, which is slightly sharper.
+- **Lemma H.2** holds with `√2` in place of `√3`, as the end of its proof says.
+- **`sec3_row.tex` 131–136** (uniform gap): `‖Z‖ ≤ N` from the spectrum of the chain replaces the row sums `2N`; (13) then has `8HNλ` in place of `24HNλ`.
+- **Theorem 9.1 and Theorem 11.2** of paper 1 have new, short proofs in `VolumeGap/RovelliSmolin.lean` and `VolumeGap/LadderSplit*.lean`.
+- **`chirality.tex` 910–924**, the bound for moving triples: the condition `s - M ≥ A` is not needed.
+- **`layers.tex` 228**, Lemma 2.1: only `N² ≲ B`, `N ≲ r + 1` and `N` large are used of (scale).
+- **`diameter.tex`**: Section 3 has a proof without polynomials and density (a cutoff in the product eigenbasis), and Section 4 one without `ℓ⁸` bounds (a ladder in the
+  bottom label).
+
+## 4. Parts of the texts that the Lean proofs do not follow
+
+The results are proved, but these passages were **not checked as written**, so an error in them would not have been noticed.
+
+- Paper 1: the estimates and computations of Appendices E and F beyond their numbered statements, the end of the proof of Theorem 8.1(ii) (the closed product and the
+  constant `22700`), the `6j` symbols in the proof of Proposition H.1.
+- *Three-Spin Limit* (`chirality.tex`): 293–300, and the proof of Theorem A.1 (the rational change of basis).
+- *Sharp Slope* (`slope.tex`): 1114–1146, 1244–1264, 1353–1395. The weight factor `1.02` (919, 939, 958) is proved as `1.05`, which is enough.
+- *Lower Degrees* (`layers.tex`): 375–400, 433, 473–481, 632–653, 661–700, and Section 6 on the two endpoint weights.
+- *Square-root growth*: in `growth.tex` 401 and following, 582–600, 611–858; in `diameter.tex` 161–301 (the row bounds of the first lemma), 318–381, 416–434.
+- *Common spin one half*: the main theorems use discrete stability; the numbered lemmas of the text are proved separately.
+
+## 5. Smaller remarks, not errors
+
+None of these needs a correction. They were not part of the nineteen places.
+
+- **`layers.tex` 1201–1204, 1265–1281**: a common spin that is half an odd number leads to vertical chains with half-integral `n`. The text covers them with short remarks that the
+  integral argument carries over. That is true, but the Lean proof had to treat this case separately (`spin_lift`, `SpinData.inverse`), because the integral statement
+  cannot be applied to it. A separate lemma would help the reader.
+- **`sec4_normalform.tex` 75**: "up to signs" is not needed. Some relabelling gives exactly `(α, β, β, 0)` with `(α, β)` one of `(0,0)`, `(2,0)`, `(2,2)`, `(4,2)`. Lean: `normal_form`.
+- **`uniform_gap/house_style/sec1_intro.tex`**, proof of Corollary 1.2: after the renaming of one vector to `5`, the signs `σ` belong to the new labels. The step is correct
+  because the class is invariant under relabelling, which the text does not say. The Lean proof finds a sign `±4` for the original labels.
+- **`uniform_gap/house_style/sec4_join.tex`**: the proof of the margin gives `-1/2` where the text has the weaker `+1/2`, which is enough. The last step of Lemma 4.1 uses only `BK ≥ 14`.
+- **`uniform_gap/sharp/sharp.tex` 314**: the argument for `‖F_M‖ < ‖F_{M-1}‖` is stated for `M ≥ 3` and also works for `M = 2`.
+- **Lemma H.3 of paper 1** is stated for odd `n ≥ 3` now. The case `n = 1`, where the determinant is not `√((n+5)/(2n+2))`, is `AppH.lemma_H3_one`.

@@ -1,6 +1,6 @@
 name = "five-valent-volume-gap-lean"
 version = "1.0.0"
-defaultTargets = ["VolumeGap"]
+defaultTargets = ["VolumeGap", "SharpHalfGap", "UniformGap", "ThreeSpin", "SharpSlope", "LowerDegrees", "SquareRootGrowth"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -16,3 +16,21 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "VolumeGap"
+
+[[lean_lib]]
+name = "SharpHalfGap"
+
+[[lean_lib]]
+name = "UniformGap"
+
+[[lean_lib]]
+name = "ThreeSpin"
+
+[[lean_lib]]
+name = "SharpSlope"
+
+[[lean_lib]]
+name = "LowerDegrees"
+
+[[lean_lib]]
+name = "SquareRootGrowth"
