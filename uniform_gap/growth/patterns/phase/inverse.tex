@@ -1,0 +1,650 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Hearing the Four Outer Spins},pdfauthor={John Zachary Fitch},
+  pdfsubject={One level of the five-spin half-strip, known along lengths tending to infinity, determines the four outer spins up to translation and permutation},
+  pdfkeywords={loop quantum gravity, volume operator, inverse spectral problem, confluent Heun equation, accessory parameter,
+  MSC 2020 81Q10, 34A55, 34M40, 83C45}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\calG}{}\renewcommand{\calG}{\mathcal G}
+% Colours of plot.tex.
+\definecolor{deep}{HTML}{2C3E50}\definecolor{lagoon}{HTML}{4A6E8A}\definecolor{rust}{HTML}{C97D2C}
+
+\begin{document}
+
+\begin{center}
+\estitle{Hearing the Four Outer Spins}\\[4pt]
+\essubtitle{An exact length derivative and the first term beyond all powers}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} The lowest positive level of the five-spin strip, known on any
+sequence tending to the logarithmic end, determines the four
+outer spins up to translation and permutation. The phase to
+all algebraic orders determines three absolute differences.
+For integral common spin it cannot distinguish a pattern from
+its reflection. We determine which wins from a term proportional
+to the signed product of the three differences. The proof
+compares two normalisations of the same ordinary solutions.
+Their infinitesimal variations have period averages zero and
+one. This gives the exact derivative of the connection ratio
+from the period trace alone.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 34A55, 34M40, 83C45.
+\end{quote}
+
+\section{What a single curve determines}
+
+Use the positive levels of the equal-weight operator $8T$ and
+the fixed-difference limit of \cite{Patterns}. If $B$ is the
+second smallest outer spin and $J$ the common spin, the curve
+considered here is
+\[
+ \sigma_1(L)=\lim\frac{q_1}{2(2B+1)},\qquad
+ B\to\infty,\qquad (J+1/2)/\sqrt{2B+1}\to c=\ee^{-L/2}.
+\]
+The four outer spins have fixed differences. Use allowed spins
+of integral total sum, so the differences determine the
+residue of $J$. Two patterns are the same if their sorted
+outer spins differ by a common translation.
+
+\begin{theorem}{One level determines the spins}{inverse}
+Any two different fixed patterns are strictly ordered by
+$\sigma_1(L)$ for all sufficiently large $L$. In particular
+equality along any unbounded sequence of lengths tending to
+$+\infty$ determines the pattern uniquely. More generally,
+for any fixed positive indices $i,i'$ and any two patterns,
+$\sigma_i$ and $\sigma_{i'}$ are strictly ordered for all
+sufficiently large $L$ unless both the patterns and indices agree.
+\end{theorem}
+
+Kac asked whether the spectrum of a drum determines its shape \cite{Kac1966}. Here one
+level is enough, but it has to be known at arbitrarily large lengths.
+
+Write the sorted spins as $x\le y\le z\le w$ and put
+$\ell=y-x$, $h=z-y$, $b=w-z$. Their three absolute differences
+of pair sums are
+\begin{equation}\label{dist}
+             |\ell-b|,\qquad\ell+b,\qquad\ell+b+2h.
+\end{equation}
+Reflection interchanges $\ell,b$. Among a distinct reflected
+pair with integral common spin, \emph{the larger upper gap
+wins} for large $L$. In fact every fixed positive level
+eventually favours that orientation. For half-odd common spin
+the smaller leading gap already favours the larger lower gap
+by \cite{Ends}. All comparisons are pairwise with thresholds
+allowed to depend on the patterns and levels.
+
+The inverse statement concerns exact values. There is severe
+ill-conditioning. In the integral comparison even complete
+knowledge of the expansion in $1/L$ can miss the answer.
+
+\section{The ordinary data}\label{data}
+
+Pair the four spins with absolute differences $m,n$, taking
+$m$ integral, $n-J$ integral and $m\le n$ for integral $J$.
+Let $k$ be the first sum minus the second. Put
+\[
+ u=m+n,\qquad v=m-n,\qquad \tau=kuv .
+\]
+The unordered $|u|,|v|,|k|$ are \eqref{dist}, and
+\begin{equation}\label{sign}
+                  \tau=(\ell+b+2h)(\ell+b)(b-\ell).
+\end{equation}
+Indeed $k(m^2-n^2)$ is the product of the three signed
+pair-sum differences with one fixed spin on the first side.
+Changing that spin reverses two signs.
+
+Use the notation of \cite{Phase} with $w$ now the complex
+coordinate, $X=\cosh w$, $\rho=\ee^{-L}$ and $t=\rho/4$.
+The ordinary equation is
+\begin{align}
+ D_t f&=E f,\qquad
+ D_t=D_0-ktX-t^2X^2,\qquad D_0=\partial_w^2-U(X),\label{D}\\
+ U(X)&=\frac{4m^2-1}{8(X-1)}-\frac{4n^2-1}{8(X+1)}.\notag
+\end{align}
+Write $\Delta(E,t)$ for the trace over $2\pi\ii$ in the right
+half-plane. For fixed $\kappa$ near an angular frequency plus a
+small positive imaginary part, choose the solution
+\begin{equation}\label{discr}
+ \Delta(E,t)=2\cos(\pi\kappa),\qquad E(\kappa,0)=\kappa^2/4 .
+\end{equation}
+We will keep $\kappa$ fixed while varying the length. At $t=0$
+the trace is $2\cos(2\pi\sqrt E)$.
+
+Let $f=(f_+,f_-)^{\mathsf T}$ have multipliers
+$\mu,\mu^{-1}$, $\mu=\exp(\pi\ii\kappa)$.
+For the coefficients of the two solutions write $b_\pm$ for
+the singular coefficients at zero and $B_\pm$ for the growing
+coefficients at positive infinity, with the conventions of
+\cite[Section 2]{Phase}. Define
+\begin{equation}\label{ratio}
+ \mathcal R=\frac{B_+/b_+}{B_-/b_-},\qquad
+ Q(\kappa)=\frac{\calG(\kappa)}{\calG(-\kappa)},\qquad
+ \calG(a)=\frac{\Gamma(1+a)^2}
+ {\displaystyle\prod_{d\in(u,v,k)}\Gamma((1+d+a)/2)} .
+\end{equation}
+The quotient $\mathcal R$ is independent of the separate
+scalings of the two solutions. By \cite[Sections 3--5]{Phase},
+at $\kappa=r+\ii p$ a real ratio gives a positive level
+$4\Is E$ in the small-parameter range used below. All fixed
+positive levels are obtained this way. The end calculation
+there gives $\mathcal R\ee^{-\kappa L}\to Q(\kappa)$ for fixed
+nonreal $\kappa$ near the indicated frequencies as $L\to\infty$.
+Indeed with $\kappa$ fixed the same normalised series proof has
+bounded parameter losses.
+
+\section{Two period averages}\label{averages}
+
+\begin{theorem}{The exact length derivative}{connection}
+On any local analytic branch of \eqref{discr} with $t>0$,
+$|\mu|\ne1$ and $\partial_E\Delta\ne0$,
+\begin{equation}\label{action}
+               \partial_L\log\mathcal R=2\partial_\kappa E .
+\end{equation}
+The length derivative is taken at fixed $\kappa$, the frequency
+derivative at fixed $L$.
+\end{theorem}
+
+\begin{proof}
+Write $M=\operatorname{diag}(\mu,\mu^{-1})$. The lower
+positive half-turn $R$ has repeated eigenvalue $\ii(-1)^m$
+and fixes the singular direction projectively. If one entry
+of the lower singular column vanished, $R$ would be triangular.
+The upper positive half-turn $MR^{-1}$ would then have nonunit
+eigenvalues, impossible by the local exponents. At infinity use
+the expansions $f=A_\pm U_\infty+B V_\pm$ of
+\cite[Lemma 2.1]{Phase}, with columns $B=(B_+,B_-)^{\mathsf T}$
+and $A_\pm$ for the two sectors. They satisfy
+\begin{equation}\label{translate}
+ (M-qI)B=\eta A_+,\qquad M A_-=q^{-1} A_+,\qquad
+ q=\exp(\pi\ii(k-1)).
+\end{equation}
+Since $|q|=1$, $\eta\ne0$. A zero entry in $B$ would force
+the corresponding entry of $A_+$ to vanish too, impossible.
+Thus both normalisations used below exist. The solutions depend
+locally analytically on the parameters by the simple multipliers
+and the end constructions of \cite{Phase}.
+
+Set $\dot f=t\partial_t f$ with $\kappa,w$ fixed, and put
+\[
+ W=f_+' f_--f_+ f_-',\qquad
+ A(f)=\frac{\dot f_+ f_--f_+\dot f_-}{W}.
+\]
+Here prime denotes $\partial_w$ and $W$ is constant in $w$.
+Since $M$ is fixed, $A(f)$ is holomorphic and periodic in
+the right half-plane. For such a function write $\langle A\rangle$
+for its vertical period integral divided by $2\pi\ii$, independent
+of the real coordinate.
+
+\paragraph{At the corners.}
+Normalise $b_+=b_-=1$, denoting the resulting basis by $f^0$.
+Then $R$ is independent of $t$. Indeed it is
+$\ii(-1)^m$ times the identity plus a multiple of
+$\left(\begin{smallmatrix}1&-1\\1&-1\end{smallmatrix}\right)$,
+and the multiple is determined by $\tr(MR^{-1})=2\ii\cos(\pi n)$
+since $\mu\ne\mu^{-1}$. Thus the upper half-turn is also fixed
+and cannot be scalar. Its singular column has a fixed direction,
+the eigendirection for the singular exponent. This is unique
+also at a repeated eigenvalue since the matrix is nonscalar.
+
+At each corner write the solution column as a singular scalar
+solution times that fixed direction plus a regular scalar
+solution times a column. Differentiation can change the size
+of the singular column but preserves its direction. Hence the
+determinant in $A(f^0)$ has no product of two singular terms.
+The exponents sum to one, so it is
+$O(|\xi|(1+|\log\xi|)^2)$ in the local variable $\xi$.
+The half-turn at zero gives $f^0(\ii y)=R f^0(-\ii y)$ for
+$0<y<\pi$. Since $\det R=-1$ and $\dot R=0$,
+$A(f^0)(\ii y)=-A(f^0)(-\ii y)$. Taking the period integral
+to the imaginary axis therefore gives
+\begin{equation}\label{zero}
+                         \langle A(f^0)\rangle=0 .
+\end{equation}
+
+\paragraph{At infinity.}
+Normalise $B_+=B_-=1$, obtaining $f^\infty$. Both $A_\pm$
+in \eqref{translate} now have fixed directions. In the
+coordinate $v_\infty=t\ee^w$ the sector expansions have
+leading factors
+\[
+ \ee^{-v_\infty/2}v_\infty^{-(k+1)/2},\qquad
+ \ee^{v_\infty/2}v_\infty^{(k-1)/2}
+\]
+times $1+O(1/v_\infty)$. The operator
+$t\partial_t-\partial_w$ differentiates at fixed $v_\infty$,
+so it kills both leading factors, and the relative errors
+stay $O(1/v_\infty)$ by analytic dependence in the sector
+construction. In $A(f^\infty)-1$ this derivative replaces
+the dot. Again the two terms with the same scalar factor
+drop out because both column directions are fixed.
+The cross products are $O(1/v_\infty)$, even including
+the derivatives of the column sizes. Thus
+\begin{equation}\label{one}
+                        \langle A(f^\infty)\rangle=1 .
+\end{equation}
+
+\paragraph{Changing the normalisation.}
+Subtract \eqref{zero} from \eqref{one}. The change of scales
+from $f^0$ to $f^\infty$ is diagonal with entry ratio
+$1/\mathcal R$. Consequently
+\[
+           1=-(t\partial_t\log\mathcal R)
+                    \left\langle f_+f_-/W\right\rangle.
+\]
+To evaluate the last mean, differentiate $f_+$ in $\kappa$.
+The derivative in $w$ of
+$(\partial_\kappa f_+)' f_--(\partial_\kappa f_+)f_-'$
+is $E_\kappa f_+ f_-$. Its change over one period is $\pi\ii W$
+by differentiating the multiplier. Thus
+$E_\kappa\langle f_+ f_-/W\rangle=1/2$. Since
+$\partial_L=-t\partial_t$, this proves \eqref{action}.
+\end{proof}
+
+\paragraph{Earlier forms of this identity.}
+In substance \eqref{action} is known for the confluent Heun equation. Bonelli, Iossa, Panea
+Lichtig and Tanzini used Liouville theory to express the ordinary eigenvalue and the
+connection coefficients through derivatives of a single function of $\kappa$ and the length
+\cite[eqs.~(4.2.3) and (4.2.19)]{BIPT2023}. Eliminating that function gives \eqref{action}.
+Lisovyy and Naidiuk call such a relation conjectural. They prove expansions between two regular
+points that confirm it to several orders, and they leave infinity open
+\cite[Sections 4 and 5]{LN2022}. Baerman, Bonori, Ravazzini and Teschner prove a form of it
+through a nonlinear integral equation \cite[Proposition 7]{BBRT2026}. Their hypotheses put
+$\kappa$ in the strip $|\Rs\kappa|<1$, and they expect that continuation removes this
+restriction. The proof above uses neither tool and covers every frequency $r$.
+
+\section{Three differences in the period trace}\label{tri}
+
+The formula for the first correction requires only the diagonal
+coefficient below. The two adjacent coefficients explain why
+the \emph{whole} trace agrees when one changes the pairing.
+
+\begin{proposition}{The same period trace for all pairings}{perm}
+The period trace $\Delta(E,t)$ is identical for all three
+pairings, for all $E,t$. For $\kappa\notin\mathbb Z$,
+\begin{equation}\label{E1}
+          E(\kappa,t)=\kappa^2/4+t\,\frac{\tau}{\kappa^2-1}+O_\kappa(t^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $a=\kappa/2$ and the lattice $l\in a+\mathbb Z$.
+Let $F_l$ solve $D_0 F_l=l^2 F_l$ with leading term $X^l$
+at infinity in the right half-plane. Its convergent Frobenius
+series has multiplier $\exp(2\pi\ii a)$, since $2l$ is never
+integral. Multiplication by $X$ is tridiagonal,
+\begin{align}
+ XF_l&=F_{l+1}+b_l F_l+c_l F_{l-1},\label{jac}\\
+ b_l&=\frac{uv}{1-4l^2},\qquad
+ c_l=\frac{((2l-1)^2-u^2)((2l-1)^2-v^2)}
+               {16l(l-1)(2l-1)^2}.\notag
+\end{align}
+Indeed $4XU+2(X^2-1)U'=uv$ with prime in $X$, so direct
+commutation gives
+\[
+ [D_0,[D_0,X]]-2[D_0,X]=X(4D_0-1)+uv .
+\]
+Thus $(D_0-(l+1)^2)(D_0-(l-1)^2)XF_l=uvF_l$.
+The two homogeneous spectral parameters are distinct, and for
+each the required multiplier selects a single solution.
+The leading term gives the upper coefficient. To check the
+lower, write $F_l=X^l(1+p_l/X+q_l/X^2+\cdots)$. Then
+\[
+ p_l=\frac{uv}{2(1-2l)},\qquad
+ q_l=\frac{l(l-1)+uvp_l/2+(u^2+v^2-1)/4}{4(1-l)}
+\]
+by substitution, and $c_l=q_l-q_{l+1}-b_lp_l$ gives
+\eqref{jac}.
+
+Now make the periodic change of unknown
+\[
+ \ee^{-tX}D_t\ee^{tX}=D_0+t([D_0,X]-kX)-t^2.
+\]
+In \eqref{jac} the linear perturbation has diagonal
+$\tau/(4l^2-1)$. Across the edge from $l-1$ to $l$ the
+product of the entries in the two directions is
+\begin{equation}\label{three}
+ -\frac{\displaystyle\prod_{d\in(u,v,k)} ((2l-1)^2-d^2)}
+           {16l(l-1)(2l-1)^2}.
+\end{equation}
+This is the same for every pairing, as is the diagonal.
+For generic $a$ all edge entries are nonzero, so the recurrences
+are conjugate by diagonal rescaling, starting with scale one at
+$a$ and proceeding in both directions.
+
+Only finite sums are needed. Solve the eigenvalue problem
+formally in $t$, starting at $F_a$ and imposing coefficient one
+on $F_a$. At each order projection on $F_a$ determines the next
+eigenvalue coefficient, and division by $l^2-a^2$ on the other
+indices determines the next vector, supported within that many
+steps of $a$. This gives \eqref{E1} and the same eigenvalue
+series in every pairing. To see that this is the actual Taylor
+series, truncate at any order $N$ and restore $\ee^{tX}$.
+On a fixed vertical period the residual is $O(t^{N+1})$ and
+the multiplier condition holds exactly. Variation of constants
+gives a nonvanishing Cauchy vector whose multiplier error for
+the true transfer is $O(t^{N+1})$. Taking the determinant of
+the transfer minus the multiplier shows that \eqref{discr}
+holds to that order. Its $E$ derivative at zero is nonzero,
+so the Taylor series is the unique implicit one.
+
+The common analytic eigenvalue near a generic $a$ takes values
+in an open set in $E$ for small $t$, since its derivative in
+$a$ starts at $2a$. Equivalently apply the local analytic
+inverse in $(a,t)$ to $(E,t)$. The traces agree on an open
+set and hence everywhere by entire dependence on both variables.
+The linear coefficient extends to every nonintegral $\kappa$
+by the same implicit equation.
+\end{proof}
+
+\paragraph{The expansion in the literature.}
+The linear term in \eqref{E1} agrees with the expansion of Lisovyy and Naidiuk for general
+exponents \cite[eq.~(B.5)]{LN2021}. In the gauge theory attached to the equation, $u,v,k$ are
+proportional to the masses of three flavours. The formula in \cite[eq.~(C.2.4)]{BIPT2023} is
+symmetric in these masses up to a factor that does not depend on $\kappa$.
+
+\paragraph{The ordinary label also agrees.}
+For corresponding analytic spectral branches of \cite{Complete}
+the ordinary parameter $E$ itself is independent of the pairing.
+Here the strip assertion is for permitted pairings as in
+\cref{data}. The trace calculation applies to all three
+formal splits without a residue restriction.
+Indeed for large $L$ the records match by the common phases,
+parities and eventual simplicity in \cite{Phase}. They have
+the same $\Is E$ by the common positive list. Their $E$'s are
+within $O(\rho L^N)$ of the same $\kappa^2/4$ with
+$\kappa=r+\ii p$ from the approximate phase rule. At fixed
+imaginary part the condition imposed on the common trace is
+zero imaginary part for integral $r$, zero real part otherwise.
+The relevant real derivative of $\Delta$ in $\Rs E$ has
+modulus bounded below by a constant times $p$ or a positive
+constant respectively in this neighbourhood. This follows
+from $2\cos(2\pi\sqrt E)$ at $t=0$, since $p\asymp1/L$.
+Hence the real parts agree too. Continue by real analyticity
+as in \cite[Section 6]{Complete}.
+
+\section{Integrating from the logarithmic end}\label{exp}
+
+Let $r$ be fixed and $\kappa=r+\ii p$ with $p\asymp1/L>0$.
+In the following estimates a factor $L^N$ may change from line
+to line. It absorbs only polynomial losses in $1/p$.
+Integrating \eqref{action} at fixed $\kappa$, with the initial
+ratio from \cref{data}, gives the exact identity
+\begin{equation}\label{integral}
+ \mathcal R(\kappa,t)=\ee^{\kappa L} Q(\kappa)
+ \exp\left(-2\int_0^t\partial_\kappa
+      (E(\kappa,s)-\kappa^2/4)\frac{\dd s}{s}\right).
+\end{equation}
+The integration variable is $s$ in place of $t=\rho/4$.
+The simple branch exists all along this short interval.
+More precisely take complex $\kappa'$ in a disk of radius
+$p/4$ about $\kappa$. The $E$ derivative at $(\kappa'^2/4,0)$
+of the trace has modulus at least $c_r p$. Its second derivative
+and its $t$ derivative are bounded there in a fixed neighbourhood.
+On an $E$ circle of sufficiently small radius $c'_r p$ the
+linear term dominates the remainder when $|t|\le c''_r p^2$.
+This gives a unique simple analytic root throughout these
+disks. Cauchy estimates on smaller disks therefore give
+\[
+ E=\kappa^2/4+\frac{\rho\tau}{4(\kappa^2-1)}
+           +O(\rho^2 L^N)
+\]
+also after one $\kappa$ derivative of the expansion. This justifies
+\eqref{integral} and gives
+\begin{equation}\label{first}
+ \log\left(\frac{\mathcal R}{\ee^{\kappa L}Q(\kappa)}\right)
+       =\rho\tau\frac{\kappa}{(\kappa^2-1)^2}+O(\rho^2 L^N),
+\end{equation}
+using the small branch of the logarithm.
+
+\begin{theorem}{The first exponentially small term}{expcorr}
+For a fixed record $(r,j)$ put
+\[
+ p L+\phi_r(p)=\pi(j-\delta_r/2),\qquad
+ y=2rp,\qquad \kappa=r+\ii p
+\]
+as in \cite{Phase}. Then its actual level satisfies
+\begin{align}
+ \sigma_{r,j}-y
+ &=\rho\tau\left[
+ \Is\frac1{\kappa^2-1}
+ -\frac{2r}{L+\phi'_r(p)}\Is\frac{\kappa}{(\kappa^2-1)^2}
+                       \right]+O(\rho^2 L^N).\label{shift}
+\end{align}
+The bracket is strictly negative for all sufficiently large $L$.
+\end{theorem}
+\begin{proof}
+Write $p_*$ for the exact root near $p$ constructed in
+\cite[Section 5]{Phase}. The phase of $\mathcal R$ is zero modulo
+$\pi$ there. Since $p_*-p=O(\rho L^N)$, subtract the approximate
+phase equation, using \eqref{first}. Both equations use the
+same multiple of $\pi$ by the small error. Taylor expansion gives
+\[
+ (L+\phi'_r(p))(p_*-p)=
+ -\rho\tau\Is\frac{\kappa}{(\kappa^2-1)^2}+O(\rho^2 L^N).
+\]
+All derivatives of the rational terms used here have at most
+polynomial losses. Substitute into $\sigma=4\Is E$ to get
+\eqref{shift}. For $r\ne1$ the bracket is
+$-2rp/(r^2-1)^2+O(p^2)$. For $r=1$ it is
+$-1/(2p)+O(p)$, since
+$\kappa/(\kappa^2-1)^2=-\half\partial_\kappa(1/(\kappa^2-1))$
+has a double pole with real coefficient and no simple pole.
+\end{proof}
+
+In the integral case reflection preserves all $\delta_r$ and
+all $\phi_r$ by the parity and reflection rules of \cite{Phase}.
+It changes the sign of $\tau$. If $\ell\ne b$ then $\tau\ne0$,
+so \eqref{shift} proves the stated strict comparison at every
+fixed index. The algebraically separated ordering of the
+records is the same in both patterns.
+
+\section{Reconstruction from the lowest level}
+
+We prove \cref{thm:inverse}. Take one fixed positive index
+in each of two patterns. In particular both indices may be
+one. Each level has one eventual record by \cite{Phase}. Put
+$\beta=2\pi r(j-\delta_r/2)$ and
+$h_r(y)=2r\phi_r(y/(2r))$. Its phase root solves
+$Ly+h_r(y)=\beta$. This is an analytic germ $y=y(1/L)$
+at zero by the implicit function theorem, with derivative
+$\beta>0$. If the two germs differ, the first unequal Taylor
+coefficient gives strict eventual order by \eqref{shift}.
+
+Suppose the germs agree. Then so do $\beta$ and the germs of
+$h_r$, since the common $y$ is locally invertible. The functions
+$h_r$ are real analytic on the positive ray. By the digamma
+estimate in \cite[Section 5]{Phase},
+\[
+                 h_r'(y)=\log y+\log(4/r)+o(1)
+                     \qquad (y\to\infty).
+\]
+Thus $r$ itself agrees and so do the phases $\phi_r$.
+
+To read the three differences from one such phase, write
+$D_1,D_2,D_3$ for the entries of \eqref{dist}.
+The digamma recurrence used in \cite{Phase} gives
+\begin{equation}\label{poles}
+ \phi'_r(p)=2\Rs(\psi(r+\ii p)+\psi(1+r+\ii p))
+   -\half\sum_{\xi\in\mathcal X}\Rs\psi(\xi+\ii p/2)
+\end{equation}
+where $\psi=\Gamma'/\Gamma$ and the multiset is
+\[
+ \mathcal X=\left\{\frac{1+|D_i\pm r|}{2}:
+                                  1\le i\le3\right\}.
+\]
+Indeed the real argument parts are integers or half-odd, so
+reflection $x\mapsto1-x$ leaves the real part unchanged for
+$p>0$. For the last sum use the meromorphic continuation
+\[
+ \Rs\psi(\xi+\ii p/2)\ \longmapsto\
+       \half(\psi(\xi+\ii p/2)+\psi(\xi-\ii p/2)).
+\]
+The nearest positive imaginary pole of the sum is at
+$2\ii\min\mathcal X$, with residue a fixed nonzero multiple
+of the multiplicity. Subtract those full meromorphic summands and
+iterate. Hence the two multisets agree. From the largest
+entry recover the largest $D$ by $D=2\max\mathcal X-1-r$.
+Remove its two contributions and repeat, including repetitions.
+
+Formula \eqref{dist} now fixes $h$ and the unordered pair
+$\{\ell,b\}$. If the orientations differ, $\tau$ is nonzero
+and changes sign. The two approximate roots are the same by
+assumption. Equation \eqref{shift} therefore gives strict eventual
+order even in this remaining case. Within the same pattern
+distinct indices eventually differ by simplicity in \cite{Phase}.
+This proves the theorem.
+
+\section{Two numerical illustrations}
+
+\paragraph{A reflection.}
+For $(B,B,B,B+2)$ and $(B-2,B,B,B)$ all three $D_i$ are two.
+The signed products are $8$ and $-8$, respectively. The
+leading record in each is $r=1,j=1$ with $\beta=2\pi$.
+Thus their common phase root is
+$y\sim 2\pi/L$ and the gap of the second pattern minus that
+of the first is
+\[
+                    (8/\pi+o(1))\,L\ee^{-L}.
+\]
+Already at $L=12$ the common root is about $0.52476666$
+and \eqref{shift} gives corrections of about $\mp0.00009221$.
+Solving the ordinary equation numerically gives $0.52467444$
+and $0.52485886$. The script \texttt{shoot.py} initialises
+the ordinary solve with the corrected expansion and checks the
+period trace and a ratio of Wronskians. The calculation is a
+floating check.
+
+\paragraph{A crossing.}
+For $(B-\half,B,B,B+1)$ the three $D_i$ are $\half,\tfrac32,\tfrac32$
+and $\tau=9/8$. The first two angular frequencies exchange
+the gap. The companion proof \cite{Cross} encloses the length
+of that crossing by solving the full equation. It is interesting
+to compare what the length derivative alone predicts. Write
+$E=\kappa^2/4+\sum_{j\ge1}E_j(\kappa)t^j$. With only the terms
+through degree $d$ use
+\[
+ pL+\phi_r(p)-2\Is\sum_{j=1}^d E_j'(\kappa)t^j/j
+          =\pi(1-\delta_r/2),\qquad
+ \sigma=2rp+4\Is\sum_{j=1}^d E_j(\kappa)t^j .
+\]
+These are \eqref{integral} and the level equation with the
+same truncation. Solve the two phase equations simultaneously,
+one at each frequency, requiring equality of the two levels.
+The finite recurrence of \cref{tri} gives the coefficients
+without integrating any ordinary solutions.
+\[
+ \begin{array}{cl}
+ \toprule
+ d&\text{Predicted length from \texttt{series.py}}\\ \midrule
+ 0 & 11.353046021657053267\\
+ 1 & 11.352535398753510985\\
+ 2 & 11.352535398773594188\\
+ 3 & 11.352535398773672699\\
+ \midrule
+ \text{Full equation} & 11.352535398773672699\quad
+                             \text{(rounded)}\\ \bottomrule
+ \end{array}
+\]
+For $d=1$ solving the truncated equations implicitly keeps some
+higher-order effects. Using only the explicit shift
+\eqref{shift} instead gives $11.3525353977$.
+The agreement in the table illustrates the calculation.
+The enclosure of the last row uses \texttt{crossing.py}
+independently of these truncations.
+
+\begin{figure}[t]
+\centering
+\input{plot.tex}
+\caption{The two branches of the gap for $(B-\half,B,B,B+1)$.
+Multiplication by $L$ makes their order easier to see.
+The curves use the explicit correction \eqref{shift}. The dot
+marks the independently certified crossing of the full equation.
+The lower curve to the left has frequency $3/2$, the lower one
+to the right has frequency $1/2$. The local exchange at the
+dot is rigorous. The extended curves are asymptotic predictions.}
+\end{figure}
+
+\section{How the results were found, and the use of AI}\label{history}
+This paper grew out of \cite{Phase}. For integral $J$ the phase there is the same for a pattern
+and its reflection, and the question was what separates them. OpenAI's Codex found the proofs
+and first wrote them. The first version treated just the lowest level. The statement for any two
+fixed indices was added later.
+
+\paragraph{Use of AI.}
+Three further Codex sessions reviewed parts of the paper. A session of Anthropic's Claude then
+went through it line by line and derived its steps again. It also solved the ordinary equation
+numerically with a program of its own. In four cases with $r=\half,1,\tfrac32,2$ the two sides of
+\eqref{action} agree to ten digits, and the period traces of two pairings agree to seventeen decimals.
+These tests are not part of the proofs. The same session searched the literature and added the
+outside references, with the sentences that go with them. The earlier forms of
+\cref{thm:connection} came to light in that search, after the proof had been written. The
+session also set the paper in its present form. The paper has not yet been read by an
+independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BBRT2026}
+J.~Baerman, G.~Bonori, G.~Ravazzini and J.~Teschner, Solving Heun's equation through a
+non-linear integral equation, arXiv:2612.11899v2 (2026).
+
+\bibitem{BIPT2023}
+G.~Bonelli, C.~Iossa, D.~Panea Lichtig and A.~Tanzini, Irregular Liouville correlators and
+connection formulae for Heun functions, \emph{Commun. Math. Phys.} 397 (2023) 635--727;
+doi:\href{https://doi.org/10.1007/s00220-022-04497-5}{10.1007/s00220-022-04497-5}; numbering as in
+arXiv:2201.04491v3.
+
+\bibitem{Cross}
+J.~Z. Fitch, A crossing at the bottom of the strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Complete}
+J.~Z. Fitch, Completeness of separation, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Phase}
+J.~Z. Fitch, One equation for the five-spin strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Kac1966}
+M.~Kac, Can one hear the shape of a drum?, \emph{Amer. Math. Monthly} 73 (1966), no.~4, part~II,
+1--23; doi:\href{https://doi.org/10.2307/2313748}{10.2307/2313748}.
+
+\bibitem{LN2021}
+O.~Lisovyy and A.~Naidiuk, Accessory parameters in confluent Heun equations and classical
+irregular conformal blocks, \emph{Lett. Math. Phys.} 111 (2021) 137;
+doi:\href{https://doi.org/10.1007/s11005-021-01400-6}{10.1007/s11005-021-01400-6}; numbering as in
+arXiv:2101.05715v1.
+
+\bibitem{LN2022}
+O.~Lisovyy and A.~Naidiuk, Perturbative connection formulas for Heun equations, \emph{J. Phys.~A}
+55 (2022) 434005; doi:\href{https://doi.org/10.1088/1751-8121/ac9ba7}{10.1088/1751-8121/ac9ba7}; numbering as in
+arXiv:2208.01604v2.
+
+\end{thebibliography}
+
+\end{document}

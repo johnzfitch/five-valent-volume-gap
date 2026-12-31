@@ -1,6 +1,6 @@
-# A conjecture on the next term
+# The next term: a conjecture that is now proved
 
-A note of 30 December 2026. **Nothing here is proved, except the special cases that are named as proved.** A session of Anthropic's Claude found the formula by fitting it to numbers, and then tested it on others.
+A note of 30 December 2026, changed on 31 December. A session of Anthropic's Claude found the formula by fitting it to numbers, and then tested it on others. **It is now proved.** It follows from Theorem 1.1 of [*One Equation for the Five-Spin Strip*](phase/phase.pdf), where it is equation (1.3). OpenAI's Codex found that proof before it had seen this note. The rest of the note says how the formula was found and tested.
 
 The notation is that of *Which End Is Free?* and *Three Harmonic Numbers*. Keep the differences of the four outer spins fixed, take the limit in spin first, and let σ₁ ≤ σ₂ ≤ … be the positive levels of the operator on the half-strip. Put L = log(1/c²) and let c tend to zero. By Theorem 1.1 of *Which End Is Free?* every level belongs to an angular frequency r, which is ½, 3/2, … for half-odd J and 1, 2, … for integral J, and Lσ tends to a number a that is a multiple of π/2.
 
@@ -10,7 +10,7 @@ The notation is that of *Which End Is Free?* and *Three Harmonic Numbers*. Keep 
 
 For each of the three splits of the outer spins into two pairs, let D₁, D₂, D₃ be the absolute differences of the pair sums. Let ψ be the digamma function. At its poles 0, −1, −2, … take the finite part, which is ψ(1 − x).
 
-**Conjecture.** For every fixed pattern and every level with frequency r,
+**Formula.** For every fixed pattern and every level with frequency r,
 
 $$
 \frac{a}{\sigma}=L-C_r+o(1),\qquad
@@ -19,13 +19,13 @@ $$
 
 So the correction depends on the frequency and on the three differences, and not on the number of the overtone.
 
-**The proved case.** For r = ½ the duplication formula turns this into 5 log 2 − 4 + γ + H_d₁ + H_d₂ + H_d₃ with dᵢ = Dᵢ − ½. That is Theorem 7.1 of *Three Harmonic Numbers*, which covers the first level for half-odd J.
+**The case that was proved first.** For r = ½ the duplication formula turns this into 5 log 2 − 4 + γ + H_d₁ + H_d₂ + H_d₃ with dᵢ = Dᵢ − ½. That is Theorem 7.1 of *Three Harmonic Numbers*, which covers the first level for half-odd J.
 
 ## The first level for integral J
 
-The table has the conjectured limit of a/σ₁ − L. The numbers from matrices were known first, and the formula was fitted to them.
+The table has the limit of a/σ₁ − L by the formula. The numbers from matrices were known first, and the formula was fitted to them.
 
-| Outer spins | D₁, D₂, D₃ | a | r | Conjectured limit | Value | Matrices, J = 6, L = 7 |
+| Outer spins | D₁, D₂, D₃ | a | r | Limit | Value | Matrices, J = 6, L = 7 |
 |---|---|---|---|---|---:|---:|
 | B, B, B, B | 0, 0, 0 | π | 1 | 2 − γ | 1.4228 | 1.44 |
 | B − ½, B, B, B + ½ | 0, 1, 1 | π | 1 | 4 log 2 − γ | 2.1954 | 2.19 |
@@ -36,9 +36,9 @@ The table has the conjectured limit of a/σ₁ − L. The numbers from matrices 
 | B, B, B, B + 1 | 1, 1, 1 | 2π | 2 | 7/2 − γ | 2.9228 | 2.92 |
 | B − ½, B, B, B + 3/2 | 1, 2, 2 | 2π | 2 | 11/6 + 4 log 2 − γ | 4.0287 | 4.02 |
 
-In the last three rows r = 1 has the same a = 2π. The conjecture makes the level with r = 2 the lower one.
+In the last three rows r = 1 has the same a = 2π. The formula makes the level with r = 2 the lower one.
 
-## What it would say
+## What it says
 
 - **The poles are the free ends.** Let J be integral. *Which End Is Free?* counts a split at the frequency r when r is one of D + 1, D + 3, …. These are exactly the r at which ψ((1 − r + D)/2) has a pole. So one function seems to hold both the leading term and the next one. This looks like the behaviour of a product of gamma functions near a threshold. For half-odd J it is different: there the signs of the three shifts decide which end is free, and C_r does not depend on them.
 - **Each split contributes by itself.** The three terms have the same form, as the three harmonic numbers do.
@@ -58,9 +58,6 @@ In the last three rows r = 1 has the same a = 2π. The conjecture makes the leve
 - Half-odd J and r = 3/2 or 5/2: all five levels agree to within 0.006.
 - Half-odd J and r = ½: the four levels with a = π/2 agree to within 0.054. The other six move towards the formula but are still 0.1 to 0.6 away, so they do not test it. One of these six is a proved case, which shows how slowly it can go.
 
-## What is missing
+## The proof
 
-- A proof of the two mass formulas for all r and all differences.
-- The waves that are not free at an end. For half-odd J the solution of the adjoint equation replaces them, as in *Three Harmonic Numbers*. For integral J the image of the operator misses infinitely many directions, so one has to say which solution to take.
-- The step from the masses to the levels when other levels with the same or a smaller a are present.
-- A reason why the three splits enter in the same way for every r.
+*One Equation for the Five-Spin Strip* does not use the two masses. It solves the equation on the whole strip, and the connection formula has one gamma function for each of the three splits and for each of the two signs of r. Its digamma derivative at zero is C_r. This answers the questions that an earlier version of this note left open: why the three splits enter in the same way, how the poles come in, and what happens to waves that are not free at an end. The two mass formulas above are not proved separately.

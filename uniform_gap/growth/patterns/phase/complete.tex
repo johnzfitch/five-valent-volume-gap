@@ -1,0 +1,836 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Completeness of Separation},pdfauthor={John Zachary Fitch},
+  pdfsubject={At every positive scale the whole positive spectrum of the five-spin half-strip comes from one complex ordinary differential equation and a linear test on four real numbers},
+  pdfkeywords={loop quantum gravity, volume operator, separation of variables, completeness, analytic perturbation theory,
+  MSC 2020 81Q10, 35P10, 47A55, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\wt}{}\renewcommand{\wt}{\widetilde}
+
+\begin{document}
+
+\begin{center}
+\estitle{Completeness of Separation}\\[4pt]
+\essubtitle{The five-spin strip at every positive scale}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} For each fixed pattern of outer-spin differences we reduce the entire
+positive spectrum at every $c>0$ to one complex ordinary differential
+equation and linear equations on four real numbers. The main issue
+is completeness. We follow an arbitrary analytic spectral branch
+as the strip lengthens. A displacement identity measures the velocity
+of the branch. The mass near either end is small enough that every
+branch must enter a range where separation is already known. This
+also labels the analytic branches through crossings by their
+frequencies and indices at the logarithmic end.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35P10, 47A55, 83C45.
+\end{quote}
+
+\section{Statement and strategy}\label{main}
+
+We use the strip of \cite{Patterns}, with the normalisation and
+ordinary equation of \cite{Phase}. Write $\rho=c^2=\ee^{-L}$,
+$w=s+\ii t$, $s>0$, $0<t<\pi$, $k=\lambda/2$ and
+\begin{align}
+ P(z)&=2k\rho z+\rho^2 z^2/2
+      -(1-4m^2)/(z-1)-(4n^2-1)/(z+1),\notag\\
+ D&=\partial_w^2-P(\cosh w)/8,\qquad V=\half\Is P(\cosh w),\notag\\
+ H&=2\partial_s\partial_t+V,\qquad
+             HF=\sigma G,\quad H^*G=\sigma F.\label{pair}
+\end{align}
+All parameters $m,n,k$ come from fixed outer differences as in
+\cite[Section 1]{Phase}. Use real $L^2(ds\,dt)$ and the source closure
+from smooth functions of bounded support avoiding the corners
+and vanishing at $s=0,t=0$ and also $t=\pi$ for integral $J$.
+Set $\epsilon=(-1)^{2J}$. A positive singular value $\sigma_i$
+corresponds to a positive level of $8T$ by
+\[
+ \lim_{B\to\infty}\frac{q_i}{J\sqrt B}=
+     \frac{2\sqrt2}{c}\sigma_i,\qquad
+       (J+1/2)/\sqrt{2B+1}\longrightarrow c>0 .
+\]
+
+\begin{theorem}{The whole positive spectrum}{complete}
+For every real $L$ the following prescription gives the whole
+positive list with multiplicities. Take any $E$ with $\Is E>0$.
+Solve $Df=Ef$ for a basis column $f$ and perform the real
+linear test on Hermitian $2$ by $2$ matrices in
+\cite[Proposition 2.2]{Phase}. Enter $4\Is E$ with multiplicity
+the nullity of that test. For each positive level the resulting
+pairs span its singular space.
+
+The positive levels have global real analytic branches indexed
+by the records $(r,j)$ of \cite[Theorem 1.1]{Phase}. Their
+values at fixed $L$ can coincide. Each branch has that record's
+phase expansion as $L\to+\infty$.
+\end{theorem}
+
+For clarity the test requires the following of $K=f^*Cf$.
+Its matrix is invariant under the lower half-turn and transforms
+by $\epsilon$ under translation by $2\pi\ii$. The singular
+coefficient columns at the two corners and growing coefficient
+columns on the positive and upper negative rays at infinity
+are null for $C$. The source $F$ is the negative odd part and
+$G$ the even part of $K$. The test includes repeated multipliers.
+It does not require tracking a choice of Floquet exponent.
+
+An analytic branch could in principle escape every fixed initial
+segment of the ordered list as $L\to\infty$. We will show
+\begin{equation}\label{branch}
+                   \sup_{L\gg1} L\sigma(L)<\infty
+\end{equation}
+on each branch. \Cref{flow} reduces this to a mass estimate.
+\Crefrange{center}{right} prove the estimate, and
+\cref{finish} continues the ordinary equation itself.
+
+\paragraph{A related theorem.}
+Etingof, Frenkel and Kazhdan proved completeness of this kind for second-order operators
+with four regular singular points on the sphere. The single-valued products of solutions and
+conjugate solutions span the whole Hilbert space
+\cite[Corollary 10.8 and Theorem 12.1]{EFK2021}. There the holomorphic operator itself is
+normal. In our problem just its imaginary part comes with boundary conditions, and we have to
+prove that singular pairs satisfy $DK=EK$.
+
+\section{Displacing the middle}\label{flow}
+
+For fixed $L$ change $L$ to $L+\eta$ and replace $s$ by
+$s+\eta\chi(s)$, with $\chi$ smooth, zero near zero and one
+beyond a bounded interval. Pull functions back without amplitude
+change, so the measure acquires a factor $a=1+\eta\chi'$.
+The pulled-back expression is
+\[
+ H_\eta=a^{-1}H+
+ \left[V_{L+\eta}(s+\eta\chi,t)-a^{-1}V_L(s,t)\right].
+\]
+The bracket is bounded and analytic in $\eta$ in the supremum
+norm for small $\eta$. At zero the singular terms cancel. At
+infinity the growing terms depend only on $s-L$, and all other
+terms decay. The diffeomorphism preserves the cores, so the
+closed domain is constant with equivalent graph norms.
+
+We recall the analytic reduction, see also
+\cite[Chapter VII]{Kato1995}. On this fixed graph Hilbert
+space the forms
+\[
+ m_\eta(F,F)=\int a F^2,\qquad
+ b_\eta(F,F)=\int a (H_\eta F)^2 +m_\eta(F,F)
+\]
+are analytic, the latter uniformly coercive locally, and the
+former compact by \cite[Theorem 1.1]{Patterns}. Conjugating the
+first by the inverse square root of the second in the base graph
+metric gives a compact analytic symmetric family (use the power
+series near the identity). Its positive eigenvalues are
+$(1+\sigma^2)^{-1}$ including source zeros. A contour projection
+around a nonzero cluster and analytic orthonormalisation reduce
+to a finite symmetric matrix. For a one-parameter analytic
+symmetric matrix, subtract its scalar Taylor terms and divide by
+the first remaining power. The new constant term splits the
+cluster into smaller ones unless the entire matrix was scalar.
+Induction gives analytic branches and frames. Transforming back
+gives analytic $F$ in graph norm and $G=H_\eta F/\sigma$ in
+$L^2$ on positive branches. The source nullity is constant by
+\cite[Theorem 1.1]{Ends}.
+
+Differentiating the Rayleigh quotient, the terms involving
+variation of $F$ cancel by \eqref{pair}. With
+$N(s)=\norm{F(s)}_t^2+\norm{G(s)}_t^2$ this gives
+\begin{equation}\label{speed}
+ \sigma'\int N\dd s=
+ -\sigma\int\chi' N\dd s+
+ 2\int FG(\partial_L V+\chi\partial_s V+\chi' V)\dd s\dd t.
+\end{equation}
+Indeed $H'_0 F=-\chi'\sigma G+
+(\partial_L V+\chi\partial_s V+\chi' V)F$, and the two global
+squared norms are equal. The formula holds for each analytic
+eigenpair. One may calculate the slopes using a
+fresh analytic frame for each displacement, since the resulting
+multiset of eigenvalue germs is intrinsic. We use only bounds
+valid for all pairs in the cluster.
+
+On compact $L$ intervals a fixed choice gives
+$|\sigma'|\le C(1+\sigma)$, so continuation cannot escape to
+infinity in finite time. Local separation from zero and local
+finiteness follow from the compact reduction and constant
+nullity. Thus analytic eigenvalue germs continue along the
+whole real line, through coincidences by equality of analytic
+germs on the overlap. This preserves multiplicities of repeated
+germs. In a finite cluster a germ repeated on an open interval
+must occur identically in at least two local branches by the
+identity theorem. More generally the same argument applies to
+any multiplicity, since a finite union of discrete coincidence
+sets cannot cover an interval.
+
+For large $L$ choose $\chi$ increasing
+from zero to one within $|s-L/2|\le1$, with uniformly bounded
+derivative. The multiplier in parentheses is $O(\ee^{-L/2})$
+uniformly. Indeed the $L$ dependent terms to the left are
+$O(\ee^{s-L})$, while on the right the simultaneous shift
+cancels the growing terms. Hence $\sigma'\le C\ee^{-L/2}$.
+Every branch is bounded above as $L\to\infty$, and
+$\sigma\ge\beta_0/L$ for large $L$ by \cite{Ends}.
+
+\begin{proposition}{Where the mass lies}{mass}
+Fix $\beta_0,M>0$. For large $L$ and any nonzero pair with
+$\beta_0/L\le\sigma\le M$, there is a normalisation with a number
+$N_*\asymp1$ such that
+\[
+ N(s)=N_*+O(\ee^{-L/2})\quad(|s-L/2|\le1),\qquad
+ \int_0^\infty N(s)\dd s=L N_*+O((1+\log L)^2).
+\]
+The constants are uniform in this range.
+\end{proposition}
+
+Using the proposition in \eqref{speed} gives
+\[
+ \frac{d}{dL}\log(L\sigma)
+   =O((1+\log L)^2/L^2)+O(L\ee^{-L/2}).
+\]
+This is integrable. In particular $L\sigma$ has a finite strictly
+positive limit and \eqref{branch} follows.
+
+\section{The central interval and the corners}\label{center}
+
+Throughout the mass proof let
+\[
+ b=10\log(C_M/\sigma),\quad S=b,\quad T=L-b,\qquad x=s-L.
+\]
+Choose $C_M$ sufficiently large that $b$ exceeds any fixed
+lower threshold used for the left profiles. Then $b=O(1+\log L)$,
+$\ee^{-b}=(\sigma/C_M)^{10}$, and $\sigma b$ tends to zero
+with $\sigma$. All implicit constants may depend on the fixed
+differences, $\beta_0,M,C_M$. Write $V=V_0+W$ with $V_0$ the
+two rational terms independent of $L$.
+Let $e_r,g_r$ be $\sqrt{2/\pi}$ times the sine and cosine of
+$rt$ on $(0,\pi)$ at the positive angular frequencies of
+\cite{Phase}. Use coefficients $f_r(s),z_r(s)$ for $F,G$
+in these systems. For integral $J$ include also the constant
+$g_0=1/\sqrt\pi$ in the expansion of $G$. Denote by
+$\wt G$ the part with $r>0$.
+
+\paragraph{Graph facts.}
+We use \cite[Lemma 2.1 and Section 4]{Ends}. For $H_0=H-W$ there
+are finitely many homogeneous source profiles $P_r$, locally in
+the graph, indexed by the left list $\mathcal A$ in
+\cite[Section 5]{Phase}. They have bounded $H^1_t$ slices and are
+$e_r+O(\ee^{-s})$ in that norm at infinity. For a linear
+combination $P_*=\sum a_r P_r$ chosen by matching the left data,
+\begin{equation}\label{profile}
+ \sup_{0<s\le d}\norm{F(s)-P_*(s)}_{H^1_t}
+     \lesssim\sqrt{1+d}\norm{H_0 F}_{s\le d},\qquad d\ge1 .
+\end{equation}
+To extend from the core integrate on a fixed unit band far
+enough to have $\norm{P_*(s)}_t\ge |a|/2$. This bounds the
+coefficients by a local graph norm by \eqref{profile}.
+Applying the bound to differences of approximants gives the
+extension and continuous $H^1_t$ slices on interior bands.
+It also justifies multiplication by smooth cutoffs in $s$ with
+compactly supported derivative, the commutator being $2\chi'F_t$.
+
+\paragraph{Propagation.}
+In the interior project the source equation and test the adjoint
+equation against smooth multiples of $e_r$ to get
+\begin{equation}\label{evolution}
+ 2r f_r'=\sigma z_r-\br{VF,g_r}_t,\qquad
+ -2r z_r'=\sigma f_r-\br{VG,e_r}_t .
+\end{equation}
+Indeed $F_t$ has cosine coefficients $rf_r$, and has zero mean
+in the integral case. There $\sigma z_0=\br{VF,g_0}_t$.
+These equations give continuous $L^2_t$ slices for $G$ on
+interior bands by Parseval and the mean formula. With
+$E_0(s)=\norm{F(s)}_t^2+\norm{\wt G(s)}_t^2$ and
+$v(s)=\norm V_{\infty,t}$, skew symmetry gives
+\[
+ 0\le N-E_0\le(v/\sigma)^2 E_0,\qquad
+ |E_0'|\lesssim(v+v^2/\sigma)E_0 .
+\]
+A zero slice would propagate throughout the interior. Normalise
+by $E_0(T)=1$. On $[S,T]$ we have
+$v\lesssim \ee^{-s}+\ee^{s-L}$. Thus $E_0\asymp1$ there,
+and with $N_*=E_0(L/2)$,
+\begin{equation}\label{centerN}
+ |N(s)-N_*|\lesssim
+ \ee^{-s}+\ee^{s-L}+\sigma^{-2}(\ee^{-2s}+\ee^{2s-2L}).
+\end{equation}
+This gives both the desired central slice estimate and the
+integral $(T-S)N_*+O(1)$ over the central interval.
+
+\paragraph{The left mass.}
+First suppose $\sigma$ is sufficiently small. Write $X,Y$ for
+the $L^2$ norms of $F,G$ on $s\le b$, $d_0$ for the left side
+of \eqref{profile} at $d=b$, and $\eta=\norm W_{\infty,s\le b}
+\lesssim\ee^{b-L}\le\sigma$ for large $L$. By \eqref{profile}
+and the slice at $S$,
+\[
+ d_0\lesssim\sqrt b(\sigma Y+\eta X),\quad
+ |a|\lesssim1+d_0,\quad X+\norm{P_*}_{s\le b}
+          \lesssim\sqrt b(1+d_0).
+\]
+Test the adjoint equation against $F-P_*$ cut off just to the
+right of $S$, and pass to the step using slice continuity.
+This gives
+\[
+ \sigma Y^2=\sigma\br{F-P_*,F}_{s\le S}
+   +\br{WP_*,G}_{s\le S}+2\br{(F-P_*)_t(S),G(S)}_t .
+\]
+In particular
+$Y^2\lesssim b(1+d_0)^2+\sqrt b(1+d_0)Y+d_0/\sigma$.
+Substitute the first bound for $d_0/\sigma$ to get
+$Y\lesssim\sqrt b(1+d_0)$. Hence
+$d_0\lesssim\sigma b(1+d_0)$, and absorption gives
+\begin{equation}\label{leftsmall}
+ X+Y\lesssim\sqrt b,\qquad
+ \norm{F(S)-\sum a_r e_r}_{H^1_t}\lesssim\sigma b+\ee^{-b}.
+\end{equation}
+
+When $\sigma$ is bounded below, $b$ stays bounded. Fix
+$B_0>\sup b+1$. Propagation gives bounded slices in $L^2_t$
+on every $[\epsilon_0,B_0+1]$ with $\epsilon_0>0$.
+If the left mass diverged along a sequence, divide each pair
+by the square root of its left mass. The rescaled pairs have
+unit left mass, bounded mass through $B_0+1$ and vanish in
+the limit uniformly in $L^2_t$ on every such interior band.
+Their $H_0 F$ are bounded in $L^2$ through $B_0+1$, so
+\eqref{profile} and the coefficient bound give bounded $H^1_t$
+slices of the rescaled $F$. Multiply by a cutoff $\chi$ equal
+to one through $B_0$ and zero beyond $B_0+1$. These sources
+are graph bounded for the fixed operator at $L=0$, since the
+potential difference is bounded there. Compactness from
+\cite[Theorem 1.1]{Patterns} forces $\chi F\to0$ strongly.
+Use a nonnegative cutoff and
+\[
+ \sigma\int\chi\norm G_t^2\dd s=
+ \sigma\int\chi\norm F_t^2\dd s-2\br{\chi' F_t,G}
+\]
+where $\norm G_t$ and $\norm F_t$ mean slice norms.
+The right side tends to zero, a contradiction.
+This proves the left mass bound also in this range.
+The same profile estimate now gives $\norm{F_t(S)}_t\lesssim1$
+in both regimes.
+
+\paragraph{Transferring one derivative.}
+At $T$ abbreviate the coefficients by $f_r,z_r$. Put
+$R=K_0(1+\sigma L)$ with a sufficiently large fixed $K_0$.
+Integrating \eqref{evolution} over $[S,T]$ gives rotation
+by $\alpha_r=\sigma(T-S)/(2r)$ with first row
+$(\cos\alpha_r,\sin\alpha_r)$. The error multiplied by $r$
+has sequence norm $O(\int_S^T v\sqrt N\dd s)=O(\ee^{-b})$,
+also for the reverse transfer. Since $r|\sin\alpha_r|\le\sigma L/2$,
+\begin{equation}\label{large}
+ \norm{(r f_r)}_2\lesssim1+\sigma L,\qquad
+ \norm{(r f_r-A_r z_r)_{r>R}}_2\lesssim\sigma(1+b),
+ \quad A_r=r\tan\alpha_r .
+\end{equation}
+Indeed for the second estimate use reverse rotation, where
+$\cos\alpha_r$ is bounded below, and \eqref{leftsmall} outside
+the finite left list. When $\sigma$ is bounded below the bound
+on $F_t(S)$ alone suffices. Here and below sequence norms are
+in $\ell^2$.
+
+\section{The waves on the right}\label{waves}
+
+At $x=s-L$ put $u=\ee^x/2$ and
+\[
+ H_R=2\partial_x\partial_t+V_R,\qquad
+ V_R=\half u\sin t\,(2k+u\cos t).
+\]
+We need solutions on $x\ge-b$ for all frequencies at the same
+$\sigma$. Put $p=\sigma/(2r)$, $\kappa=r+\ii p$,
+\[
+ g(a)=2^a\Gamma(1+a)/\Gamma((1+a+k)/2),\qquad
+ \theta_r(\sigma)=\pi/2-\arg[g(r+\ii p)g(-r+\ii p)] .
+\]
+Use a continuous lift for $\sigma>0$ and its limit at zero.
+Set
+\[
+ \varphi_r=\theta_r(\sigma)-pb,\qquad
+ s_r=\sin\varphi_r,\quad c_r=\cos\varphi_r,\qquad
+ D_r=1+b+\log(2+r).
+\]
+
+\begin{lemma}\label{synthesis}
+There are real pairs $U^r=(F^r,G^r)$ for $H_R$ satisfying
+\eqref{pair} with $H_R$ in place of $H$ and the same angular
+conditions, in the two graphs after cutoff on the left. At
+$x=-b$ their traces are
+\[
+              U^r(-b)=(s_r e_r,c_r g_r)+E^r .
+\]
+For finite real sequences $a$ and $0<\sigma\le M$,
+\begin{align}
+ \norm{\sum a_r E^r}_{H^1_t}
+     &\lesssim (1+b)\ee^{-b}\norm a_2,\label{traceerr}\\
+ \norm{\sum a_r U^r}_{x\ge-b}^2
+     &\lesssim\sum D_r |a_r|^2 .\label{Bessel}
+\end{align}
+In addition $\theta_r(0)\in(\pi/2)\mathbb Z$ and
+$2r\theta_r'(\sigma)=-\log r+O(1)$ uniformly.
+\end{lemma}
+
+\begin{proof}
+With $\zeta=x+\ii t$, $v=\ee^\zeta/4$, use the normalised
+solutions $f_a(\zeta)=\ee^{a\zeta/2}M_a(v)$ from
+\cite[the Kummer solution in Section 4]{Phase}, where
+\[
+ M_a(v)=\ee^{-v/2}\,{}_1F_1((1+a+k)/2;1+a;v).
+\]
+Form the real function
+\[
+ K^r=\Rs\left[\ee^{\ii\theta_r} f_\kappa
+                      \overline{f_{-\kappa}}\right].
+\]
+Take the negative odd and even parts, both multiplied by
+$\sqrt{2/\pi}$. This gives the equations and the two angular
+traces by the multiplier rule of \cite[Section 2]{Phase}. Indeed
+the ordinary equation now has potential $v^2/4+kv/2$
+and eigenvalue $\kappa^2/4$. The growing coefficient at $t=0$
+is null by the choice of phase since the two coefficients
+are $g(\kappa),g(-\kappa)$. The other growing coefficient is null by
+the translation identity of \cite[Lemma 2.1]{Phase}. In that
+notation $M B=\tau A_++qB$ and $M A_-=q^{-1} A_+$.
+Since $M$ has no unit multiplier, $\tau\ne0$. Thus $A_+$
+is proportional to $(M-qI)B$ and the two diagonal entries of
+$M-qI$ have real ratio. The second relation then handles $A_-$.
+A diagonal multiplication
+with this property preserves the null cone of the off-diagonal
+form defining $K^r$. Thus $K^r=O(\ee^{-x})$ at infinity with
+bounded first derivatives, locally uniformly for fixed $r$ and
+$\sigma>0$. The cutoff proof of \cite[Proposition 2.2]{Phase}
+applies. All constants in this paragraph may depend on $r$.
+
+\paragraph{Phase derivatives.}
+In the product defining $\theta_r$, factor out $(\ii p)^h$
+with
+\[
+ h=\one_{\{(1+r+k)/2\in\mathbb Z_{\le0}\}}
+  +\one_{\{(1-r+k)/2\in\mathbb Z_{\le0}\}}
+  -\one_{\{r\in\mathbb Z\}} .
+\]
+The remaining factor is nonzero real at zero. Thus the phase
+extends real analytically through zero, with $\ee^{\ii\theta_r(0)}$
+real for odd $h$ and purely imaginary for even $h$.
+The recurrence for $\Gamma$ gives, for the argument of
+$\Gamma(a+\ii y)$ with integral or half-odd $a$ and bounded $y$,
+first derivative $\log(2+|a|)+O(1)$ and bounded derivatives
+of every fixed higher order after removing a possible pole.
+Indeed recur to $1$ or $1/2$. Nonzero factors contribute
+$j/(j^2+y^2)=1/j+O_M(|j|^{-3})$ to the first derivative, with
+negative indices in the denominator. Higher derivatives are
+summable in $j$. The two numerator gamma functions of the
+product have imaginary part $p$ and the two denominator functions
+$p/2$. This gives the stated derivative and uniform bounds
+on the first two $\sigma$ derivatives of $\ee^{\ii\theta_r}$.
+
+\paragraph{A possible pole of the series.}
+Write $M_{\pm\kappa}=\sum c_j^\pm v^j$.
+The coefficients begin at one and satisfy
+\begin{equation}\label{rec}
+ j(j\pm\kappa)c_j^\pm=(k/2)c_{j-1}^\pm+c_{j-2}^\pm/4,
+ \qquad j\ge1,\qquad c_{-1}^\pm=0 .
+\end{equation}
+For $d_j^-=\sigma c_j^-$ and $a=0,1,2$ we have
+\begin{equation}\label{coeff}
+ |\partial_\sigma^a c_j^+|+|\partial_\sigma^a d_j^-|
+ \lesssim (1+r)^{-\one_{\{j>0\}}}
+      \frac{(1+j)C^j}{\lfloor j/2\rfloor!}.
+\end{equation}
+To see this take complex $\sigma$ within distance $1/8$ of
+$[0,M]$. Off the possible step $j=r$ with minus sign,
+$|j\pm\kappa|\ge |j\pm r|/2\ge1/4$. Iterate along paths of steps
+one or two starting at zero. The first denominator gains
+$(1+r)^{-1}$, and the successive $1/j$ factors give at least
+a factorial in the path length. A path can hit $j=r$ at most
+once, where the denominator is $-\ii\sigma/2$. The prefactor
+$\sigma$ cancels it at a loss of at most $C(1+j)$ in the
+factorial bound at final index $j$. For a resonant first step
+$r\le2$. Counting at most $2^j$ paths and using Cauchy's
+estimate proves \eqref{coeff}.
+
+For $x\le0$ multiply the error in the real wave by $\sigma$.
+Before taking parts this is
+\begin{equation}\label{double}
+ \Rs\left[
+ \ee^{\ii(px+\theta_r)}
+ \sum_{j+l>0}\ee^{\ii(r+j-l)t}(\ee^x/4)^{j+l}
+                 c_j^+\overline{d_l^-}\right].
+\end{equation}
+It vanishes at zero. In the half-odd case all $d_l^-(0)$
+vanish. For integer $r$ they vanish below $r$,
+$d_r^-(0)$ is purely imaginary by \eqref{rec}, and
+$d_{r+j}^-(0)=d_r^-(0)c_j^+(0)$. Thus the only possible
+term inside the real part at zero is
+$\ee^{\ii\theta_r(0)}\overline{d_r^-(0)}
+(\ee^x/4)^r|M_r(v)|^2$. If the phase factor is purely
+imaginary, exactly one numerator parameter $(1\pm r+k)/2$
+is a nonpositive integer. Then $(1-r+k)/2\in\{1-r,\ldots,0\}$
+and the numerator Pochhammer symbol of order $r$ in the Kummer
+series cancels its denominator zero. Hence $d_r^-(0)=0$.
+For a real phase factor the real part already vanishes.
+
+For fixed $j,l$, the exponentials in \eqref{double} are
+orthogonal in $r$ on $(-\pi,\pi)$. One angular derivative
+costs at most $(1+r)(1+j+l)$, paid by \eqref{coeff}.
+Parseval followed by summation in $j,l$ therefore bounds the
+$H^1_t$ norm of the sum with coefficients $a_r$ after $d\le2$
+parameter derivatives by
+$C(1+|x|)^d\ee^x\norm a_2$. Divide by $\sigma$ using the
+integral of the first derivative from zero. This proves
+\eqref{traceerr} and the corresponding derivative estimate
+with $(1+b)^2$ in place of $1+b$, with $b$ held fixed.
+
+\paragraph{The mass of any superposition.}
+Let $(F,G)=\sum a_r U^r_\sigma$ and
+$(P_1,Q_1)=\sum a_r U^r_\tau$ for a finite sum.
+Angular integration by parts gives
+\[
+ 2\partial_x\left(\br{F_t,Q_1}_t-\br{G,(P_1)_t}_t\right)
+  =(\sigma-\tau)(\br{F,P_1}_t+\br{G,Q_1}_t).
+\]
+The boundary expression tends to zero at infinity.
+Integrate, divide by $\tau-\sigma$ after subtracting the
+identity at equality, and then take the limit. The locally
+uniform decay for a finite sum justifies the limit. Thus
+\[
+ \norm{(F,G)}_{x\ge-b}^2
+    =2(\br{F_t,\dot G}_t-\br{G,\dot F_t}_t)_{x=-b}
+\]
+with dot denoting the $\sigma$ derivative. The two plane terms
+give exactly $\sum (b-2r\theta_r')|a_r|^2$. In each mixed term
+put the angular derivative on the error, using the complementary
+angular traces. The plane functions and their parameter
+derivatives cost $O(1)$ and $O(1+b)$ times $\norm a_2$ in
+$L^2_t$. Thus the total error is
+$O((1+b)^3\ee^{-b}\norm a_2^2)$. This proves \eqref{Bessel}.
+\end{proof}
+
+\section{No loss at infinity}\label{right}
+
+Here $X,Y$ denote the norms of $F,G$ on $s\ge T$. The step
+cutoff in the graph identity gives
+\begin{equation}\label{pairing}
+ \sigma(Y^2-X^2)=-2\br{F_t(T),G(T)}_t=-2\sum_r r f_r z_r .
+\end{equation}
+The constant cosine does not enter. We shall bound this
+pairing with a factor $\sigma$ and cancel the large part of
+$F_t(T)$ by a superposition of the waves.
+
+\paragraph{A cutoff estimate.}
+Set $U=\rho\cosh s$, $h=\rho\sinh s$, $v=-\cos t$,
+$w_0=\sin t$, so $ds\,dt=dU\,dv/(hw_0)$ and
+\[
+ H=(hw_0/2) Z+V_0,\qquad Z=4\partial_U\partial_v-Uv+2k .
+\]
+For any source $q$ on the right in the graph after left cutoff,
+and $A\ge6$,
+\begin{equation}\label{rot}
+ \norm q_{U\ge2A}\le\frac{C}{\sqrt A}
+ \left(\norm{Hq}_{U\ge A}+
+            \sup_{A\le U\le2A}\norm{q_t}_t\right).
+\end{equation}
+Indeed for $f=\chi(U)q$ with cutoff rising on $[A,2A]$ and
+$|\chi'|\lesssim A^{-1}$, use the rotation bound
+\[
+ \norm f_{L^2(dU\,dv/w_0)}
+   \lesssim\norm{Zf}_{L^2(\br U w_0\,dU\,dv)},\qquad
+ \br U=\sqrt{1+U^2},
+\]
+from \cite[Lemma 4.1]{Strip} or
+\cite[Proposition 5.1]{Patterns} at wall parameter one,
+as in \cite[Section 4]{Ends}. Here $h\asymp U$ and $V_0=O(\rho/U)$,
+so the $V_0$ term is absorbed for large $L$.
+The squared commutator cost is at most
+$C\int_A^{2A} U|\chi'|^2\norm{q_t}_t^2\dd U$ and the left
+side dominates a constant times $\sqrt A\norm q_{U\ge2A}$.
+This proves \eqref{rot} with $C$ independent of $A$.
+
+Fix $A$ large enough that $CM/\sqrt A\le1/8$. On the interval
+$I$ from $T$ to $U=2A$ the length is $O_A(1+b)$ and
+$\int_I\norm V_{\infty,t}\dd s=O_A(1)$, by the bound
+$C(\ee^{-s}+\ee^x+\ee^{2x})$. Integrate
+$2\partial_s q_t=Hq-Vq$ and use the trace at $t=0$ and
+Gronwall to get
+\begin{equation}\label{push}
+ \sup_I\norm{q_t}_t\lesssim_A
+      \norm{q_t(T)}_t+\sqrt{1+b}\norm{Hq}_I,\qquad
+ \norm q_I\lesssim_A\sqrt{1+b}\sup_I\norm{q_t}_t .
+\end{equation}
+When $\sigma\ge\sigma_*>0$ the actual pair has bounded
+$L^2_t$ slices on $I$, with constant depending on $A,\sigma_*$,
+by the propagation estimate of \cref{center} and bounded
+$b$. For smaller $\sigma$ we use \eqref{push} directly.
+
+First apply these inequalities to $F$. For small $\sigma$
+they give
+\[
+ X\le C_A\sqrt{1+b}(1+\sigma L)
+      +(1/8+C_A\sigma(1+b))Y .
+\]
+For $\sigma$ bounded below use the slice bound on $G$ in
+$HF=\sigma G$ on $I$, so that
+only $Y/8$ is needed and the first constant can depend on
+$\sigma_*$. Choose $\sigma_*$ sufficiently small that the
+coefficient of $Y$ is always at most $1/4$. By \eqref{pairing}
+and \eqref{large}, $Y\le X+O(\sqrt L)$. Thus $X+Y$ is at
+most polynomial in $L$.
+
+\paragraph{The two equations for a high frequency.}
+Abbreviate $D=D_R=1+b+\log(2+R)$ in this section, so
+$D=O(1+\log L)$. On $s\ge T$,
+$\Delta=V-V_R=O(\ee^{-T})$ by expansion of the hyperbolic
+functions. Test the two equations against the translated
+right pair with a cutoff rising at $T$. Passing to the step
+gives
+\[
+ 2(\br{F_t(T),G^r(-b)}_t-\br{G(T),F_t^r(-b)}_t)
+     =\int_{s\ge T}\Delta(FG^r+GF^r)\dd s\dd t .
+\]
+For example, move $H$ off $F$ onto the cut-off $G^r$ and
+$H^*$ off $G$ onto the cut-off $F^r$, then add. The angular
+derivative on $G^r$ can be moved onto $F$ by the complementary
+traces. In estimating the trace error leave that derivative
+on the wave. \Cref{synthesis} by duality now gives
+\begin{equation}\label{proj}
+ d_r=r(c_r f_r-s_r z_r)=d_r^0+d_r^1,\quad
+ \norm{d^0}_2\lesssim(1+b)\ee^{-b},\quad
+ \norm{(d_r^1/D_r)}_2\lesssim\ee^{-L/2}.
+\end{equation}
+Explicitly, writing $E^r=(E_1^r,E_2^r)$ at the section, we have
+\begin{align*}
+ d_r^0&=\br{F(T),\partial_t E_2^r}_t+
+                  \br{G(T),\partial_t E_1^r}_t,\\
+ d_r^1&=\half\int_{s\ge T}\Delta(FG^r+GF^r)\dd s\dd t .
+\end{align*}
+Thus the last bound costs at most $C\ee^{-T}(X+Y)$ even
+with $\sqrt{D_r}$ in the denominator. The trace error uses
+only the bounded slice norm, with no factor $\norm{F_t(T)}_t$.
+
+We distinguish the frequencies free on the right
+($\cos\theta_r(0)=0$) from the closed ones
+($\sin\theta_r(0)=0$). From \cref{synthesis},
+\begin{equation}\label{angles}
+ \varphi_r=\theta_r(0)-\frac{\sigma}{2r}
+                           (b+\log r+O(1)).
+\end{equation}
+Uniformly above some fixed frequency the subtracted angle lies
+between positive multiples of $\sigma D_r/r$ and below $\pi/4$,
+since $\sigma b$ is bounded. For the finite remaining set the
+change is $O(\sigma(1+b))$, small for $\sigma$ sufficiently
+small. When $\sigma\ge\sigma_*$ call that finite set exceptional
+and omit it from both classes, decreasing $\sigma_*$ first if
+needed. Increase $K_0$ so the exceptions always lie below $R$.
+Thus on free indices $|s_r|\gtrsim1$, $r|c_r|\lesssim\sigma D_r$,
+and on closed indices $|c_r|\gtrsim1$, $r|s_r|\lesssim\sigma D_r$.
+
+From \eqref{large}, $\norm{(D_r f_r)}_2\lesssim D$, using
+$D_r\le D+r/R$. Hence on the free set \eqref{proj} gives
+\[
+ \sum_{\mathrm{free}}r|f_r z_r|
+  \lesssim \sigma\sum D_r |f_r|^2+\sum |f_r d_r|
+  \lesssim \sigma D .
+\]
+On closed indices through $R$ we obtain
+$\norm{(r f_r)}_2\lesssim\sigma D$ there by
+$\norm z_2\le1$ and \eqref{proj}. Exceptional indices also
+satisfy this bound since $\sigma\ge\sigma_*$ for them.
+
+On the remaining closed indices $r>R$ put $B_r=-r\tan\varphi_r$.
+The sign in \eqref{angles} matters. We have
+$B_r\asymp\sigma D_r>0$ and $A_r\asymp\sigma L>0$.
+Eliminate $z_r$ using \eqref{large} and \eqref{proj},
+\[
+ r f_r=\frac{B_r}{A_r+B_r}(r f_r-A_r z_r)
+         +\frac{A_r}{A_r+B_r}\frac{d_r}{c_r}.
+\]
+The multiplier of $d_r^1/D_r$ costs only $O(L)$ even for
+arbitrarily large $r$. Thus the sequence norm here is at most
+$C(\sigma(1+b)+(1+b)\ee^{-b}+L\ee^{-L/2})$.
+In summary,
+\begin{equation}\label{bound}
+ \norm{(r f_r)_{\mathrm{closed\ or\ exceptional}}}_2\lesssim\sigma D,
+ \qquad \sum r|f_r z_r|\lesssim\sigma D,\qquad
+                       Y^2\le X^2+C D .
+\end{equation}
+
+\paragraph{Subtract the free part.}
+Take $a_r=f_r/s_r$ on the free set and zero elsewhere.
+On $s\ge T$ put $(P_1,Q_1)=\sum a_r U^r$ and $q=F-P_1$.
+By \eqref{traceerr}, \eqref{Bessel} and \eqref{bound},
+\[
+ \norm{(P_1,Q_1)}_{s\ge T}\lesssim D,\quad
+ \norm{q_t(T)}_t\lesssim\sigma D,\quad
+ Hq=\sigma(G-Q_1)-\Delta P_1.
+\]
+Indeed the plane terms cancel precisely on the free set. One
+may start with finite sums. The derivatives at $T$ converge
+since $\norm{(r a_r)}_2<\infty$. The equations and
+\eqref{push} on each finite interval give convergence in
+continuous $H^1_t$ slices there, hence convergence in the
+graph after a left cutoff.
+
+For small $\sigma$, \eqref{push} gives bounds
+$C_A\sigma\sqrt{1+b}(D+Y)$ on $\sup_I\norm{q_t}_t$ and
+$C_A\sigma(1+b)(D+Y)$ on $\norm q_I$. For
+$\sigma\ge\sigma_*$ both are $O_{A,\sigma_*}(D)$ by the
+actual slice bound on $I$. Use \eqref{rot} and add back $P_1$.
+Decreasing $\sigma_*$ if needed gives
+$X\le C D+Y/4$. The constants multiplying $Y$ in the
+small-$\sigma$ estimates are independent of $\sigma_*$.
+Together with \eqref{bound} this yields $X+Y\lesssim D$.
+The right squared mass is therefore $O((1+\log L)^2)$.
+Adding the central and left estimates proves
+\cref{prop:mass}.
+
+\section{Continuation of the ordinary equation}\label{finish}
+
+Fix an analytic eigenvalue germ. By \eqref{branch} it remains
+among a fixed finite number of positive levels for all
+sufficiently large $L$. Indeed the ordered limits from
+\cite{Ends} tend to infinity with the index. All levels in
+that finite range are simple for large $L$ by
+\cite[Theorem 1.1]{Phase}. Thus no two analytic branches can
+agree on an interval. Coincidences are isolated locally in
+each finite spectral cluster by the analytic reduction.
+At large $L$ each branch follows a single record, since two
+records in the range cannot cross there. Conversely each
+record gives a simple germ there and hence a global branch.
+
+We explain why the separated representation survives every
+crossing. Locally choose a real analytic normalised eigenvector
+of the germ, including at a multiple value by the finite
+reduction. Away from isolated crossings these choices agree
+up to sign on overlaps when expressed in the original strip.
+Indeed both the physical source norm and the branch are fixed,
+and coordinate changes act continuously on $L^2$. Continuity
+gives the same agreement at a crossing. For any bounded region
+in $s$, the physical pair is analytic there in $L^2$ locally
+in $L$, since the change of coordinates of \cref{flow}
+can be chosen to be the identity on that region. For different
+regions choose the signs consistently by continuity on the
+simple side. Shrinking parameter intervals for larger regions
+is harmless below.
+
+On $0<t<\pi$ write $K=G-F$ and on the reflected open strip
+write $K(s,-t)=G(s,t)+F(s,t)$. On an interval where the
+separated description holds, $DK=EK$ in the interior.
+Suppose we approach a finite endpoint of continuation. At
+that point $K$ cannot vanish on both open strips, since the
+pair is nonzero. Choose a smooth compactly supported test
+$\xi$ in the union with $\br{K,\xi}\ne0$ there. With complex
+linear distribution pairings set
+\[
+                    E=\br{DK,\xi}/\br{K,\xi}.
+\]
+This extends $E$ real analytically through the endpoint.
+On the separated side the quotient gives the existing $E$
+and hence $4\Is E=\sigma$ throughout the neighbourhood.
+In particular there is no escape of the real part of the
+ordinary eigenvalue at a crossing.
+
+Take the basis $f$ of $Df=Ef$ with identity initial data at
+$w=1$. It is analytic in the parameters on each compact
+subset of the right half-plane. The four real products from
+a Hermitian basis of matrices are independent on every open
+patch by the Wronskian argument of \cite[Proposition 2.2]{Phase}.
+Choose four real test functions supported in one bounded patch
+giving an invertible matrix of integrals there at the endpoint.
+Solving for the four entries gives a real analytic Hermitian
+matrix $C$ nearby. By uniqueness it recovers the existing
+representation on the separated side. All equations of the
+linear test continue analytically. For the half-turn and
+singular coefficients use the regular singular series or
+the Wronskian with the regular solution. For the growing
+coefficients use \cite[Lemma 2.1]{Phase} after translating
+by $L$. All these operations use ordinary solutions with
+analytic parameters. The matrix cannot vanish at the endpoint,
+by continuation of the identity on the support of $\xi$.
+
+Finally, for any fixed compactly supported test on the two
+open strips the identity $K=f^*Cf$ continues across the
+endpoint by real analyticity. To see that the neighbourhood
+can be taken common to all tests, keep the local branch,
+$E$ and $C$ on one connected interval. For each test the
+physical pair is locally analytic at every point of this
+interval by making the displacement beyond its support.
+Thus the identity theorem applies on that entire interval.
+This proves continuation. It starts on a simple tail by the
+exact construction in \cite{Phase}, and so holds everywhere.
+
+At each crossing the analytic frame spans the full singular
+space there. Each frame vector passes the test with its own
+$E,C$. A linear combination across distinct $E$ need not have
+a single ordinary eigenvalue. Conversely every
+successful test gives a pair, with independent spaces for
+distinct $E$ and the stated dimension for each $E$ by
+\cite[Proposition 2.2]{Phase}. This proves \cref{thm:complete}.
+
+\paragraph{Scope.}
+The ordinary equation is exact for the limiting strip at any
+fixed $c>0$. The scalar gamma phase in \cite{Phase} uses the
+additional limit $c\downarrow0$. Neither result supplies a
+uniform comparison for differences growing with $B$.
+\section{How the results were found, and the use of AI}\label{history}
+This paper grew out of \cite{Phase}, which constructs separated pairs for long strips and
+leaves open whether there are others at a fixed scale. OpenAI's Codex found the proofs and
+first wrote them. The idea was to follow each level to the long strips, where the list is
+complete. The work was in showing that no level can hide its mass at the far end on the way.
+
+\paragraph{Use of AI.}
+Two further Codex sessions reviewed parts of the paper, one the displacement and the
+continuation, the other the right waves and the mass estimates. A session of Anthropic's Claude
+then went through the paper line by line and derived its steps again. It also listed all
+solutions of the linear test at $c^2=\half$ for four patterns, far from the limit $c\to0$. The
+first three levels of each agree with five-spin matrices of common spin near $32$ to within
+$0.0012$. None is missing and none is left over. This test is not part of the proof. The same session searched the literature and added the outside references,
+with the sentences that go with them. It also set the paper in its present form. The paper has
+not yet been read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{EFK2021}
+P.~Etingof, E.~Frenkel and D.~Kazhdan, An analytic version of the Langlands correspondence
+for complex curves, \emph{Proc. Sympos. Pure Math.} 103.2 (2021) 137--202;
+doi:\href{https://doi.org/10.1090/pspum/103.2/01856}{10.1090/pspum/103.2/01856}; numbering as in
+arXiv:1908.09677v4.
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Phase}
+J.~Z. Fitch, One equation for the five-spin strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Strip}
+J.~Z. Fitch, The spectrum on the half-strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Kato1995}
+T.~Kato, \emph{Perturbation Theory for Linear Operators}, Springer, 1995;
+doi:\href{https://doi.org/10.1007/978-3-642-66282-9}{10.1007/978-3-642-66282-9}.
+
+\end{thebibliography}
+
+\end{document}

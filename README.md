@@ -8,7 +8,7 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 85 pages, release v1.2.0 of December 2026.
 
-**After v1.2.0 (thirteen drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them, and they have no formal proofs.
+**After v1.2.0 (seventeen drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them, and they have no formal proofs.
 
 - [*A Uniform Volume Gap at Equal Weights*](uniform_gap/house_style/equal_weight_gap.pdf), 46 pages. One lower bound holds for all five spins: every nonzero eigenvalue of 8T has modulus at least 10⁻¹². So an embedding in general position has a gap exactly when some closed half-space contains all five tangents. [Guide](uniform_gap/house_style/README.md)
 - [*The Sharp Five-Valent Gap at Common Spin One Half*](uniform_gap/sharp/sharp.pdf), 17 pages. Conjecture 11.1 holds for common spin ½, with the constant 2√(18 − 2√41), and the two growth constants of Section 7 are π and 2π. For every common spin the conjecture is still open. [Guide](uniform_gap/sharp/README.md)
@@ -23,6 +23,10 @@ This repository holds the paper, its LaTeX sources, the code written for it, and
 - [*Four Outer Spins at Fixed Differences*](uniform_gap/growth/patterns/patterns.pdf), 11 pages. The low eigenvalues have such limits for every fixed pattern of the four outer spins, with integral or half-odd j₁. The operator on the half-strip depends on three numbers. [Guide](uniform_gap/growth/patterns/README.md)
 - [*Which End Is Free?*](uniform_gap/growth/patterns/ends.pdf), 11 pages. All low singular values of these operators as the same parameter tends to zero. The first one can be read off from the sorted spins. At second smallest spin 16, a computation in interval arithmetic shows that two patterns change order once. [Guide](uniform_gap/growth/patterns/README.md)
 - [*Three Harmonic Numbers*](uniform_gap/growth/patterns/three.pdf), 12 pages. For half-odd j₁ the next term is a constant plus three harmonic numbers, one for each way to pair the outer spins. So the half-step family has a smaller gap than any other fixed pattern, once the parameter is small enough for that pattern. [Guide](uniform_gap/growth/patterns/README.md)
+- [*One Equation for the Five-Spin Strip*](uniform_gap/growth/patterns/phase/phase.pdf), 10 pages. For every fixed pattern, with integral or half-odd j₁, one phase made of gamma functions gives all low singular values up to an exponentially small error. It also names the pattern with the smallest gap for integral j₁. [Guide](uniform_gap/growth/patterns/phase/README.md)
+- [*Completeness of Separation*](uniform_gap/growth/patterns/phase/complete.pdf), 12 pages. At every value of the parameter, all these singular values come from one ordinary differential equation. [Guide](uniform_gap/growth/patterns/phase/README.md)
+- [*A Crossing at the Bottom of the Strip*](uniform_gap/growth/patterns/phase/crossing.pdf), 9 pages. For the outer spins B − ½, B, B, B + 1 the two lowest singular values change places at one value of the parameter, which is enclosed with interval arithmetic. [Guide](uniform_gap/growth/patterns/phase/README.md)
+- [*Hearing the Four Outer Spins*](uniform_gap/growth/patterns/phase/inverse.pdf), 10 pages. One singular value, known exactly for arbitrarily small values of the parameter, determines the four outer spins up to a common shift. [Guide](uniform_gap/growth/patterns/phase/README.md)
 
 **What changed in v1.2.0 (December 2026).**
 

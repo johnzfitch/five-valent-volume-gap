@@ -1,0 +1,654 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={One Equation for the Five-Spin Strip},pdfauthor={John Zachary Fitch},
+  pdfsubject={A scalar phase with one gamma function for each pairing of the outer spins gives every fixed level of the five-spin half-strip up to an exponentially small error},
+  pdfkeywords={loop quantum gravity, volume operator, confluent Heun equation, connection coefficients, digamma function,
+  MSC 2020 81Q10, 33C15, 34M40, 83C45}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\calG}{}\renewcommand{\calG}{\mathcal G}
+
+\begin{document}
+
+\begin{center}
+\estitle{One Equation for the Five-Spin Strip}\\[4pt]
+\essubtitle{The phase of every fixed level at the logarithmic end}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} The three ways of pairing the outer spins each contribute one
+gamma function to a scalar phase. This determines every fixed
+positive level of the limiting strip to exponential accuracy
+in its length, for either residue of the common spin. It also
+distinguishes levels tied to leading order. For integral common
+spin the most favourable fixed differences eventually give the
+length $L+4\log 2-\gamma$, beating four equal outer spins by
+$4\log 2-2$. The construction uses exact solutions of the full
+strip equation. Its two boundary conditions act on different
+parts of a single real function.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 33C15, 34M40, 83C45.
+\end{quote}
+
+\section{The phase rule}\label{rule}
+
+At equal weights write $q_i$ for the positive levels of $8T$ in
+increasing order with multiplicity. The common spin is $J$.
+Hold the differences of the four outer spins fixed, write $B$
+for their second smallest member, and take the limits in this order,
+\[
+ B\to\infty,\qquad \frac{J+1/2}{\sqrt{2B+1}}\to c>0,\qquad
+ \text{then}\qquad \rho=c^2\downarrow0,\quad L=\log(1/\rho).
+\]
+The total spin sum is integral. By \cite[Theorem 1.1]{Patterns},
+$q_i/[2(2B+1)]\to \sigma_i(c)$ in the first limit.
+We give a scalar equation for the second limit. The error estimate
+in this paper is in $L$. It makes no rate assertion in $B$.
+
+Pair the outer spins with sums plus one $a,b$ and absolute
+differences $m,n$, where $m$ is integral and $n-J$ integral.
+Take $m\le n$ for integral $J$. Put
+\[
+ k=a-b,\quad \lambda=2k,\qquad
+ \mathcal D=(m+n,m-n,k).
+\]
+The absolute values in this triple are the three absolute
+differences of pair sums, counted with repetitions. Define
+\begin{equation}\label{gamma}
+ \calG(z)=\frac{\Gamma(1+z)^2}
+ {\displaystyle\prod_{d\in\mathcal D}\Gamma((1+d+z)/2)},
+ \qquad Q(z)=\frac{\calG(z)}{\calG(-z)} .
+\end{equation}
+Use $r=1,2,\ldots$ for integral $J$ and $r=\half,\tfrac32,\ldots$
+for half-odd $J$. For each $r$ let $\delta_r$ be the order of $Q$
+at $r$ reduced modulo two, either zero or one. Write
+\[
+ \phi_r(p)=\arg Q(r+\ii p)-\arg Q(r+\ii 0^+)
+\]
+with continuous argument and $\phi_r(0)=0$. This is real analytic
+and odd at zero, including at poles and zeros, by removing a real
+integer power of $z-r$.
+
+\begin{theorem}{The phase rule}{answer}
+Use one record for every $(r,j)$ with $j=1,2,\ldots$. Solve
+\begin{equation}\label{level}
+ pL+\phi_r(p)=\pi(j-\delta_r/2),\qquad
+ y_{r,j}=2rp,\qquad \beta_{r,j}=2\pi r(j-\delta_r/2).
+\end{equation}
+For any fixed number of levels, take all records through the
+corresponding leading value $\beta$, including ties, and use the
+unique small positive roots for large $L$. In increasing order
+the answers satisfy
+\[
+ \sigma_i(c)=y_i+O(L^N\ee^{-L}).
+\]
+The constants may depend on the differences and the chosen number
+of levels. Every such group eventually splits into simple levels.
+Each has an exact eigenfunction built from a pair of solutions of
+one ordinary differential equation.
+\end{theorem}
+
+In particular, in the eventual labelling,
+\begin{equation}\label{effective}
+ \frac{\beta_{r,j}}{\sigma_{r,j}}=
+ L+\phi'_r(0)+O(L^{-2}).
+\end{equation}
+Equation \eqref{level} continues this expansion through every
+power of $1/L$. \Cref{examples} evaluates the lengths.
+The observation that started this calculation was made during the
+check of the three harmonic numbers in \cite{Three}.
+In $z=\cosh(s+\ii t)$ the potential is the imaginary part of a
+rational function. Keeping the complex variable throughout
+makes it possible to impose both end conditions before making
+an approximation.
+
+\section{A test using four real coefficients}\label{test}
+
+On $s>0$, $0<t<\pi$ put $w=s+\ii t$ and
+\begin{align}
+ P(z)&=2k\rho z+\rho^2 z^2/2
+     -\frac{1-4m^2}{z-1}-\frac{4n^2-1}{z+1},\notag\\
+ V&=\half\Is P(\cosh w),\qquad
+ D=\partial_w^2-P(\cosh w)/8,\label{ordinary}\\
+ H&=2\partial_s\partial_t+V=2\ii(D-\overline D).\notag
+\end{align}
+Here $\partial_w=(\partial_s-\ii\partial_t)/2$.
+In the variable $(1-z)/2$, once elementary factors are removed, $Df=Ef$ is the
+confluent Heun equation \cite[eq.~(31.12.1)]{DLMF}.
+Use $L^2(ds\,dt)$ and the source graph closure of
+\cite[Section 1]{Patterns}. The smooth core has bounded support in $s$,
+avoids both corners and has zero traces at $s=0$, $t=0$ and,
+for integral $J$, $t=\pi$. Its positive singular values are
+$\sigma_i(c)$. Set $\epsilon=(-1)^{2J}$.
+
+Take $\Is E>0$ and let $f$ be a column of two independent
+holomorphic solutions of $Df=Ef$ on the right half-plane.
+Define $M$ by $f(w+2\pi\ii)=M f(w)$. Define $R$ by the local
+positive half-turn at zero, from the lower imaginary axis to
+the upper through the right half-plane. Thus
+$f(\ii t)=R f(-\ii t)$ for $0<t<\pi$ by continuation. At
+$\pi\ii$ the corresponding half-turn is $M R^{-1}$, as follows
+by applying the first relation at $\pi-t$. For a corner of
+index $d=m$ or $n$ and local variable $\xi$, the exponents are
+$1/2\pm d$. The regular solution is $\xi^{1/2+d}$ times an even
+series with constant one. Reduction of order gives the other,
+with leading coefficient one on $\xi^{1/2-d}$ for $d>0$,
+or on $\xi^{1/2}\log\xi$ for $d=0$. A regular solution times
+a logarithm can occur only for integral $d$. Denote the two
+singular coefficient columns by $b_0,b_\pi$.
+
+At the far end write $v=\rho\ee^w/4$. The following conventions
+fix the growing coefficients, including their phases.
+\begin{lemma}\label{sector}
+There are scalar solutions $U,V_+,V_-$ with the asymptotics
+\begin{align}
+ U&=\ee^{-v/2}v^{-(k+1)/2}(1+O(1/v)),\quad |t|\le\pi,\notag\\
+ V_\pm&=\ee^{v/2}v^{(k-1)/2}(1+O(1/v)),\quad
+                 0\le\pm t\le\pi.\label{UV}
+\end{align}
+Use $\log v=w+\log(\rho/4)$. The errors inside parentheses
+remain $O(1/v)$ under $\partial_w$. The $w$-Wronskians
+$W(U,V_\pm)$ are one. For some $\tau$ and $q=\exp(\pi\ii(k-1))$,
+\begin{equation}\label{shift}
+ V_+(w+2\pi\ii)=q V_-(w),\qquad
+ U(w+2\pi\ii)=q^{-1} U(w)+\tau V_-(w).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The equation is $(v\partial_v)^2 f=(v^2/4+kv/2+O(1)) f$,
+with the remainder analytic at infinity. Remove the displayed
+factor for $U$. The remaining $h$ satisfies
+\[
+ h''-(1+k/v)h'=A(v)h,\qquad A(v)=O(v^{-2})
+\]
+with primes in $v$. Integrate first for $h'$ using
+$\ee^{-v}v^{-k}$, then for $h$ with limit one. In the upper
+sector use rays $v+\ee^{\ii\pi/4}u$, $u\ge0$, and reflect the
+direction for the lower sector. Their moduli are bounded below
+by a constant times $|v|+u$. For the inner integral over a
+further distance $y$ the integrating-factor ratio is bounded
+by $C\ee^{-y/\sqrt2}(1+y)^{|k|}$. Thus each double integration
+costs at most $C/|v|$ on bounded functions. More explicitly one
+can iterate on the common ray with initial value one, where the
+same bound holds for every starting point on that ray with the
+original $|v|$. This gives analytic solutions, with
+$h-1=O(1/v)$ and $h'=O(v^{-2})$. They agree near the positive
+axis by uniqueness of the normalised decaying solution there
+(use the Wronskian). For $V_\pm$ use the same construction
+in $-v$ with $k$ replaced by $-k$ and the transformed remainder.
+Use $\log(-v)=\log v\mp\pi\ii$ and multiply by
+$\ee^{\pm\pi\ii(k-1)/2}$ to restore \eqref{UV}.
+Taking limits on $t=0$ gives the
+Wronskians. Uniqueness on the negative ray gives the first
+translation identity and the Wronskian gives the second.
+The construction is locally analytic in analytic parameters of
+the bounded remainder, uniformly on compact parameter sets.
+\end{proof}
+
+Write
+\[
+ f=A_+ U+B V_+=A_- U+B V_-.
+\]
+The common $B$ here denotes a column, used only in the
+ordinary equation. For a Hermitian matrix $C$ call a column
+$u$ null when $u^*Cu=0$.
+
+\begin{proposition}{A linear test}{suff}
+Suppose a nonzero Hermitian $C$ satisfies
+\begin{align}
+ R^* C R&=C,\qquad M^* C M=\epsilon C,\label{sym}\\
+ b_0,\ b_\pi,\ B,\ A_+&\quad\text{are null}.\label{null}
+\end{align}
+Then $\sigma=4\Is E$ is a positive singular value. With
+$K=f^* C f$ take $F$ equal to the negative odd part in $t$ and
+$G$ the even part. Then $HF=\sigma G$, $H^*G=\sigma F$.
+For the same $\sigma$ the resulting real spaces for different
+$E$ are independent, with each dimension equal to the real
+nullity of the linear test \eqref{sym}--\eqref{null}.
+\end{proposition}
+
+\begin{proof}
+We have $DK=EK$, hence $HK=-\sigma K$. Reflection in $t$
+anticommutes with $H$. This gives both equations in the interior.
+The half-turn gives $F(0,t)=0$. The translation gives
+$K(s,t+2\pi)=\epsilon K(s,t)$, hence $F(s,\pi)=0$ in the integral
+case and $G(s,\pi)=0$ otherwise.
+
+At either corner nullity removes the entire square of the
+singular solution. At distance $h$ from the corner this leaves
+$K=O(h)$ with bounded first derivatives when $d>0$. When $d=0$
+the only larger term is a constant times $h\log h$, with the
+remainder still $O(h)$ with bounded first derivatives. This
+term disappears from $F$ by reflection (the upper corner has
+$d=0$ only for $\epsilon=1$). A smooth cutoff from zero to one
+on $\ee^{-2N}<h<\ee^{-N}$ in $\log h/N$ has commutator with $H$
+on $F$ bounded by $C/(Nh)$, tending to zero in $L^2$.
+At infinity $A_-$ is null too, by translation and \eqref{shift}.
+Only cross products remain, $O(\ee^{-s})$ with bounded first
+derivatives by \eqref{UV}. A cutoff in $s/N$ therefore costs
+$O(N^{-1/2})$. This proves source graph membership. For the
+adjoint test against the source core, integrating first in $t$
+on the mixed derivative of the test. Its $s$ derivative vanishes
+on prescribed angular edges and $G$ vanishes on a free one.
+The test vanishes at $s=0$.
+
+The four products are independent over $\mathbb C$ by taking
+$1,\partial_w,\partial_{\bar w},\partial_w\partial_{\bar w}$
+at a point and using the Wronskian. Distinct $D$ eigenvalues
+give independent spaces. Finally the pair determines $K$ on the
+whole reflected strip and $F$ alone determines $G$.
+\end{proof}
+
+\paragraph{Products of this kind.}
+A half-turn of $w$ at a corner is a full turn of $z=\cosh w$ about $1$ or $-1$. So
+\eqref{sym} says that $K$ is a single-valued function of $z$, up to a sign for half-odd $J$.
+Janik and Wosiek solved the odderon problem in this way. Their wave function is a bilinear
+form in the solutions of an ordinary equation and their conjugates, and single-valuedness
+gives linear equations for its coefficients \cite[eqs.~(12)--(17)]{JW1999}. In the analytic
+Langlands correspondence the same requirement leads to equations with real monodromy
+\cite[Corollary 10.8]{EFK2021}. The null columns in \eqref{null} are what the ends of the
+strip add.
+
+\section{How the boundary conditions collapse}\label{collapse}
+
+Put $\kappa=r+\ii p$, $p>0$, and $\mu=\exp(\pi\ii\kappa)$. Suppose
+\begin{equation}\label{trace}
+                   \tr M=2\cos(\pi\kappa).
+\end{equation}
+The Wronskian gives $\det M=1$. Use the basis $f_+,f_-$
+with multipliers $\mu,\mu^{-1}$. Assume both singular
+coefficients at zero are nonzero and scale each to one.
+We call a column real up to scale if its entries have real ratio
+in the projective sense.
+
+\begin{lemma}\label{collapselemma}
+In this basis it suffices that $B$ be real up to scale.
+One can then take $K=\Is(f_+\overline{f_-})$.
+\end{lemma}
+\begin{proof}
+The corresponding Hermitian form is a purely imaginary
+skew matrix. Its null columns are exactly the columns real
+up to scale, together with zero. Translation acts on it by
+$\epsilon$ since the two multipliers are both real or both
+pure imaginary. At zero the even Frobenius series show that
+$R$ is $\alpha=\ii(-1)^m$ times a unipotent matrix fixing
+$b_0=(1,1)^{\mathsf T}$. Consequently
+\[
+ R=\alpha\left(I+h
+ \begin{pmatrix}1&-1\\1&-1\end{pmatrix}\right),\qquad
+ \tr(MR^{-1})=\alpha^{-1}
+ [\mu+\mu^{-1}-h(\mu-\mu^{-1})].
+\]
+The left side of the trace identity is $2\ii\cos(\pi n)$
+by the upper corner exponents. Thus $h$ is real in both
+residues. This proves invariance under $R$ by the determinant
+rule for a skew form. The upper half-turn $MR^{-1}$ is also
+a phase times a real matrix with real eigenvalues after taking
+out that phase. It cannot be scalar, since then the two
+multipliers would have modulus one. Its singular column
+$b_\pi$ is an eigenvector, hence real up to scale.
+
+Finally translation of the upper expansion gives
+\[
+                  M B=\tau A_++q B .
+\]
+Here $\tau\ne0$ since $B\ne0$ and $|q|=1$. The three numbers
+$q,\mu,\mu^{-1}$ lie on one real line through zero. Thus
+$A_+$ is real up to scale as soon as $B$ is.
+\end{proof}
+
+\section{The same normalisation at both ends}\label{matching}
+
+Fix $r$ and take $c_1/L\le p\le c_2/L$ for any fixed
+$0<c_1<c_2$. In this section $O_*(\rho)$ means at most
+$C\rho L^N$ for some fixed $C,N$ on that interval.
+The crucial normalisation is the constant Laurent coefficient
+of a periodic function. It can be read on either side of the
+long strip.
+
+\begin{lemma}\label{coefficient}
+There is a continuous solution of \eqref{trace} with
+$E=\kappa^2/4+O_*(\rho)$. Both lower singular coefficients are
+nonzero. After scaling them to one, the ratio of the two entries
+of $B$ is
+\begin{equation}\label{ratio}
+             \ee^{\kappa L}Q(\kappa)(1+O_*(\rho)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Calculate the trace by propagation on a fixed vertical segment
+of length $2\pi$ at $s>0$. It is analytic in $(E,\rho)$ near
+$(r^2/4,0)$. At $\rho=0$ the two exponents at $\ee^{-w}=0$
+give $2\cos(2\pi\sqrt E)$, first off resonance and then by
+continuity. At $\kappa^2/4$ its $E$ derivative has modulus at least
+a constant times $p$. On a circle of radius $C\rho/p$ about
+this point the linear term dominates the quadratic error and
+the $O(\rho)$ perturbation for fixed sufficiently large $C$.
+Rouch\'e's theorem gives a unique simple root there, continuous
+in $p$. In particular its imaginary part is positive.
+
+For $z=\kappa,-\kappa$ use multiplier $\ee^{\pi\ii z}$ and normalise
+$f_z$ by
+\begin{equation}\label{mean}
+ \frac1{2\pi}\int_{-\pi}^{\pi}
+          \ee^{-z(s+\ii t)/2} f_z(s+\ii t)\dd t=1 .
+\end{equation}
+Periodicity makes this independent of $s$. On the right, in
+$w'=w-L$, the function $\ee^{-zL/2} f_z(L+w')$ has
+\emph{the very same normalisation} using $w'$.
+
+Here are the two unperturbed calculations. On the left,
+put $u=\sech^2(w/2)$ and
+$A_z=(1+z+m+n)/2$, $B_z=(1+z+m-n)/2$. At $\rho=0$,
+$E=\kappa^2/4$, the normalised solution with subscript $-z$ is
+\begin{equation}\label{gauss}
+ 2^{-z} u^{z/2}(1-u)^{(m+1/2)/2}
+ {}_2F_1(A_z,B_z;1+z;u).
+\end{equation}
+Indeed $(u')^2=u^2(1-u)$, $u''=u-3u^2/2$, and removal of
+the displayed powers leaves
+$u(1-u)Y''+[1+z-(2+z+m)u]Y'-A_zB_zY=0$.
+The leading exponential at $+\infty$ has coefficient one.
+The lower singular coefficient of \eqref{gauss} is a common
+nonzero constant depending only on $m$ times
+\begin{equation}\label{T}
+ T(z)=\frac{2^{-z}\Gamma(1+z)}{\Gamma(A_z)\Gamma(B_z)}.
+\end{equation}
+For $m>0$ multiply the hypergeometric series by $(1-u)^m$
+and use Euler transformation and the beta integral at one.
+The extra factor is $\Gamma(m)$ before changing the local
+variable. For $m=0$ the coefficient of $-\log(1-u)$ is
+$\Gamma(1+z)/[\Gamma(A_z)\Gamma(B_z)]$, by the same beta
+integral near its singular endpoint. Indeed with positive real
+parameters its singular part has the integral of
+$t^{A_z-1}(1-u+t)^{-A_z}$ near zero, with bounded error.
+These evaluations extend by analytic continuation, using the
+Wronskian with the regular solution to read the coefficient.
+
+On the right $v=\ee^{w'}/4$. At fixed $w'$ the coefficient
+$P(\cosh(L+w'))/8$ is analytic at $\rho=0$ with value
+$v^2/4+kv/2$. The normalised right solution with subscript
+$z$ at zero perturbation is
+\begin{equation}\label{kummer}
+ \ee^{zw'/2}\ee^{-v/2}\,{}_1F_1((1+z+k)/2;1+z;v).
+\end{equation}
+Substitution gives Kummer's equation
+$vY''+(1+z-v)Y'-(1+z+k)Y/2=0$ \cite[eq.~(13.2.1)]{DLMF}.
+The growing coefficient on the positive ray is
+\begin{equation}\label{g}
+ g(z)=\frac{2^z\Gamma(1+z)}{\Gamma((1+z+k)/2)}.
+\end{equation}
+For $0<A<C$ integrate $\ee^{vt}$ against the normalised beta
+density with parameters $A,C-A$ to obtain $\,{}_1F_1(A;C;v)$.
+Scaling $1-t$ by $1/v$ gives the growing factor
+$\Gamma(C)\ee^v v^{A-C}/\Gamma(A)$. Analytic continuation
+is justified by the Wronskian with $U$ from \cref{sector}.
+
+We detail stability because an exponentially small coefficient
+propagated the whole distance could give a spurious phase.
+In either coordinate choose a fixed vertical segment in the
+regular region, near the respective series end, and work in
+Cauchy data there. The two unperturbed columns have norm at
+most a power of $1/p$, since \eqref{gauss} and \eqref{kummer}
+are meromorphic in $z$ there (divide the series by $\Gamma(1+z)$).
+The transfer over a period changes by $O_*(\rho)$, by the
+ordinary integral equation on that segment. Its trace is the
+same in the two coordinates by periodicity and conjugacy.
+Project each unperturbed column onto the desired eigenspace of
+the perturbed transfer $T_0$ using
+\[
+    (T_0-\ee^{-\pi\ii z}I)/
+          (\ee^{\pi\ii z}-\ee^{-\pi\ii z}).
+\]
+The denominator costs at most $C/p$. Thus the data change by
+$O_*(\rho)$, and the mean in \eqref{mean} becomes $1+O_*(\rho)$.
+Dividing by it gives the asserted normalised solutions, unique
+since the multipliers are distinct.
+
+On the left the singular coefficient is a fixed multiple of a
+Wronskian with the normalised regular solution, analytic in the
+equation parameters by the convergent Frobenius series.
+On the right use $W(U,f)$, analytic by \cref{sector}
+in the translated coordinate. Indeed the bounded remainder
+there is jointly analytic in $\rho,1/v$ near $(0,0)$.
+Consequently the two coefficients in the respective coordinates
+are constant times $T(-z)$ and $g(z)$ up to $O_*(\rho)$,
+also in relative error since nonzero meromorphic functions
+and their inverses have at most polynomial growth here.
+Returning from $w'$ multiplies the latter by $\ee^{zL/2}$.
+Dividing by the lower coefficients gives \eqref{ratio} because
+$g(z)T(z)=\calG(z)$.
+\end{proof}
+
+\paragraph{Connection formulae in the literature.}
+The same three gamma functions occur in the formula of Bonelli, Iossa, Panea Lichtig and
+Tanzini that connects a regular singular point of the confluent Heun equation with infinity
+\cite[eq.~(4.2.19)]{BIPT2023}. They derive it from Liouville theory. A further exponential
+factor there tends to one as the strip lengthens. Baerman, Bonori, Ravazzini and Teschner
+obtain such ratios from a nonlinear integral equation \cite[eq.~(B.18)]{BBRT2026}. For the
+present purpose the leading factor is enough, but its error has to be uniform as $p$ tends to
+zero.
+
+\section{Counting and resolving ties}\label{count}
+
+We first identify the parity in \eqref{level}. Modulo two the
+order of $Q$ is the sum over $\mathcal D$ of
+\[
+ T_d(r)=\#\{j\ge0:|d+1+2j|=r\}\pmod2 .
+\]
+The numerator in \eqref{gamma} has even order.
+Adding $T_d$ and $T_{-d}$ counts the progression with all
+integer $j$, since the negative indices reverse signs.
+This is even in the integral case and odd in the half-odd
+case. Thus we may reverse both $m-n$ and $k$. The two terms
+$T_{n-m}+T_{n+m}$ give exactly the finite list
+\[
+ \mathcal A=\{|n-m+1+2j|:0\le j<m\}.
+\]
+For integral $J$, $T_{-k}$ counts $|k|+1+2j$ for $j\ge0$.
+For $k=u+\half$ it counts $r=\ell+\half$ with
+$\ell=-u+2j$ or $\ell=u-1-2j$, $j\ge0$, $\ell\ge0$.
+These are exactly the right lists $\mathcal B$ of
+\cite[Section 1]{Ends}, with the half-odd index there equal to $u$.
+Hence $\delta_r=\one_{\mathcal A\triangle\mathcal B}(r)$.
+By \cite[Theorem 1.1]{Ends}, the limits of $L\sigma_i$ are the
+ordered multiset of the $\beta_{r,j}$, after removing exact zeros.
+
+The equation for the approximate phase is simply
+$pL+\arg Q(\kappa)=0$ modulo $\pi$, since the limiting argument
+is $\pi\delta_r/2$ modulo $\pi$. For each fixed record the
+left side in \eqref{level} has derivative $L+O(1)$ near zero,
+and the root has $p\sim\pi(j-\delta_r/2)/L$. By
+\cref{coefficient} the exact ratio has an argument within
+$O_*(\rho)$ of this prediction modulo $\pi$. Take points on
+opposite sides of the approximate root, at distance
+$\rho L^{N+1}$ for $N$ larger than the error exponent.
+Continuity gives a real ratio between them. \Cref{collapselemma}
+and \cref{prop:suff} give an exact singular value there,
+$4\Is E=2rp+O_*(\rho)$.
+
+It remains to ensure distinct levels when leading values coincide.
+With $\psi=\Gamma'/\Gamma$,
+\begin{equation}\label{psi}
+ \phi'_r(p)=\sum_{\pm}\Rs\left[
+ 2\psi(1\pm r+\ii p)-
+ \half\sum_{d\in\mathcal D}\psi((1+d\pm r+\ii p)/2)\right].
+\end{equation}
+Every real argument part $x$ here is a half-integer or integer.
+One may replace $x$ by $1-x$ in $\Rs\psi(x+\ii y)$ for $y>0$
+by the recurrence, since the real parts in the intervening
+sum cancel in pairs. In particular this removes any apparent
+poles and permits changing the sign of any $d$ by exchanging
+the two signs. For $x\ge1/2$,
+\[
+ \Rs\psi(x+\ii y)=\log |x+\ii y|+O(1/|x+\ii y|).
+\]
+Indeed in the logarithmic derivative of Euler's gamma product
+replace the partial sum of $v/(v^2+y^2)$ at $v=x,x+1,\ldots$
+by its integral. The error is bounded by total variation,
+at most $2/|x+\ii y|$. Thus for fixed $r$,
+$\phi'_r(p)=\log p+3\log 2+o(1)$ as $p\to\infty$.
+
+Write $h_r(y)=2r\phi_r(y/(2r))$. For $r\ne r'$ the two
+analytic functions differ as germs at zero, since their
+derivatives differ by a quantity tending to $\log(r'/r)$
+at infinity. If the first difference is of degree $d$, the
+roots of $Ly+h_r(y)=\beta=Ly'+h_{r'}(y')$ are separated
+by order $L^{-d-1}$ by the mean value theorem.
+This exceeds every error above. Ties necessarily involve
+different $r$, so all constructed levels are distinct for
+large $L$. The leading count through any fixed group, using
+also the first index above it, leaves no room for others.
+This proves \cref{thm:answer}.
+
+\section{The two integral lengths and their competitors}\label{examples}
+
+Write $D_i$ for the three absolute differences of pair sums.
+For half-odd $J$ formula \eqref{psi} at $r=\half$ reads
+\[
+ \phi'_{1/2}(0)=4-5\log 2-\gamma-\sum_{i=1}^3 H_{D_i-1/2},
+ \qquad H_j=\sum_{a=1}^j 1/a .
+\]
+Indeed the two arguments for $D_i=j+\half$ are $(1+j)/2$
+and $1+j/2$, so duplication gives their average as
+$\psi(1+j)-\log 2$. This recovers both half-odd cases of
+\cite[Theorem 7.1]{Three}.
+For integral $J$, \eqref{psi} instead gives
+\begin{align}
+ \phi'_1(0)&=2-\gamma-\sum_{i=1}^3 f(D_i),\label{cost}\\
+ f(0)&=0,\qquad f(x)=\psi(x/2)+\gamma+1/x\quad(x>0).\notag
+\end{align}
+For $D_i=0$ the two arguments become one after reflection.
+Otherwise apply the recurrence once. The first values are
+\[
+ f(1)=1-2\log 2,\qquad f(2)=\half,\qquad
+ f(3)=7/3-2\log 2 .
+\]
+In particular a difference of one helps.
+
+\begin{corollary}\label{integral}
+Among integral-$J$ patterns the eventual strict minimum against
+any other fixed pattern is attained at
+$(B-\half,B,B,B+\half)$. More generally at each fixed positive
+diameter $W$ admitting a pattern with leading coefficient $\pi$,
+the unique eventual winner has both outside gaps equal to
+$\half$. The minimal positive coefficient $\pi$ has lengths
+\[
+ \begin{array}{ll}
+ (B,B,B,B) & L+2-\gamma+O(L^{-2}),\\
+ (B-\half,B,B,B+\half) & L+4\log 2-\gamma+O(L^{-2}).
+ \end{array}
+\]
+Here length means $\pi/\sigma_1$ in the indicated examples.
+\end{corollary}
+\begin{proof}
+A coefficient $\pi$ requires an odd number of equal sums by the
+parity test, and only $r=1$ contributes to it. For sorted spins
+with outside gaps $\ell,u$ the differences are $|\ell-u|$,
+$\ell+u$ and $2W-\ell-u$. Apart from four equal spins the test
+therefore requires $\ell=u>0$. In this case the costs are
+$0,f(2\ell),f(2W-2\ell)$. On $x>0$ the last function in
+\eqref{cost} is strictly increasing and strictly concave,
+since
+\[
+ f'(x)=x^{-2}+2\sum_{j=1}^\infty (x+2j)^{-2}.
+\]
+The sum is minimised at $\ell=\half$ on
+$\half\le\ell\le W/2$, uniquely. This gives
+$f(1)+f(2W-1)$, smallest at $W=1$ and there strictly negative.
+All remaining patterns have leading coefficient $2\pi$.
+\end{proof}
+
+A useful warning comes from $(B-\half,B,B,B+1)$.
+Here $D_i=\half,\tfrac32,\tfrac32$ and the first two angular
+frequencies start at $\beta=\pi,3\pi/2$, respectively. The
+second has the larger length. In fact \eqref{psi} gives
+$\phi'_{3/2}(0)-\phi'_{1/2}(0)=16/3$. A comparison at finite
+$L$ should keep the entire phase. The companion paper \cite{Cross}
+compares the predicted crossing with
+the ordinary equation before passage to the end limits.
+
+\section{How the results were found, and the use of AI}\label{history}
+A session of Anthropic's Claude checked \cite{Three} and noticed that in $z=\cosh(s+\ii t)$ the
+potential is the imaginary part of a rational function. The operator is then a multiple of the
+difference of an ordinary operator and its conjugate. OpenAI's Codex found the proofs of this
+paper from there and first wrote them. An earlier version cut the strip in the middle and
+matched the two ends at the cut. Solving the equation on the whole strip before going to the
+limit gave the exponentially small error of \cref{thm:answer}.
+
+\paragraph{Use of AI.}
+Another Codex session reviewed the paper. The Claude session then went through it line by line
+and derived its steps again. Without the ordinary equation, it had found the constant term of
+\eqref{effective} for all $r$ and both residues of $J$ by fitting numbers from five-spin
+matrices, and its formula is the one that follows from \eqref{psi}. For integral $J$, the
+$21$ levels that it extrapolated from matrices with $J=3$ agree with that formula to within
+$0.054$. These tests are not part of the proofs. The same session searched the literature and
+added the outside references, with the sentences that go with them. It also set the paper in
+its present form. The paper has not yet been read by an independent human expert, and it has not
+been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BBRT2026}
+J.~Baerman, G.~Bonori, G.~Ravazzini and J.~Teschner, Solving Heun's equation through a
+non-linear integral equation, arXiv:2612.11899v2 (2026).
+
+\bibitem{BIPT2023}
+G.~Bonelli, C.~Iossa, D.~Panea Lichtig and A.~Tanzini, Irregular Liouville correlators and
+connection formulae for Heun functions, \emph{Commun. Math. Phys.} 397 (2023) 635--727;
+doi:\href{https://doi.org/10.1007/s00220-022-04497-5}{10.1007/s00220-022-04497-5}; numbering as in
+arXiv:2201.04491v3.
+
+\bibitem{EFK2021}
+P.~Etingof, E.~Frenkel and D.~Kazhdan, An analytic version of the Langlands correspondence
+for complex curves, \emph{Proc. Sympos. Pure Math.} 103.2 (2021) 137--202;
+doi:\href{https://doi.org/10.1090/pspum/103.2/01856}{10.1090/pspum/103.2/01856}; numbering as in
+arXiv:1908.09677v4.
+
+\bibitem{Cross}
+J.~Z. Fitch, A crossing at the bottom of the strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Three}
+J.~Z. Fitch, Three harmonic numbers, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{JW1999}
+R.~A. Janik and J.~Wosiek, A solution of the odderon problem, \emph{Phys. Rev. Lett.} 82 (1999)
+1092--1095; doi:\href{https://doi.org/10.1103/PhysRevLett.82.1092}{10.1103/PhysRevLett.82.1092}; numbering as in
+arXiv:hep-th/9802100v1.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al. (eds.);\newline
+\url{https://dlmf.nist.gov}.
+
+\end{thebibliography}
+
+\end{document}

@@ -6,7 +6,7 @@ Three drafts of 30 December 2026. No independent expert has read them, and there
 - *Which End Is Free?*, 11 pages: [`ends.pdf`](ends.pdf), source [`ends.tex`](ends.tex)
 - *Three Harmonic Numbers*, 12 pages: [`three.pdf`](three.pdf), source [`three.tex`](three.tex)
 
-They extend the three papers on [the half-strip](../strip/README.md) from the half-step family and its shifts to every fixed pattern of the four outer spins. Let T be the equal-weight operator and J the common spin. Write the outer spins in order as x ≤ y ≤ z ≤ w and put B = y. Keep their differences fixed. Write q₁ ≤ q₂ ≤ … for the positive eigenvalues of 8T.
+They extend the three papers on [the half-strip](../strip/README.md) from the half-step family and its shifts to every fixed pattern of the four outer spins. Four more drafts, in the folder [`phase`](phase/README.md), continue them. Let T be the equal-weight operator and J the common spin. Write the outer spins in order as x ≤ y ≤ z ≤ w and put B = y. Keep their differences fixed. Write q₁ ≤ q₂ ≤ … for the positive eigenvalues of 8T.
 
 - **The limits exist (first paper, Theorem 1.1).** Let B grow so that (J + ½)/√(2B + 1) tends to a positive number c. Then q_i/(4B) tends to σ_i, the i-th positive singular value of a differential operator on a half-strip. This holds for integral and half-odd J. Theorem 6.1 gives convergence in operator norm.
 - **All low levels for small c (second paper, Theorem 1.1).** Put L = log(1/c²). As c tends to zero, L σ_i tends to the i-th number of an explicit list. The table shows the first number, a.
@@ -23,16 +23,17 @@ They extend the three papers on [the half-strip](../strip/README.md) from the ha
 
 **One switch at B = 16.** Raise the half-step family by one unit in total, either all on one spin or half a unit on each of two. For J up to 7/2 the split has the smaller gap. From J = 9/2 to 127/2 the single raised spin does. This is proved with interval arithmetic (second paper, Section 6).
 
+**Answered since.** The next term for integral J, and for all levels after the first, is in [*One Equation for the Five-Spin Strip*](phase/phase.pdf). The note [`conjecture.md`](conjecture.md) has the same formula, found from numbers.
+
 **Open.**
 
 - Whether q₁/(J√B) has a positive lower bound over all five spins, and where it is least.
-- Which fixed pattern has the smallest gap when J is near 2√B. The first paper gives all these limits but does not put them in order.
+- Which fixed pattern has the smallest gap when J is near 2√B. The first paper gives all these limits but does not put them in order, and neither does the exact equation in [`phase`](phase/README.md).
 - What happens when the differences grow with B, up to the case where the largest spin runs away.
-- The next term for integral J, and for all levels after the first. A note, [`conjecture.md`](conjecture.md), has a formula that agrees with the tests made so far. It is not proved.
 
 ## How soon the limits set in
 
-This is numerical and not proved. For small c the limits can set in very late. Take (B − ½, B, B, B + 1) and J = 7/2. The level that decides the limit is the second one until B is somewhere between 5·10⁵ and 10⁶. Below that the least level is another one, which appears to have the limit 3π/2 instead of π.
+The numbers for finite spins in this section are numerical and not proved. For small c the limits can set in very late. Take (B − ½, B, B, B + 1) and J = 7/2. The level that decides the limit is the second one until B is somewhere between 5·10⁵ and 10⁶. Below that the least level is another one, which has the limit 3π/2 instead of π. In the limit of large spins the two levels change places at log(1/c²) = 11.3525…, which [*A Crossing at the Bottom of the Strip*](phase/crossing.pdf) proves with interval arithmetic.
 
 ## The programs
 

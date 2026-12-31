@@ -1,0 +1,5 @@
+PASS. Period commutator, Jacobi diagonal and three-factor edge product.
+PASS. Rational simplification of two first-order connection variations.
+PASS. Regular upper corner equation and logarithmic source term.
+PASS. 969 patterns, 22 frequencies each. Parities, signed products,
+paired distances, pole reconstruction and injectivity through diameter 8.

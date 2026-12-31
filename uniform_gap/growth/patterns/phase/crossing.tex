@@ -1,0 +1,601 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={A Crossing at the Bottom of the Strip},pdfauthor={John Zachary Fitch},
+  pdfsubject={The two lowest levels of the limiting five-spin strip for outer spins (B-1/2, B, B, B+1) cross transversely at L = 11.35253539877...},
+  pdfkeywords={loop quantum gravity, volume operator, level crossing, interval arithmetic, computer-assisted proof,
+  MSC 2020 81Q10, 65G20, 34L15, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\ol}{}\renewcommand{\ol}{\overline}
+
+\begin{document}
+
+\begin{center}
+\estitle{A Crossing at the Bottom of the Strip}\\[4pt]
+\essubtitle{Two angular frequencies exchange the five-spin gap}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} For outer spins $(B-\half,B,B,B+1)$ the gap of the limiting
+strip has a transverse crossing at $L=11.35253539877\ldots$.
+The two levels have distinct ordinary eigenvalues, equal imaginary
+parts and unequal velocities. A calculation with balls encloses
+the intersection. A separate argument counts the levels below
+a moving comparison value for a strip made from two end equations.
+The change in potential is small enough to prove that the two
+meeting levels are the lowest. We use different pairings for
+these two tasks.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 65G20, 34L15, 83C45.
+\end{quote}
+
+\section{The switch}\label{intro}
+
+Take the equal-weight operator $8T$ with the four outer spins
+in the abstract. The common spin $J$ is half-odd. First take
+$B\to\infty$ with $(J+1/2)/\sqrt{2B+1}\to c>0$ and put
+$L=\log(1/c^2)$. The ordered positive levels satisfy
+$q_i/[2(2B+1)]\to\sigma_i$ by \cite{Patterns}. We work on
+this limiting strip. The two branches here have angular
+frequencies $r=1/2,3/2$ in the long-strip limit, both with
+first index $j=1$ in \cite{Phase}. Their leading values
+$L\sigma$ are $\pi$ and $3\pi/2$. Keeping the phase in that
+paper predicts an intersection near $11.353046$. The check
+of \cite{Ends} on matrices had shown a change in
+the lowest wave between lengths eleven and twelve.
+
+\begin{theorem}{The two lowest levels cross}{switch}
+There is a length $L_*$ with
+\begin{align*}
+ 11.35253539877367 &< L_* <11.35253539877368,\\
+ 0.32192678339705 &< \sigma_1(L_*)=\sigma_2(L_*)
+                         <0.32192678339706,\qquad
+ \sigma_3(L_*)>0.479 .
+\end{align*}
+The $r=1/2$ branch there has derivative between $-0.036$ and
+$-0.029$ in $L$, and the $r=3/2$ branch between $-0.026$ and
+$-0.019$. Locally the latter is lowest on the shorter side and
+the former on the longer side.
+\end{theorem}
+
+This is a local exchange of the two lowest levels. We make
+no assertion about other crossings elsewhere or exact
+degeneracy on a finite grid. The proof of the rank bound
+uses only the end solutions and earlier leading counts.
+The identification by global analytic labels uses
+\cite{Complete}. The root certificate is \texttt{crossing.py}
+with output in \texttt{crossing.txt}.
+
+\paragraph{Why the levels can cross.}
+In a family with one real parameter two levels usually avoid each other. In integrable models
+they do cross, and a second conserved quantity that depends on the parameter accounts for it
+\cite[Section 6]{YAS2002}. Here the real part of the ordinary eigenvalue plays this role. At
+the meeting point it is near $0.0366$ on one branch and near $0.5596$ on the other.
+
+\section{Excluding the third level}\label{rank}
+
+Take first the two equal spins as a pair, so
+$m=0,n=3/2,k=-1/2$ in \cite{Phase}. The other pairings give
+the same positive list. In this pairing there are no source
+zeros by \cite{Ends}. Write
+\[
+ H=2\partial_s\partial_t+V_0+W,\qquad
+ V_0=\frac{\sinh s\sin t}{2}\left(
+ \frac1{(\cosh s-\cos t)^2}+\frac8{(\cosh s+\cos t)^2}\right),
+\]
+where $W=\half\sinh s\sin t(2k\rho+\rho^2\cosh s\cos t)$,
+$\rho=\ee^{-L}$. Use the source closure in \cite{Patterns},
+with zero traces on $s=0,t=0$. Write $S=L/2$. On the left
+of $S$ retain only $V_0$. On the right retain only
+\[
+ V_R=\half u\sin t\,(2k+u\cos t),\qquad u=\ee^{s-L}/2 .
+\]
+Call the resulting operator $H_{\mathrm{cut}}$ with the same domain.
+For $L\ge11$,
+\begin{equation}\label{smallchange}
+             \norm{H-H_{\mathrm{cut}}}\le10\ee^{-S}.
+\end{equation}
+Indeed $|W|\le\ee^{-S}$ on the left. On the right
+$V_0\le9\ee^{-s}/(1-\ee^{-s})^4$ and
+$|W-V_R|\le\ee^{-L-s}$.
+
+\begin{lemma}\label{third}
+For $L\ge11$ exactly two singular values of $H_{\mathrm{cut}}$, counting
+any source zeros, are below $5.04/L$, and none lie in
+$[5.04/L,5.84/L]$. Consequently
+\[
+ \sigma_2(L)\le5.04/L+10\ee^{-L/2},\qquad
+ \sigma_3(L)\ge5.84/L-10\ee^{-L/2}.
+\]
+\end{lemma}
+\begin{proof}
+The singular values including zeros vary continuously here.
+For detail, straighten the moving junction by a diffeomorphism
+as in \cite[Section 2]{Complete} with displacement $\eta/2$ near
+$S$ and $\eta$ near infinity when $L$ increases by $\eta$.
+This gives equivalent graph norms on one domain, continuous
+forms, and compact graph embedding. The min--max principle
+also bounds each change in singular value under
+\eqref{smallchange} by $10\ee^{-S}$. At sufficiently large
+$L$ the count is therefore two by \cite{Ends}. It suffices
+to exclude equality on $[11,\infty)$.
+
+Suppose $(F,G)$ is a singular pair there at $\sigma=b/L$,
+$5.04\le b\le5.84$.
+For each $r=1/2,3/2,\ldots$ put $p=\sigma/(2r)$,
+$\kappa=r+\ii p$. Use the normalised sines $e_r$ and cosines
+$g_r$. We test against the exact pairs for the two end
+equations, with angular traces at $S$ of the form
+\[
+         (\sin\alpha\,e_r,\cos\alpha\,g_r)+\text{error}.
+\]
+The phases on the two sides are, modulo $\pi$,
+\begin{align*}
+ \alpha_L &= pS+\pi/2+\arg[T(\kappa)/T(-\kappa)],\\
+ \alpha_R &=-pS+\pi/2-\arg[g(\kappa)/g(-\kappa)],
+\end{align*}
+where $T,g$ are given in \cite[Section 4]{Phase}.
+
+To verify this directly, at either end take the normalised
+ordinary solutions $f_\kappa,f_{-\kappa}$ of that paper's Gauss
+or Kummer equation, with leading exponentials
+$\exp(\pm\kappa w/2)$ or $\exp(\pm\kappa(w-L)/2)$, $w=s+\ii t$.
+Use $\Rs(C f_\kappa\ol{f_{-\kappa}})$ and take its negative odd
+and even parts, scaled by $\sqrt{2/\pi}$. On the left choose
+$|C|=1$ so the lower singular column
+$(T(-\kappa),T(\kappa))^{\mathsf T}$ is null.
+This gives the first phase. The half-turn proof in
+\cite[Sections 2--3]{Phase} uses only the exponents and multipliers
+for both corners, so applies at $\rho=0$, including the
+source graph cutoff. On the right use the growing column
+$(g(\kappa),g(-\kappa))^{\mathsf T}$, giving the second phase and
+the decaying pair of \cite[Lemma 4.1]{Complete}.
+In particular their phase difference is
+\begin{equation}\label{angle}
+ \alpha_L-\alpha_R\equiv
+       b/(2r)+\pi\delta_r/2+\phi_r(p)\pmod\pi ,
+\end{equation}
+where $\delta_r=1$ exactly at $3/2,7/2,11/2,\ldots$.
+
+\paragraph{An explicit trace bound.}
+For either side, differentiation in $t$ of the errors at $S$
+gives a synthesis operator of norm below $0.06$ from real
+$\ell^2$ to pairs in $L^2_t$. Here are estimates with room
+for the two signs of a folded frequency. After removal of
+the leading exponentials, write the ordinary series as
+$\sum c_j^\pm z^j$, $c_0^\pm=1$, with $z=\ee^{-w}$ on the
+left and $\ee^{w-L}$ on the right. The left recurrence is
+\[
+ j(j\mp\kappa)c_j^\pm=\sum_{l=1}^j A_l c_{j-l}^\pm,\qquad
+ |A_l|\le9l/4
+\]
+by expanding the rational terms. On the right interchange
+the signs in the denominator, with $A_1=k/8,A_2=1/64$
+and other coefficients zero. In both cases
+$|j\mp\kappa|\ge1/2$ and induction gives $|c_j^\pm|\le7^j$
+since $(9/2)\sum_{l\ge1}l7^{-l}<1$. Also
+$|j\mp r||c_j^\pm|\le7^j$ with the corresponding sign,
+and at $j=1$ this bound improves to $9/4$.
+
+For series indices $j,l$ in the product the frequency is
+$r-j+l$ or $r+j-l$. The angular derivative times the product
+of coefficients costs at most $(1+j+l)7^{j+l}$ when $j+l\ge2$,
+by using the preceding bound on one nonconstant factor and
+adding the other index. At degree one it costs at most $9/4$
+per term. For each $j,l$ the complex exponentials are
+orthogonal in $r$ on $(-\pi,\pi)$. Taking the real part and
+the normalised odd and even projections costs at most
+$\sqrt2$ in the resulting pair norm. Thus the total cost is
+bounded by
+\[
+ \sqrt2\left[\frac92\ee^{-S}
+ +\sum_{d\ge2}(1+d)^2(7\ee^{-S})^d\right]<0.06
+\]
+using $\ee^{-S}<1/240$.
+
+\paragraph{An explicit angle bound.}
+We claim that
+\begin{equation}\label{separate}
+           r|\sin(\alpha_L-\alpha_R)|>0.15 .
+\end{equation}
+Use the digamma formula in \cite[Section 5]{Phase}, reflecting
+every real part $x$ to $\max(x,1-x)$. The three differences
+are $1/2,3/2,3/2$. From the logarithmic derivative series,
+\[
+ 0\le\Rs\psi(x+\ii y)-\psi(x)
+ \le y^2(x^{-3}+1/(2x^2))\le10 y^2\quad(x\ge1/2).
+\]
+Thus $-7.5p^2\le\phi_r'(p)-\phi_r'(0)\le40p^2$.
+For $r=1/2$ the upper constant improves to $22$ from the
+two numerator arguments $1/2,3/2$. Here
+$\phi_r'(0)=2-5\log2-\gamma$ lies in $(-2.05,-2)$.
+Integration to $p\le5.84/11$ puts $b+\phi_r(p)$ between
+$3.56$ and $5.89$. For $r=3/2$ the initial derivative increases
+by $16/3$. With $p\le5.84/33$ we get
+$1.68\le b/3+\phi_r(p)<2.8$. These two ranges give
+\eqref{separate} by sine and absolute cosine respectively.
+
+For $r\ge5/2$ all six denominator arguments after reflection
+are between $1$ and $r$. The numerator arguments are $r,r+1$.
+Since $\psi$ increases and $\psi(x)\le\log x$ (compare
+the harmonic sum with its integral),
+\[
+ 0<\psi(r)+2/r-7.5p^2\le\phi_r'(p)
+               \le4\log(r+1)+2.2 .
+\]
+The first inequality follows already from $\psi(2)=1-\gamma$
+and $p\le5.84/55$. Hence $b/(2r)+\phi_r(p)$ lies between
+$b/(2r)$ and $2$ at $r=5/2$, and between $b/(2r)$
+and $1.46$ at all $r\ge7/2$, by monotonicity of the upper
+bound after division by $r$. This proves \eqref{separate}.
+
+\paragraph{The two rows.}
+Let $f_r,z_r$ be the sine and cosine coefficients of the
+actual pair at $S$. They exist and are continuous through
+the junction by the interior equations in \cite[Section 3]{Complete},
+which only use boundedness of the potential on interior bands.
+Green's identity with the end pairs gives on each side
+\[
+ \norm{\big(r(\cos\alpha\, f_r-\sin\alpha\, z_r)\big)_r}_2
+                  \le0.06\norm{(f,z)}_2 .
+\]
+Indeed the boundary pairing vanishes for exact solutions of
+the same end problem at the same parameter. Put the angular
+derivative on each test trace as in \cite[Section 5]{Complete}.
+Duality gives exactly the estimate above. Equivalently one
+can use smooth cutoffs tending to the junction from each side.
+The two unit rows for a given $r$ have determinant of modulus
+$|\sin(\alpha_L-\alpha_R)|$, and largest singular value
+at most $\sqrt2$. By \eqref{separate} the norm of the stacked
+rows after multiplication by $r$ is bounded below on each
+vector by $0.15/\sqrt2$ times its norm. This contradicts
+the upper bound $0.06\sqrt2$ unless the entire trace vanishes.
+The interior evolution then gives the zero pair. This proves
+the lemma.
+\end{proof}
+
+\section{A regular upper corner}\label{point}
+
+Change the pairing to $m=1,n=1/2,k=3/2$. This makes the
+upper corner an ordinary point of the scalar equation. Use
+$E=t_0+\ii\sigma/4$ with $t_0>0$ and put
+\begin{align*}
+ z&=\sinh^2(w/2),&
+ a&=E+(6\rho+\rho^2-1)/16,&
+ D_1&=3\rho/4+\rho^2/4,& H_1&=\rho^2/4.
+\end{align*}
+Factoring out $z^{3/4}$ in the ordinary equation $Df=Ef$
+of \cite{Phase} gives
+\begin{equation}\label{ode}
+ z(1+z)y''+(2+5z/2)y'
+           +(1/2-a-D_1z-H_1z^2)y=0.
+\end{equation}
+In fact the potential in $f''$ besides $E$ is
+$3/(16z)+3\rho(1+2z)/8+\rho^2(1+2z)^2/16$.
+Use two solutions
+\begin{equation}\label{basis}
+ Y=\sum_{n\ge0}u_nz^n,\qquad
+ Z=-1/z+\sum_{n\ge0}v_nz^n-aY\log z,\qquad u_0=1,\ v_0=0 .
+\end{equation}
+Their original functions $U=z^{3/4}Y$, $V=z^{3/4}Z$ have
+$w$-Wronskian one by the leading terms. All branches start
+on the positive axis. For calculations on $-1<z<0$ use
+$\log|z|$ in \eqref{basis} and denote the resulting second
+function by $Z_0$.
+
+At $z=-1$ the two exponents in \eqref{ode} are $0,1/2$.
+Let $R_0,R_1$ be the ratios of the corresponding coefficients
+of $Z_0$ to those of $Y$, respectively. Write
+\[
+ R_\infty=\lim_{z\to+\infty} Z(z)/Y(z).
+\]
+The denominators in these definitions are nonzero in the
+calculation below. The limit is the ratio of growing
+coefficients on the positive ray. Indeed $U$ grows there by
+the estimate in \cref{bounds}, and the recessive
+solution divided by $U$ tends to zero.
+
+\begin{lemma}\label{test}
+Assume $a\ne0$ and that the three ratios are defined with
+$R_1\ne R_0$. For real $\rho>0$ and $\sigma>0$ the two conditions
+\begin{equation}\label{two}
+ \Rs\frac{R_1-R_0}{a}=0,\qquad
+ \Rs\frac{R_\infty-R_0}{a}=0
+\end{equation}
+suffice for a singular pair with ordinary parameter $E$.
+\end{lemma}
+\begin{proof}
+For the column $(U,V)^{\mathsf T}$ use the Hermitian form
+whose value on $(u,v)$ is
+\[
+                 \Rs\left[\frac{\ol u v-R_0|u|^2}{a}\right].
+\]
+The singular column at zero has first entry zero. The positive
+half-turn at zero is
+\[
+            R=-\ii\begin{pmatrix}1&0\\-2\pi\ii a&1\end{pmatrix},
+\]
+preserving this form. At the upper ordinary point the positive
+half-turn $Q$ has eigenvalues $+1,-1$ on the value and
+derivative columns. Their second-to-first ratios are
+$R_0-\pi\ii a,R_1-\pi\ii a$, since the logarithm acquires
+$\pi\ii$ on approach from above the negative $z$ axis.
+Both are null by the first equation. Thus $Q$ negates the
+form in this eigenbasis, and translation $M=QR$ negates it
+as well. Since $Q_{12}=-2/(R_1-R_0)$ we have
+\begin{equation}\label{trace}
+                    \tr M=4\pi a/(R_1-R_0).
+\end{equation}
+This is purely imaginary and nonzero. With determinant one,
+the two multipliers are purely imaginary and off the unit
+circle. In their basis the form has zero diagonal, since
+$M$ negates the form. The positive growing column $B$ is
+null by the second equation. As in \cite[Section 3]{Phase} the
+other one is a multiple of $(M-qI)B$ with $q=\ee^{\pi\ii(k-1)}$.
+Both diagonal factors are purely imaginary in that basis, so
+this column is null too. Proposition 2.2 of \cite{Phase} gives
+the assertion.
+\end{proof}
+
+\section{Enclosures for the connection coefficients}\label{bounds}
+
+We give the details needed to check the interval certificate
+without trusting a special-function solver. The program uses
+Arb real and complex balls \cite{Johansson2017} through \texttt{python-flint}.
+Its four unknowns in order are
+\[
+                 x=(t_1,t_2,\sigma,p_0),\qquad
+             \rho=p_0/10^5,\quad E_i=t_i+\ii\sigma/4 .
+\]
+Here $p_0$ is a scaled input parameter unrelated to the wave
+number $p$ of \cref{rank}. Let $F(x)$ be the four
+left sides of \eqref{two} in order, first at $E_1$ then at
+$E_2$. The centre $x_0$ consists of the four exact decimal
+strings in \texttt{center} in the program. Its rounded values
+are $0.03658658$, $0.55962365$, $0.32192678$ and $1.17396871$.
+Use degree $N=430$ and 920 bits of working precision.
+
+\paragraph{Both regular singular expansions.}
+For each series omit indices below zero except for $v_{-1}=-1$.
+With $b_n=a-n(n-1/2)$ the recurrences for $n\ge1$ are
+\begin{align*}
+ n(n+1)u_n&=b_n u_{n-1}+D_1u_{n-2}+H_1u_{n-3},\\
+ n(n+1)v_n&=b_n v_{n-1}+D_1v_{n-2}+H_1v_{n-3}\\
+           &\hspace{12mm}+a[(2n+1)u_n+(2n-1/2)u_{n-1}].
+\end{align*}
+The additional terms follow by applying \eqref{ode} to
+$Y\log z$. For the two upper series write
+$(1+z)^{e/2}\sum c_n(1+z)^n$ with $e=0,1$, $c_0=1$.
+For $l=2n+e$,
+\[
+ \frac{l(l-1)}4 c_n=
+ \left(\frac{l(l-1)}4-a+D_1-H_1\right)c_{n-1}
+ -(D_1-2H_1)c_{n-2}-H_1c_{n-3}.
+\]
+Each series and its derivative are evaluated at argument of
+modulus $1/2$ before restoring powers and logarithms.
+The program checks $|a|<1$, $|D_1|<10^{-3}$, $|H_1|<10^{-8}$
+and modulus below 16 for the last three coefficients of each
+series. At each further step their common bound grows by at
+most $1.1$. Indeed the $u$ and $c$ rows cost at most $1.001$
+times the preceding maximum, and the extra $v$ terms cost
+less than $5/n$ times it. Thus
+$10^6\,2^{-N}$ bounds both tails, by summing
+$16(1.1)^j2^{-N-j}$ times $2(N+j)$ for $j\ge1$.
+At $z=-1/2$ the two coefficient ratios use the elementary
+two by two determinants against the opposite upper solution.
+At $z=1/2$ keep both Cauchy data.
+
+\paragraph{The positive ray.}
+From $z_0=1/2$ take 96 steps multiplying the current centre
+by $6/5$. With $z=z_0(1+x)$ and $t=z_0/(1+z_0)$ the local
+equation is
+\[
+ (1+x)(1+tx)y''+(2+t/2+5tx/2)y'
+                     +(q_0+q_1 x+q_2 x^2)y=0 ,
+\]
+where the last polynomial is $t(1/2-a-D_1z-H_1z^2)$.
+The derivatives here are in $x$. For either Taylor series
+with coefficients $b_j$ the next coefficient satisfies
+\begin{align*}
+ -(n+1)(n+2)b_{n+2}
+ &= (n+1)((1+t)n+2+t/2)b_{n+1}\\
+ &\quad +(tn(n+3/2)+q_0)b_n+q_1b_{n-1}+q_2b_{n-2}.
+\end{align*}
+The program checks $\sum|q_i|<10^5$. If $M$ bounds the
+last four coefficients through $N$, then
+$|b_{N+j}|\le M4^j$ for $j\ge1$. Indeed for $n\ge N-1$
+the sum of absolute coefficients in the recurrence after
+division by $(n+1)(n+2)$ is at most
+\[
+             2+1+10^5/(N(N+1))<4 .
+\]
+At step $j$ each of the four inputs is bounded by $M4^{j-1}$.
+Evaluation at $h=1/5$ therefore costs at most $100NMh^N$
+in either tail. For the larger, differentiated tail the bound is
+\[
+  Mh^{N-1}\sum_{j\ge1}(N+j)(4h)^j
+     =(20N+100)Mh^N<100NMh^N.
+\]
+Multiply the new $x$ derivative by $1+h$ for the next step.
+
+\paragraph{The infinite tail and analytic bounds.}
+For $E$ and $\rho$ in the complex neighbourhoods below the
+coefficient multiplying $U$ in $U''$ on the real $w$ axis
+has real part at least $1/100$. Indeed $\Rs E>1/100$,
+$\Rs\rho>0$, $\Rs(\rho^2)>0$. Thus $g=|U|$ satisfies
+$g''\ge g/100$ by differentiating the modulus wherever
+nonzero. It starts positive and increasing near zero and
+remains so. For $w\ge w_0>0$,
+$g(w)\ge g(w_0)\cosh((w-w_0)/10)$. The Wronskian now gives
+\begin{equation}\label{tail}
+ \left|R_\infty-\frac{Z(z_0)}{Y(z_0)}\right|
+ \le\int_{w_0}^\infty |U(w)|^{-2}\dd w
+ \le 10/|U(w_0)|^2,\qquad z_0=\sinh^2(w_0/2).
+\end{equation}
+For point evaluations the program checks final $z_0>19\cdot10^6$
+and $|Y(z_0)|>10^{45}$, allowing error $10^{-90}$.
+
+For the analytic bound take the complex polydisc about $x_0$
+of coordinate radius $10^{-5}$. The program encloses these
+parameters at once in the first series calculations. It checks
+the real-part conditions above, $|a|>1/100$, both corner
+ratios below 100 in modulus and their difference above $1/100$.
+At $z_0=1/2$ it checks $|Y|>1/2$, $|Z|<100$. Hence
+$|U|>1/4$ there and $|R_\infty|<200+160$ by \eqref{tail}.
+Uniform convergence on the ray gives holomorphy. Thus each
+complex quotient in \eqref{two} is holomorphic and bounded
+by $10^6$ on this polydisc.
+
+\section{A root and two velocities}\label{root}
+
+Use the real cube $\norm{x-x_0}_\infty\le10^{-30}$.
+On the half polydisc the Cauchy inequalities bound every
+second partial derivative of the quotients by $8\cdot10^{16}$.
+The same bound holds for the real parts in real directions.
+The program encloses $F(x_0)$ and the matrix $G$ of forward
+differences with step $h=10^{-32}$, recomputing only the pairs
+affected by each coordinate. Enlarge each entry of the matrix
+by $10^{-12}$ to get an interval matrix $\mathcal J$
+enclosing $F'$ on the cube, since
+\[
+          8\cdot10^{16}(h+4\cdot10^{-30})<10^{-12}.
+\]
+Let $K$ be the inverse of the matrix of ball midpoints before
+enlargement. Using row-sum norms the certificate checks
+\[
+ \norm{F(x_0)}_\infty<10^{-49},\quad
+ \norm{I-K\mathcal J}_\infty<1/2,\quad
+ \norm{KF(x_0)}_\infty<10^{-30}/2.
+\]
+Thus $x\mapsto x-KF(x)$ contracts the cube into itself.
+There is a unique root in that cube. Verification steps of this kind are standard
+\cite{Rump2010}. The enclosures give
+the length and common level in \cref{thm:switch}.
+For each pair of rows $(f,g)$ the two by two determinant
+in its own $(t_i,\sigma)$ is bounded away from zero, so the
+two roots continue locally as functions of $L$. Their slopes
+follow by implicit differentiation,
+\[
+ \frac{\dd\sigma}{\dd L}
+   =p_0\,\frac{f_{t_i}g_{p_0}-g_{t_i}f_{p_0}}
+                   {f_{t_i}g_\sigma-g_{t_i}f_\sigma}.
+\]
+The program checks the slope intervals of the theorem in the
+order $i=1,2$.
+
+By \cref{test} and independence for distinct ordinary
+eigenvalues in \cite{Phase}, at least two levels meet here.
+\Cref{third} and pairing independence give
+$\sigma_3\ge 5.84/11.36-10\ee^{-11.35/2}>0.479$.
+Thus the meeting is precisely a double
+gap and the two continuations supply the whole bottom cluster.
+
+\section{Identifying the angular frequencies}\label{labels}
+
+For $L\ge11.35$ the two bounds of \cref{third} are
+strictly separated since $20L\ee^{-L/2}<0.8$. Thus the
+two analytic branches through the crossing remain the bottom
+cluster all the way to infinity, and $\sigma_2<0.5$.
+Use the second pairing of \cref{point}. By
+\cite[Section 6]{Complete} the ordinary eigenvalue $E$ on each
+branch is real analytic locally even through crossings. Its
+period trace is purely imaginary on the long-strip tail by
+\cite[Sections 3--5]{Phase}, hence throughout by continuation.
+
+On the line $\Rs E=1/4$, $0\le\Is E\le1/8$, the trace cannot
+be purely imaginary in this range of $L$. To check this bound
+the ordinary transfer along $w=2+\ii t$, $0\le t\le2\pi$,
+using data $(f,f'/0.7)$. At $\rho=0$ the trace is
+$2\cos(2\pi\sqrt E)$. Here
+$1/2\le\Rs\sqrt E<0.52$, so its real part is less than $-1.9$.
+On this contour $|\cosh w|\le\cosh 2$ and
+$|\cosh w-1|\ge\cosh 2-1$. Thus the first-order coefficient
+matrices in $t$ at both parameters have Euclidean operator
+norm at most $0.7$, using
+$|E|+3/[8(\cosh 2-1)]+0.00003<0.49$.
+Their difference has norm below $0.00005$.
+By variation of constants the trace changes by at most
+$4\pi\ee^{1.4\pi}\,0.00005<0.06$.
+
+Consequently the two ordinary eigenvalues stay on their
+respective sides of this line. On the tail their real parts
+tend to $r^2/4$ by \cite[Section 4]{Phase}, for the two leading
+frequencies $1/2$ and $3/2$. At the crossing the enclosed
+$t_1,t_2$ are on opposite sides in this order. Indeed the
+locally continued roots give simple singular values off the
+meeting point by the slope bounds and the rank count, so their
+ordinary parameters agree with those of the analytic branches
+by independence. This identifies the labels and proves
+\cref{thm:switch}.
+
+\section{How the results were found, and the use of AI}\label{history}
+A session of Anthropic's Claude met the exchange of the two waves when it compared the
+prediction of \cite{Ends} with five-spin matrices. At moderate lengths the lowest level was not
+the one that the limit singles out. OpenAI's Codex then predicted the place of the crossing
+from the phase in \cite{Phase}, found the proofs of this paper and first wrote them.
+
+\paragraph{Use of AI.}
+Four further Codex sessions reviewed parts of the paper. Two of them found the same mistake in
+the first draft. It bounded each new Taylor coefficient on the positive ray by three times the
+earlier ones, and the first step of that induction was not justified. The bound is now four.
+The program had allowed for the larger error from the start and did not change. The Claude
+session then went through the paper line by line, derived its steps again and reran the program,
+with the same output. It also compared the crossing with
+five-spin matrices of common spin $\tfrac32$. A formula that is not yet proved for a fixed common
+spin puts it near $B=178{,}523$ there. On the matrices the two lowest levels are only
+$4\cdot10^{-6}$ apart at $B=178{,}500$, and further apart on both sides. The same session searched the literature and added the outside
+references, with the sentences that go with them. It also set the paper in its present form. The
+paper has not yet been read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Complete}
+J.~Z. Fitch, Completeness of separation, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Phase}
+J.~Z. Fitch, One equation for the five-spin strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Johansson2017}
+F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic,
+\emph{IEEE Trans. Comput.} 66 (2017) 1281--1292; doi:\href{https://doi.org/10.1109/TC.2017.2690633}{10.1109/TC.2017.2690633}.
+
+\bibitem{Rump2010}
+S.~M. Rump, Verification methods: rigorous results using floating-point arithmetic, \emph{Acta
+Numer.} 19 (2010) 287--449; doi:\href{https://doi.org/10.1017/S096249291000005X}{10.1017/S096249291000005X}.
+
+\bibitem{YAS2002}
+E.~A. Yuzbashyan, B.~L. Altshuler and B.~S. Shastry, The origin of degeneracies and crossings
+in the 1d Hubbard model, \emph{J. Phys.~A} 35 (2002) 7525--7547;
+doi:\href{https://doi.org/10.1088/0305-4470/35/34/319}{10.1088/0305-4470/35/34/319}; numbering as in
+arXiv:cond-mat/0201551v1.
+
+\end{thebibliography}
+
+\end{document}

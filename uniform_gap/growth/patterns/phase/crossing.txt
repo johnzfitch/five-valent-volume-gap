@@ -1,0 +1,11 @@
+Precision 920 bits, series degree 430
+Regular trace lower bound > 1/2, corner ratios bounded by 100
+Regular trace lower bound > 1/2, corner ratios bounded by 100
+Residual norm [9.8412516e-55 +/- 4.05e-63]
+Derivative bound on the Newton map [0.0014787295 +/- 3.27e-12]
+Center displacement [3.5186839e-56 +/- 4.41e-64]
+L [11.35253539877367269879 +/- 4.52e-21]
+sigma [0.3219267833970523277826 +/- 1.63e-23]
+Real part [0.03658657798795150505 +/- 2.41e-21] det [23.69145 +/- 2.45e-6] d sigma/dL [-0.03067710528 +/- 6.60e-12]
+Real part [0.5596236493192757264 +/- 2.04e-20] det [-8.8242e-5 +/- 6.81e-10] d sigma/dL [-0.02201 +/- 7.58e-6]
+All interval tests passed.
