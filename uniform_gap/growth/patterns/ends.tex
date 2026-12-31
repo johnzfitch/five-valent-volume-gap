@@ -334,7 +334,15 @@ With $0<a<s\le1$, $0<y<b\le Y_0$ in that formula,
 Consequently the integral still maps $L^2$ to uniformly bounded
 $H^1_y$ slices. For the derivative, integrate the absolute forcing
 in $b$ first and apply Schur's test to $y/(a^2+y^2)$ with weight
-$x^{-1/2}$ on both axes. Both Schur integrals converge by scaling.
+$x^{-1/2}$ on both axes. Explicitly, dividing each weighted integral
+by the weight at the output point reduces the two bounds to
+$\int_0^\infty u^{-1/2}/(1+u^2)\dd u$ and
+$\int_0^\infty u^{1/2}/(1+u^2)\dd u$. Both are finite.
+The derivative bound for the composed kernel uses
+$|z_y|/(1-z)=2y(s^2-a^2)/((s^2+y^2)(a^2+y^2))$.
+All estimates are independent of the lower truncation in $y$, so
+one may pass to the open interval and use the one-dimensional
+$H^1$ trace. No value of the logarithmic kernel at $z=1$ is needed.
 The endpoint term is ordinary integration in $a$.
 
 The forcing of the cutoff product consists of the original forcing,
@@ -403,7 +411,11 @@ $0\le j\le d$. The matrix is twice the Sylvester--Kac matrix, for which this is 
 \cite{TausskyTodd1991}, \cite[Theorem 2.1]{EK}. Hence $M_d(0)=0$ unless $d\ge |k|$ and
 $d-k$ is even. Now $\sin(rt)/\sin t$ is a polynomial of degree
 $r-1$ and parity $r-1$ in $v$. Since $\dd v=\sin t\dd t$ this
-proves the necessary condition.
+proves the necessary condition. For clarity, when $r$ is excluded,
+every degree $d=r-1,r-3,\ldots$ which occurs in this polynomial
+either lies below $|k|$ or has the wrong parity. For the final moment
+equation at $i=d$ one uses the upper trace identity, without
+introducing a negative-index moment.
 
 For the converse let $D=|k|$, $\epsilon=\operatorname{sign} k$
 (take $1$ for zero) and integrate over a chord of the unit disk,
@@ -526,6 +538,12 @@ For each $r$ impose a Dirichlet condition at zero if
 $r\notin\mathcal A$ and at one if $r\notin\mathcal B$.
 The other endpoints are free. The scalar sine and cosine bases
 give \eqref{list} together with one zero for every common frequency.
+This mode decomposition is compact at bounded form norm and bounded
+$L^2$ norm. Above the finite left list one has $u_r(0)=0$, hence
+$\sum_{r>R}\norm{u_r}_2^2\le R^{-2}\sum_{r>R} r^2\norm{u_r'}_2^2$
+for $R$ sufficiently large. Each remaining coefficient is compact in
+$L^2(0,1)$ by its one-dimensional $H^1$ bound. Thus there is no
+additional finite spectral accumulation from summing the modes.
 The compactness and lower bound just proved apply to all levels
 including zeros. Indeed take near-minimising subspaces of fixed
 dimension in the core with maximal singular quotient
@@ -552,7 +570,15 @@ The two extensions have squared mass $O(1+b_*)$ by boundedness
 and the decay in $U$. These are graph-domain functions by the
 local approximation for $P_r$, the tail results of \cite[Section 5]{Patterns}
 and ordinary smoothing at the joins, where the $t$ derivative
-agrees across each interface. Thus for each fixed combination
+agrees across each interface. To check the tail citation, the variables
+$U',v'$ of \cite[Section 5]{Patterns} are related to ours by
+$U=cU'$, $v=v'/c$. This preserves $Z_\lambda$ and changes the weights
+to equivalent ones on the far tail at each fixed $c>0$.
+No uniform approximation rate in $c$ is needed. The continuations are
+smooth at finite points in $(U,t)$ and have square-integrable tails
+in $\dd U\,\dd v/(hw)$ by their decay. Their residual on the right
+is just $V_0$ times the profile beyond the interpolation.
+Thus for each fixed combination
 the squared mass divided by $L$ tends to that on the rectangle
 and the squared image norm times $L$ tends to the stated form.
 Min--max gives the upper bound including zeros.
@@ -592,7 +618,13 @@ the true zeros. For every other allowed pairing the positive
 list at each $c$ is the same. In particular its first scaled
 positive value stays bounded away from zero as $c\downarrow0$.
 The variational convergence including zeros therefore counts
-exactly the true nullity there as well. Deletion gives the
+exactly the true nullity there as well. Explicitly, for a second pairing
+let $z$ be its constant source nullity and $h=|\mathcal A\cap\mathcal B|$.
+If $z>h$ the $(h+1)$st variational value including zeros would vanish
+despite its positive limit. If $z<h$ the $(z+1)$st such value would
+be the first positive value with scaled limit zero, contradicting
+the common positive list for the preferred pairing. Thus $z=h$.
+Deletion gives the
 asserted list in every case.
 \end{proof}
 
@@ -661,7 +693,11 @@ limits can set in late. For $(B-\half,B,B,B+1)$ and $J=\tfrac72$ the least level
 still one that appears to tend to $3\pi/2$, just below the one that tends to $\pi$. These tests
 are not part of the proofs. The same session searched the literature and added the outside
 references, with the sentences that go with them. It also set the paper in its present form.
-The paper has not yet been read by an independent human expert, and it has not been formalised.
+
+A separate Codex session later checked this paper and \cite{Patterns} again and found no error.
+It added details on the corner estimates, the compactness of the limiting form and the count of
+the true zeros. The Claude session read the additions. The paper has not yet been read by an
+independent human expert, and it has not been formalised.
 
 \begin{thebibliography}{99}\small
 

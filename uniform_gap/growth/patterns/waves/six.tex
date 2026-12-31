@@ -1,0 +1,421 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Six Coefficients of One Level},pdfauthor={John Zachary Fitch},
+  pdfsubject={The leading number and six coefficients in the length expansion of one level of the five-spin half-strip determine the differences of the four outer spins, and tied levels separate at the fourth inverse power of the length at the latest},
+  pdfkeywords={loop quantum gravity, volume operator, inverse spectral problem, polygamma function, zeta(3), rule of signs,
+  MSC 2020 81Q10, 34A55, 11J72, 33B15, 83C45}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\calG}{}\renewcommand{\calG}{\mathcal G}
+\providecommand{\cX}{}\renewcommand{\cX}{\mathcal X}
+
+\begin{document}
+
+\begin{center}
+\estitle{Six Coefficients of One Level}\\[4pt]
+\essubtitle{A finite inverse theorem for the logarithmic spectrum}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} At the logarithmic end of the five-spin strip, every fixed level
+has an expansion in the length of the strip. Its first correction
+is a sum of digamma values, for both residues of the common spin.
+One term further, the coefficient of $\zeta(3)$ identifies
+the angular frequency. In particular two levels tied in the lead
+can separate as late as order $L^{-4}$, and no later. An example
+occurs at levels 86 and 87. Six corrections to the length of
+one level determine the three absolute differences of pair sums.
+This gives a finite replacement for an inverse argument which
+used the entire expansion. The proof uses the sign changes of
+a sum of six differences of exponentials.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 34A55, 11J72, 33B15, 83C45.
+\end{quote}
+
+\section{What the expansion measures}
+
+Take the positive levels $q_i$ of the equal-weight operator $8T$
+in increasing order with multiplicity. Let $J$ be the common
+spin and $B$ the second smallest of the four outer spins.
+Keep their differences fixed, with the total spin sum integral.
+The limits in this paper are taken in order,
+\[
+ \frac{q_i}{2(2B+1)}\longrightarrow\sigma_i(L),
+ \qquad B\to\infty,\quad
+ \frac{J+1/2}{\sqrt{2B+1}}\to c=\ee^{-L/2}>0,
+ \qquad\text{then}\quad L\to\infty .
+\]
+The first limit is the strip theorem \cite[Theorem 1.1]{Patterns}.
+All indices are fixed in the second limit. Write
+$D_1,D_2,D_3$ for the absolute differences of the two pair
+sums in the three splittings of the outer spins. Keep repetitions.
+
+Let $r$ run through positive integers for integral $J$, and
+through $1/2,3/2,\ldots$ for half-odd $J$. The leading list
+of \cite[Theorem 1.1]{Ends} contains one entry for each $(r,j)$,
+\begin{equation}\label{lead}
+ a=2\pi r(j-\delta_r/2),\qquad j=1,2,\ldots,\qquad
+ L\sigma\longrightarrow a .
+\end{equation}
+Here $\delta_r=1$ if the source wave of frequency $r$ is free
+at exactly one end of the strip, zero otherwise.
+\Cref{phase} recalls how to read this bit from the spins.
+The eventual assignment of tied entries is that of
+\cite[Theorem 1.1]{Phase}.
+
+\begin{theorem}{The first two corrections}{main}
+Put $\psi=\Gamma'/\Gamma$ and use the finite part at a pole.
+In the eventual labelling,
+\begin{align}
+ C_r&=\frac12\sum_{i=1}^3
+ \left[\psi\left(\frac{1+r+D_i}2\right)+
+       \psi\left(\frac{1-r+D_i}2\right)\right]
+          -2\psi(r)-2\psi(r+1),\label{conjecture}\\
+ \frac a{\sigma}&=L-C_r+
+      b_r\frac{a^2}{(L-C_r)^2}+O(L^{-4}).\label{answer}
+\end{align}
+The number $b_r$ is nonzero and irrational. Among all patterns,
+equality of $b_r$ implies equality of $r$. Thus $a,C_r,b_r$
+resolve every tie within a pattern.
+\end{theorem}
+
+The first line is the correction of \cite[eq.~(1.3)]{Phase}, with the reflected
+arguments written as finite parts. The next term is also written out in
+\cite[Section 6]{Phase}. The first correction is independent of
+the overtone $j$. The next one depends on it through $a^2$.
+The companion \cite{Masses} splits $C_r$ into two masses, one for each end,
+and settles the choice of the adjoint solution.
+
+\begin{theorem}{Six coefficients determine the spins}{finite}
+Consider a single positive level, with its index and the spins
+unknown. The leading number $a$ and the six coefficients
+$d_0,\ldots,d_5$ in
+\begin{equation}\label{data}
+ \frac a\sigma-L=\sum_{h=0}^5 d_h\sigma^{2h}
+                              +O(\sigma^{12})
+\end{equation}
+determine $r,j,\delta_r$, the multiset of the $D_i$, and the
+eventual index. In particular they determine the four outer
+spins up to common translation, permutation and reflection.
+For half-odd $J$ the reflection is determined too.
+Equivalently one may use the expansion of $\sigma$ in $1/L$
+through degree twelve.
+\end{theorem}
+
+The data in \eqref{data} are exact. The theorem gives a
+sufficient number of coefficients. We do not know the smallest
+such number. The orientation ambiguity for integral $J$ persists
+through all powers of $1/L$ and is resolved at exponential order
+in \cite{Hearing}. No bound uniform in growing differences
+or growing indices is intended.
+
+\section{The digamma formula and the first overtone effect}\label{phase}
+
+Here is the phase input \cite[Theorem 1.1 and Section 5]{Phase}.
+Choose a pairing with absolute differences $m,n$ such that $m$
+and $n-J$ are integral, with $m\le n$ for integral $J$.
+Write $k$ for the first pair sum minus the second. Set
+\[
+ \calG(z)=\frac{\Gamma(1+z)^2}
+ {\prod_{d\in(m+n,m-n,k)}\Gamma((1+d+z)/2)},\qquad
+ Q(z)=\calG(z)/\calG(-z).
+\]
+The order of $Q$ at $r$ modulo two gives $\delta_r$. Remove
+the limiting argument from the positive side to define
+$\phi_r(p)=\arg Q(r+\ii p)-\arg Q(r+\ii0^+)$.
+This is real analytic and odd through zero, since the real
+power $(z-r)^{\operatorname{ord}_r Q}$ can be factored off.
+With errors $O(L^N\ee^{-L})$ in $\sigma$ one has
+\begin{equation}\label{phaseeq}
+  L\sigma+2r\phi_r(\sigma/(2r))=a .
+\end{equation}
+A proof using just the two ends, with a weaker exponential
+estimate sufficient here, is in \cite{Masses}.
+
+For $x$ integral or half-odd and $v\ne0$,
+\[
+ \Rs\psi(x+\ii v)=\Rs\psi(1-x+\ii v).
+\]
+Indeed the intervening real parts in the recurrence
+$\psi(z+1)-\psi(z)=1/z$ cancel in opposite pairs.
+At a nonpositive integer the pole contributes only an
+imaginary term along this line, leaving $\psi(1-x)$ in the
+limit of the real part. The same argument removes the sign
+of $d$ by interchanging the two arguments. Logarithmic
+differentiation therefore gives, with six positive arguments,
+\begin{align}
+ \cX&=\{(1+|D_i\pm r|)/2:1\le i\le3\},\notag\\
+ \phi'_r(p)
+   &=2\Rs\{\psi(r+\ii p)+\psi(r+1+\ii p)\}
+          -\half\sum_{x\in\cX}\Rs\psi(x+\ii p/2).
+          \label{deriv}
+\end{align}
+Thus $\phi'_r(0)=-C_r$. The two copies of $\Gamma(1+z)$
+and the three denominator factors explain the identical
+payment by each splitting. For integral $J$ the poles
+in \eqref{conjecture} count $\delta_r$ modulo two, since
+changing the sign of $d$ preserves its contribution to that
+parity. For half-odd $J$ a sign change reverses that bit.
+Indeed the combined count for $d,-d$ is the number of
+integers $l$ with $|d+1+2l|=r$, even in the first case and
+odd in the second.
+
+Divide \eqref{phaseeq} by $\sigma$. The error is smaller
+than any power of $\sigma$ and
+\begin{equation}\label{coeff}
+ d_h=\frac{\phi_r^{(2h+1)}(0)}{(2h+1)!(2r)^{2h}},
+ \qquad d_0=-C_r,\qquad
+ b_r=d_1=\frac{\phi'''_r(0)}{24r^2}.
+\end{equation}
+In particular $\sigma=a/(L-C_r)+O(L^{-4})$.
+Substitution gives \eqref{answer}. More generally the analytic
+power series of the phase equation is invertible since
+$\sigma\sim a/L$. Two such series for $\sigma$ which agree
+through degree twelve differ by $O(L^{-13})$, so the two
+lengths agree up to $O(L^{-11})$. Successive comparison of
+even powers in \eqref{data} recovers all six coefficients.
+Conversely a difference $O(\sigma^{12})$ in the length
+function at fixed $\sigma$ changes the root by $O(L^{-14})$.
+
+\paragraph{The constants.}
+For $x$ a positive integer,
+$\psi(x)=H_{x-1}-\gamma$ and
+$\psi(x-\half)=2H_{2x-2}-H_{x-1}-2\log 2-\gamma$,
+where $H_0=0$. Thus $C_r$ contains $\gamma$ once.
+For integral $J$ it contains $-2\log 2$ for each $D_i$
+of the parity of $r$. For half-odd $J$ the two arguments
+of every splitting have different residues, giving a net
+$5\log 2$ after the universal terms. At $r=1/2$ this becomes
+\[
+ C_{1/2}=\gamma+5\log2-4+\sum_i H_{D_i-1/2},
+\]
+the formula of \cite[Theorem 7.1]{Three}.
+
+\paragraph{Recovering the frequency.}
+By \eqref{deriv},
+\begin{equation}\label{cubic}
+ 24r^2 b_r=-2\{\psi''(r)+\psi''(r+1)\}
+                 +\tfrac18\sum_{x\in\cX}\psi''(x).
+\end{equation}
+The values of $\psi''$ at $1$ and $1/2$ are
+$-2\zeta(3)$ and $-14\zeta(3)$ by the series
+$-2\sum_{l\ge0}(x+l)^{-3}$, see \cite[eqs.~(5.15.2) and (5.15.3)]{DLMF}.
+Integer shifts add only rationals.
+Consequently
+\[
+ 24r^2 b_r\in \mathbb Q+\kappa\zeta(3),\qquad
+ \kappa=
+ \begin{cases}
+ 13/2-3h,&r\text{ integral},\
+        h=\#\{i:D_i\equiv r\bmod 2\},\\
+ 50,&r\text{ half-odd}.
+ \end{cases}
+\]
+By Ap\'ery's theorem \cite{Beukers1979}, this is irrational and
+equality of two $b$'s forces equality of $\kappa/r^2$.
+For integral frequencies $2\kappa$ ranges over $13,7,1,-5$,
+in different rational square classes. The half-odd value $100$
+shares the class of $1$, but this would require the half-odd
+frequency to be ten times an integer. Thus $r$ is determined,
+even across the two residues. From $a/(\pi r)=2j-\delta_r$
+we get both $j$ and $\delta_r$. This proves \cref{thm:main}.
+
+\section{A tie that needs the cubic phase}
+
+Take integral $J$ and the four spins $(B-5,B,B+15,B+15)$.
+Their three differences are $5,5,35$. At $r=6,8$ precisely
+two of the pole tests hold, so $\delta_6=\delta_8=0$.
+Both $(6,4)$ and $(8,3)$ give $a=48\pi$.
+Writing $g(r,D)$ for the half sum of the two digammas in
+\eqref{conjecture}, the recurrence gives
+\[
+ g(8,D)-g(6,D)=\frac1{D+7}-\frac1{D-7}
+                       \qquad (D=5,35).
+\]
+The three changes add up to
+\[
+              2\frac7{12}-\frac1{84}
+        =\frac{97}{84}
+        =2\left(\frac16+\frac17+\frac17+\frac18\right).
+\]
+This cancels the change in the last two terms exactly.
+The common value is
+\[
+              C=\gamma-\frac{1749986569}{465585120}.
+\]
+Thus
+\[
+ \sigma_{6,4}-\sigma_{8,3}
+    =\frac{(48\pi)^3(b_8-b_6)}{(L-C)^4}+O(L^{-6}).
+\]
+For clarity, the coefficient on the right is between $1874$
+and $1875$. Its sign already follows by bounding $10^6 b_6$
+between $-576,-575$ and $10^6 b_8$ between $-30,-29$.
+These bounds follow from \eqref{cubic} by the recurrence and
+the integral bounds on the tail of $\sum_{n=1}^\infty n^{-3}$.
+There are 82 smaller leading entries, and at $48\pi$ the
+eventual order of frequencies is
+\[
+                  48,\ 24,\ 12,\ 8,\ 6,\ 4,\ 3,\ 2,\ 1 .
+\]
+For example, to count through $48\pi$ take $1\le r\le48$
+and $\lfloor(48/r+\delta_r)/2\rfloor$ overtones, with
+$\delta_r=1$ only for even $r\ge36$ in this range. Sort
+the nine ties by increasing $C_r$ and then decreasing $b_r$.
+The script \texttt{coefficients.py} gives the rational
+bounds and the count. Thus the separation order in
+\cref{thm:main} is attained.
+
+Even at the bottom of the spectrum a single correction can
+lose information. The half-odd triples $(3/2,3/2,3/2)$ and
+$(1/2,5/2,5/2)$ both have harmonic sum three. Take the
+larger outside gap on the lower side in each case. Then
+both first levels have $a=\pi/2$, $r=1/2$ and the same $C_r$.
+
+\section{Six sums suffice}
+
+The next observation applies to arbitrary positive arguments.
+No arithmetic independence of the higher odd zeta values is
+needed.
+
+\begin{lemma}\label{moments}
+A multiset of $N$ positive reals is determined by
+$\sum_x\psi^{(2h)}(x)$ for $0\le h<N$, with $\psi^{(0)}=\psi$.
+\end{lemma}
+\begin{proof}
+Suppose two such multisets have the same sums. Sort them as
+$x_1\le\cdots\le x_N$ and $y_1\le\cdots\le y_N$. Set
+\[
+ W(t)=\sum_i(\ee^{-x_i t}-\ee^{-y_i t})
+       =t\int_0^\infty A(u)\ee^{-ut}\dd u ,
+ \qquad
+ A(u)=\#\{x_i\le u\}-\#\{y_i\le u\}.
+\]
+If the multisets differ, $A$ is nonzero on an interval.
+It has at most $N-1$ changes of sign, ignoring zeros.
+Indeed it is the sum of $N$ indicators of the intervals
+between $x_i$ and $y_i$, signed by the orientation. Intervals
+of opposite signs have disjoint interiors and occur in index
+order.
+
+Next, $W$ has at most as many distinct
+positive zeros as $A$ has sign changes. Tokarev proves this for a class of kernels
+that contains $\ee^{-ut}$ \cite[Theorem 7 and Remark 8]{Tokarev2011}. Here is a direct proof. If there are $d$
+changes and $d+1$ such zeros $t_j$, choose one separating
+point in $u$ at each change. Some nonzero linear combination
+of the $d+1$ exponentials $\ee^{-ut_j}$ vanishes at the $d$
+points. It has just these zeros and they are simple. Indeed
+a sum of $d+1$ distinct real exponentials with coefficients
+not all zero has at most $d$ zeros counted with multiplicity,
+by division by the first exponential, differentiation and
+Rolle's theorem. Choose its sign to agree with $A$ wherever
+$A$ is nonzero, apart from endpoints. Its integral against
+$A$ is strictly positive, contrary to $W(t_j)=0$.
+
+On the other hand the given equalities read
+\[
+       \int_0^\infty t^{2h}\frac{W(t)}{1-\ee^{-t}}\dd t=0,
+                   \qquad 0\le h<N .
+\]
+This follows from the digamma integral \cite[eq.~(5.9.16)]{DLMF}, or from
+the digamma difference series and
+$\int_0^\infty t^k\ee^{-at}\dd t=k!/a^{k+1}$, also for
+$h=0$ since $W(t)=O(t)$ at zero. Now take a polynomial in
+$t^2$ with a simple factor $t^2-t_j^2$ at each positive sign
+change of $W$ and choose its overall sign. It has degree at
+most $N-1$ in $t^2$ and makes the integrand one-signed and
+nonzero. This contradiction proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:finite}]
+We already know $r,j,\delta_r$. With $r$ fixed,
+\eqref{coeff} and \eqref{deriv} give precisely the six sums
+of \cref{moments} on $\cX$. Thus $\cX$ is determined.
+Its largest entry gives the largest $D$ as $2\max\cX-1-r$.
+Remove both associated entries and repeat.
+
+For adjacent gaps $\ell,h,b$ of the sorted spins, in that
+order, the three $D$'s in increasing order are
+\[
+               |\ell-b|,\quad \ell+b,\quad \ell+b+2h .
+\]
+They fix $h$ and the unordered outside gaps. Reflection
+interchanges $\ell,b$. Reflect a permitted pairing along
+with the spins. It keeps $m,n$ and reverses the sign of $k$.
+For half-odd $J$ this reverses $\delta_r$, so the orientation
+is known. In the integral case all bits and all phases agree
+under reflection. Either way the index is recovered by
+counting the finitely many entries through $a$ and sorting
+ties as above. This also shows why no higher algebraic
+coefficient will resolve the remaining ambiguity.
+\end{proof}
+
+\section{How the results were found, and the use of AI}\label{history}
+A session of Anthropic's Claude found the constant $C_r$ by fitting numbers from five-spin
+matrices. OpenAI's Codex had already proved the formula in \cite{Phase}. It then asked how much
+one level reveals after finitely many terms, found the proofs of this paper and first wrote them.
+
+\paragraph{Use of AI.}
+Two further Codex sessions reviewed the paper. In the first draft, the sum that shows the tie
+at $48\pi$ had $\tfrac27$ twice in place of $\tfrac17$. The program had the right numbers. The
+Claude session then went through the paper line by line and derived its steps again. With a
+program of its own it confirmed the indices $86$ and $87$ of the two tied levels. Their distance
+times $L^4$ tends to $1874.1931\ldots$. These tests are not part of the proofs. The same session searched the literature and added the outside references, except
+\cite{Beukers1979}, with the sentences that go with them. It also set the paper in its present
+form. The paper has not yet been read by an independent human expert, and it has not been
+formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Beukers1979}
+F.~Beukers, A note on the irrationality of $\zeta(2)$ and $\zeta(3)$, \emph{Bull. Lond. Math. Soc.} 11
+(1979) 268--272; doi:\href{https://doi.org/10.1112/blms/11.3.268}{10.1112/blms/11.3.268}.
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Hearing}
+J.~Z. Fitch, Hearing the four outer spins, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Phase}
+J.~Z. Fitch, One equation for the five-spin strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Three}
+J.~Z. Fitch, Three harmonic numbers, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Masses}
+J.~Z. Fitch, Which wave at zero?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al. (eds.);\newline
+\url{https://dlmf.nist.gov}.
+
+\bibitem{Tokarev2011}
+D.~V. Tokarev, A generalisation of Descartes' rule of signs, \emph{J. Aust. Math. Soc.} 91 (2011)
+415--420; doi:\href{https://doi.org/10.1017/S144678871100156X}{10.1017/S144678871100156X}.
+
+\end{thebibliography}
+
+\end{document}

@@ -221,7 +221,13 @@ and $i\le z$. Thus the second term has bounded $L^1$ norm and
 contributes $O((\delta+1/K)^{1/8})$ on either $z\le\delta K$,
 $0<\delta<1/4$. There are only boundedly many missing outputs
 in the band. Their mixed differences contribute $o(1)$ in absolute
-sum by the same pointwise bound.
+sum by the same pointwise bound. In \eqref{steps} set each term on the
+right to zero at missing outputs and add the missing mixed differences
+as a separate $L^1$ remainder. Indeed their cell integrals in absolute
+value sum to $O(K^{-1/8})$. At a retained output a neighbouring
+source has first index $i$ or $i-1$. At fixed small label $z$,
+the sum of its link-error contributions is bounded by
+$C K^{-1/8}(1+z)^{-7/8}$, giving the claimed uniform integrability.
 
 Consequently $u/2$ is a sum of upper right rectangle indicators
 with bounded total absolute coefficient, by summing mixed
@@ -242,7 +248,12 @@ then remove the excluded regions.
 Integrate up to the upper right corner of the cell containing
 $(s,t)$. The rectangle indicators converge in $L^2$ and almost
 everywhere. The integrals equal $u_{il}/2$ and tend to the
-right side of \eqref{I}. This gives the continuous representative
+right side of \eqref{I}. On a fixed band the integrated
+first term is uniformly continuous in the rectangle endpoints by
+Cauchy--Schwarz and the area of the symmetric difference. The second
+term has this property asymptotically by strong $L^1$ convergence.
+This also justifies using moving mesh endpoints in the trace argument.
+We get the continuous representative
 and its two zero traces. For integral $J$ sum all the way through
 $l=M-1$. The left side sums to zero because the last input column
 is identically zero. Hence the third trace also vanishes.
@@ -560,7 +571,19 @@ Indeed the multiplier estimate is scalar, and the fixed-interval
 proof uses the same angular majorant, the local derivative of $F$
 and the rotation equation with $\lambda$ a fixed coefficient.
 The multipliers commute with rotation and $F_N\to F$ in
-$\mathcal X$ by domination.
+$\mathcal X$ by domination. To make the transfer of the local derivative
+bound explicit, put $b=b_j$, $b_0=b(0,v)$, $T=(b-b_0)/p$ and
+$S=(b-b_0)/p^2$. The numerators vanish to second order in $p$.
+The identity used in \cite[Section 6]{Strip} is exactly
+\[
+ \partial_v(bP)-b_0\partial_v P
+ =v\partial_p(TP)+vSP+T(g-2kP)/(2\ii).
+\]
+It holds across $p=0$ by multiplying the rotation equation by the
+smooth $T$. The estimates there for $SP$ require just the majorant
+$M/2$ and its short-interval bounds, those for $Tg$ just the
+$H^{1/2}$ norm, and $b_0 F_v$ is controlled locally. No odd-shift
+inversion is needed a second time.
 
 We supply the change to the smoothing step of Section 7 there.
 Fix $N$. The part of $m_N P$ on $z>0$ stays a positive radial
@@ -586,7 +609,11 @@ times the $L^2$ norm.
 Smooth compactly supported approximation there can preserve
 zero integral. Subtract a fixed smooth interior bump of integral
 one times the integral of each approximation in $v$. This is a
-bounded projection by $\int\dd v/w=\pi$. The primitives now
+bounded projection by $\int\dd v/w=\pi$. More precisely,
+first cut off smoothly in radius strictly inside the unused margin,
+keeping the original data unchanged, and apply this cutoff to smooth
+tensor approximations before the projection. The zero-mean correction
+acts at each radius and so preserves this common margin. The primitives now
 vanish near both walls and converge in $L^2(\dd p\,\dd v/w)$
 by Cauchy--Schwarz. Their physical derivatives in $v$ converge
 in the stated local norm, since for differences $P',g'$ we have
@@ -662,6 +689,114 @@ the resolvent spectrum whenever present. Norm convergence gives
 the asserted equality of multiplicities, including the case
 where one is absent. This concerns the source kernel only.
 \end{proof}
+
+\paragraph{A second proof of kernel stability.}
+Here is an alternative to the appeal to the positive-level lower
+bound in \cite{Diameter}. Keep the bounded-graph estimates used in
+\cref{cells} and the norm convergence just proved. In this argument
+we first work at fixed $c>0$.
+
+\emph{An upper bound.}
+The source kernel of the strip has dimension at most $m$.
+To see this, use the $m$ functionals of \cref{corner} on a small square at the first corner. For a core test $F$ on which they vanish,
+one has for every $S<\infty$ and $0<\epsilon<\pi$
+\[
+ \norm F_{L^2((0,S)\times(0,\pi-\epsilon))}
+ \le C_{S,\epsilon,c}\norm{\LL F}_2 .
+\]
+First absorb the bounded remainder on the small square. Extend the
+estimate in $t$ and then in $s$ by integrating from two known adjacent
+sides on rectangles where the potential is bounded. On a rectangle
+of area $A$ with potential bounded by $M$, the $j$th iterated integral
+has supremum norm at most $(MA/2)^j/(j!)^2$ times the initial
+supremum. The integral of the forcing costs at most
+$\sqrt A\norm{\LL F}_2/2$.
+If $m+1$ orthonormal kernel vectors existed, choose one such truncated
+rectangle on which their Gram matrix is at least $\tfrac12 I$.
+Approximate them in graph norm by core tests. At each approximation
+a unit vector of coefficients kills all $m$ functionals. The estimate
+forces the corresponding restricted norm to vanish in the limit,
+contrary to the Gram bound. This uses no continuity of the functionals
+in the global graph norm.
+
+\emph{The preferred pairs.}
+In the half-odd case pair the largest two of the three congruent
+outer spins first. In the integral case with one residue pair the
+middle two first. The free-row argument of \cite[Section 3]{Uniform}
+then gives $m$ finite source zeros for large grids, including ties.
+Indeed write the pairs as $(p,p+m),(p_1,p_0)$ with $p_1\le p$
+and, in the one-residue case, $p+m\le p_0$.
+For $m>0$ the initial labels are $k_0=J+1-m,J+3-m,\ldots,J+m-1$.
+If $p_0\ge p_1$ the second node set is contained in the first.
+For integral $J$ the bottom weight ratio has polynomial degree
+$2(p-p_1)+2(p_0-p-m)$, allowing empty products. With the two
+bottom polynomials at $k,k_0$ the degree is $k+k_0-2m$.
+Thus row $\ell$ can contribute only if $\ell-k\le k_0-m\le J-1$.
+For $p_0<p_1$ in the half-odd case the last-row finite difference
+has order $2p_0$ and polynomial degree $2p+2p_0-k-k_0$.
+Indeed a retained last output has $k\ge a-J$ and hence
+$k+k_0\ge2p+2$. The degree remains strictly below the order even
+when $p_1=p$. If $m=0$ the recursion has no initial data.
+Norm convergence and compactness now put at least $m$ eigenvalues
+at one in the limiting resolvent. The upper bound gives exactly $m$.
+
+\emph{Integral common spin with two residues.}
+Pair like residues. Both traces in $t$ vanish. In the variables
+$U,v,h,w$ of \cref{tail} put $x=U+v$, $y=U-v$ and
+\[
+ H_j(z)=-\partial_z^2+\frac{j^2-1/4}{z^2}+\frac{z^2}{16},
+ \qquad
+ Z_*=-4H_m(x)+4H_n(y)+\lambda .
+\]
+The image is $\Omega=\{x+y>2c,\ |x-y|<2c\}$ in the positive
+quadrant. Then $\LL=(hw/2)Z_*$ and
+$\dd x\,\dd y=2hw\dd s\,\dd t$.
+Let $b_j(z)=z^{j+1/2}e^{-z^2/8}$ and $B_*(x,y)=b_m(x)b_n(y)$.
+For $\phi=B_*P(x^2,y^2)$ with $P$ polynomial, test a core function
+$F$ against $\phi$ and integrate by parts to get
+\[
+ \int \phi\,\LL F\dd s\,\dd t
+       =\frac14\int_\Omega F Z_*\phi\dd x\,\dd y .
+\]
+Both angular traces and the trace at $s=0$ of the test $F$ vanish.
+It avoids the two corners. Both $\phi$ and $hw Z_*\phi$ are in
+$L^2(\dd s\,\dd t)$, as follows from the next identity and Gaussian
+decay. Hence the formula extends by graph closure without imposing
+any trace assumption on a general graph limit.
+
+Direct differentiation gives
+\[
+ H_j(b_j z^{2i})=
+ b_j\left[(i+(j+1)/2)z^{2i}
+          -4i(i+j)z^{2i-2}\right],
+\]
+with the second term omitted at $i=0$.
+Thus $B_*^{-1}Z_*B_*$ is triangular on every polynomial space of
+bounded total degree in $x^2,y^2$, with diagonal
+$2(a-b+n-m)+4(l-i)$ at $x^{2i}y^{2l}$.
+Here $a-b+n-m$ is odd, since it is twice the difference of the
+smaller spins in the two pairs. Every diagonal entry is nonzero.
+For a kernel vector $F$ the measure $FB_*\dd x\,\dd y$ therefore
+has all polynomial moments in $x^2,y^2$ zero. Its total variation
+has a finite exponential moment in $x^2+y^2$ of any order below
+$1/8$ by Cauchy--Schwarz in $\dd s\,\dd t$. Push it forward by
+$(x,y)\mapsto(x^2,y^2)$. Its Laplace transform is analytic near
+zero and vanishes there by its Taylor series, hence on the imaginary
+axes by continuation in each variable. Uniqueness of the Fourier
+transform and injectivity on the positive quadrant give $F=0$.
+This proves mixed-case injectivity directly on the strip.
+
+\emph{Transfer.}
+For each preferred pairing the multiplicities at one now agree
+eventually, in the mixed case simply because the limiting norm is
+strictly below one. Choose a small interval about one excluding the
+remaining limiting spectrum. Norm convergence preserves its finite
+spectral rank, so no positive singular value can tend to zero.
+The finite positive lists agree across pairings up to scale factors
+tending to one. The same separation therefore holds for every
+permitted pairing, and norm convergence gives the claimed kernel
+stability there too. This argument uses no small-$c$ limit.
+
 \begin{proof}[Proof of \cref{thm:main}]
 Read the eigenvalues strictly below one in decreasing order, using
 the map $x\mapsto(1+x^2)^{-1}$ on positive singular values.
@@ -697,8 +832,11 @@ derived its proofs again. With its own form of the operator it computed the firs
 of seven patterns at $c^2=\tfrac12$ on three sizes. Between the two largest sizes, $K$ near $16$
 and $32$, they change by less than $0.005$. These tests are not part of the proofs. The same
 session searched the literature and added the outside references, with the sentences that go
-with them. It also set the paper in its present form. The paper has not yet been read by an
-independent human expert, and it has not been formalised.
+with them. It also set the paper in its present form. A separate Codex session later checked
+this paper and \cite{Ends} and found no error. It added details on the cells and the smoothing,
+and the second proof of kernel stability in \cref{res}, with an exact test on $154$ finite
+grids. The Claude session read the additions and repeated the test. The paper has not yet been read by an independent human expert, and it has not been
+formalised.
 
 \begin{thebibliography}{99}\small
 

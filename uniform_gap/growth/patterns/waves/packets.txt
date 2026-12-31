@@ -1,0 +1,27 @@
+Floating checks only. I0 is the mass fraction outside the kernel.
+I2 is the second moment divided by the full mass.
+Truncations (channels, degree, nodes, upper momentum) [(6, 14, 210, 40), (12, 25, 460, 60), (18, 35, 720, 80)]
+L m,n,k 1 2 1 source sine 2 physical second moment 42.463843724423
+   I0 0.999999999997   I2 42.463843721742   I2 - physical -2.681e-09
+   I0 0.999999999998   I2 42.463843724426   I2 - physical +2.679e-12
+   I0 0.999999999997   I2 42.463843724426   I2 - physical +2.380e-12
+L m,n,k 2 0.5 1.5 source sine 1.5 physical second moment 24.156584287727
+   I0 0.999999999994   I2 24.156584284956   I2 - physical -2.771e-09
+   I0 0.999999999998   I2 24.156584287729   I2 - physical +2.039e-12
+   I0 0.999999999997   I2 24.156584287729   I2 - physical +1.943e-12
+R m,n,k 1 2 1 source sine 2 physical second moment 42.188896386746
+   I0 1.000000000000   I2 42.188896386745   I2 - physical -9.237e-13
+   I0 0.999999999998   I2 42.188896386749   I2 - physical +3.105e-12
+   I0 0.999999999997   I2 42.188896386746   I2 - physical +1.563e-13
+R m,n,k 1 1.5 -0.5 source sine 0.5 physical second moment 2.644106938157
+   I0 1.000000000000   I2 2.644106938157   I2 - physical -4.441e-15
+   I0 1.000000000000   I2 2.644106938158   I2 - physical +2.700e-13
+   I0 1.000000000000   I2 2.644106938157   I2 - physical +8.527e-14
+L m,n,k 1 2 1 adjoint mean 0 physical second moment 0.276156885215
+   I0 0.156531833577   I2 0.276156885202   I2 - physical -1.300e-11
+   I0 0.156531833580   I2 0.276156885215   I2 - physical +3.925e-14
+   I0 0.156531833580   I2 0.276156885215   I2 - physical +5.101e-14
+R m,n,k 1 2 1 adjoint mean 0 physical second moment 0.000457517905
+   I0 0.000800492927   I2 0.000457517905   I2 - physical +1.079e-17
+   I0 0.000800492927   I2 0.000457517905   I2 - physical +7.963e-17
+   I0 0.000800492927   I2 0.000457517905   I2 - physical -8.484e-17

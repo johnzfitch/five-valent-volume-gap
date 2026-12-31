@@ -1,0 +1,853 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={All the Waves of One End},pdfauthor={John Zachary Fitch},
+  pdfsubject={The standing waves at one end of the five-spin half-strip give a unitary transform for the nonzero spectrum, and for integral common spin the zero modes can have any prescribed angular mean on an interior interval},
+  pdfkeywords={loop quantum gravity, volume operator, eigenfunction expansion, spectral measure, infinite-dimensional kernel,
+  MSC 2020 81Q10, 35P10, 47A70, 47A53, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+\providecommand{\Om}{}\renewcommand{\Om}{\mathfrak D}
+
+\begin{document}
+
+\begin{center}
+\estitle{All the Waves of One End}\\[4pt]
+\essubtitle{A unitary transform and the missing adjoint directions}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Both ends of the five-spin strip have an explicit spectral
+resolution. The nonzero part is absolutely continuous, with
+one copy of the real line per angular frequency and density
+$1/(2\pi r)$ in the standing-wave normalisation. For half-odd
+common spin this accounts for the whole space. For integral
+common spin the missing space is large in a precise local
+sense. On any compact interval in the interior one can assign
+an arbitrary square-integrable angular mean and realise it
+there by an adjoint zero mode, with bounded linear dependence
+on the data.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35P10, 47A70, 47A53, 83C45.
+\end{quote}
+
+\section{The two statements}\label{two}
+
+We use the ends of \cite{Masses}, each with its cylinder
+pointing toward $y=+\infty$. In $L^2(\dd y\dd t)$, $0<t<\pi$,
+take $H=2\partial_y\partial_t+V$, with one of
+\begin{align*}
+ y>0,\quad V&=\frac{\sinh y\sin t}{2}
+ \left(\frac{1-4m^2}{(\cosh y-\cos t)^2}
+             +\frac{4n^2-1}{(\cosh y+\cos t)^2}\right),\\
+ y\in\mathbb R,\quad V&=-\half u\sin t\,(2k+u\cos t),
+                  \qquad u=\ee^{-y}/2 .
+\end{align*}
+Here $m,n$ are the two within-pair absolute differences,
+$k$ the signed difference of the pair sums. The indices
+$m,n-J,k-J$ are integral and $m\le n$ if $J$ is integral.
+The source domain is the closure on smooth functions of
+bounded radial support vanishing at $t=0$, also at $t=\pi$
+for integral $J$, and on the left end also at $y=0$ and
+near the two corners. Take the self-adjoint operator
+\[
+ \Om(F,G)=(H^*G,HF)
+\]
+on the direct sum of the source and adjoint domains.
+Work over $\mathbb C$. Write $[\,\cdot\,,\,\cdot\,]$ for the
+bilinear integral of products, summing components when present.
+
+Let $r$ run over positive integers for integral $J$ and
+positive half-odd integers otherwise. The sines $e_r$ and
+cosines $g_r$ are normalised by $\sqrt{2/\pi}$. Use also
+$g_0=1/\sqrt\pi$ in the integral case. We use the real standing
+pairs $U^r_\sigma$ of \cite[Theorem 1.1]{Masses}. They solve
+$\Om U=\sigma U$ locally. Each smooth radial cutoff $\chi$
+falling to zero at large $y$ gives a graph vector $\chi U$
+with image $\sigma\chi U+[\Om,\chi]U$. The cutoff waves are
+analytic in real energy in that graph. Their uncut form is
+\begin{equation}\label{stand}
+ U^r_\sigma=
+ \binom{\sin(\sigma y/(2r)+\theta_r(\sigma))e_r}
+       {\cos(\sigma y/(2r)+\theta_r(\sigma))g_r}
+      +O(\ee^{-y/2})\quad\text{in }H^1_t .
+\end{equation}
+The explicit gamma phases are recalled in \cref{analytic}.
+Independent overall signs in the channels make no difference.
+
+\begin{theorem}{The standing waves resolve the nonzero spectrum}{planch}
+For pairs $h$ supported on compact interior radial bands put
+\[
+   (\cF h)_r(\sigma)=[h,U^r_\sigma],\qquad
+   \cK=\bigoplus_r L^2\left(\mathbb R,\frac{\dd\sigma}{2\pi r}\right).
+\]
+This map extends to a partial isometry onto $\cK$. Its kernel
+is $\ker\Om=0\oplus\ker H^*$. On the orthogonal complement
+it conjugates $\Om$ to multiplication by $\sigma$. Its adjoint
+is given in the $L^2$ sense by
+\[
+       \cF^*c=\sum_r\int_\mathbb R
+                       U^r_\sigma c_r(\sigma)\frac{\dd\sigma}{2\pi r}.
+\]
+\end{theorem}
+
+\begin{theorem}{The mean of a zero mode can be prescribed}{mean}
+For half-odd $J$, $\ker H^*=0$. For integral $J$ and any
+nondegenerate compact interval $K$ interior to the radial
+domain, the map
+\[
+         Z\longmapsto [Z(y,\cdot),g_0]_t\big|_K,
+           \qquad \ker H^*\longrightarrow L^2(K)
+\]
+is onto with a bounded linear right inverse. More precisely,
+the product of this map with its adjoint is the identity
+minus a compact positive operator of norm strictly below one.
+\end{theorem}
+
+In particular the ambiguity addressed in \cite{Masses} is
+infinite dimensional on either integral end. The results
+are for the two separate end operators. The joined strip
+at fixed positive $c$ has compact source graph and discrete
+positive levels \cite{Patterns}.
+
+M\"uller proves the analogue of \cref{thm:planch} for Dirac operators on a manifold with a
+cylindrical end \cite[Theorem 4.10 and eq.~(4.11)]{Muller1994}. There each energy meets
+finitely many channels, and the square-integrable zero modes of a harmonic problem of this kind
+form a space of finite dimension \cite[Remark 2.13]{MS2010}. Here all
+channels are open at every energy. The estimates of \cref{evolution,analytic,read}
+have to hold for all $r$ at once, and \cref{thm:mean} shows how large the space of zero modes
+can be.
+
+\section{Propagation from the cylinder}\label{evolution}
+
+Let $z$ be complex and nonzero. For
+$(\Om-z)(F,G)=h=(h_1,h_2)$ write $X=((f_r,q_r))_{r>0}$
+for the sine coefficients of $F$ and the positive cosine
+coefficients of $G$. In the integral case write $q_0$ for
+its remaining coefficient. On each regular band
+\begin{align}
+ 2r f'_r&=zq_r+[h_2-VF,g_r]_t,\notag\\
+ 2r q'_r&=-zf_r+[VG-h_1,e_r]_t,\label{ode}\\
+ z q_0&=[VF-h_2,g_0]_t\qquad\text{if present}.\notag
+\end{align}
+The first and last identities follow by angular integration
+on the source core and graph convergence. The second follows
+by testing the adjoint with a radial bump times $e_r$.
+These are distributional equations, so no angular regularity
+of a general graph vector has been presumed.
+
+Use $E=\ell^2(\{r\},\mathbb C^2)$ with norm $\norm{\cdot}_0$
+and weighted norm $\norm X_1=\norm{(r X_r)_r}_0$ on its
+natural subspace. Remove $q_0$ by the last line. This gives
+$X'=A_z X+B_z(y)X+\ell_z(y)$ where
+\[
+ A_z\big|_r=\frac{z}{2r}\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+For $z$ in a compact subset of $\{z\ne0,\ |\Is z|<1/8\}$
+the bounds, with $v(y)=\norm{V(y,\cdot)}_\infty$, are
+\begin{equation}\label{bounds}
+ \norm{B_z X}_1\le C(v+v^2)\norm X_0,\qquad
+ \norm{\ell_z(y)}_1\le C(1+v)\norm{h(y,\cdot)}_{L^2_t}.
+\end{equation}
+Indeed multiplication by $V$ costs $v$, projection has norm
+one, and only substitution for the mean uses $V$ twice.
+In particular $X$ has local $H^1$ regularity in $y$ with
+values in $E$.
+
+Suppose $h$ is supported in $K$ and choose $Y>1$ beyond $K$.
+For $y\ge Y$ put $S_z(y)=\exp(y A_z)$ and $W=S_z(-y)X$.
+Write $b=1/8$. Then $\norm{S_z(y)}\le\ee^{b|y|}$ in both
+norms since $2r\ge1$. As $v=O(\ee^{-y})$,
+\[
+ W'=C_z W,\qquad C_z=S_z(-y)B_z(y)S_z(y),\qquad
+ \norm{C_z}_{0\to1}\le C\ee^{-(1-2b)y}.
+\]
+Thus $W$ is bounded by Gronwall and has a limit $a\in E$.
+Conversely each $a$ gives a unique solution there by
+\[
+              W(y)=a-\int_y^\infty C_z(x)W(x)\dd x.
+\]
+Successive integrals are bounded by the exponential series
+in the integral of the operator norm. This also proves analytic
+dependence on $z$ away from zero, locally uniformly. In particular
+\begin{equation}\label{rem}
+ \norm{X(y)-S_z(y)a}_1\le C\ee^{-(1-3b)y}\norm a_0,\qquad
+ |q_0(y)|\le C\ee^{-(1-b)y}\norm a_0
+\end{equation}
+when the mean occurs, with just the first bound otherwise.
+For the first estimate apply the weighted bound on $C_z$
+to the integral, then restore $S_z(y)$. This estimate does
+not require $a$ to have finite weighted norm.
+
+Continue back to each fixed interior band by the ordinary
+integral equation. The resulting $X$ is bounded there in
+$E$ by $C(\norm a_0+\norm h)$ and the recovered mean in
+local $L^2$ by the same expression. If $\norm a_1<\infty$,
+\eqref{bounds} also propagates the weighted bound by variation
+of constants. The finite-band integrals likewise preserve
+analytic dependence.
+
+\section{One estimate for all frequencies}\label{analytic}
+
+For either end put
+\[
+ T_L(w)=\frac{2^{-w}\Gamma(1+w)}
+ {\Gamma((1+w+m+n)/2)\Gamma((1+w+m-n)/2)},\qquad
+ T_R(w)=\frac{2^w\Gamma(1+w)}{\Gamma((1+w+k)/2)} .
+\]
+With the corresponding $T$ write
+\[
+ d_r(z)=T(r+\ii z/(2r))/T(-r-\ii z/(2r)),\qquad
+ \ee^{2\ii\theta_r(z)}=-d_r(z)/d_r(-z).
+\]
+The equality is the phase convention in \cite{Masses} on
+the real line. The right side has no zero or pole throughout
+$|\Is z|<1/8$, including zero after cancellation. Indeed
+nonzero real distances of the unshifted gamma arguments
+from poles are at least $1/2$ and at zero the powers of
+$z$ cancel. Choose analytic square roots with the real-axis
+signs in \eqref{stand}.
+
+On compact subsets of this strip both $\exp(\pm\ii\theta_r)$
+are bounded independently of $r$. To see this, use the
+gamma recurrence to move each real argument $x$ to $1$ or
+$1/2$. Each nonzero shift $j$ in the resulting product has
+logarithmic derivative in $z$ bounded by $C/(r|j|)$.
+There are $O(1+r)$ shifts with consecutive spacings one.
+Zero shifts have cancelled. The shifted gamma factors
+and powers of two contribute $O(1/r)$ in logarithmic
+derivative. Thus the total is $O((1+\log(2+r))/r)$.
+Integrate from the real axis, where the modulus is one.
+
+\begin{lemma}\label{bands}
+On any compact interior band $K$ the synthesis
+\[
+        \mathcal U_K(z)c=\sum_r c_r U^r_z\big|_K
+\]
+is analytic with values in bounded operators from $\ell^2$
+to the pair space of the band, locally bounded in
+$|\Is z|<1/8$, including at zero. In particular
+\begin{equation}\label{bessel}
+               \sum_r |[h,U^r_z]|^2\le C_K\norm h^2
+\end{equation}
+locally uniformly there for $h$ supported in $K$.
+\end{lemma}
+\begin{proof}
+For $z\ne0$ use \cref{evolution} with $h=0$ and
+limiting vector
+$a_r=c_r(\sin\theta_r(z),\cos\theta_r(z))$. It has norm
+bounded by $C\norm c_{\ell^2}$. For real nonzero $z$ the
+limiting data identify the columns by \eqref{stand} since
+$S_z$ is unitary. Thus this constructs their simultaneous
+analytic continuation on interior bands. Analyticity in
+operator norm follows from the locally uniform series or
+Cauchy estimates on finite sequences. Take a small circle
+about zero. The bound is uniform on the circle, and each
+column extends through the centre by \cite[Theorem 1.1]{Masses}
+and uniqueness of continuation. Cauchy's formula gives
+the same extension in operator norm. Duality gives
+\eqref{bessel}.
+\end{proof}
+
+\section{Reading the outgoing amplitudes}\label{read}
+
+Fix a compact real energy interval strictly on one side of
+zero, and an open rectangle about it with closure in
+$|\Is z|<1/8$ avoiding the imaginary axis. Take $h$ as in
+\cref{bands} and
+\[
+ z=\sigma+\ii\eta,\qquad \eta>0,\qquad
+ (F,G)=(\Om-z)^{-1}h .
+\]
+The limiting vector $a$ of \cref{evolution} depends
+analytically on $z$ in the upper part of the rectangle.
+Indeed the resolvent is analytic into the graph,
+\eqref{ode} gives analytic local $H^1$ dependence in $E$
+and hence analytic traces, and the limit after removing
+$S_z$ is locally uniform. Square integrability rules out
+the growing exponential in every fixed channel by
+\eqref{rem}. Thus
+\[
+        (S_z(y)a)_r=A_r(z)\binom{1}{\ii}\ee^{\ii zy/(2r)} .
+\]
+There is no common exponential decay rate in this formula.
+
+\begin{lemma}\label{outgoing}
+In the upper part of the rectangle,
+\begin{equation}\label{amplitude}
+  [h,U^r_z]=2r\ee^{-\ii\theta_r(z)}A_r(z),
+       \qquad \sum_r r^2|A_r(z)|^2\le C_K\norm h^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First work near a real point for one channel. Write
+$U^r_z=(P,Q)$ and take $\chi$ equal to one through $N>Y$
+and falling to zero on $[N,N+1]$ with bounded derivative.
+Then $\chi U^r_z$ belongs to the graph and
+\[
+        (\Om-z)(\chi U^r_z)=2\chi'(Q_t,P_t).
+\]
+This holds for real energy by the graph construction. For
+the complex extension take a neighbourhood valid for one
+fixed cutoff. It works for all later cutoffs in this channel.
+Indeed their differences are supported on compact regular
+bands where the wave and both angular derivatives are analytic
+by \eqref{rem} and propagation with the single-channel data.
+The vector consisting of the difference and its proposed
+image therefore lies in the closed graph by analytic
+continuation, for instance by passing to the quotient by
+the graph.
+
+Use the symmetry of $\Om$ for the bilinear pairing, since
+its graph commutes with conjugation. This gives
+\[
+ [h,U^r_z]=2\int\chi'(y)
+    \big([F,Q_t]_t+[G,P_t]_t\big)\dd y .
+\]
+By \eqref{rem} all products with errors tend to zero on the
+transition band, even with plane growth $O_r(\ee^{by})$.
+The plane contribution in parentheses is
+\[
+ -r A_r\ee^{\ii zy/(2r)}(\cos\alpha-\ii\sin\alpha),
+ \qquad\alpha=zy/(2r)+\theta_r(z).
+\]
+Integration gives \eqref{amplitude} since $\int\chi'=-1$.
+Both sides of the equality are analytic throughout the
+upper rectangle by the limiting construction and
+\cref{bands}. The identity theorem thus removes any
+dependence of the original neighbourhood on $r$. The estimate
+now follows by \eqref{bessel} and the uniform phase bounds.
+\end{proof}
+
+In particular $\norm{X(y)}_1$ is uniformly bounded on every
+compact interior band for $\norm h\le1$, by \eqref{rem}
+and backwards propagation. The mean is bounded in local
+$L^2$. In what follows all uniform bounds allow $\eta\downarrow0$.
+
+\section{No mass is lost at the physical end}\label{physical}
+
+For $\norm h\le1$ let $M_F,M_G$ be the norms on $y\le Y$.
+Taking real parts of the global Hilbert adjoint identity
+$\langle HF,G\rangle=\langle F,H^*G\rangle$ gives
+$|\norm F^2-\norm G^2|\le C$. Indeed $|\Rs z|$ is bounded
+below and the forcing terms are bounded by the local estimates
+on $K$. On $y>Y$ the two plane components have equal norm at
+every section, bounded uniformly by \eqref{amplitude}.
+The errors and the mean in \eqref{rem} are uniformly integrable
+and square integrable. Hence
+\begin{equation}\label{balance}
+                    |M_F^2-M_G^2|\le C .
+\end{equation}
+
+\paragraph{Left end.}
+If $M_F\to\infty$ along a sequence, divide $F$ by $M_F$
+and multiply by a fixed smooth cutoff equal to one through
+$Y$ and zero past $Y+1$. These functions are bounded in
+the source graph of the full strip at $c=1$. Indeed the
+potential difference is bounded on the support, the cutoff
+commutator is bounded by the angular derivative estimate
+and $HF=zG+h_2$ is controlled after division by
+\eqref{balance}.
+
+For membership, the left profile estimate of
+\cite[Lemma 2.1]{Ends} gives local convergence of the angular
+derivatives of source core approximants on the transition
+band. To recall the argument, through any fixed $Y'>Y+1$
+that estimate controls the $H^1_t$ slices of each difference
+modulo a finite combination of homogeneous profiles by
+$C_{Y'}$ times the norm of its $H$-image. Take $Y'$ large
+enough that the profiles have a positive lower Gram bound
+on the last unit band by their orthonormal limiting traces.
+Thus the coefficients themselves are controlled by the
+graph norm of the difference, justifying the cutoff.
+
+By compactness of the full source graph embedding
+\cite[Theorem 1.1]{Patterns} there is a strongly convergent
+subsequence. Its limit vanishes on every interior band by
+the estimates before division, whereas its norm is at least
+one. This proves $M_F+M_G\le C$ on the left.
+
+\paragraph{Right end.}
+Write $u=\ee^{-y}/2$, $v=-\cos t$, $w=\sin t$. The measure is
+$\dd u\dd v/(uw)$ and
+\[
+             H=-(uw/2)Z,\qquad Z=4\partial_u\partial_v-uv+2k .
+\]
+Take a cutoff $\xi$ rising on $[A,2A]$ with $|\xi'|\le C/A$
+where $A\ge6$ puts this tail below $Y$. Extend $f=\xi F$
+by zero below $A$. Write $\br u=(1+u^2)^{1/2}$. Then
+\begin{align*}
+ f&\in L^2(\dd u\dd v/(\br u w)),\\
+ \norm{Zf}_{L^2(\br u w\dd u\dd v)}
+   &\le C\left(\norm{HF}_{u\ge A}
+          +\sup_{A\le u\le2A}\norm{\partial_t F}_{L^2_t}\right).
+\end{align*}
+For the commutator use $\int_A^{2A}u|\xi'|^2\dd u\le C$.
+Locally in $u$ the derivative $f_v$ is square integrable
+with weight $w$ and the lower trace vanishes, as does the
+upper one in the integral case. These facts follow from
+the weighted sine estimate after \cref{outgoing}.
+
+These are precisely the distributional tail hypotheses at
+wall parameter one in \cite[Section 3]{Strip}. The rotation estimate
+of \cite[Lemma 4.1]{Strip} by Plancherel for odd $2k$, or
+\cite[Proposition 5.1]{Patterns} for even $2k$, gives
+\[
+        \norm f_{L^2(\dd u\dd v/w)}
+                   \le C_k\norm{Zf}_{L^2(\br u w\dd u\dd v)} .
+\]
+On $u>2A$ conversion back to the original norm gains
+$(2A)^{-1/2}$. The commutator and all finite interior
+bands can be included in a constant $C_A$, giving
+\[
+           M_F\le C_A+C A^{-1/2}|z|M_G .
+\]
+The second constant is independent of $A$. Choose $A$ so
+the last coefficient is at most $1/2$. Now \eqref{balance}
+bounds both norms on this end too.
+
+\section{The measure and the range}\label{spectral}
+
+For $h$ supported on $K$, the preceding estimates give
+\[
+ \eta\norm{(\Om-\sigma-\ii\eta)^{-1}h}^2
+   =\sum_r 2r|A_r(\sigma+\ii\eta)|^2\ee^{-\eta Y/r}
+       +O(\eta\norm h^2).
+\]
+Indeed the squared plane norm in channel $r$ at $y$ is
+$2|A_r|^2\ee^{-\eta y/r}$. The tail of the sum for $r>R$
+is $O(\norm h^2/R)$ by \eqref{amplitude}. In each fixed
+channel that formula and continuity on $K$ give a limit,
+so locally uniformly away from zero the display converges to
+\[
+                         \sum_r |[h,U^r_\sigma]|^2/(2r).
+\]
+Divided by $\pi$ the left side is the convolution of the
+scalar spectral measure of $h$ with the Poisson kernel
+$\eta/(\pi(x^2+\eta^2))$. Testing against continuous functions
+supported inside the real interval and using the approximate
+identity gives
+\begin{equation}\label{measure}
+     \dd\mu_h(\sigma)=
+      \sum_r |[h,U^r_\sigma]|^2\frac{\dd\sigma}{2\pi r}
+                     \qquad(\sigma\ne0).
+\end{equation}
+Exhaust both half axes and extend by density.
+Thus $\cF^*\cF=1-\Pi$ where $\Pi$ projects onto $\ker\Om$.
+
+\paragraph{Surjectivity.}
+Take finitely many smooth spectral coefficients $c_r$
+compactly supported away from zero. The packet in
+\cref{thm:planch} is square integrable by local graph
+continuity on the physical side, and on the cylinder by
+\eqref{stand} and integration by parts on the plane terms.
+Testing on interior bands identifies this packet with
+$\cF^*c$.
+
+To compute its squared norm truncate at $y=N$. The two-energy
+identity of \cite[Theorem 1.1]{Masses}, adding back the integral
+of the planes, gives
+\begin{align*}
+ [U^r_\sigma,U^l_\tau]_{y<N}
+   =2r\,\one_{r=l}
+       \frac{\sin((\sigma-\tau)N/(2r)+
+                      \theta_r(\sigma)-\theta_r(\tau))}
+            {\sigma-\tau}+o(1)
+\end{align*}
+uniformly on the chosen supports, including the diagonal.
+The uniformity also follows directly by integrating the
+exponentially small remainder in the product beyond $N$.
+In distributions the main term tends to
+$2\pi r\,\one_{r=l}\delta(\sigma-\tau)$. Indeed the terms
+involving the sine of the phase difference or its cosine
+minus one give bounded quotients on the supports and vanish
+after oscillatory integration. For the remaining term use
+$\sin(Tx)/x=\half\int_{-T}^T\ee^{\ii ux}\dd u$ and Fourier
+inversion. Hence $\norm{\cF^*c}^2=\norm c_{\cK}^2$.
+Density proves $\cF\cF^*=1$. Polarisation of \eqref{measure}
+now gives the assertion about multiplication by $\sigma$.
+Finally $\ker H=0$ and, in the half-odd case,
+$\ker H^*=0$ by the zero-energy evolution in
+\cite[Section 4]{Masses}. This proves \cref{thm:planch}.
+
+\section{Prescribing the missing mean}\label{prescribe}
+
+Suppose $J$ is integral. Denote by $J_K$ the isometry
+$h\mapsto(0,h(y)g_0(t))$ from $L^2(K)$ into the pair space,
+extending by zero. Then $J_K^*\Pi J_K$ is the product in
+\cref{thm:mean}. Write
+\[
+          J_K^*\Pi J_K=1-C^*C,\qquad C=\cF J_K .
+\]
+
+\paragraph{Compactness.}
+First restrict $C$ to $|\sigma|\le R$. By \eqref{bessel},
+the squared operator norm of the discarded channels $r>N$
+on this interval is $O_{K,R}(1/N)$ since the measure has
+the factor $1/r$. For finitely many channels the kernels
+are square integrable by \cref{bands}, giving compactness.
+For the complementary energies the angular mean equation
+for $U^r_\sigma=(P,Q)$ reads $\sigma[Q,g_0]_t=[VP,g_0]_t$.
+Consequently
+\[
+       \sigma (C h)_r(\sigma)
+               =\cF(Vh g_0,0)_r(\sigma),
+\]
+where $h$ is again extended by zero. Thus the norm on
+$|\sigma|>R$ is at most $\sup_K v/R$ by \cref{thm:planch}.
+This proves compactness of $C$.
+
+\paragraph{Strict inequality.}
+Suppose $\Pi J_K h=0$. We claim that there is a local
+$L^2$ source $F$ with
+\begin{equation}\label{localinv}
+                   HF=h g_0
+\end{equation}
+on the whole interior in the sense of the angular coefficient
+equations, including the mean. Indeed for $\epsilon>0$ let
+\[
+   u_\epsilon=\cF^*
+      \left(\frac{\one_{|\sigma|>\epsilon}}{\sigma}\,C h\right).
+\]
+This vector belongs to the dilation domain and
+$\Om u_\epsilon\to J_Kh$ in norm by the assumption. The
+vectors themselves converge on every compact interior band
+$K'$. Only $|\sigma|<1$ needs checking. The contribution
+there, restricted to $K'$, is
+\[
+ \int_{\epsilon<|\sigma|<1}
+  \mathcal U_{K'}(\sigma)
+     \operatorname{diag}\big((2\pi r)^{-1}\big)
+     \mathcal U_K(\sigma)^*J_K h\,\frac{\dd\sigma}{\sigma},
+\]
+where in this formula $J_K h$ is restricted to $K$.
+This equality follows by testing on $K'$ or by finite
+truncation and \eqref{bessel}. The operator preceding
+$\dd\sigma/\sigma$ is continuously differentiable through
+zero by \cref{bands}. Its value at zero cancels between
+the two halves, and the remaining integral converges in norm.
+Take the source component of the local limit. Passing to the
+coefficient equations of $H$ for the sources of $u_\epsilon$
+proves \eqref{localinv}.
+
+The right side of \eqref{localinv} has \emph{no} positive
+cosine component. Thus the source coefficients obey
+\[
+        2r f'_r=-[VF,g_r]_t\quad (r>0),
+                   \qquad h=[VF,g_0]_t .
+\]
+The first equation is a homogeneous linear evolution with a
+bounded analytic operator coefficient on each interior band.
+Indeed $V$ is analytic in $y$ with values in $L^\infty_t$
+there by its formula, and both angular transforms and the
+division by $2r$ are bounded. The weak solution is locally
+absolutely continuous with values in $\ell^2$, then real
+analytic by the ordinary integral equation on a complex
+disk about each interior point. The last equality makes
+the extension of $h$ real analytic too. It vanishes off
+$K$, hence everywhere.
+
+The positive operator $1-C^*C$ is therefore injective.
+Since $C$ is a compact contraction, $\norm C<1$. A bounded
+right inverse, in the pair space, is
+\[
+                      \Pi J_K(1-C^*C)^{-1}.
+\]
+The first component is zero, so taking the second proves
+\cref{thm:mean}. The statement is local in $K$. It imposes
+no prescribed continuation of the mean outside the interval.
+
+\section{Reading an end mass from the zero projection}\label{tail}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+
+There is a quantitative version on the whole remaining
+cylinder. Keep $J$ integral and write the first nonzero
+harmonic of the potential as
+\[
+      V(y,t)=A\ee^{-dy}\sin(dt)+O(\ee^{-(d+1)y}).
+\]
+Expansion of the two formulas in \cref{two} gives
+\[
+\begin{array}{lcc}
+ \toprule
+   &d&A\\
+ \midrule
+ L,\ n\ne m&1&4(n^2-m^2)\\
+ L,\ n=m&2&4(1-4m^2)\\
+ R,\ k\ne0&1&-k/2\\
+ R,\ k=0&2&-1/16\\
+ \bottomrule
+\end{array}
+\]
+In every row the frequency $d$ is closed by the lists in
+\cite[Section 4]{Masses}. Let $M=M_E(d)$ be its adjoint mass
+deficit. For interior $Y$ put
+\[
+  J_Y h=(0,\one_{y\ge Y} h(y-Y)g_0(t)),\qquad
+  B_Y=J_Y^*(1-\Pi)J_Y\quad\text{on }L^2(0,\infty).
+\]
+Thus $\langle h,B_Yh\rangle$ is the squared mass of the
+prescribed mean outside the zero eigenspace.
+
+\begin{theorem}{The whole remaining cylinder}{tailthm}
+\Cref{thm:mean} also holds for $[Y,\infty)$ with any
+interior $Y$. In operator norm as $Y\to\infty$,
+\begin{equation}\label{tailkernel}
+ \ee^{2dY} B_Y =
+   \frac{A^2}{8d^2}
+   \left[\ee^{-d(x+x')}\big(Y+\min(x,x')-M\big)\right]+o(1),
+\end{equation}
+where brackets denote the integral operator in $x,x'>0$.
+In particular
+\begin{equation}\label{tailnorm}
+ \norm{B_Y}=\frac{A^2}{16d^3}\ee^{-2dY}
+                   \left(Y+\frac{1}{4d}-M+o(1)\right).
+\end{equation}
+\end{theorem}
+
+In \eqref{tailkernel} only the term proportional to $Y$
+has to be removed to obtain a limit. That term has rank one.
+The first correction sees the same finite part of the adjoint
+profile that enters the lengths of the joined strip.
+
+\begin{proof}
+Let $C_Y=\ee^{dY}\cF J_Y$. Compare it with the operator
+having only channel $d$,
+\begin{equation}\label{onechannel}
+ (T_Yh)_d(\sigma)=\frac A{\sqrt2}
+    \int_0^\infty h(x)\ee^{-dx}
+       \frac{\sin(\sigma(Y+x)/(2d)+\theta_d(\sigma))}
+            {\sigma}\dd x .
+\end{equation}
+Choose the wave sign with $\theta_d(0)=0$. The coefficient
+$1/\sqrt2$ is $[\sin(dt)e_d,g_0]_t$.
+
+\paragraph{Approximating the squared norm.}
+Fix $R>1$. On $|\sigma|\le R$ the comparison holds with
+exponentially small error. To see the uniformity in the
+channel index write $U^r_z=(P^r_z,Q^r_z)$ and consider
+the sequence
+\[
+ N_r(y,z)=[V P^r_z,g_0]_t
+      -\one_{r=d}\frac A{\sqrt2}\ee^{-dy}
+                  \sin(zy/(2d)+\theta_d(z)).
+\]
+On the boundary of a rectangle enclosing $[-R,R]$ in
+$|\Is z|<1/8$, its $\ell^2$ norm is
+$O_R(\ee^{-(d+1/2)y})$ at large $y$. Indeed \eqref{rem}
+applied to arbitrary unit coefficient vectors bounds the
+synthesised difference from the planes by
+$C_R\ee^{-5y/8}$. Multiply by $V=O(\ee^{-dy})$.
+The higher harmonics of $V$ cost $O(\ee^{-(d+1)y})$
+times a plane norm at most $C_R\ee^{y/8}$.
+This proves the bound by duality. The entries are analytic
+even at zero. Indeed the first line of \eqref{ode} upgrades
+band analyticity of the source to $H^1_y(L^2_t)$ without
+dividing by $z$, so evaluation at fixed $y$ is continuous.
+At zero $N$ vanishes by the mean equation and closedness
+of channel $d$. Applying the maximum principle to $N/z$
+against finite unit vectors gives the same bound throughout,
+with a new constant.
+
+Since $z[Q^r_z,g_0]_t=[VP^r_z,g_0]_t$, integration against
+$h$ now yields
+\[
+       \norm{\one_{|\sigma|\le R}(C_Y-T_Y)}
+                           \le C_R\ee^{-Y/2}.
+\]
+This follows first on bounded radial supports and then by
+density. On this energy interval $T_Y$ has norm
+$O_R(\sqrt{1+Y})$ for large $Y$, by squaring the bound
+$C_R\min(1+Y+x,1/|\sigma|)$ on the quotient and integrating
+with weight $\ee^{-2dx}$.
+On $|\sigma|>R$ the norm of $C_Y$ is bounded by $C/R$
+using the high energy estimate of \cref{prescribe}
+and $\ee^{dY}\sup_{y\ge Y}v(y)=O(1)$. On this same set
+$T_Y$ has norm at most $C/\sqrt R$ by integrating the
+squared kernel. Splitting the two Gram operators at $R$,
+then taking $Y\to\infty$ followed by $R\to\infty$, proves
+\[
+                       \norm{C_Y^*C_Y-T_Y^*T_Y}=o(1).
+\]
+
+\paragraph{Only the slope of the phase survives.}
+In $T_Y^*T_Y$ replace $\theta_d(\sigma)$ by
+$-M\sigma/(2d)$. This changes the operator by $o(1)$.
+Indeed the difference-frequency cosine in the product of
+the two sines is unchanged. For the sum-frequency cosine
+the difference, apart from constants and $\ee^{-d(x+x')}$,
+is the real part of a Fourier integral at
+$(2Y+x+x')/(2d)$ of
+\[
+  \frac{\ee^{2\ii\theta_d(\sigma)}-\ee^{-\ii M\sigma/d}}{\sigma^2}.
+\]
+This is integrable at infinity and at zero, since the phase
+has derivative $-M/(2d)$ and is analytic at zero. The integral
+therefore tends uniformly to zero for $x,x'\ge0$ by the
+Riemann--Lebesgue lemma, giving convergence even in the
+squared-kernel norm. For the linear phase use
+\[
+  \int_{\mathbb R}\frac{\sin(a\sigma)\sin(b\sigma)}
+                        {\sigma^2}\dd\sigma=\pi\min(a,b)
+                     \qquad(a,b>0)
+\]
+by Plancherel on two centred intervals. Taking
+$a=(Y+x-M)/(2d)$ and $b=(Y+x'-M)/(2d)$, with the measure
+$\dd\sigma/(2\pi d)$ and the factor $A^2/2$ in the product,
+gives \eqref{tailkernel}.
+
+For \eqref{tailnorm} the leading unit vector is
+$f(x)=\sqrt{2d}\ee^{-dx}$. For a bounded self-adjoint $K$
+the largest Rayleigh quotient of $t f f^*+K$ at large $t$
+is $t+\langle f,Kf\rangle+O(1/t)$. Indeed a perpendicular
+part of norm $b$ costs $tb^2$ and can improve the remaining
+term by at most $4\norm K b$. Here the mean of $\min(x,x')$
+under the two independent densities $f^2$ is
+$\int_0^\infty\ee^{-4ds}\dd s=1/(4d)$, proving the formula.
+
+\paragraph{The whole tail.}
+For fixed interior $Y$, $\cF J_Y$ is compact by truncating
+to bounded radial bands using \eqref{tailnorm} for the
+discarded part. Suppose $\Pi J_Y h=0$. The local inverse
+argument of \cref{prescribe} works as before. The
+only extra requirement is differentiability in $\ell^2$
+of $([J_Yh,U^r_\sigma])_r$ near zero. For a bounded band
+use \cref{bands}. On the remaining tail use the bound
+on $N/z$ above and the leading term of \eqref{onechannel}.
+On a small complex disk that term before radial integration
+is bounded, up to fixed constants, by
+$(1+y)\ee^{-(d-1/8)y}$. Thus radial truncations converge
+locally uniformly there in $\ell^2$ by Cauchy--Schwarz.
+The analytic limit represents $\cF J_Yh$ since the same
+truncations converge in $\cK$ by \cref{thm:planch}.
+The local inverse makes the extended mean real analytic.
+It vanishes to the left of $Y$, hence everywhere.
+Compactness gives $\norm{B_Y}<1$ and the same right inverse.
+\end{proof}
+
+\section{A numerical check of the zero projection}
+
+A mass comparison tests the normalisation. A second moment
+also tests the energy scale, even when most of the mass
+belongs to the kernel. The following are floating computations
+from \texttt{packets.py}. On $Y<y<Y+W$ take
+\[
+     f(y)=\sin^6(\pi(y-Y)/W),\qquad Y=1.15,\quad W=3.5,
+\]
+and extend by zero. Test $h=(f e_d,0)$ for $d>0$ and
+$h=(0,f g_0)$ for $d=0$. For $j=0,2$ set
+\[
+ I_j=\frac1{\norm h^2}\sum_r\int_{\mathbb R}\sigma^j
+           |[h,U^r_\sigma]|^2\frac{\dd\sigma}{2\pi r}.
+\]
+Thus $I_0=1-\norm{\Pi h}^2/\norm h^2$ and
+$I_2=\norm{\Om h}^2/\norm h^2$. In the table the last
+column subtracts the second quotient computed by applying
+the differential expression and integrating in $y,t$.
+\[
+\begin{array}{lc r r r r}
+ \toprule
+ \text{End}& (m,n)\text{ or }k &d&I_0&I_2&|\text{difference}|\\
+ \midrule
+ L&(1,2)&2&1.000000000&42.463843724&<10^{-10}\\
+ L&(2,1/2)&3/2&1.000000000&24.156584288&<10^{-10}\\
+ R&1&2&1.000000000&42.188896387&<10^{-10}\\
+ R&-1/2&1/2&1.000000000&2.644106938&<10^{-10}\\
+ \midrule
+ L&(1,2)&0&0.156531834&0.276156885&<10^{-10}\\
+ R&1&0&0.000800493&0.000457518&<10^{-10}\\
+ \bottomrule
+\end{array}
+\]
+We used the ordinary series about the cylinder through
+total degree 35 in $\ee^{-y}$, the first 18 channels, and
+720 Gauss nodes in $0<p<80$, folding by the parity in
+energy. The physical quadrature used 128 nodes on each
+axis. The two lower truncations are in \texttt{packets.txt}.
+The differences are observed discrepancies before rounding.
+No truncation or quadrature error bound is asserted.
+
+\paragraph{Moving the test out.}
+Finally keep the mean test and vary $Y$. Write
+$h(x)=\sin^6(\pi x/W)$ on $[0,W]$, zero elsewhere, and
+$b(x)=\ee^{-dx}h(x)$ with $d$ now the harmonic of
+\cref{tail}. Then \eqref{tailkernel} predicts
+\[
+  Y+\frac{\iint b(x)b(t)\min(x,t)\dd x\dd t
+       -(8d^2/A^2)\ee^{2dY}\norm h^2 I_0}{(\int b(x)\dd x)^2}
+                 \longrightarrow M_E(d).
+\]
+For the left end $(m,n)=(1,2)$ the values at $Y=2,6,10$
+were $0.93438309$, $0.94702817$, $0.94703897$ against the
+prediction $7/3-2\log2$. The program \texttt{tail.py}
+uses ten channels, degree 22 and 1600 nodes on $0<p<60$.
+All four rows of the potential table gave errors below
+$10^{-8}$ at $Y=10$. These are numerical observations.
+
+\section{How the results were found, and the use of AI}\label{history}
+The paper answers a question that \cite{Masses} leaves. For integral $J$ the adjoint wave at
+zero is not unique, and one can ask how much freedom there is. OpenAI's Codex found the proofs
+and first wrote them. The first version prescribed the mean on a bounded interval. The two
+experiments with the mean in the table then suggested \cref{thm:tailthm}, which needed a new
+argument.
+
+\paragraph{Use of AI.}
+Other Codex sessions reviewed the paper in parts and as a whole. A session of Anthropic's
+Claude then went through it line by line and derived its steps again, among them the proof that
+no mass is lost at the physical end. It also ran the two programs again. \texttt{tail.py} gave
+the stored output, and in \texttt{packets.txt} only the last digits changed. The same session
+searched the literature and added the outside references, with the sentences that go with them.
+It also set the paper in its present form. The paper has not yet been read by an independent
+human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Strip}
+J.~Z. Fitch, The spectrum on the half-strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Masses}
+J.~Z. Fitch, Which wave at zero?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{MS2010}
+W.~M\"uller and A.~Strohmaier, Scattering at low energies on manifolds with cylindrical ends
+and stable systoles, \emph{Geom. Funct. Anal.} 20 (2010) 741--778;
+doi:\href{https://doi.org/10.1007/s00039-010-0079-2}{10.1007/s00039-010-0079-2}; numbering as in
+arXiv:0907.3517v2.
+
+\bibitem{Muller1994}
+W.~M\"uller, Eta invariants and manifolds with boundary, \emph{J. Differential Geom.} 40 (1994)
+311--377; doi:\href{https://doi.org/10.4310/jdg/1214455539}{10.4310/jdg/1214455539}.
+
+\end{thebibliography}
+
+\end{document}

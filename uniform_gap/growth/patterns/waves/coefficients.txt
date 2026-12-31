@@ -1,0 +1,11 @@
+All eight fitted lengths match exactly.
+Shared half-odd cost, distinct cubic terms. (Fraction(-13, 3), Fraction(25, 3)) (Fraction(-55, 12), Fraction(25, 3))
+24000 gamma recurrence checks including signed shifts.
+At a/pi=48 ordered by length with one unresolved tie [48, 24, 12, 8, 6, 4, 3, 2, 1]
+Ranks 86,87. C-gamma = -1749986569/465585120
+10^6 b 6 between -576 and -575    b = -419384656767682338817365361/43599451182945669766250496000 + 13/1728 zeta(3)
+10^6 b 8 between -30 and -29    b = -396545605632720160699077361/77510135436347857362223104000 + 13/3072 zeta(3)
+Coefficient of (L-C)^-4 in sigma(6,4)-sigma(8,3)
+strictly between 1874193 / 1000 and 1874194 / 1000.
+Rank 86 is (8,3). Rank 87 is (6,4).
+All exact checks passed.

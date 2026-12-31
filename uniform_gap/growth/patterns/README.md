@@ -2,11 +2,11 @@
 
 Three drafts of 30 December 2026. No independent expert has read them, and there are no formal proofs.
 
-- *Four Outer Spins at Fixed Differences*, 11 pages: [`patterns.pdf`](patterns.pdf), source [`patterns.tex`](patterns.tex)
+- *Four Outer Spins at Fixed Differences*, 13 pages: [`patterns.pdf`](patterns.pdf), source [`patterns.tex`](patterns.tex)
 - *Which End Is Free?*, 11 pages: [`ends.pdf`](ends.pdf), source [`ends.tex`](ends.tex)
 - *Three Harmonic Numbers*, 12 pages: [`three.pdf`](three.pdf), source [`three.tex`](three.tex)
 
-They extend the three papers on [the half-strip](../strip/README.md) from the half-step family and its shifts to every fixed pattern of the four outer spins. Four more drafts, in the folder [`phase`](phase/README.md), continue them. Let T be the equal-weight operator and J the common spin. Write the outer spins in order as x ≤ y ≤ z ≤ w and put B = y. Keep their differences fixed. Write q₁ ≤ q₂ ≤ … for the positive eigenvalues of 8T.
+They extend the three papers on [the half-strip](../strip/README.md) from the half-step family and its shifts to every fixed pattern of the four outer spins. Four more drafts, in the folder [`phase`](phase/README.md), and then three in the folder [`waves`](waves/README.md) continue them. Let T be the equal-weight operator and J the common spin. Write the outer spins in order as x ≤ y ≤ z ≤ w and put B = y. Keep their differences fixed. Write q₁ ≤ q₂ ≤ … for the positive eigenvalues of 8T.
 
 - **The limits exist (first paper, Theorem 1.1).** Let B grow so that (J + ½)/√(2B + 1) tends to a positive number c. Then q_i/(4B) tends to σ_i, the i-th positive singular value of a differential operator on a half-strip. This holds for integral and half-odd J. Theorem 6.1 gives convergence in operator norm.
 - **All low levels for small c (second paper, Theorem 1.1).** Put L = log(1/c²). As c tends to zero, L σ_i tends to the i-th number of an explicit list. The table shows the first number, a.
