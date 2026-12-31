@@ -8,7 +8,7 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 86 pages: release v1.2.0 of December 2026 with the corrections of 31 December listed below.
 
-**After v1.2.0 (twenty-three drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them, and they have no formal proofs.
+**After v1.2.0 (twenty-three drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them. The theorems of the first seven are proved in Lean 4 ([list](lean/COVERAGE.md)). The others have no formal proofs.
 
 - [*A Uniform Volume Gap at Equal Weights*](uniform_gap/house_style/equal_weight_gap.pdf), 46 pages. One lower bound holds for all five spins: every nonzero eigenvalue of 8T has modulus at least 10⁻¹². So an embedding in general position has a gap exactly when some closed half-space contains all five tangents. [Guide](uniform_gap/house_style/README.md)
 - [*The Sharp Five-Valent Gap at Common Spin One Half*](uniform_gap/sharp/sharp.pdf), 17 pages. Conjecture 11.1 holds for common spin ½, with the constant 2√(18 − 2√41), and the two growth constants of Section 7 are π and 2π. For every common spin the conjecture is still open. [Guide](uniform_gap/sharp/README.md)
@@ -36,7 +36,7 @@ This repository holds the paper, its LaTeX sources, the code written for it, and
 
 A note on [patterns in the numbers of these papers](uniform_gap/growth/patterns/every-common-spin/README.md) has one closed formula for the least gaps at small j₁. The formula of *Two Reflections at Fixed Common Spin* was first found there, from numbers.
 
-**Corrections after v1.2.0 (31 December 2026, not part of a release).** Proving the paper in Lean, which is still in progress, found fourteen places that were wrong in an edge case, or left out a condition or a formula. All bounds, constants, certificates and numbers of statements are the same, and no later step used the faulty cases. The archived v1.2.0 does not have these corrections.
+**Corrections after v1.2.0 (31 December 2026, not part of a release).** Proving the paper in Lean found fourteen places that were wrong in an edge case, or left out a condition or a formula. All bounds, constants, certificates and numbers of statements are the same, and no later step used the faulty cases. The archived v1.2.0 does not have these corrections.
 
 - **Section 2.2:** the sentence before equation (3) now says that two terms of the sum cancel.
 - **Theorem 5.3:** the proof of the limit now says that the entries with a + b ≥ N are zero.
@@ -57,7 +57,7 @@ A note on [patterns in the numbers of these papers](uniform_gap/growth/patterns/
 **What changed in v1.1.0 (December 2026).**
 
 - Sections 7 to 11 and Appendices A to I are rewritten to be easier to read. All definitions, theorems, propositions, lemmas, corollaries and conjectures were compared with v1.0.1: their words and numbers are the same. One remark, on parallel tangents in Section 8, is reworded.
-- The folder [`lean/`](lean/README.md) is new. It has machine-checked proofs of some of the results.
+- The folder [`lean/`](lean/README.md) is new. In that release it has machine-checked proofs of some of the results.
 - The code, the certificates and the stored outputs are unchanged.
 
 ## What the paper proves
@@ -76,7 +76,7 @@ The LaTeX sources are `lqg_volume_gap.tex`, `sec*.tex`, `app*.tex` and `refs.tex
 
 `certificates/` holds the computer-assisted steps on which the proofs rest (Section 10.2), one subfolder for each. [`certificates/MANIFEST.txt`](certificates/MANIFEST.txt) says which statement each folder proves, in which arithmetic, how to run it and how long it takes. Most folders were copied from the research folders where the computations were first run, and keep the checksum list of their source as `SOURCE_SHA256SUMS.txt`. [`certificates/PATH_FIXES.md`](certificates/PATH_FIXES.md) lists the 17 scripts whose file paths were changed so that they run inside this tree.
 
-`lean/` holds Lean 4 proofs. They are a beginning: for the explicit matrices of the paper, the sharp four-valent law (Theorem 3.1), the gap for one triple product (Theorem 5.4) and one identity of the recoupling grid. That these matrices are the volume operator in a recoupling basis is not proved there, and the other theorems are not formalized. [`lean/VolumeGap/README.md`](lean/VolumeGap/README.md) has the list.
+`lean/` holds Lean 4 proofs of the theorems of this paper and of the first seven drafts above, written by Anthropic's Claude. For this paper they start from the volume operator on the invariant vectors. They use only Lean's three standard axioms, and no theorem takes a computation as an assumption. Some of them go another way than the text, so they do not check every lemma and every passage. [`lean/COVERAGE.md`](lean/COVERAGE.md) compares the papers with Lean statement by statement. [`lean/FINDINGS.md`](lean/FINDINGS.md) lists what this work found in the papers, and the passages that it does not follow. The archived v1.2.0 has only the beginning of these proofs.
 
 `SHA256SUMS.txt` lists a SHA-256 checksum for every file of the paper, its code, its certificates and its Lean proofs. Verify with `sha256sum -c SHA256SUMS.txt`. Git stores the files byte for byte (`.gitattributes`), so the checksums hold on every platform.
 
