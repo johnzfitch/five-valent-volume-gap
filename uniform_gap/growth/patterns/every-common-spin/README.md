@@ -89,6 +89,8 @@ This was a conjecture in the first version of the note. Theorem 1.1 of [*Two Ref
 - The constant of [*The Cost of Lower Degrees in the Five-Spin Problem*](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/uniform_gap/layers/layers.pdf), between 2.471 and 2.485, is open.
 - The bounds 3.0891403505 and 3.137237 come from trial functions. They only bound such values from above.
 
+What the three pairings of the outer spins measure on one of these states is in [*The Three Pairings on One State*](../three-pairings/pairings.pdf).
+
 # What is missing
 
 - An error bound that holds for all J at once. It would join the case of fixed J to the strip.

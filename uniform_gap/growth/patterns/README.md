@@ -23,7 +23,7 @@ They extend the three papers on [the half-strip](../strip/README.md) from the ha
 
 **One switch at B = 16.** Raise the half-step family by one unit in total, either all on one spin or half a unit on each of two. For J up to 7/2 the split has the smaller gap. From J = 9/2 to 127/2 the single raised spin does. This is proved with interval arithmetic (second paper, Section 6).
 
-**Answered since.** The next term for integral J, and for all levels after the first, is in [*One Equation for the Five-Spin Strip*](phase/phase.pdf). The note [`conjecture.md`](conjecture.md) has the same formula, found from numbers. The low levels for a fixed common spin J are in [*Two Reflections at Fixed Common Spin*](every-common-spin/reflections.pdf). The note in the [same folder](every-common-spin/README.md) also has one closed formula for the least gaps at small J.
+**Answered since.** The next term for integral J, and for all levels after the first, is in [*One Equation for the Five-Spin Strip*](phase/phase.pdf). The note [`conjecture.md`](conjecture.md) has the same formula, found from numbers. The low levels for a fixed common spin J are in [*Two Reflections at Fixed Common Spin*](every-common-spin/reflections.pdf). The note in the [same folder](every-common-spin/README.md) also has one closed formula for the least gaps at small J. What the three ways to pair the outer spins measure on one state is in [*The Three Pairings on One State*](three-pairings/pairings.pdf).
 
 **Open.**
 

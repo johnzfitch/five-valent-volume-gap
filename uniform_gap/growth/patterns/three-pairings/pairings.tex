@@ -1,0 +1,687 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={The Three Pairings on One State},pdfauthor={John Zachary Fitch},
+  pdfsubject={On a low eigenstate of the equal-weight five-valent volume operator, one uniform variable describes the pair spins of all three ways to pair the four outer spins},
+  pdfkeywords={loop quantum gravity, volume operator, intertwiner, recoupling, uncertainty principle, digamma function,
+  MSC 2020 81Q10, 81R05, 81S07, 33B15, 83C45}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\ol}{}\renewcommand{\ol}{\overline}
+
+\begin{document}
+
+\begin{center}
+\estitle{The Three Pairings on One State}\\[4pt]
+\essubtitle{A joint logarithmic law for the pair spins of a five-valent vertex}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Four outer spins can be paired in three ways. Fix the common spin of the equal-weight
+volume operator and the differences of the outer spins, let the outer spins grow, and measure the
+pair spins on one eigenstate at a fixed positive level. Around the outer cycle each pair spin has a
+uniform distribution on the logarithmic scale, and the exponents of two adjacent pairs add up to
+one. For a pair across the cycle it is the deficit from the maximal spin that is uniform on this
+scale, and its exponent is the absolute difference of the first two. These statements hold together,
+also in ordered products, although the observables do not commute. The proof combines the known form
+of the low eigenvectors with an uncertainty inequality for three spins and with the selection rule
+for a vector operator. On the scale of one, numerical values suggest a finer law. There the product
+of two adjacent pair spins takes at most two values, and they are given by the digamma function.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 81R05, 81S07, 33B15, 83C45.
+\end{quote}
+
+\section{Which three pairings?}\label{which}
+
+For a common spin $J=j_1>0$ write
+\[
+ T=\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3+
+                   \mathbf J_4\times\mathbf J_5)
+\]
+on invariants. Keep $J$ and the differences of the outer spins fixed, with an integral sum of all
+five spins. Let $B$, the second smallest outer spin, grow. Put $M=2B+1$ and $L=\log M$. For each
+outer pair define its spin operator $l_{ab}\ge0$ by
+\[
+          l_{ab}(l_{ab}+1)=(\mathbf J_a+\mathbf J_b)^2 .
+\]
+All six operators preserve the invariant subspace. We use
+\begin{align}
+ X_{ab}&=L^{-1}\log(1+l_{ab}),
+                 &&ab=23,34,45,52,\label{X}\\
+ Z_{ab}&=L^{-1}\log(1+j_a+j_b-l_{ab}),
+                 &&ab=24,35 .\label{Z}
+\end{align}
+The second line measures the distance from maximal coupling. All spectra lie in $[0,1+o(1)]$.
+
+A rotation of the cycle $2,3,4,5$ preserves the expression for $T$ on invariants. Indeed closure
+gives $T=-\sum_{2\le a<b<c\le5}\mathbf J_a\cdot(\mathbf J_b\times\mathbf J_c)$, and this sum is
+invariant under the rotation. Consequently the grid of pair spins of \cite{Uniform} can be used
+directly to measure either adjacent pairing in the same state. The full permutation symmetry of the
+spectrum \cite[Lemma 2.1]{Uniform} uses an extra unitary transformation. So one cannot infer the
+distribution of the third pairing in that state just by permuting the spins.
+
+\begin{theorem}{One variable for three pairings}{law}
+Let $\Psi$ be a unit eigenvector at a fixed positive index of
+$8T$, or at its negative. Put $X=X_{23}$.
+For any fixed ordered product $W$ of continuous functions of
+the six observables \eqref{X}--\eqref{Z}, define $w(t)$ by
+the substitutions
+\begin{equation}\label{map}
+ X_{23},X_{45}\mapsto t,\qquad
+ X_{34},X_{52}\mapsto 1-t,\qquad
+ Z_{24},Z_{35}\mapsto |2t-1| .
+\end{equation}
+Then
+\begin{equation}\label{strong}
+ \norm{(W-w(X))\Psi}\longrightarrow0,\qquad
+ \langle\Psi,W\Psi\rangle\longrightarrow\int_0^1 w(t)\dd t .
+\end{equation}
+One may also use fixed interval indicators. Values at finitely
+many discontinuities do not matter.
+\end{theorem}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+ % left: the outer cycle, with the alternating directions
+ \begin{scope}[shift={(0,0)}]
+  \coordinate (a) at (0,2.7); \coordinate (b) at (2.7,2.7);
+  \coordinate (c) at (2.7,0); \coordinate (d) at (0,0);
+  \draw[esPlotWine,line width=1pt,dashed] (a)--(c) (b)--(d);
+  \draw[esPlotBlue,line width=1.4pt] (a)--(b) (c)--(d);
+  \draw[esPlotAmber,line width=1.4pt] (b)--(c) (d)--(a);
+  \foreach \p/\n/\s in {a/2/1,b/3/-1,c/4/1,d/5/-1}{
+    \fill[white] (\p) circle (8.5pt);
+    \draw[esPlotInk] (\p) circle (8.5pt);
+    \node[esPlotInk] at (\p) {$\n$};}
+  \draw[esPlotInk,->,line width=.8pt] (-.55,2.35)--(-.55,3.05);
+  \draw[esPlotInk,->,line width=.8pt] (3.25,3.05)--(3.25,2.35);
+  \draw[esPlotInk,->,line width=.8pt] (3.25,-.35)--(3.25,.35);
+  \draw[esPlotInk,->,line width=.8pt] (-.55,.35)--(-.55,-.35);
+ \end{scope}
+ % right: the three graphs
+ \begin{scope}[shift={(5.6,-.05)},x=5.2cm,y=2.8cm]
+  \draw[esPlotGrid] (.5,0)--(.5,1) (0,.5)--(1,.5);
+  \draw[esPlotGrey] (0,0) rectangle (1,1);
+  \draw[esPlotBlue,line width=1.4pt] (0,0)--(1,1);
+  \draw[esPlotAmber,line width=1.4pt] (0,1)--(1,0);
+  \draw[esPlotWine,line width=1.4pt,dashed] (0,1)--(.5,0)--(1,1);
+  \foreach \t/\l in {0/0,.5/{\tfrac12},1/1}{
+   \node[below,esPlotInk] at (\t,0) {$\l$};
+   \node[left,esPlotInk] at (0,\t) {$\l$};}
+  \node[below,esPlotInk] at (.75,-.02) {$t$};
+  \node[right,esPlotBlue] at (1.03,1) {$23$, $45$};
+  \node[right,esPlotWine] at (1.03,.82) {$24$, $35$ (deficit)};
+  \node[right,esPlotAmber] at (1.03,0) {$34$, $52$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:law}%
+\schemcap{FIG.\ \theesfig}{Left, the four outer spins in their cycle. Neighbouring spins point in
+nearly opposite directions. Right, the exponents of the three kinds of pairs as functions of one
+variable $t$, which is uniform on $[0,1]$. For the pairs $24$ and $35$ it is the exponent of the
+deficit from the maximal spin.}
+
+For example, for $0<a,b<1$ the probability in successive projective tests of $X_{23}\le a$ and
+$X_{34}\le b$ tends to $\max(0,a+b-1)$, in either order. For the conditional probability given the
+first success, divide by $a$ when testing $X_{23}$ first and by $b$ in the reverse order. For
+$0<s<1$ the test $Z_{24}\le s$ selects the interval $[(1-s)/2,(1+s)/2]$ in the first coordinate.
+
+\paragraph{The shape of the vertex.}
+An invariant vector of five spins is the state of a quantum polyhedron with five faces
+\cite{BDS2011}. The spins stand for the areas of the faces, and the vectors $\mathbf J_a$ point along their
+normals. A pair spin fixes the angle between two faces. In the space of polygons with the sides
+$\mathbf J_a$, it is the length of a diagonal \cite{KM1996}. By \cref{thm:law}, $l_{24}/(2B)$ and
+$l_{35}/(2B)$ tend to one in probability, and the four side spins divided by $2B$ tend to zero. So on
+the scale of $B$ the four outer vectors lie along one line, with alternating directions.
+Classically, area vectors along one line belong to a polyhedron without volume \cite{Haggard2013}.
+The low states of $8T$ are close to this shape. The theorem says how they depart from it, on every
+scale $M^t$ with $0<t<1$.
+
+\section{The two side measurements}\label{sides}
+
+We use the phase rule for a fixed common spin and the estimates in its proof \cite{Two}. Put an
+order on two outer pairs. Let $m,n$ be the absolute differences within the pairs, and $k$ the first
+pair sum minus the second. The rule in \cite{Two} is for $m$ and $n-J$ integral, and $m\le n$ if $J$
+is integral. Let $\delta_r\in\{0,1\}$ and $\phi_r$ be the bit and the phase of \cite[Section 1]{Two}.
+A \emph{record} is a pair $(r,j)$ with $r=J,J-1,\ldots>0$ and $j=1,2,\ldots$. Its value of $p$ is
+the small positive root of
+\begin{equation}\label{rule}
+ pL+P_r(p)=\pi(j-\delta_r/2),\qquad P_r(p)=\phi_r(p)-2\arg\Gamma(J+1+\ii p).
+\end{equation}
+By \cite[Theorem 1.1]{Two} the positive eigenvalues of $8T$ in increasing order are
+$2M(2rp+O(M^{-\eta}))$ for some $\eta>0$, with the numbers $2rp$ in increasing order, in every fixed
+initial segment. The theorem does not say that two levels with the same leading value
+$2\pi r(j-\delta_r/2)$ separate. So we show this first.
+
+\begin{lemma}[Simple levels]\label{simple}
+For distinct records in a fixed finite list, the numbers $2rp$ differ by at least a constant times
+$L^{-4}$. Consequently every fixed initial segment of the positive spectrum is simple for large $M$.
+\end{lemma}
+
+\begin{proof}
+Put $y=2rp$ and $\beta=2\pi r(j-\delta_r/2)$. By \eqref{rule}, since $P_r$ is odd and analytic,
+\begin{equation}\label{coeff}
+ \frac\beta y=L+P_r'(0)+\frac{P_r'''(0)}{24r^2}\,y^2+O(y^4).
+\end{equation}
+If two records differ in $\beta$, their $y$ differ by at least a constant times $L^{-1}$. If they
+agree in $\beta$ but not in $P_r'(0)$, the difference is of order $L^{-2}$. Suppose they agree in
+both. By \cite[Section 2]{Six}, $\phi_r'''(0)\in\mathbb Q+\kappa\zeta(3)$. Here $\kappa=50$ for
+half-odd $J$, and $\kappa=\frac{13}2-3h$ for integral $J$. The number $h$ counts the
+splittings of the outer spins into two pairs whose sums differ by an integer of the parity of $r$.
+The gamma term adds
+$2\psi''(J+1)$ to the third derivative, where $\psi=\Gamma'/\Gamma$. This is a rational number minus
+$28\zeta(3)$ or $4\zeta(3)$, respectively. So
+\[
+ P_r'''(0)\in\mathbb Q+\kappa'\zeta(3),\qquad
+ \kappa'=22\quad\text{or}\quad \kappa'=\tfrac52-3h,\ 0\le h\le3 .
+\]
+As $\zeta(3)$ is irrational \cite{Beukers1979}, equal cubic terms in \eqref{coeff} would force equal
+values of $\kappa'/r^2$. For half-odd $J$ this gives equal $r$. For integral $J$ the values of
+$2\kappa'$ are $5,-1,-7,-13$. No quotient of two different ones is the square of a rational number,
+so again the $r$ are equal. Then $\beta$ gives $j$, and the records agree. Hence for distinct records
+the cubic terms differ, which separates the $y$ by at least a constant times $L^{-4}$. The
+remainder $O(M^{-\eta})$ is smaller.
+\end{proof}
+
+From now on a positive index has a record $(r,j)$, and we put $g=j-\delta_r/2>0$. Thus $2g$ is an
+integer, and $pL\to\pi g$.
+
+\begin{lemma}[The wave]\label{wave}
+In either side pairing write $l,c$ for the pair spins, in one of the two orders, and
+$d=l-c$, $N=(l+c+1)/2$. There are vectors $o^+_r,o^-_r$ on $d=-J,\ldots,J$, orthonormal for all
+$r=J,J-1,\ldots>0$ together, and signs $\rho_r=\pm1$ with the following property. For a suitable
+choice of phases of the basis vectors $|l,c\rangle$, each unit eigenvector at a fixed positive index
+can be phased so that it equals, up to $o(1)$ in Euclidean norm on the whole grid,
+\begin{equation}\label{profile}
+ \frac{o^+_r(d)\exp(-\ii\pi g\log N/L)
+       +\rho_r\,o^-_r(d)\exp(\ii\pi g\log N/L)}{\sqrt{2LN}} .
+\end{equation}
+For the negative of the eigenvalue replace $g$ by $-g$. The phases of the basis vectors are the same
+for all records. They may depend on the pairing.
+\end{lemma}
+
+\begin{proof}
+First let the order of the pairs be one that \cite{Two} allows. We use the notation of that paper.
+Its rows $i$ satisfy $N=i+O(1)$. Its sources are the sites with $d+J$ odd, its outputs those with
+$d+J$ even, and $a=M+O(1)$. In its isometric variables the operator is $A$, the values
+$\sigma=2rp$ approximate its singular values, and the squared mass of a source or output is
+$\sum_i|F_i|^2/d_i$ with $d_i=i+O(1)$.
+
+The source $f$ of \cite[Lemma 4.1]{Two} is glued from the exact solutions at the two ends. In an
+eigenbasis of $A^*A$ with eigenvalues $\lambda$ that lemma gives
+$\sum_\lambda|f_\lambda|^2(\lambda-\sigma^2)^2/(1+\lambda)=O(a^{-2\eta_0})$ for some $\eta_0>0$. So
+the part of $f$ outside the window $|\lambda-\sigma^2|\le a^{-\eta_0/2}$ has norm
+$O(a^{-\eta_0/2})$, and so has its image under $A$. By \cref{simple} and the count in
+\cite[Theorem 1.1]{Two} this window contains exactly one eigenvalue for large $a$. Hence, up to a
+common factor, the source part of the eigenvector is $f+O(a^{-\eta_0/2})$, and its output part is
+$Af/\sigma+O(La^{-\eta_0/2})$.
+
+Fix $0<\epsilon<\half$. On $a^\epsilon\le i\le a^{1-\epsilon}$ the estimates of
+\cite[Section 3]{Two} give, with an error that is a negative power of $a$,
+\[
+ f_i=e_r\big(i^{-\ii p}+R(p)\,i^{\ii p}\big),\qquad
+ (Af)_i=-\ii p\,Ce_r\big(i^{-\ii p}-R(p)\,i^{\ii p}\big),
+\]
+where $R(p)$ is the reflection coefficient of the low end, $e_r$ is a unit eigenvector of $C^*C$
+with eigenvalue $4r^2$, and $Ce_r=2r\,t_r$ with a unit vector $t_r$. The limit $\rho_r=R(0)$ is a
+sign. As $pL=\pi g+O(1/L)$, we may replace $i^{\pm\ii p}$ by
+$E_\pm=\exp(\pm\ii\pi g\log N/L)$ and $R(p)$ by $\rho_r$ with an error $o(1)$. Thus on these rows the
+sources are $e_r(E_-+\rho_rE_+)$ and the outputs are $-\ii\,t_r(E_--\rho_rE_+)$, up to $o(1)$.
+
+For a fixed $d$ the number $N$ runs in steps of one. So sums over $N$ with the weight $1/N$ become
+$L$ times integrals over $s=\log N/L$. Both parts have squared mass $2L+O(\epsilon L)+o(L)$ on these
+rows, because $2g$ is a nonzero integer. On the other rows $f$ is bounded, and its squared mass is
+$O(\epsilon L)+O(1)$. The two parts of an eigenvector have equal norms. So the output part on the
+other rows is $O(\epsilon L)+o(L)$ as well. Multiply the basis vectors of the outputs by a phase to
+remove the factor $-\ii$, and put $o_r^\pm=(e_r\pm t_r)/\sqrt2$. Then
+\[
+ e_r(E_-+\rho_rE_+)+t_r(E_--\rho_rE_+)=\sqrt2\,(o_r^+E_-+\rho_r\,o_r^-E_+).
+\]
+Divide by the norm $2\sqrt L\,(1+O(\epsilon)+o(1))$ and let $\epsilon\to0$. This is \eqref{profile}.
+The vectors $e_r$ for different $r$ are orthogonal, and so are the $t_r$. For the negative eigenvalue
+the output part changes its sign. The sum becomes $\sqrt2\,\rho_r(o_r^+E_++\rho_r\,o_r^-E_-)$, which is
+the same expression with $-g$ in place of $g$, up to the sign $\rho_r$.
+
+It remains to treat integral $J$ when both $m$ and $n$ are half-odd. Let the rows $i$ of \cite{Two}
+run through half-odd numbers, and keep the name of source for the sites with $d+J$ odd. The formula
+for the links is the same \cite[Section 2]{Uniform}, and the numbers
+\[
+ 2m,\quad m\pm n,\quad r,\quad k,\quad l-m,\quad c-n,\quad l+c-J
+\]
+are still integers. The proofs of \cite[Lemmas 2.1, 3.1 and 4.1]{Two} use no more than this. The
+three brackets in the kernel of the first lemma have the phase exponents $r-m-n$, $n-m-r$ and
+$m-n-r$, and the indices of its Jacobi polynomials are integers. In the projection back to the grid
+there is a new sign $(-1)^{2c}$, but it is the same at every site. The right end depends only on $k$.
+The denominator $4l^2-1$ of a link vanishes only at $l=\half$. This can only be a lower end, where the
+link is zero by definition. So the glued sources exist, with the same matching condition. For integral $J$ it depends only on the
+absolute differences of the pair sums in the three splittings, and these do not depend on the
+pairing. The positive spectrum does not depend on the pairing either \cite[Lemma 2.1]{Uniform}. Hence
+each window still contains exactly one eigenvalue, and the rest of the proof applies.
+\end{proof}
+
+Since the sum of all spins is integral, every side pairing is covered, after exchanging its two
+pairs if necessary. Write $Y=X_{34}$. In the first side grid both $X_{23}$ and $X_{45}$ differ from
+$\log N/L$ in operator norm by $O(1/L)$, since $|d|\le J$. The same holds for $X_{34},X_{52}$ in the
+other grid. By \cref{wave} and the orthogonality of $o^+_r$ and $o^-_r$,
+\begin{equation}\label{unif}
+ \langle\Psi,h(X)\Psi\rangle,\quad
+ \langle\Psi,h(Y)\Psi\rangle\quad\longrightarrow\quad
+                         \int_0^1 h(t)\dd t
+\end{equation}
+for every continuous $h$ and every interval indicator.
+
+\section{An uncertainty inequality}\label{uncertainty}
+
+The following estimate involves just three spins. Use orthogonal projections $P,Q$ onto any sums of
+pair-spin spaces in $V_2\otimes V_3$ and $V_3\otimes V_4$, respectively. Write $d_i=\dim V_i$ and
+$p,q$ for the two ranks on their own pairs.
+
+\begin{lemma}[Two overlapping pairs]\label{unc}
+On the full product space, with any spectator factors,
+\begin{equation}\label{rank}
+                       \norm{QP}\le\sqrt{pq/(d_2 d_4)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reshape orthonormal bases for the two ranges as matrices $A_i$ of size $d_2\times d_3$ and $B_j$ of
+size $d_3\times d_4$. Rotation invariance and the partial trace give
+\[
+       \sum_i A_i A_i^*=(p/d_2)I,\qquad
+       \sum_j B_j^t\ol B_j=(q/d_4)I
+\]
+by irreducibility on the outside factors. In these coordinates the overlap sends $(u_i)$,
+$u_i\in V_4$, to $(\sum_i A_i\ol B_j u_i)_j$. The row of the $A_i$ has norm $\sqrt{p/d_2}$. Applying
+its bound for each $j$ gives
+\[
+ \sum_j\norm{\sum_i A_i\ol B_j u_i}^2
+        \le(p/d_2)\sum_{j,i}\norm{\ol B_j u_i}^2
+        =\frac{pq}{d_2 d_4}\sum_i\norm{u_i}^2 .
+\]
+The embedding and extraction of these coordinates preserve the norm on the corresponding ranges.
+\end{proof}
+
+For one pair spin on each side, \eqref{rank} says that a $6j$ symbol is at most
+$1/\sqrt{d_2d_4}$ in absolute value. That also follows from the orthogonality relation
+\cite[Section 34.5(iv)]{DLMF}. The lemma is a statement about sets of pair spins, in the same form as the
+inequality of Donoho and Stark for a set of times and a set of frequencies \cite{DonohoStark1989}.
+
+Let $P_a=\one_{X\le a}$ and $Q_b=\one_{Y\le b}$. The dimensions on the two pairs are sums of $2l+1$,
+giving
+\[
+                 \norm{P_a Q_b}\le C M^{a+b-1}
+                       \qquad(0\le a,b\le1).
+\]
+For $a+b<1$, the projected vectors are asymptotically orthogonal. Their squared norms tend to $a,b$
+by \eqref{unif}. Taking $b=1-a-\epsilon$ gives $\norm{(I-P_a-Q_b)\Psi}^2\to\epsilon$. The band
+between $b$ and $1-a$ has limiting mass $\epsilon$. Thus
+\begin{equation}\label{complement}
+           \norm{(P_a+Q_{1-a}-I)\Psi}\longrightarrow0
+                        \qquad (0<a<1).
+\end{equation}
+Uniform approximation by step functions and \eqref{unif} give
+\begin{equation}\label{swap}
+             h(Y)\Psi=h(1-X)\Psi+o(1)
+\end{equation}
+in norm, also for bounded piecewise continuous $h$ with finitely many jumps. Functions may be taken
+on a fixed neighbourhood of $[0,1]$ or extended boundedly a short distance past the endpoints. It is
+important that \eqref{swap} can be used twice. For two such functions,
+\[
+ h(Y)g(X)\Psi=h(Y)g(1-Y)\Psi+o(1)
+                    =h(1-X)g(X)\Psi+o(1) .
+\]
+The same statements hold with $X_{52}$ in place of $Y$, by the common side grid and \eqref{unif}.
+
+\section{The deficit across the cycle}\label{deficit}
+
+Put $Z=Z_{24}$, $U=(\mathbf J_2+\mathbf J_3)^2$, $V=(\mathbf J_3+\mathbf J_4)^2$,
+$\mathbf G=\mathbf J_2+\mathbf J_3+\mathbf J_4$, $C=j_2+j_4$ and $D=C-l_{24}$. The sum of the three
+pair Casimirs of $2,3,4$ is $\mathbf G^2+\sum_{i=2}^4j_i(j_i+1)$, so
+\begin{equation}\label{sum}
+ U+V=D(2C+1-D)+\mathbf G^2+\sum_{i=2}^4 j_i(j_i+1)-C(C+1).
+\end{equation}
+On invariants the spin of $\mathbf G$ differs from $j_5$ by at most $J$. Hence everything after the
+first term is $O(M)$ in norm. Moreover $U+V$ commutes with $D$. Since $C\sim M$ and $0\le D\le C$,
+for $0<s<1$ and $\Pi=\one_{Z\le s}$ this gives, with positive constants $c_1,c_2$,
+\begin{equation}\label{cut}
+ \norm{(U+V)\Pi}\le c_1M^{1+s},\qquad
+ U+V\ \ge\ c_2M^{1+s}(I-\Pi)
+\end{equation}
+on the invariant space for all sufficiently large $M$.
+
+Let $b=(1+s)/2$, $a=1-b$. We prove for bounded piecewise continuous $g$ with finitely many jumps that
+\begin{equation}\label{goal}
+        \Pi g(X)\Psi=\one_{[a,b]}(X)g(X)\Psi+o(1).
+\end{equation}
+The proof explains the change of variable $2t-1$ in the result.
+
+\paragraph{The exterior intervals.}
+For each sufficiently small $\epsilon>0$, the bound on $U$ as a quadratic form on the range of $\Pi$
+implies
+\[
+       \norm{\one_{X\ge b+\epsilon}\Pi}\le C'M^{-\epsilon}
+\]
+because $U$ is at least a constant times $M^{2b+2\epsilon}$ on that spectral subspace of $X$. Taking
+adjoints shows that $\Pi$ sends the part of $g(X)\Psi$ above $b+\epsilon$ to $o(1)$. The same
+estimate holds for $Y$ by $V$. Thus $\Pi$ also sends the part below $a-\epsilon$ to $o(1)$, by
+\eqref{swap}.
+
+\paragraph{The interior interval.}
+Small spectral tails alone need not bound the expectation of $U+V$. To get that bound we smooth just
+one of the two cutoffs. Suppose $g$ is supported in $[a+2\epsilon,b-2\epsilon]$. Choose a smooth real
+cutoff $\chi$ equal to one on $[0,1]$ and zero above 2, and put
+\[
+ H=M^{b-\epsilon},\qquad
+ B_0=\chi((1+l_{34})/H),\qquad
+ \eta=B_0\,g(X)\Psi .
+\]
+Choose $\epsilon$ small enough that $b-\epsilon>1/2$. By \eqref{swap},
+$g(X)\Psi=g(1-Y)\Psi+o(1)$, so $\eta$ differs from $g(X)\Psi$ by $o(1)$. We have
+$\norm{V^{1/2}\eta}\le 2H\norm\eta$.
+
+For each component of $\mathbf A=\mathbf J_2+\mathbf J_3$,
+\begin{equation}\label{comm}
+                         \norm{[A_i,B_0]}\le C'' M/H .
+\end{equation}
+Indeed $\mathbf J_2$ commutes with $l_{34}$, and $\mathbf J_3$ is a vector under rotations of the
+pair $34$. By the tensor product rule with spin one its components change that pair spin by at most
+one. Thus in each of the two off-diagonals the commutator is a direct sum between orthogonal blocks
+with multiplier $O(1/H)$ and entries bounded in operator norm by $O(M)$. This estimate is on the full
+tensor product, so the individual components need not preserve invariants.
+
+Now $\norm{A_i g(X)\Psi}=O(M^{b-2\epsilon})$ since $\sum A_i^2=U$. By \eqref{comm},
+\[
+ \langle\eta,(U+V)\eta\rangle
+       =O\big(H^2+(M/H)^2+M^{2b-4\epsilon}\big)=o(M^{2b}).
+\]
+The second bound of \eqref{cut} gives $\norm{(I-\Pi)\eta}=o(1)$. This proves \eqref{goal} for these
+interior functions. The omitted bands have limiting squared mass $O(\epsilon)$ by \eqref{unif}.
+Sending $\epsilon$ to zero proves \eqref{goal}.
+
+\begin{proof}[Proof of \cref{thm:law}]
+The spin $l_{35}$ differs from $l_{24}$ by at most $J$ in their common eigenbasis. The sums of the
+two pairs differ by a fixed amount, so $\norm{Z_{24}-Z_{35}}=O(1/L)$. The new limiting distribution
+in \eqref{goal} has no atoms, hence the same formula holds for $Z_{35}$, including indicators. The
+same argument uses \eqref{unif} for the complementary side spins. Approximation by step functions
+extends \eqref{goal} to continuous functions of either deficit. Each factor therefore acts on
+$g(X)\Psi$ by multiplication by its function in \eqref{map}, up to $o(1)$ in norm. Starting at the
+right of the word and using boundedness proves the first claim. The second follows by \eqref{unif}.
+\end{proof}
+
+\section{Off-diagonal measurements}\label{offdiag}
+
+Choose phases by \cref{wave} in the $23,45$ grid, using the same phases of the basis vectors for all
+records. If this requires putting $45$ first, its exponent differs from $X$ by $O(1/L)$. A signed
+record is a record together with the sign of the eigenvalue, written as $(r,g)$ with $g$ positive or
+negative.
+
+\begin{corollary}\label{off}
+For two fixed signed records,
+\[
+ \lim\langle\Psi_{r,g},W\Psi_{r',g'}\rangle
+ =\one_{r=r'}\int_0^1 w(t)\cos(\pi(g-g')t)\dd t .
+\]
+Moreover the first convergence in \eqref{strong} is uniform in operator norm on the spectral subspace
+$0<|8T|\le C M/L$ for every fixed $C$. It holds on every sequence of unit vectors orthogonal to the
+kernel with $\norm{8T\Psi}=O(M/L)$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{strong} to the ket and use \eqref{profile} in the common grid. The Riemann sum has zero
+angular product at different frequencies. At equal frequencies the signs $\rho_r$ agree and the two
+orthogonal columns give the two exponentials with weights $1/2$. This proves the formula.
+
+By \cite[Theorem 1.1]{Two}, the spectral subspace lies in the span of a bounded number of fixed
+records, proving the operator norm assertion. In the last claim the part beyond the indicated
+spectral cutoff has norm $O(1/C)$. Use boundedness and then let $C$ increase.
+\end{proof}
+
+Thus the substitutions persist under low-energy superposition. The exclusion of the kernel matters.
+For $J=1$ with four equal integral outer spins the two sites $(l,c)=(0,1),(1,0)$ have only the common
+neighbour $(1,1)$, and equal links in the grid with positive links. Their normalised difference is an
+exact zero mode with $X_{23}\to0$ in probability.
+
+Within the nonzero spectrum the distribution of $t$ itself can change. For instance, two consecutive
+positive overtones in one angular channel, added with equal coefficients $1/\sqrt2$ in this phase
+convention, give the density $1+\cos(\pi t)$. The replacements for the three pairings are the same as
+for a single level.
+
+\section{A finite check}\label{check}
+
+The program \texttt{measure.py} uses four equal integer spins $B$ and common spin one. In this
+example we can check the three measurements on one vector by successive changes of coupling basis.
+Start with the first positive eigenvector in the grid of \cite{Uniform} with positive links. In the
+usual real Clebsch--Gordan bases a phase $(-\ii)^{l-c}$ restores the opposite imaginary signs on
+horizontal and vertical links. This follows from the opposite signs of the two scalar contractions
+upon exchange of the pairs, as in the grid calculation of \cite{Uniform}. Conjugating the entire
+vector would give the same norms below.
+
+First change the spin $c$ of $45$ to the spin $g$ of $234$, holding the spin $l$ of $23$ fixed. Then
+change $l$ to the spin of $34$ holding $g$ fixed. Both changes use the ordinary tridiagonal matrix of
+$(\mathbf J_b+\mathbf J_c)^2$ in the basis coupling $a,b$ to $l$ and then coupling $l,c$ to $g$.
+Writing $C(s)=s(s+1)$, its diagonal and its link to $l-1$ are
+\begin{align*}
+ &C(b)+C(c)+
+ \frac{(C(l)+C(b)-C(a))(C(g)-C(l)-C(c))}{2C(l)},\\
+ &\frac{\sqrt{(l^2-(a-b)^2)((a+b+1)^2-l^2)
+               (l^2-(g-c)^2)((g+c+1)^2-l^2)}}{2l\sqrt{4l^2-1}} .
+\end{align*}
+The fraction in the diagonal is taken as zero at $l=0$. In the first change the standard real
+recoupling coefficients have positive last component. In the Racah sum the largest intermediate spin
+$\min(a+b,g+c)$ forces the single summation index $a+b+c+g$, cancelling the external sign. To measure
+$24$ use the exchange $2\leftrightarrow3$, diagonal with sign $(-1)^{2B-l}$ before the second change.
+
+Here $X=X_{23}$, $Y=X_{34}$, $Z=Z_{24}$ as above. The errors are norms on the unit eigenvector. All
+numbers are floating-point observations.
+\[
+ \begin{array}{rcccc}
+ B&\langle X\rangle&\langle Z\rangle&
+ \norm{(X+Y-1)\Psi}&\norm{(Z-|2X-1|)\Psi}\\ \hline
+ 4& .49276&.34012&.13797&.29650\\
+ 16&.47232&.35395&.09737&.21705\\
+ 64&.47015&.37305&.08110&.18040\\
+ 256&.47194&.38971&.06951&.15558\\
+ 1024&.47441&.40322&.06045&.13660\\ \hline
+ \text{limit}&.5&.5&0&0
+ \end{array}
+\]
+The common expectation of $X$ and $Y$ is a useful check on relative signs. Their observed
+discrepancy stayed below $5\cdot10^{-11}$ in the ten runs. Convergence on the logarithmic scale is
+slow, especially for the deficit.
+
+A second program, \texttt{leftover.py}, builds $8T$ and all pair Casimirs from $6j$ symbols, without
+the grid formula. It repeats the test for unequal outer spins.
+\[
+ \begin{array}{ccc|ccc|ccc}
+ &&&\multicolumn{3}{c|}{\norm{(X+Y-1)\Psi}}&\multicolumn{3}{c}{\norm{(Z-|2X-1|)\Psi}}\\
+ J&\text{offsets}&\text{level}&B=16&64&256&16&64&256\\ \hline
+ \frac32&(0,1,2,\frac12)&1&0.0951&0.0708&0.0584&0.1862&0.1591&0.1365\\
+ 2&(0,2,1,1)&1&0.1736&0.1021&0.0757&0.2547&0.1663&0.1315\\
+ 2&(0,2,1,1)&2&0.2177&0.1700&0.1480&0.2620&0.2159&0.1969\\
+ 1&(0,\frac12,0,\frac12)&1&0.1641&0.1514&0.1383&0.2709&0.2467&0.2246
+ \end{array}
+\]
+
+\section{What is left on the scale of one}\label{left}
+
+\Cref{thm:law} says that $\log l_{23}+\log l_{34}-\log(2B+1)$ is small compared with $\log B$ on low
+states. What is left can still be of order one. This section describes it. The statement comes from
+numbers and a rough argument, and it is not proved here. Put
+\begin{equation}\label{R}
+ R=\log(l_{23}+\half)+\log(l_{34}+\half)-\log(2B+1),\qquad
+ \nu=j_2+j_4-j_3-j_5 .
+\end{equation}
+
+\begin{quote}
+\textbf{Observation.} On the eigenstate with record $(r,j)$ the spectral distribution of $R$ seems to
+tend to two atoms of weight $\half$ each, at
+\begin{equation}\label{atoms}
+ \psi\Big(\frac{1+|\nu+r|}2\Big)\qquad\text{and}\qquad\psi\Big(\frac{1+|\nu-r|}2\Big).
+\end{equation}
+\end{quote}
+For $\nu=0$ the two values agree, and $R$ becomes a constant on the state. For four equal outer spins
+and $J=1$ this constant is $\psi(1)=-\gamma$. So the product $l_{23}l_{34}$ is close to
+$\ee^{-\gamma}(2B+1)$, or about $0.56\,(2B+1)$.
+
+\paragraph{The numbers.}
+The mean of $R$ and of $R^2$ on the first level of frequency $r$ were computed at seven sizes between
+$B=64$ and $B=32{,}768$ and extrapolated as polynomials in $1/\log(2B+1)$. The offsets are the outer
+spins $j_2,j_3,j_4,j_5$ minus $B$.
+\[
+ \begin{array}{ccc|cc|cc|cc}
+ &&&&&\multicolumn{2}{c|}{\text{mean of }R}&\multicolumn{2}{c}{\text{mean of }R^2}\\
+ J&\text{offsets}&r&|\nu+r|&|\nu-r|&\eqref{atoms}&\text{extrapolated}&\eqref{atoms}&\text{extrapolated}\\ \hline
+ 1&(0,0,0,0)&1&1&1&-0.5772&-0.5772&0.3332&0.3333\\
+ 2&(0,0,0,0)&2&2&2&0.0365&0.0365&0.0013&0.0013\\
+ 1&(0,1,0,1)&1&1&3&-0.0772&-0.0777&0.2560&0.2560\\
+ 1&(0,0,1,1)&1&1&1&-0.5772&-0.5778&0.3332&0.3481\\
+ 1&(0,\frac12,0,\frac12)&1&0&2&-0.9635&-0.9650&1.9284&1.9460\\
+ \frac32&(0,1,2,\frac12)&\frac32&2&1&-0.2704&-0.2725&0.1673&0.1855\\
+ \frac12&(0,0,0,\frac12)&\frac12&0&1&-1.2704&-1.2546&2.0943&2.0605
+ \end{array}
+\]
+The agreement is best for four equal outer spins. The extrapolation is not controlled, and the
+last digits have no error bound.
+
+\paragraph{Where the values come from.}
+In the middle range the long vectors $\mathbf J_2$ and $\mathbf J_4$ point nearly one way along an
+axis, and $\mathbf J_3$ and $\mathbf J_5$ the other way. Consider the parts of
+$\mathbf J_2+\mathbf J_3$ and of $\mathbf J_3+\mathbf J_4$ across this axis, divided by $\sqrt B$. In
+leading order each has two commuting components. The commutator of one component of the first with
+the perpendicular component of the second is $\pm\ii$, from $\mathbf J_3$. So
+$l_{23}/\sqrt B$ and $l_{34}/\sqrt B$ behave like $|x|$ and $|\xi|$ for a particle in the plane with
+position $x$ and momentum $\xi$. A low state is nearly homogeneous. It behaves like
+$|x|^{-1+\ii s}\ee^{\ii\mu\theta}$ with small $s$ and an integral angular momentum $\mu$. The Fourier
+transform sends this function to a multiple of $|\xi|^{-1-\ii s}\ee^{\ii\mu\theta}$, and the multiplier is a
+constant phase times
+\[
+ 2^{\ii s}\,\frac{\Gamma((1+|\mu|+\ii s)/2)}{\Gamma((1+|\mu|-\ii s)/2)} .
+\]
+The operator $\log|x|+\log|\xi|$ commutes with dilations and rotations. On these functions it is the
+derivative of the argument of the multiplier with respect to $s$, which is
+$\log2+\psi((1+|\mu|)/2)$ at $s=0$. This explains the digamma function in \eqref{atoms}, since
+$l_{23}l_{34}/(2B)$ corresponds to $|x||\xi|/2$. Rotation invariance about the axis gives
+$|\mu|=|\nu+M_1|$, where $M_1$ is the component of the common spin along the axis. In
+\cite[eq.~(2.3)]{Two} only $M_1=\pm r$ occur in the leading terms, with coefficients of equal
+modulus. This gives the two values and the equal weights.
+
+\paragraph{A sharp inequality.}
+The same numbers appear in Beckner's logarithmic uncertainty principle \cite[Theorem 1]{Beckner1995}.
+In the plane, and in the units used here, it says that the mean of
+$\log|x|+\log|\xi|$ is at least $\log2+\psi(\half)$ in every state. On functions with angular
+momentum $\mu$ the sharp bound is $\log2+\psi((1+|\mu|)/2)$. It follows from the sharp constants for
+each angular momentum in \cite{Yafaev1999}, see also \cite[eq.~(1.13)]{BogdanMerz2025}, by
+differentiating at the exponent zero. So if the observation is right, the low states of the volume
+operator come arbitrarily close to equality in this inequality, at the angular momentum that they
+have.
+
+\paragraph{The harmonic numbers.}
+Let $D_1,D_2,D_3$ be the absolute differences of the two pair sums in the three splittings of the
+outer spins. By \cite[eq.~(2.2)]{Six},
+\[
+ \phi'_r(0)=2\psi(r)+2\psi(r+1)-\half\sum_{i=1}^3\sum_{\pm}
+       \psi\Big(\frac{1+|D_i\pm r|}2\Big).
+\]
+The number $|\nu|$ is one of the $D_i$, the one that belongs to the splitting $24|35$. So the limiting
+mean of $R$ is exactly the share of this splitting in the phase. The three harmonic numbers
+of \cite{Three} come from these shares. The other two cyclic orders of the outer spins should give the
+other two shares in the same way.
+
+\section{How the results were found, and the use of AI}\label{history}
+A session of Anthropic's Claude guessed the phase rule \eqref{rule} from numbers and wrote it down in
+a note \cite{Numbers}. Two separate sessions of OpenAI's Codex proved it in different ways. One of
+the proofs is in \cite{Two}. The other session then asked what the three splittings, which had only
+appeared in a phase, measure in one eigenstate. It found \cref{thm:law}, its proof and
+\cref{off}, wrote the program \texttt{measure.py}, and first wrote Sections 1 to 6. It ended with the
+question what is left on the scale of one.
+
+\paragraph{Use of AI.}
+Another Codex session reviewed the draft. The Claude session then read it line by line and derived
+its main steps again. In Codex's draft \cref{wave} rests on its own proof of the phase rule, in a companion
+paper. The Claude session based it on \cite{Two} instead and rewrote the proof of the lemma for this
+purpose. \Cref{simple} is taken from the companion paper. The Claude session also wrote \texttt{leftover.py} and tested
+\cref{unc} on $48$ pairs of projections. It found the observation of \cref{left}, first by the rough
+argument given there and then in the numbers. It searched the literature, added the outside
+references except \cite{Beukers1979} with the sentences that go with them, drew
+\cref{fig:law}, and set the paper in its present form. The paper has not yet been read by an
+independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Beckner1995}
+W.~Beckner, Pitt's inequality and the uncertainty principle, \emph{Proc. Amer. Math. Soc.} 123 (1995)
+1897--1905; doi:\href{https://doi.org/10.1090/S0002-9939-1995-1254832-9}{10.1090/S0002-9939-1995-1254832-9}.
+
+\bibitem{Beukers1979}
+F.~Beukers, A note on the irrationality of $\zeta(2)$ and $\zeta(3)$, \emph{Bull. London Math. Soc.}
+11 (1979) 268--272; doi:\href{https://doi.org/10.1112/blms/11.3.268}{10.1112/blms/11.3.268}.
+
+\bibitem{BDS2011}
+E.~Bianchi, P.~Don\'a and S.~Speziale, Polyhedra in loop quantum gravity, \emph{Phys. Rev. D} 83
+(2011) 044035; doi:\href{https://doi.org/10.1103/PhysRevD.83.044035}{10.1103/PhysRevD.83.044035}.
+
+\bibitem{BogdanMerz2025}
+K.~Bogdan and K.~Merz, Heat kernel bounds for the fractional Laplacian with Hardy potential in angular
+momentum channels, preprint (2025), \href{https://arxiv.org/abs/2506.08115}{arXiv:2506.08115}.
+
+\bibitem{DonohoStark1989}
+D.~L. Donoho and P.~B. Stark, Uncertainty principles and signal recovery, \emph{SIAM J. Appl. Math.}
+49 (1989) 906--931; doi:\href{https://doi.org/10.1137/0149053}{10.1137/0149053}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Two}
+J.~Z. Fitch, Two reflections at fixed common spin, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Six}
+J.~Z. Fitch, Six coefficients of one level, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Three}
+J.~Z. Fitch, Three harmonic numbers, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Numbers}
+J.~Z. Fitch, Patterns in the numbers of the five-spin papers, note (December 2026), folder
+\texttt{every-common-spin};\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Haggard2013}
+H.~M. Haggard, Pentahedral volume, chaos, and quantum gravity, \emph{Phys. Rev. D} 87 (2013) 044020;
+doi:\href{https://doi.org/10.1103/PhysRevD.87.044020}{10.1103/PhysRevD.87.044020}.
+
+\bibitem{KM1996}
+M.~Kapovich and J.~J. Millson, The symplectic geometry of polygons in Euclidean space,
+\emph{J. Differential Geom.} 44 (1996) 479--513;
+doi:\href{https://doi.org/10.4310/jdg/1214459218}{10.4310/jdg/1214459218}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al. (eds.);\newline
+\url{https://dlmf.nist.gov}.
+
+\bibitem{Yafaev1999}
+D.~Yafaev, Sharp constants in the Hardy--Rellich inequalities, \emph{J. Funct. Anal.} 168 (1999)
+121--144; doi:\href{https://doi.org/10.1006/jfan.1999.3462}{10.1006/jfan.1999.3462}.
+
+\end{thebibliography}
+\end{document}
