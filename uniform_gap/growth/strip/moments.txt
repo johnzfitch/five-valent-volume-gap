@@ -1,0 +1,4 @@
+PASS. Arcsine moments with 34 radial nodes per interval.
+3.0891403504 < trial quotient < 3.0891403505
+sine modes 224 degree 8 intervals 173
+PASS. Both methods give the same rational square.

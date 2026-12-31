@@ -1,0 +1,561 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Which Angular Modes Reach the Far End?},pdfauthor={John Zachary Fitch},
+  pdfsubject={The complete list of low singular values of the five-spin half-strip operator as its parameter tends to zero},
+  pdfkeywords={loop quantum gravity, volume operator, singular perturbation, fractional integrals, Legendre polynomials,
+  MSC 2020 81Q10, 35P20, 33C45, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\LL}{}\renewcommand{\LL}{\mathcal L}
+
+\begin{document}
+
+\begin{center}
+\estitle{Which Angular Modes Reach the Far End?}\\[4pt]
+\essubtitle{The logarithmic limit of the five-spin half-strip}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} As the parameter of the half-strip tends to zero, we obtain
+the complete limiting list of low singular values on the logarithmic
+scale. An angular mode sees either one or two Dirichlet ends
+on a long rectangle. To determine which, we continue the mode
+into the infinite tail by a fractional integral of a disk projection.
+Each excluded mode has a continuation for the adjoint, which
+forces the missing boundary condition. For the lowest level the two
+answers differ by a factor of two, according to which pair of outer
+spins has larger sum.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35P20, 33C45, 83C45.
+\end{quote}
+
+\section{The two lists}
+
+On $(0,\infty)\times(0,\pi)$ with measure $\dd s\,\dd t$ write
+\begin{equation}\label{expression}
+ \LL F=2F_{st}+V F,\qquad
+ V=\frac{\sinh s\sin t}{2}
+ \left(\lambda c^2+c^4\cosh s\cos t+
+                       \frac1{(\cosh s-\cos t)^2}\right).
+\end{equation}
+As in \cite{Strip}, $\LL=\LL_{c,\lambda}$ is closed from smooth
+tests supported in bounded $s$ satisfying $F(0,t)=F(s,0)=0$.
+There is no condition at $t=\pi$. Write $\sigma_i(c,\lambda)$ for
+its singular values in increasing order with multiplicity, starting
+at $i=1$. We keep $\lambda=2k+1$ fixed, $k\in\mathbb Z$, and put
+\[
+           \rho=c^2,\qquad L=\log(1/\rho),\qquad c\downarrow0 .
+\]
+For nonnegative integers define
+\begin{equation}\label{modes}
+ E_k=\{n:0\le n<k\}\ \cup\
+               \{n:n\ge |k|,\ n-k\ \text{even}\}.
+\end{equation}
+
+\begin{theorem}{The low spectrum at the logarithmic end}{main}
+For each fixed $i$, $L\sigma_i(c,\lambda)$ tends to the $i$th
+member in increasing order of the multiset
+\begin{equation}\label{answer}
+  (2n+1)\pi
+      \begin{cases}
+             (j+\half), & n\in E_k,\\
+             (j+1), & n\notin E_k,
+      \end{cases}
+         \qquad n,j=0,1,2,\ldots .
+\end{equation}
+In particular the first limit is $\pi/2$ if $\lambda>0$
+and $\pi$ if $\lambda<0$.
+\end{theorem}
+
+For example, $E_0$ consists of the even indices, $E_{-1}$ of
+the odd ones, and $E_1$ of zero and the odd indices. The first
+four limits in units of $\pi$ are
+\[
+\begin{array}{c|cccc}
+ \lambda &1\text{st}&2\text{nd}&3\text{rd}&4\text{th}\\ \hline
+  1 &1/2&3/2&5/2&5/2\\
+ -1 &1&3/2&2&3\\
+  3 &1/2&3/2&3/2&5/2
+\end{array}
+\]
+The change from $1$ to $3$ alters the multiplicity of the second
+limit while preserving the first.
+
+\paragraph{Meaning for the finite problem.}
+Pair $(j,j)$ with $(j-(\lambda+1)/4,j-(\lambda-1)/4)$.
+Write $a=2j+1$, $K=J+1/2$ for common spin $J$ with integral $K$.
+For the positive levels of $8T$ in \cite{Strip} we get
+\begin{equation}\label{iterated}
+ \lim_{c\downarrow0}\log(1/c^2)
+ \left(\lim_{\substack{a\to\infty\\K/\sqrt a\to c}}
+             \frac{q_1}{a}\right)
+       =\begin{cases}\pi,&\lambda>0,\\2\pi,&\lambda<0.\end{cases}
+\end{equation}
+Indeed the inner limit is $2\sigma_1(c,\lambda)$.
+For $\lambda=1$ the coefficient $\pi$ also occurs in the separate
+$K=1$ result $q_1\sim 2\pi j/\log(2j)$ of \cite{Sharp}.
+Here the order of limits is essential. We make no assertion of
+uniformity down to fixed $K$.
+
+\paragraph{The boundary question.}
+Through most of $0<s<L$ the potential is exponentially small
+in the distance to the ends. The angular modes are
+\[
+        e_n(t)=\sqrt{2/\pi}\sin(\kappa_n t),\qquad \kappa_n=n+\half .
+\]
+The condition at $s=0$ is known. What happens to a mode arriving
+at $s$ near $L$? We will exhibit a continuation for each $n\in E_k$
+with negligible extra cost. For the other indices use the identity
+\begin{equation}\label{dual}
+                E_{-k-1}=\mathbb Z_{\ge0}\setminus E_k .
+\end{equation}
+For $k\ge0$, the complement starts at $k+1$ and has every second
+index thereafter. The other cases follow by involution. Replacing
+$\lambda$ by $-\lambda$ replaces $k$ by $-k-1$. Reflection in
+$t$ turns a continuation for this opposite shift into a test
+that forces the original mode to be zero at the right end.
+
+\section{Continuation by a disk integral}\label{extend}
+
+Use variables adapted to the moving right end,
+\[
+ U=\rho\cosh s,\quad h=\rho\sinh s,\qquad
+ v=-\cos t,\quad w=\sin t=\sqrt{1-v^2}.
+\]
+Then $\dd s\,\dd t=\dd U\,\dd v/(hw)$ and
+\begin{equation}\label{Z}
+ \LL=\frac{hw}{2}\left(Z_\lambda+\frac{\rho}{(U+\rho v)^2}\right),
+           \qquad Z_\lambda=4\partial_U\partial_v-Uv+\lambda .
+\end{equation}
+We first solve the equation with $\rho=0$ inside the parentheses.
+
+\begin{lemma}\label{continuation}
+For every $n\in E_k$ there is a function $P(U,v)$ on $U\ge0$,
+$-1\le v\le1$, smooth in $(U,t)$ up to all finite boundaries, with
+\[
+ Z_\lambda P=0,\qquad P(U,-1)=0,\qquad P(0,-\cos t)=e_n(t),
+ \qquad \sup_v|P(U,v)|\lesssim(1+U)^{-1/2}.
+\]
+The equation is required in the open region.
+\end{lemma}
+
+\begin{proof}
+This time take the Fourier transform in $v$, with phase
+$e^{-\ii pv/2}$. In $(p,U)$ the expression is
+\[
+            2\ii(p\partial_U-U\partial_p)+\lambda .
+\]
+Write $D_\pm=\partial_v\pm U/2$. The symbols $(\ii p\pm U)/2$
+have opposite angular weights. More precisely with
+$p+\ii U=r e^{\ii\theta}$, $0<\theta<\pi$, they are
+$\ii r e^{\mp\ii\theta}/2$. For $\alpha>0$ use
+\[
+      D_+^{-\alpha}g(v)=\frac1{\Gamma(\alpha)}
+         \int_{-\infty}^v (v-y)^{\alpha-1}e^{-U(v-y)/2}g(y)\dd y .
+\]
+This is the negative power of the symbol in the right half-plane
+for $U>0$, by the gamma integral. Its angular dependence is
+$e^{\ii\alpha\theta}$ up to a constant. We need precisely
+$e^{\ii(k+1/2)\theta}$ times a radial factor.
+
+\paragraph{Radial factors.}
+For an integer $m\ge0$ and $R>0$, let
+\[
+ \Phi_{m,R}(U,v)=
+ \frac{\displaystyle\int_{v^2+y^2<R^2}
+           e^{-\ii U y/2}(R^2-v^2-y^2)^{m-1/2}\dd y}
+      {\displaystyle\int_{-1}^1 (1-z^2)^{m-1/2}\dd z}.
+\]
+Its transform in $v$ depends only on $r$ by invariance of the
+disk. Hence it equals the transform at $r$ of
+$g_{m,R}(v)=(R^2-v^2)^m\mathbf 1_{|v|<R}$, by taking $U=0$.
+Inside $|v|<R$ we have
+\[
+ \Phi_{m,R}=(R^2-v^2)^m B_m\big(U^2(R^2-v^2)\big)
+\]
+for an entire $B_m$ with $B_m(0)=1$. Substitute
+$y=z\sqrt{R^2-v^2}$ and expand the cosine. In particular the
+first $m$ distributional derivatives in $v$ involve no boundary
+masses.
+
+\paragraph{Indices $n\ge |k|$ with $n-k$ even.}
+With $a'=(n-k)/2$, $b'=(n+k)/2$, take
+\begin{equation}\label{Rod}
+       P=D_+^{-1/2}D_+^{a'}D_-^{b'}\Phi_{n,1}
+\end{equation}
+up to a nonzero normalisation. The angular exponent is
+$1/2-a'+b'=k+1/2$. This proves the equation for $U>0$ by
+Fourier transformation, initially as a distribution.
+
+The integrand before applying the half integral is smooth from
+inside the closed interval, since $a'+b'=n$. Substituting
+$y=-1+(v+1)z$ gives $\sqrt{1+v}$ times a smooth function up
+to both ends and $U=0$. This gives the desired smoothness in $t$.
+At $U=0$ the integrand is the $n$th derivative of $(1-v^2)^n$.
+The half integral from $-1$ of this derivative is proportional to
+$\sin(\kappa_n t)$. To check directly, put $x=(1+v)/2=\sin^2(t/2)$.
+Differentiate $x^n(1-x)^n$ $n$ times, then integrate monomials
+against $(x-y)^{-1/2}$ from zero to $x$. Up to a constant the result is
+\[
+    \sqrt{x}\sum_{j=0}^n
+             \frac{(-n)_j(n+1)_j}{j!\,(3/2)_j}x^j
+                =\frac{\sin(\kappa_n t)}{2n+1}
+\]
+with rising factorials. Indeed after division by $\sqrt{x}$
+both sides equal one at zero and solve
+$x(1-x)y''+(3/2-2x)y'+n(n+1)y=0$ by substitution.
+The Taylor recurrence fixes all coefficients.
+By Rodrigues' formula this is the half integral of a Legendre polynomial, a reflected case of
+\cite[Eq.~(18.17.9)]{DLMF}.
+
+Integration by parts gives
+$|\widehat g_{n,1}(r)|\lesssim r^{-n-1}$ for $r\ge1$, since
+the $n$th derivative is piecewise smooth and of bounded variation.
+The symbol in \eqref{Rod} therefore gives
+$|\widehat P|\lesssim r^{-3/2}$ there. For $U\ge1$, integration
+in $p$ bounds $\sup_v|P|$ by $C U^{-1/2}$.
+
+\paragraph{The remaining indices $n<k$.}
+Here $k>0$. Take linear combinations of
+\[
+ \left.\partial_R^j D_+^{-k-1/2}\Phi_{0,R}\right|_{R=1},
+                         \qquad 0\le j\le k .
+\]
+The angular exponent is again correct. The radial factor before
+the $R$ derivatives is $4\sin(Rr/2)/r$, so after differentiation
+the transformed functions are $O(r^{j-1-k-1/2})=O(r^{-3/2})$
+for $r\ge1$. The operations are valid on distributions, or
+directly by inversion for $U$ bounded away from zero using
+this integrable majorant.
+
+For $-R<v<R$ the integral before differentiation in $R$ is
+$(v+R)^{k+1/2}$ times a smooth function, by substituting
+$y=-R+(v+R)z$ in the formula for $D_+^{-k-1/2}$. At $U=0$
+that smooth factor is the nonzero constant $1/\Gamma(k+3/2)$.
+Differentiate at fixed $-1<v<1$, then take the one-sided
+extensions. This gives smoothness in $t$ up to the walls and
+at $U=0$, and the initial data span $\sqrt{1+v}$ times all
+polynomials of degree at most $k$. This contains the desired
+sines since $\sin(\kappa_n t)/\sin(t/2)$ is a polynomial of degree
+$n$ in $\cos t$. Both constructions vanish at $v=-1$, and
+this proves the lemma.
+\end{proof}
+
+\section{Mass and traces on the long rectangle}
+
+We take smooth core functions in \eqref{expression} with
+$G=\LL F$ and suppose
+\begin{equation}\label{norms}
+              \norm F_2\lesssim\sqrt L,\qquad
+              \norm G_2\lesssim L^{-1/2}.
+\end{equation}
+Unless indicated otherwise estimates are uniform as $\rho\to0$
+under these bounds. Put
+\[
+        b=3\log L,\qquad T=L-b,\qquad M=T-b .
+\]
+
+\begin{lemma}\label{mass}
+For any fixed $C_0>0$,
+\begin{equation}\label{local}
+  \norm{F_t(s,\cdot)}_2\lesssim\sqrt{(1+s)/L}
+               \quad(0\le s\le L+C_0),\qquad
+  \int_{U\ge6}|F|^2\dd s\,\dd t\lesssim1 .
+\end{equation}
+Consequently the squared mass outside $b<s<T$ is $o(L)$.
+\end{lemma}
+\begin{proof}
+On a small fixed corner square the bound in \cite[Section 3]{Strip}
+is uniform here. In detail, $F$ is the double integral of
+$F_{st}$ from the two zero sides and
+\[
+       |V|/2\le(1+\eta)st/(s^2+t^2)^2
+\]
+with fixed small $\eta$ for all small $\rho$.
+Schur's test with weight $(s^2+t^2)^{-1/2}$ bounds double
+integration followed by $V/2$ by $(1+\eta)\sqrt{\pi/8}<1$
+on $L^2$ of the square. Hence $\norm{F_{st}}_2\lesssim L^{-1/2}$
+there, and the same holds for $VF$.
+
+Off the square the absolute potential is bounded by a constant
+for $s\le1$, and for $s\ge1$ by
+\begin{equation}\label{potential}
+             C(e^{-s}+e^{s-L}+e^{2s-2L}).
+\end{equation}
+This majorant $A(s)$ has bounded integral through $L+C_0$.
+Integrate $2F_{st}=G-VF$ from $s=0$ and use
+$\norm{F(s,\cdot)}_2\lesssim\norm{F_t(s,\cdot)}_2$.
+Putting $Y(s)=\norm{F_t(s,\cdot)}_2$ we get
+\[
+       Y(s)\lesssim\sqrt{(1+s)/L}+\int_0^s A(x)Y(x)\dd x .
+\]
+Here the forcing and the corner term were treated by
+Cauchy--Schwarz. Gronwall's inequality gives the first estimate.
+
+For the tail, let $f=\chi(U)F$ where $\chi$ goes smoothly
+from zero to one between $5$ and $6$. Extend to the whole
+$U$-line by zero. We use the angular inversion estimate in
+\cite[Lemma 4.1]{Strip}, with wall parameter one, in the form
+\begin{equation}\label{rotation}
+       \norm f_{L^2(\dd U\,\dd v/w)}
+           \lesssim \norm{Z_\lambda f}_{L^2(\langle U\rangle w\dd U\,\dd v)} .
+\end{equation}
+It applies since $f$ has bounded support, zero lower trace, and
+the equation extends across $v=-1$ by zero. Fourier transformation
+in $U$ gives exactly the rotation equation there. The proof of
+that estimate uses no particular left endpoint of the support.
+
+By \eqref{Z}, the right side is bounded by
+\[
+  C\big(\norm G_2+\norm{F_t}_{L^2(5\le U\le6,\dd s\,\dd t)}
+               +\rho\norm f_{L^2(\dd U\,\dd v/w)}\big).
+\]
+Indeed $h\asymp U$ on the support, $w\partial_v=\partial_t$,
+and the commutator is $4\chi' F_v$. The middle term is bounded
+by the first part of \eqref{local}, with $C_0$ large enough.
+Absorb the last term for small $\rho$. This proves \eqref{local}.
+The remaining two end intervals have total length $O(1+b)$ and
+bounded mass per unit length, proving the last statement.
+\end{proof}
+
+\begin{lemma}\label{trace}
+For each fixed $n\notin E_k$,
+\[
+                      \br{F(T,\cdot),e_n}\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{dual} take the continuation from \cref{continuation}
+for $-\lambda$ and this index. Set
+$A(s,t)=P(U,-v)$. It vanishes at $t=\pi$, and by reflection
+$Z_\lambda A=0$ in the variables of \eqref{Z}.
+At $s=T$, $U=O(e^{-b})$, so
+\[
+      A(T,t)=(-1)^n\sqrt{2/\pi}\cos(\kappa_n t)+O(e^{-b}).
+\]
+On $s\ge T$ we have
+\[
+    \norm A_2\lesssim\sqrt{1+b},\qquad
+    \norm{\LL A}_2\lesssim e^{-T}.
+\]
+Indeed the decay of $P$ gives the first bound past $U=1$
+with a bounded contribution, and the length from $T$ to $U=1$
+is $O(1+b)$. For the second bound the remaining multiplier
+$hw\rho/(2(U+\rho v)^2)$ is $O(e^{-s})$.
+
+Integrating first in $s$, then in $t$, gives
+\[
+  \int_{s\ge T} (G\overline A-F\overline{\LL A})\dd s\,\dd t
+                       =-2\int_0^\pi F_t(T,t)\overline{A(T,t)}\dd t .
+\]
+There is no boundary term at infinity for a core function.
+At $t=0$ use $F=0$ and at $t=\pi$ use $A_s=0$.
+The left side tends to zero by \eqref{norms}. In the right
+side use \eqref{local} and the approximation at $T$. Finally
+$\int F_t(T,t)\cos(\kappa_n t)\dd t
+    =\kappa_n\int F(T,t)\sin(\kappa_n t)\dd t$,
+using the same two ends. This proves the assertion.
+\end{proof}
+
+\section{The limit of the variational problems}
+
+On the unit rectangle $(0,1)\times(0,\pi)$ consider functions
+$u$ in $H^1((0,1);H^1(0,\pi))$ with $u(0,t)=u(x,0)=0$.
+For $u_n(x)=\br{u(x,\cdot),e_n}$ impose also
+\begin{equation}\label{right}
+                         u_n(1)=0\quad(n\notin E_k).
+\end{equation}
+Then the squared form and the norm are
+\[
+        4\norm{u_{xt}}_2^2
+          =4\sum_{n\ge0}\kappa_n^2\norm{u_n'}_2^2,\qquad
+        \norm u_2^2=\sum_{n\ge0}\norm{u_n}_2^2 .
+\]
+
+This follows by Parseval for the half-odd cosines on the
+derivative side, integrating by parts using the trace at $t=0$.
+For each index the scalar problem has a Dirichlet condition at
+zero and either a free or Dirichlet end at one. Thus the square
+roots of the min--max values are exactly \eqref{answer}.
+Indeed the separated sine bases in $x$ with frequencies
+$(j+\half)\pi$ or $(j+1)\pi$ diagonalise the respective forms.
+Only finitely many entries lie below a fixed threshold.
+If the right end were free for every index, the inverse of $2\partial_x\partial_t$ would be
+half the double integration over the rectangle. Its singular values are products of those of
+two single integrations. Hofmann and Fischer study their order \cite{HF2023}.
+
+\begin{proof}[Proof of \cref{thm:main}]
+We first show compactness and the lower inequality under
+\eqref{norms}. Rescale the middle rectangle by
+\[
+                 u_L(x,t)=F(b+Mx,t),\qquad 0<x<1 .
+\]
+There $\sup|V|\lesssim L^{-3}$ by \eqref{potential}.
+Consequently
+\begin{equation}\label{rescale}
+  \norm{u_L}_2^2=L^{-1}\norm F_2^2+o(1),\qquad
+  2\norm{(u_L)_{xt}}_2\le \sqrt L\norm G_2+o(1).
+\end{equation}
+The first identity uses \cref{mass} and $M/L\to1$.
+The second uses $\sqrt M\norm{VF}_{2,\mathrm{middle}}=O(L^{-2})$.
+The trace $u_L(0,\cdot)$ tends to zero in $H^1_t$ by
+\eqref{local}. Integration from $t=0$ controls $(u_L)_x$ by
+$(u_L)_{xt}$, and integration from $x=0$ controls the remaining
+norms. Thus $u_L$ is bounded in $H^1_x H^1_t$.
+
+Along a subsequence it converges weakly there and strongly
+in $L^2$ by compactness on the bounded rectangle.
+Traces pass weakly, so the limit satisfies \eqref{right} by
+\cref{trace} and the two zero conditions.
+Lower semicontinuity in \eqref{rescale} gives the lower
+min--max inequality. Explicitly, along a sequence realising a
+finite lower limit of $L\sigma_i$, take $i$-dimensional spaces
+of core functions with maximal quotient at most
+$\sigma_i+o(1/L)$. Choose orthogonal bases with norms $\sqrt L$.
+After simultaneous extraction the limits are orthonormal by
+\eqref{rescale} and polarisation. Apply the derivative estimate
+to every fixed linear combination. The maximal limiting quotient
+on their span is at most that lower limit.
+
+\paragraph{Realising the free modes.}
+For the upper inequality take a separated eigenfunction
+$u(x,t)=a(x)e_n(t)$ of the unit rectangle. On $0\le s\le T$
+use $F(s,t)=a(s/T)e_n(t)$. On this interval
+\begin{equation}\label{upper}
+      \norm{VF}_2\lesssim T^{-1}+e^{-b}.
+\end{equation}
+Indeed for $s\le1$, $|F|\lesssim st/T$, which absorbs the
+singular corner. For $s\ge1$ use \eqref{potential} and
+$|a(s/T)|\lesssim s/T$ for the decaying term, boundedness for
+the other two.
+
+If $n\notin E_k$ extend by zero at $T$. Otherwise let
+$\chi$ be a smooth function on $[0,\infty)$, zero near zero and
+one past one. On $s\ge T$ put
+\[
+  F(s,t)=a(1)\big[(1-\chi(s-T))e_n(t)
+                     +\chi(s-T)P(U,v)\big]
+\]
+using \cref{continuation}. On the transition interval
+$P(U,v)-e_n(t)=O(e^{-b})$ also after one $t$ derivative.
+
+The mixed derivative commutator therefore costs $O(e^{-b})$.
+On this interval also $V=O(e^{-b})$. For the continuation
+itself the same estimates as in \cref{trace} apply.
+Thus the extension contributes $O(1+b)$ to squared mass and
+$O(e^{-b}+e^{-T})$ to the norm of the image. These functions
+are in the graph domain by \cite[eq.~(7.1)]{Strip}. On every
+bounded strip they equal the double integral of their square
+integrable mixed derivative from the two incoming sides. The
+$t$ derivative agrees across $s=T$, so no interface measure
+occurs.
+
+It follows for any fixed finite linear combination, using the
+corresponding linear combination of these trials, that
+\[
+      L^{-1}\norm F_2^2\longrightarrow\norm u_2^2,\qquad
+      L\norm{\LL F}_2^2\longrightarrow4\norm{u_{xt}}_2^2 .
+\]
+Here $T/L\to1$ and \eqref{upper} is $o(L^{-1/2})$.
+Convergence of the two Gram matrices on the first $i$ separated
+modes proves the upper min--max bound, completing the proof.
+\end{proof}
+
+\section{What the sign selects}
+
+For the pair sums in \eqref{iterated} their difference is
+$\lambda/2$. A smaller sum on the unequal pair allows the
+fundamental angular mode to use a free end. A larger sum puts a
+Dirichlet condition on the same mode, doubling the first
+frequency. This comparison says nothing by itself about the
+order of two positive shifts. For example $\lambda=1$ and $3$
+already have different lists, but the lowest terms agree.
+
+There is an obstruction to ordering whole positive spectra.
+For every sufficiently small fixed $c$, the third singular
+value for $\lambda=3$ is \emph{smaller} than for $\lambda=1$,
+by the displayed lists. This also gives a finite comparison at
+the same $B,J$, with $B$ the second smallest outer spin.
+Use $(B-\half,B,B,B)$ and $(B-\half,B,B+\half,B+\half)$.
+The respective $a$'s are $2B+1$ and $2B+2$. Their ratio tends to
+one, so for $K/\sqrt{2B+1}\to c$ the strict third-level inequality
+passes to all sufficiently large grids by \cite{Strip}.
+
+Already at $B=1$, $J=3/2$ these two multisets have their first
+two positive levels ordered in opposite ways. In the grid of
+\cite[Section 2]{Strip} the matrices $2D_{\mathcal P} Z D_S$, before
+division by any spin scale, are
+\[
+ \begin{pmatrix}
+   4\sqrt{10}&0\\ -4\sqrt5&4\sqrt5\\16&-12
+ \end{pmatrix},\qquad
+ \begin{pmatrix}
+   10\sqrt3&0&0\\ -4\sqrt5&8\sqrt3&0\\
+   32\sqrt{15}/5&-12&18\sqrt{35}/5
+ \end{pmatrix}.
+\]
+Here we use lexicographic order on $(\ell,k)$ for each colour,
+with $k$ now the second pair label. The squared positive levels
+are the roots of
+\[
+ X^2-720X+37120,\qquad
+ X^3-1784X^2+416016X-26127360.
+\]
+The first polynomial changes sign on $(0,64)$ and $(625,676)$,
+the second on $(121,131)$, $(131,144)$ and $(144,1600)$.
+Thus raising those two spins increases $q_1$ and decreases $q_2$.
+The comparison of the first levels alone remains the question.
+
+\section{How the results were found, and the use of AI}\label{history}
+This paper grew out of \cite{Strip}. OpenAI's Codex found the proofs and first wrote them.
+
+\paragraph{Use of AI.}
+Three further Codex sessions reviewed the paper, and two more read it together with
+\cite{Strip} and its sequel \cite{Harmonic}. A session of Anthropic's Claude then went
+through the paper line by line and derived its proofs again. It computed the two
+polynomials of the last section from its own form of the operator. It also computed the
+first four levels for $\lambda=1$, $-1$ and $3$ from five-spin matrices with $K=4$ and $L$
+up to $9$. They are consistent with the list in \cref{thm:main}. These tests are not part of the proofs. The
+same session searched the literature and added the outside references, with the sentences
+that go with them. It also set the paper in its present form. The paper has not yet been
+read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al. (eds.);\newline
+\url{https://dlmf.nist.gov}.
+
+\bibitem{Harmonic}
+J.~Z. Fitch, Harmonic numbers in the five-spin gap, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Sharp}
+J.~Z. Fitch, The sharp five-valent gap at common spin one half, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Strip}
+J.~Z. Fitch, The spectrum on the half-strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{HF2023}
+B.~Hofmann and H.-J. Fischer, A note on the degree of ill-posedness for mixed differentiation
+on the $d$-dimensional unit cube, \emph{J. Inverse Ill-Posed Probl.} 31 (2023) 949--957;
+doi:\href{https://doi.org/10.1515/jiip-2023-0025}{10.1515/jiip-2023-0025}.
+
+\end{thebibliography}
+
+\end{document}

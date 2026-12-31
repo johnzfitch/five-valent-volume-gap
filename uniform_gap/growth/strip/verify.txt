@@ -1,0 +1,3 @@
+sine modes 224 degree 8 intervals 173
+30891403504 < 10^10 times quotient < 30891403505
+PASS. Limiting quotient below 3.09.

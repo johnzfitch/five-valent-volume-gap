@@ -1,0 +1,9 @@
+j 1 lambda 1 P [(0, 3/2), (1, 1/2), (2, 3/2)] S [(1, 3/2), (2, 1/2)]
+A = Matrix([[4*sqrt(10), 0], [-4*sqrt(5), 4*sqrt(5)], [16, -12]]) 
+polynomial = X**2 - 720*X + 37120
+j 3/2 lambda 3 P [(0, 3/2), (1, 1/2), (2, 3/2)] S [(1, 3/2), (2, 1/2), (3, 3/2)]
+A = Matrix([[10*sqrt(3), 0, 0], [-4*sqrt(5), 8*sqrt(3), 0], [32*sqrt(15)/5, -12, 18*sqrt(35)/5]]) 
+polynomial = X**3 - 1784*X**2 + 416016*X - 26127360
+Values at [0, 64, 625, 676] : [37120, -4864, -22255, 7376]
+Values at [121, 131, 144, 1600] : [-137407, 3603, -228096, 168458240]
+PASS. The first positive level increases and the second decreases.

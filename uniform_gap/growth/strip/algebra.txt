@@ -1,0 +1,3 @@
+PASS. Laplace equation.
+PASS. Differentiation of the extra term and rescaling of the square root.
+PASS. Divergence identity and the three boundary fluxes.

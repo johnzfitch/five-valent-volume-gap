@@ -1,0 +1,1126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={The Spectrum on the Half-Strip},pdfauthor={John Zachary Fitch},
+  pdfsubject={The low eigenvalues of the equal-weight five-valent volume operator at the square-root scale converge to the singular values of a differential operator on a half-strip},
+  pdfkeywords={loop quantum gravity, volume operator, continuum limit, hyperbolic operators, norm resolvent convergence, graph core,
+  MSC 2020 81Q10, 47A58, 47F05, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\PP}{}\renewcommand{\PP}{\mathcal P}
+\providecommand{\Om}{}\renewcommand{\Om}{\Omega}
+\providecommand{\LL}{}\renewcommand{\LL}{\mathcal L}
+\providecommand{\HH}{}\renewcommand{\HH}{\mathcal H}
+\providecommand{\CC}{}\renewcommand{\CC}{\mathcal C}
+\providecommand{\DD}{}\renewcommand{\DD}{\mathcal D}
+\providecommand{\eps}{}\renewcommand{\eps}{\varepsilon}
+\providecommand{\inv}{}\renewcommand{\inv}{\mathcal F^{-1}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+
+\begin{document}
+
+\begin{center}
+\estitle{The Spectrum on the Half-Strip}\\[4pt]
+\essubtitle{A limiting operator for five spins at the square-root scale}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} For the four outer spins $(j-\half,j,j,j)$, let $J/\sqrt j$
+tend to a positive finite number. We identify the limits of all
+fixed positive levels of the equal-weight operator in units of
+$J\sqrt j$. At $J\sim2\sqrt j$ we also certify that the first
+limit is below $3.09$. The mixed derivative on the half-strip that supplied
+trial functions in the preceding paper gives the exact variational
+answer. In fact the inverse squares of the singular-value problems
+converge in operator norm. The proof works also when the unequal
+pair is translated by any fixed multiple of half a spin.
+The main issue is the domain at infinity. A partial Fourier transform
+gives a rotation. One circle touches both walls, and cutting it out
+requires control of a half derivative. We give a graph approximation
+that treats this circle and leaves the free wall free.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 47A58, 47F05, 83C45.
+\end{quote}
+
+\section{The limit}
+
+Let $q_1\le q_2\le\cdots$ be the positive levels with multiplicity of
+\[
+  8T=8\,\mathbf J_1\cdot
+  (\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5)
+\]
+on invariants, with common spin $J=j_1$. Pair the outer spins as
+\begin{equation}\label{family}
+  (j,j),\qquad \left(j-\frac{\lambda+1}4,\ j-\frac{\lambda-1}4\right),
+                 \qquad\lambda\in 2\mathbb Z+1 .
+\end{equation}
+All spins are positive with integral doubles. Write
+\[
+           a=2j+1,\qquad K=J+\half\in\mathbb N,\qquad c_a=K/\sqrt a .
+\]
+The case $\lambda=1$ is the minimising family for the gap at
+$J=\half$ with largest outer spin fixed \cite{Sharp}. Near
+$J=2\sqrt j$ it gives very small values of $q_1/(J\sqrt j)$.
+The upper and lower estimates in \cite{Window} have the same
+order here. The upper estimate uses the following strip.
+
+In $\HH=L^2(\Om,\dd s\,\dd t)$, $\Om=(0,\infty)\times(0,\pi)$,
+let $\CC$ consist of smooth functions on the closed strip supported
+in bounded $s$ and satisfying
+\[
+                 F(0,t)=F(s,0)=0 .
+\]
+There is no restriction at $t=\pi$. For $c>0$ define
+\begin{equation}\label{L}
+ \LL F=2F_{st}+V F,\qquad
+ V=\frac{\sinh s\sin t}{2}
+ \left(\lambda c^2+c^4\cosh s\cos t+
+                  \frac1{(\cosh s-\cos t)^2}\right).
+\end{equation}
+We use $\LL=\LL_{c,\lambda}$ also for the closure from $\CC$.
+The expression is square integrable on $\CC$ since $F=O(st)$
+at the corner. Testing in the open strip gives closability.
+Define
+\[
+ \sigma_k(c,\lambda)=
+ \inf_{\substack{E\subset\CC\\\dim E=k}}
+ \ \max_{0\ne F\in E}\frac{\norm{\LL F}_2}{\norm F_2}.
+\]
+
+\begin{theorem}{The limits of the low levels}{main}
+Fix an odd integer $\lambda$. The operator $\LL$ is bounded below
+in norm and its graph domain embeds compactly into $\HH$.
+The numbers $\sigma_k$ are its positive singular values and are
+continuous in $c$. For \eqref{family}, as $a\to\infty$ with $c_a\to c>0$,
+\begin{equation}\label{levels}
+ \frac{q_k}{2a}\longrightarrow \sigma_k(c,\lambda),\qquad
+ \frac{q_k}{J\sqrt B}\longrightarrow
+        \frac{2\sqrt2}{c}\,\sigma_k(c,\lambda),
+\end{equation}
+where $B$ is the second smallest outer spin. With $c_a$ on the
+right the errors tend to zero uniformly on compact subintervals of
+$(0,\infty)$, for each fixed $k$.
+\end{theorem}
+
+In particular, for $\lambda=1$ and $J\sim 2\sqrt j$,
+\begin{equation}\label{certified}
+          \lim \frac{q_1}{J\sqrt j}=2\sigma_1(\sqrt2,1)<3.09 .
+\end{equation}
+\Cref{trials} gives a decreasing sequence of finite
+variational bounds with this limit. One explicit rational trial
+improves the bound $3.137237$ of \cite[Section 10]{Window}.
+The extrapolation in \texttt{center.txt}, a file of \cite{Window}, suggests a limit
+near $3.05173$. We do not certify that decimal, locate the
+minimum over $c$, or compare all outer spins.
+
+\paragraph{Where the operator comes from.}
+In loop quantum gravity the volume of Ashtekar and Lewandowski \cite{AL1998} at a
+five-valent vertex is, in one of four classes of vertices, the square root of $|8T|$ in
+suitable units \cite[Section 1]{Uniform}. Brunnemann and Rideout computed the low spectra
+at such vertices numerically \cite{BR2008a}. Haggard argued from level repulsion that a
+chaotic classical volume leads to a gap \cite{Haggard2013}. The volume in his work is that
+of a pentahedron, a different function of the five vectors.
+
+\paragraph{Why the domain matters.}
+Compactness of the normalised low states is available from the finite
+problem. Passing to the equation gives a local solution on every
+bounded rectangle with the right data on the two incoming sides.
+It does not say that cutting it off far along the strip costs little.
+Differentiating such a cutoff brings down $F_t$, for which the graph
+norm gives no immediate bound there.
+
+We use $U=c\cosh s$, $v=-c\cos t$ on the tail.
+Fourier transformation in $U$ turns the large terms into rotation
+in a horizontal strip. Circles contained in the strip have a phase
+change of $-1$ after one turn. Each arc cut by the walls has one
+prescribed endpoint. The exceptional circle, tangent to both walls,
+separates these two mechanisms. We remove it by an average over
+scales, then repair the error where we rejoin the bounded part.
+The repair uses the mean of the function over a fixed interval.
+Its derivative can be large, but the mean itself is exponentially
+small in the number of scales. This permits a long, slow cutoff.
+\Cref{convergence} deduces convergence in operator norm.
+
+\section{From cells to an integral equation}\label{cells}
+
+We specify the inputs from the previous papers. We use the grid
+of \cite[Section 2]{Window} with $b=a-\lambda/2$, the sum of the
+second pair plus one. For $\epsilon=1$ on sources $S$ and $0$
+on outputs $\PP$ the indices are
+\[
+ \ell=i+l+\epsilon,\quad k=J+i-l,\qquad i\ge0,\quad 0\le l<K
+\]
+with integers $i,l$, subject to $\ell<a$, $k<b$. The links are
+\[
+ x_\ell=\frac{\sqrt{a^2-\ell^2}}{2\sqrt{1-1/(4\ell^2)}},\qquad
+ y_k=\half\sqrt{b^2-k^2}
+\]
+at active steps from the preceding label. Set $x_0=x_a=y_{1/2}=y_b=0$.
+Use zero extension at missing cells. For a source array $u$ put
+\begin{align}
+ (Zu)_{il}
+ &=x_{\ell+1}u_{il}+x_\ell u_{i-1,l-1}
+                -y_k u_{i-1,l}-y_{k+1}u_{i,l-1},\label{grid}\\
+ A_a&=D_{\PP}Z D_S/a,\qquad
+ \xi=D_S^{-1}u,\qquad A_a\xi=D_{\PP}Zu/a .\notag
+\end{align}
+Here $D^2$ is four times the product of
+$\Gamma(x+1)/\Gamma(x+1/2)$ at the four arguments
+\[
+ \frac{\ell+k-J}2,\quad \frac{\ell+k+J+1}2,\quad
+ \frac{J+\ell-k}2,\quad\frac{J-\ell+k}2.
+\]
+The $q_k/(2a)$ are the singular values of $A_a$. It is injective
+by the triangular minor in \eqref{grid}, since each source has
+an output with the same indices.
+
+Let $s_{-1}=t_{-1}=0$ and
+\[
+ \cosh s_i=1+2(i+1)/K,\qquad \cos t_l=1-2(l+1)/K .
+\]
+Write $P_a,Q_a$ for the isometric embeddings of the source and
+output spaces into $\HH$ obtained by dividing each entry by the
+square root of its cell area
+$A_{il}=(s_i-s_{i-1})(t_l-t_{l-1})$ and extending by zero.
+On either grid in bounded $s$ we have $D^2 A_{il}\asymp1$ and
+$D^2 A_{il}\to4$ at fixed interior points
+\cite[Section 3]{Window}. Constants in the finite estimates may depend
+on $\lambda$ and compact positive bounds on $c_a$.
+
+\begin{lemma}\label{finite}
+Let $a\to\infty$ and $c_a\to c>0$.
+\begin{enumerate}
+\item For $F\in\CC$, setting $u_{il}=2F(s_i,t_l)$ gives
+$P_a\xi\to F$ and $Q_a A_a\xi\to\LL F$ strongly in $\HH$.
+\item If $\norm{A_a\xi}$ stays bounded, then $P_a\xi$ is
+relatively compact. For any limits
+\[
+       P_a\xi\to F,\qquad Q_a A_a\xi\rightharpoonup G
+\]
+we have $F=O((s^2+t^2)^{1/2})$ near the origin and
+\begin{equation}\label{int}
+  F=I\big((G-VF)/2\big),\qquad
+  I h(s,t)=\int_0^s\!\int_0^t h(x,y)\dd y\dd x .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Replace all four links in \eqref{grid} by $a/2$ and write
+$Zu=(a/2)\Delta_i\Delta_l u+Eu$ for the backward differences.
+On bounded strips the caps are inactive for large $a$.
+The signed sum of the four corrections at a fixed interior point
+tends, writing $X=\cosh s$, $Y=\cos t$, to
+\[
+ \frac\lambda2+\frac{c^2XY}2+\frac1{2c^2(X-Y)^2}.
+\]
+Indeed in \cite[Section 3]{Window} one only changes the constant term
+in $y_k-a/2$ from $-1/4$ to $-\lambda/4$. The active link errors
+are bounded there by $C(1+a/(1+i+l)^2)$. Since
+$aA_{il}\to 4/(c^2\sinh s\sin t)$, the mixed difference cell
+integral and the same domination by $|F(s_i,t_l)|\lesssim s_i t_l$
+as in that section give (1).
+
+For (2), $\norm{\xi}\lesssim\norm{A_a\xi}$ by
+\cite[Theorem 1.1]{Diameter}. The proof in its last section gives
+uniformly small squared input norm on $\ell+k>C_0 K$ as
+$C_0\to\infty$ for bounded input and output. This is tightness in
+$s$. On bounded strips we have the stronger local bound
+\[
+           |u_{il}|\lesssim \min(1,\sqrt{(1+i+l)/K})
+\]
+of \cite[Lemma 4.1]{Window}. In that proof the replacement of
+$b=a-1/2$ by $a-\lambda/2$ preserves $|b^2-a^2|=O(a)$.
+It affects only the constant in the regular error
+$O((1+p/K)/K^2)$, $p=i+l$. The singular coefficient $1/4$
+in the majorant and the summation are unchanged.
+
+On such a strip divide the mixed difference of $u/2$ by the area.
+The resulting step function is
+\begin{equation}\label{steps}
+ \frac{Q_a A_a\xi}{D_\PP\sqrt{A_{il}}}
+                      -\frac{Eu}{a A_{il}} .
+\end{equation}
+The first term is bounded in $L^2$. The second has bounded $L^1$
+norm, with contribution at $i+l\le\delta K$ at most
+\[
+  C\sum_{p\le\delta K}(p+1)
+             \left(\frac1a+\frac1{(p+1)^2}\right)
+                     \sqrt{(p+1)/K}
+         \ \lesssim\ \sqrt{\delta+1/K}\qquad(0<\delta<1).
+\]
+Thus $u/2$ as a step function is a sum of indicators of upper
+right rectangles with bounded total absolute coefficient, by
+summing its differences. These indicators are compact in $L^2$
+on the bounded strip as their corners range over its closure.
+A finite net for them approximates the sums by a bounded
+finite-dimensional set. The difference from $P_a\xi$ tends to
+zero in $L^2$ there by boundedness and the area formula.
+This gives the compactness and the claimed bound at the origin.
+
+Now the first term of \eqref{steps} tends weakly to $G/2$ by
+bounded pointwise convergence of the multiplier. The second tends
+in $L^1$ to $VF/2$. Indeed off a fixed neighbourhood of the
+origin its coefficients after division by $aA_{il}$ are bounded,
+and each neighbouring step array tends locally in measure to
+$2F$. For this last assertion, translation by one cell has bounded
+local $L^2$ norm as a map on steps, since adjacent widths are
+comparable. Approximate $2F$ by a continuous function and use
+the vanishing mesh, discarding a boundary layer of vanishing area.
+Use the preceding corner sum to remove the neighbourhood.
+Integrate \eqref{steps} over the rectangle from zero to the
+upper right corner of the cell containing $(s,t)$. The indicators
+of these rectangles converge in $L^2$ and almost everywhere.
+The integral equals $u_{il}/2$, giving \eqref{int} almost everywhere.
+\end{proof}
+
+\section{The corner and the graph domain}\label{corner}
+
+Let $\DD$ consist of $F\in\HH$ with $\LL F\in\HH$ in distributions
+in the open strip and such that on each $(0,S)\times(0,\pi)$,
+\[
+                   F=I h,\qquad h\in L^2 .
+\]
+Necessarily $h=F_{st}$. This definition includes both incoming
+conditions. It also gives $F_s,F_t\in L^2$ on each such rectangle.
+
+\begin{lemma}\label{local}
+Every limit in \cref{finite} belongs to $\DD$ with $\LL F=G$.
+Every member of $\DD$ supported in bounded $s$ is a graph limit
+of elements of $\CC$.
+\end{lemma}
+
+\begin{proof}
+Put $r=\sqrt{s^2+t^2}$ and $W=V/2$. Uniformly in a small square
+at the origin,
+\[
+           |W|\le (1+\eta)\frac{st}{r^4}
+\]
+with $\eta$ arbitrarily small, by Taylor expansion. The operator
+$WI$ on $L^2$ of this square has norm strictly below one.
+Indeed use Schur's test with weight $1/r$. The forward integral
+of $1/r$ over the past rectangle is at most $\pi r/2$, by inclusion
+in a quarter disk. After multiplying by $st/r^4$ this is at most
+$\pi/(4r)$. For the transpose integrate $xy/(x^2+y^2)^{5/2}$
+over the future rectangle, bounded by the quadrant outside radius
+$r$. This gives $1/(2r)$. The resulting bound is
+$(1+\eta)\sqrt{\pi/8}$.
+
+Solve $h+WIh=G/2$ in $L^2$ on that square. Then $Ih=O(r)$
+by Cauchy--Schwarz. The difference $D=F-Ih$ satisfies $D=-I(WD)$
+by \eqref{int}. In the norm $\norm{D/r}_\infty$ the map $IW$
+costs at most $(1+\eta)/2$, by integrating
+$xy/(x^2+y^2)^{3/2}$ over the quarter disk of radius $r$.
+Thus $F=Ih$ there. Away from the corner on a bounded strip,
+$V$ is bounded. Hence the integrand in \eqref{int} is locally
+square integrable all the way to the boundary, proving the first
+assertion.
+
+For bounded support, take a rectangle extending beyond it.
+Approximate $h$ there in $L^2$ by smooth functions, integrate
+twice using $I$, and multiply by a fixed smooth cutoff in $s$
+equal to one on the support and zero before the far end.
+All terms converge in graph norm by the bound on $WI$ near the
+corner, boundedness of $V$ elsewhere and boundedness of onefold
+integration on the rectangle.
+\end{proof}
+
+We next prove $\DD\subset\operatorname{Dom}\LL$, the only
+inclusion needed for the spectral result. In fact equality holds.
+To see the reverse inclusion already, take a graph Cauchy sequence
+in $\CC$. On the small square the mixed derivatives are Cauchy
+by the bound on $WI$ applied to their differences. On the rest of
+each bounded strip this follows directly from the expression for
+$\LL$. The representation by $I$ passes to the limit.
+
+\subsection*{Reduction to the tail}
+
+Through \cref{join} we work with the variables and weights
+\[
+ U=c\cosh s,\quad v=-c\cos t,\quad
+ h=\sqrt{U^2-c^2},\quad d=c^2-v^2,\quad w=\sqrt d .
+\]
+Then $\dd s\,\dd t=\dd U\,\dd v/(hw)$ and
+\begin{equation}\label{Z}
+  \LL=\frac{hw}{2}\left(Z+\frac1{(U+v)^2}\right),
+  \qquad Z=4\partial_U\partial_v-Uv+\lambda .
+\end{equation}
+Here $Z$ will denote only this differential expression.
+For the tail we use the entire $U$-line, $|v|<c$, and put
+$\br U=(1+U^2)^{1/2}$,
+\[
+ X=L^2\left(\frac{\dd U\,\dd v}{\br U w}\right),\qquad
+ Y=L^2\left(\br U w\dd U\,\dd v\right).
+\]
+
+On $U\ge c+1$ the original graph norm is equivalent to
+$\norm f_X+\norm{Zf}_Y$. Indeed $h\asymp\br U$ and multiplication
+by $(U+v)^{-2}$ maps $X$ boundedly into $Y$ there. Multiply a
+member of $\DD$ by a smooth function of $U$ that vanishes up to
+$c+4$ and is one past $c+5$. The complementary part is covered
+by \cref{local}. The resulting tail $f$, extended by zero,
+satisfies
+\begin{equation}\label{tail}
+ \begin{gathered}
+ f\in X,\qquad Zf\in Y,\qquad f=0\text{ for }U<c+4,\\
+ f_v\in L^2_{\mathrm{loc}}(\dd U\,;\,L^2(w\dd v)),\qquad f(U,-c)=0 .
+ \end{gathered}
+\end{equation}
+Here and below locality is only in $U$. These derivative and
+trace statements follow by reverting to $t$, since
+$\partial_t=w\partial_v$. The cutoff commutator is controlled by
+the local derivative. We will prove the following assertion.
+\begin{proposition}{Smooth functions suffice at infinity}{core}
+Every $f$ satisfying \eqref{tail} is approximable in $X$ with
+$Z$-images converging in $Y$ by smooth functions supported in
+bounded intervals of $U\ge c+1$ and vanishing on $v=-c$.
+Smoothness in $t$ up to the endpoints suffices.
+\end{proposition}
+
+\section{Circles and arcs}\label{circles}
+
+Fourier transform in $U$ with phase $e^{-\ii pU/2}$, using
+unitary normalisation. Write $P=\widehat f$ and $g=\widehat{Zf}$.
+By Plancherel and the definition of the inhomogeneous Sobolev
+norms,
+\[
+  P\in L^2(\dd v/w\,;\,H^{-1/2}_p),\qquad
+  g\in L^2(w\dd v\,;\,H^{1/2}_p).
+\]
+These norms are equivalent to the $X$ and $Y$ norms, respectively.
+Since the lower trace in \eqref{tail} vanishes, we have
+\begin{equation}\label{rotate}
+       (2\ii(p\partial_v-v\partial_p)+\lambda)P=g
+\end{equation}
+even on $v<c$ after zero extension across $v=-c$.
+In fact the zero extension produces no boundary mass in $\partial_v f$
+locally in $U$, and we can then differentiate in $U$.
+The extended equation passes to the Fourier transform since both
+sides are tempered in $U$ against compact $v$ tests.
+No equation across the upper wall is used.
+
+Arlotti, Banasiak and Lods treat transport in $L^1$ along a general field, with closed
+trajectories and with trajectories between two boundary points \cite{ABL2009}. The rotation
+in a rectangle, and in a disk cut by two parallel lines, are their Examples 2.5 and 2.6.
+There a single trajectory is a null set. Here the norms contain half a derivative, and the
+tangent circle needs the estimates of \cref{cut,slab}.
+
+Put $z=p^2+v^2-c^2=p^2-d$. For a circle of radius
+$\sqrt{c^2+z}$ let $A_z$ be its angles lying in $|v|<c$ and set
+\[
+ M(z)=\int_{A_z}|g|\,\dd\theta,\qquad
+ L_\eps=(1+|\log\eps|)^{1/2},\qquad
+ G_*=\norm{g}_{L^2(w\dd v\,;\,H^{1/2}_p)} .
+\]
+Set $M=0$ below $-c^2$. We will use natural logarithms.
+
+\begin{lemma}\label{arc}
+$P$ is a function and satisfies
+\[
+ |P|\le M(z)/2,\qquad
+ \norm P_{L^2(\dd p\,\dd v/w)}\lesssim G_* .
+\]
+For all sufficiently small $\eps>0$,
+\begin{equation}\label{Mass}
+ \norm M_{L^{6/5}(-\eps,\eps)}
+       \lesssim\eps^{7/12}L_\eps G_*,
+ \qquad
+ \int_{-\eps}^\eps M(z)\dd z\lesssim\eps^{3/4}L_\eps G_* .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use throughout the interval estimate
+\begin{equation}\label{interval}
+ \norm u_{L^2(I)}\lesssim b^{1/2}L_b\norm u_{H^{1/2}(\R)}
+          \qquad (|I|=b\le1).
+\end{equation}
+Split the Fourier integral at frequency $1/b$. Cauchy--Schwarz
+bounds the low part in supremum norm by $C L_b\norm u_{H^{1/2}}$.
+The high part has global $L^2$ norm at most $C b^{1/2}\norm u_{H^{1/2}}$.
+
+\paragraph{Inversion.}
+Off the origin and $z=0$, the differential part of \eqref{rotate}
+is $2\ii\partial_\theta$. On a full circle use the factor
+$e^{-\ii\lambda\theta/2}$. Its sign changes after a full turn,
+so integrating for one turn determines the solution with
+$|P|\le M/4$. For $z>0$ the portion in $v<c$ is a single angular
+interval through the bottom of the circle, where $P$ vanishes
+on the open part below $-c$. Integrate from there in either
+direction, giving $|P|\le M/2$. The inversions hold also in
+distributions. On compact radial subintervals the integrable
+forcing gives these solutions by ordinary integration on almost
+every circle, since $\dd p\,\dd v=\dd z\,\dd\theta/2$.
+After the integrating factor, a homogeneous difference is
+constant in angle with distributional radial coefficient.
+Antiperiodicity or the open zero region forces this coefficient
+to vanish.
+
+\paragraph{Across the exceptional sets.}
+Write $r=\sqrt{c^2+z}$ and
+$B(z)=\int_{A_z}\dd\theta/w$. On $|z|\ge\delta$ this has a finite upper bound depending on $\delta$. Near zero it is $O(1+|\log|z||)$.
+Indeed by symmetry it is
+\[
+    4\int_0^{\min(c,r)}
+       \frac{\dd v}{\sqrt{c^2-v^2}\sqrt{r^2-v^2}} .
+\]
+When $r$ is close to $c$, the endpoint integral is bounded by
+a constant times $\int_0^c [x(x+|z|)]^{-1/2}\dd x$. Otherwise
+integrate the more singular factor and bound the other.
+
+Cauchy--Schwarz along each circle gives
+$M^2\le B\int_{A_z}w|g|^2\dd\theta$. Thus the squared
+$L^2(\dd p\,\dd v/w)$ norm of the constructed function is bounded by
+\[
+               C\int B(z)^2 |g|^2 w\dd p\,\dd v\lesssim G_*^2 .
+\]
+Indeed at fixed $v$, $|z|\le2^{-j}$ confines $p$ to at most two
+intervals of length $O(2^{-j/2})$. Use \eqref{interval} on these
+intervals and sum $O((1+j)^3 2^{-j/2})$ for the dyadic bands.
+The difference from $P$ lies in $L^2(\dd v/w\,;\,H^{-1/2}_p)$
+and is supported on the tangent circle and the origin. For almost
+every $v$ its $p$-section has finite support, by testing on a
+countable base of rectangles off these sets and using separability.
+No nonzero distribution of finite support belongs to $H^{-1/2}$
+in one dimension. Localise at a single point and take the Fourier
+transform of the resulting finite sum of delta derivatives.
+This proves the first assertion.
+
+\paragraph{Short radial intervals.}
+Take $q=6/5$. On each branch $p=\pm\sqrt{z+d}$ the angle element
+is $|\dd v|/|p|$. Apply Minkowski first in $v$.
+For either branch, at fixed $v$, put $g_v^*=\norm{g(\cdot,v)}_{H^{1/2}}$.
+The $L^q(\dd z)$ norm on $|z|\le\eps$, $z+d>0$, of $g(p,v)/|p|$ is
+\[
+ \left(2\int_{|p^2-d|\le\eps\ \mathrm{on\ branch}}
+              |g(p,v)|^q |p|^{1-q}\dd p\right)^{1/q}
+ \ \lesssim\ L_\eps g_v^*
+ \begin{cases}
+     \eps^{1/3}, & d\le2\eps,\\
+     \eps^{5/6}/\sqrt d,&d>2\eps .
+ \end{cases}
+\]
+For the first bound use H\"older with exponents $2/q$ and
+$2/(2-q)$, then \eqref{interval} on $|p|\lesssim\sqrt\eps$.
+The power $(1-q)2/(2-q)=-1/2$ is integrable. For the second,
+$|p|\asymp\sqrt d$ on an interval of length $O(\eps/\sqrt d)$.
+Apply \eqref{interval} and H\"older again.
+On integrating in $v$ by Cauchy--Schwarz against $w\dd v$, the
+two powers gain factors $O(\eps^{1/4})$ and $O(\eps^{-1/4})$,
+respectively, since $d\asymp c-|v|$. This gives the first estimate
+in \eqref{Mass}. The second follows by H\"older.
+\end{proof}
+
+\section{Removing the tangent circle}\label{cut}
+
+Fix a smooth $\rho$ between zero and one, equal to one on
+$[-1,1]$ and supported in $[-2,2]$. Define
+\[
+ b_j=\rho(2^j z),\qquad
+ m_N=1-\frac1N\sum_{j=N}^{2N-1} b_j,\qquad
+ H_j=\inv(b_jP),\qquad f_N=\inv(m_N P).
+\]
+The multiplier $m_N$ is zero in a neighbourhood of $z=0$.
+All these frequency cutoffs commute with the rotation.
+By \cref{arc} and dominated convergence $f_N\to f$ in
+$L^2(\dd U\,\dd v/w)$, hence in $X$. We need two estimates.
+The first concerns $Z f_N$ on the full strip. The second concerns
+$\partial_v H_j$ on a fixed interval of $U$.
+
+\begin{lemma}\label{mult}
+Uniformly in $N$, $\norm{Z f_N}_Y\lesssim G_*$.
+\end{lemma}
+\begin{proof}
+By \eqref{rotate} it suffices to bound multiplication by $m_N$
+on $H^{1/2}_p$ uniformly in $v$. Put
+\[
+    x(p)=\big||p|-\sqrt d\big|,\qquad
+    a_j=\frac{2^{-j}}{\sqrt d+2^{-j/2}},\qquad a_*=a_{2N}.
+\]
+The ratio of successive $a_j$ lies in $[1/2,1/\sqrt2]$.
+Since $|z|=x(p)(|p|+\sqrt d)$, $b_j$ is one for
+$x(p)\le c' a_j$ and zero for $x(p)\ge C'a_j$, with fixed
+positive constants $c',C'$. Its derivative is $O(1/a_j)$.
+Only boundedly many derivative supports overlap. Thus
+\[
+             |m_N'(p)|\lesssim\frac1{N(x(p)+a_*)}.
+\]
+
+Also
+\[
+ |m_N(p)-m_N(q)|\lesssim
+ \frac1N\left(1+\left|\log\frac{x(p)+a_*}{x(q)+a_*}\right|\right).
+\]
+Indeed only scales between the two distances, enlarged by fixed
+factors at the ends and truncated below at $a_*$, can contribute.
+It follows that
+\begin{equation}\label{multkernel}
+ \int_{\R}\frac{|m_N(p)-m_N(q)|^2}{|p-q|^2}\dd p
+      \lesssim \frac1{N^2(x(q)+a_*)}.
+\end{equation}
+For $|p-q|<(x(q)+a_*)/2$ use the derivative bound and the
+Lipschitz property of $x$. In the complement set
+$u=(x(p)+a_*)/(x(q)+a_*)$. Then
+$|p-q|\gtrsim(x(q)+a_*)\max(1,u)$.
+The change of variable has at most four branches and the integral
+of $(1+|\log u|)^2/\max(1,u)^2$ over $u>0$ is finite.
+
+Use the difference quotient seminorm
+$\iint |h(p)-h(q)|^2/|p-q|^2\dd p\,\dd q$ for the squared homogeneous
+half derivative (equivalence follows by Plancherel and scaling).
+For $m_N h$ it remains to integrate the right side of
+\eqref{multkernel} against $|h(q)|^2$.
+The part $x\ge1$ is immediate. On $x<1$ use dyadic bands down to
+$a_*$ and one innermost interval about each root. At width $2^{-k}$,
+\eqref{interval} costs $O((1+k)/N^2)$ times $\norm h_{H^{1/2}}^2$.
+There are $O_c(1+N)$ bands. This proves the lemma.
+\end{proof}
+
+\section{The cost on a fixed interval}\label{slab}
+
+\begin{lemma}\label{seam}
+For any fixed bounded $U$-interval $I$, as $j\to\infty$,
+\begin{equation}\label{two}
+ \norm{H_j}_{L^2(I\times(-c,c),\dd U\,\dd v/w)}
+   \lesssim 2^{-j/4},\qquad
+ \norm{\partial_v H_j}_{L^2(I\times(-c,c),w\dd U\,\dd v)}
+   \lesssim \sqrt{1+j}.
+\end{equation}
+The constants may depend on $I$ and the fixed tail $f$.
+\end{lemma}
+
+\begin{proof}
+Let $\eps=2^{-j}$, $b=\rho(z/\eps)$,
+$b_0(v)=\rho(-d/\eps)$ where the subscript here means evaluation
+at $p=0$. The first bound follows from Cauchy--Schwarz in $p$,
+since the support of $b$ in each section has length $O(\sqrt\eps)$,
+and \cref{arc} gives $P\in L^2(\dd p\,\dd v/w)$.
+
+\paragraph{Subtract before dividing.}
+Set $T=(b-b_0)/p$ and $S=(b-b_0)/p^2$. Both extend smoothly
+across the apparent singularity, since $b-b_0=O(p^2/\eps)$.
+Equation \eqref{rotate} gives the distributional identity
+\begin{equation}\label{traceeq}
+ \partial_v(bP)-b_0\partial_vP
+   =v\partial_p(TP)+v SP+\frac{T}{2\ii}(g-\lambda P).
+\end{equation}
+Indeed $vT_p=b_v-v S$. All multipliers here are smooth with
+polynomial bounds for fixed $\eps$, so this identity can be
+inverted in $p$. The term $b_0 f_v$ is controlled by \eqref{tail}.
+Inversion of $\partial_p$ gives a bounded multiplier $-\ii U/2$
+on $I$.
+
+\paragraph{The first power of $p$.}
+We have $\norm{T(\cdot,v)}_2^2\lesssim\eps^{-1/2}$ from
+$|T|\lesssim\min(|p|/\eps,1/|p|)$. For $d>4\eps$ this squared
+norm is $O(\eps d^{-3/2})$ by support and $|p|\asymp\sqrt d$.
+Hence $\sup_v w\norm{T(\cdot,v)}_2=O(\eps^{1/4})$.
+Cauchy--Schwarz in $p$ bounds the inverse transform of $TP$ in
+the second norm of \eqref{two} by
+$C\eps^{1/4}\norm P_{L^2(\dd p\,\dd v/w)}$.
+
+For $Tg$, the ordinary Fourier transform of $T$ in $p$ is
+uniformly bounded. In fact $b-b_0$ is even, bounded and of
+uniformly bounded variation on $p>0$. On symmetric truncations
+integrate against $\sin(\xi p)/p$ there, whose primitive from
+zero is uniformly bounded by scaling and one integration by
+parts. Pass to the $L^2$ Fourier limit. Consequently, splitting
+at $|\xi|=\eps^{-1/2}$,
+\[
+ \norm T_{H^{-1/2}_p}^2
+ \lesssim \int_{|\xi|\le\eps^{-1/2}}\br\xi^{-1}\dd\xi
+                        +\sqrt\eps\norm T_2^2
+ \lesssim L_\eps^2 .
+\]
+The same bound holds after modulation by $e^{\ii pU/2}$ for
+$U\in I$. By duality against $g(\cdot,v)$ this bounds $\inv(Tg)$
+in the required norm by $C L_\eps G_*$.
+
+\paragraph{The second power of $p$.}
+It remains to bound $\int |S P|\dd p$ in $L^2(w\dd v)$ by
+$C L_\eps$. For $d>4\eps$ change variables to $z$ on the
+two branches. The integral is at most
+\[
+    C d^{-3/2}\int_{-2\eps}^{2\eps}M(z)\dd z
+                        \lesssim d^{-3/2}\eps^{3/4}L_\eps
+\]
+by \cref{arc}. This suffices since
+$\int_{d>4\eps}d^{-5/2}\dd v\lesssim\eps^{-3/2}$.
+
+For $d\le4\eps$, first restrict to $p^2\le8\eps$.
+By $|S|\lesssim1/\eps$ and $y=p^2$, the integral is bounded by
+\[
+        \frac C\eps\int_0^{8\eps} y^{-1/2} M(y-d)\dd y .
+\]
+We may truncate $M$ to $[-8\eps,8\eps]$. By Young's convolution
+inequality with $2/3+5/6=1+1/2$ and \eqref{Mass}, the $L^2$
+norm in $d$ is at most
+\[
+       C\eps^{-1}\eps^{1/6}\eps^{7/12}L_\eps
+                   =C\eps^{-1/4} L_\eps .
+\]
+Passing to $L^2(w\dd v)$ contributes $\eps^{1/4}$, since
+$w\le2\sqrt\eps$ and $|\dd v|\lesssim|\dd d|$ on either end.
+
+Still with $d\le4\eps$, on a dyadic band $r\le p^2<2r$ from
+$8\eps$ up to a small fixed threshold use $|S|\lesssim1/r$.
+The integral there is at most
+\[
+     C r^{-3/2}\int_0^{2r} M(z)\dd z\lesssim r^{-3/4}L_\eps.
+\]
+The sum costs $O(\eps^{-3/4}L_\eps)$ pointwise on a set of
+$w\dd v$ measure $O(\eps^{3/2})$. For $p^2$ above the threshold
+use Cauchy--Schwarz with $|S|\lesssim p^{-2}$ and the weighted
+$L^2$ bound on $P$. This accounts for every term of \eqref{traceeq}
+and proves \eqref{two}.
+\end{proof}
+
+\section{Rejoining the bounded part}\label{join}
+
+Take $I=[c+2,c+3]$ and let $\chi(U)$ be smooth, zero to its
+left and one to its right. We first work at fixed $N$.
+The point of removing the tangent circle is the following
+approximation statement. No constant in its proof needs to be
+uniform in $N$.
+
+\begin{lemma}\label{off}
+$\chi f_N$ belongs to the graph closure of the tests in
+\cref{prop:core}. The trace of $f_N$ at $v=-c$ is zero
+on every bounded $U$-interval.
+\end{lemma}
+
+\begin{proof}
+Split $m_N P$ and $m_N g$ into the parts with $z>0$ and $z<0$.
+The two multipliers are smooth and bounded with bounded first
+derivatives since $m_N$ vanishes around zero. They commute with
+the rotation and preserve the equation through the lower wall.
+By \cref{seam}, $(f_N)_v$ is locally square integrable with
+weight $w$.
+
+\paragraph{Arcs.}
+On the positive part $z\ge\delta>0$, in particular $|p|\ge\sqrt\delta$.
+Approximate the corresponding right side by smooth functions with
+compact support in $(p,v)$ inside $|v|<c$, $z>\delta/2$, in
+$L^2(w\dd v\,;\,H^{1/2}_p)$. Indeed smooth compact tensor products
+are dense there before imposing the radial constraint. Multiply
+these by a smooth function of $z$ cutting between $\delta/2$ and
+$\delta$, a bounded multiplier by the difference quotient norm.
+
+Solve on each branch by integrating from $v=-c$ as in
+\cref{arc}. These solutions are smooth up to both walls,
+compactly supported in $p$, and zero at the lower wall.
+Indeed at fixed $z$ the equation is
+$2\ii p\,\partial_v P+\lambda P=g$ with
+$p=\pm\sqrt{z+c^2-v^2}$ separated from zero, and the forcing
+has compact radial support. The inversion estimate of
+\cref{arc} applies to differences here. It uses only
+\eqref{rotate} with zero extension at the lower wall and the two
+frequency norms, independently of physical support. It gives
+convergence to
+the positive part in $L^2(\dd p\,\dd v/w)$. After inversion we have
+convergence in $X$ and of the $Z$-images in $Y$.
+
+The physical $v$ derivatives also converge locally with weight $w$.
+In fact for differences $P',g'$ of the frequency data in question,
+\[
+  \partial_v P'=v\partial_p(P'/p)+vP'/p^2+
+                         (g'-\lambda P')/(2\ii p).
+\]
+Invert and use Plancherel. All divisions are bounded on the
+supports and $U$ is bounded on the interval under consideration.
+Consequently the lower trace remains zero, by the ordinary
+$H^1(0,\pi)$ trace in $t$.
+
+\paragraph{Circles.}
+The negative part is compactly supported in the disk
+$p^2+v^2\le c^2-\delta$ for some $\delta>0$. After inversion
+its $v$ derivative has the same local integrability by subtraction
+of the positive part. Extend the data by zero to the plane and
+convolve with a smooth compactly supported radial approximate
+identity in $(p,v)$ of sufficiently small radius. This commutes
+with rotation and stays away from the walls. On these supports
+the weights in $v$ are harmless. Translation continuity gives
+convergence of the solutions in $L^2$ and of the right sides in
+$L^2(\dd v\,;\,H^{1/2}_p)$. Locally in $U$ the physical
+$v$ derivatives converge as well, since convolution here averages
+translations in $v$ multiplied by phases $e^{\ii p' U/2}$
+for small shifts $p'$ in $p$.
+
+Both approximations invert to functions rapidly decreasing in $U$
+with their derivatives. Multiplication by $\chi$ preserves convergence
+in the graph because $[Z,\chi]=4\chi'\partial_v$ uses only the
+local derivative. Cut each smooth approximant off at large positive
+$U$ using rapid decay. This gives the asserted graph closure.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:core}]
+The only possible large error in $\chi f_N$ is $4\chi'(f_N)_v$.
+Since $f$ is zero on $I$, \cref{seam} gives, for the mean
+$b_N^*(v)=\int_I f_N(U,v)\dd U$ over this unit interval,
+\[
+ \norm{b_N^*}_{L^2(\dd v/w)}\lesssim2^{-N/4},\qquad
+ \norm{(b_N^*)'}_{L^2(w\dd v)}\lesssim\sqrt N,\qquad
+ b_N^*(-c)=0 .
+\]
+\Cref{mult} and the local bound on $f_N$ give
+\[
+       4\partial_U\partial_v f_N=Z f_N+(Uv-\lambda)f_N
+             =O(1)\quad\text{in }L^2(I\times(-c,c),w\dd U\,\dd v).
+\]
+By the Poincar\'e inequality in $U$,
+$\partial_v(f_N-b_N^*)$ is uniformly bounded in this same norm.
+
+Fix $A>c+4$. On $U>c+1$ take $\theta_N$ equal to one up to $A$,
+zero after $R=A2^{N/8}$, with a fixed smooth transition in
+$\log(U/A)/\log(R/A)$. Thus
+\[
+      \int_{c+1}^\infty\br U|\theta_N'|^2\dd U\lesssim 1/N.
+\]
+Set
+\[
+                 u_N=\chi(f_N-\theta_N b_N^*).
+\]
+These functions are in the graph closure by \cref{off}
+and ordinary $H^1$ approximation of $b_N^*$ in $t$, preserving
+its zero value at $t=0$.
+
+They tend to $f$ in $X$ since $\chi f=f$ and
+$\norm{\chi\theta_N b_N^*}_X\lesssim\sqrt{1+N}\,2^{-N/4}$.
+They have bounded images in $Y$. Indeed the $\chi'$ term has
+just been bounded by Poincar\'e. The remaining correction costs
+at most
+\[
+ C\left(N^{-1/2}\norm{(b_N^*)'}_{L^2(w\dd v)}
+           +R^2\norm{b_N^*}_{L^2(w\dd v)}\right)\lesssim1 .
+\]
+Here $R^2$ comes from integrating $\br U(1+U)^2$ and taking a
+square root. This is where exponential smallness of the mean
+pays for the logarithmically slow cutoff.
+
+Pass to a weakly convergent subsequence of $Z u_N$ in $Y$.
+Its limit is $Zf$ by interior distributional testing.
+The closed linear graph in $X\times Y$ is weakly closed,
+so it contains $(f,Zf)$. This proves the proposition and hence
+\begin{equation}\label{domain}
+                       \operatorname{Dom}\LL=\DD .
+\end{equation}
+\end{proof}
+
+\section{Convergence in operator norm}\label{convergence}
+
+Fix $\lambda$ and write
+\[
+ R_a=P_a(A_a^* A_a)^{-1}P_a^*,\qquad
+ R(c)=(\LL_{c,\lambda}^*\LL_{c,\lambda})^{-1}
+\]
+on $\HH$. Thus the finite inverse is zero off the embedded input
+space. We justify existence of the second inverse in the proof.
+
+\begin{theorem}{Convergence in operator norm}{normconv}
+$R(c)$ is compact, positive and injective. If $a\to\infty$
+and $c_a\to c>0$, then $\norm{R_a-R(c)}\to0$ in operator norm.
+Moreover $R(c)$ is norm continuous in $c$ and
+$\norm{R_a-R(c_a)}\to0$ uniformly for $c_a$ in compact
+subintervals of $(0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+The finite lower bound in \cite{Diameter} and
+\cref{finite}(1) imply $\norm{F}_2\lesssim\norm{\LL F}_2$
+on $\CC$, hence on the closure. Arbitrarily long admissible
+sequences with $c_a\to c$ exist by rounding $K$.
+For any graph-bounded sequence in the closure choose tests within
+$1/n$ in graph norm, then sample each test on a sufficiently
+fine grid of such a sequence to within $1/n$ in both norms.
+\Cref{finite}(2) gives a convergent subsequence of the
+original inputs. This proves compactness of the domain embedding.
+The closed densely defined form $\norm{\LL F}_2^2$ therefore has
+a compact positive inverse $R(c)$. Equivalently $R(c)h$ is the
+unique minimiser on the domain of
+\[
+                  \norm{\LL F}_2^2-2\Rs\br{h,F}.
+\]
+Existence follows from the Hilbert norm $\norm{\LL F}_2$, and
+injectivity from density of $\CC$.
+
+Let $h_a\rightharpoonup h$ in $\HH$. The minimising input for
+\[
+             \norm{A_a\xi}^2-2\Rs\br{h_a,P_a\xi}
+\]
+has $P_a\xi=R_a h_a$ and bounded $\norm{A_a\xi}$ by comparison
+with zero and the uniform lower bound. Extract a strongly convergent
+subsequence of inputs and a weakly convergent subsequence of
+outputs. By \cref{finite,local} and
+\eqref{domain} the limits are $F,\LL F$ in the closed graph.
+Lower semicontinuity, followed by comparison with the samples
+of any $H\in\CC$, gives
+\[
+    \norm{\LL F}_2^2-2\Rs\br{h,F}
+        \le \norm{\LL H}_2^2-2\Rs\br{h,H}.
+\]
+Thus $F=R(c)h$. Every subsequence has such a further subsequence,
+so $R_a h_a\to R(c)h$ strongly. Since $R(c)h_a$ has the same
+limit by compactness, testing on any hypothetical sequence of
+unit vectors witnessing a norm discrepancy and extracting a weak
+subsequence proves norm convergence.
+
+Finally if $c_n\to c>0$, choose for each $n$ a grid with $a_n>n$,
+$|c_{a_n}-c_n|<1/n$ and $\norm{R_{a_n}-R(c_n)}<1/n$.
+The convergence just proved gives $R(c_n)\to R(c)$ in norm.
+Uniformity follows by subsequence extraction in the parameter.
+\end{proof}
+
+The positive eigenvalues of $R_a$ in decreasing order are
+$(2a/q_k)^2$. For $R(c)$ they are $\sigma_k(c,\lambda)^{-2}$
+by min--max and the core property. \Cref{thm:main} follows
+by norm convergence and $2a/(J\sqrt B)\to2\sqrt2/c$.
+Spectral projections for any isolated nonzero cluster of $R(c)$
+converge in norm as well, by integration of the resolvent around
+that cluster.
+
+Convergence in norm is more than one can expect of a lattice operator in general. The
+natural lattice versions of the Dirac operator in two and three dimensions converge strongly
+but not in norm \cite[Theorem 1.2]{CGJ2023}. For lattice Schr\"odinger operators Nakamura and
+Tadano proved convergence in norm \cite{NT2021}. Here it comes from the compactness in
+\cref{finite}.
+
+\begin{corollary}\label{min}
+Fix a closed interval $[u,v]\subset(0,\infty)$ of positive
+length and a finite nonempty set $\Lambda$ of odd integers.
+At each $j$ minimise $q_1/(J\sqrt B)$ in \eqref{family} over
+$\lambda\in\Lambda$ and $u\le K/\sqrt a\le v$.
+The minima converge to
+\[
+     \min_{\lambda\in\Lambda,\ u\le c\le v}
+                       \frac{2\sqrt2}{c}\,\sigma_1(c,\lambda).
+\]
+Every accumulation point of minimising parameters is a continuum
+minimiser.
+\end{corollary}
+\begin{proof}
+Use uniform convergence and continuity. The allowed $K/\sqrt a$
+have mesh $1/\sqrt a$, so even endpoint minimisers can be
+approached from inside.
+\end{proof}
+
+\section{A convergent family of upper bounds}\label{trials}
+
+We can now justify enlarging the spaces used for the trial
+calculation of \cite[Section 10]{Window}. Use $x=e^{-s}$ and
+$H=1+x^2-2x\cos t$. Take
+\begin{equation}\label{poly}
+       F=x^3 H^2\sum_{n=0}^{D} P_n(x)\sin((n+\half)t),
+       \qquad \deg P_n\le D,\qquad P_n(1)=0 .
+\end{equation}
+The polynomials may be global. Continuous piecewise polynomials
+on a fixed finite partition are also allowed.
+
+\begin{proposition}{Convergent upper bounds}{polyprop}
+Compute $\sigma_k$ by min--max in \eqref{poly} for increasing $D$,
+starting when the dimension is at least $k$. The results converge
+monotonically from above to $\sigma_k(c,\lambda)$, uniformly on compact
+$c$-intervals in $(0,\infty)$. For rational $c^2$ and rational
+breakpoints the two Gram matrices in a rational polynomial basis
+have rational entries after division by $\pi/2$.
+\end{proposition}
+
+\begin{proof}
+The factor $H^2$ cancels the denominator because
+$\cosh s-\cos t=H/(2x)$. At infinity the potential grows at
+most like $x^{-2}$. Thus \eqref{poly} belongs to $\DD$ and its
+image under $\LL$ has half-odd cosine coefficients that are
+piecewise polynomials divisible by $x$. Indeed differentiation in
+$s$ is $-x\partial_x$, and the factors $\sin t$ and $\cos t$
+require only shifts and reflection. Orthogonality and integration
+with $\dd x/x$ prove the rationality assertion.
+
+For density, first take $F\in\CC$. We may make it vanish near
+$(0,0)$ at arbitrarily small graph cost. Cut off on a quarter
+disk of radius $\delta$, with transition through radius $2\delta$
+and derivatives of order $k\le2$ bounded by $C_k\delta^{-k}$.
+The bounds $F=O(st)$, $F_s=O(t)$, $F_t=O(s)$ show that the error
+in the mixed derivative is bounded on a set of vanishing area.
+The potential term converges by domination.
+
+Now $H^{-2}x^{-3}F$ is smooth in $(x,t)$ on the closed rectangle
+and vanishes at $x=1$ and $t=0$. Approximate it together with
+its two first derivatives and its mixed derivative in $L^2(\dd x\,\dd t)$
+by sums as in \eqref{poly} without the prefactor.
+Indeed approximate its mixed derivative by polynomials in $x$
+times $\cos((n+\half)t)$ and integrate from $x=1$, $t=0$.
+These cosine modes are complete by even reflection at zero and
+odd reflection at $\pi$. Integration on a bounded rectangle is
+bounded in each variable.
+Restoring the prefactor gives convergence in graph norm. All
+coefficients of these four quantities in $F$ and $\LL F$ are
+$O(x)$, including at the corner by cancellation. This absorbs
+the density $1/x$.
+
+Graph density and min--max give the claimed convergence.
+The finite values are continuous in $c$ by their Gram matrices.
+Uniformity follows from monotonicity and continuity of the limit
+on a compact interval.
+\end{proof}
+
+\subsection*{A rational trial below 3.09}
+
+Here $\lambda=1$, $c^2=2$. We give the specification and exact
+verification of the strict bound in \eqref{certified}. The file
+\texttt{trial.txt} in the directory of this paper has header
+$224,8,173$ (modes, degree, intervals). On each consecutive interval
+$[\alpha,\beta]$ put $x=\alpha+(\beta-\alpha)u$.
+The line with these two rational endpoints is followed by nine
+rows of integers $a_{kn}$, $k=0,\ldots,8$, $n=0,\ldots,223$.
+Use \eqref{poly} with
+\[
+                P_n(x)=\sum_{k=0}^8 a_{kn}\mathrm T_k(2u-1)
+\]
+and $\mathrm T_k$ the first-kind Chebyshev polynomials.
+The partition starts at $1/998$ and ends at one. Use the zero
+function below the first endpoint. The verifiers check the joins
+and the two zero values. Continuity suffices since the mixed
+derivative takes just one radial derivative.
+
+For the first calculation let $C$ and $S$ denote multiplication
+of a half-odd sine series by $2\cos t$ and $2\sin t$, respectively,
+with $S$ producing cosines. Extend coefficients $r$ by zero at the
+top and by $r_{-1}=-r_0$ at the bottom. Then
+\[
+       (Cr)_i=r_{i-1}+r_{i+1},\qquad
+       (Sr)_i=r_{i+1}-r_{i-1}.
+\]
+Let $r=x^3 P$ and $f=(1+x^2-xC)^2r$. Thus $f$ gives the sine
+coefficients of $F$. By \eqref{L} the cosine coefficients of
+$\LL F$ are
+\[
+ g_i=-(2i+1)\frac{x}{\beta-\alpha}\frac{\dd f_i}{\dd u}
+  +\frac{1-x^2}{8x^2}\big[S\big(2xf+(1+x^2)Cf+4x^3r\big)\big]_i.
+\]
+The script \texttt{verify.py} integrates the sums of squared
+coefficients with measure $(\beta-\alpha)\,\dd u/x$ by exact
+polynomial arithmetic. With $Q=2\norm{\LL F}_2/\norm F_2$ it
+compares the rational square $Q^2$ to obtain
+\[
+                      30891403504<10^{10}Q<30891403505 .
+\]
+This is a bracket for the trial. Its upper endpoint bounds the
+limit, which proves \eqref{certified}.
+
+A second calculation in \texttt{moments.py} uses
+$y=\sin^2(t/2)$. Divide $F$ by $\sqrt y$ and $\LL F$ by
+$\sqrt{1-y}$ to get polynomials in $y$, then restore the factors
+when squaring. The angular mean of $y^m$ is $\binom{2m}m/4^m$.
+In $x$, $f_i,g_i$ have degrees at most $15,17$ respectively
+and are divisible by $x$, so both squared integrands after
+division by $x$ have degree at most $33$. We integrate by
+interpolation at the $34$ integers $u=0,\ldots,33$ in each
+cell polynomial. The two calculations agree as rational numbers.
+The floating search in \texttt{search.py} only proposes the trial.
+
+\subsection*{What remains open}
+
+This gives two routes to the same number. In the half-step case
+with $K^2=2a$ take $q_1/a$ on larger matrices, or take twice
+the minimum strip quotient on larger polynomial spaces.
+The second procedure guarantees monotone upper bounds.
+The proof gives no rate for either procedure. There is no certified lower
+bound here. For many self-adjoint differential operators such bounds can be computed, for
+example in the framework of Liu \cite{Liu2015}. Oddness of
+$\lambda$ explains why translating the pair preserves the
+circle inversion. It leaves open why $\lambda=1$ appears to
+win the comparison, even among the shifts in \eqref{family}.
+
+\section{How the results were found, and the use of AI}\label{history}
+The preceding paper \cite{Window} asked whether its variational problem gives the limit
+itself or just an upper bound. A session of Anthropic's Claude had cut the strip further
+and further out, and the levels approached those of the finite matrices. OpenAI's Codex
+took up the question. It found the proofs of this paper and first wrote them. Its first
+attempt compared a function with the adjoint problem at infinity and did not close. Codex
+then removed the tangent circle from the function itself, and saw that just the mean over a
+fixed interval has to be repaired.
+
+\paragraph{Use of AI.}
+Five further Codex sessions reviewed versions of the paper, and two more read it together
+with its sequels \cite{Modes,Harmonic}. A session of Claude then went through the paper line
+by line and derived its proofs again. It repeated both exact calculations of \cref{trials}.
+With its own form of the operator it computed the least level for $\lambda=1$, $3$ and $-1$
+at $K=12$, $a=72$, and found the values that Codex had. These tests are not part of the
+proofs. The same session searched the literature and added the outside references, with the
+sentences that go with them. It also set the paper in its present form. The paper has not
+yet been read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{ABL2009}
+L.~Arlotti, J.~Banasiak and B.~Lods, A new approach to transport equations associated to a
+regular field: trace results and well-posedness, \emph{Mediterr. J. Math.} 6 (2009) 367--402;
+doi:\href{https://doi.org/10.1007/s00009-009-0022-7}{10.1007/s00009-009-0022-7}; numbering as in
+arXiv:math/0610808v5.
+
+\bibitem{AL1998}
+A.~Ashtekar and J.~Lewandowski, Quantum theory of geometry II: Volume operators,
+\emph{Adv. Theor. Math. Phys.} 1 (1997) 388--429; doi:\href{https://doi.org/10.4310/ATMP.1997.v1.n2.a8}{10.4310/ATMP.1997.v1.n2.a8};
+arXiv:gr-qc/9711031.
+
+\bibitem{BR2008a}
+J.~Brunnemann and D.~Rideout, Properties of the volume operator in loop quantum gravity: I.
+Results, \emph{Class. Quantum Grav.} 25 (2008) 065001; doi:\href{https://doi.org/10.1088/0264-9381/25/6/065001}{10.1088/0264-9381/25/6/065001};
+arXiv:0706.0469.
+
+\bibitem{CGJ2023}
+H.~Cornean, H.~Garde and A.~Jensen, Discrete approximations to Dirac operators and norm
+resolvent convergence, \emph{J. Spectr. Theory} 12 (2022) 1589--1622;
+doi:\href{https://doi.org/10.4171/JST/438}{10.4171/JST/438}; numbering as in arXiv:2203.07826v2.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Harmonic}
+J.~Z. Fitch, Harmonic numbers in the five-spin gap, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Window}
+J.~Z. Fitch, Square-root growth on the half-step family, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Diameter}
+J.~Z. Fitch, The crossover for four spins of bounded diameter, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Sharp}
+J.~Z. Fitch, The sharp five-valent gap at common spin one half, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Modes}
+J.~Z. Fitch, Which angular modes reach the far end?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Haggard2013}
+H.~M. Haggard, Pentahedral volume, chaos, and quantum gravity, \emph{Phys. Rev. D} 87 (2013)
+044020; doi:\href{https://doi.org/10.1103/PhysRevD.87.044020}{10.1103/PhysRevD.87.044020}; arXiv:1211.7311.
+
+\bibitem{Liu2015}
+X.~Liu, A framework of verified eigenvalue bounds for self-adjoint differential operators,
+\emph{Appl. Math. Comput.} 267 (2015) 341--355; doi:\href{https://doi.org/10.1016/j.amc.2015.03.048}{10.1016/j.amc.2015.03.048}.
+
+\bibitem{NT2021}
+S.~Nakamura and Y.~Tadano, On a continuum limit of discrete Schr\"odinger operators on square
+lattice, \emph{J. Spectr. Theory} 11 (2021) 355--367; doi:\href{https://doi.org/10.4171/JST/343}{10.4171/JST/343}.
+
+\end{thebibliography}
+
+\end{document}

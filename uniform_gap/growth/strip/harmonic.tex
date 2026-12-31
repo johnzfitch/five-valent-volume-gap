@@ -1,0 +1,557 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Harmonic Numbers in the Five-Spin Gap},pdfauthor={John Zachary Fitch},
+  pdfsubject={The first term that separates the least eigenvalues of neighbouring five-spin families at the logarithmic end is a harmonic number},
+  pdfkeywords={loop quantum gravity, volume operator, harmonic numbers, Laguerre polynomials, logarithmic asymptotics,
+  MSC 2020 81Q10, 35P20, 33C45, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\LL}{}\renewcommand{\LL}{\mathcal L}
+\providecommand{\CC}{}\renewcommand{\CC}{\mathcal C}
+\providecommand{\av}{}\renewcommand{\av}{\operatorname{av}}
+
+\begin{document}
+
+\begin{center}
+\estitle{Harmonic Numbers in the Five-Spin Gap}\\[4pt]
+\essubtitle{Separating the equal leading terms at the logarithmic end}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Take the five-spin half-strip with two equal outer spins and
+another pair differing by half a spin. If the second pair has
+smaller sum, all fixed differences of the sums give the same
+leading gap at the logarithmic end. We compute the first term
+that separates them. Moving the equal pair up by $k/2$ costs
+the harmonic number $H_k$ in effective length. The correction
+is a difference of masses of two solutions with the same data.
+A generating function reduces its evaluation to the flux of a
+polynomial vector field divided by a square root on a triangle.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35P20, 33C45, 83C45.
+\end{quote}
+
+\section{The difference between two gaps}
+
+For $k=0,1,2,\ldots$ take the outer spins
+\begin{equation}\label{family}
+            (B-\half,\ B,\ B+k/2,\ B+k/2).
+\end{equation}
+The second smallest spin is $B$ throughout. Write $K=J+\half$
+for the common spin $J$ with $K$ integral, $a=2B+k+1$, and
+$q^{(k)}$ for the first positive level of $8T$ as in \cite{Strip}.
+Let $\lambda=2k+1$, $\rho=c^2$, $L=\log(1/\rho)$ and let
+$\sigma^{(k)}(c)$ be the first singular value of
+\begin{equation}\label{expression}
+ \LL_k=D+V_0+W_k,\qquad D=2\partial_s\partial_t,\qquad
+ \begin{aligned}
+ V_0&=\frac{\sinh s\sin t}{2(\cosh s-\cos t)^2},\\
+ W_k&=\frac{\sinh s\sin t}{2}
+        (\lambda\rho+\rho^2\cosh s\cos t).
+ \end{aligned}
+\end{equation}
+The space is $L^2(\dd s\,\dd t)$ on $s>0$, $0<t<\pi$.
+Take closure from smooth tests $\CC$ on the closed strip with
+bounded support and zero traces at $s=0$ and $t=0$.
+We have from \cite{Strip} and \cite{End}
+\[
+  \lim_{\substack{B\to\infty\\ K/\sqrt{2B+1}\to c>0}}
+          \frac{q^{(k)}}{2B+1}=2\sigma^{(k)}(c),\qquad
+  \sigma^{(k)}(c)\sim\frac{\pi}{2L}\quad(c\downarrow0),
+\]
+since $a/(2B+1)\to1$. The leading term leaves every $k$ tied.
+
+\begin{theorem}{The first term that separates the shifts}{theorem}
+For each fixed integer $k\ge0$ put $H_k=\sum_{j=1}^k1/j$.
+Then
+\begin{equation}\label{main}
+      \lim_{c\downarrow0} L^2
+       \big(\sigma^{(k)}(c)-\sigma^{(0)}(c)\big)=\frac{\pi}{2} H_k .
+\end{equation}
+\end{theorem}
+
+Equivalently, the difference of the two finite levels divided by
+$2B+1$, first taken to the limit at fixed $c$ and then multiplied
+by $L^2$, tends to $\pi H_k$ as $c\downarrow0$.
+For any fixed finite set of indices the gaps are thus strictly
+increasing in $k$ for sufficiently small fixed $c$ and then all
+sufficiently large grids along that scaling. For any fixed negative
+odd shift of \cite{Strip}, the ratio of its first level to the
+$k=0$ level at the same $B,J$ tends to two in these ordered limits,
+by \cite{End}. We do not locate a minimum over $c$ or give a
+comparison at arbitrary $c$.
+
+\paragraph{An effective length.}
+Put $\ell_k(c)=\pi/(2\sigma^{(k)}(c))$. This is asymptotic to $L$, and \eqref{main} says that
+$\ell_0-\ell_k$ tends to $H_k$. Lengths of this kind are known for truncated matrices. The
+norm of the $n\times n$ Hilbert matrix with entries $1/(i+j)$ differs from $\pi$ by
+$\pi^5/(2\log^2 n)$ to leading order \cite{dBW1962}. For the matrix with entries $1/\max(i,j)$
+\v{S}tampach found the next term \cite[Theorem 3]{Stampach2022}. Its norm is
+\[
+ 4-\frac{16\pi^2}{\log^2n}+\frac{32\pi^2(\gamma+6\log2)}{\log^3n}
+       +O\!\left(\frac1{\log^4n}\right),
+\]
+with Euler's constant $\gamma$. To this order $\log n$ is replaced by the length
+$\log n+\gamma+6\log2$. We do not compute $\ell_k-L$ for a single $k$.
+
+\paragraph{Plan.}
+The first mode on most of the strip is close to
+$\sin(\pi s/(2L))e(t)$, $e(t)=\sqrt{2/\pi}\sin(t/2)$.
+The two ends have different roles. At the left the cost of
+repairing this approximation is common to all $k$. At the right
+the mode can be continued at negligible energy cost, but the mass
+it carries depends on $k$. We first isolate that mass to the
+accuracy needed for \eqref{main}. We then sum the mass differences
+using Laguerre polynomials.
+
+\section{The mass at the right end}\label{mass}
+
+Use $U=\rho\cosh s$, $v=-\cos t$. Write $P_k(U,v)$ for the
+continuation of $e$ in \cite[Lemma 2.1]{End}, so
+\begin{equation}\label{tail}
+ (4\partial_U\partial_v-Uv+2k+1)P_k=0,\quad
+ P_k(U,-1)=0,\qquad P_k(0,v)=\sqrt{(1+v)/\pi}.
+\end{equation}
+It is smooth in $(U,t)$ up to finite boundaries and
+$|P_k|\lesssim_k (1+U)^{-1/2}$.
+The solution with these data is unique, since the difference
+equals the double integral from the two zero sides of itself
+times $(Uv-2k-1)/4$. On bounded rectangles iteration gives the
+factor $(n!)^{-2}$ against at most exponential growth. This
+integral form follows by integrating away from the walls, then
+passing to the endpoints by continuity. Define
+\begin{equation}\label{massdiff}
+   A_k(U)=\int_0^\pi |P_k(U,-\cos t)|^2\dd t,\qquad
+   I_k=\int_0^\infty \big(A_0(U)-A_k(U)\big)\frac{\dd U}{U}.
+\end{equation}
+The integrals of the differences converge absolutely since
+$A_k(U)=1+O_k(U)$ at zero by smoothness, and $A_k(U)=O_k(1/U)$
+at infinity.
+
+\begin{proposition}{Reduction to a difference of masses}{reduction}
+The limit on the left of \eqref{main} exists and equals $\pi I_k/2$.
+\end{proposition}
+
+We work over the reals throughout the variational argument.
+Put $\eta=\pi/(2L)$, $b=3\log L$, $T=L-b$. Write $H=D+V_0$,
+and let $g(s,t)=s e(t)$. Constants may depend on the fixed
+pair of indices $0,k$. We use the following consequences of
+\cite[Section 3]{End}. For $F\in\CC$ with $\norm{\LL_k F}_2\le1$,
+\begin{equation}\label{controls}
+ \begin{aligned}
+ \norm{F_t(s,\cdot)}_2+\norm{F(s,\cdot)}_2
+      &\lesssim\sqrt{1+s} \qquad(0\le s\le L+4),\\
+ \norm{F}_{L^2(s\ge L+4)}&\lesssim \sqrt L,\qquad
+ \norm{V_0F}_2\lesssim1 .
+ \end{aligned}
+\end{equation}
+Indeed $\norm F_2=O(L)$ by the first level in \cite{End}.
+Apply the mass estimate there to $F/\sqrt L$. On the small
+corner square the same proof bounds $V_0F$ by the Schur estimate,
+and elsewhere use \eqref{controls}'s first two bounds and exponential
+decay of $V_0$ for $s\ge1$. With $H$ in place of $\LL_k$ and
+$\norm{HF}_2\le1$, the first bound holds for all $s$, as does
+$\norm{V_0 F}_2\lesssim1$. Indeed the proof on the corner square
+is unchanged and the remaining Gronwall coefficient now decays
+like $e^{-s}$ all the way to infinity. In particular
+$\norm{HF}_2$ is a norm on $\CC$.
+
+\subsection*{A correction common to both shifts}
+
+The linear functional
+\[
+        r(F)=\br{V_0g,HF}+\br{Dg,V_0 F}
+\]
+is bounded on $\CC$ for this last norm. Here $V_0g$ is bounded
+at the corner and decays exponentially times $s$ at infinity.
+For the second term $Dg=2e'$ is independent of $s$. Use the
+local bound on $V_0F$ through $s=1$ and integrate
+$O(e^{-s}\sqrt{1+s})$ beyond one for $\norm{HF}_2\le1$.
+By Riesz representation on the completion and approximation,
+for each $\delta>0$ there is $\psi\in\CC$ with
+\begin{equation}\label{repair}
+       |r(F)+\br{H\psi,HF}|\le\delta\norm{HF}_2
+                              \qquad(F\in\CC).
+\end{equation}
+Fix this one $\psi$ for both indices.
+
+Use the trial $u_k=\sin(\eta s)e+\eta\psi$ on $s\le T$.
+For $s\ge T$ use
+\[
+ u_k=\sin(\eta T)\big[(1-\chi(s-T))e+
+                             \chi(s-T)P_k(U,v)\big],
+\]
+where $\chi$ is smooth, zero near zero and one past one.
+For large $L$ the support of $\psi$ is to the left of $T$.
+The graph characterization \cite[eq.~(7.1)]{Strip} applies
+as in \cite[Section 4]{End}. The value and the $t$ derivative agree
+at the join. On the tail,
+\begin{equation}\label{small}
+       \norm{\LL_k u_k}_{s\ge T}=O_k(e^{-b}+e^{-T}).
+\end{equation}
+Indeed the transition costs $O(e^{-b})$ by smoothness at $U=0$,
+and the surviving multiplier on $P_k$ is $V_0=O(e^{-s})$ there.
+In this section subscripts giving a region indicate $L^2$ norms.
+
+Put $N_k=\norm{u_k}_2^2$ and $Q_k=\norm{\LL_k u_k}_2^2$.
+Then, for fixed $\delta$,
+\begin{align}
+ N_k&=L/2+O_\delta(b), & N_0-N_k&=I_k+o(1),\label{Nm}\\
+ Q_k&\sim \eta^2 L/2, & Q_k-Q_0&=o_\delta(\eta^2).\label{Qm}
+\end{align}
+Indeed the bounded profile on the transition contributes the same
+mass for both indices up to $O(e^{-b})$. The squared norm on
+$s\ge T$ is $O(1+b)$ by decay. In the difference of tail masses
+we can replace both interpolations by the continuations, remove
+the common factor $\sin^2(\eta T)\to1$, and integrate with
+$\dd s=\dd U/\sqrt{U^2-\rho^2}$. On $s\ge T$ this measure is
+uniformly asymptotic to $\dd U/U$. Use \eqref{massdiff} and
+$U(T)\to0$.
+On $s\le T$, the mixed part of $\sin(\eta s)e$ has squared norm
+asymptotic to $\eta^2 L/2$ since $\norm{2e'}_2=1$.
+The left potential and the correction add $O_\delta(\eta)$ to
+the image in norm. The $W_k$ term costs only $O_\delta(e^{-b})$
+by $|W_k|\lesssim e^{s-L}$ there. Together with
+\eqref{small} this proves \eqref{Qm}, since only this last term
+on the left and the small tail images depend on the shift.
+
+\subsection*{Accuracy of the trial}
+
+We claim
+\begin{equation}\label{res}
+  |\br{\LL_k u_k,\LL_k F}-\eta^2\br{u_k,F}|
+        \le C\delta\eta+o_\delta(\eta)
+   \qquad(F\in\CC,\ \norm{\LL_k F}_2\le1),
+\end{equation}
+with $C$ independent of $\delta$. On $s\ge T$ this follows from
+\eqref{small} and \eqref{controls}. Indeed the mass pairing costs
+$O(\eta^2\sqrt L(1+b))$ after multiplication by $\eta^2$.
+
+In the image pairing on $s\le T$ we can replace both operators
+by $H$ with error $o_\delta(\eta)$. Use the bound for $W_k u_k$
+above and $\norm{W_k F}_{s\le T}\lesssim\sqrt L e^{-b}$
+by \eqref{controls}. Put $f=\sin(\eta s)e$.
+Integration by parts gives
+\[
+ \br{Df,DF}_{s\le T}
+       =\eta^2\br{f,F}_{s\le T}
+             +\eta\cos(\eta T)\br{e,F(T,\cdot)} .
+\]
+Here $4\kappa_0^2=1$ for $\kappa_0=1/2$, and $e'(\pi)=0$.
+The boundary term is $O(\eta^2 b\sqrt L)=o(\eta)$.
+The mass pairing from $\eta\psi$ costs $O_\delta(\eta^3)$.
+The remaining image terms are
+\begin{equation}\label{three}
+ \br{V_0 f,HF}_{s\le T}
+      +\br{Df,V_0 F}_{s\le T}
+      +\eta\br{H\psi,HF}_{s\le T}.
+\end{equation}
+Take a fixed smooth cutoff rescaled to be one up to $L/3$
+and zero past $L/2$, and let $\widetilde F$ be its product with
+$F$. Then $\norm{H\widetilde F}_2=O(1)$ by \eqref{controls}.
+In fact the commutator costs $O(1/L)$ times the norm of $F_t$
+on the transition, which is $O(L)$. The $W_k$ term is exponentially
+small there and to the left.
+
+We may replace $F$ by $\widetilde F$ in \eqref{three} at error
+$o_\delta(\eta)$, by exponential decay of $V_0$, the bounds
+\eqref{controls} and $\norm{HF}_{s\le T}=O(1)$. We can also
+replace $f$ by $\eta g$ there at this accuracy. Indeed
+$V_0 f/\eta\to V_0g$ in $L^2$ by domination. In the second
+term $Df/\eta=2\cos(\eta s)e'$ tends to $Dg$ uniformly on
+bounded strips. The part past $S\ge1$, after division by $\eta$,
+is uniformly $O(\int_S^\infty e^{-s}\sqrt{1+s}\dd s)$.
+Now \eqref{repair} proves \eqref{res}.
+
+\begin{proof}[Proof of \cref{prop:reduction}]
+The second singular value divided by $\eta$ tends to three for
+every $k\ge0$ by \cite[Theorem 1.1]{End}. In particular the
+first level is simple for large $L$. Let $w_k$ be the component
+of $u_k$ orthogonal to that first right singular vector.
+The estimate \eqref{res} extends by graph density. Test it on
+$w_k$, using homogeneity. The left side is
+$\norm{\LL_k w_k}_2^2-\eta^2\norm{w_k}_2^2$, which is at least
+$\tfrac12\norm{\LL_k w_k}_2^2$ for large $L$. Therefore
+\[
+ 0\le Q_k/N_k-(\sigma^{(k)})^2
+ \le \norm{\LL_k w_k}_2^2/N_k
+ \le C'\delta^2 L^{-3}+o_\delta(L^{-3}).
+\]
+Subtract for the two indices. By \eqref{Nm} and \eqref{Qm},
+\[
+  L^3(Q_k/N_k-Q_0/N_0)
+      \longrightarrow \frac{\pi^2}{2}\, I_k .
+\]
+Let $\delta\downarrow0$ and use
+$L(\sigma^{(k)}+\sigma^{(0)})\to\pi$.
+\end{proof}
+
+\section{The profile as a Laguerre integral}\label{profile}
+
+Write $L_k(x)=\sum_{j=0}^k\binom{k}{j}(-x)^j/j!$.
+Set $X=U(1+v)/4$, $Y=U(1-v)/4$. For a uniform average
+over $x\in[-1,1]$ we claim
+\begin{equation}\label{Lag}
+ P_k(U,v)=\sqrt{\frac{1+v}{\pi}}\ \av_x
+    e^{-X(1-x^2)}L_k(2X(1-x^2))\,e^{2\ii x\sqrt{XY}} .
+\end{equation}
+The average is real by symmetry, the initial data are correct,
+and this is smooth in $(U,t)$ on bounded sets.
+For the equation write the right side as $2\Phi(X,Y)/\sqrt{\pi U}$
+where
+\[
+ \Phi(X,Y)=\int_0^{\sqrt X}
+   e^{-(X-z^2)}L_k(2(X-z^2))\cos(2z\sqrt Y)\dd z .
+\]
+By the chain rule \eqref{tail} requires
+\[
+ \big[(X\partial_X+Y\partial_Y+\half)(\partial_X-\partial_Y)
+                -2(X-Y)+2k+1\big]\Phi=0 .
+\]
+The Laplace transform in $X$ at $p>0$ is
+\[
+ B(p,Y)=\frac{\sqrt\pi}{2\sqrt p}\,e^{-Y/p}
+                    \frac{(p-1)^k}{(p+1)^{k+1}},
+\]
+by the Gaussian integral in $z$ and termwise integration of the
+polynomial. The transform of $(\partial_X-\partial_Y)\Phi$ is
+$(p+1/p)B$. Indeed $\Phi=O(\sqrt X)$ at zero, and the
+differentiated function is $O(X^{-1/2})$, so multiplication by
+$X$ also kills its boundary term.
+The integrals and derivatives have at most polynomial growth
+at infinity, directly from the formula. The transformed equation
+is
+\[
+  (1-p^2)B_p+
+      \left(2k+1-\frac{3p}2+\frac1{2p}
+                        +Y(1-p^{-2})\right)B=0 ,
+\]
+which holds by substitution. Laplace uniqueness and then
+uniqueness in \eqref{tail} prove \eqref{Lag}.
+
+We give the summation we need, so no asymptotics of orthogonal
+polynomials are required. For $0<r<1$ put $\mu=1-r$, $h=1+r$,
+and let $\av_\theta$ be normalised integration over a full circle.
+Then for $a,b\ge0$,
+\begin{equation}\label{kernel}
+ \mu\sum_{k\ge0} r^k e^{-a-b}L_k(2a)L_k(2b)
+       =\av_\theta \exp\left(-\frac{h(a+b)-4\sqrt{rab}\cos\theta}{\mu}\right).
+\end{equation}
+This is the Hille--Hardy formula \cite[Eq.~(18.18.27)]{DLMF} for Laguerre polynomials of
+order zero. We include a short proof. Take the double Laplace transform in $a,b$ at
+large $p,q$. The left transform is
+\[
+ \frac{\mu}{(p+1)(q+1)-r(p-1)(q-1)} .
+\]
+Absolute summability follows by integrating the absolute
+coefficient majorants, since $r(p+3)(q+3)/((p+1)(q+1))<1$
+for large $p,q$. The right transform is
+$1/((p+h/\mu)(q+h/\mu)-4r/\mu^2)$ by expanding the angular
+average. The transforms are equal. Both sides are continuous,
+the series locally uniformly convergent since
+$|L_k(2a)|\le\sum_j(2ka)^j/(j!)^2\le\exp(2\sqrt{2ka})$.
+Uniqueness proves \eqref{kernel}.
+
+\section{A generating function on a triangle}
+
+Consider $\mathcal I(r)=\mu\sum_{k\ge0}r^k I_k$ for $0<r<1$.
+Use two independent averages in \eqref{Lag} with variables $x,y$,
+taking the complex conjugate in the second. At fixed $t$ change
+variables from $U$ to $X$ in \eqref{massdiff}, so
+$\dd U/U=\dd X/X$, $\sqrt{Y/X}=\cot(t/2)$. Put
+\[
+        a=1-x^2,\qquad b=1-y^2,\qquad B=2|x-y|.
+\]
+We now use \eqref{kernel} with arguments $Xa,Xb$.
+
+\paragraph{Interchanges.}
+For $X\le1$ the difference of the products for indices zero and
+$k$, before angular averaging, is bounded by
+$C X(1+k)\exp(C\sqrt k)$, omitting the common angular density.
+This follows by differentiating just the polynomial and exponential
+factors in $Xa,Xb$ and leaving the common phase untouched.
+For $X\ge1$, Cauchy--Schwarz in $k$ and the diagonal of
+\eqref{kernel} bound the weighted sum of absolute products by
+$\exp(-\gamma_r X(a+b))$ for some $\gamma_r>0$, since $h>2\sqrt r$.
+Its average in $x,y$ is $O_r(X^{-2})$, by $1-x^2\ge1-|x|$.
+The index zero term has the same bound. This proves absolute
+integrability for the required exchanges. The estimates on the
+summed exponential difference can also be used with $\theta$
+unaveraged since $2\sqrt{ab}\le a+b$.
+
+\paragraph{The angular weight.}
+With $q=\cot(t/2)$, the probability measure $e(t)^2\dd t$ becomes
+$4\dd q/(\pi(1+q^2)^2)$ on $q>0$. The real part of the phase
+has average $(1+BX)e^{-BX}$. This follows by differentiating
+the cosine transform of $1/(q^2+\beta^2)$ in $\beta$ at $\beta=1$,
+or by a residue at $\ii$. Imaginary parts cancel on exchanging $x,y$.
+Consequently with $T_0=a+b+B$,
+$T_r=B+[h(a+b)-4\sqrt{rab}\cos\theta]/\mu$,
+\begin{align}
+ \mathcal I(r)
+  &=\av_{x,y,\theta}\int_0^\infty
+        (1+BX)\big(e^{-T_0X}-e^{-T_rX}\big)\frac{\dd X}{X}\notag\\
+  &=\av_{x,y,\theta}
+       \left(\log\frac{T_r}{T_0}+\frac B{T_0}-\frac B{T_r}\right).
+                                                      \label{frull}
+\end{align}
+The integration of the logarithmic term follows by integrating
+the exponential first in the rate. Zero rates occur only on a
+null set.
+
+\paragraph{The triangle.}
+Use
+\[
+ d=|x-y|/2,\qquad l=|x+y|/2,\qquad
+ \Delta=\{(d,l):d,l\ge0,\ d+l\le1\}.
+\]
+These variables have density two on $\Delta$ by the linear change
+of variables and the four choices of signs. Write
+\[
+ s=1-d^2-l^2,\qquad A=s+2d,\quad C=h s+2\mu d,\qquad
+ R^2=C^2-4rab .
+\]
+Here $a+b=2s$, $ab=s^2-4d^2l^2$, $B=4d$, and $s\ge2dl$.
+The angular averages of $\log(C-2\sqrt{rab}\cos\theta)$ and the
+reciprocal of its argument are $\log((C+R)/2)$ and $1/R$.
+For the logarithm factor the argument as
+$(C+R)|1-\alpha e^{\ii\theta}|^2/2$ with
+$\alpha=2\sqrt{rab}/(C+R)<1$. Average the logarithmic series,
+then differentiate in $C$ at fixed $rab$.
+We get from \eqref{frull}
+\begin{equation}\label{extra}
+ \mathcal I(r)=-\log(1-r)+2\int_\Delta E(r,d,l)\dd d\,\dd l ,
+ \quad
+ E=\log\frac{C+R}{2A}+\frac{2d}{A}-\frac{2\mu d}{R}.
+\end{equation}
+
+\section{The flux}\label{flux}
+
+It remains to see why the last integral is zero. This cancellation
+uses both terms in the angular transform $(1+BX)e^{-BX}$.
+For $r$ in any compact subinterval of $[0,1)$ we have
+$R\ge\mu(s+2d)$ by expanding the square.
+Thus $C,R$ are comparable to $A$, their $r$ derivatives are
+$O(A)$, and $E$ and $\partial_r E$ are bounded. Ignore the single
+vertex $(0,1)$ where $A=0$.
+
+Set $z=\mu/h$, $D=zs+2d$ and
+\[
+             Q=R/h=\sqrt{D^2-4(1-z^2)d^2(1-l^2)}.
+\]
+Differentiating \eqref{extra}'s integrand gives
+\begin{equation}\label{derivative}
+  2r\partial_r E
+     =1-\frac{D}{Q}+\frac{4(1-z^2)d^2(zs+2dl^2)}{Q^3}.
+\end{equation}
+Indeed the first two terms come from the logarithm, using
+$C-2r\partial_r C=hD$. The last follows from
+$R^2+\mu R\partial_r R=2sC-2h ab$.
+
+Consider the two cubic polynomials
+\[
+     M=\frac z2\big(ds+2d+z(1-l^2+d^2)\big),\qquad
+     N=\frac l2 D .
+\]
+They satisfy
+\begin{equation}\label{div}
+  \partial_d(M/Q)+\partial_l(N/Q)
+           = D/Q-4(1-z^2)d^2(zs+2dl^2)/Q^3 .
+\end{equation}
+For a direct check multiply by $Q^3$. Use
+$(Q^2)_d/2=D(2-2zd)-4(1-z^2)d(1-l^2)$ and
+$(Q^2)_l/2=-2zlD+4(1-z^2)d^2l$ in
+$Q^2(M_d+N_l)-(M(Q^2)_d+N(Q^2)_l)/2$
+and collect powers of $z$.
+
+On $l=0$ the normal component vanishes. The other two sides give
+\[
+     \frac M Q\bigg|_{d=0}=\frac z2,\qquad
+     \frac{M+N}Q\bigg|_{d+l=1}=\frac{1+z}2 .
+\]
+In the second formula $Q=s+2zd$ since $ab=0$.
+Both components stay bounded at the exceptional vertex, since
+their numerators are $O(A)$ there. We may remove a small disk
+there and let its radius go to zero. The flux across the slant
+side uses $\dd l$ for the sum of the components. The total flux
+is therefore $(1+z)/2-z/2=1/2$, precisely the area of $\Delta$.
+
+Combining \eqref{derivative} and \eqref{div} proves that the
+integral of $E$ is constant. It vanishes at $r=0$, so
+\[
+                 \sum_{k\ge0}I_k r^k
+                   =\frac{-\log(1-r)}{1-r}.
+\]
+Comparing coefficients proves $I_k=H_k$ and completes
+\cref{thm:theorem}.
+
+\paragraph{Scope.}
+The first cost, for raising two spins by half a unit, is one.
+Each further half unit costs the reciprocal of the new index.
+Here cost means the limit in \eqref{main} in units of $\pi/2$.
+These are fixed-index statements. In particular there is no
+uniform error estimate as $k$ grows. The comparison of the limiting
+values of $q^{(k)}/(J\sqrt B)$ around $c=\sqrt2$ remains open.
+
+\section{How the results were found, and the use of AI}\label{history}
+OpenAI's Codex first wanted just the sign of the difference of the two masses. It expanded
+the solutions in powers of $U$ and integrated them numerically up to $U=32$. The first four
+differences came out as $0.99999$, $1.50001$, $1.83334$ and $2.08336$. This suggested the
+harmonic numbers, and Codex then found the proof. A first search for the vector field of
+\cref{flux} prescribed its flux through each side and failed. Without that condition
+there was a cubic solution.
+
+\paragraph{Use of AI.}
+Codex also wrote the first version of this paper. Three further Codex sessions reviewed it,
+and two more read it together with \cite{Strip,End}. A session of Anthropic's Claude then
+went through the paper line by line and derived its proofs again. It checked the flux
+identity with a computer algebra system and computed the integrals $I_k$ for $k\le4$ from
+\eqref{Lag}. On five-spin matrices with $J=\tfrac72$ and $B=64\,824$, where $L$ is close to
+$9$, the lengths $\ell_0-\ell_k$ are $0.959$, $1.437$ and $1.755$ for $k=1,2,3$. Fits to
+matrices with $K$ from $3$ to $8$ suggest that $\ell_k-L$ itself tends to about $-0.04-H_k$.
+Larger matrices show that near $J=2\sqrt B$ other families come closer than those of
+\eqref{family}. At $B=256$ the least $q_1/(J\sqrt B)$ found is $3.10$ for $k=0$, $3.46$ for
+the spins $(B-\half,B,B,B+\half)$, and $3.92$ for $k=1$. These tests are not part of the
+proofs. The same session searched the literature and added the outside references, with the
+sentences that go with them. It also set the paper in its present form. The paper has not
+yet been read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al. (eds.);\newline
+\url{https://dlmf.nist.gov}.
+
+\bibitem{dBW1962}
+N.~G. de~Bruijn and H.~S. Wilf, On Hilbert's inequality in $n$ dimensions, \emph{Bull. Amer.
+Math. Soc.} 68 (1962) 70--73; doi:\href{https://doi.org/10.1090/S0002-9904-1962-10726-5}{10.1090/S0002-9904-1962-10726-5}.
+
+\bibitem{Strip}
+J.~Z. Fitch, The spectrum on the half-strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{End}
+J.~Z. Fitch, Which angular modes reach the far end?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Stampach2022}
+F.~\v{S}tampach, Asymptotic spectral properties of the Hilbert $L$-matrix, \emph{SIAM J.
+Matrix Anal. Appl.} 43 (2022) 1658--1679; doi:\href{https://doi.org/10.1137/22M1476794}{10.1137/22M1476794};
+numbering as in arXiv:2202.04116v2.
+
+\end{thebibliography}
+
+\end{document}

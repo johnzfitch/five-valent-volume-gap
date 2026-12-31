@@ -10,7 +10,7 @@ Let T be the equal-weight operator, J the common spin and B the second smallest 
 - **The law (second paper, Theorem 1.1).** Let the four outer spins differ by at most a fixed number, and let J/√B stay between two positive constants. Then q/J has exactly the order √B as B grows. Equal spins, spins of both residues and half-odd J are all included. The same holds for the second eigenvalue, the third, and so on. For any fixed M, only a bounded number of positive eigenvalues lie below MB.
 - **One family (first paper).** For the outer spins j − ½, j, j, j and J near 2√j, the limit superior of q/(J√j) is below 3.137237. So no lower bound q/J ≥ C B^α with C > 0 can hold for all spins if α > ½. The upper bound comes from a differential operator on a half-strip (Theorem 1.2).
 
-**Open.** Whether q/(J√B) has a positive lower bound over all five spins. The constants here may get worse when the outer spins move apart or when J/√B tends to zero or infinity. It is also open whether the operator on the half-strip gives the actual limit.
+**Open.** Whether q/(J√B) has a positive lower bound over all five spins. The constants here may get worse when the outer spins move apart or when J/√B tends to zero or infinity. The first paper also asks whether the operator on the half-strip gives the actual limit. It does: see *The Spectrum on the Half-Strip* in [`strip/`](strip/README.md), with two further papers on that operator.
 
 The first paper uses Section 2 of *A Uniform Volume Gap at Equal Weights*. The second uses Sections 2 and 3 of it, and the first paper. All of these are drafts.
 
@@ -18,7 +18,7 @@ The first paper uses Section 2 of *A Uniform Volume Gap at Equal Weights*. The s
 
 ![q/(J√j) falls towards about 3.05 along K² = 2a, while q/a is almost constant; at K = 48 the ratio is least near K²/a = 2](profile.svg)
 
-Put K = J + ½ and a = 2j + 1. Along K² = 2a the ratio q/(J√j) falls slowly, from 3.42 at j = 8.5 to 3.068 at j = 2303.5. The ratio q/a has the same limit, if there is one, and is already 3.0517 there. The fits in `center.txt` put the least value near 3.05173. These are numerical estimates, and neither paper uses them.
+Put K = J + ½ and a = 2j + 1. Along K² = 2a the ratio q/(J√j) falls slowly, from 3.42 at j = 8.5 to 3.068 at j = 2303.5. The ratio q/a has the same limit and is already 3.0517 there. The fits in `center.txt` put the least value near 3.05173. These are numerical estimates, and neither paper uses them.
 
 ## The programs
 
