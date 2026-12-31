@@ -1,0 +1,1 @@
+[4T,Q] = 0 exactly on 1537 grids with at least two sites; the largest has 21 sites.
