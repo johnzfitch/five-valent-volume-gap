@@ -17,8 +17,6 @@
 
 Five of the papers were put together from eighteen drafts. The tables after the next section say where each section, statement and numbered equation of a draft is now. The drafts are still in their folders, and so are the programs, whose guides use the old numbers.
 
-Paper 12 takes two results from a paper in preparation that is also called *One Phase for the Low Levels*. That is not paper 5.
-
 ## Proved in Lean
 
 The statements in this table are proved in Lean 4 with Mathlib. The proofs were written by Anthropic's Claude in December 2026. They have no `sorry`, take no computation as a hypothesis, and use only Lean's three standard axioms. [`lean/COVERAGE.md`](../lean/COVERAGE.md) goes through the papers statement by statement, with the lemmas, and uses the old numbers.
