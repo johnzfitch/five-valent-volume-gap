@@ -1,0 +1,697 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Which Frequencies Can the Mean See?},pdfauthor={John Zachary Fitch},
+  pdfsubject={The orders of vanishing, at both ends of the left half-strip, of the functions that no angular mean of a zero mode can contain},
+  pdfkeywords={loop quantum gravity, volume operator, corner singularities, hypergeometric equation, Riemann function, Chebyshev system, cost of extension,
+  MSC 2020 81Q10, 35L20, 33C05, 45D05, 41A50}}
+
+\providecommand{\R}{}\renewcommand{\R}{\mathcal R}
+\providecommand{\N}{}\renewcommand{\N}{\mathcal N}
+\providecommand{\J}{}\renewcommand{\J}{\mathcal J}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[2]{\langle #1,#2\rangle}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\CT}{}\renewcommand{\CT}{\operatorname{CT}}
+\providecommand{\FP}{}\renewcommand{\FP}{\operatorname{FP}}
+\providecommand{\hg}{}\renewcommand{\hg}{{}_2F_1}
+
+\begin{document}
+
+\begin{center}
+\estitle{Which Frequencies Can the Mean See?}\\[4pt]
+\essubtitle{The missing directions at the two ends of the left half-strip}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} On the left end of the five-spin half-strip the angular mean of a zero mode can be any
+square integrable function, except for exactly $n$ missing directions. Here $m\le n$ are the two differences
+within the pairs of outer spins. We ask how the missing directions vanish at the two ends of the
+strip. At the physical boundary their orders are $0,2,\dots,2n-2$. At infinity they were
+conjectured to be the first $n$ positive integers outside the list $n-m+1,\,n-m+3,\dots$ We prove that these
+numbers are lower bounds, one by one, and that they are the orders in the cases $(m,n)=(0,1),(1,1),(2,2)$. The list consists of the frequencies whose waves have
+no mean at all. The reason is a hypergeometric series that stops before its denominator vanishes. For equal parameters the whole
+problem becomes one scalar integral equation, and for $(2,2)$ a comparison function with an exact rational certificate settles it.
+We also find the exact leading constant in the cost of prescribing the mean on a long interval.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35L20, 33C05, 45D05, 41A50.
+\end{quote}
+
+\section{The question and the answers}\label{answer}
+
+Let the common spin $J$ of a five-valent vertex be integral and grow like the square root of the four outer spins,
+with fixed differences between the outer spins. The equal-weight volume operator then tends to a differential operator on a half-strip. This
+paper is about the left end of the strip, as it is studied in \cite{Boundary}. Let $0\le m\le n$ be the differences within the two pairs of
+outer spins, let $n\ge1$, and on $(0,\infty)\times(0,\pi)$ put
+\begin{equation}\label{H}
+ H=2\partial_s\partial_t+V,\qquad
+ V=\frac{\sinh s\sin t}2\left(\frac{1-4m^2}{(\cosh s-\cos t)^2}+\frac{4n^2-1}{(\cosh s+\cos t)^2}\right).
+\end{equation}
+The adjoint of $H$ has infinitely many zero modes, and one can ask which functions of $s$ occur as their mean over the
+angle $t$. By \cite[Theorem 1.1]{Boundary} these functions form a closed subspace of $L^2(0,\infty)$ of codimension $n$. We write $\N$ for its
+orthogonal complement and call the members of $\N$ the \emph{obstructions}.
+
+There is a more direct description. A function $h$ belongs to $\N$ if and only if the equation
+\begin{equation}\label{source}
+ HF=h(s)/\sqrt\pi
+\end{equation}
+has a solution $F$ that vanishes on the three sides $s=0$, $t=0$, $t=\pi$ and belongs to a certain class at the two corners \cite[Section 4]{Boundary}. We
+call $F$ a \emph{source} of $h$. The members of $\N$ are analytic for $s>0$, and also in the variable
+\[
+ z=\ee^{-s}\qquad\text{at }z=0,
+\]
+where they vanish. So $\N$ has a basis with different orders of vanishing $1\le d_1<\dots<d_n=D$ at $z=0$. The last one is important, because the least
+possible norm of a zero mode with a given mean on $(0,Y)$ can be as large as a constant times $\ee^{DY}$. In \cite[Section 8]{Boundary} it was
+observed in numbers that the orders avoid the list
+\begin{equation}\label{list}
+ \R=\{n-m+1,\ n-m+3,\ n-m+5,\ \dots\}
+\end{equation}
+and are the first $n$ positive integers that are not in it. In particular $D$ should be $m+n$. That was not proved.
+
+\begin{theorem}{Orders at infinity}{infinity}
+Let $\ell_1<\ell_2<\dots$ be the positive integers outside $\R$. Then $d_j\ge\ell_j$ for $j=1,\dots,n$. In particular
+$D\ge m+n$. Either $D=m+n$, and then the orders are exactly
+\[
+ 1,\,2,\,\dots,\,n-m,\qquad n-m+2,\ n-m+4,\ \dots,\ n+m,
+\]
+or $D\ge m+n+2$.
+\end{theorem}
+
+\begin{theorem}{Three cases}{cases}
+For $(m,n)=(0,1)$, $(1,1)$ and $(2,2)$ the order $D$ is $m+n$. The orders are $(1)$, $(2)$ and $(2,4)$. In the first two cases an obstruction
+$h\ne0$ has no zero in $(0,\infty)$. For $(2,2)$ a real obstruction $h\ne0$ has at most one zero in $(0,\infty)$. This zero is simple, and there is none if
+$h$ has the order four.
+\end{theorem}
+
+\begin{theorem}{Orders at the physical boundary}{zero}
+For all $0\le m\le n$, $n\ge1$, and each $h\ne0$ in $\N$ there are $0\le j<n$ and $\alpha\ne0$ with
+\[
+ h(s)=\alpha s^{2j}(1+o(1))\qquad(s\downarrow0).
+\]
+Each of the $n$ orders $0,2,\dots,2n-2$ occurs.
+\end{theorem}
+
+If $m=n$, the conjectured orders at infinity are $2,4,\dots,2n$. They are the orders at the physical boundary, shifted by two.
+
+The \emph{cost} $C((0,Y))$ is the least constant with which every $h\in L^2(0,Y)$ is the mean on $(0,Y)$ of a zero mode of norm at most
+$C((0,Y))\,\norm h$. For $n\ge1$ it grows like $\ee^{DY}$ \cite[Theorem 1.1]{Boundary}. The next theorem gives the constant.
+
+\begin{theorem}{The cost of a long interval}{cost}
+Choose $h_1,\dots,h_n\in\N$ with $h_j=z^{d_j}(1+O(z))$ and each $h_j$ orthogonal to all $h_k$ with $k>j$. Then
+\begin{equation}\label{costlaw}
+ C((0,Y))=(1+o(1))\,\sqrt{2D}\,\norm{h_n}\prod_{i<n}\frac{D+d_i}{D-d_i}\;\ee^{DY}\qquad(Y\to\infty).
+\end{equation}
+\end{theorem}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=.93cm,y=.56cm]
+ \foreach \r in {1,...,9} \node[esPlotInk] at (\r,.95) {$\r$};
+ \node[esPlotInk,left] at (.35,.95) {frequency $r$};
+ % rows: m n
+ \foreach \m/\n [count=\k from 0] in {0/1,1/1,0/2,1/2,2/2,0/3,1/3,2/3,3/3}{
+   \pgfmathsetmacro{\yy}{-\k}
+   \draw[esPlotGrid] (.5,\yy)--(9.5,\yy);
+   \node[esPlotInk,left] at (.35,\yy) {$(m,n)=(\m,\n)$};
+   \pgfmathtruncatemacro{\M}{\m+\n}
+   \pgfmathtruncatemacro{\df}{\n-\m}
+   \foreach \r in {1,...,9}{
+     \pgfmathtruncatemacro{\inv}{(\r>\df)&&(mod(\r-\df,2)==1)}
+     \ifnum\inv=1
+       \draw[esPlotGrey,fill=white,line width=.7pt] (\r,\yy) circle (3pt);
+     \else
+       \ifnum\r>\M \fill[esPlotBlue!35] (\r,\yy) circle (3pt); \else \fill[esPlotBlue] (\r,\yy) circle (3.2pt); \fi
+     \fi}
+   \draw[esPlotWine,line width=1.1pt] (\M+.5,{\yy-.42})--(\M+.5,{\yy+.42});}
+ \node[esPlotInk,right] at (9.9,.2) {};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:lists}%
+\schemcap{FIG.\ \theesfig}{A wave $\sin(rt)$ at infinity forces a mean that starts with $z^r$ (filled) or no mean at all (open). The mark is at
+$r=m+n$. To its left there are exactly $n$ filled places. They are the conjectured orders of the obstructions, and by \cref{thm:infinity} they are lower
+bounds.}
+
+\paragraph{Where the list comes from.}
+Near infinity $V$ is small, and a source is determined by its limit $F(\infty,t)=\sum_rf_r\sin rt$. Each sine can be treated by itself. The mean that it
+forces starts with a multiple of $z^r$, and \cref{thm:onewave} has a formula for the factor. It is a product of two rising
+factorials, and it vanishes exactly for $r\in\R$. If it vanishes, then all later coefficients vanish too. The coefficients satisfy a hypergeometric recurrence
+whose denominator is zero at the step $r$. For $r\in\R$ the series ends before this step.
+
+\paragraph{What is known and what is not.}
+The bound of \cref{thm:infinity} is attained in all nine cases with $n\le3$, as far as numbers can show \cite[Section 8]{Boundary}. By \cref{prop:square} the
+conjecture $D=m+n$ says that a source whose limit is orthogonal to $\sin t,\dots,\sin(m+n)t$ must be zero. A counterexample would have to satisfy
+infinitely many identities, and it would have to change its sign (\cref{moments}). For $(2,2)$ the proof shows more than the conjecture, since it
+limits the number of zeros. One might hope that an obstruction never has more than $n-1$ zeros, and that this explains the orders at infinity. The numbers do not support that. For $n=3$ they show
+obstructions with three zeros (\cref{numbers}). So a general proof needs another idea.
+
+\paragraph{Related work.}
+The operators that appear after a separation of variables have the potentials of P\"oschl and Teller \cite{PoschlTeller1933}, and their ladder operators belong to the
+factorisation method \cite{InfeldHull1951}. For $m=n$ we use Riemann's method. The Riemann function of the equation
+$u_{xy}=\lambda u/(x+y)^2$ is a Legendre function \cite[eq.~(24)]{Zeitsch2018}, see also Copson's survey \cite{Copson1958}. The product in \eqref{costlaw} is known from the theorem of M\"untz. The
+distance of $x^q$ from the span of finitely many other powers in $L^2(0,1)$ is given by the same kind of product \cite[Section 2.1]{Almira2007}. The positivity of two polynomials is certified by
+their coefficients in the basis of Bernstein polynomials on small intervals \cite{Farouki2012}.
+
+\section{What is used from the earlier paper}\label{inputs}
+
+We use four facts about the left end, all from \cite{Boundary}. Put $M=m+n$ and $\delta=n-m$, and write $a=h/\sqrt\pi$, so $HF=a(s)$ in \eqref{source}.
+
+\paragraph{Sources.}
+Let $\cE$ be the space of all $F$ that satisfy \eqref{source} for some $h$, vanish on the three sides, and belong to the local class at both corners. It has the dimension $M$. The map $F\mapsto h$
+sends $\cE$ onto $\N$, and its kernel has the dimension $m$ \cite[Sections 3 and 4]{Boundary}. We call the members of the kernel \emph{pure}. For every $F\in\cE$ the slices $F(s,\cdot)$ lie in $H^1_0(0,\pi)$ for $s>0$, tend to zero uniformly as
+$s\downarrow0$, and are bounded in $H^1_0$ for large $s$. If $F=\sum_rf_r(s)\sin rt$, then
+\begin{equation}\label{ode}
+ 2rf_r'=-\frac2\pi\int_0^\pi VF\cos rt\dd t\quad(r\ge1),\qquad a=\frac1\pi\int_0^\pi VF\dd t .
+\end{equation}
+
+\paragraph{Uniqueness from infinity.}
+In the variable $z$ the first part of \eqref{ode} is a linear equation on $\ell^2$ whose coefficient is analytic for $|z|<1$, since $V/z$ is. So there is exactly one solution for every limit
+$\sum_rf_r^\infty\sin rt$ in $L^2$ at $z=0$, and it is analytic in $z$. A source is determined by its limit.
+
+\paragraph{Pure sources.}
+Put $\alpha=-\log\tanh(s/2)$ and $\beta=\log\tan(t/2)$. For $0\le j<l$ let $v_{l,j}$ be the bound state of
+$-\partial_x^2-(l^2-\frac14)\sech^2x$ with the eigenvalue $-(j+\half)^2$. A basis of the pure sources is
+\begin{equation}\label{products}
+ v_{m,j}(\alpha+\beta)\,v_{n,j}(\alpha-\beta),\qquad 0\le j<m .
+\end{equation}
+
+\paragraph{The projection.}
+Let $\J h=h(s)/\sqrt\pi$ and let $Q$ be the projection onto the closure of the range of $H$. The operator $B=\J^*Q\J$ on $L^2(0,\infty)$ is compact, $0\le B\le1$, and $\N=\ker(1-B)$. If
+$B_Y$ is its compression to $L^2(0,Y)$, then
+\begin{equation}\label{gram}
+ C((0,Y))=(1-\norm{B_Y})^{-1/2}.
+\end{equation}
+
+\section{One wave at a time}\label{onewave}
+
+For $r\ge1$ let $F^{[r]}$ be the solution of \eqref{ode} with the limit $\sin rt$, and let $a^{[r]}$ be its mean. Write $(x)_k=x(x+1)\cdots(x+k-1)$.
+
+\begin{theorem}{The mean of one wave}{onewave}
+The function $a^{[r]}$ is even or odd in $z$ together with $r$. It has no powers of $z$ below $z^r$, and the coefficient of $z^r$ is
+\begin{equation}\label{first}
+ [z^r]a^{[r]}=\frac{2(-4)^r}{((r-1)!)^2}\Big(\frac{1+M-r}2\Big)_r\Big(\frac{1-\delta-r}2\Big)_r .
+\end{equation}
+It vanishes exactly for $r\in\R$, and for these $r$ the whole function $a^{[r]}$ is zero. For any limit in $L^2$ the order of the mean $a$ at $z=0$ is
+\begin{equation}\label{order}
+ \min\{r\notin\R:\ f_r^\infty\ne0\},
+\end{equation}
+and $a=0$ if there is no such $r$.
+\end{theorem}
+
+\begin{proof}
+\emph{The recurrence.} We have
+\begin{equation}\label{V}
+ V=-4\sum_{j\ge1}A_jz^j\sin jt,\qquad A_j=j\big(m^2-\tfrac14+(-1)^j(n^2-\tfrac14)\big).
+\end{equation}
+Write $F^{[r]}=\sum_kz^kF_k(t)$ with $F_0=\sin rt$. Since $\sin jt\sin pt=\half(\cos(j-p)t-\cos(j+p)t)$, induction shows that $F_k$ contains only frequencies that are at least $r-k$ and have the
+parity of $r+k$. So the constant term of $VF$ starts at the order $r$ or later and has the parity of $r$. For $k<r$ let $b_k$ be the coefficient of $\sin(r-k)t$ in $F_k$. The frequency $r-k$ can only come
+from the lowest frequency of each earlier $F_{k-j}$, and the same holds for the constant term at the order $r$. Hence
+\begin{equation}\label{edge}
+ b_0=1,\qquad k(k-r)b_k=\sum_{j=1}^kA_jb_{k-j}\quad(1\le k<r),\qquad [z^r]a^{[r]}=-2\sum_{j=1}^rA_jb_{r-j}.
+\end{equation}
+
+\emph{The hypergeometric equation.} Put $w=s+\ii t$, $\bar w=s-\ii t$, $x=\ee^{-w}$ and
+\begin{equation}\label{L}
+ L_w=\partial_w^2-\sum_{j\ge1}A_jx^j=\partial_w^2-\frac{m^2-\frac14}{4\sinh^2(w/2)}+\frac{n^2-\frac14}{4\cosh^2(w/2)} .
+\end{equation}
+Then $H=2\ii(L_w-L_{\bar w})$. If we apply $L_w-r^2/4$ to $x^{-r/2}\sum_{k<r}b_kx^k$, the coefficients of $x^{k-r/2}$ with $k<r$ vanish by \eqref{edge}, and the coefficient of $x^{r/2}$ is half of
+$[z^r]a^{[r]}$. Now set $u=4x/(1+x)^2$ and
+\[
+ \varphi=2^ru^{-r/2}(1-u)^{(2m+1)/4},\qquad A=\tfrac{1+M-r}2,\quad B=\tfrac{1-\delta-r}2,\quad C=1-r .
+\]
+As $(\partial_wu)^2=u^2(1-u)$ and $\partial_w^2u=u-\frac32u^2$, one finds for every function $P$ of $u$
+\begin{equation}\label{reduce}
+ \Big(L_w-\frac{r^2}4\Big)(\varphi P)=\varphi u\Big\{u(1-u)P''+\big[C-(A+B+1)u\big]P'-ABP\Big\}.
+\end{equation}
+Take the hypergeometric polynomial
+\begin{equation}\label{P}
+ P=\sum_{k=0}^{r-1}\frac{(A)_k(B)_k}{(C)_k\,k!}\,u^k .
+\end{equation}
+Its denominators are not zero, since $(1-r)_k\ne0$ for $k<r$. The expression in braces reduces to
+$-(A)_r(B)_ru^{r-1}/\big((C)_{r-1}(r-1)!\big)$. Since $\varphi=x^{-r/2}(1+O(x))$, the first $r$ coefficients of $\varphi P$ are the numbers $b_k$. The factor $u^r$ starts with $4^rx^r$, and
+$(1-r)_{r-1}=(-1)^{r-1}(r-1)!$. This proves \eqref{first}.
+
+\emph{The zeros.} The second factor in \eqref{first} vanishes if and only if $\delta+r-1$ is even and $r\ge\delta+1$, that is for $r\in\R$. The first one vanishes for $r=M+1,M+3,\dots$, and these numbers belong
+to $\R$.
+
+\emph{No mean at all.} Let $r\in\R$. Then $g_r(w)=\varphi P$ solves $L_wg=\frac{r^2}4g$ exactly. Let $p_r(w)=x^{r/2}(1+O(x))$ be the other solution. It is given by the same formulas with $-r$ in place of $r$ and
+the full series. Both have real coefficients, and
+\begin{equation}\label{pure}
+ \frac{g_r(w)p_r(\bar w)-g_r(\bar w)p_r(w)}{2\ii}
+\end{equation}
+is annihilated by $H$. It tends to $\sin rt$ and vanishes for $t=0$. It also vanishes for $t=\pi$, because $g_r(w)p_r(\bar w)$ is $\ee^{\ii rt}$ times a power series in $x$ and $\bar x$, which are both $-z$ there, and
+$\ee^{\ii\pi r}=\ee^{-\ii\pi r}$. By uniqueness it is $F^{[r]}$ for small $z$, so $a^{[r]}=0$.
+
+\emph{All limits.} Each Taylor coefficient of $a$ is a continuous linear function of the limit in $L^2$. Only the frequencies $r\le k$ contribute to the order $k$, and those in $\R$ contribute nothing. This gives \eqref{order}.
+\end{proof}
+
+\section{The orders at infinity}\label{infinitysec}
+
+\begin{proof}[Proof of \cref{thm:infinity}]
+By \eqref{order} every order of a member of $\N$ is a positive integer outside $\R$. The $n$ orders are different, so the $j$-th one is at least $\ell_j$. The part of $\R$ up to $M$ is $\delta+1,\delta+3,\dots,M-1$, which are $m$
+numbers. So exactly $n$ of the numbers $1,\dots,M$ are outside $\R$, and $M$ is one of them. Hence $\ell_n=M$ and $D\ge M$. If $D=M$, the orders are all of these $n$ numbers. If $D>M$, then $D\ge M+2$, since $M+1\in\R$.
+\end{proof}
+
+\begin{proposition}{Which frequencies a pure source contains}{purelist}
+The limits of the pure sources are the linear combinations of the $m$ functions $\sin rt$ with $r\in\R$, $r<M$.
+\end{proposition}
+\begin{proof}
+As $s\to\infty$ the products \eqref{products} tend to $v_{m,j}(\beta)v_{n,j}(-\beta)$. The bound state $v_{l,j}(x)$ is $\sech^{j+1/2}x$ times a polynomial in $\tanh x$ of degree at most $l-j-1$. For $l=j+1$ the polynomial is constant, and each
+raising operator $-\partial_x+(l-\half)\tanh x$ increases the degree by at most one. With $\sech\beta=\sin t$ and $\tanh\beta=-\cos t$ the limit is
+\[
+ \sin^{2j+1}t\;p_j(\cos t),\qquad\deg p_j\le M-2j-2 .
+\]
+This is $\sin t$ times a polynomial of degree at most $M-2$ in $\cos t$, so its frequencies are at most $M-1$. By \cref{thm:onewave} only frequencies in $\R$ occur, because the mean is zero. There are $m$ of them, and the $m$ limits are linearly independent by the uniqueness from
+infinity.
+\end{proof}
+
+This was known from a scattering calculation \cite[eq.~(4.1)]{Masses}. Near infinity every frequency in $\R$ has a wave without a mean. The corners decide which of these waves belong to a source of the whole end, and they only
+allow the frequencies below $M$.
+
+\begin{proposition}{The remaining question}{square}
+The following are equivalent.
+\begin{enumerate}
+\item $D=m+n$.
+\item The map $\cE\to\mathbb C^M$, $F\mapsto(f_1^\infty,\dots,f_M^\infty)$, is injective.
+\item If the limit of a source $F\in\cE$ satisfies $\int_{-1}^1F(\infty,\arccos y)\,y^i\dd y=0$ for $0\le i<M$, then $F=0$.
+\end{enumerate}
+If $D>M$, then an obstruction of order $D$ is an even or odd function of $z$ together with $M$.
+\end{proposition}
+\begin{proof}
+Suppose $D>M$, and let $F$ be a source of an obstruction of order $D$. By \eqref{order} its coefficients $f_r^\infty$ with $r\notin\R$, $r\le M$ vanish. By \cref{prop:purelist} we can subtract a pure source and make the coefficients with $r\in\R$, $r<M$
+vanish too. The result is not zero, since its mean is not. So the map is not injective. Conversely let $F\ne0$ be in the kernel of the map. It is not pure, by \cref{prop:purelist}. So its mean is not zero, and it has an order greater than $M$ by \eqref{order}. The second
+and the third statement agree, because $\sin rt/\sin t$ is a polynomial of degree $r-1$ in $\cos t$ and $\sin t\dd t=-\dd\cos t$. All integers above $M$ outside $\R$ have the parity of $M$, and by \cref{thm:onewave} each wave contributes a mean of its own parity.
+\end{proof}
+
+Both spaces in the second statement have the dimension $M$. So the conjecture is that a certain square matrix is not singular.
+
+\section{The cost of a long interval}\label{costsec}
+
+\begin{proof}[Proof of \cref{thm:cost}]
+The functions $h_j$ exist and are unique, by orthogonalisation from $h_n$ downwards. Adding a later $h_k$ to $h_j$ does not change its leading term. We show that the $n$ smallest eigenvalues $\lambda_1(Y)\ge\dots\ge\lambda_n(Y)$ of $1-B_Y$ satisfy
+\begin{equation}\label{lambda}
+ \lambda_j(Y)=(1+o(1))\,\frac{\ee^{-2d_jY}}{2d_j\norm{h_j}^2}\prod_{i<j}\Big(\frac{d_j-d_i}{d_j+d_i}\Big)^2 .
+\end{equation}
+Then \eqref{costlaw} is the case $j=n$, by \eqref{gram}.
+
+\emph{Comparison with the tails.} Let $E$ be the multiplication by the indicator of $(Y,\infty)$, $P$ the projection onto $\N$, and $A=1-B$. Then $AP=0$, $A\le1$, and $A\ge c(1-P)$ with some $c>0$, because $B$ is compact. For the same reason $\epsilon=\norm{BE}\to0$. Let
+$\mu_1\ge\dots\ge\mu_n$ be the eigenvalues of the quadratic form $\norm{Eu}^2$ on $\N$. They tend to zero.
+
+For $u\in\N$ put $f=(1-E)u$. As $Au=0$, we have $\br{Af}f=\br{AEu}{Eu}\le\norm{Eu}^2$, and $\norm f^2\ge(1-\mu_1)\norm u^2$. The min-max principle gives $\lambda_j\le\mu_j/(1-\mu_1)$. There are no more than $n$ eigenvalues below $c$, since
+$\br{Af}f\ge c\norm f^2$ for every $f$ on $(0,Y)$ that is orthogonal to $\N$.
+
+For the other direction let $f$ be in the span of the $n$ smallest eigenvectors, $u=Pf$ and $v=f-u$. Then $\norm v^2\le\br{Af}f/c=o(\norm f^2)$, so $P$ is injective on this span. Since $Ef=0$, we have $Ev=-Eu$. The vector $AEv$ is $Ev-BEv$, and we may leave out the nonnegative term
+$\br{A(1-E)v}{(1-E)v}$. So
+\[
+ \br{Af}f=\br{Av}v\ge\norm{Eu}^2-3\epsilon\norm v^2\ge\norm{Eu}^2-(3\epsilon/c)\br{Af}f .
+\]
+Take $f$ in the span of the $n-j+1$ smallest eigenvectors. The min-max principle on $\N$ gives $\mu_j\le(1+o(1))\lambda_j$. Hence $\lambda_j=(1+o(1))\mu_j$ for every $j$.
+
+\emph{The tails.} In the orthonormal basis $h_j/\norm{h_j}$ of $\N$ the restriction to $(Y,\infty)$, shifted to $(0,\infty)$, has the columns $\ee^{-d_jY}\big(\ee^{-d_jx}+o(1)\big)/\norm{h_j}$ in $L^2$. The product $\mu_1\cdots\mu_j$ is the squared norm of the $j$-th exterior power of this map. Among all choices of $j$ columns
+the first $j$ have the smallest exponent. So
+\[
+ \mu_1\cdots\mu_j=(1+o(1))\,\det\Big(\frac1{d_k+d_l}\Big)_{k,l\le j}\,\prod_{i\le j}\frac{\ee^{-2d_iY}}{\norm{h_i}^2}.
+\]
+The quotient of two consecutive Cauchy determinants is $\frac1{2d_j}\prod_{i<j}\big(\frac{d_j-d_i}{d_j+d_i}\big)^2$, and \eqref{lambda} follows.
+\end{proof}
+
+This quotient is the squared distance in $L^2(0,\infty)$ of $\ee^{-d_jx}$ from the span of the earlier exponentials. So $\lambda_j$ measures the part of $h_j$ beyond $Y$ that the slower obstructions cannot imitate.
+
+\section{The orders at the physical boundary}\label{zerosec}
+
+\begin{proof}[Proof of \cref{thm:zero}]
+Let $h\ne0$ be in $\N$ and $E(b)=\norm h_{L^2(0,b)}$. We use the operator $\cA_b$ on $L^2(0,b)$ of \cite[Lemma 3.1]{Boundary} for small $b$. It satisfies $\norm{1-\cA_b}\le Cb$, and it maps the restriction of $h$ to a function $p_b$ in a fixed space
+\[
+ \cS=\operatorname{span}\{p_0,\dots,p_{n-1}\},\qquad p_j(s)=s^{2j}(1+O(s^2)),
+\]
+of even analytic functions, the derivatives of the traces in the middle \cite[eqs.~(3.6) and (4.1)]{Boundary}. The proof of that lemma also bounds $((1-\cA_b)h)(s)$ at each point, by a constant times
+$\sqrt b\,\big(1+\sqrt{|\log(s/b)|}\big)E(b)+(s/\sqrt b)E(b)$. So
+\begin{equation}\label{err}
+ \norm{h-p_b}_{L^2(0,b)}\le CbE(b),\qquad \sup_{b/2\le s\le b}|h-p_b|\le C\sqrt b\,E(b).
+\end{equation}
+
+Put $e(b)=b^{-1/2}E(b)$ and $p_b=\sum_ja_j(b)p_j$. After the change of scale $s=bx$ the functions $b^{-2j}p_j(bx)$ converge uniformly to $x^{2j}$ on $[0,1]$. So on $\cS$ the $L^2$ norms over $(0,b)$ and over $(0,b/2)$ and the norm $\sqrt b\max_jb^{2j}|a_j|$ are equivalent, uniformly
+in $b$. With \eqref{err} this gives $e(b/2)\ge\eta e(b)$ for a fixed $\eta>0$, and by comparing $p_b$ and $p_{b/2}$ on $(0,b/2)$
+\begin{equation}\label{steps}
+ |a_j(b/2)-a_j(b)|\le Cb^{1-2j}e(b).
+\end{equation}
+
+Now let $b$ run through $b_0,b_0/2,b_0/4,\dots$ At first $e(b)=O(b^{-1/2})$. Suppose $e(b)=O(b^\gamma)$, where $\gamma+\half$ is an integer. We add up \eqref{steps}. For $2j<\gamma+1$ the coefficient $a_j(b)$ has a limit $a_j$, with the error $O(b^{\gamma+1-2j})$. For $2j>\gamma+1$ it is itself $O(b^{\gamma+1-2j})$. By
+\eqref{err},
+\[
+ h(s)=\sum_{2j<\gamma+1}a_jp_j(s)+O(b^{\gamma+1})\qquad(b/2\le s\le b).
+\]
+If one of these $a_j$ is not zero, the first one gives the theorem. If all are zero, then $h=O(s^{\gamma+1})$, so $e(b)=O(b^{\gamma+1})$, and we repeat the argument with $\gamma+1$. This must end, because $e(b_0/2^k)\ge\eta^ke(b_0)$ and $e(b_0)\ne0$ by analyticity.
+
+Finally $\N$ has the dimension $n$, so it has a basis with $n$ different orders. There are only $n$ possible orders, and all of them occur.
+\end{proof}
+
+\section{Equal parameters: one scalar equation}\label{equal}
+
+Let $m=n$. The reflection $t\mapsto\pi-t$ changes the sign of $H$. So the odd part of a source under this reflection has the same mean, and we may assume that $F(s,\pi-t)=-F(s,t)$. Use $y=\pi-t$ on $0<y<\pi/2$. Then $F$ vanishes for $s=0$, $y=0$ and $y=\pi/2$. Put
+\[
+ \nu=n-\half,\qquad \lambda=\nu(\nu+1)=n^2-\tfrac14,\qquad c=a/2,\qquad \rho=\sinh^2s,\qquad \xi=\sin^2y .
+\]
+One finds $\half V(s,\pi-y)=\lambda\,\rho'(s)\,\xi'(y)/(\rho+\xi)^2$, and \eqref{source} becomes
+\begin{equation}\label{epd}
+ F_{\rho\xi}-\frac\lambda{(\rho+\xi)^2}F=-c\,\frac{\dd s}{\dd\rho}\frac{\dd y}{\dd\xi}.
+\end{equation}
+For the next statement use
+\[
+ R=\frac1{\sinh^2s}\in(0,\infty),\qquad g(R)=\frac{c(s)}{2R\sqrt{1+R}},
+\]
+and let $\EE$ be the mean over an angle $y$ that is uniform on $(0,\pi/2)$, with $T=1/\sin^2y$.
+
+\begin{proposition}{The scalar equation}{scalar}
+With $p(q)=\hg(-\nu,\nu+1;1;q)=P_\nu(1-2q)$, $P_\nu$ the Legendre function, every obstruction satisfies
+\begin{equation}\label{scalar}
+ \int_R^\infty g(U)\;\EE\,p\Big(\frac{U-R}{U+T}\Big)\dd U=0\qquad(R>0).
+\end{equation}
+If $h$ has the order $d$ at infinity and $2j$ at the physical boundary, then $g(R)$ is asymptotic to a nonzero multiple of $R^{d/2-1}$ for $R\to0$ and of $R^{-3/2-j}$ for $R\to\infty$. Moreover $d$ is even, and $g$ is analytic at $R=0$.
+\end{proposition}
+\begin{proof}
+For $0<u<\rho$ and $\xi<v<1$ let
+\[
+ q=\frac{(\rho-u)(v-\xi)}{(\rho+\xi)(u+v)},\qquad 1-q=\frac{(\rho+v)(u+\xi)}{(\rho+\xi)(u+v)} .
+\]
+Then $(u+v)^2q_uq_v=-q(1-q)$ and $(u+v)^2q_{uv}=2q-1$. The equation $q(1-q)p''+(1-2q)p'+\lambda p=0$ shows that $K=p(q)$ solves $K_{uv}=\lambda K/(u+v)^2$. Also $K=1$ for $u=\rho$ and for $v=\xi$. So $K$ is the Riemann function of \eqref{epd}. As $F$ vanishes for $u=0$ and for $v=1$,
+\begin{equation}\label{riemann}
+ F(\rho,\xi)=\int_0^\rho\int_\xi^1K\,c\,\frac{\dd s}{\dd u}\,\frac{\dd y}{\dd v}\dd v\dd u .
+\end{equation}
+For fixed $\xi>0$ the coefficient is bounded and the right side of \eqref{epd} is integrable, so this follows from interior rectangles by a limit. Now let $\xi\downarrow0$. Then $1-q\ge u/\rho$. The coefficients of the power series $p$ are $O(1/k)$, so $|K|\le C(1+|\log(u/\rho)|)$. Since $c$ is bounded near $s=0$ by
+\cref{thm:zero}, there is an integrable majorant. The left side tends to zero. With $U=1/u$, $T=1/v$ and $R=1/\rho$ one has $q=(U-R)/(U+T)$ at $\xi=0$, $c\,\dd s=g(U)\dd U$ up to the orientation, and \eqref{scalar} follows.
+
+The asymptotic statements follow from $z=\half\sqrt R\,(1+O(R))$ for $R\to0$ and $s=R^{-1/2}(1+O(R^{-1}))$ for $R\to\infty$. For $m=n$ the function $V$ is even in $z$, since $A_j=0$ for odd $j$. So the solutions of \eqref{ode} and their means are even in $z$, and $z^2=R/(1+\sqrt{1+R})^2$ is analytic in $R$.
+\end{proof}
+
+We differentiate \eqref{scalar}. For $k\ge1$ the series gives $|p^{(k)}(q)|\le C(1-q)^{-k}$, and
+\[
+ \frac1{1-q}\cdot\frac1{U+T}=\frac1{R+T}\le1\qquad\text{for}\quad q=\frac{U-R}{U+T}.
+\]
+So all integrals below converge, also in the limit $R\to0$. Differentiation in $R$ gives a factor $-1/(U+T)$ and a boundary term. After $k$ steps
+\begin{equation}\label{nth}
+ \sum_{i=0}^{k-1}\frac{\dd^{\,k-1-i}}{\dd R^{\,k-1-i}}\Big[(-1)^ip^{(i)}(0)\,\EE(R+T)^{-i}\,g(R)\Big]
+ =\int_R^\infty g(U)\;\EE\,\frac{(-1)^kp^{(k)}\big(\frac{U-R}{U+T}\big)}{(U+T)^k}\dd U .
+\end{equation}
+For $k=n$ the kernel on the right is strictly positive. Indeed $p^{(n)}$ is the constant $(-\nu)_n(\nu+1)_n/n!$, whose sign is $(-1)^n$, times $\hg(\half,2n+\half;n+1;q)$, which has positive coefficients.
+
+\begin{proof}[Proof of \cref{thm:cases} for $(1,1)$]
+Let $h\ne0$ be real, with the sign chosen such that $g(R)>0$ for large $R$. For $n=1$, \eqref{nth} with $k=1$ reads
+\[
+ g(R)=\int_R^\infty g(U)\,\EE\,\frac{-p'\big(\frac{U-R}{U+T}\big)}{U+T}\dd U
+\]
+with a positive kernel. If $g$ had a zero in $[0,\infty)$, there would be a last one, $R_*$. At this point the right side is positive, a contradiction. So $g>0$ on $[0,\infty)$. In particular $g(0)\ne0$, which means $D=2$.
+\end{proof}
+
+\section{\texorpdfstring{The pair $(2,2)$}{The pair (2,2)}}\label{two}
+
+For $n=2$ we have $\nu=\frac32$, $\lambda=\frac{15}4$, $p'(0)=-\lambda$ and $p''(q)=\frac{105}{32}\hg(\half,\frac92;3;q)=\frac{105}{32}(1-q)^{-2}G(q)$ with
+\begin{equation}\label{G}
+ G(q)=\hg(-\tfrac32,\tfrac52;3;q)=\frac{\int_0^1\tau^{3/2}(1-\tau)^{-1/2}(1-q\tau)^{3/2}\dd\tau}{\int_0^1\tau^{3/2}(1-\tau)^{-1/2}\dd\tau}
+\end{equation}
+by Euler's transformation and Euler's integral \cite[eqs.~(15.8.1) and (15.6.1)]{DLMF}. So $G$ is positive, decreasing and convex on $[0,1]$, with $G(0)=1$ and $G(1)=\frac{32}{105\pi}$. Put $b(R)=\EE(R+T)^{-1}$. Equation \eqref{nth} with $k=2$ is
+\begin{equation}\label{firstorder}
+ g'(R)+\lambda b(R)g(R)=\int_R^\infty B(R,U)g(U)\dd U,\qquad
+ B(R,U)=\frac{105}{32}\,\EE\,\frac{G\big(\frac{U-R}{U+T}\big)}{(R+T)^2}>0 .
+\end{equation}
+
+\begin{lemma}[A comparison function]\label{barrier}
+Put $x=(1+R)^{-1/2}$ and
+\begin{equation}\label{cubic}
+ \phi(R)=x^4P(x),\qquad P(x)=1-2.832383\,x+2.797277\,x^2-0.964088\,x^3,
+\end{equation}
+with these exact decimal numbers. Then $\phi>0$, and for all $R\ge0$
+\begin{equation}\label{strict}
+ \phi'(R)+\lambda b(R)\phi(R)>\int_R^\infty B(R,U)\phi(U)\dd U .
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of \cref{thm:cases} for $(2,2)$]
+Let $h\ne0$ be real with $g(R_*)=0$ for some $R_*\ge0$. Choose the sign of $h$ such that $g>0$ for large $R$. By \cref{prop:scalar} and $\phi\sim R^{-2}$, the quotient $g/\phi$ tends to $+\infty$ or to zero. If it were negative somewhere on $[R_*,\infty)$, it would have a negative minimum $\mu$ at some $R_0>R_*$. There
+$g'=\mu\phi'$ and $g=\mu\phi$, and $g\ge\mu\phi$ on $[R_0,\infty)$. So \eqref{firstorder} gives
+\[
+ \mu\,(\phi'+\lambda b\phi)(R_0)=\int_{R_0}^\infty B(R_0,U)g(U)\dd U\ge\mu\int_{R_0}^\infty B(R_0,U)\phi(U)\dd U .
+\]
+Division by $\mu<0$ contradicts \eqref{strict}. Hence $g\ge0$ on $[R_*,\infty)$. The right side of \eqref{firstorder} is positive at every point of this interval. At $R_*$ it is $g'(R_*)$, so the zero $R_*$ is simple. Another zero in $(R_*,\infty)$ would be a minimum with $g'=0$, which is impossible. So there is no zero beyond $R_*$.
+
+This holds for every zero $R_*$, so there is at most one, also for $h$ on $0<s<\infty$. If $h$ does not have the order two, then $g(0)=0$ and we can take $R_*=0$. Then $h$ has no zero in $(0,\infty)$, and $g'(0)>0$ means that its order is four. For a complex $h$ consider the real and the imaginary part. Since $\N$ has the dimension two, the orders are $2$ and $4$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{barrier}]
+\emph{A bound for the kernel.} For $U\ge R$ put $\tau=\sqrt{(1+R)/(1+U)}$ and $\Delta=(T-1)/(1+R)=x^2(T-1)$. Then
+\[
+ \frac{U-R}{U+T}=\frac{1-\tau^2}{1+\Delta\tau^2},\qquad (R+T)^{-1}=\frac{x^2}{1+\Delta}.
+\]
+The chord of the convex function $G$ between $0$ and $1-\tau^2$ gives
+\[
+ G\Big(\frac{1-\tau^2}{1+\Delta\tau^2}\Big)\le G(1-\tau^2)+\big(1-G(1-\tau^2)\big)\Delta\tau^2 .
+\]
+Since $T-1=\cot^2y$, elementary integrals give
+\[
+ \EE\frac1{1+\Delta}=\frac1{1+x},\qquad \EE\frac1{(1+\Delta)^2}=\frac{2+x}{2(1+x)^2},\qquad \EE\frac\Delta{(1+\Delta)^2}=\frac x{2(1+x)^2}.
+\]
+In particular $b(R)=x^2/(1+x)$. Now replace $G$ by a polynomial. Let $a_j=(-\frac32)_j(\frac52)_j/((3)_jj!)$ and
+\[
+ J(q)=\sum_{j=0}^5a_jq^j+\Big(\frac{98}{1000}-\sum_{j=0}^5a_j\Big)q^6 .
+\]
+The numbers $a_j$ with $j\ge2$ are positive and $G(1)<0.098$, so $G\le J$ on $[0,1]$. The expectation of the bound for $G$ has the form (positive number)$\,\cdot G(1-\tau^2)+\cdots$, because $2+x-x\tau^2>0$. Therefore
+\[
+ B(R,U)\le\frac{105\,x^4}{64(1+x)^2}\Big((2+x)J(1-\tau^2)+x\tau^2\big(1-J(1-\tau^2)\big)\Big).
+\]
+
+\emph{Two polynomials.} Write $P=\sum_kP_kx^k$ and $I_k=\int_0^1\tau^{k+1}J(1-\tau^2)\dd\tau$. We have $\phi(U)=(x\tau)^4P(x\tau)$, $\dd U=-2x^{-2}\tau^{-3}\dd\tau$ and $\partial_Rx=-\half x^3$. So \eqref{strict} follows, after multiplication by $(1+x)^2/x^6$, from $P>0$ and
+\[
+ S(x)=\sum_{k=0}^3P_kx^k\Big[\lambda(1+x)-\frac{4+k}2(1+x)^2-\frac{105}{32}\Big((2+x)I_k+x\Big(\frac1{k+4}-I_{k+2}\Big)\Big)\Big]>0
+\]
+for $0\le x\le1$. The polynomials $P$ and $S$ have the degrees three and five and rational coefficients.
+
+\emph{The certificate.} If a polynomial $Q=\sum_iq_ix^i$ has the degree $d$, then $Q\big(\frac{j+x}{32}\big)=\sum_lC_{jl}\binom dlx^l(1-x)^{d-l}$ with
+\begin{equation}\label{bernstein}
+ C_{jl}=\sum_{k=0}^l\frac{\binom lk}{\binom dk}\sum_{i=k}^dq_i\binom ik\,j^{\,i-k}\,32^{-i}.
+\end{equation}
+If all $C_{jl}$ with $0\le j<32$ and $0\le l\le d$ are positive, then $Q>0$ on $[0,1]$. The program \texttt{comparison.py} computes these rational numbers exactly. The least one is $403/500000$ for $P$ and larger than $1/1000$ for $S$.
+\end{proof}
+
+The cubic was found by numerical optimisation and then rounded. Only the two inequalities matter for the proof.
+
+\section{\texorpdfstring{The pair $(0,1)$}{The pair (0,1)}}\label{one}
+
+Here the parameters at the two corners are different, and we compare the two halves of the strip. Use $y=t$ on the first half and $y=\pi-t$ on the second, with $0<y<\pi/2$, and write $F_0$, $F_1$ for $F$ on these halves. Put $\omega_i=\half V$ in these coordinates. Then
+\[
+ \omega_1=\sinh s\sin y\Big(\frac{3/4}{(\cosh s-\cos y)^2}+\frac{1/4}{(\cosh s+\cos y)^2}\Big),
+\]
+and $\omega_0$ has the two numerators exchanged. Both are positive. With $c=a/2$ the equations are
+\begin{equation}\label{halves}
+ \partial_s\partial_yF_0=-\omega_0F_0+c,\qquad \partial_s\partial_yF_1=\omega_1F_1-c .
+\end{equation}
+Let $h\ne0$ be a real obstruction. By \cref{thm:zero} we may assume that $c(0^+)>0$. We show that $c$ has no zero.
+
+\paragraph{An integral formula.}
+For $r>0$ let $K_i(s,r,y)$, $s\ge r$, be the solution of the homogeneous equation on the half $i$ with $K_i=y$ for $s=r$ and $K_i=0$ for $y=0$. Let $\Upsilon$ be the single homogeneous solution at the second corner. Then
+\begin{equation}\label{duhamel}
+ F_0=\int_0^sc(r)K_0(s,r,y)\dd r,\qquad F_1=\kappa\,\Upsilon(s,y)-\int_0^sc(r)K_1(s,r,y)\dd r
+\end{equation}
+with a constant $\kappa$. To see this, note that $\sup_ysy\,\omega_i\le\alpha<1$ for small $s$. The singular part of $\omega_i$ contributes at most $\frac34$ in the limit, by $4s^2y^2\le(s^2+y^2)^2$, and the rest tends to zero. Integration of the equation and Gronwall's inequality give $|K_i|\le y(s/r)^\alpha$ there. So the two
+integrals are $O(sy)$ near the corner. They vanish on the sides and solve \eqref{halves}, and they belong to the local class. By \cite[Lemma 2.1]{Boundary} the difference to $F_i$ is a homogeneous solution. The space of these has the dimension zero at the first corner and one at the second.
+
+\paragraph{The first half.}
+We have $0<K_0\le y$ for $y>0$. As long as $K_0\ge0$, integration of the equation gives $K_0\le y$, and with $\int_0^\infty\omega_0(s,v)\dd s=\frac14\cot\frac v2+\frac34\tan\frac v2$
+\[
+ K_0(s,r,y)\ge y-\int_0^yv\Big(\frac14\cot\frac v2+\frac34\tan\frac v2\Big)\dd v\ge y\Big(1-\frac12-\frac\pi8\Big)>0 .
+\]
+Here we used $\cot\frac v2\le\frac2v$ and, by convexity, $\tan\frac v2\le\frac{2v}\pi$. So $K_0$ never reaches zero.
+
+\paragraph{The homogeneous solution.}
+Up to a factor,
+\begin{equation}\label{upsilon}
+ \Upsilon(s,y)=\frac{\sinh s\sin y}{\sqrt{\sinh^2s+\sin^2y}}\;\Theta\big(\tanh\tfrac s2\tan\tfrac y2\big),\qquad \Theta(q)=\frac{(1+q^2)\arctan q}q .
+\end{equation}
+This is the product \eqref{products} for $j=0$ with the parameters $1$ and $0$. It satisfies $\partial_y\Upsilon\ge0$, since both factors increase in $y$. We also need that $\Upsilon/y$ does not increase in $y$. For this we show that $\partial_s\log\Upsilon$ increases in $y$. The first factor contributes $\coth s\,\sin^2y/(\sinh^2s+\sin^2y)$, which increases. The second contributes
+$\frac1{\sinh s}\,q\Theta'(q)/\Theta(q)$, and with $\vartheta=2\arctan q\in(0,\pi/2]$
+\[
+ \frac{q\Theta'(q)}{\Theta(q)}=\frac{\sin\vartheta}\vartheta-\cos\vartheta .
+\]
+This increases, because its derivative is $\sin\vartheta-(\sin\vartheta-\vartheta\cos\vartheta)/\vartheta^2$ and $\sin\vartheta-\vartheta\cos\vartheta=\int_0^\vartheta v\sin v\dd v\le\half\vartheta^2\sin\vartheta$. Since $\Upsilon(s,y)\to y$ as $s\to\infty$, integration from $s$ to infinity shows that $\log(\Upsilon/y)$ does not increase in $y$.
+
+\paragraph{The second half.}
+For fixed $r$ the quotient $q_r=K_1/\Upsilon$ does not decrease in $y$. At $s=r$ it is $y/\Upsilon$. For larger $s$ use the two equations. They give
+\[
+ \partial_sq_r=-\frac1\Upsilon\int_0^y\omega_1\Upsilon\,(s,v)\int_v^y\partial_yq_r(s,v')\dd v'\dd v,\qquad
+ \partial_s(\partial_yq_r)=-\frac{\partial_s\Upsilon}\Upsilon\,\partial_yq_r-\frac{\partial_y\Upsilon}\Upsilon\,\partial_sq_r .
+\]
+If we insert the first equation in the second, the last term becomes an integral operator with a nonnegative kernel, applied to $\partial_yq_r$. On compact bands $r\le s\le s_1$ the coefficients are bounded up to $y=0$, since $\omega_1=O(y)$, $\Upsilon\asymp y$ and $\partial_y\Upsilon=O(1)$. With an integrating factor and iteration, $\partial_yq_r\ge0$ stays true.
+
+\begin{proof}[Proof of \cref{thm:cases} for $(0,1)$]
+Suppose that $c$ has a first zero $s_*$. Then $c>0$ on $(0,s_*)$. By \eqref{duhamel}, $F_0(s_*,y)>0$ for $y>0$. The quotient
+\[
+ \frac{F_1}\Upsilon(s_*,y)=\kappa-\int_0^{s_*}c(r)\,q_r(s_*,y)\dd r
+\]
+does not increase in $y$, and at $y=\pi/2$ it is positive, because $F_1=F_0$ there. So $F_1(s_*,y)>0$ for $0<y\le\pi/2$. But \eqref{ode} says that
+\[
+ \pi c=\int_0^{\pi/2}(\omega_0F_0+\omega_1F_1)\dd y ,
+\]
+which is positive at $s_*$, a contradiction. So $c>0$ for all $s>0$. The same argument now gives $F>0$ in the whole strip. Its limit at infinity is nonnegative and not zero, so $f_1^\infty>0$. As $1\notin\R$, \eqref{order} gives the order one.
+\end{proof}
+
+\section{What a counterexample would satisfy}\label{moments}
+
+Suppose that $D>M$ for some pair $(m,n)$. For $r=M+1+2j$, $j\ge0$, the first factor in \eqref{first} vanishes, and the growing solution of \cref{onewave} is elementary. The series \eqref{P} ends at $k=j$, and
+\begin{equation}\label{gr}
+ g_r(w)=x^{-r/2}(1-x)^{m+1/2}(1+x)^{n+1/2}Q_j(x),\qquad Q_j(x)=\sum_{k=0}^j\frac{(-j)_k(-n-j)_k}{(1-r)_k\,k!}\,(4x)^k(1+x)^{2j-2k}.
+\end{equation}
+Put $W_r(s)=\frac1\pi\int_0^\pi|g_r(s+\ii t)|^2\dd t>0$. For $j=0$ this is
+\[
+ W_{M+1}(s)=\frac{2^{M+1}}\pi\int_0^\pi(\cosh s-\cos t)^{m+1/2}(\cosh s+\cos t)^{n+1/2}\dd t .
+\]
+
+\begin{proposition}{Identities for a counterexample}{moment}
+Let $h\ne0$ be an obstruction of order $D>M$. For $r=M+1,M+3,\dots$ the integral $\int_0^Sh(s)W_r(s)\dd s$ has an expansion in powers of $\ee^{S}$ and $\ee^{-S}$, and its constant term is zero. For $r<D$ this means
+\[
+ \int_0^\infty h(s)W_r(s)\dd s=0 .
+\]
+In particular a real $h$ of this kind changes its sign.
+\end{proposition}
+\begin{proof}
+The function $Z=g_r(w)g_r(\bar w)$ satisfies $HZ=0$. Let $F$ be a source of $h$. As $F$ vanishes for $t=0,\pi$,
+\[
+ \frac{\dd}{\dd s}\,2\int_0^\pi ZF_t\dd t=\int_0^\pi\big(-2Z_{st}F+2ZF_{st}\big)\dd t=\int_0^\pi Z\,HF\dd t=\sqrt\pi\,h\,W_r .
+\]
+The integral $2\int ZF_t=-2\int Z_tF$ tends to zero for $s\downarrow0$, since $Z_t$ is bounded at the corners, where $Z$ vanishes to the orders $2m+1$ and $2n+1$. So $\sqrt\pi\int_0^ShW_r\dd s=2\int_0^\pi ZF_t(S,t)\dd t$, and we have to find the constant term of the right side in powers of $z$.
+
+The coefficient of $z^{k-r}$ in $Z$ contains only $\cos qt$ with $q\le k$ and $q\equiv k$ modulo $2$. By the proof of \cref{thm:onewave} the coefficient of $z^{r-k}$ in $F$ gets a sine of such a frequency only from the limits $\sin qt$ with $q\le r$ and $q\equiv r$. All these $q$ that occur in $F$ lie in $\R$, by \eqref{order} and since $M+1\in\R$. So we can use
+\eqref{pure} for each of them. Up to factors and the exchange of $w$ and $\bar w$, the integrand consists of the terms
+\[
+ (g_rg_q')(w)\,(g_rp_q)(\bar w),\qquad (g_rg_q)(w)\,(g_rp_q')(\bar w).
+\]
+The whole expression is even in $t$, so we can average over the full circle. All factors are Laurent series in $x$ or $\bar x$, because $q\equiv r$. A term $x^\mu\bar x^{\mu'}=z^{\mu+\mu'}\ee^{\ii(\mu'-\mu)t}$ contributes to the constant term only for $\mu=\mu'=0$. So the constant term is a combination of products of separate constant terms, which we denote by $\CT$.
+
+For $q\ne r$ we have $\CT(g_rg_q)=\CT(g_rp_q)=0$, because $\frac{r^2-q^2}4g_rg_q$ is the derivative of $g_r'g_q-g_rg_q'$, and a derivative has no constant term. The same holds with $p_q$. For $q=r$, $\CT(g_rg_r')=0$. Finally $\CT(g_r^2)$ is the coefficient of $x^r$ in
+$(1-x)^{2m+1}(1+x)^{2n+1}Q_j(x)^2$. This polynomial has the degree $2r$. Under $x\mapsto1/x$ and multiplication by $x^{2r}$ it changes its sign, because $x^{2j}Q_j(1/x)=Q_j(x)$ and $2m+1$ is odd. So its middle coefficient is zero. For $r<D$ the integral converges.
+\end{proof}
+
+The first identity alone does not exclude a counterexample. There are functions with two powers of $z$ and the right parity that satisfy it. But they have no reason to belong to $\N$.
+
+\paragraph{Zeros.}
+A space of dimension $n$ is called \emph{disconjugate} on an interval if no nonzero real member has more than $n-1$ zeros there, counted with multiplicity \cite[Section 4]{Karp2023}. By \cref{thm:cases} the space $\N$ is disconjugate on $(0,\infty)$ for $(m,n)=(0,1)$, $(1,1)$ and
+$(2,2)$. If this were true in general, also at the end $R=0$ in a suitable sense, it would give $D=m+n$. But the numbers in the next section contradict it for $n=3$. The comparison of \cref{two} does not extend to $n\ge3$ either, because the left side of \eqref{nth} is then a differential
+expression of order $n-1\ge2$. The conjecture is only about zeros at one end, at $R=0$. It asks that no obstruction has a zero of order $n$ or more there.
+
+\section{The numbers}\label{numbers}
+
+No proof uses the numbers of this section. They come from the program \texttt{obstructions.py}, in floating point. It computes the obstructions in two ways. Method A maximises $\norm{\J^*HF}^2/\norm{HF}^2$ over about $400$ trial
+sources, as in \cite[Section 7]{Boundary}. For each of the nine pairs with $n\le3$ exactly $n$ of the stationary values are within $1.2\cdot10^{-5}$ of one, and the next one is at most $0.67$. Method B is for $m=n$. It solves the first derivative of \eqref{scalar} as a Volterra equation from $s=10^{-3}$ outwards, starting with
+$c=s^{2j}$. For $n=1,2,3$ the spaces found by the two methods differ by an angle of $1.4\cdot10^{-4}$, $3.5\cdot10^{-4}$ and $1.3\cdot10^{-3}$ on $0.05<s<4.5$. The obstructions of method A satisfy \eqref{scalar} up to a relative error of $2\cdot10^{-4}$, $10^{-4}$ and $3\cdot10^{-3}$.
+
+\paragraph{The physical boundary.}
+By the proof of \cref{thm:zero} the restriction of $\N$ to $(0,b)$ is close to $\cS$, with a distance of the order $b$. The next table has the sine of the largest angle between the two spaces.
+\[
+\begin{array}{r|ccccccccc}
+ (m,n)&(0,1)&(1,1)&(0,2)&(1,2)&(2,2)&(0,3)&(1,3)&(2,3)&(3,3)\\ \hline
+ b=0.4&0.081&0.198&0.131&0.170&0.290&0.147&0.165&0.244&0.326\\
+ b=0.2&0.045&0.112&0.072&0.095&0.157&0.081&0.094&0.136&0.182\\
+ b=0.1&0.024&0.060&0.038&0.051&0.082&0.046&0.045&0.069&0.088
+\end{array}
+\]
+
+\paragraph{The cost.}
+The next table has the least eigenvalue of $1-B_Y$, divided by the right side of \eqref{lambda} for $j=n$. Here $d_1,\dots,d_n$ are the conjectured orders. The numbers $\norm{h_n}$ come from the same obstructions.
+\[
+\begin{array}{r|cccccc}
+ (m,n)&(0,1)&(1,1)&(0,2)&(1,2)&(2,2)&(0,3)\\ \hline
+ D&1&2&2&3&4&3\\
+ \norm{h_n}&0.67558&0.54831&0.15877&0.21905&0.13383&0.03926\\
+ Y=0.77&0.852&1.007&0.915&1.008&1.080&0.974\\
+ Y=1.03&0.884&1.010&0.960&1.011&1.060&1.009\\
+ Y=1.41&0.925&1.009&0.998&1.014&&1.029\\
+ Y=2.08&0.970&1.011&1.016&&&\\
+ Y=4.16&1.002&&&&&
+\end{array}
+\]
+Entries are left out if the eigenvalue is below $3\cdot10^{-5}$, because then the error of the trial space matters. For $(0,1)$ the formula says $C((0,Y))\approx0.9554\,\ee^Y$.
+
+\paragraph{Three zeros.}
+To count zeros we take the determinants $\det\big(h_i(s_k)\big)$ over all increasing choices of $n$ points in $0.03<s<4.5$. For $n=2$ all of them have the same sign, in agreement with \cref{thm:cases} for $(2,2)$. For $n=3$ both signs occur, in both methods. This means that there are obstructions with three zeros. Here are some of them.
+\[
+\begin{array}{ll|ccc|cccc}
+ (m,n)&\text{method}&\multicolumn{3}{c|}{\text{zeros in }s}&\multicolumn{4}{c}{\text{relative size between them}}\\ \hline
+ (0,3)&A&0.240&0.540&2.851&0.211&0.205&0.989&0.201\\
+ (1,3)&A&0.218&0.474&2.899&0.173&0.175&0.990&0.179\\
+ (3,3)&A&0.117&0.264&1.462&0.201&0.197&0.989&0.225\\
+ (3,3)&B&0.121&0.269&1.548&0.192&0.187&0.992&0.184
+\end{array}
+\]
+The last columns have the largest value of $|h(s)|$ on each of the four intervals, divided by the largest possible value at the same $s$ for a unit vector of coefficients. They are more than a hundred times larger than the errors of the methods. For $(2,3)$ the program finds no clear example. These numbers
+are not certified, but they leave little hope for a bound by $n-1$ zeros in general.
+
+\section{How the results were found, and the use of AI}\label{history}
+The question comes from \cite[Section 8]{Boundary}, where a session of Anthropic's Claude had found the list \eqref{list} and the orders in numbers. A session of OpenAI's Codex then proved \cref{thm:onewave,thm:infinity}, \cref{thm:cost} and the
+identities of \cref{moments}. In a second step it found \cref{thm:zero}, the scalar equation and the three cases, with the certificate for $(2,2)$. It also asked whether an obstruction can have more than $n-1$ zeros. It wrote the results down in two notes, together with the programs \texttt{frequencies.py} and \texttt{comparison.py}.
+
+\paragraph{Use of AI.}
+The Claude session read both notes line by line and derived the steps again. It found no error. It joined the notes to this paper, added details to the proofs, and wrote \texttt{obstructions.py} and \cref{numbers}. In doing so it found the obstructions with three zeros. It searched the literature and added the outside references. \Cref{fig:lists} is also its work. The paper has not yet been read by an independent human expert,
+and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Almira2007}
+J.~M. Almira, M\"untz type theorems I, \emph{Surv. Approx. Theory} 3 (2007) 152--194; \href{https://arxiv.org/abs/0710.3570}{arXiv:0710.3570}.
+
+\bibitem{Copson1958}
+E.~T. Copson, On the Riemann--Green function, \emph{Arch. Rational Mech. Anal.} 1 (1958) 324--348;
+doi:\href{https://doi.org/10.1007/BF00298013}{10.1007/BF00298013}.
+
+\bibitem{Farouki2012}
+R.~T. Farouki, The Bernstein polynomial basis: a centennial retrospective, \emph{Comput. Aided Geom. Design} 29 (2012) 379--419;
+doi:\href{https://doi.org/10.1016/j.cagd.2012.03.001}{10.1016/j.cagd.2012.03.001}.
+
+\bibitem{Boundary}
+J.~Z. Fitch, Prescribing the mean up to the boundary, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Masses}
+J.~Z. Fitch, Waves at the ends, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{InfeldHull1951}
+L.~Infeld and T.~E. Hull, The factorization method, \emph{Rev. Modern Phys.} 23 (1951) 21--68;
+doi:\href{https://doi.org/10.1103/RevModPhys.23.21}{10.1103/RevModPhys.23.21}.
+
+\bibitem{Karp2023}
+S.~N. Karp, Wronskians, total positivity, and real Schubert calculus, \emph{Selecta Math. (N.S.)} 30 (2024) 1;
+doi:\href{https://doi.org/10.1007/s00029-023-00888-1}{10.1007/s00029-023-00888-1}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al. (eds.);\newline
+\url{https://dlmf.nist.gov}.
+
+\bibitem{PoschlTeller1933}
+G.~P\"oschl and E.~Teller, Bemerkungen zur Quantenmechanik des anharmonischen Oszillators, \emph{Z. Phys.} 83 (1933) 143--151;
+doi:\href{https://doi.org/10.1007/BF01331132}{10.1007/BF01331132}.
+
+\bibitem{Zeitsch2018}
+P.~J. Zeitsch, On the Riemann function, \emph{Mathematics} 6 (2018) 316;
+doi:\href{https://doi.org/10.3390/math6120316}{10.3390/math6120316}.
+
+\end{thebibliography}
+
+\end{document}

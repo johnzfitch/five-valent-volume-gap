@@ -1,0 +1,1 @@
+28 spin pairs, 364 waves, 168 invisible, 672 flux pairings passed.

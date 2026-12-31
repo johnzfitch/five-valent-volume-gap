@@ -56,7 +56,7 @@ $$
 
 The common spin enters only through Γ(J + 1 + ip), and this term is the same for every r and every pattern.
 
-This was a conjecture in the first version of the note. Theorem 1.1 of [*Two Reflections at Fixed Common Spin*](reflections.pdf) proves it for every fixed J, with an error of at most a negative power of 2B + 1 in q/(2(2B + 1)). **Where the gamma function comes from:** at the first end the volume operator is twice a Casimir operator of the Lorentz group, in a product of two representations. Its waves are known, and the end reflects them with a factor Γ(J + 1 − ip)/Γ(J + 1 + ip). The other end is the same problem in reverse, with two large labels, and gives the same factor again.
+This was a conjecture in the first version of the note. Theorem 1.1 of [*Two Reflections at Fixed Common Spin*](reflections.pdf) proves it for every fixed J, with an error of at most a negative power of 2B + 1 in q/(2(2B + 1)). [*Low Levels at Fixed Common Spin*](../low-levels/low_levels.pdf) proves it in another way, with the power ¼ and the eigenvectors. **Where the gamma function comes from:** at the first end the volume operator is twice a Casimir operator of the Lorentz group, in a product of two representations. Its waves are known, and the end reflects them with a factor Γ(J + 1 − ip)/Γ(J + 1 + ip). The other end is the same problem in reverse, with two large labels, and gives the same factor again.
 
 **Each end separately.** [*Which Wave at Zero?*](../waves/masses.pdf) describes the two ends of the strip, where J grows with the outer spins, by two phases θ_L and θ_R. Let R_L and R_R be the reflection factors of the two ends at fixed J. Then
 

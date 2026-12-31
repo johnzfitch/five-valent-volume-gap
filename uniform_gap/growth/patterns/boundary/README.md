@@ -19,11 +19,13 @@ It answers a question that [*Waves at the Ends*](../../../waves/waves.pdf) left 
 
 **An observation, not proved.** In all cases that were computed, D = m + n. More precisely, take the positive integers without n − m + 1, n − m + 3, n − m + 5, and so on. The n missing directions then vanish at infinity with the first n orders of this list (Section 8).
 
+**Proved since.** [*Which Frequencies Can the Mean See?*](../boundary-orders/orders.pdf) proves that these numbers are lower bounds, so D ≥ m + n, and that they are the orders for (m, n) = (0, 1), (1, 1) and (2, 2).
+
 **Close relatives.** For the Laplacian on a polygon, Birman and Skvortsov found that the number of missing directions is the number of non-convex corners. There each corner counts once. Here the second corner counts n times.
 
 **Open.**
 
-- A proof that D = m + n.
+- A proof that D = m + n for the other pairs (m, n).
 - An upper bound for the cost at the right end, and whether the means on the full right end are dense.
 
 ## The programs

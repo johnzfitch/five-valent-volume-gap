@@ -1,0 +1,1667 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Low Levels at Fixed Common Spin},pdfauthor={John Zachary Fitch},
+  pdfsubject={The low levels and eigenvectors of the equal-weight five-valent volume operator at fixed common spin and large outer spins, for every fixed index and on every bounded interval},
+  pdfkeywords={loop quantum gravity, volume operator, connection problem, Lorentz group, gamma function, matched asymptotics, spectral counting,
+  MSC 2020 81Q10, 22E43, 33C80, 39A12, 47B36}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\ol}{}\renewcommand{\ol}{\overline}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cG}{}\renewcommand{\cG}{\mathcal G}
+\providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cX}{}\renewcommand{\cX}{\mathcal X}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\Bs}{}\renewcommand{\Bs}{\mathsf B}
+\providecommand{\Gs}{}\renewcommand{\Gs}{\mathsf G}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{Low Levels at Fixed Common Spin}\\[4pt]
+\essubtitle{Both ends from one integral, and every level on a bounded interval}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Fix the common spin of the equal-weight volume operator of a five-valent vertex and the
+differences between the four outer spins, and let the outer spins grow. A rule made of gamma functions then gives
+the low levels. We prove it together with the eigenvectors and with an explicit power in the error. First we treat every
+fixed index. There each level is simple for large spins. Then we treat every
+bounded interval of the scaled operator, on which the number of levels grows like the logarithm of the outer
+spins. Two levels with different angular weights can come very close to each other there. The count stays exact, and a
+second conserved quantity tells the two waves apart. Near each of its two ends the finite matrix tends to an
+equation with an exact solution. Both solutions are read from one integral over the sphere, once in spherical harmonics and once in the
+angle between two directions. This explains why each end contributes the same gamma function of the common spin.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 22E43, 33C80, 39A12, 47B36.
+\end{quote}
+
+\section{The rule and the waves}\label{rulesec}
+
+Let $\mathbf J_1,\dots,\mathbf J_5$ be angular momenta of spins $j_1,\dots,j_5$ with $\sum_i\mathbf J_i=0$ on the invariant subspace. The
+equal-weight operator is
+\begin{equation}\label{T}
+ T=\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5).
+\end{equation}
+All spins are positive integers or half-integers with an integral sum. Fix the \emph{common spin} $J=j_1$ and all differences between the four
+outer spins, and let the second smallest outer spin $B$ grow. Put
+\[
+ M=2B+1,\qquad A=\half(j_2+j_3+j_4+j_5)+1=M+O(1),\qquad \Lambda=\log A .
+\]
+The outer spins enter only through three numbers,
+\begin{equation}\label{three}
+ m=|j_2-j_3|,\qquad n=|j_4-j_5|,\qquad k=j_2+j_3-j_4-j_5 .
+\end{equation}
+For $r=J,J-1,\dots>0$, the \emph{angular weights}, and real $p$ let
+\begin{equation}\label{gammas}
+\begin{gathered}
+ F_p(x)=\frac{\Gamma(x+\ii p)}{\Gamma(x-\ii p)},\qquad U_p=F_p(1+r)F_p(1-r),\\
+ D_p(s)=F_{p/2}\Big(\frac{1+s+r}2\Big)F_{p/2}\Big(\frac{1+s-r}2\Big),
+\end{gathered}
+\end{equation}
+with values at $p=0$ by continuity. So a pole of the gamma function contributes a sign. The two numbers
+\begin{equation}\label{refl}
+ R_0(p)=-\frac{U_p}{F_p(J+1)\,D_p(m-n)\,D_p(m+n)},\qquad R_1(p)=-\frac{F_p(J+1)\,D_p(k)}{U_p}
+\end{equation}
+have modulus one. They will be the reflection coefficients of the two ends. Write
+\begin{equation}\label{phasedef}
+ \frac{R_0(p)}{R_1(p)}=(-1)^{\delta_r}\,\ee^{2\ii P_r(p)},\qquad \delta_r\in\{0,1\},\quad P_r(0)=0,
+\end{equation}
+with a continuous function $P_r$. It is odd and analytic. For $j=1,2,\dots$ let $p_{r,j}>0$ be the solution of
+\begin{equation}\label{rule}
+ p\Lambda+P_r(p)=\pi\Big(j-\frac{\delta_r}2\Big),\qquad\text{and put}\qquad y_{r,j}=2r\,p_{r,j} .
+\end{equation}
+On a bounded interval of $p$ the left side has the derivative $\Lambda+O(1)$, so there is exactly one solution for large $A$. We call $(r,j)$ a \emph{record} and
+$y_{r,j}$ its prediction. In \cite{Phase,Two} the rule is written with the function
+\begin{equation}\label{calG}
+ \cG(z)=\frac{\Gamma(1+z)^2}{\prod_{d\in\{m-n,\,m+n,\,k\}}\Gamma((1+d+z)/2)} .
+\end{equation}
+There $\delta_r$ is the order of $\cG(z)/\cG(-z)$ at $z=r$ modulo two, $\phi_r(p)$ is the change of its argument from $r+\ii0^+$ to $r+\ii p$, and
+\begin{equation}\label{same}
+ P_r(p)=\phi_r(p)-2\arg\Gamma(J+1+\ii p).
+\end{equation}
+This is the same rule, since the quotient \eqref{phasedef} is $F_p(J+1)^{-2}$ times the quotient of the values of $\cG(z)/\cG(-z)$ at $r+\ii p$ and $r-\ii p$.
+
+\begin{theorem}{Every fixed index}{fixed}
+Order the predictions $y_{r,j}$ of all records by their size. For every fixed $i$ the $i$-th positive eigenvalue of $4T/A$, counted with multiplicity, is
+\[
+ y_i+O(A^{-1/4}),
+\]
+where $y_i$ is the $i$-th prediction. For large $A$ it is a simple eigenvalue. The constants depend on $J$, on the differences of the outer spins, and on $i$.
+\end{theorem}
+One may write $\log M$ in place of $\Lambda$. This changes the predictions by $O(1/A)$.
+
+On this scale the levels are of the order $1/\Lambda$. The second theorem concerns levels of order one. There are about $\Lambda$ of them below a given bound, and it can happen that two predictions
+with different weights nearly agree. Let $\cT=4T/A$, and let $\cQ$ be the normalised second conserved quantity of \cite{Conserved}, see \eqref{Qdef}. It commutes with $\cT$.
+
+\begin{theorem}{Every bounded interval}{window}
+Fix $E>0$. For large $A$ one can assign to each positive level $\sigma\le E$ of $\cT$, counted with multiplicity, a record of its own, such that every record with
+$y_{r,j}\le E-C_EA^{-1/4}$ occurs. If the record of $\sigma$ is $(r,j)$ and $p=p_{r,j}$, then
+\begin{equation}\label{est}
+ \sigma=2rp+O_E(A^{-1/4}),\qquad \cQ\Psi=\big(r^2-p^2+O_E(A^{-1/10})\big)\Psi
+\end{equation}
+for a unit vector $\Psi$ with $\cT\Psi=\sigma\Psi$. The joint eigenspaces of $\cT$ and $\cQ$ are lines. The vector $\Psi$ differs from the normalised matched wave of \cref{pack}, up to a phase, by
+$O_E(A^{-1/10})$ in norm.
+\end{theorem}
+
+The theorem does not assume that predictions with different $r$ stay apart. If they are closer than the error, $\cT$ alone cannot assign the levels to the records, but $\cQ$ can. For
+$0<e\le E$ it follows that
+\begin{equation}\label{weyl}
+ \#\{\text{levels of }\cT\text{ in }(0,e]\}=\frac{\Lambda e}{2\pi}\sum_{r>0}\frac1r+O_E(1).
+\end{equation}
+If $e$ is farther from every prediction than a large multiple of $A^{-1/4}$, the number is
+\begin{equation}\label{count}
+ \sum_{r>0}\Big\lfloor\frac1\pi\Big(\frac{\Lambda e}{2r}+P_r\Big(\frac e{2r}\Big)\Big)+\frac{\delta_r}2\Big\rfloor .
+\end{equation}
+The negative levels are the negatives of the positive ones. The number of zero levels is found in \cref{zeros}.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+% left: the logarithmic scale of N, with the three overlapping regions
+ \begin{scope}[shift={(0,.35)}]
+  \fill[esPlotBlue!14] (0,0) rectangle (3.75,3.0);
+  \fill[esPlotAmber!16] (2.95,0) rectangle (6.0,3.0);
+  \fill[esPlotForest!28] (2.95,0) rectangle (3.75,3.0);
+  \draw[esPlotGrid] (0,1.5)--(6.0,1.5);
+  \draw[esPlotBlue,line width=.9pt,domain=0.25:3.75,samples=120,smooth] plot (\x,{1.5+1.02*(1-exp(-2.2*\x))*sin(200*\x-40)});
+  \draw[esPlotAmber,line width=.9pt,domain=2.95:5.75,samples=120,smooth] plot (\x,{1.5+1.02*(1-exp(-2.6*(6-\x)))*sin(200*\x-40)});
+  \foreach \x in {0.15,.62,.95,1.2,1.42,1.6,1.76,1.9,2.03,2.15,2.26,2.36,2.45,2.54}{\fill[esPlotGrey] (\x,0) circle (.7pt);}
+  \draw[esPlotGrey,line width=1.3pt] (2.62,0)--(5.85,0);
+  \draw[esPlotInk,->] (0,-.28)--(6.25,-.28) node[right] {$\log N$};
+  \draw[esPlotInk] (3.35,-.2)--(3.35,-.36) node[below] {$\log\sqrt A$};
+  \draw[esPlotInk] (0.05,-.2)--(.05,-.36) node[below] {$0$};
+  \draw[esPlotInk] (5.85,-.2)--(5.85,-.36) node[below] {$\log A$};
+  \node[esPlotBlue] at (1.45,3.28) {lower solution $v_0$};
+  \node[esPlotAmber] at (4.9,3.28) {upper solution $v_1$};
+ \end{scope}
+% right: levels for J=3/2 against the logarithm of B
+ \begin{scope}[shift={(4.95,-.86)},x=.84cm,y=2.45cm]
+  \foreach \y in {0.5,1,1.5}{\draw[esPlotGrid] (3.8,\y)--(10.25,\y); \node[left,esPlotInk] at (3.8,\y) {$\y$};}
+  \draw[esPlotGrey,->] (3.8,.38)--(10.45,.38) node[right,esPlotInk] {$B$};
+  \draw[esPlotGrey] (3.8,.38)--(3.8,1.92);
+  \draw[esPlotGrey] (4,.38)--(4,.35) node[below,esPlotInk] {$16$};
+  \draw[esPlotGrey] (6,.38)--(6,.35) node[below,esPlotInk] {$64$};
+  \draw[esPlotGrey] (8,.38)--(8,.35) node[below,esPlotInk] {$256$};
+  \draw[esPlotGrey] (10,.38)--(10,.35) node[below,esPlotInk] {$1024$};
+  \begin{scope}\clip (3.8,.38) rectangle (10.2,1.9);
+  \draw[esPlotBlue,line width=.9pt] plot[smooth] coordinates {(3.900,1.4012) (4.100,1.3510) (4.300,1.3036) (4.500,1.2588) (4.700,1.2164) (4.900,1.1763) (5.100,1.1383) (5.300,1.1023) (5.500,1.0680) (5.700,1.0355) (5.900,1.0046) (6.100,0.9751) (6.300,0.9471) (6.500,0.9204) (6.700,0.8948) (6.900,0.8705) (7.100,0.8472) (7.300,0.8249) (7.500,0.8036) (7.700,0.7832) (7.900,0.7636) (8.100,0.7449) (8.300,0.7269) (8.500,0.7096) (8.700,0.6930) (8.900,0.6770) (9.100,0.6616) (9.300,0.6468) (9.500,0.6326) (9.700,0.6189) (9.900,0.6057) (10.100,0.5929)};
+  \draw[esPlotBlue,line width=.9pt] plot[smooth] coordinates {(4.100,2.1561) (4.300,2.0865) (4.500,2.0207) (4.700,1.9585) (4.900,1.8997) (5.100,1.8439) (5.300,1.7911) (5.500,1.7409) (5.700,1.6931) (5.900,1.6477) (6.100,1.6044) (6.300,1.5632) (6.500,1.5238) (6.700,1.4862) (6.900,1.4502) (7.100,1.4158) (7.300,1.3828) (7.500,1.3512) (7.700,1.3209) (7.900,1.2918) (8.100,1.2638) (8.300,1.2369) (8.500,1.2110) (8.700,1.1861) (8.900,1.1621) (9.100,1.1390) (9.300,1.1167) (9.500,1.0952) (9.700,1.0744) (9.900,1.0543) (10.100,1.0349)};
+  \draw[esPlotBlue,line width=.9pt] plot[smooth] coordinates {(6.100,2.1952) (6.300,2.1405) (6.500,2.0884) (6.700,2.0386) (6.900,1.9910) (7.100,1.9454) (7.300,1.9018) (7.500,1.8600) (7.700,1.8199) (7.900,1.7815) (8.100,1.7445) (8.300,1.7089) (8.500,1.6747) (8.700,1.6418) (8.900,1.6101) (9.100,1.5795) (9.300,1.5499) (9.500,1.5214) (9.700,1.4939) (9.900,1.4673) (10.100,1.4416)};
+  \draw[esPlotBlue,line width=.9pt] plot[smooth] coordinates {(8.300,2.1676) (8.500,2.1250) (8.700,2.0839) (8.900,2.0444) (9.100,2.0063) (9.300,1.9695) (9.500,1.9340) (9.700,1.8998) (9.900,1.8666) (10.100,1.8346)};
+  \draw[esPlotWine,dashed,line width=.9pt] plot[smooth] coordinates {(3.900,0.8927) (4.100,0.8703) (4.300,0.8490) (4.500,0.8287) (4.700,0.8092) (4.900,0.7906) (5.100,0.7728) (5.300,0.7557) (5.500,0.7394) (5.700,0.7237) (5.900,0.7086) (6.100,0.6942) (6.300,0.6803) (6.500,0.6670) (6.700,0.6541) (6.900,0.6418) (7.100,0.6299) (7.300,0.6184) (7.500,0.6073) (7.700,0.5967) (7.900,0.5864) (8.100,0.5764) (8.300,0.5668) (8.500,0.5574) (8.700,0.5484) (8.900,0.5397) (9.100,0.5313) (9.300,0.5231) (9.500,0.5151) (9.700,0.5074) (9.900,0.4999) (10.100,0.4927)};
+  \draw[esPlotWine,dashed,line width=.9pt] plot[smooth] coordinates {(5.900,2.1823) (6.100,2.1349) (6.300,2.0896) (6.500,2.0462) (6.700,2.0046) (6.900,1.9647) (7.100,1.9264) (7.300,1.8896) (7.500,1.8542) (7.700,1.8201) (7.900,1.7873) (8.100,1.7557) (8.300,1.7252) (8.500,1.6957) (8.700,1.6673) (8.900,1.6399) (9.100,1.6133) (9.300,1.5876) (9.500,1.5628) (9.700,1.5387) (9.900,1.5154) (10.100,1.4927)};
+  \end{scope}
+  \fill[esPlotInk] (4.0000,0.8742) circle (1.25pt);
+  \fill[esPlotInk] (4.0000,1.3412) circle (1.25pt);
+  \fill[esPlotInk] (4.5850,0.8148) circle (1.25pt);
+  \fill[esPlotInk] (4.5850,1.2150) circle (1.25pt);
+  \fill[esPlotInk] (5.0000,0.7771) circle (1.25pt);
+  \fill[esPlotInk] (5.0000,1.1365) circle (1.25pt);
+  \fill[esPlotInk] (5.0000,1.8609) circle (1.25pt);
+  \fill[esPlotInk] (5.5850,0.7293) circle (1.25pt);
+  \fill[esPlotInk] (5.5850,1.0390) circle (1.25pt);
+  \fill[esPlotInk] (5.5850,1.7125) circle (1.25pt);
+  \fill[esPlotInk] (6.0000,0.6987) circle (1.25pt);
+  \fill[esPlotInk] (6.0000,0.9777) circle (1.25pt);
+  \fill[esPlotInk] (6.0000,1.6196) circle (1.25pt);
+  \fill[esPlotInk] (6.5850,0.6596) circle (1.25pt);
+  \fill[esPlotInk] (6.5850,0.9008) circle (1.25pt);
+  \fill[esPlotInk] (6.5850,1.5031) circle (1.25pt);
+  \fill[esPlotInk] (7.0000,0.6343) circle (1.25pt);
+  \fill[esPlotInk] (7.0000,0.8520) circle (1.25pt);
+  \fill[esPlotInk] (7.0000,1.4292) circle (1.25pt);
+  \fill[esPlotInk] (7.5850,0.6017) circle (1.25pt);
+  \fill[esPlotInk] (7.5850,0.7901) circle (1.25pt);
+  \fill[esPlotInk] (7.5850,1.3355) circle (1.25pt);
+  \fill[esPlotInk] (7.5850,1.8366) circle (1.25pt);
+  \fill[esPlotInk] (7.5850,1.8411) circle (1.25pt);
+  \fill[esPlotInk] (8.0000,0.5805) circle (1.25pt);
+  \fill[esPlotInk] (8.0000,0.7504) circle (1.25pt);
+  \fill[esPlotInk] (8.0000,1.2755) circle (1.25pt);
+  \fill[esPlotInk] (8.0000,1.7615) circle (1.25pt);
+  \fill[esPlotInk] (8.0000,1.7691) circle (1.25pt);
+  \fill[esPlotInk] (8.5850,0.5530) circle (1.25pt);
+  \fill[esPlotInk] (8.5850,0.6998) circle (1.25pt);
+  \fill[esPlotInk] (8.5850,1.1988) circle (1.25pt);
+  \fill[esPlotInk] (8.5850,1.6596) circle (1.25pt);
+  \fill[esPlotInk] (8.5850,1.6821) circle (1.25pt);
+  \fill[esPlotInk] (9.0000,0.5350) circle (1.25pt);
+  \fill[esPlotInk] (9.0000,0.6672) circle (1.25pt);
+  \fill[esPlotInk] (9.0000,1.1493) circle (1.25pt);
+  \fill[esPlotInk] (9.0000,1.5939) circle (1.25pt);
+  \fill[esPlotInk] (9.0000,1.6254) circle (1.25pt);
+  \fill[esPlotInk] (9.5850,0.5115) circle (1.25pt);
+  \fill[esPlotInk] (9.5850,0.6254) circle (1.25pt);
+  \fill[esPlotInk] (9.5850,1.0854) circle (1.25pt);
+  \fill[esPlotInk] (9.5850,1.5091) circle (1.25pt);
+  \fill[esPlotInk] (9.5850,1.5517) circle (1.25pt);
+  \fill[esPlotInk] (10.0000,0.4961) circle (1.25pt);
+  \fill[esPlotInk] (10.0000,0.5982) circle (1.25pt);
+  \fill[esPlotInk] (10.0000,1.0438) circle (1.25pt);
+  \fill[esPlotInk] (10.0000,1.4539) circle (1.25pt);
+  \fill[esPlotInk] (10.0000,1.5034) circle (1.25pt);
+  \fill[esPlotInk] (10.0000,1.8502) circle (1.25pt);
+  \node[esPlotBlue] at (5.35,1.46) {$r=\tfrac12$};
+  \node[esPlotWine] at (4.55,.66) {$r=\tfrac32$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:levels}%
+\schemcap{FIG.\ \theesfig}{Left, the grid of the two pair spins on the logarithmic scale. Near each end the matrix has a limit with an exact solution, and the two solutions
+are joined where both hold. Right, the levels of $4T/A$ up to $1.9$ for $J=\frac32$ and the outer spins $B,B,B-\frac12,B+1$. The lines are the predictions \eqref{rule} for the weights $\frac12$ (solid) and $\frac32$ (dashed). The dots are eigenvalues of the
+finite matrices. Lines of different weights cross.}
+
+\paragraph{The two ends.}
+Couple the spins $2,3$ to $l$ and the spins $4,5$ to $c$. For large $l+c$ the difference $d=l-c$ is bounded by $J$, and the state is a wave in $N=(l+c+1)/2$ with values in a space of dimension $2J+1$. Its lower end is at small
+$N$. There $T$ becomes a Casimir operator of the Lorentz group in a product of two representations \cite[Section 2]{Two}. Its upper end is at the largest pair spins. There the matrix becomes a differential operator. The connection
+coefficients $R_0$ and $R_1$ of the two ends come from one integral,
+\[
+ \int[st]_{-1+\ii p,m+n+r}\,[tw]_{-1-\ii p,n-m-r}\,[ws]_{-1-\ii p,m-n-r}\,Y^J(w)\dd w ,
+\]
+an eigenfunction of that Casimir operator in two spinors $s,t$ (\cref{ends}). At the upper end it is a function of the angle between two directions, and at the lower end it is read through its coefficients in spherical harmonics.
+Up to two small powers of the distance, the integral concentrates at a point. The remaining moment of one spherical harmonic gives the factor
+$\Gamma(J+1+\ii p)/\Gamma(J+1-\ii p)$. So both ends contribute it once. The other three factors of the rule are $D_p(m-n)$, $D_p(m+n)$ and $D_p(k)$, one for each difference of two pair sums. Two of them
+are planar integrals, and the third is the price of the change to spherical coefficients.
+
+\paragraph{Relation to the other papers.}
+\Cref{thm:fixed} without the explicit power and without the simplicity of the levels is \cite[Theorem 1.1]{Two}. The proof here is independent of that one from \cref{matching} on. It keeps the waves, and it has
+the error in the form in which two later papers use it \cite{Measure,Conserved}. \Cref{later} states this form. When $J$ grows like the square root of the outer spins, the rule goes over to the one of
+\cite[Theorem 1.1]{Phase}.
+
+\Cref{thm:window} uses two results of \cite{Conserved}: the operators $T$ and $\cQ$ commute, and $\cQ$ acts on smooth samples in the middle of the grid like a differential operator. Their proofs do not use the low levels, so the
+argument is not circular.
+
+\paragraph{Similar results elsewhere.}
+Braun, Derkachov, Korchemsky and Manashov found a rule of the same form for three quarks, and read an energy from the conserved quantity \cite[eqs.~(4.81) and (4.85)]{BDKM1999}. They also match two solutions of a recurrence. In their
+problem one momentum belongs to each value of the charge. Here there are up to $J+\half$ of them, and this is why \cref{thm:window} needs an argument for several channels at once. The quotients of gamma functions in \eqref{I} are gamma
+functions of the complex field. They and their integrals arise in the representation theory of the Lorentz group \cite{Neretin2020}.
+
+\section{The finite matrix}\label{matrix}
+
+Put $a=j_2+j_3+1$ and $b=j_4+j_5+1$, so $A=(a+b)/2$ and $k=a-b$. The labels
+\begin{equation}\label{grid}
+ l=m,\dots,a-1,\qquad c=n,\dots,b-1,\qquad |l-c|\le J\le l+c
+\end{equation}
+run in unit steps. Write $d=l-c$ and $N=(l+c+1)/2$. In particular $N\le A-\half$. The basis vector $|l,c\rangle$ is coupled with real Clebsch--Gordan coefficients whose component with the
+highest first weight is positive, and multiplied by $(-1)^{l-m}$. In this basis \cite[Section 2]{Uniform}
+\begin{equation}\label{TK}
+ \cT=\frac{4T}A=-\ii\cK,
+\end{equation}
+where $\cK$ is a real skew matrix with links between neighbouring sites. Its entry in the column $(l,c)$ and the row $(l-1,c)$ is
+\begin{align}
+ &A^{-1}x_l\,S_{d-1,d}\,\sqrt{(l+c-J)(l+c+J+1)},\label{links}\\
+ &x_l=\sqrt{\frac{(a^2-l^2)(l^2-m^2)}{4l^2-1}},\qquad S_{d-1,d}=\sqrt{(J+d)(J-d+1)} .\notag
+\end{align}
+The entry in the column $(l,c)$ and the row $(l,c-1)$ has the same form with $(l,m,a)$ and $(c,n,b)$ exchanged, so $d$ becomes $-d$. We write $y_c$ for the factor that corresponds to $x_l$. Links to missing sites are left out. At
+the two ends of the range of $l$ and of $c$ the formulas give zero.
+
+Let $J_x,J_y,J_z$ be the spin $J$ matrices in the order $d=J,J-1,\dots,-J$ of weights. The numbers $S_{d-1,d}$ are the entries of $S=2J_x$. Let $o_{-J},\dots,o_J$ be the columns of $O=\exp(-\ii\pi J_y/2)$. Then
+\begin{equation}\label{angular}
+ S\,o_q=2q\,o_q,\qquad o_{-q}(d)=(-1)^{J+d}\,o_q(d),\qquad O^tJ_zO=-J_x .
+\end{equation}
+The sites with $J+d$ odd are called \emph{sources}, those with $J+d$ even \emph{outputs}. The matrix $\cK$ joins sources and outputs only. For a fixed colour the number $N$ runs in unit steps on every diagonal $d$, and the two colours are shifted by one half.
+The unit vectors
+\begin{equation}\label{st}
+ s_r=(o_r-o_{-r})/\sqrt2,\qquad t_r=(o_r+o_{-r})/\sqrt2\qquad(r=J,J-1,\dots>0)
+\end{equation}
+live on sources and outputs, respectively, and $Ss_r=2r\,t_r$. The $s_r$ are an orthonormal basis of the functions of $d$ on the sources. For integral $J$ there is one more direction on the outputs.
+The positive eigenvalues of $\cT$ are the positive singular values of the block of $\cK$ from sources to outputs. So the spectrum of $\cT$ is symmetric.
+
+\paragraph{The order of the pairs.}
+We allow every order of the two pairs, and every choice of the first pair. The numbers
+\[
+ 2m,\qquad m\pm n\pm r,\qquad k-J,\qquad l-m,\qquad c-n,\qquad l+c-J
+\]
+are always integers, and this is all that \cref{ends,matching,propagation} need. Indeed, if $J$ is integral, then $m$ and $n$ are both integral or both half-odd, and if $J$ is half-odd, exactly one of them is integral. If the pairs are exchanged, then $m-n$ and $k$ change
+their signs. By \eqref{flip} both $R_0$ and $R_1$ are then multiplied by $(-1)^{2r}$, and their quotient stays the same. For the count at a fixed index we choose a convenient pairing in \cref{zeros}. This is allowed because the spectrum of $T$ does not change
+under permutations of the outer spins \cite[Lemma 2.1]{Uniform}.
+
+\section{Both ends from one integral}\label{ends}
+
+Fix a weight $r>0$ of the spin $J$ and a real number $p$, and put $\sigma=2rp$. We look for solutions of $\cK v=\ii\sigma v$ near the two ends.
+
+\paragraph{The two limits.}
+At the lower end $N$ is much smaller than $A$. Let $\cK_0$ be the real skew matrix on the infinite grid
+$l=m,m+1,\dots$, $c=n,n+1,\dots$, $|l-c|\le J\le l+c$, whose entry in the column $(l,c)$ and the row $(l-1,c)$ is
+\begin{equation}\label{left}
+ x_l^0\sqrt{(J+d)(J-d+1)(l+c-J)(l+c+J+1)},\qquad x_l^0=\sqrt{\frac{l^2-m^2}{4l^2-1}}\quad(l>m),\qquad x_m^0=0,
+\end{equation}
+and similarly for $c$, with $(l,m)$ and $(c,n)$ exchanged. This is \eqref{links} without the two upper cutoffs. At the upper end $N/A$ stays positive. Use a variable $x>0$ and
+\begin{equation}\label{right}
+ z=\frac NA=\sech x,\qquad f=\tanh x,\qquad
+ \cK_1=-S\partial_x+\frac{k\,\sY}{\sinh x}-\frac{J_z\sY+\sY J_z}{\sinh(2x)},\qquad \sY=[S,J_z]=-2\ii J_y .
+\end{equation}
+\Cref{matching} compares $\cK$ with these two operators. For $s-J$ integral, \eqref{gammas} and the reflection formula give
+\begin{equation}\label{flip}
+ D_p(-s)=(-1)^{2r}D_p(s),
+\end{equation}
+since $F_{p/2}(x)/F_{p/2}(1-x)=(-1)^{2x+1}$ if $2x$ is an integer.
+
+\begin{theorem}{The waves at the two ends}{conn}
+There are solutions of $\cK_0v_0=\ii\sigma v_0$ and $\cK_1v_1=\ii\sigma v_1$ with
+\begin{align}
+ \sqrt N\,v_0(N)&=R_0(p)\,o_rN^{\ii p}+o_{-r}N^{-\ii p}+O(N^{-1}\log^2(2N)),\label{lead0}\\
+ v_1(x)&=R_1(p)\,o_rz^{\ii p}+o_{-r}z^{-\ii p}+O(z\log(2/z)),\label{lead1}
+\end{align}
+where $R_0,R_1$ are the numbers \eqref{refl}. The first expansion holds componentwise for large $N$. The second holds for small $z$, also after any fixed number of derivatives in $x$. At $x=0$
+\begin{equation}\label{reg}
+ v_{1,d}(x)=x^{1/2+|d-k|}\,a_d(x^2,p)
+\end{equation}
+with functions $a_d$ that are smooth up to the endpoint. All bounds are uniform for $p$ in compact real intervals, which may contain zero.
+\end{theorem}
+
+Each of the two coefficients contains $F_p(J+1)$ once. The proof takes up the rest of this section. In it the letters $a,b$ denote weights of the spins $l,c$, and $q$ denotes a weight of the spin $J$.
+
+\subsection{A common eigenfunction}
+
+Write $s=(s_0,s_1)^t$ for a spinor. On unit spinors set
+\[
+ g(s)=\begin{pmatrix}s_0&-\ol s_1\\s_1&\ol s_0\end{pmatrix}, \qquad Y^e_{ab}(s)=\operatorname{Sym}^{2e}(g(s))_{ab}\qquad(e=0,\half,1,\dots).
+\]
+Use normalised symmetric powers, with the positive weight at the
+top. The functions have phase weight $2b$ under $s\mapsto\ee^{\ii\theta}s$.
+Integration on unit spinors uses probability measure. For phase
+weight zero this is the usual uniform probability on the sphere
+of directions $X_j=s^*\sigma_j s$ with $\sigma_j$ the Pauli matrices.
+
+Let $L_j,K_j$ differentiate substitution of
+$\exp(-\ii t\sigma_j/2)s,\exp(t\sigma_j/2)s$ respectively, acting
+on all arguments simultaneously. Extend functions off the unit
+sphere by the specified real radial homogeneity (complex degrees
+allowed). Set
+\[ \cC=2\ii\sum_j L_jK_j .
+\]
+Each $L_j$ commutes with the corresponding $K_j$. On one spinor
+of radial degree $-2+2\ii p$ and phase weight $2r$ one has
+$\cC=2\ii rp$. Indeed with $E,\bar E$ the holomorphic and
+antiholomorphic Euler operators,
+\[ \cC=\half\{E(E+2)-\bar E(\bar E+2)\},
+ \qquad E=-1+\ii p+r,\quad \bar E=-1+\ii p-r .
+\]
+The first equality follows by contracting the two Pauli matrices,
+$\sum_j(\sigma_j)_{ab}(\sigma_j)_{cd}
+=2\delta_{ad}\delta_{bc}-\delta_{ab}\delta_{cd}$.
+
+For two spinors we allow $m$ and $n$ to have signs, because the second reading below uses the charges $0,k$ in place of $m,n$.
+Put $\mu=m-n$. Write $[st]=s_0t_1-s_1t_0$ and
+$[st]_{\alpha,h}=|[st]|^\alpha\exp(\ii h\arg[st])$.
+Define a column $G$, with entries indexed by the weights $q$, by
+\begin{equation}\label{field}
+ G_q(s,t)=\int
+ [st]_{-1+\ii p,m+n+r}
+ [tw]_{-1-\ii p,-\mu-r}
+ [ws]_{-1-\ii p,\mu-r}\,Y^J_{qr}(w)\dd w .
+\end{equation}
+All three phase exponents are integers. The radial degrees in
+$s,t$ are both $-2$ and their phase weights are $2m,2n$.
+
+\begin{lemma}[Invariance]\label{cov}
+The column is locally integrable, smooth off the coincident
+directions and satisfies $\cC G=2\ii rp\,G$ distributionally. Under
+simultaneous rotation it transforms by the spin $J$ matrix.
+\end{lemma}
+\begin{proof}
+Near a triple coincidence one needs local integrability of
+$1/(|u||v||u-v|)$ in two complex variables. On the unit sphere
+the three singular sets are disjoint and each is integrable.
+The radial integral is finite. Away from coincidence a partition
+of unity and a rotation of each moving singularity to a fixed pole
+give smoothness by differentiation under the integral.
+
+Extend $Y$ with radial degree $-2+2\ii p$. The integrand in $w$
+has degree $-4$ and zero phase weight. Its spherical integral
+is invariant under linear substitution of complex determinant one,
+by the real volume formula in polar coordinates. Thus acting on
+$s,t$ by such a matrix acts on $Y$ in the integral by the same
+substitution, since all brackets are invariant. This identity
+can be differentiated in distributions, with any number of smooth
+derivatives on the last factor. It gives both assertions.
+\end{proof}
+
+\subsection{Where the directions coincide}
+
+Take $s=(1,0)^t$, $t=(\cos\theta,-\sin\theta)^t$ and $z=\sin\theta$.
+Let $\mathbf e_q$ be the coordinate vector. We claim
+\begin{equation}\label{sing}
+ G=X_+\mathbf e_r z^{-1-\ii p}+X_-\mathbf e_{-r} z^{-1+\ii p}
+                         +O(\log(2/z)),
+\end{equation}
+also after any fixed number of $z\partial_z$ derivatives, with
+\begin{align} X_+&=(-1)^{m+n+r} I,\qquad
+ X_-=(-1)^{2m}\frac{\Gamma(r-\ii p)\Gamma(J+1+\ii p)}
+                      {\Gamma(1+r+\ii p)\Gamma(J+1-\ii p)},\label{ab}\\
+ I&=\frac{\Gamma(-r+\ii p)}
+ {\Gamma(1-r-\ii p)F_{p/2}((1-\mu-r)/2)F_{p/2}((1+\mu-r)/2)} .\label{I}
+\end{align}
+Here and below take the quotient before passing to $p=0$.
+
+\paragraph{Separation of the two terms.}
+Use the coordinate $w=(1,y)^t/\sqrt{1+|y|^2}$, with measure
+$\dd^2y/(\pi(1+|y|^2)^2)$. After removing
+$(-1)^{m+n+r}z^{-1+\ii p}$ the two singular factors in this chart
+are, up to the common multiplier $(\cos\theta)^{-1-\ii p}$,
+\[
+ b_{-\mu-r}(y+\tau)b_{\mu-r}(-y),\qquad
+ b_h(y)=|y|^{-1-\ii p}\ee^{\ii h\arg y},\qquad \tau=\tan\theta .
+\]
+The remaining smooth density relative to $\dd^2y/\pi$ has value
+$\mathbf e_r$ at zero. Subtract that constant times the displayed
+product on the entire plane, using circular truncations at infinity.
+The integral of the subtracted term is $\mathbf e_r\tau^{-2\ii p}I$,
+where
+\begin{equation}\label{beta}
+ I=\int_{\mathbb C} b_{-\mu-r}(\eta)b_{\mu-r}(1-\eta)
+                              \frac{\dd^2\eta}{\pi}.
+\end{equation}
+The shift of the truncation centre costs $O(1/R)$ at radius $R$.
+The leading angular term at infinity integrates to zero since
+$2r>0$.
+
+In the remainder one may set $\tau=0$ at cost
+$O(\tau\log(2/\tau))$. Indeed the density difference is $O(|y|)$
+near zero. Inside $3\tau$ scale $y=\tau v$ to get $O(\tau)$.
+Outside, the change in the product is $O(\tau |y|^{-3})$.
+This proves the bound also for logarithmic derivatives by using a
+smooth cutoff at that scale, differentiating at fixed $v$ inside
+and at fixed $y$ outside. The subtracted constant has zero circular
+mean at $\tau=0$. In the original integral there, the phase of the
+two factors is $(-1)^{\mu-r}\ee^{-2\ii r\arg y}$. The azimuthal
+factor of $Y^J_{qr}$ is $\ee^{\ii(r-q)\arg y}$, so only $q=-r$
+survives. With $u=|w_1|^2$ the resulting moment, including the
+external sign, is
+\[
+ (-1)^{2m}\int_0^1 u^{r-1-\ii p}
+               P_{J-r}^{(2r,0)}(1-2u)\dd u=X_- .
+\]
+The Jacobi expression follows by expanding the symmetric power.
+For clarity, our Rodrigues convention is
+\[ P_i^{(\alpha,\beta)}(1-2u)=
+ \frac{u^{-\alpha}(1-u)^{-\beta}}{i!}
+ \partial_u^i\big[u^{i+\alpha}(1-u)^{i+\beta}\big].
+\]
+Integrating by parts $J-r$ times gives \eqref{ab}. Replacing
+$\tau$ by $z$ in the leading term costs a relative $O(z^2)$.
+
+\paragraph{The planar integral.}
+For the Fourier kernel $\ee^{-\ii x\cdot\xi}$, the transform of
+$|x|^{\alpha-2}\ee^{\ii h\arg x}$ in the plane is
+\[
+ c(\alpha,h)|\xi|^{-\alpha}\ee^{\ii h\arg\xi},\qquad
+ c(\alpha,h)=\pi 2^\alpha(-\ii)^h
+             \frac{\Gamma((\alpha+h)/2)}{\Gamma((2-\alpha+h)/2)}
+\]
+for $0<\Rs\alpha<2$, with any simultaneous poles cancelled.
+To see this, first use $|h|$ in $c$.
+Write the function as $(x_1\pm\ii x_2)^{|h|}$ times the Mellin
+integral of $\ee^{-t|x|^2}$ with parameter $(2+|h|-\alpha)/2$.
+The Gaussian transform acquires the factor
+$(-\ii/(2t))^{|h|}(\xi_1\pm\ii\xi_2)^{|h|}$. Integrating in $t$
+gives the formula, with absolute convergence against Schwartz tests
+on both sides. Reflection replaces $|h|$ by $h$.
+
+First take $0<\Rs\alpha<1$ for both factors in \eqref{beta}.
+Their ordinary convolution converges away from zero and has degree
+$2\alpha-2$ and weight $-2r$. Its coefficient at $1$, divided by
+$\pi$, is
+\[
+ \frac{c(\alpha,-\mu-r)c(\alpha,\mu-r)}
+ {\pi c(2\alpha,-2r)} .
+\]
+For example, truncate the two Gaussian integrals before using
+the convolution theorem. The absolute bounds by the corresponding
+real radial powers on each side pass to the limit by dominated
+convergence against tests. The angular cancellation at infinity
+continues the integral at $1$ through $\Rs\alpha=1$ (the averaged
+tail gains one power). Putting $\alpha=1-\ii p$ proves \eqref{I}.
+
+In particular
+\begin{equation}\label{ratio} |X_+|=|X_-|=(r^2+p^2)^{-1/2},\qquad
+ \frac{X_+}{X_-}=(-1)^{1+2r}\frac{U_p}{F_p(J+1)D_p(\mu)} .
+\end{equation}
+Indeed $F_{p/2}((1-\mu-r)/2)=(-1)^{\mu+r}F_{p/2}((1+\mu+r)/2)$. The two powers in \eqref{sing} stand in different coordinates, also
+for $p=0$. So nothing has to be divided by a small frequency.
+
+\subsection{The upper end: reading the angle}
+
+Use the symmetric configuration
+\[
+ s=(\cos(\theta/2),\sin(\theta/2))^t,\qquad
+ t=(\cos(\theta/2),-\sin(\theta/2))^t,\qquad
+ z=\sech x=\sin\theta .
+\]
+Here $f=\cos\theta$. This is a rotation through $\theta$ from the previous
+configuration, preserving \eqref{sing} to its stated accuracy.
+On these configurations the simultaneous boosts on an equivariant column
+of the given homogeneities are
+\[
+ K_z=\partial_x-2f,\qquad K_x=-\ii f J_y,\qquad
+ K_y=\ii J_x/f-\ii\mu z/f .
+\]
+The $y$ boost is $-1/f$ times rotation about $x$
+plus phase velocities $-z/(2f),z/(2f)$. The $x$ boost rotates
+about $y$ with speed $f$ and has opposite radial velocities.
+The $z$ boost has $\dot\theta=-\sin\theta$ and both logarithmic
+radial velocities $f/2$. Since $K_j L_jG=-\ii J_j K_jG$,
+conjugating $\cC$ by multiplication by $z\sqrt f$ now gives
+\begin{equation}\label{rad}
+ 2J_z\partial_x+\frac{2\ii(J_xJ_y+J_yJ_x)}{\sinh(2x)}
+                         -\frac{2\ii\mu J_y}{\sinh x}.
+\end{equation}
+Indeed the scalar coefficient of $J_z$ before conjugation is
+$1/f-3f=2\partial_x\log(z\sqrt f)$.
+
+Take charges $0,k$, so $\mu=-k$. Then \eqref{rad} equals
+$-O^t\cK_1O$. Use \eqref{field} at $-p$, multiply by $z\sqrt f$
+and $O$, and divide by $X_-(-p)$. This gives \eqref{lead1} with
+the claimed $R_1$ by \eqref{ratio} and \eqref{flip}.
+
+It remains to prove \eqref{reg}. Write
+$\epsilon=\pi/2-\theta$ and let $s_+,s_-$ be the spinors at
+$\epsilon=0$. Then $s=\cos(\epsilon/2)s_++\sin(\epsilon/2)s_-$
+and $t=\cos(\epsilon/2)s_-+\sin(\epsilon/2)s_+$. Allow the two
+sine coefficients to be $w,\bar w$, with the cosine replaced
+by $\sqrt{1-|w|^2}$. Rotation about the first axis by $\alpha$
+takes $w$ to $\ee^{\ii\alpha}w$ and contributes spinor phases
+$-\alpha/2,\alpha/2$. Since $OJ_xO^t=-J_z$, the $d$ component
+after applying $O$ has angular weight $d+\mu=d-k$ in $w$.
+A smooth function with this weight on the real diameter is
+$w^{|d-k|}$ times a smooth function of $w^2$, by Taylor expansion
+and parity. Here $w=\sin(\epsilon/2)$ is odd with a simple zero
+in $x$. The multiplier $z\sqrt f$ supplies the remaining half power.
+
+\subsection{The lower end: reading the grid}
+
+Now take the numbers $m,n\ge0$ of the grid. Let $C^{Jq}_{l a,c b}$ denote real Clebsch--Gordan coefficients
+in the convention of positive highest first weight. Use the
+orthonormal columns
+\begin{equation}\label{basis} W_{l c,q}=(-1)^{l-m}\sqrt{(2l+1)(2c+1)} \sum_{a+b=q} C^{Jq}_{l a,c b}\,Y^l_{a m}(s)Y^c_{b n}(t)
+\end{equation}
+with inner product averaged over $q$ and integrated on both spheres.
+Orthogonality follows from rotation invariance and the normalised
+symmetric powers. We only need the finite product rule for two spins.
+
+\begin{lemma}[The Casimir operator on the grid]\label{casimir}
+On the columns \eqref{basis}, the matrix of $\cC$ is $\cK_0$.
+\end{lemma}
+\begin{proof}
+The single-spin terms vanish by the Euler identity. On one factor
+of degree $-2$ the boosts are skew for the spherical inner product
+by the same degree $-4$ change of variables as before. With
+$L^2=-\sum L_j^2$,
+\[
+                       K_j=\half[X_j,L^2].
+\]
+Indeed $L^2 X_j=2X_j$ and the first order part on the right is
+$\sum_i(L_i X_j)L_i$. Its spinor velocity on the unit sphere is
+$(\sigma_j-X_j)s/2$ by the Pauli product rule. The term $-X_j$
+accounts for the radial degree. Thus $K_j$ has only the two
+transitions $l\mapsto l\pm1$, by multiplication with spin one.
+
+In the normalised basis $\sqrt{2l+1}\,Y^l_{a m}$ the
+$l\to l-1$ entry of $K_z$ is
+$x_l^0\sqrt{l^2-a^2}$. In fact multiplication by
+$X_z=Y^1_{00}$ gives the product of two coupling coefficients
+$C^{l-1,a}_{l a,1\,0}=-\sqrt{(l^2-a^2)/(l(2l+1))}$
+and its version at $m$, times $\sqrt{(2l+1)/(2l-1)}$.
+The commutator supplies $l$.
+
+Here is the contraction with the second spin. Identify the labels
+$a,b$ with normalised monomials in $(u,v),(w,t)$, dividing by the
+square roots of the factorials of both exponents in each pair.
+On coefficient vectors $\ii L_j$ acts by transposed spin matrices.
+Reflecting the $y$ coordinate of both vectors in the scalar product
+therefore gives the usual spin matrices. In these coordinates the
+three lowering entries for $K_z,K_x+\ii K_y,K_x-\ii K_y$, divided
+by $x_l^0$, are $\partial_u\partial_v,\partial_v^2,-\partial_u^2$.
+The last two follow by commuting the first with $u\partial_v$
+and $v\partial_u$ using the vector transformation law.
+Hence $2\ii K^{(1)}\cdot L^{(2)}$ on this transition divided by
+$x_l^0$ is
+\[
+           (w\partial_u+t\partial_v)
+           (\partial_v\partial_w-\partial_u\partial_t).
+\]
+The highest weight polynomial is
+$u^a w^b(ut-vw)^h$ with $a=J+d$, $b=J-d$, $h=l+c-J$.
+Its squared norm by binomial expansion is
+\[
+                  a!b!h!\,(a+b+h+1)!/(a+b+1)! .
+\]
+The second parenthesis removes one bracket with multiplier
+$-h(a+b+h+1)$, and the first transfers one $u$ to $w$ with
+multiplier $a$. Normalisation gives minus the entry \eqref{left}.
+Interchange of the two spins changes the sign of this transition
+since the bracket count changes by one. The sign in \eqref{basis}
+reverses the horizontal entry only, giving precisely the stated
+matrix by skew symmetry.
+\end{proof}
+
+It follows by testing the distributional equation against these
+columns that the coefficients of $G$ solve the lattice equation.
+There is no boundary term from the coincident directions, because the equation holds in the sense of distributions. We compute their behaviour at infinity.
+
+\paragraph{The rotation matrix at large labels.}
+Rotate the first spinor north and use the section in \eqref{sing}.
+Write $d^c_{ab}(\alpha)$ for the real rotation matrix about $y$.
+By invariance the coefficient is
+\begin{equation}\label{proj}
+ \sqrt{\frac{2c+1}{2J+1}}\sum_q V_q
+   \int_0^1 2z\, d^c_{q-m,n}(-2\theta)\,G_q\dd z ,
+ \quad V_q=(-1)^{l-m}\sqrt{\frac{2l+1}{2J+1}}
+                          C^{Jq}_{l m,c(q-m)} .
+\end{equation}
+All $q$ are available for $c$ large. We have
+\[ V_q=(-1)^{q-d} C^{l m}_{c(m-q),Jq}=O_{dq}+O(c^{-1}).
+\]
+For the first equality, cycle the three columns of the invariant
+$3j$ symbol and reverse all weights, giving the sign
+$(-1)^{l+c+J}$ on reversal. For the second, the coupling
+vector on the right without the sign diagonalises the scalar
+product of spins $c,J$ divided by $c$ in weight $m$. This matrix
+is $J_x+O(1/c)$ by the ladder formula, with the indicated
+eigenvalue $d+O(1/c)$. The eigenvalues of $J_x$ are simple.
+The component at $q=-J$ is positive both for $O_{qd}$ and for
+the coupling vector (the extreme second weight has a single
+positive term by highest weight lowering). Thus the vector is
+$O_{qd}+O(1/c)$. Transposition of the rotation contributes
+$(-1)^{q-d}$.
+
+\paragraph{A Jacobi moment.}
+Put $a=q-m$, $h=a-n$, $\alpha=|h|$, $\beta=|a+n|$ and
+$i=c-(\alpha+\beta)/2$. For $\nu=\pm\ii p$ we have
+\begin{multline}\label{moment}
+ \int_0^1 2z\,d^c_{a n}(-2\theta)\,z^{-1+\nu}
+                         (1-z^2)^{\beta/2}\dd z\\
+ =c^{-1-\nu}\frac{\Gamma((1+h+\nu)/2)}{\Gamma((1+h-\nu)/2)}
+                       +O(c^{-2}).
+\end{multline}
+Indeed, with $u=z^2$, expansion of the spin matrix gives
+\[
+ d^c_{a n}(-2\theta)=(-1)^{\max(0,-h)} \sqrt{\frac{i!(i+\alpha+\beta)!}{(i+\alpha)!(i+\beta)!}}\,
+       u^{\alpha/2}(1-u)^{\beta/2}P_i^{(\alpha,\beta)}(1-2u).
+\]
+After the prefactor the integral is
+$(1+\alpha-\varsigma)_i\,\mathrm B(\varsigma,i+\beta+1)/i!$ by Rodrigues,
+where $\varsigma=(1+\alpha+\nu)/2$ and $(x)_i=\Gamma(x+i)/\Gamma(x)$.
+Taking gamma ratios gives the formula with $\alpha$ in place of
+$h$ and the displayed sign. Reflection absorbs the sign.
+
+We use \eqref{moment} on the two leading terms of \eqref{sing},
+inserting the indicated power of $1-z^2$. The rest contributes
+$O(c^{-2}\log^2(2c))$ to each integral in \eqref{proj}. To see this, note that the rotation entry is bounded
+by one. Cut off the remainder smoothly below $z=1/c$, losing
+$O(c^{-2}\log(2c))$. The rotation entry has eigenvalue $c(c+1)$
+of the operator
+\[
+ -\partial_u u(1-u)\partial_u+
+             \frac{\alpha^2}{4u}+\frac{\beta^2}{4(1-u)}
+\]
+as follows from the Jacobi formula. Moving this operator onto
+the cut remainder costs $O(\log^2(2c))$ in $L^1(du)$ by the
+two logarithmic derivative estimates in \eqref{sing} near zero.
+At one the remainder is $(1-u)^{\beta/2}$ times a smooth function.
+Indeed with the first spinor north, the second near the south
+pole has a small complex first coordinate of absolute value
+$\sqrt{1-u}$. Rotation around $z$ and the two phase weights
+give angular order $|q-m+n|$ in this coordinate, as in the
+proof of \eqref{reg}. This also kills the boundary term and
+the singular part of the differentiated expression.
+
+\paragraph{Collecting the phases.}
+After multiplication by $\sqrt N$ the common prefactor in the
+leading terms is $\sqrt{2/(2J+1)}$, since $c=N+O(1)$.
+The $+r$ power acquires $F_{p/2}((1+r-m-n)/2)^{-1}$ and the $-r$
+power acquires $F_{p/2}((1-r-m-n)/2)$. Their quotient is therefore
+$X_+/X_-$ divided by $D_p(-m-n)$. By \eqref{flip} and \eqref{ratio}
+it is $R_0$. Dividing by the nonzero second coefficient gives
+\eqref{lead0} and finishes the proof of \cref{thm:conn}. \hfill$\square$
+
+\section{Matching the two ends}\label{matching}
+
+Now we join the two solutions of \cref{thm:conn} on the finite grid. Write $\lesssim$ for a bound with a constant that depends only on $J$, on the differences of the outer spins, and on a bound for $p$.
+
+\begin{lemma}[Two approximate solutions]\label{sample}
+Put $h=Nf$ with $f=\sqrt{1-N^2/A^2}$. Let $g_0=v_0$ for $N\le3\sqrt A$, and $g_1=h^{-1/2}v_1$
+for $N\ge\sqrt A/2$, except that for $A-N\le A^{1/4}$
+we take the constant $g_1=A^{-1/2}\mathbf c$, where $\mathbf c=\lim_{x\to0}v_1/\sqrt f$.
+Then $|g_i|\lesssim N^{-1/2}$ and
+\[
+ \norm{(\cK-\ii\sigma)g_0}_{N\le 2\sqrt A}\lesssim A^{-1/2},
+ \qquad
+ \norm{(\cK-\ii\sigma)g_1}_{N\ge\sqrt A}\lesssim A^{-1/4}.
+\]
+\end{lemma}
+\begin{proof}
+At the first end the relative change of the links is
+$O(A^{-1}+N^2/A^2)$ and their size is $O(N)$. Square summation
+gives the first estimate.
+
+For a row $d$ and adjacent input $q=d+e$, $e=\pm1$, the two
+samples are at $N\pm1/2$. After removing $S_{dq}$ the two
+positive coefficients before skew subtraction have the expansion
+\begin{equation}\label{expand} C_\pm=h\left(1\pm\frac1{4N}
+             \pm\frac{e(k-zq)}{2Af^2}+O(R^{-2})\right),
+ \qquad R=\min(N,A-N).
+\end{equation}
+Indeed the chain sizes and arguments are $A\pm ek/2$ and
+$N\pm eq/2$ respectively, the lower factors of the chains are
+$1/2+O(N^{-2})$, and the radial radicals are
+$\sqrt{(2N\pm1/2)^2-(J+1/2)^2}$. This proves the expansion
+for large $R$.
+
+Put $g=h^{-1/2}v_1$. Its first two $N$ derivatives are
+$O(N^{-1/2}R^{-j})$, $j=1,2$, by the endpoint forms and
+$\partial_N x=-1/h$. Thus in the rows using ordinary samples
+the result per neighbour, before multiplication by $S_{dq}$, is
+\[ h\partial_N g_q+
+ h\left(\frac1{2N}+\frac{e(k-zq)}{Af^2}\right)g_q
+                  +O(h N^{-1/2}R^{-2}).
+\]
+Since $\partial_N\log h=1/N-z/(Af^2)$ the main terms are
+\[ h^{-1/2}\left[-\partial_x v_{1,q}
+           +\frac{ez}{f}\{k-z(d+e/2)\}v_{1,q}\right] .
+\]
+This is precisely the neighbour contribution for $\cK_1$.
+The error is $O(R^{-3/2})$ at both ends, with norm $O(A^{-1/4})$
+in the rows under consideration.
+
+Only the component $\mathbf c_k$ can be nonzero, by \eqref{reg}. Put $P=A^{1/4}$. In the top rows write
+$s=a-1-l$, $t=b-1-c$, so $s-t=k-d$ and $s+t=2(A-N)-1$.
+If a row sees the constant diagonal it has $|s-t|=1$. For
+$s=t+1$ the two inputs on that diagonal have deficits $(s-1,t)$
+and $(s,t+1)$. The two links after removal of the angular factor
+are $\sqrt{2As}$ and $\sqrt{2A(t+1)}$ up to relative errors
+$O(P/A)$, with opposite signs. Both inputs are present whenever
+the diagonal exists and the samples in the row are all constant.
+For $t=s+1$ interchange the axes. The norm of this error is
+$O(P^2/A)$ and that of the spectral term is $O(\sqrt{P/A})$.
+In the bounded number of rows crossing the change of prescription
+compare with ordinary sampling. The change is $O(\sqrt P/A)$ per
+sample by regularity at zero and the links are $O(\sqrt{AP})$.
+This costs $O(P/\sqrt A)$, completing the proof.
+\end{proof}
+
+\paragraph{The matching condition.}
+To match the $o_{-r}$ terms multiply $g_1$ by $A^{-\ii p}$.
+The other terms then match exactly when
+\[
+                     A^{2\ii p} R_0/R_1=1 .
+\]
+By \eqref{phasedef} this is $p\Lambda+P_r(p)+\pi\delta_r/2\in\pi\mathbb Z$, and for $p>0$ it is the rule \eqref{rule}.
+
+Join $g_0$ to $A^{-\ii p}g_1$ by a smooth cutoff on
+$\sqrt A\le N\le 2\sqrt A$. The Euclidean norm of the difference
+on this band enlarged by one step is $O(A^{-1/2}\Lambda^2)$
+by \eqref{lead0} and \eqref{lead1}. Links times changes of cutoff are
+bounded. Thus the joined vector has residual $O(A^{-1/4})$ by
+\cref{sample}. Its norm is at least a constant times
+$\sqrt\Lambda$. Indeed on $A^{1/4}<N<A^{1/3}$ the two leading
+terms after multiplication by $\sqrt N$ have squared norm two,
+using all angular coordinates. One can take $N$ on one colour
+and the next half step on the other, with $O(1/N)$ change in
+the leading expression. By the spectral theorem $\cT$ has an
+eigenvalue within $O(A^{-1/4}/\sqrt\Lambda)$ of each
+prediction.
+
+\begin{lemma}[Separation]\label{split}
+For distinct records in a fixed finite list the predictions differ by at least a constant times $\Lambda^{-4}$.
+\end{lemma}
+\begin{proof}
+Put $y=2rp$ and $\beta=2\pi r(j-\delta_r/2)$. Then
+\begin{equation}\label{coeff}
+ \frac{\beta}{y}=\Lambda+P'_r(0)
+             +\frac{P'''_r(0)}{24r^2}\,y^2+O(y^4).
+\end{equation}
+We recall the arithmetic in \cite[Section 2]{Hearing}. Write $D_1,D_2,D_3$
+for the numbers $|m-n|,m+n,|k|$ and set
+$\cX=\{(1+|D_i\pm r|)/2\}_{i,\pm}$ as a multiset of six
+entries, retaining repetitions. Reflection of
+the digamma function on integral and half-integral lines gives
+\begin{equation}\label{deriv}
+ \phi'_r(p)=2\Rs\{\psi(r+\ii p)+\psi(r+1+\ii p)\}
+             -\half\sum_{x\in\cX}\Rs\psi(x+\ii p/2).
+\end{equation}
+The identity $\Rs\psi(x+\ii v)=\Rs\psi(1-x+\ii v)$ for $2x$ integral
+and $v\ne0$ also explains the absolute values. Here $\psi=\Gamma'/\Gamma$. Using
+$\psi''(1)=-2\zeta(3)$, $\psi''(1/2)=-14\zeta(3)$ and the
+recurrence, we obtain
+\[
+ P'''_r(0)\in\mathbb Q+\eta\zeta(3),\qquad
+ \eta=\begin{cases}
+ 5/2-3h,&J\text{ integral},\quad h=\#\{i:D_i\equiv r\bmod2\},\\
+ 22,&J\text{ half-odd}.
+ \end{cases}
+\]
+The term from $\Gamma(J+1+\ii p)$ contributes $2\psi''(J+1)$, that is $-4$ or
+$-28$ to the coefficient of $\zeta(3)$. By the irrationality of
+$\zeta(3)$ \cite{Beukers1979}, equality of the cubic contributions
+in \eqref{coeff} implies equality of $\eta/r^2$. The possible
+values of $2\eta$ are $5,-1,-7,-13,44$, in different rational
+square classes. Thus $r$ is determined. Then $\beta$ fixes $j$.
+Expanding \eqref{coeff} now gives the asserted separation.
+\end{proof}
+
+So there are at least as many levels as predictions. We have to show that there are no others. In particular there could be small nonzero levels that tend to zero faster than
+$1/\Lambda$.
+
+\section{Compactness on the logarithmic scale}\label{compactness}
+
+Let $\xi$ be a vector on the sources, extended by zero to the outputs, and suppose
+\begin{equation}\label{bound}
+             \norm{\xi}\le C,\qquad \norm{\cK\xi}\le C/\Lambda .
+\end{equation}
+Set $U_N=\sqrt{\Lambda N}\,\xi_N$ on source rows of fixed $N$,
+$t_N=\log N/\Lambda$.
+
+\begin{lemma}[Limits]\label{compact}
+After passage to a subsequence the linear interpolants of $U_N$
+in $t_N$ converge locally uniformly on $0<t<1$ to
+$u=\sum u_r s_r$ in $H^1(0,1)$. Furthermore
+\begin{equation}\label{form}
+ \norm{\xi}^2\longrightarrow\int_0^1|u|^2\dd t,\qquad
+ \liminf\Lambda^2\norm{\cK\xi}^2
+       \ge\sum_r(2r)^2\int_0^1|u'_r|^2\dd t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix small $\epsilon>0$. From a sufficiently large fixed row
+$N_0$ through $(1-\epsilon)A$ all diagonals are present.
+On output rows there, write $U_\pm=U_{N\pm1/2}$. By
+\eqref{expand}, including the factors $(N\pm1/2)^{-1/2}$,
+\begin{equation}\label{middle}
+ \sqrt\Lambda(\cK\xi)_N=\sqrt N\, f S(U_+-U_-)
+ +O_\epsilon\big(\sqrt N(N^{-2}+A^{-1})(|U_+|+|U_-|)\big).
+\end{equation}
+The $1/(4N)$ contributions cancel. Since $S$ is bounded below
+on sources, we have
+\[
+ |U_+-U_-|\le C_\epsilon\left(
+       \sqrt{\Lambda/N}\,|(\cK\xi)_N|
+        +(N^{-2}+A^{-1})(|U_+|+|U_-|)\right).
+\]
+The sum of the first terms is bounded by Cauchy--Schwarz.
+The coefficients of the last terms have bounded sum and can
+be taken below $1/4$ by increasing $N_0$ and $A$. At one row
+between $A^{1/4}$ and $A^{1/2}$, $|U_N|$ is bounded by
+\eqref{bound} and the harmonic sum. Iterating in both directions
+bounds $\sup |U_N|$ throughout this range up to $(1-\epsilon)A$,
+since $\prod(1+c_i)/(1-c_i)\le\exp(3\sum c_i)$ for
+$0\le c_i\le1/4$.
+
+The bounded set of smaller rows has squared mass $O(1/\Lambda)$.
+Indeed the restriction of $\cK_0$ to inputs supported there is
+injective. In a nonzero finite support take a largest $c$.
+The output at $(l,c+1)$ sees only the site $(l,c)$,
+with nonzero link since $d\ge-J+1$. The same lower bound up to
+a factor two holds for $\cK$ by finite dimensional convergence.
+Subtracting the contributions of the first bounded rows outside
+the set costs $O(1/\sqrt\Lambda)$.
+
+\Cref{cap} gives the
+squared mass $O(1/\Lambda)$ beyond $(1-\epsilon)A$ for a fixed
+sufficiently small $\epsilon$. Thus the mass outside
+$\delta<t_N<1-\delta$ is $O(\delta+1/\Lambda)$ for $0<\delta<1/2$.
+
+On any compact subinterval of $(0,1)$ the error in \eqref{middle}
+has norm $o(\Lambda^{-1/2})$, by summing $N^{-3}+N/A^2$.
+Here $f=1+o(1)$ and the mesh is $(1+o(1))/(\Lambda N)$.
+Consequently the integral of $|S U'|^2$ for the linear interpolant
+on whole mesh intervals is bounded by $\Lambda^2\norm{\cK\xi}^2+o(1)$.
+Compactness in one dimension and weak lower semicontinuity,
+then exhaustion, give the asserted convergence and derivative
+bound. The mass follows by the same mesh formula and the tail
+bound. This also preserves inner products for simultaneous
+subsequences of finitely many vectors.
+\end{proof}
+
+\begin{lemma}[The upper cap]\label{cap}
+For some fixed small $\epsilon>0$, the last rows
+$N\ge (1-\epsilon)A$ in \cref{compact} have squared mass
+$O(1/\Lambda)$.
+\end{lemma}
+\begin{proof}
+With deficits $s=a-1-l$, $t=b-1-c$, cut off by
+$\chi(s)$ equal to one through $2\epsilon A$, zero from
+$3\epsilon A$, with increments $O(1/(\epsilon A))$.
+The transition and its neighbouring rows have squared mass
+$O_\epsilon(1/\Lambda)$ by the first part of the preceding proof
+(use a smaller fixed interior margin if needed). There $\cK$
+has links $O(A\sqrt\epsilon)$. Hence
+$\norm{\cK(\chi\xi)}=O_\epsilon(1/\sqrt\Lambda)$.
+
+We remove the angular and radial factors from the links \eqref{links}. There is a positive diagonal matrix $W$ on the grid with
+\[
+ W^2=4\prod_x\frac{\Gamma(x+1)}{\Gamma(x+\half)},\qquad x=\frac{l+c-J}2,\ \frac{l+c+J+1}2,\ \frac{J+d}2,\ \frac{J-d}2 ,
+\]
+such that $W_iW_j$ for two neighbouring sites $i,j$ is the factor of $x_l$ or $y_c$ in \eqref{links}. This follows from $\frac{\Gamma(x+1)}{\Gamma(x+1/2)}\cdot\frac{\Gamma(x+1/2)}{\Gamma(x)}=x$. Put $F=W\chi\xi/\sqrt A$. On the cap $W\asymp\sqrt A$ on
+both colours, uniformly for small $\epsilon$.
+Thus $\norm{\cK(\chi\xi)}\asymp\norm{ZF}$, where $Z$ has just
+the links $x_l,y_c$, with the signs of $\cK$. On a source diagonal $d$, $t=s+d-k$ and
+$s\ge s_0=\max(0,k-d)$. Set $X_s=x_{a-s}$, $Y_t=y_{b-t}$,
+$X_0=Y_0=0$, and on that diagonal use
+\[
+ R_s=Y_t F_s-X_s F_{s-1},\qquad
+ P_s=X_s F_s-Y_t F_{s-1}.
+\]
+Up to signs these are the contributions to $ZF$ at $(s,t-1)$
+and $(s-1,t)$, in deficit coordinates. At a negative deficit
+the expression vanishes. Keep $P_s$ as an auxiliary expression
+if the output $d+1$ is absent. Include one row past the support.
+
+The mixed products cancel exactly. With $\Delta_s=Y_t^2-X_s^2$,
+\[
+ \norm R^2-\norm P^2
+   =\sum_{s\ge s_0}(\Delta_s-\Delta_{s+1})|F_s|^2=O(\norm F^2).
+\]
+Indeed $X_s^2=(2as-s^2)/4+O(1)$, and likewise for $Y_t^2$,
+so their first differences differ by $O(1)$. The output $-J$
+sees only $R$ from the first source. The identity bounds $P$
+therefore as well. Each subsequent $R$ is bounded in norm by
+the corresponding output and the preceding $P$. Induction
+over the fixed number of diagonals gives
+\[
+         \sum_d(\norm{R_d}^2+\norm{P_d}^2)
+                     \lesssim \norm{ZF}^2+\norm F^2 .
+\]
+But $R_s+P_s=(X_s+Y_t)(F_s-F_{s-1})$ and
+$(X_s+Y_t)^2\gtrsim As$ for $s>s_0$. Telescoping down from
+zero above the support and applying Cauchy--Schwarz gives
+\[
+ \sum_{s\ge s_0}|F_s|^2\le(3\epsilon A+2)
+                      \sum_{j>s_0}j|F_j-F_{j-1}|^2 .
+\]
+Indeed summing $\sum_{j>s}1/j$ through the last difference
+costs at most the number of rows. Hence
+$\norm F^2\lesssim\epsilon(\norm{ZF}^2+\norm F^2)$ with an
+absolute choice of implied constant for the fixed data.
+Choose $\epsilon$ small, absorb, and use the cutoff estimate.
+\end{proof}
+
+\section{Boundary values, zero levels, and the count}\label{traces}
+
+In this section let $m$ and $n-J$ be integral, and $m\le n$ if $J$ is integral. Let $\cA$ and $\cB$ be the sets of weights $0<r\le J$ for
+which $R_0(0)=-1$ and $R_1(0)=-1$, respectively. Thus $\delta_r$
+is one if and only if $r$ belongs to exactly one of them. Explicitly, with
+nonnegative integer indices,
+\begin{align}
+ \cA&=\{|n-m+1+2i|:0\le i<m\},\notag\\
+ \cB&=\{|k|+1+2i:i\ge0\}
+                       &&(J\text{ integral}),\label{sets}\\
+ \cB&=\{l+\half:l\in E_u\},\quad u=k-\half
+                       &&(J\text{ half-odd}),\notag\\
+ E_u&=\{0\le l<u\}\cup\{l\ge |u|:l-u\text{ even}\}.\notag
+\end{align}
+All lists here and below are truncated at $J$. To verify this,
+put $D_0(s)=\lim_{p\to0}D_p(s)$. Each nonpositive
+integer argument contributes $-1$. By gamma reflection
+$D_0(-s)=(-1)^{2r}D_0(s)$. Thus $R_0(0)=D_0(n-m)D_0(n+m)$
+and $R_1(0)=(-1)^{2r}D_0(k)$. Increasing $s$ by two flips
+$D_0(s)$ precisely at $|s+1|=r$. This proves the first list
+(the folded entries are distinct), and counting the nonpositive
+arguments gives the other two. These are the lists of \cite[Section 2]{Phase}, restricted to the weights that occur here.
+
+\begin{lemma}[Boundary values]\label{bc}
+For the limit in \cref{compact},
+\[
+       u_r(0)=0\quad(r\notin\cA),\qquad
+       u_r(1)=0\quad(r\notin\cB).
+\]
+\end{lemma}
+\begin{proof}
+Suppose $r\notin\cA$. Take $g_0$ at $p=0$ and keep its
+output part only, divided by $\sqrt2$. Denote this vector by $w$.
+Its leading coefficient in $\sqrt N w$ is exactly $t_r$.
+Let $\chi$ be one up to $\delta$ in the variable $\log N/\Lambda$,
+zero beyond $2\delta$, monotone and smooth, with $0<\delta<1/5$.
+Write the same letter for the corresponding diagonal cutoff.
+By \eqref{bound},
+\[
+ \sqrt\Lambda\,|\langle \cK\xi,\chi w\rangle|
+       \lesssim \sqrt{\delta+1/\Lambda} .
+\]
+In moving $\cK$ across, the term $\sqrt\Lambda\,\chi\cK w$ tends
+to zero by \cref{sample} and the two colours. On the support
+of the commutator we have, uniformly for fixed $\delta$,
+\begin{equation}\label{flux}
+ [\cK,\chi]w=\frac{1}{\Lambda\sqrt N}
+          \left(\chi'(\log N/\Lambda) S t_r+o(1)\right).
+\end{equation}
+Indeed the two links per angular neighbour are asymptotic to
+$N S_{dq}$ in modulus, and the two cutoff changes have opposite
+signs and leading size $\chi'/(2N\Lambda)$. This argument never
+differentiates the remainder of a wave. Pairing with
+$\sqrt\Lambda\,\xi$ and taking a Riemann sum now bounds
+$|2r\int\chi' u_r|$ by $C\sqrt\delta$. Letting $\delta$ decrease
+to zero proves the first condition by continuity.
+
+For $r\notin\cB$ take the output part of $g_1$ at zero
+divided by $\sqrt2$ and the reflected cutoff. On the transition
+band $f\to1$ and $z\to0$, so the leading coefficient and
+\eqref{flux} are unchanged. The mass estimate follows from
+$|g_1|\lesssim N^{-1/2}$, including at the top. This proves
+the second condition.
+\end{proof}
+
+The test vector lives on the outputs, and the extra direction there for integral $J$ does no harm. We did not have to know that the solutions of the two end problems are complete.
+
+\paragraph{The choice of a pairing.}
+A permutation of the
+outer spins preserves the positive levels \cite[Lemma 2.1]{Uniform}.
+The phase derivative \eqref{deriv} is symmetric in the absolute
+differences. The number $\delta_r$ is also independent of the allowed pairing.
+For integral $J$ it is the parity of the number of indices $i$ for which $r$
+is one of $D_i+1,D_i+3,\dots$, by \eqref{sets}. For half-odd $J$
+three of the outer spins agree modulo one. Let $p_1\le p_2\le p_3$ be these three and $p_0$ the other one, and put
+\[
+ u_i=p_1+p_2+p_3-2p_i-p_0-\half .
+\]
+These integers have the same parity and $u_1\ge u_2\ge u_3$.
+If $p_i,p_0$ form the second pair the right set uses $E_{u_i}$.
+The first set, in indices $l=r-1/2$, is the symmetric difference
+of the other two $E$'s. Indeed $E_{u+2}$ gains just
+$|u+3/2|-1/2$ over $E_u$, and for the other indices $j,h$,
+$|u_j-u_h|=2m$, $|u_j+u_h+1|=2n$. This proves the assertion
+and the nesting needed below.
+
+\begin{lemma}[Zero levels]\label{zeros}
+For a choice of pairing and all sufficiently large $A$ the
+source nullity is $|\cA\cap\cB|$.
+\end{lemma}
+\begin{proof}
+Suppose first that $J$ is integral, and that two outer spins are integral and two are half-odd. Pair the spins of the same kind, and take the pair with the smaller difference first. Then $k$ has opposite parity to
+$n-m$, so the sets are disjoint. The full two chains have
+disjoint spectra and the source loses no output at the triangle,
+giving injectivity as in \cite[Section 3]{Uniform}.
+
+If $J$ is integral and all four outer spins are of the same kind, take the middle two as the first pair.
+Then $|k|\le n-m$ and $k\equiv n-m\bmod2$, so
+$\cA\subseteq\cB$. For half-odd $J$ take
+$p_2,p_3$ first. The symmetric difference of $E_{u_2},E_{u_3}$
+lies in $E_{u_1}$, so again $\cA\subseteq\cB$.
+
+In both latter cases use the free first row lemma of
+\cite[Section 3]{Uniform}. It identifies the nullity with the number
+of source sites on $l=m$, since multiplication by the
+positive factors and the phases is invertible. We spell out
+the applicability at ties. In the notation of that lemma the
+first pair is $(p,p+m)$ and the second $(p_1,p_0)$ with
+$p_1\le p$, and $p_0\ge p+m$ in the integral case. The row
+recursion and predecessor argument are unchanged. Node inclusion
+when $p_0\ge p_1$ still holds and the weight ratios for the
+integral wall can have empty products. When $p_0<p_1$ in the
+half-odd case the last output still has $c\ge a-J$, so with
+first-row label $c_0\ge J-m+1$ the degree estimate still uses
+$c+c_0\ge2p+2$. For $m=0$ the first row is empty and the
+predecessor argument alone gives injectivity.
+
+At fixed $J$ we must actually truncate that row. Write
+$c=J+m-1-2i$. The constraints are
+\begin{equation}\label{row}
+ 0\le i<m,\qquad 2i\le 2J-1,\qquad n-m+1+2i\le J .
+\end{equation}
+The upper chain cutoff is immaterial eventually. For integral
+$J$, $n\ge m$ and these conditions give exactly $|\cA|$.
+For half-odd $J$ put $v=n-m+1$. If $v\ge-J$, then the last
+bound implies $2i\le 2J-1$ by parity. If $v<-J$, the row
+has $J+1/2$ entries. The folded list has that many as well,
+since the interval $[-J-v,J-v]$ is inside $[0,2m-2]$ and
+contains $J+1/2$ even integers. This proves the count.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:fixed}]
+On the interval $[0,1]$ use the form on the right side of
+\eqref{form}, with precisely the value restrictions of
+\cref{bc}. Its zero multiplicity is
+$|\cA\cap\cB|$. The positive square roots of
+its eigenvalues are the numbers $\beta=2\pi r(j-\delta_r/2)$, since a free value gives a Neumann condition.
+
+For any fixed $b_*>0$ outside this positive list, the number
+of singular values on sources with $\Lambda$ times the value
+below $b_*$, including zeros, is eventually at most the
+corresponding interval count. Otherwise take one more
+orthonormal vector than that count from the low singular space,
+along a subsequence. \Cref{compact,bc} give
+orthonormal limits, and \eqref{form} applied to every linear
+combination bounds the form by $b_*^2$ times the squared norm
+on their span. This contradicts the min--max principle.
+
+The exact zeros in \cref{zeros} take up the full zero
+allowance. The disjoint spectral intervals from
+\cref{matching} already supply the remaining number of
+positive levels, since $\Lambda y\to\beta$. So there are no other levels, and each of them is simple.
+\end{proof}
+
+\section{The matched waves on a bounded interval}\label{propagation}
+
+From here on $p$ and $y_{r,j}$ are bounded, but no longer small. The number of predictions grows like $\Lambda$. For a fixed weight they form a sequence with nearly constant distances, but predictions of different weights can be
+arbitrarily close to each other.
+
+\begin{lemma}[The matched waves]\label{pack}
+For every prediction $y_{r,j}$ in a fixed bounded interval there is
+a vector $w=w_{r,j}$ with
+\begin{align}
+ \norm w^2&=2\Lambda+O(1),\qquad
+       \norm{(\cT-y_{r,j})w}\lesssim A^{-1/4},\label{approx}\\
+ \sqrt N\,w(N)&=
+          R_0(p)o_r N^{\ii p}+o_{-r}N^{-\ii p}
+          +O\left(\frac{\log^2(2N)}N+
+                        \frac NA\log(2A/N)\right) .\label{two}
+\end{align}
+The second estimate holds componentwise for a sufficiently
+large fixed $N_0\le N\le A/2$. Throughout, $|w(N)|\lesssim
+N^{-1/2}$. The bounds are uniform in the prediction.
+\end{lemma}
+\begin{proof}
+Take the vector of \cref{matching}. It is $g_0$ below the overlap and $A^{-\ii p}g_1$ above, joined by a smooth cutoff on
+$\sqrt A\le N\le2\sqrt A$.
+The leading terms agree since $A^{2\ii p} R_0/R_1=1$.
+The estimates of \cref{thm:conn} hold on every compact interval of $p$, and \cref{sample} uses only these bounds and a bounded $p$. So its residuals are again $O(A^{-1/2})$ below and
+$O(A^{-1/4})$ above. The cutoff costs
+$O(A^{-1/2}\Lambda^2)$ in norm by the overlap errors.
+This proves the residual and pointwise bounds.
+
+The errors in \eqref{two} are summable against $1/N$.
+In the sum of leading squared moduli one may shift the
+different $N$ meshes onto one grid at cost $O(1)$, since
+each summand has derivative $O(N^{-2})$. The angular
+columns are orthogonal, giving $2\Lambda+O(1)$. This
+also proves that normalised waves at different weights
+have inner products $O(1/\Lambda)$, regardless of their
+bounded momenta.
+\end{proof}
+
+\paragraph{Groups of predictions.}
+Take all predictions up to $E+1$ and join neighbours at a distance of at most $A^{-1/10}$ to groups. We keep the groups whose least member is at most $E+\half$, and enlarge the interval that a group spans by $A^{-1/10}/3$ on both sides. For a fixed weight the distance of two predictions is at least a constant times $1/\Lambda$, by \eqref{rule}. So the members of a group have different weights, and their number is bounded. Project the normalised
+waves onto the spectral subspace of their group interval.
+By \eqref{approx} the norm loss in the vector is
+$O(A^{-3/20})$. These projections are independent, so each interval contains at least as many levels as predictions.
+
+\section{The shape of a state on the logarithmic scale}\label{shape}
+
+Write $\Bs$ for the block of $\cK$ from sources
+to outputs, $S_{\mathrm s}$ for the block of $S$, and $\Delta=S_{\mathrm s}^tS_{\mathrm s}$. So $\Delta s_r=4r^2s_r$, and $\Delta$ is positive definite also if $J$ is integral. The argument applies to a single eigenvector
+and to a narrow cluster. Take a sequence $A\to\infty$ and unit vectors $\xi$ on the sources
+with
+\begin{equation}\label{hyp}
+ 0<\sigma\le C,\quad \sigma\Lambda\longrightarrow\infty,
+ \qquad \norm{(\Bs^t\Bs-\sigma^2)\xi}=O(A^{-1/10}).
+\end{equation}
+In particular $\norm{\Bs\xi}=O(\sigma)$.
+Use $U_N=\sqrt N\,\xi_N$ on source rows.
+
+\begin{lemma}[The shape of a possible extra state]\label{structure}
+After passage to a subsequence there are complex constants
+$\alpha_r,\beta_r$, with $\sum_{r>0}(|\alpha_r|^2+|\beta_r|^2)=1$,
+such that on every closed subinterval of $0<\log N/\Lambda<1$
+one has uniformly
+\begin{equation}\label{trav}
+ \sqrt\Lambda\,U_N=
+  \sum_{r>0}s_r\big(\alpha_r N^{\ii p_r}+
+                         \beta_r N^{-\ii p_r}\big)+o(1),
+       \qquad p_r=\sigma/(2r).
+\end{equation}
+The squared mass outside $\epsilon\le\log N/\Lambda\le1-\epsilon$
+has limsup at most $C'\epsilon$ for $0<\epsilon<1/2$.
+\end{lemma}
+
+\paragraph{The quadratic form.}
+For fixed small $\delta>0$, use rows between a large fixed
+$N_0$ and $(1-\delta)A$. The contribution of output row
+$N+1/2$ to $\norm{\Bs\xi}^2$ has exactly the form
+\begin{equation}\label{rect}
+ \begin{gathered}
+ \rho_N\norm{C_N U_{N+1}-E_N U_N}^2,\qquad
+ \rho_N=(N+\half)\big(1-(N+\half)^2/A^2\big),\\
+ C_N,E_N=S_{\mathrm s}+O_\delta(e_N),\qquad e_N=N^{-2}+A^{-1}.
+ \end{gathered}
+\end{equation}
+Indeed by \eqref{expand} the two links next to an output
+row have radial factors
+$1\pm1/(4(N+1/2))+O_\delta(e_N)$ after extraction of
+$(N+1/2)\sqrt{1-(N+1/2)^2/A^2}$. The two $1/N$ terms cancel against the
+inverse square roots of the input coordinates.
+ 
+Set
+\[
+ H_N=\rho_N C_N^t C_N,\qquad
+ P_N=(C_N^t C_N)^{-1}C_N^t E_N,\qquad
+ V_N=\rho_N(E_N-C_N P_N)^t(E_N-C_N P_N).
+\]
+The form on this link is
+\begin{equation}\label{complete}
+ \langle U_{N+1}-P_N U_N,H_N(U_{N+1}-P_N U_N)\rangle
+                         +\langle U_N,V_N U_N\rangle .
+\end{equation}
+In particular
+\[
+ P_N=1+O_\delta(e_N),\quad V_N=O_\delta(N e_N^2),\qquad
+ H_N^{-1}=\frac{\Delta^{-1}}{N}+O_\delta(N^{-2}+N/A^2).
+\]
+To keep the spectral parameter out of the leading error
+use the flux variable $F_N=H_N(U_{N+1}-P_N U_N)$.
+Writing $z=(\Bs^t\Bs-\sigma^2)\xi$, variation of
+\eqref{complete} gives
+\[
+    F_{N-1}-P_N^tF_N=(\sigma^2/N-V_N)U_N+z_N/\sqrt N.
+\]
+Thus with $Y_N=(U_N,F_{N-1}/\sigma)^t$ in block notation,
+\begin{align}
+ Y_{N+1}
+ &=\left(\exp\left(\frac{\sigma}{N}\Gs\right)
+                         +W_N\right)Y_N+b_N,
+ &\Gs&=\begin{pmatrix}0&\Delta^{-1}\\-1&0\end{pmatrix},
+                    \label{transfer}\\
+ \norm{W_N}&\lesssim_\delta e_N+N e_N^2/\sigma,\qquad
+ &|b_N|&\lesssim_\delta |z_N|/(\sigma\sqrt N).\notag
+\end{align}
+Here and below $1$ in a block denotes the appropriate
+identity. These bounds follow by first solving for $F_N$
+and then for $U_{N+1}$. We used $\sigma\le C$,
+$N/A^2\le1/A$, and the $O_C(N^{-2})$ exponential remainder.
+
+\paragraph{Control on an expanding interval.}
+The exponential in \eqref{transfer} is an isometry for the
+squared norm $|U|^2+\langle F/\sigma,\Delta^{-1} F/\sigma\rangle$.
+For a large fixed $C_1$ consider
+\begin{equation}\label{bulk}
+ C_1(1+1/\sigma)\le N\le
+               (1-2\delta)A\min(1,\sigma).
+\end{equation}
+There $\sum\norm{W_N}=O_{\delta,C_1}(1)$ and each error can
+be made small by choosing $C_1$ large and then $A$ large.
+Indeed the sum from $N e_N^2/\sigma$ costs at most a constant
+times
+\[
+ \frac{1}{\sigma N_{\min}^2}
+ +\frac{\Lambda}{\sigma A}
+ +\frac{N_{\max}^2}{\sigma A^2},
+\]
+bounded also as $\sigma\downarrow0$. Also
+$\sum |b_N|\lesssim A^{-1/10}\sqrt\Lambda/\sigma$.
+The homogeneous propagators and their inverses therefore
+have uniformly bounded norms throughout \eqref{bulk}, by
+multiplying $1+O(\norm{W_N})$. By \eqref{complete} and
+$\norm{\Bs\xi}=O(\sigma)$,
+\[
+          \sum_{\eqref{bulk}} |Y_N|^2/N\lesssim1 .
+\]
+Indeed $\norm{H_N}=O(N)$ so the squared flux divided by $N$
+is bounded by a constant times the link form. The interval
+has harmonic length $\Lambda-O(1+\log^+(1/\sigma))$.
+Starting at a site with $|Y_N|=O(\Lambda^{-1/2})$ gives
+this bound everywhere in \eqref{bulk}.
+
+On fixed interior fractions of logarithmic length the sum
+of errors in \eqref{transfer} is exponentially small in
+$\Lambda$, even after multiplication by a fixed power of
+$\Lambda$. The difference between $\sum 1/N$ and the
+logarithm of the endpoint ratio there has the same property.
+Starting at a row near $\sqrt A$, rotating its data back by
+$\exp(-\sigma\Gs\log N)$, and extracting a converging
+subsequence after multiplication by $\sqrt\Lambda$, yields
+\eqref{trav}. The eigenvalues of $\Gs$ on the
+$r$ block are $\pm\ii/(2r)$.
+
+\paragraph{No mass can remain at either end.}
+By passing to a further subsequence let $\sigma$ have a
+limit. First suppose this limit is zero. Outside
+\eqref{bulk} but still between $N_0$ and $(1-\delta)A$,
+the omitted intervals each have harmonic length at most
+$C_\delta(1+|\log\sigma|)=:H$. By \eqref{rect} and
+injectivity of $S_{\mathrm s}$,
+\[
+ |U_{N+1}-U_N|\lesssim_\delta
+     \frac{|(\Bs\xi)_{N+1/2}|}{\sqrt N}
+       +e_N(|U_N|+|U_{N+1}|).
+\]
+Summing the first term by Cauchy--Schwarz and iterating the
+summable small coefficients in either direction gives
+$\sup |U_N|=O_\delta(\Lambda^{-1/2}+\sigma\sqrt H)$ there.
+The squared mass is $O_\delta(H/\Lambda+\sigma^2 H^2)=o(1)$.
+If the limit of $\sigma$ is positive, the propagator estimate
+can instead be extended through $(1-\delta)A$ and down to a
+sufficiently large fixed row since $1/\sigma$ is bounded.
+
+For the bounded lower rows take a weak subsequential limit
+of the source vectors, extended by zero on the semi-infinite
+grid with the same lower cutoffs. It vanishes beyond a fixed
+row by the estimates just proved. Let $B_0$ be the limiting
+block from \eqref{left}. The limit satisfies the
+eigenvalue equation for $B_0^t B_0$ row by row. This equation
+has no nonzero finitely supported solution.
+
+Indeed consider a last nonzero row $N$. The two-step part
+from $N$ to $N+1$ is injective. Each step that increases $N$
+has a common positive radial factor and a common sign, the
+angular entries of $S$, and a factor $x_{l+1}^0$ or
+$y_{c+1}^0$, where $y_c^0=\sqrt{(c^2-n^2)/(4c^2-1)}$.
+Divide the sequences on each row by
+\[
+         \prod_{i=m+1}^{l}x_i^0\prod_{j=n+1}^{c}y_j^0 .
+\]
+This removes the axis factors. Every angular path of two
+upward steps stays above the lower cutoffs, since the labels
+never decrease. Thus on the zero extension of the last row
+to all source weights the two-step block is a nonzero scalar
+times $\Delta$, with all reachable final entries present.
+This proves injectivity. It follows that every bounded
+lower set has vanishing mass.
+
+For the upper cap we need the local inequality in the proof of
+\cref{cap}. For $v$ supported in
+$s=a-1-l\le3\epsilon A$ it gives
+\begin{equation}\label{capineq}
+              \norm v^2\le C_2\epsilon\norm{\Bs v}^2
+\end{equation}
+for small fixed $\epsilon$ and large $A$, with $C_2$
+independent of $\epsilon$. That proof bounds $\norm F^2$ by a constant times $\epsilon(\norm{ZF}^2+\norm F^2)$ and does not use the size of the eigenvalue.
+
+Choose the cutoff $\chi(s)$ of that proof, equal to one
+through $2\epsilon A$, zero from $3\epsilon A$, increments
+$O(1/(\epsilon A))$. Because $|N-(A-s)|=O(1)$, the
+transition and its neighbours have vanishing mass by the
+estimates above with $\delta<\epsilon$. The entries of
+$\Bs^t\Bs$ have bounded range and size $O(A^2)$, so
+\[
+ \norm{\Bs(\chi\xi)}^2
+    =\Rs\langle \chi^2\xi,\Bs^t\Bs\xi\rangle+o(1)
+    =\sigma^2\norm{\chi\xi}^2+o(1).
+\]
+Indeed the first difference of forms uses squared cutoff
+increments and only the transition rows, at fixed $\epsilon$.
+Take $C_2\epsilon C^2<1/2$ in \eqref{capineq}. The cap mass
+also tends to zero.
+
+Fix this cap width once and for all, with a single smaller
+$\delta$, before varying the discarded fraction of logarithmic
+length. The bulk constant is then independent of that fraction.
+This proves the bound on the mass in the lemma
+by the uniform $O(\Lambda^{-1/2})$ bound on \eqref{bulk}.
+The normalisation of the constants follows from \eqref{trav}
+by summing with measure $1/(\Lambda N)$ and then letting the
+interior fractions exhaust the interval. The mixed terms
+average to zero since $p_r\Lambda\to\infty$ and $p_r$
+is bounded. This completes the proof of \cref{structure}. \hfill$\square$
+
+\section{The count on a doubled interval}\label{double}
+
+We show that for large $A$ the interval of each group contains exactly as many levels as predictions, and that every positive level up to $E$ lies in one of these intervals.
+Suppose that this fails along a
+sequence. Then there is either an eigenvalue up to $E$
+outside the intervals, or a group with too many levels in its interval. In the latter case take a unit vector
+$v$ in its spectral subspace orthogonal to the waves of
+that group, and $\sigma$ any prediction in the group.
+In the former take $v$ the actual unit eigenstate and
+$\sigma$ its eigenvalue. In both cases
+\begin{equation}\label{orth}
+        \left\langle v,\frac{w_{r,j}}{\norm{w_{r,j}}}
+                                     \right\rangle=o(1)
+\end{equation}
+for all predictions through $E+1$, uniformly by
+\eqref{approx} and the distance from all other predictions.
+
+After passage to a subsequence we can assume
+$\sigma\Lambda\to\infty$. In fact, on a bounded range of $\sigma\Lambda$ \cref{thm:fixed} already gives all levels, with an error $O(A^{-1/4})$ that is smaller than the margin of the intervals.
+
+The source part of $v$ times $\sqrt2$ is a unit $\xi$
+satisfying \eqref{hyp}. Indeed on the positive spectral
+space the source projection preserves inner products up
+to a factor $1/2$, because the colour involution anticommutes
+with $\cT$ and maps positive states to negative ones.
+The equation with error in \eqref{hyp} follows by applying
+$\cT^2-\sigma^2$ on the spectral subspace. Furthermore,
+for predictions with $|y_{r,j}-\sigma|=O(1/\Lambda)$,
+\eqref{orth} remains true on taking just the source parts.
+The normalised wave has nonpositive spectral part of norm
+$O(A^{-1/4}/y_{r,j})=o(1)$ by \eqref{approx}, so the same
+colour identity proves this assertion.
+
+Fix $r$. Choose $j_0$ so that $p_0=p_{r,j_0}$ is a nearest
+root to $p_r=\sigma/(2r)$. We have $j_0\to\infty$.
+Along a subsequence, for each fixed integer $b'$,
+\[
+    (p_{r,j_0+b'}-p_r)\Lambda\to\omega+\pi b',
+        \qquad R_0(p_{r,j_0+b'})\to\rho,\quad|\rho|=1 ,
+\]
+by the bounded phase derivative. Choose such a subsequence
+for every weight. All these neighbours are available, since
+$\sigma\le E+1/2+o(1)$.
+
+In \eqref{orth} insert the source parts from
+\eqref{trav} and \eqref{two}. Up to a common nonzero
+factor the latter has the coefficient
+$R_0(p)N^{\ii p}-N^{-\ii p}$ on $s_r$. Opposite
+oscillations again average to zero. Restrict first to
+interior fractions, where logarithmic sums are Riemann
+integrals with vanishing error even at the bounded physical
+momenta, and use the mass bounds to remove the restrictions.
+This gives
+\begin{equation}\label{fourier}
+ \int_0^1\left(
+   \ol{\alpha_r}\rho\,\ee^{\ii(\omega+\pi b')t}
+      -\ol{\beta_r}\,\ee^{-\ii(\omega+\pi b')t}
+                       \right)\dd t=0,\qquad b'\in\mathbb Z .
+\end{equation}
+In the second term replace $t$ by $-t$. Then \eqref{fourier} says that all Fourier coefficients on $(-1,1)$ of a certain function vanish. The function is $\ee^{\ii\omega t}$ times a constant on each half,
+$\ol{\alpha_r}\rho$ on $(0,1)$ and $-\ol{\beta_r}$ on $(-1,0)$. So both constants are zero. This holds for every $r$ and contradicts \cref{structure}.
+
+\section{Two conserved quantities separate the waves}\label{group}
+
+It remains to assign the levels of a group to its records. Let $Q$ be the second conserved quantity of \cite[Theorem 1.1]{Conserved},
+\[
+ Q=(\mathbf J_2\cdot\mathbf J_3)(\mathbf J_4\cdot\mathbf J_5)-(\mathbf J_2\cdot\mathbf J_4)(\mathbf J_3\cdot\mathbf J_5)+(\mathbf J_2\cdot\mathbf J_5)(\mathbf J_3\cdot\mathbf J_4).
+\]
+It commutes with $T$. With $S_a=j_2(j_2+1)+j_3(j_3+1)$ and $S_b=j_4(j_4+1)+j_5(j_5+1)$ put
+\begin{equation}\label{Qdef}
+ \cQ=\frac8{A^2}\Big(Q-\frac{S_aS_b}4\Big)+J(J+1)+m^2+n^2-1 .
+\end{equation}
+By the count, in each retained interval the projections of its
+normalised waves $\widehat w_i$ form a basis of the spectral
+space, uniformly well conditioned by \cref{pack}.
+Take a unit simultaneous eigenvector there with the eigenvalue $\rho$ of $\cQ$. Then
+\[
+          v=\sum_i c_i\widehat w_i+e,\qquad
+     \sum_i|c_i|^2\asymp1,\qquad \norm e=O(A^{-3/20}).
+\]
+All indices in this sum have distinct angular weights.
+The operator $\cQ$ has a large norm. We test it only on a few rows, so that this norm does not multiply the small error $e$.
+
+On $R\le N\le2R$, $R=A^{1/4}$, take for each index
+\[
+ W_i=R_0(p_i)o_{r_i}N^{-1/2+\ii p_i}
+                        +o_{-r_i}N^{-1/2-\ii p_i},\qquad
+ f_i=\chi(N/R) W_i
+\]
+with nonnegative nonzero smooth $\chi$ supported in $(1,2)$.
+On this annulus and its neighbours the unnormalised waves
+differ from $W_i$ by $O(R^{-1}\Lambda^2)$ in norm.
+On smooth samples there $\cQ$ acts like
+\[
+ \partial_N N^2\partial_N+\tfrac14+J_x^2
+\]
+up to $O(R^{-1})$ in norm \cite[Lemma 5.1]{Conserved}.
+The estimate is uniform, since the derivatives of the profiles are bounded for bounded $p_i$.
+Thus $\norm{\cQ f_i}=O(1)$, and the uncut $W_j$
+satisfy the equation there with value
+$\rho_j=r_j^2-p_j^2$ and residual $O(R^{-1})$.
+Also
+\[
+   \langle f_i,W_j\rangle
+       =b_0\delta_{ij}+O(R^{-1}),\qquad
+              b_0=2\int_1^2\chi(x)\dd x/x>0
+\]
+by moving the meshes onto a common grid as in
+\cref{pack}.
+
+Pair $v$ with $f_i$ and $\cQ f_i$, moving
+$\cQ$ to the uncut $W_j$ for the main terms. After
+multiplication by $\sqrt\Lambda$ this gives
+\[
+  \rho\big(b_0 c_i\sqrt\Lambda/\norm{w_i}+O(A^{-1/8})\big)
+    =\rho_i b_0 c_i\sqrt\Lambda/\norm{w_i}+O(A^{-1/8}).
+\]
+Choose first an index with $|c_i|$ bounded below.
+It follows that $\rho=\rho_i+O(A^{-1/8})$. For the other
+indices the numbers $\rho_j$ stay a fixed distance
+away. Indeed at a common value $y$ of $\cT$ the function
+$r^2-y^2/(4r^2)$ is strictly increasing in $r$ with
+separation at least that of the squares, and the $y$'s in
+a group differ by $o(1)$. Thus every other coefficient
+is $O(A^{-1/8})$. Normalising shows that $v$ agrees up
+to phase with $\widehat w_i$ to $O(A^{-1/8})$.
+No two orthogonal simultaneous eigenvectors can select the
+same index. Dimension equality gives the bijection and
+simplicity in the joint spectrum. Pairing the quasimode
+residual with $v$ gives $|\sigma-y_i|=O(A^{-1/4})$ since
+the overlap tends to one. This proves \cref{thm:window}, with a smaller error for $\cQ$ and $\Psi$ than stated. \hfill$\square$
+
+\section{The form that later papers use}\label{later}
+
+The papers \cite{Measure,Conserved} need the low waves in a form that treats both ends in the same way. We collect it here. Write $L=\log M$.
+
+\begin{proposition}{The low waves}{wave}
+Let $\Psi$ be a unit eigenvector at a fixed positive level of $8T$, with the record $(r,j)$ and $p=p_{r,j}$. For large $M$ there is a vector $w=(w_{N,d})$ on the grid such that $\Psi$, after a choice of phase, differs from $w/\norm w$ by $O(M^{-1/4}L^{7/2})$ in
+norm. With $b_+=R_0(p)\,o_r$ and $b_-=o_{-r}$ it has the following properties.
+\begin{enumerate}
+\item For $N\le2\sqrt A$, with bounded values at bounded $N$,
+\begin{equation}\label{lowform}
+ w=N^{-1/2}\big(b_+N^{\ii p}+b_-N^{-\ii p}+O(N^{-1}\log^2(2N))\big).
+\end{equation}
+\item For $N\ge\sqrt A$ one has $w=N^{-1/2}F(N/A)$ with
+\begin{equation}\label{upform}
+ F(z)=b_+(Az)^{\ii p}+b_-(Az)^{-\ii p}+O(z\log(2/z))
+\end{equation}
+and $|F(z)|\lesssim1$, $|F'(z)|\lesssim z^{-1}+(1-z)^{-1/2}$.
+The error keeps its size under $z\partial_z$ near zero. Between $\sqrt A$ and $2\sqrt A$ the two forms are joined by a smooth cutoff.
+\item At each fixed site the values of the lower solution are continuous in $p$ at $p=0$, and they do not all vanish there.
+\end{enumerate}
+For the corresponding negative level take the complex conjugate vector, which replaces $p$ by $-p$.
+\end{proposition}
+\begin{proof}
+Take the joined vector of \cref{matching}, but with ordinary samples of $v_1$ in the last rows. By \eqref{reg} the constant used there differs from these samples by $O(A^{-1/2}\sqrt{(A-N)/A})$ on $O(A^{1/4})$ rows. This is $O(A^{-3/4})$ in norm. The vector $w'$ of \cref{matching} has a residual
+$O(A^{-1/4})$ and a norm of at least a constant times $\sqrt\Lambda$. By \cref{split} and \cref{thm:fixed} the other eigenvalues have a distance of at least a constant times $\Lambda^{-4}$ from $y_{r,j}$. So the part of $w'/\norm{w'}$ that is orthogonal to $\Psi$ has the norm
+$O(A^{-1/4}\Lambda^{-1/2}\Lambda^4)$. This is the bound for $\Psi$.
+
+The first property is \eqref{lead0}. For the second one, $F=A^{-\ii p}f^{-1/2}v_1$ as a function of $z=\sech x$. The matching condition $A^{2\ii p}R_0=R_1$ gives the two leading terms, and $f^{-1/2}=1+O(z^2)$. Near $z=1$ the variable $x^2$ is a smooth function of $1-z$ with a simple zero. By \eqref{reg} each
+component of $F$ is $x^{|d-k|}$ times a smooth function of $x^2$, which gives the bound for $F'$. For the third property, the values of $v_0$ are coefficients of the integral \eqref{field}, divided by a number that stays away from zero. They depend continuously on $p$, since the integral has an integrable majorant. At $p=0$ they are not all zero, because
+$R_0(0)\,o_r+o_{-r}\ne0$ in \eqref{lead0}. Complex conjugation changes the sign of $\cT=-\ii\cK$, because $\cK$ is real.
+\end{proof}
+
+\section{The numbers}\label{numbers}
+
+No proof uses the following numbers. They come from the program \texttt{levels.py}, in floating point.
+
+\paragraph{Fixed indices.}
+The table has the difference between the eigenvalue of $4T/A$ and its prediction in modulus, the largest one among the first three positive levels.
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+$J$ & outer spins & $B=64$ & $B=1024$ & $B=16384$\\
+\midrule
+$\frac12$ & $B,\,B,\,B,\,B-\frac12$ & $5.5\cdot10^{-4}$ & $3.3\cdot10^{-5}$ & $2.1\cdot10^{-6}$\\
+$1$ & $B,\,B,\,B,\,B$ & $2.0\cdot10^{-5}$ & $3.1\cdot10^{-8}$ & $1.6\cdot10^{-8}$\\
+$1$ & $B,\,B,\,B,\,B+1$ & $1.6\cdot10^{-2}$ & $1.5\cdot10^{-3}$ & $1.2\cdot10^{-4}$\\
+$\frac32$ & $B,\,B,\,B-\frac12,\,B+1$ & $1.2\cdot10^{-2}$ & $1.0\cdot10^{-3}$ & $6.9\cdot10^{-5}$\\
+$2$ & $B,\,B,\,B,\,B$ & $3.6\cdot10^{-5}$ & $3.5\cdot10^{-7}$ & $2.1\cdot10^{-8}$\\
+$2$ & $B,\,B+1,\,B-1,\,B+2$ & $1.4\cdot10^{-2}$ & $1.2\cdot10^{-4}$ & $6.7\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The differences are much smaller than the bound $A^{-1/4}$. For equal spins they reach the rounding error of the computation, about $10^{-8}$, at the largest size. If the three signed differences $x,y,z$ of two pair sums are all different from zero, the error is larger, of the order $1/A$. The last paragraph of this section comes back to this.
+
+\paragraph{A bounded interval.}
+For seven patterns with $J=1,\frac32,2,\frac52$ and $B=32$ and $128$ all levels in $(0,3]$ were computed from $6j$ symbols, which do not use the links \eqref{links}. In all $16$ cases, two of them with $B=256$, the number of levels is exactly \eqref{count}. The errors of the levels and of the second quantity decrease when $B$ grows. In the best case, for
+equal spins with $J=1$ and $B=256$, both are below $10^{-6}$. In the worst case, for $J=2$ and the outer spins $(B,B,B+1,B+3)$, the error of the level is still $0.19$ at $B=128$.
+
+\paragraph{Two weights at nearly the same level.}
+Take $J=\frac32$ and the outer spins $(B,B,B-\half,B+1)$. Near $B=207$ the third prediction for $r=\half$ meets the second one for $r=\frac32$. The next table has the two predictions, the two levels and the number $r+\ii p$ that is read from both conserved quantities, as the square root of the eigenvalue of $\cQ+\ii\cT$.
+\begin{center}\small
+\begin{tabular}{rllll}
+\toprule
+$B$ & predictions & weight & level & $r+\ii p$ from both quantities\\
+\midrule
+$206.5$ & $1.82191$ & $\frac12$ & $1.82033$ & $0.4995+1.8222\,\ii$\\
+ & $1.82176$ & $\frac32$ & $1.81904$ & $1.5005+0.6062\,\ii$\\
+$207$ & $1.82122$ & $\frac12$ & $1.81965$ & $0.4995+1.8215\,\ii$\\
+ & $1.82118$ & $\frac32$ & $1.81847$ & $1.5005+0.6060\,\ii$\\
+$207.5$ & $1.82054$ & $\frac12$ & $1.81897$ & $0.4995+1.8208\,\ii$\\
+ & $1.82059$ & $\frac32$ & $1.81789$ & $1.5005+0.6058\,\ii$\\
+$208$ & $1.81986$ & $\frac12$ & $1.81829$ & $0.4995+1.8201\,\ii$\\
+ & $1.82001$ & $\frac32$ & $1.81732$ & $1.5005+0.6056\,\ii$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The errors of the levels are larger than the distance of the two predictions. At $B=207.5$ and $208$ the two levels even stand in the other order. So the levels alone do not show which of them belongs to which weight. The second quantity shows it.
+
+\paragraph{The lower reflection coefficient.}
+The product rule \eqref{rule} only tests the quotient $R_0/R_1$. The program also solves the equation $\cK_0v=\ii\sigma v$ on the infinite grid for $N\le160$ and reads $R_0$ from the solution. In ten cases with $J\le2$, some of them with $m$ and $n$ both half-odd, the result agrees with \eqref{refl} within $0.0084$.
+
+\paragraph{An observation about unequal spins.}
+Let $J=1$ and let
+\[
+ x=j_2+j_4-j_3-j_5,\qquad y=j_2+j_5-j_3-j_4,\qquad z=j_2+j_3-j_4-j_5
+\]
+be the three signed differences. In all cases that we computed the main error of the rule is described by
+\begin{equation}\label{xyz}
+ \Big(\frac{2T}A\Big)^2=p^2-\frac{xyz}A+O(A^{-2}).
+\end{equation}
+The table has the largest error on the interval $4T/A<3.2$, without and with the middle term.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{$B=75$} & \multicolumn{2}{c}{$B=1200$}\\
+outer spins & $xyz$ & without & with & without & with\\
+\midrule
+$B,\,B,\,B,\,B+1$ & $1$ & $6.7\cdot10^{-3}$ & $8.7\cdot10^{-5}$ & $4.2\cdot10^{-4}$ & $3.2\cdot10^{-7}$\\
+$B,\,B-1,\,B,\,B+2$ & $9$ & $6.0\cdot10^{-2}$ & $8.2\cdot10^{-4}$ & $3.8\cdot10^{-3}$ & $3.2\cdot10^{-6}$\\
+$B,\,B,\,B+1,\,B+3$ & $16$ & $1.1\cdot10^{-1}$ & $9.8\cdot10^{-4}$ & $6.7\cdot10^{-3}$ & $3.7\cdot10^{-6}$\\
+$B,\,B,\,B,\,B+3$ & $27$ & $1.8\cdot10^{-1}$ & $3.2\cdot10^{-4}$ & $1.1\cdot10^{-2}$ & $4.0\cdot10^{-6}$\\
+$B,\,B+2,\,B+1,\,B+5$ & $48$ & $3.1\cdot10^{-1}$ & $1.6\cdot10^{-3}$ & $2.0\cdot10^{-2}$ & $6.0\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We have no proof of \eqref{xyz}. For $J=2$ the coefficient of $xyz/A$ depends on $p$. The product $xyz$ appears naturally, since the change $j\mapsto-1-j$ of all four outer spins changes the signs of $A,x,y,z$ and does not change their Casimir numbers $j(j+1)$.
+
+\section{How the results were found, and the use of AI}\label{history}
+A session of Anthropic's Claude had guessed the rule \eqref{rule} from numbers \cite{Numbers}. Two sessions of OpenAI's Codex then proved it independently of each other. One proof is \cite{Two}. The other one is here. That session found the integral \eqref{field} and its two readings, and the count with the test functions of
+\cref{traces}. Later it found the argument of \cref{shape,double,group} for a bounded interval, which it needed for its work on further conserved quantities. It wrote the results down in three short papers. Separate Codex sessions reviewed each of them.
+
+\paragraph{Use of AI.}
+A Claude session read the three papers line by line and found no error. It derived the algebraic steps again and followed the estimates, but did not derive all of them a second time. It joined the papers to this one, with one notation, wrote \cref{rulesec,matrix,later,numbers} and \texttt{levels.py}, and tested the results with it. The observation
+\eqref{xyz} is its own. It searched the literature, and the outside references and \cref{fig:levels} are its work. The paper has not yet been read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Beukers1979}
+F.~Beukers, A note on the irrationality of $\zeta(2)$ and $\zeta(3)$, \emph{Bull. London Math. Soc.}
+11 (1979) 268--272; doi:\href{https://doi.org/10.1112/blms/11.3.268}{10.1112/blms/11.3.268}.
+
+\bibitem{BDKM1999}
+V.~M. Braun, S.~\'E. Derkachov, G.~P. Korchemsky and A.~N. Manashov, Baryon distribution amplitudes in
+QCD, \emph{Nucl. Phys. B} 553 (1999) 355--426;
+doi:\href{https://doi.org/10.1016/S0550-3213(99)00265-5}{10.1016/S0550-3213(99)00265-5}; numbering as in
+\href{https://arxiv.org/abs/hep-ph/9902375}{arXiv:hep-ph/9902375}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Phase}
+J.~Z. Fitch, One phase for the low levels, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Numbers}
+J.~Z. Fitch, Patterns in the numbers of the five-spin papers, note (December 2026), folder
+\texttt{every-common-spin};\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Hearing}
+J.~Z. Fitch, Hearing the spins, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Two}
+J.~Z. Fitch, Two reflections at fixed common spin, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Measure}
+J.~Z. Fitch, What the three pairings measure, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Neretin2020}
+Yu.~A. Neretin, Barnes--Ismagilov integrals and hypergeometric functions of the complex field, \emph{SIGMA}
+16 (2020) 072; doi:\href{https://doi.org/10.3842/SIGMA.2020.072}{10.3842/SIGMA.2020.072}.
+
+\end{thebibliography}
+
+\end{document}
