@@ -1,0 +1,698 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Prescribing the Mean up to the Boundary},pdfauthor={John Zachary Fitch},
+  pdfsubject={The angular means of the adjoint zero modes on a whole end of the five-spin half-strip, the number of conditions they satisfy, and the cost of an extension near the boundary},
+  pdfkeywords={loop quantum gravity, volume operator, corner singularities, zero modes, closed range, cost of extension,
+  MSC 2020 81Q10, 35L20, 35Q40, 47A53, 93B05}}
+
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\Z}{}\renewcommand{\Z}{\mathcal Z}
+\providecommand{\N}{}\renewcommand{\N}{\mathcal N}
+\providecommand{\J}{}\renewcommand{\J}{\mathcal J}
+\providecommand{\cM}{}\renewcommand{\cM}{\mathcal M}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[2]{\langle #1,#2\rangle}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\ran}{}\renewcommand{\ran}{\operatorname{ran}}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+
+\begin{document}
+
+\begin{center}
+\estitle{Prescribing the Mean up to the Boundary}\\[4pt]
+\essubtitle{How many directions are missing at each end of the five-spin strip}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} At large spins the equal-weight volume operator of a five-valent vertex becomes a
+differential operator on a half-strip. Each end of the strip has infinitely many zero modes when the
+common spin is integral, and their angular mean can be prescribed freely on any interval inside the
+end. Here the interval reaches the physical boundary. On the whole left end the means form a closed
+subspace, and exactly $n$ directions are missing, where $n$ is the larger of the two differences
+within the pairs of outer spins. On a short interval at the boundary every mean can be reached, and
+the cost of doing so tends to the least possible one. It exceeds that value by the order of the
+length $Y$ of the interval if $n=0$, and of $Y|\log Y|$ if $n>0$. On the right end the means on
+an interval that contains the physical boundary, but not the whole end, are dense and not everything. The left count comes from two corners, whose solutions meet in the middle
+of the strip with traces that can be written down. The density on the right uses the wave transform
+of an earlier paper.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35L20, 35Q40, 47A53, 93B05.
+\end{quote}
+
+\section{The question and the answer}\label{answer}
+
+Let the common spin $J$ of a five-valent vertex grow like the square root of the four outer spins,
+and keep the differences of the outer spins fixed. The equal-weight volume operator then tends to a
+differential operator on a half-strip \cite{Patterns}. When the strip is long, each of its two ends
+can be studied by itself \cite{Masses,Waves}. For integral $J$ the operator of one end has a very
+large space of zero modes. One can prescribe their mean over the angle on any compact interval
+inside the end \cite[Theorem 1.2]{Waves}. The question left open there is what happens when the
+interval reaches the physical boundary.
+
+Use integral common spin throughout. As in \cite{Waves}, take $0<t<\pi$, Lebesgue measure
+$\dd s\dd t$ and $H=2\partial_s\partial_t+V$. The radial coordinate $s$ is called $y$ in
+\cite{Waves}. The two ends are
+\begin{align*}
+ I_L&=(0,\infty),&
+ V_L&=\frac{\sinh s\sin t}{2}
+ \left(\frac{1-4m^2}{(\cosh s-\cos t)^2}
+             +\frac{4n^2-1}{(\cosh s+\cos t)^2}\right),\\
+ I_R&=\R,& V_R&=-\half u\sin t\,(2k+u\cos t),\qquad u=\ee^{-s}/2 .
+\end{align*}
+Here $0\le m\le n$ are the two differences within the pairs of outer spins, and the integer $k$ is
+the difference of the pair sums. The physical boundary is at $s=0$ on the left and at $s=-\infty$ on
+the right. Close the smooth source core with bounded radial support and zero traces at $t=0,\pi$. On
+the left also impose zero trace at $s=0$ and vanishing near the two corners $(0,0)$ and $(0,\pi)$.
+The operator is closable by testing against smooth interior functions. All adjoints below use this
+closure. We work over $\mathbb C$.
+
+Put $g_0=1/\sqrt\pi$, $g_r=\sqrt{2/\pi}\cos rt$ and $e_r=\sqrt{2/\pi}\sin rt$ for positive integers
+$r$. Use inner products linear in the first slot. Write
+\[
+ \Z=\ker H^*,\quad \Pi=P_{\Z},\quad Q=1-\Pi,\quad
+ \J h=h(s)g_0(t),\quad T_K Z=(\J^* Z)|_K \quad(Z\in\Z).
+\]
+So $T_KZ$ is the angular mean of the zero mode $Z$ on the set $K$. A subscript $K$ on $\J$ means
+extension by zero first. Write $T=T_I$ for the whole end $I$. The \emph{cost} $C(K)$ is the supremum
+over unit data on $K$ of the least $L^2$ norm of a zero mode with this mean. It is infinite if some
+datum is not a mean. As $\J$ is an isometry, a cost of one is the best possible.
+
+\begin{theorem}{Left end}{left}
+The full mean $T$ is injective and has closed range of codimension $n$. The obstruction space
+$\N=\ker T^*$ consists of analytic functions in the open end, analytic also in $z=\ee^{-s}$ at $z=0$
+with zero constant term. \Cref{count} constructs a basis by solving $n$ linear problems. For each
+$0<Y<\infty$ the map $T_{(0,Y)}$ is onto, and
+\[
+ C((0,Y))-1\asymp \begin{cases}Y,&n=0,\\ Y|\log Y|,&n>0\end{cases}\qquad(Y\downarrow0).
+\]
+If $n>0$ and $D$ is the largest order of vanishing in $z$ of a nonzero member of $\N$, then $D\ge n$
+and
+\[
+ C((0,Y))\asymp \ee^{DY}\qquad(Y\to\infty).
+\]
+For $n=0$ the costs stay bounded even on the entire end.
+\end{theorem}
+
+\begin{theorem}{Right end}{right}
+For every finite $Y$ the range of $T_{(-\infty,Y)}$ is dense and proper. Fix a smooth unit $L^2$
+bump $\eta$ supported in $(0,1)$. One impossible mean on this interval is
+\[
+ h(s)=\sum_{j\ge1}j^{-1}\eta(s-Y+2j).
+\]
+For $S\to-\infty$ the costs on $(S,Y)$ and $(S,\infty)$ are at least $c\,\ee^{-S/2}$, with $c>0$
+independent of $S$. In particular the full right mean is not onto either.
+\end{theorem}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\small]
+ % the left end: s to the right, t upwards
+ \fill[esPlotGrid!45] (0,0) rectangle (7.4,2.8);
+ \draw[esPlotInk,line width=1pt] (7.4,0)--(0,0)--(0,2.8)--(7.4,2.8);
+ \draw[esPlotGrey,dashed,line width=.9pt] (0,1.4)--(7.4,1.4);
+ \begin{scope}
+  \clip (0,0) rectangle (7.4,2.8);
+  \foreach \r in {.35,.6,.85}{
+   \draw[esPlotBlue,line width=1.2pt] (0,0) circle (\r);
+   \draw[esPlotWine,line width=1.2pt] (0,2.8) circle (\r);}
+ \end{scope}
+ \fill[esPlotBlue] (0,0) circle (2.2pt);
+ \fill[esPlotWine] (0,2.8) circle (2.2pt);
+ \node[right,esPlotBlue] at (1.0,.42) {first corner: $m$ free numbers};
+ \node[right,esPlotWine] at (1.0,2.38) {second corner: $n$ free numbers};
+ \node[right,esPlotInk] at (1.0,1.62) {the two halves must agree here};
+ \draw[esPlotInk,->] (6.1,.42)--(7.1,.42) node[midway,above] {$s\to\infty$};
+ \node[left,esPlotInk] at (0,0) {$t=0$};
+ \node[left,esPlotInk] at (0,1.4) {$t=\pi/2$};
+ \node[left,esPlotInk] at (0,2.8) {$t=\pi$};
+ \node[below,esPlotInk] at (0,-.08) {$s=0$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:corners}%
+\schemcap{FIG.\ \theesfig}{The left end. A source is determined by its image, the $m$ numbers at the
+first corner and the $n$ numbers at the second. Exactly $m$ of the $m+n$ combinations belong to
+sources whose image is zero. The other $n$ have images that are constant in the angle, and the mean
+of every zero mode is perpendicular to these $n$ functions of $s$.}
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+End & Interval & Which means occur?\\
+\midrule
+left & $(0,Y)$ & all\\
+left & the whole end & a closed subspace, with $n$ directions missing\\
+right & $(-\infty,Y)$ & a dense subspace, but not all\\
+right & the whole end & not all\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are no analogous nontrivial prescriptions at half-odd common spin, since $\ker H^*=0$ there
+\cite[Theorem 1.2]{Waves}. The right estimate is one-sided. We make no assertion about the closure of
+the full right range.
+
+\paragraph{Similar results elsewhere.}
+Birman and Skvortsov counted corners in the same way for the Laplacian on a plane polygon, with zero
+boundary values and domain $H^2\cap H^1_0$. The operator is closed, and the number of missing
+directions in its range is the number of non-convex corners \cite[Sections 1 and 2]{Posilicano2013}.
+There each such corner contributes one direction. Here the second corner contributes $n$.
+In control theory a system is called exactly controllable if it can reach every state, and approximately
+controllable if it can reach a dense set of states. Both properties can be read off from the adjoint
+\cite{DoleckiRussell1977}. In this language the left end is exactly controllable on every bounded
+interval at the boundary. For $n>0$ the cost grows exponentially with the length of the interval. The
+right end is only approximately controllable.
+
+\paragraph{Least extensions.}
+For either end
+\begin{equation}\label{gram}
+ T_K^*=\Pi\J_K,\qquad T_K T_K^*=1-B_K,\qquad B_K=\J_K^*Q\J_K .
+\end{equation}
+When $\norm{B_K}<1$ the least extension of $h$ is $\Pi\J_K(1-B_K)^{-1}h$, and
+$C(K)=(1-\norm{B_K})^{-1/2}$. For the full left end use the inverse on $\N^\perp$ for data
+perpendicular to $\N$. In general the exact least norm is
+\[
+ \sup_{f\in L^2(K)}\frac{|\br h f|}{\norm{\Pi\J_K f}},
+\]
+with $0/0=0$ and positive over zero infinite. Indeed a finite bound defines a bounded linear
+functional $T_K^*f\mapsto\br f h$ on the image of $T_K^*$. Its representing vector in the closure of
+this image solves the problem and is perpendicular to $\ker T_K$. This is a case of Douglas's lemma on
+the inclusion of ranges \cite[Theorem 1]{Douglas1966}.
+
+\paragraph{Plan.}
+A corner with parameter $d$ has $d$ independent solutions of the homogeneous local problem. We carry
+each of them to $t=\pi/2$. Their traces from the two sides span nested spaces of dimensions $m$ and
+$n$. A forcing that is constant in the angle also produces a mismatch at $t=\pi/2$. The map from the
+forcing to the derivative of this mismatch is, up to normalisation, an invertible perturbation of the
+identity. These two facts give a rank on a short strip. To pass to the full operator we prove
+separately that limits of images have local representatives, and that the constructed representatives
+can be cut off at infinity. The estimates in \cite[Section 3]{Patterns} and the separated solutions in
+\cite[Section 2]{Ends} motivate the proof, but the parts needed on the left are proved here again.
+On the right, only the density needs the transform of \cite{Waves}.
+
+\section{A corner with prescribed data}\label{corn}
+Set $y=t$ on the first half and $y=\pi-t$ on the second. Write $\epsilon=1,-1$ and $d=m,n$ respectively. With $R^2=s^2+y^2$ the operator on a small square satisfies
+\[
+ H/(2\epsilon)=P_d+W,\qquad
+ P_d=\partial_s\partial_y-K_d,\qquad
+ K_d=(4d^2-1)sy/R^4 .
+\]
+Here $W$ is bounded uniformly as the square shrinks. Indeed the vanishing denominator before squaring is $R^2/2+O(R^4)$ and the numerator is $sy(1+O(R^2))$. The other denominator stays away from zero.
+
+The local class consists of functions continuous on the closed square with zero traces on its two coordinate axes, $F=O(R^\delta)$ for some $\delta>0$, and $P_dF\in L^2$ distributionally. The data below are exactly the negative-state projections of the continuation used in the proof of \cite[Lemma 3.1]{Patterns}.
+
+\begin{lemma}\label{solve}
+On $(0,b)^2$ for all sufficiently small $b$ there are $d$ linear functionals $\cB_b$ bounded in the supremum norm such that
+\[
+ F\longmapsto ((P_d+W)F,\cB_b F)
+\]
+is a bijection from the local class onto $L^2((0,b)^2)\oplus\mathbb C^d$. For image $(f,a)$ and $q=\sqrt{sy}/b$,
+\begin{equation}\label{pt}
+ |F(s,y)|\le Cq(1+\sqrt{|\log q|})(b\norm{f}_2+|a|).
+\end{equation}
+Omit the square root of the logarithm for $d=0$. At fixed $b$ both first derivatives in $L^2$ and both families of tangential $L^2$ derivatives on parallel slices, including the opposite edges, are bounded by $C_b(\norm{f}_2+|a|)$. After smooth localisation away from the opposite edges, $F$ is approximable in graph norm by smooth functions supported in the open square.
+\end{lemma}
+\begin{proof}
+First work on the unit square with $W=0$ and denote the forcing by $f_0$.
+
+\paragraph{The functionals.}
+The term $K_dF$ is integrable since it is $O(R^{\delta-2})$. Subtract the double integral of $f_0+K_dF$ from the axes. The difference has zero rectangular increments by interior mollification, then vanishes by continuity and the two zero traces. For $0<\gamma<\min(\delta,1/2)$ the primitive gives $F=O(\min(s,y)^\gamma)$. For the forcing use Cauchy--Schwarz, and for the other term integrate $CR^{\gamma-2}$ over the shorter side, extending the longer side to infinity.
+
+Extend the forcing by zero to the region $s,y>0$, $sy\le1$. Extend the solution into $s\ge1$ there by
+\begin{equation}\label{vol}
+ F(s,y)=F(1,y)+\int_1^s\int_0^y K_d(u,v)F(u,v)\dd v\dd u
+\end{equation}
+and use the transposed formula across $y=1$. This is well defined since each integration rectangle stays in the region. As $|K_d(u,v)|\le C u^{-3}$ on the first wing, iterating with the $u$ variables ordered gives a factorial bound uniform on that wing. This proves uniqueness and a bound by $C\norm{F}_\infty$ of the original square. The same iteration preserves $O(y^\gamma)$ there. The double primitive identity holds on the extended region by addition of rectangles.
+
+Use
+\[
+ s=\ee^{\tau+x/2},\quad y=\ee^{\tau-x/2},\quad
+ w(\tau,x)=F(s,y),\quad g(\tau,x)=\ee^\tau f_0(s,y).
+\]
+The absolute Jacobian is $\ee^{2\tau}$, so $\norm{g}_2=\norm{f_0}_2$. Since $s\partial_s=\tfrac12\partial_\tau+\partial_x$ and $y\partial_y=\tfrac12\partial_\tau-\partial_x$, the equation is
+\begin{equation}\label{wave}
+ \tfrac14 w_{\tau\tau}+A_d w=\ee^\tau g,\qquad
+ A_d=-\partial_x^2-(d^2-\tfrac14)\sech^2 x,\qquad \tau<0 .
+\end{equation}
+The extension has $|w|\le C_F\ee^{\gamma\tau-\gamma|x|/2}$. In particular $w$ is continuous into $L^2_x$ up to $\tau=0$.
+
+For $d\ge1$ write $q_d=d-1/2$ and $L_d=\partial_x+q_d\tanh x$. Then
+\[
+ L_d^*L_d=A_d+q_d^2,\qquad L_d L_d^*=A_{d-1}+q_d^2 .
+\]
+The operator $A_d$ is self-adjoint on $H^2(\R)$ by bounded perturbation. The kernel of $L_d$ is spanned by $\sech^{q_d}x$ and $L_d^*$ has trivial kernel. By polar decomposition the remaining part of $A_d$ is unitarily equivalent to $A_{d-1}$. Since $A_0\ge0$, the negative spectrum consists of simple eigenvalues $-\mu^2/4$ for $\mu=1,3,\ldots,2d-1$. Fix real normalised eigenfunctions $\varphi_{d,\mu}$. They are multiples of $\sech^{\mu/2} x$ times polynomials in $\tanh x$, by iterated raising with $L_l^*$. In particular they are in $L^1$. Define
+\[
+ (\cB_1 F)_\mu=\br{w(0)}{\varphi_{d,\mu}} .
+\]
+The wing bound and integrability give the asserted supremum continuity. For side $b$ apply these same functionals to $F(b\,\cdot,b\,\cdot)$.
+
+\paragraph{Spectral solution in both directions.}
+On the nonnegative spectral subspace, with restriction $A_+$, use
+\begin{equation}\label{pos}
+ w_+(\tau)=4\int_{-\infty}^{\tau}
+ \frac{\sin(2(\tau-v)\sqrt{A_+})}{2\sqrt{A_+}}\ee^v g_+(v)\dd v .
+\end{equation}
+At spectral value zero the quotient is $\tau-v$. Its norm is at most $\tau-v$, and after applying $\sqrt{A_+}$ at most $1/2$. Boundedness of the potential and Cauchy--Schwarz yield $\norm{w_+(\tau)}_{H^1_x}\le C\ee^\tau\norm{g}_2$. The formula is forced for any solution in our class. In fact project first to $[0,M]$ using $H^2$ spatial tests, permitted by approximation from compactly supported smooth tests. The projected second derivative is integrable at $-\infty$ by the exponential $L^2_x$ decay and the forcing. The first derivative thus has a limit, necessarily zero since the projected solution decays. Integration gives $O_M(\ee^{\gamma\tau})$ for that derivative, so even the initial term with a factor growing linearly in elapsed time disappears. Let $M\to\infty$ using the bounds above.
+
+For each negative component, with scalar forcing coefficient $g_\mu$, the unique decaying solution with endpoint $a_\mu$ is
+\[
+ w_\mu(\tau)=a_\mu\ee^{\mu\tau}+D_\mu(\tau)-\ee^{\mu\tau}D_\mu(0),
+ \qquad D_\mu(\tau)=-\frac2\mu\int_{-\infty}^0
+ \ee^{-\mu|\tau-v|}\ee^v g_\mu(v)\dd v .
+\]
+The derivative jump of the exponential kernel is $-2\mu$, giving the required $4\ee^\tau g_\mu$ after applying $\partial_\tau^2-\mu^2$. The second homogeneous branch $\ee^{-\mu\tau}$ is excluded. Splitting the integral at $\tau$, the two kernels after removing $\ee^\tau$ are $\ee^{-(1+\mu)(\tau-v)}$ for $v<\tau$ and $\ee^{-(\mu-1)(v-\tau)}$ for $v>\tau$. Only $\mu=1$ costs a factor $\sqrt{|\tau|}$ by Cauchy--Schwarz.
+
+Conversely, start with arbitrary $f_0,a$ and define $w$ by these formulas. They solve \eqref{wave} distributionally by spectral truncation and give continuity into $H^1_x$ up to $\tau=0$, by the same bounds and approximation of the forcing. Sobolev embedding gives \eqref{pt} throughout the region $sy\le1$ at scale one. The bound gives zero axes, continuity at the origin and power decay there since $q\le R/\sqrt2$. Thus the restriction is in the local class. Its double primitive identity holds on every finite rectangle in the region by the same integrability and rectangular increment argument, including at $sy=1$ by continuity. On the wings it consequently satisfies \eqref{vol} and its transpose. Uniqueness there identifies the continuation of the restriction with the constructed $w$, so its data really are $a$. This proves surjectivity as well as uniqueness.
+
+\paragraph{Slices and graph approximation.}
+For $0<s<1$ substitute $y=sv$ in the integral of $|K_d F|$. Apart from $C(\norm{f_0}_2+|a|)(1+\sqrt{|\log s|})$ an integrable majorant is
+\[
+           v^{3/2}(1+\sqrt{|\log v|})/(1+v^2)^2 .
+\]
+For $d=0$ no logarithm is needed. The primitive gives $F_s(s,y)=\int_0^y(f_0+K_dF)(s,v)\dd v$ for each fixed $y$, almost everywhere in $s$. This gives the slice bound up to $y=1$. Interchange the variables for the other slices. Dominated convergence in these formulas also gives continuity of slices in the tangential $H^1$ norm.
+
+Here is a cutoff proof that avoids a uniform borderline estimate on a moving logarithmic annulus. First approximate $f_0$ in $L^2$ by forcings vanishing for $\tau<-M$, keeping $a$ fixed. By the estimates just proved the solutions converge uniformly and in both first derivatives in $L^2$. After any fixed smooth localisation this is graph convergence, by the product rule. For each approximant separately, \eqref{pos} is zero sufficiently far to the past. Only a finite sum of
+\[
+ (sy)^{\mu/2}\varphi_{d,\mu}(\log(s/y))
+   = c_\mu (sy/R)^\mu p_\mu((s^2-y^2)/R^2)
+\]
+remains there for polynomials $p_\mu$. These are $O(R)$ with bounded gradients near the origin. Cut off to zero for $R<\ee^{-2N}$ and to one for $R>\ee^{-N}$ with a smooth rescaled logarithm. The mixed derivative commutator is $O(1/(NR))$ on the annulus and hence $O(N^{-1/2})$ in $L^2$. After this cutoff the localised function and its first and mixed derivatives are in $L^2$, with zero traces on the axes. Odd reflection across a zero axis creates no mixed derivative measure, since the tangential derivative of the common trace is zero. Convolution with an even product mollifier gives smooth functions with zero traces, still vanishing near the corner. If interior support is desired, cut such a smooth function off in strips of width $\delta$ at the axes. The derivative of the cutoff costs $O(1/\delta)$ against a tangential derivative $O(\delta)$ on a shrinking strip. The two strips intersect only where the function already vanishes. Taking the limits in this order proves graph approximation.
+
+\paragraph{The bounded term.}
+On the unit square let $f_b(s,y)=b^2 f(bs,by)$ and $W_b(s,y)=b^2 W(bs,by)$. Then $\norm{f_b}_2=b\norm{f}_2$ and $\norm{W_b}_\infty=O(b^2)$. Write $S(g,a)$ for the unit unperturbed inverse just proved. The equation for the scaled unknown is
+\[
+                 U=S(f_b,a)-S(W_b U,0).
+\]
+The second operator has norm $O(b^2)$ on continuous functions. The fixed point is itself $S(f_b-W_bU,a)$ and so has the required data and regularity. The uniform bound followed by \eqref{pt} for this forcing gives the scaled estimate. The graph assertion transfers since the perturbation is bounded.
+\end{proof}
+
+\section{The rank at the midpoint}\label{midpoint}
+Fix a sufficiently small $b$ and put $B=(0,b)\times(0,\pi)$. For each half of $B$ solve $HF=G$ with zero axes in its own $(s,y)$ coordinates and in the local class near the corner. Here $G$ is an arbitrary $L^2(B)$ forcing. First use \cref{solve} with right side $\epsilon G/2$ on the square. Then for $b\le y\le\pi/2$ use
+\begin{equation}\label{ext}
+ F(s,y)=F(s,b)+\frac{\epsilon}{2}\int_0^s\int_b^y(G-V_LF)(u,v)\dd v\dd u .
+\end{equation}
+The coefficient is bounded at fixed $b$. Ordering the $s$ variables gives a factorial bound on the iterates, proving existence and uniqueness. Every continuous solution with zero $s=0$ trace satisfies this formula by rectangular increments. For fixed forcing the solution set on this half is thus affine of dimension $d$. The solution with all corner data zero depends linearly on $G$. Its supremum, tangential $H^1$ slice norms and $L^2$ norms of the first derivatives are bounded by $C_b\norm{G}_{L^2(B)}$. Indeed differentiate \eqref{ext} once in either variable, using the known $H^1$ trace $F(\cdot,b)$ and Cauchy--Schwarz. The $s$ slices are continuous in $H^1_y$ by the primitive formula. The mixed derivative belongs to $L^2$ away from the corners.
+
+\subsection{Explicit homogeneous traces}
+For either half put
+\[
+ \alpha=-\log\tanh(s/2),\quad \beta=\log\tan(y/2),\qquad
+ X=\alpha+\beta,\quad Z=\alpha-\beta .
+\]
+Here $\beta\le0$. Denote by $e$ the parameter of the opposite corner. Since
+$\partial_s\alpha=-1/\sinh s$ and $\partial_y\beta=1/\sin y$, direct substitution gives
+\[
+              \frac{\sinh s\sin y}{2\epsilon}H=A_d^X-A_e^Z .
+\]
+Indeed $\cosh s\mp\cos y=\cosh(\alpha\pm\beta)/(\sinh\alpha\cosh\beta)$, with matching choices of signs.
+
+For $j\ge0$ put $\kappa=j+1/2$. For each parameter $l$ let $v_{l,j}$ solve
+\[
+ A_l v=-\kappa^2 v,\qquad
+ v(x)=\ee^{-\kappa x}(1+O(\ee^{-2x}))\quad(x\to+\infty).
+\]
+Only the decaying solution at the positive end is required here. For completeness, set $z=\ee^{-2x}$, $v=\ee^{-\kappa x}\sum_{a\ge0}c_a z^a$, $c_0=1$. The recurrence is
+\begin{equation}\label{frobenius}
+ a(a+\kappa)c_a=-(l^2-1/4)
+             \sum_{r=1}^a(-1)^{r-1}r c_{a-r}.
+\end{equation}
+Induction gives $|c_a|\le M^a$ for $M$ large, by taking $|l^2-1/4|\sum_{r\ge1} rM^{-r}<1$. The solution extends along the real axis by the regular ODE. A second solution grows at the positive end by reduction of order. When $j<l$ this normalised solution is the bound state of \cref{solve} up to scale. It also decays at the negative end. When $j\ge l$ no negative-end assertion is used.
+
+For $0\le j<d$ form
+\[
+ U_{d,e,j}(s,y)=v_{d,j}(X)v_{e,j}(Z).
+\]
+This is homogeneous for $H$. It belongs to the required half-rectangle class. In fact, writing $p=\tanh(s/2)$ and $q=\tan(y/2)$ gives $X=\log(q/p)$ and $Z=-\log(pq)$. Thus $|U_{d,e,j}|\le C\min(p,q)^{2\kappa}$ since the first factor decays at both ends and $Z$ is large positive for small $b$. At the midpoint $\beta=0$ we obtain
+\begin{equation}\label{traces}
+ P_j(s)=v_{m,j}(\alpha)v_{n,j}(\alpha)
+       =p^{2j+1}(1+O(p^2)),\qquad p=\tanh(s/2).
+\end{equation}
+The expansion is analytic in $p$ at zero after multiplying the two factors. The derivative has leading term $(2j+1)s^{2j}/2^{2j+1}$. The $d$ traces are independent, so the displayed solutions form a basis on this half by the dimension $d$ already proved.
+
+The traces are known functions. The equation for $v_{l,j}$ is Legendre's equation in the variable $\tanh x$, so that
+$v_{l,j}(x)=\Gamma(\kappa+1)\,\mathsf P^{-\kappa}_{l-1/2}(\tanh x)$ with the Ferrers function $\mathsf P$ \cite[Sections 14.2 and 14.8]{DLMF}. For $j=0$ this is elementary \cite[eq.~(14.5.12)]{DLMF}. With the angle $\vartheta$ given by $\cos\vartheta=1/\cosh s$ one gets
+\[
+ P_0(s)=\frac{\sin(m\vartheta)\sin(n\vartheta)}{2mn\sin\vartheta},
+\]
+where $\sin(m\vartheta)/m$ means $\vartheta$ if $m=0$. We do not use these formulas below.
+
+In particular the first half has traces $P_0,\ldots,P_{m-1}$ and the second has $P_0,\ldots,P_{n-1}$. The common traces agree as functions, including their normalisation. Thus the map from pairs of homogeneous solutions to the difference of their midpoint traces has rank $n$ and kernel dimension $m$. For the shared indices one can glue the two solutions. The result is even the single product in the original $t$ coordinates, since reflection interchanges $X,Z$ and $d,e$.
+
+\subsection{The mismatch produced by a forcing}
+Write $\widetilde F_G$ for the two separate solutions with zero corner data. Let $D_G(s)$ be their first midpoint trace minus their second, in that order. By the two primitive identities $D_G\in H^1(0,b)$, $D_G(0)=0$ and
+\begin{equation}\label{mis}
+ \cM G:=\frac{2D'_G}{\sqrt\pi}
+   =\br{G-V_L\widetilde F_G}{g_0}_t .
+\end{equation}
+The sign is a difference because the second half uses $\partial_t=-\partial_y$. The operator $\cM:L^2(B)\to L^2(0,b)$ is bounded by the edge estimates. Put
+\[
+             \cS=\operatorname{span}\{P'_j:0\le j<n\}
+             \subset L^2(0,b).
+\]
+Adding arbitrary homogeneous solutions shows that
+\begin{equation}\label{criterion}
+ \text{the halves can be joined continuously}\quad\Longleftrightarrow\quad
+                      \cM G\in\cS .
+\end{equation}
+There is no missing integration constant since every trace vanishes at $s=0$. When \eqref{criterion} holds, leave the first half unchanged and add $\sum_{j<n}a_j U_{n,m,j}$ to the second half with $\sum a_j P'_j=D'_G$. The coefficients are uniquely determined and bounded by $C_b\norm{G}_2$ because the trace derivatives are independent in a finite dimensional space. Denote this normalised solution by $F_G$. In particular
+\begin{equation}\label{localbound}
+ \sup_{0\le s\le b}\norm{F_G(s)}_{H^1_t}\le C_b\norm{G}_{L^2(B)} .
+\end{equation}
+For $n=0$ all the spans and sums here are zero.
+
+\paragraph{Why the join is in the local graph.}
+On a regular rectangle the primitive gives both first derivatives and the mixed derivative in $L^2$. Across a line $t=t_0$ the distributional defect of $\partial_s\partial_t$ is the tangential derivative of the trace jump times the line delta. The trace jump vanishes in $H^1_s$. Likewise across $s=s_0$ use the common $H^1_t$ trace. Thus the joined pieces have exactly the claimed mixed derivative. Near each corner use \cref{solve} with a smooth localisation supported away from the opposite edges of the corner square. Elsewhere localise, reflect oddly across any zero side, then mollify as in the lemma. Multiplication by a smooth cutoff is legitimate since its commutator uses just first derivatives and the function. These arguments also apply after continuing beyond $s=b$ below.
+
+\begin{lemma}\label{invert}
+On the short strip, identifying $\J h=h g_0$ there, the operator $\cA_b=\cM\J$ on $L^2(0,b)$ satisfies $\norm{1-\cA_b}\le C b$ for all small $b$. In particular it is invertible.
+\end{lemma}
+\begin{proof}
+For $G=\J h$, \cref{solve} on each square gives
+$|\widetilde F_G|\le C b^{3/2} q(1+\sqrt{|\log q|})\norm{h}_2$ with $q=\sqrt{sy}/b$. The factor $b^{3/2}$ uses the angular length $b$ in the forcing norm. Rescaling the potential integral to the unit square gives
+\[
+ \int_0^b |V_L\widetilde F_G|\dd y
+   \le C b^{1/2}(1+\sqrt{|\log(s/b)|})\norm{h}_2 .
+\]
+Its $L^2_s$ norm is $O(b)\norm{h}_2$. For $b\le y\le\pi/2$, $|V_L|\le Cs/y^3$, whose double integral on that rectangle is bounded independently of $b$. Up to ordinate $y$ the free terms of \eqref{ext} cost at most $C(b^{3/2}+y\sqrt b)\norm{h}_2$ because the forcing is constant in angle. Ordering the $s$ variables in the iterations bounds the sum by the exponential of half the integral of $|V_L|$ times this estimate. Thus
+\[
+ \int_b^{\pi/2}|V_L\widetilde F_G|\dd y
+ \le C s\sqrt b\,\norm{h}_2\int_b^{\pi/2} y^{-2}\dd y
+ \le C(s/\sqrt b)\norm{h}_2 .
+\]
+This again costs $O(b)\norm{h}_2$ in $L^2_s$. Apply \eqref{mis}.
+\end{proof}
+
+Equivalently, for arbitrary original corner data one can choose exactly one angularly constant forcing on $B$ making the halves agree. Indeed its image under $\cA_b$ must cancel $2/\sqrt\pi$ times the derivative of the homogeneous mismatch. The kernel of this map from $m+n$ data to the forcing consists precisely of the $m$ pairs with matching homogeneous traces.
+
+
+\section{Passing to the closed range}\label{count}
+
+We now show that restriction to $(0,b)$ gives a linear isomorphism
+\begin{equation}\label{isom}
+       \boxed{\quad \N\ \longrightarrow\ \cA_b^{-1}\cS .\quad}
+\end{equation}
+In particular, the local rank computation survives taking the closure of the global range.
+
+\paragraph{Limits of images.}
+For a core image $G=HF$ the local criterion \eqref{criterion} holds because the original $F$ already matches. It persists for every $G\in\overline{\ran H}$ by boundedness of $\cM$ and closedness of $\cS$, applied to the restriction to $B$. The normalised local solution exists and obeys \eqref{localbound} in either case. On $s\ge b$ propagate the slice at $b$ by the positive cosine equations
+\begin{equation}\label{prop}
+ f_r=\br F{e_r}_t,\qquad
+          2r f'_r=\br{G-V_LF}{g_r}_t,\quad r\ge1.
+\end{equation}
+These equations are necessary on each regular band by angular integration with the zero traces. To see that the normalisation still permits the correct mean equation, first take a core image. The original and normalised solutions on $B$ differ by a homogeneous pair with matching traces. Each such pair extends homogeneously for all $s>0$ by the explicit products after \eqref{traces}, since both factors are bound states for $j<m$. They are smooth up to the angular edges on regular radial bands by their polynomial forms. Subtract that extension from the original source. The result agrees with the normalised solution and has image $G$ locally, so it satisfies both \eqref{prop} and
+\begin{equation}\label{zeromean}
+                     \J^*G=\br{V_L F}{g_0}_t .
+\end{equation}
+
+The propagation is continuous. In fact on $\ell^2$ the right side of \eqref{prop} after division by $2r$ is affine with bounded linear part of norm $\le\norm{V_L(s)}_\infty/2$. Its forcing is locally integrable in $s$. The integral equation has a unique solution. Moreover
+\[
+ \norm{(r f'_r)_r}_{\ell^2}\le
+       \tfrac12(\norm{G(s)}_{L^2_t}+\norm{V_L(s)}_\infty\norm{F(s)}_{L^2_t}).
+\]
+Synthesis therefore yields $H^1_0$ angular slices continuous in $s$ and an $L^2$ mixed derivative on regular bounded bands. Since $\norm{V_L(s)}_\infty$ is integrable for $s\ge b$, Gronwall, \eqref{localbound} and Cauchy--Schwarz give
+\begin{equation}\label{mod}
+ \sup_{0\le s\le S}\norm{F(s)}_{H^1_t}\le C_b\sqrt{1+S}\,\norm{G}_2,
+                       \qquad S\ge1.
+\end{equation}
+For example one can integrate the weighted derivative estimate directly, using the equivalence of $\norm{(r f_r)}$ and the $H^1_0$ norm.
+
+The construction is linear, so \eqref{mod} applies to differences. For $G_i=HF_i\to G$ the normalised representatives converge on every bounded strip in the uniform $H^1_t$ slice norm. On regular bands \eqref{zeromean} passes to the limit. The local graph statement follows as well, since for any smooth radial cutoff of bounded support the extra term $2\chi' F_t$ converges in $L^2$. This proves the needed local solvability for limits without assuming that $\ran H$ itself is closed.
+
+\paragraph{Injectivity of restriction.}
+By \eqref{gram}, $\N=\{h:\J h\in\overline{\ran H}\}$. For such an $h$ the normalised representative satisfies
+\begin{equation}\label{ode}
+ 2r f_r'=-\br{V_L F}{g_r}_t,\qquad h=\br{V_L F}{g_0}_t
+\end{equation}
+on the open end, including the short strip. The coefficient of this homogeneous ODE on $\ell^2$ is analytic on every interior band, since it is composed of bounded transforms, multiplication by $V_L$ analytic in the angular supremum norm, and division by $2r$. Local Picard iteration on complex disks gives real analyticity of $f$ and hence of $h$. At $z=\ee^{-s}=0$, $V_L$ is analytic and $O(z)$ uniformly in angle, by writing the denominators with factors $1\pm2z\cos t+z^2$. The $1/z$ from changing variable cancels, giving a regular analytic ODE at zero and $h|_{z=0}=0$. Thus restriction is injective. Alternatively if the local $h$ is zero then its normalised local source is zero, and \eqref{ode} propagates zero.
+
+\paragraph{Surjectivity of restriction.}
+For $h_0\in\cA_b^{-1}\cS$, construct the normalised matching solution on $B$ with $G=\J h_0$. From its $H^1_0$ slice at $b$ solve the first equation of \eqref{ode} and define $h$ beyond $b$ by the second. The positive cosine coefficients and the constant coefficient exhaust $L^2_t$, hence $HF=\J h$ on regular bands. The common slice at $b$ gives the graph join already justified. The homogeneous equation and integrability of $\norm{V_L}_\infty$ on $[b,\infty)$ give uniformly bounded $H^1_t$ slices there, so $h=O(\ee^{-s})$ at infinity. Cut $F$ off smoothly between $R$ and $2R$ with derivative $O(1/R)$. The commutator has norm $O(R^{-1/2})$, and the omitted forcing tends to zero in $L^2$. These cutoffs are graph sources. Thus $\J h\in\overline{\ran H}$, as required.
+
+This proves \eqref{isom}. In particular
+\[
+                   \dim\N=\dim\cS=n .
+\]
+A basis is obtained by taking $\cA_b^{-1}P'_j$ on $(0,b)$ for $0\le j<n$ and continuing by \eqref{ode}. Equivalently use the second corner coordinate vectors with the first data zero. For a proposed full mean $a$ the compatibility tests are $\br a{h_j}=0$ for all members $h_j$ of either basis. Sufficiency follows from the closed-range argument below.
+
+\section{Compactness and extension costs}\label{costs}
+For the normalised representative of a core image $G$, \eqref{zeromean}, \eqref{mod} and \cref{solve} imply
+\begin{equation}\label{endest}
+ |(\J^*G)(s)|\le C_b\norm{G}_2
+ \begin{cases}
+  1+\sqrt{|\log s|},&0<s<b,\\
+  \sqrt{1+s}\,\ee^{-s},&s>1 .
+ \end{cases}
+\end{equation}
+At fixed $b$ the data of the representative on both squares are bounded by $C_b\norm{G}_2$ by the construction in \eqref{criterion}. Integrate $|V_L F|$ as in the slice proof of \cref{solve} at each corner, and use boundedness on the intervening angular band. When $n=0$, also $m=0$, and the logarithm can be omitted. On compact interior radial bands, \eqref{prop} controls $F_s$ in $L^2$ and \eqref{mod} controls $F_t$. Rellich compactness then gives precompactness of $F$, and by \eqref{zeromean} also of $\J^* G$, for $\norm{G}\le1$. The tails in \eqref{endest} are uniformly small in $L^2$. By density, $\J^*$ restricted to $\overline{\ran H}$ is compact. Its adjoint $Q\J$ is compact too. In particular
+\begin{equation}\label{tiny}
+ \norm{B_{(0,Y)}}=\norm{Q\J_{(0,Y)}}^2\le C_b Y(1+|\log Y|)\qquad(0<Y<b),
+\end{equation}
+with $C_bY$ sufficient for $n=0$.
+
+Since $B_I$ is compact positive and $0\le B_I\le1$, $1-B_I$ has a bounded inverse on the orthogonal complement of its kernel $\N$. Equation \eqref{gram} thus gives $\ran T=\N^\perp$ and the asserted closed range and codimension.
+
+\paragraph{Injectivity and the cost.}
+A zero mode of zero mean has only positive-frequency cosine coefficients $q_r$. Testing against radial bumps times $e_r$ gives $2r q'_r=\br{V_L Z}{e_r}_t$. This homogeneous system has integrable coefficient at infinity. Its $L^2$ solution vanishes by propagating backwards from a sequence of slices tending to zero in norm. This proves injectivity (also on the full right end).
+
+On $(0,Y)$, no nonzero member of $\N$ can be supported there by analyticity. Compactness and \eqref{gram} give $\norm{B_{(0,Y)}}<1$, and \eqref{tiny} gives the small interval upper bound. For $n>0$ let $P$ be the orthogonal projection onto $\N$. By compactness there is $c>0$ with
+\[
+ c(1-P)\le 1-B_I\le 1-P .
+\]
+Compress to $(0,Y)$ and take the infimum over unit vectors. Since the norm of $P$ restricted to this subspace equals the norm of restriction to $(0,Y)$ on $\N$ by adjointness,
+\[
+ C((0,Y))^{-2}\asymp
+ \min_{h\in\N,\ \norm{h}=1}\norm{h}_{(Y,\infty)}^2 .
+\]
+The Taylor coefficients at $z=0$ separate this finite dimensional space by analyticity, so finitely many already suffice. Elimination gives a basis with distinct initial powers $1\le d_1<\cdots<d_n=D$ and leading coefficients one. For each basis function $h_j$, $\ee^{d_jY}h_j(Y+x)$ tends in $L^2(0,\infty)$ to $\ee^{-d_jx}$ by the convergent power series. Their Gram matrix thus stays uniformly positive definite. Equivalence of coefficient and function norms gives a lower bound by a constant times $\ee^{-2DY}$ for the minimum. The last basis function gives the reverse bound. 
+
+\paragraph{Sharpness at a short interval.}
+We now give matching lower bounds. Indeed, by duality and density,
+\[
+ \norm{B_{(0,Y)}}=\sup_{F\in\operatorname{Dom}H,\ HF\ne0}
+             \frac{\norm{(\J^*HF)|_{(0,Y)}}^2}{\norm{HF}^2}.
+\]
+For $n=0$ take $F=Y\xi(s/Y,y/Y)$ at the second corner with a smooth nonnegative nonzero bump supported in $(1/4,1/2)^2$. Then $\norm{HF}=O(1)$ by scaling. At $s=Yv$ the mean tends in $L^2(0,1;dv)$ to a nonzero function, since the scaled singular potential has constant strict sign on the bump and the mixed derivative has zero mean. This gives a lower bound of order $Y$.
+
+For $n>0$ use the state $\varphi$ of $A_n$ at $-1/4$ and put
+\[
+ F_0(s,y)=\sqrt{sy}\,\varphi(\log(s/y)),\qquad R=\sqrt{s^2+y^2}.
+\]
+This is homogeneous of degree one and $P_n F_0=0$. In fact $\varphi(x)$ is $\sech^{1/2} x$ times a polynomial in $\tanh x$ nonzero at both endpoints. Start at $n=1$ and apply $-\partial_x+(d-1/2)\tanh x$ for $2\le d\le n$. The leading coefficients at the two infinities get multiplied by $d$ and $-d$, respectively. Hence $F_0$ is a constant times $(sy/R)$ times a polynomial in $(s^2-y^2)/R^2$, with bounded gradient and zero axes. In particular
+\[
+ \int_0^\infty(4n^2-1)\frac{sy}{(s^2+y^2)^2}F_0(s,y)\dd y
+ =\partial_s F_0(s,\infty)-\partial_s F_0(s,0)=c_0\ne0 .
+\]
+Here the first term denotes the limit as $y\to\infty$ at fixed $s>0$.
+
+Let $N=\log(b/\sqrt Y)$, with $b$ fixed as before. Take $F=F_0\chi(\log(b/R)/N)$ where $\chi$ is smooth, zero below zero and one above one. Use the corner lemma on a square of side $2b$, choosing $b$ small enough. This ensures that the support stays away from both opposite edges. The source is in the graph by \cref{solve}. The mixed derivative commutator is bounded by $C/(NR)$ on $\sqrt Y<R<b$ and zero elsewhere. Its squared norm is $O(1/N)$. The bounded remainder costs $O(1/N)$ in norm since the cutoff is at most $C\log(b/R)/N$ for $R<b$. For $0<s<Y$ the discarded tail of the displayed integral is $O(s^2/Y)$ by $|F_0|\le Cs$ and $y\gtrsim\sqrt Y$ there. The bounded potential remainder also contributes $O(s)$. Indeed the singular contribution to the mean tends uniformly to $2c_0/\sqrt\pi$, since $V_L=2K_n+O(1)$ in the second corner and the mixed derivative has zero angular mean at fixed $s>0$. Thus the mean is bounded away from zero throughout $(0,Y)$ for small $Y$, while $\norm{HF}^2=O(1/N)$. This proves the lower bound of order $Y|\log Y|$ for $\norm{B_{(0,Y)}}$. Since $C((0,Y))-1\sim\norm{B_{(0,Y)}}/2$, this proves the asserted short-interval laws.
+
+
+
+
+\section{The right end}\label{rightend}
+\paragraph{Failure of surjectivity.}
+Write $h_S=\eta(s-S)$ and $U=\ee^{-S}/2$. On the support of $h_S$, $U/\ee\le u\le U$. Let $d(t)$ be the distance to $\{0,\pi/2,\pi\}$, and let $\chi_\delta$ be zero for $d<\delta$, one for $d>2\delta$ and smooth with derivative $O(1/\delta)$. Take $\delta=A/U$ for a sufficiently large fixed $A$ depending on $k$. For $d\ge\delta$, $|2k+u\cos t|\ge u|\cos t|/2$, and
+\[
+ |\partial_s^i\partial_t^j(1/V_R)|\le C U^{-2}d^{-1-j},
+ \qquad 0\le i,j\le1 .
+\]
+Indeed $\sin t\,|\cos t|$ is comparable to $d$, the logarithmic $s$ derivative is bounded, and one angular derivative costs at most $C/d$. Use the core source
+\[
+ F_S=h_Sg_0\chi_\delta/V_R
+\]
+on this region, zero across the removed neighbourhoods and off the radial support. The discarded angular part costs $O(\sqrt\delta)$, while the mixed derivative costs $O(U^{-2}\delta^{-3/2})$ by integrating $d^{-4}$ and using the same bound on the transition regions. Thus
+\begin{equation}\label{small}
+ \norm{\Pi\J h_S}\le\norm{\J h_S-HF_S}\le C U^{-1/2}.
+\end{equation}
+Both intervals contain the support of $h_S$ once $S+1<Y$. By \eqref{small} an extension of that unit datum has norm at least $C^{-1}U^{1/2}$, which gives the stated cost lower bounds. For the series in \cref{thm:right} the supports are disjoint, so it is square integrable. An extension $Z$ would give
+$1/j\le C\norm{Z}\ee^{(Y-2j)/2}$ for every sufficiently large $j$, impossible.
+
+\paragraph{Density by subtraction at zero.}
+The next lemma works on either end. It also shortens the local inverse step of \cite[Sections 7--8]{Waves}, since it needs no differentiability of the transformed datum.
+\begin{lemma}
+For any $h\in L^2(I)$ with $\Pi\J h=0$, $h$ has a real analytic representative on the open end.
+\end{lemma}
+\begin{proof}
+Use the dilation $\Omega(F,G)=(H^*G,HF)$ and its transform $\mathcal F$ from \cite[Theorem 1.1]{Waves}. Put $c=\mathcal F(0,\J h)$ and $D=\operatorname{diag}((2\pi r)^{-1})$. Thus $D c\in L^2(\R;\ell^2)$ because $D$ is bounded and $\int\norm{D^{1/2}c}^2=\norm{h}^2$. The graph vectors
+\[
+ u_\epsilon=\mathcal F^*(\one_{|\sigma|>\epsilon}c/\sigma)
+ \quad\text{satisfy}\quad
+ \Omega u_\epsilon\longrightarrow (0,\J h)
+\]
+by the assumption. On a compact interior band $K$ let $\mathcal U_K$ synthesise the standing columns as in \cite[Section 3]{Waves}. From $u_\epsilon|_K$ subtract
+\[
+ \mathcal U_K(0)\int_{\epsilon<|\sigma|<1}D c(\sigma)\frac{\dd\sigma}{\sigma}.
+\]
+For each fixed $\epsilon>0$ the vector integral is in $\ell^2$ by Cauchy--Schwarz. Its synthesis is a local homogeneous solution in the angular coefficient equations, by finite sums and passage in $L^2(K)$ against compact radial tests. The subtraction agrees on overlapping bands. The corrected low energy contribution is
+\[
+ \int_{\epsilon<|\sigma|<1}
+ \frac{\mathcal U_K(\sigma)-\mathcal U_K(0)}{\sigma}
+ D c(\sigma)\dd\sigma .
+\]
+The quotient is bounded in operator norm by the analytic synthesis lemma of \cite{Waves}. Hence the integral converges in the band norm by Cauchy--Schwarz. The synthesis identity here follows first for finite channel truncations away from zero and then by the same boundedness on each truncated energy interval. High energies are unchanged. Only the coefficient equations are needed here. The subtracted vectors need not converge by themselves or belong to the global graph. Passing in the coefficient equations gives a local source satisfying \eqref{ode} with $V$ in place of $V_L$, on the whole interior. The same bounded analytic ODE argument applies.
+\end{proof}
+If $h$ annihilates the right means on $(-\infty,Y)$, extend it by zero. The lemma makes it analytic and it vanishes on $(Y,\infty)$. Thus it is zero, proving density and completing \cref{thm:right}. This last reasoning also works for any restriction whose complement has positive measure.
+
+\section{An independent count}\label{check}
+
+The codimension in \cref{thm:left} can be tested without the corner lemma and without the traces. By
+\eqref{gram} the number $n$ is the multiplicity of the eigenvalue one of $B_I$, and by duality and
+density the eigenvalues of $B_I$ are the stationary values of
+\begin{equation}\label{ratio}
+             \frac{\norm{\J^*HF}^2}{\norm{HF}^2}
+\end{equation}
+over sources $F$. So exactly $n$ independent directions should reach the value one. The program
+\texttt{count.py} computes the largest values over a space of about $400$ trial sources. It contains
+$\sin(rt)$ times polynomials in $z$, products of functions of $\alpha+\beta$ and of $\alpha-\beta$
+as in \cref{midpoint}, and the homogeneous solutions of each corner, cut off at the other one. The
+program works in floating point.
+
+\begin{center}\small
+\begin{tabular}{cclc}
+\toprule
+$m$ & $n$ & the $n$ largest values & the next value\\
+\midrule
+$0$ & $0$ & none & $0.0212$\\
+$0$ & $1$ & $0.999999$ & $0.1888$\\
+$1$ & $1$ & $0.999999$ & $0.1553$\\
+$0$ & $2$ & $1.000000$, $0.999999$ & $0.4872$\\
+$1$ & $2$ & $1.000000$, $0.999998$ & $0.4659$\\
+$2$ & $2$ & $1.000000$, $0.999997$ & $0.4692$\\
+$0$ & $3$ & $1.000000$, $1.000000$, $0.999999$ & $0.6609$\\
+$1$ & $3$ & $1.000000$, $1.000000$, $0.999998$ & $0.6357$\\
+$2$ & $3$ & $1.000000$, $1.000000$, $0.999998$ & $0.6660$\\
+$3$ & $3$ & $0.999998$, $0.999995$, $0.999989$ & $0.6501$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In all ten cases the first $n$ values are close to one, and there is a clear gap after them. The
+homogeneous corner solution for the eigenvalue $-1/4$ is essential for this. Without a usable trial
+function for it one of the $n$ values converges very slowly. For $(m,n)=(0,1)$ it was then still
+$0.71$ with $490$ functions. This is the logarithm of \cref{thm:left} again.
+
+\section{The orders at infinity}\label{orders}
+
+\Cref{thm:left} contains the exponent $D$, the largest order of vanishing of an obstruction at
+infinity. The proof gives only $D\ge n$. This section describes what the numbers suggest. The main
+statement in it is not proved. Put
+\[
+             \mathcal R=\{n-m+1,\ n-m+3,\ n-m+5,\ \ldots\}.
+\]
+
+\begin{quote}
+\textbf{Observation.} The orders of vanishing $d_1<\cdots<d_n$ of the members of $\N$ at $z=0$ seem to
+be the $n$ smallest positive integers that are not in $\mathcal R$, that is
+\[
+     1,\,2,\,\ldots,\,n-m,\qquad n-m+2,\ n-m+4,\ \ldots,\ n+m .
+\]
+In particular $D=m+n$, and the cost on a long interval grows like $\ee^{(m+n)Y}$.
+\end{quote}
+
+\paragraph{One free wave at a time.}
+A bounded solution of $HF=\J h$ near infinity is determined by its limit $F(\infty,\cdot)$, because
+\eqref{ode} is a homogeneous equation with an integrable coefficient. Take the limit $\sin(rt)$ and
+write $F=\sum_k z^kF_k(t)$ and $h=\sum_kh_kz^k$. In
+\[
+ V_L=\sum_{j\ge1}c_jz^j\sin(jt),\qquad c_j=j\big(1-4m^2-(-1)^j(4n^2-1)\big),
+\]
+the power $z^j$ occurs only with $\sin(jt)$. So $F_k$ contains no frequency below $r-k$, and the mean
+of $V_LF$ starts at the order $r$ or later. The map $(z,t)\mapsto(-z,\pi-t)$ changes the sign of $H$.
+Hence $h$ is an even or odd function of $z$ together with $r$. The coefficients are rational numbers.
+Exact arithmetic for the eleven pairs $(m,n)$ in part 1 of \texttt{count.py}, for $r\le m+n+3$ and
+through order $16$, gives the following. If $r$ is in $\mathcal R$, all coefficients of $h$ vanish.
+Otherwise the coefficient of $z^r$ is not zero. The first $m$ members of $\mathcal R$ are the
+frequencies of the pure sources of the left end \cite[eq.~(4.1)]{Masses}.
+
+\paragraph{Which waves occur.}
+Suppose that $h$ vanishes for every $r$ in $\mathcal R$. Then a member of $\N$ is a sum of these
+functions $h$ over $r\notin\mathcal R$, and its order is the first $r$ with a nonzero coefficient. The program fits the coefficients to the $n$ functions found in
+\cref{check}. In all nine cases with $n>0$ the $n$ by $n$ matrix that belongs to the first $n$
+allowed values of $r$ is far from singular. Its smallest singular value lies between $0.079$ and
+$0.74$ for functions of norm one, and the relative errors of the fits are
+at most $2\cdot10^{-4}$. So no member of $\N$ skips all of these $n$ values, and they are
+exactly the orders. This is evidence from numbers and not a proof.
+
+\paragraph{What remains.}
+Besides a proof of the observation, there is no upper bound for the cost at the right end. The
+construction there controls one family of nearly impossible means and does not rule out others of
+still greater cost. It is also open whether the means on the full right end are dense.
+
+\section{How the results were found, and the use of AI}\label{history}
+The paper answers a question that \cite{Waves} left open. A session of OpenAI's Codex had been asked
+to look back over the older papers of this series for mistakes. While it compared the estimates at
+the two corners, it found that they determine the number of missing means. Its first proof used the
+global estimate of \cite[Lemma 2.1]{Ends}. The session then audited its own paper. In doing so it
+wrote out the construction in \cref{corn}, found the midpoint traces and with them a second proof of
+the count, which is the one given here, and wrote the program \texttt{algebra.py}. That program
+checks the algebra of the bound states, the traces and the ranks in exact arithmetic for
+$0\le m\le n\le12$.
+
+\paragraph{Use of AI.}
+Codex wrote \cref{corn,midpoint,count,costs,rightend}, both theorems and most of \cref{answer}. A
+session of Anthropic's Claude then read the paper line by line and derived its main steps again. It
+wrote \texttt{count.py}, whose first version had an error in the trial functions for one corner. It
+also found the closed form of the traces and the observation of \cref{orders}, searched the
+literature, added the outside references with the sentences that go with them, drew
+\cref{fig:corners}, and set the paper in its present form. The paper has not yet been read by an
+independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Waves}
+J.~Z. Fitch, All the waves of one end, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Masses}
+J.~Z. Fitch, Which wave at zero?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, \url{https://dlmf.nist.gov}, F.~W.~J. Olver et al., eds.
+
+\bibitem{DoleckiRussell1977}
+S.~Dolecki and D.~L. Russell, A general theory of observation and control, \emph{SIAM J. Control
+Optim.} 15 (1977) 185--220; doi:\href{https://doi.org/10.1137/0315015}{10.1137/0315015}.
+
+\bibitem{Douglas1966}
+R.~G. Douglas, On majorization, factorization, and range inclusion of operators on Hilbert space,
+\emph{Proc. Amer. Math. Soc.} 17 (1966) 413--415;
+doi:\href{https://doi.org/10.1090/S0002-9939-1966-0203464-1}{10.1090/S0002-9939-1966-0203464-1}.
+
+\bibitem{Posilicano2013}
+A.~Posilicano, On the many Dirichlet Laplacians on a non-convex polygon and their approximations by
+point interactions, \emph{J. Funct. Anal.} 265 (2013) 303--323;
+doi:\href{https://doi.org/10.1016/j.jfa.2013.05.013}{10.1016/j.jfa.2013.05.013}; it states the
+theorem of M.~Sh. Birman and G.~E. Skvortsov, \emph{Izv. Vyssh. Uchebn. Zaved. Mat.} (1962), which is
+in Russian.
+
+\end{thebibliography}
+
+\end{document}

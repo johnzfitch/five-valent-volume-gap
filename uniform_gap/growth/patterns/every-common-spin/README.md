@@ -58,6 +58,14 @@ The common spin enters only through Γ(J + 1 + ip), and this term is the same fo
 
 This was a conjecture in the first version of the note. Theorem 1.1 of [*Two Reflections at Fixed Common Spin*](reflections.pdf) proves it for every fixed J, with an error of at most a negative power of 2B + 1 in q/(2(2B + 1)). **Where the gamma function comes from:** at the first end the volume operator is twice a Casimir operator of the Lorentz group, in a product of two representations. Its waves are known, and the end reflects them with a factor Γ(J + 1 − ip)/Γ(J + 1 + ip). The other end is the same problem in reverse, with two large labels, and gives the same factor again.
 
+**Each end separately.** [*Which Wave at Zero?*](../waves/masses.pdf) describes the two ends of the strip, where J grows with the outer spins, by two phases θ_L and θ_R. Let R_L and R_R be the reflection factors of the two ends at fixed J. Then
+
+$$
+R_L=-2^{4ip}\,W\,e^{2i\theta_L},\qquad R_R=-2^{-4ip}\,W\,e^{2i\theta_R},\qquad W=\frac{\Gamma(J+1-ip)}{\Gamma(J+1+ip)}.
+$$
+
+So a fixed and a growing common spin differ only by the factor W, and it is the same at both ends. The powers of two move length from one end to the other and cancel in the product. A session of OpenAI's Codex found this when it read the older papers again. It follows from the explicit formulas of the two papers with Γ(z)Γ(1 − z) = π/sin(πz). For J = ½ and J = 1 the product gives back the phase of *The Sharp Five-Valent Gap at Common Spin One Half*.
+
 ## What it contains
 
 - **The strip.** For large J the term 2 arg Γ(J + 1 + ip) is close to 2p log(J + ½). Then p is multiplied by log((2B + 1)/(J + ½)²), which is the length L of the strip.

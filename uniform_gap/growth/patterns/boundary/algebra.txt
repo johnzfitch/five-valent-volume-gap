@@ -1,0 +1,6 @@
+Exact arithmetic. All assertions passed.
+Bound-state ODEs and endpoints 78
+Gram entries including diagonal 650
+Critical flux integrals 12
+Decaying solutions including non-bound cases 156 through coefficient 14
+Seam ranks and nullities 91 for 0 <= m <= n <= 12

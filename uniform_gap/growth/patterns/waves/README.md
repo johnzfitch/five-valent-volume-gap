@@ -17,10 +17,11 @@ They continue the four papers in [`phase`](../phase/README.md). Let T be the equ
 
 **Known before.** For Dirac operators and differential forms on manifolds with a cylindrical end, Müller and Müller–Strohmaier have the time delay, the spectral expansion and the orthogonality at zero energy. The papers say where. In those problems finitely many channels are open at each energy. Here all are.
 
+**Answered since.** What happens to a prescribed mean when the interval reaches the physical boundary is in [*Prescribing the Mean up to the Boundary*](../boundary/boundary.pdf).
+
 **Open.**
 
 - Whether fewer than six coefficients are enough.
-- What happens to the least extension of a prescribed mean when the interval reaches the physical boundary.
 - Bounds that hold for growing differences or indices.
 
 ## The programs
