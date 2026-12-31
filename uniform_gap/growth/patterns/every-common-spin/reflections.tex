@@ -58,14 +58,14 @@ eigenvalues of $8T$, where
  T=\mathbf J_1\cdot
    (\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5)
 \]
-acts on invariants. This is the operator of \cite{Patterns}. There $J$ grows like the square root of
+acts on invariants. This is the operator of \cite{Law}. There $J$ grows like the square root of
 the outer spins. Here it is fixed.
 
 Fix $J>0$ integral or half-odd-integral, fix all four outer differences
 and suppose the total spin sum is integral. Write $M=2B+1$ with $B$
 the second smallest outer spin. Pair the outer spins with sums plus
 one $a,b$, absolute differences $m,n$, $m$ integral and $n-J$ integral.
-Put $k=a-b$, $\cD=(m+n,m-n,k)$. As in \cite{Phase} set
+Put $k=a-b$, $\cD=(m+n,m-n,k)$. As in \cite{OnePhase} set
 \[
  \cG(z)=\frac{\Gamma(1+z)^2}{\prod_{d\in\cD}\Gamma((1+d+z)/2)},
  \qquad Q(z)=\cG(z)/\cG(-z).
@@ -91,7 +91,7 @@ depending on the fixed data, the sorted levels satisfy
 \]
 \end{theorem}
 The rule \eqref{phase} was a conjecture in the note \cite{Numbers}. For large $J$ the gamma term is close to
-$2p\log(J+\half)$, and \eqref{phase} goes over into the rule of \cite[Theorem 1.1]{Phase} for the
+$2p\log(J+\half)$, and \eqref{phase} goes over into the rule of \cite[Theorem 1.1]{OnePhase} for the
 strip. The cases $J=\half$ with outer spins $j-\half,j,j,j$ and $J=1$ with four equal outer spins
 are known from \cite[Theorem 1.2]{Sharp}.
 
@@ -111,7 +111,7 @@ No estimate is claimed for growing $J$, or for the splitting of a tie
 on the scale of the remainder.
 
 \paragraph{The grid.}
-Use the grid section of \cite{Patterns}. With $\epsilon=1$ on sources $S$ and
+Use the grid of \cite[Section 2]{Law}. With $\epsilon=1$ on sources $S$ and
 $0$ on outputs $P$, take
 \[
  \ell=i+l+\epsilon,\qquad t=J+i-l,\qquad
@@ -752,9 +752,9 @@ Here $b$ as a list index is an integer. In the half-odd case
 the factors with $n-m$ and $n+m$ differ by $2m$, so only the
 intervening odd thresholds remain, folded by absolute value.
 The right list is the large-charge limit. These are the lists
-of \cite{Ends} truncated at $J$.
+of \cite[Section 2]{OnePhase} truncated at $J$.
 
-Choose the pairing in the proof of true nullity in \cite{Ends}.
+Choose the pairing in the proof of true nullity in \cite[Section 6]{OnePhase}.
 For one outer residue class use the middle two first. For three of
 one residue use the largest two of those three first.
 Then $\cA\subseteq\cB$. In the first case $|k|\le n-m$ with
@@ -866,7 +866,7 @@ at $a=2^{20}$. In four patterns the error of the levels is roughly halved when t
 spins are doubled. These tests are not part of the proofs. The same session added the paragraph
 on the Lorentz group in \cref{discrete}. It searched the literature and added the outside
 references, except \cite{DS2019}, with the sentences that go with them, and it set the paper in
-its present form. The formula also gives the place $B=178{,}523$ that \cite{Crossing} mentions
+its present form. The formula also gives the place $B=178{,}523$ that \cite{OnePhase} mentions
 for $J=\tfrac32$. The paper has not yet been read by an independent human expert, and it has not
 been formalised.
 
@@ -936,20 +936,16 @@ S.~E. Derkachov and V.~P. Spiridonov, The $6j$-symbols for the $SL(2,\mathbb C)$
 \emph{Theor. Math. Phys.} 198 (2019) 29--47; doi:\href{https://doi.org/10.1134/S0040577919010033}{10.1134/S0040577919010033};
 numbering as in arXiv:1711.07073v2.
 
-\bibitem{Crossing}
-J.~Z. Fitch, A crossing at the bottom of the strip, draft (December 2026);\newline
+\bibitem{OnePhase}
+J.~Z. Fitch, One phase for the low levels, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{Uniform}
 J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
-\bibitem{Patterns}
-J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
-\url{https://github.com/johnzfitch/five-valent-volume-gap}.
-
-\bibitem{Phase}
-J.~Z. Fitch, One equation for the five-spin strip, draft (December 2026);\newline
+\bibitem{Law}
+J.~Z. Fitch, The square-root law, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{Numbers}
@@ -959,10 +955,6 @@ J.~Z. Fitch, Patterns in the numbers of the five-spin papers, note (December 202
 
 \bibitem{Sharp}
 J.~Z. Fitch, The sharp five-valent gap at common spin one half, draft (December 2026);\newline
-\url{https://github.com/johnzfitch/five-valent-volume-gap}.
-
-\bibitem{Ends}
-J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{Neretin2020}

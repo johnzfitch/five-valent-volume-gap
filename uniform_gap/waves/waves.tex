@@ -1,0 +1,1657 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the drafts this paper is made from.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Waves at the Ends},pdfauthor={John Zachary Fitch},
+  pdfsubject={The standing waves at each end of the five-spin half-strip: their overlaps, the choice of the wave at zero energy, the two masses whose sum is the length correction, a unitary transform for the nonzero spectrum, and zero modes with any prescribed angular mean},
+  pdfkeywords={loop quantum gravity, volume operator, scattering phase, time delay, threshold solutions, eigenfunction expansion,
+  spectral measure, infinite-dimensional kernel, digamma function,
+  MSC 2020 81Q10, 35P10, 35P25, 47A53, 47A70, 33C05, 33B15, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\Om}{}\renewcommand{\Om}{\mathfrak D}
+\providecommand{\ol}{}\renewcommand{\ol}{\overline}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+
+\begin{document}
+
+\begin{center}
+\estitle{Waves at the Ends}\\[4pt]
+\essubtitle{Masses, a unitary transform and the zero modes of the five-spin strip}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Each of the two ends of a long five-spin strip has an explicit
+standing wave for every angular frequency and every energy. We compute the
+overlap of any two waves of one end. Continued to energy zero, the standing wave
+selects exactly one of the possible adjoint solutions, the one
+of least renormalised mass. We compute both end masses at every frequency.
+Their sum, with the deficit sign, is the correction to the length in the
+equation for the levels. At a free left end the angular products
+are rational functions, which we determine in reduced form.
+The waves of each end give a unitary transform for the whole nonzero
+spectrum, which is absolutely continuous with one copy of the real line per
+frequency. For half-odd common spin nothing is left over. For integral common spin
+the zero modes are so many that on any compact interval in the interior their
+angular mean can be any square-integrable function, with bounded linear
+dependence on the data.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35P10, 35P25, 47A53, 47A70, 33C05, 33B15, 83C45.
+\end{quote}
+
+\section{The two ends and their waves}\label{masses:S1}\label{transform:S1}\label{transform:two}
+
+Use the fixed-difference strip limit for the equal-weight
+operator $8T$ as in \cite{Law}. The four outer spins keep their
+differences while the common spin $J$ and the second smallest outer spin $B$ grow with
+$(J+1/2)/\sqrt{2B+1}\to c=\ee^{-L/2}$. The levels, divided by $2(2B+1)$, tend to the singular values of
+an operator on a half-strip. For large $L$ the strip is long, and each of its two ends
+can be studied by itself.
+
+\paragraph{The operators.}
+Pair the four outer spins with absolute differences $m,n$ such
+that $m$ and $n-J$ are integers. Take $m\le n$ for integral
+$J$. Write $k$ for the first pair sum minus the second.
+Then $k-J$ is integral. At the left end measure distance
+by $y=s>0$. At the right use $y=L-s\in\mathbb R$, so on
+\emph{both} ends the free cylinder extends to $+\infty$.
+Let $I_E$ be the respective interval, $E=L,R$ as subscripts.
+In $L^2(I_E\times(0,\pi),\dd y\dd t)$ take
+\begin{align}
+ H_E&=2\partial_y\partial_t+V_E,\notag\\
+ V_L&=\frac{\sinh y\sin t}{2}
+ \left(\frac{1-4m^2}{(\cosh y-\cos t)^2}
+             +\frac{4n^2-1}{(\cosh y+\cos t)^2}\right),\notag\\
+ V_R&=-\half u\sin t\,(2k+u\cos t),\qquad u=\ee^{-y}/2.
+ \label{masses:ends}
+\end{align}
+Reversing the right coordinate has been accompanied by negating
+the right operator. In a pair $(F,G)$ we call $F$ the source and $G$ the
+adjoint component. In singular pairs we negate the source
+at the right end, keeping the adjoint component.
+
+Write $H$ and $V$ for either end. Use graph closure on smooth sources
+of bounded radial support with zero traces at $t=0$ and, for
+integral $J$, at $t=\pi$. On the left impose zero trace also at
+$y=0$ and take the core to vanish near the corners. Use the
+Hilbert adjoint $H^*$. A solution on a physical end is required
+to lie in the indicated graphs after every smooth radial cutoff
+equal to one for $y\ll0$ (near zero on the left) and zero for
+large positive $y$. Put
+\[
+ \Om=\begin{pmatrix}0&H^*\\ H&0\end{pmatrix},\qquad
+ U=\binom FG,\qquad
+ \Om U=\sigma U.
+\]
+On the full $L^2$ pair space this block operator on the direct sum
+of the two domains is self-adjoint by closedness of $H$. For such a physical
+solution $U$ and such a cutoff $\chi$, the vector $\chi U$ lies in the graph
+with image $\sigma\chi U+[\Om,\chi]U$.
+
+Work over $\mathbb C$. Write $\br{\,\cdot\,,\,\cdot\,}$ for the inner product and
+$[\,\cdot\,,\,\cdot\,]$ for the
+bilinear integral of products, summing components when present. The two agree on
+real functions. A subscript $t$ means integration in $t$ alone.
+
+\paragraph{The waves.}
+Use angular frequencies $r=1,2,\ldots$ for integral $J$ and
+$r=1/2,3/2,\ldots$ for half-odd $J$. Write $e_r,g_r$ for
+$\sqrt{2/\pi}$ times $\sin(rt),\cos(rt)$, respectively.
+For integral $J$ include $g_0=1/\sqrt\pi$ in the cosine basis.
+Set
+\begin{align}
+  p&=\sigma/(2r),\quad \kappa=r+\ii p,\notag\\
+  T_L(\zeta)&=\frac{2^{-\zeta}\Gamma(1+\zeta)}
+  {\Gamma((1+\zeta+m+n)/2)\Gamma((1+\zeta+m-n)/2)},\qquad
+  T_R(\zeta)=\frac{2^{\zeta}\Gamma(1+\zeta)}{\Gamma((1+\zeta+k)/2)} .
+  \label{masses:gam}
+\end{align}
+Choose the phases modulo $\pi$, continuously lifted for $p>0$
+and continued analytically along the real axis,
+\begin{equation}\label{masses:angles}
+ \theta_L=\pi/2+\arg[T_L(\kappa)/T_L(-\kappa)],\qquad
+ \theta_R=-\pi/2+\arg[T_R(\kappa)/T_R(-\kappa)] .
+\end{equation}
+Subscripts $r$ or $E$ may be omitted. The normalisation at
+$+\infty$ is
+\begin{equation}\label{masses:norm}
+ U^r_\sigma(y)=\mathring U^r_\sigma(y)+O(\ee^{-y/2}),\qquad
+ \mathring U^r_\sigma(y)=
+ \binom{\sin(py+\theta_E)e_r}{\cos(py+\theta_E)g_r}
+ \quad\text{in }H^1_t.
+\end{equation}
+We call $\mathring U^r_\sigma$ the plane pair. Independent overall signs in the
+channels $r$ make no difference.
+
+\begin{theorem}{Overlaps at two energies}{masses:mass}
+For either end and every $r$ there are real solutions
+\eqref{masses:norm} analytic in $\sigma\in\mathbb R$ on interior
+bands and in the cutoff graphs. The estimate in \eqref{masses:norm}
+holds locally uniformly with each fixed number of parameter
+derivatives. Use real inner products. Then
+\begin{align}
+ &\lim_{Y\to\infty}\left[
+ \int_{I_E\cap(-\infty,Y)}\br{U^r_\sigma,U^l_\tau}_t\dd y
+  -\int_0^Y\br{\mathring U^r_\sigma,\mathring U^l_\tau}_t\dd y\right]\notag\\
+ &\hspace{30mm}
+ =\one_{r=l}\,2r\,
+ \frac{\sin(\theta_{E,r}(\sigma)-\theta_{E,r}(\tau))}
+ {\sigma-\tau} .\label{masses:gram}
+\end{align}
+Take the continuous value at equal energies. In particular
+the squared mass through $Y$ is $Y+2r\partial_\sigma\theta_E+o(1)$.
+\end{theorem}
+
+A frequency is called free if at zero it admits a source
+solution with limiting value $e_r$, and closed otherwise. Denote by $M_E(r)$ the
+deficit at zero, the limit of $Y$ minus the squared mass
+through $Y$. Define
+\[
+ G(r,d)=\half\left[
+ \psi\left(\frac{1+r+d}2\right)+
+ \psi\left(\frac{1-r+d}2\right)\right],\qquad
+ S_r=\psi(r)+\psi(1+r)
+\]
+with $\psi=\Gamma'/\Gamma$ and its finite part at poles.
+In particular $G(r,d)=G(r,-d)$ on the lattice used here.
+
+\begin{theorem}{The wave at zero}{masses:zero}
+At a free frequency the wave $U^r_0$ is pure source. At every
+other frequency it is pure adjoint. Choose its sign to give
+$e_r$ or $g_r$ at infinity. In the latter case the adjoint
+profile $G_*$ is the unique one of minimum renormalised mass
+among all solutions differing from it by an $L^2$ function.
+The excess for $G_*+Z$ is exactly $\norm Z^2$. The two
+deficits, in both the free and closed cases, are
+\begin{align}
+ M_L(r)&=G(r,n-m)+G(r,n+m)-S_r+2\log2,\notag\\
+ M_R(r)&=G(r,|k|)-S_r-2\log2 .\label{masses:deficits}
+\end{align}
+\end{theorem}
+
+The two formulas in \eqref{masses:deficits} were first guessed from numbers, see \cref{masses:S8}.
+The right deficit has the opposite sign from the number that the
+right end subtracts in \cite[Section 11]{OnePhase}. The constant $2\log2$ moves from
+one end to the other with the normalisations in \eqref{masses:gam}.
+The sum is $C_r$ in \cite{Hearing}, since $|n-m|,n+m,|k|$ are
+the three absolute differences of pair sums. \Cref{masses:glue}
+relates the two ends to the levels directly.
+
+\paragraph{All energies at once.}
+The same waves resolve the operator of each end.
+
+\begin{theorem}{The standing waves resolve the nonzero spectrum}{transform:planch}
+For pairs $h$ supported on compact interior radial bands put
+\[
+   (\cF h)_r(\sigma)=[h,U^r_\sigma],\qquad
+   \cK=\bigoplus_r L^2\left(\mathbb R,\frac{\dd\sigma}{2\pi r}\right).
+\]
+This map extends to a partial isometry onto $\cK$. Its kernel
+is $\ker\Om=0\oplus\ker H^*$. On the orthogonal complement
+it conjugates $\Om$ to multiplication by $\sigma$. Its adjoint
+is given in the $L^2$ sense by
+\[
+       \cF^*c=\sum_r\int_\mathbb R
+                       U^r_\sigma c_r(\sigma)\frac{\dd\sigma}{2\pi r}.
+\]
+\end{theorem}
+
+\begin{theorem}{The mean of a zero mode can be prescribed}{transform:mean}
+For half-odd $J$, $\ker H^*=0$. For integral $J$ and any
+nondegenerate compact interval $K$ interior to the radial
+domain, the map
+\[
+         Z\longmapsto [Z(y,\cdot),g_0]_t\big|_K,
+           \qquad \ker H^*\longrightarrow L^2(K)
+\]
+is onto with a bounded linear right inverse. More precisely,
+the product of this map with its adjoint is the identity
+minus a compact positive operator of norm strictly below one.
+\end{theorem}
+
+In particular the ambiguity that \cref{thm:masses:zero} resolves is
+infinite dimensional on either integral end. \Cref{thm:transform:tailthm}
+extends \cref{thm:transform:mean} to the whole remaining cylinder. The results
+are for the two separate end operators. The joined strip
+at fixed positive $c$ has compact source graph and discrete
+positive levels \cite{Law}.
+
+\paragraph{Known before.}
+At equal energies \eqref{masses:gram} is a time delay in the sense of Eisenbud and Wigner, the energy
+derivative of a scattering phase. M\"uller proves such a formula for Dirac operators on
+manifolds with a cylindrical end \cite[eq.~(4.29)]{Muller1994}, and M\"uller and Strohmaier
+for differential forms, from a two-energy identity of the same kind
+\cite[Proposition A.1 and eq.~(173)]{MS2010}. M\"uller and Strohmaier also find the selection rule of
+\cref{thm:masses:zero} for their harmonic forms. The limits of
+generalised eigenforms at zero energy are orthogonal to all square-integrable harmonic forms
+\cite[Corollary 2.11]{MS2010}. The analogue of \cref{thm:transform:planch} for Dirac operators
+on a manifold with a cylindrical end is due to M\"uller
+\cite[Theorem 4.10 and eq.~(4.11)]{Muller1994}.
+
+In those problems the operators are elliptic, each energy meets finitely many channels, and the
+square-integrable zero modes of a harmonic problem of this kind
+form a space of finite dimension \cite[Remark 2.13]{MS2010}. Here the leading part
+$2\partial_y\partial_t$ is hyperbolic, and every channel $r$ is open at every energy.
+The estimates of \cref{transform:evolution,transform:analytic,transform:read}
+have to hold for all $r$ at once, and \cref{thm:transform:mean} shows how large the space of zero modes
+can be.
+
+\paragraph{Plan.}
+\Cref{masses:S2,masses:S3,masses:S4} construct the waves and prove
+\cref{thm:masses:mass,thm:masses:zero}. \Cref{masses:S5} passes to the levels of the strip, and
+\cref{masses:S6,masses:S7} treat the angular products at a free left end.
+\Cref{transform:S2,transform:S3,transform:S4,transform:S5,transform:S6} prove
+\cref{thm:transform:planch}, and \cref{transform:S7,transform:S8} treat the zero modes.
+
+\section{Normalised solutions away from zero}\label{masses:waves}\label{masses:S2}
+
+We spell out the parts of the ordinary construction
+\cite[Sections 7--9]{OnePhase} used below. In the left coordinate
+$w=y+\ii t$ or the right coordinate $w=-y+\ii t$ of \cite{OnePhase}, use
+$D=\partial_w^2-\mathcal V(w)$ with
+\[
+ \mathcal V_L(w)=\frac{m^2-1/4}{2(\cosh w-1)}
+      -\frac{n^2-1/4}{2(\cosh w+1)},\qquad
+ \mathcal V_R(w)=v^2/4+kv/2,\quad v=\ee^w/4 .
+\]
+In these coordinates $2\ii(D-\ol D)$ gives $H_L$ and the
+right operator there, which is $-H_R$ here, respectively. Take $p>0$.
+The solutions of $Df=\zeta^2 f/4$ normalised to have leading
+term $\ee^{\zeta w/2}$ at the cylinder are as follows. Write
+$b=\sech^2(w/2)$, $a_\zeta^\pm=(1+\zeta+m\pm n)/2$. Then
+\begin{align}
+ f^L_{-\zeta}(w)&=2^{-\zeta}b^{\zeta/2}(1-b)^{(m+1/2)/2}
+ {}_2F_1(a_\zeta^+,a_\zeta^-;1+\zeta;b),\notag\\
+ f^R_\zeta(w)&=\ee^{\zeta w/2}\ee^{-v/2}
+ {}_1F_1((1+\zeta+k)/2;1+\zeta;v) .\label{masses:series}
+\end{align}
+Continue from real $w$ near the cylinder. The lower singular
+coefficient of $f^L_{-\zeta}$ is a common nonzero multiple of $T_L(\zeta)$,
+using the logarithmic coefficient for $m=0$. The growing
+coefficient of $f^R_\zeta$ on the positive ray is $T_R(\zeta)$. These
+are the Gauss and Kummer evaluations of \cite[Section 9]{OnePhase}.
+
+Set $\alpha=\theta_L$ or $-\theta_R$, respectively, and take
+\begin{equation}\label{masses:K}
+ \Psi=\sqrt{2/\pi}\,\Rs\{\ee^{\ii\alpha}
+                      f_\kappa(w)\ol{f_{-\kappa}(w)}\}.
+\end{equation}
+Use its even part in $t$ for $G$. Use its negative odd part
+for $F$ on the left, its odd part on the right. Indeed
+$D\Psi=(\kappa^2/4)\Psi$ and $4\Is(\kappa^2/4)=\sigma$. Reflection in
+$t$ anticommutes with the mixed operator. This proves the
+pair equations and \eqref{masses:norm} follows from the leading terms.
+A translation $w\mapsto w+2\pi\ii$ multiplies $\Psi$ by
+$\epsilon=(-1)^{2J}$, giving the required angular traces
+including $G(y,\pi)=0$ for half-odd $J$.
+
+\paragraph{The physical boundaries.}
+Here are details of the graph conditions and their parameter
+dependence. Call a column null if replacing the two entries
+$f_\kappa,f_{-\kappa}$ in \eqref{masses:K} by that column gives zero.
+On the left, $\alpha$ makes the lower singular column
+$(T_L(-\kappa),T_L(\kappa))^{\mathsf T}$ null. Scale the two ordinary
+solutions separately to have lower singular coefficient one.
+The form becomes a real multiple of the imaginary skew form.
+The half-turn argument of \cite[Lemma 8.1]{OnePhase} uses only
+the corner indices and the diagonal multipliers
+$\ee^{\pm\pi\ii\kappa}$ and so applies unchanged. It makes the
+form invariant under the lower half-turn and makes the upper
+singular column null. In particular $F(0,t)=0$.
+
+At a corner of index $d$ the two exponents are $1/2\pm d$.
+Without the singular square the products are $O(h)$ with
+bounded first derivatives at distance $h$, apart from a
+multiple of $h\log h$ when $d=0$. This last term is even
+at that corner and disappears from $F$. Cutting $F$ off on
+$\ee^{-2N}<h<\ee^{-N}$ with a smooth function of $\log h/N$
+therefore costs $O(1/(Nh))$ pointwise in the equation and
+$o(1)$ in $L^2$.
+
+On the right the column $(T_R(\kappa),T_R(-\kappa))^{\mathsf T}$
+of growing coefficients is null. By the sector argument
+of \cite[Lemma 7.1]{OnePhase} and \cite[Lemma 14.1]{OnePhase}
+the other exponential square cancels too. In detail, with
+$M=\operatorname{diag}(\ee^{\pi\ii\kappa},\ee^{-\pi\ii\kappa})$
+and $q=\ee^{\pi\ii(k-1)}$, the growing column $B$ and the
+two coefficients $A_\pm$ of the other exponential satisfy
+\[
+  (M-qI)B=\tau A_+,\qquad M A_-=q^{-1}A_+
+\]
+for a scalar $\tau\ne0$ since $M$ has no unit multiplier.
+The diagonal entries of $M-qI$ have real ratio, as do
+those of $M$. Thus both $A_\pm$ are null. The two sector
+solutions have leading factors
+$\ee^{-v/2}v^{-(k+1)/2}$ and $\ee^{v/2}v^{(k-1)/2}$.
+Only cross products remain. These are $O(\ee^y)$ as
+$y\to-\infty$, with bounded first derivatives. A cutoff over
+$-2N<y<-N$ costs $O(N^{-1/2})$ in the equation. On either
+end the adjoint membership follows by testing against the
+source core, integrating first in $t$ and using $G=0$ on
+the unprescribed edge if there is one.
+
+\paragraph{Analytic dependence.}
+For each fixed $r$ the ratios in \eqref{masses:angles} are real
+meromorphic functions of $\kappa$. Remove a power of $\kappa-r$
+before taking the argument at zero. The remaining function
+is real and nonzero at $r$, so the phase minus its limiting
+value is odd and real analytic, with $\theta_E(0)\in
+(\pi/2)\mathbb Z$. In complexifying the waves use
+$\ol{f(\ol\sigma)}$ for a conjugated analytic factor, and
+write a real part as the half sum with this reflection.
+The series in \eqref{masses:series} are meromorphic near $\sigma=0$
+with finite pole order, as follows by dividing each
+hypergeometric series by the gamma function of its bottom
+parameter. Their data continue analytically in the ordinary
+equation on regular bands.
+
+The same meromorphic assertion holds after a physical cutoff
+in the two graph norms. Indeed at the corners the normalised
+Frobenius solutions depend analytically on the parameter by
+the regular series and reduction of order. At the right the
+sector solutions are locally analytic with uniform errors by
+\cite[Lemma 7.1]{OnePhase}. Thus the coefficient columns have at
+worst finite poles, by ordinary Wronskians. All cancellations
+of the excluded squares persist by analytic continuation.
+After multiplication by a fixed power of $\sigma$ the bounds
+above are uniform in a small complex disk. They dominate the
+cutoff pairs in $L^2$, and the equations dominate their graph
+images since the extra commutators are on regular bands.
+This proves graph analyticity after that multiplication.
+The same proof applies without a power near every nonzero
+real energy. The negative energies also follow by reflection
+as in \cref{masses:selection}.
+
+On the cylinder the series after extracting the leading
+exponentials are convergent series in $\ee^{-y\mp\ii t}$.
+In particular for $0<|\sigma|<\eta$ real the errors in
+\eqref{masses:norm} and their first energy derivatives in $H^1_t$
+are at most
+\begin{equation}\label{masses:pre}
+ C|\sigma|^{-N}(1+y)\ee^{-y}
+\end{equation}
+for some $N$ depending on $r$ and the pattern. On a small
+complex circle about zero they are $O(\ee^{-3y/4})$, taking
+$|\Is p|<1/8$. These assertions follow by removing the
+possible parameter poles before bounding the convergent series.
+
+\section{A positive integral removes the possible pole}\label{masses:S3}
+
+For two real pairs $U=(F,G)$ and $W=(P,Q)$ in the preceding
+construction at $\sigma,\tau>0$, the cutoff graph identity is
+\begin{equation}\label{masses:green}
+ (\sigma-\tau)\int_{y<Y}\br{U,W}_t\dd y
+ =2\left(\br{F_t,Q}_t-\br{G,P_t}_t\right)(Y).
+\end{equation}
+Indeed multiply the sources by a smooth cutoff falling from
+one to zero at $Y$. Move $H$ to the adjoints, use
+$[H,\chi]=2\chi'\partial_t$ and pass to the step. This
+avoids any unproved trace on the singular physical boundary.
+At equal energies the right side vanishes identically.
+Fix $\tau=\sigma_0>0$ and $W=U^r_{\sigma_0}$. Differentiate
+in $\sigma$ at $\sigma_0$ with $U=U^r_\sigma$, keeping $Y$
+fixed. The result is the integral of the squared norm on
+the left. The plane terms on the right give
+\[
+                   Y+2r\,\theta'_{E,r}(\sigma_0).
+\]
+Only now put $Y=(2N+4)\log(1/\sigma_0)$ for small
+$\sigma_0$. The error is $o(1)$ by \eqref{masses:pre}. Since the
+phase derivative stays bounded, the mass through every
+\emph{fixed} section is $O(1+\log(1/\sigma_0))$. A nonzero
+principal part on any interior band would force power growth.
+Thus there is no such part. The same holds in a cutoff graph
+since each coefficient vanishes on every interior band and
+the graph embeds injectively into $L^2$. Cauchy's formula
+on the small circle in \cref{masses:waves} now gives the
+uniform remainder in \eqref{masses:norm}, with derivatives, through
+zero. This proves the existence assertion of \cref{thm:masses:mass}.
+
+For the rest of that theorem, compute the right side of
+\eqref{masses:green} on the planes. It is zero for $r\ne l$, and for
+$r=l$ it is
+\[
+ 2r\sin\left((\sigma-\tau)Y/(2r)
+                 +\theta_{E,r}(\sigma)-\theta_{E,r}(\tau)\right).
+\]
+The errors in this boundary expression vanish at $\sigma=\tau$
+and their first derivatives are $O((1+Y)\ee^{-Y/2})$ locally
+uniformly for fixed $r,l$. Hence division by $\sigma-\tau$
+is harmless. The integral of the plane inner product from
+zero to $Y$ subtracts precisely the difference between the
+plane boundary expressions at $Y$ and at zero, divided by
+$\sigma-\tau$. This proves \eqref{masses:gram} on the entire real
+axis.
+
+\section{Selecting the adjoint}\label{masses:selection}\label{masses:S4}
+
+At zero the sign of $\exp(2\ii\alpha(0))$ decides which
+component remains. In fact the real series coefficients under
+complex conjugation at reflected argument give
+\[
+                \Psi_{-\sigma}(y,t)
+   =\exp(2\ii\alpha(0))\,\Psi_\sigma(y,-t)
+\]
+because $\alpha(\sigma)-\alpha(0)$ is odd. Thus a phase
+of $\pi/2$ modulo $\pi$ gives pure source, and zero modulo
+$\pi$ gives pure adjoint, now that the possible pole has
+been removed.
+
+\paragraph{Checking the lists.}
+For $d$ of the same residue as $r$, let
+$\mathsf N_d$ count the nonnegative $j$ with $|1+d+2j|=r$, modulo
+two. Then $\mathsf N_d+\mathsf N_{-d}$ counts all integer $j$ in that test,
+zero modulo two for integral $J$ and one for half-odd $J$.
+The order modulo two of the first ratio in \eqref{masses:angles} is
+\[
+ \one_{r\in\mathbb Z}+\mathsf N_{m+n}+\mathsf N_{m-n}
+       \equiv 1+\mathsf N_{n+m}+\mathsf N_{n-m}\pmod 2 .
+\]
+For the second it is
+$\one_{r\in\mathbb Z}+\mathsf N_k\equiv1+\mathsf N_{-k}$.
+A ratio of even order gives a pure source. Thus the pure
+source lists are precisely
+\begin{equation}\label{masses:lists}
+ \mathcal A=\{|1+n-m+2j|:0\le j<m\},\qquad
+ \mathcal B=\{r:\mathsf N_{-k}=1\}.
+\end{equation}
+The first follows by removing the common infinite tail.
+There are no repetitions since $n\ge m$ for integral $J$,
+and opposite half-odd numbers cannot differ by an even
+integer. These are the two lists of \cite[Section 2]{OnePhase}.
+
+\paragraph{The coefficient equations.}
+These are used at zero energy here, and at all other energies from \cref{transform:evolution} on.
+Let $z$ be complex. For
+$(\Om-z)(F,G)=h=(h_1,h_2)$ write $f_r=[F,e_r]_t$ and $q_r=[G,g_r]_t$, $r>0$,
+for the sine coefficients of $F$ and the positive cosine
+coefficients of $G$. In the integral case write $q_0$ for
+the remaining coefficient of $G$. On each regular band
+\begin{align}
+ 2r f'_r&=zq_r+[h_2-VF,g_r]_t,\notag\\
+ 2r q'_r&=-zf_r+[VG-h_1,e_r]_t,\label{transform:ode}\\
+ z q_0&=[VF-h_2,g_0]_t\qquad\text{if present}.\notag
+\end{align}
+The first and last identities follow by angular integration
+on the source core and graph convergence. The second follows
+by testing the adjoint with a radial bump times $e_r$.
+These are distributional equations, so no angular regularity
+of a general graph vector has been presumed. They hold in the same way for a physical
+solution, whose cutoffs are graph vectors.
+
+In the rest of this section $z=0$. For a source cut off on a regular band, with $h_2=HF$,
+the first line of \eqref{transform:ode} controls the
+$\ell^2$ norm of $(r f'_r)$ there. Integration from outside
+the support controls $(r f_r)$ and yields the angular traces.
+If $HF=0$, that line is $2rf'_r=-[VF,g_r]_t$, and the vector derivative is bounded by
+$C\norm{V(y)}_\infty\norm{F(y,\cdot)}_{L^2_t}$.
+As $\norm{V(y)}_\infty=O(\ee^{-y})$ at infinity, backwards
+Gronwall gives uniqueness given a limiting trace. In particular
+these are the free profiles of \cite{OnePhase}. The same argument
+gives $\ker H=0$ since an $L^2$ solution tends to zero along
+a sequence.
+
+A source with limiting value $e_r$ in the presence of a
+closed profile of that frequency would give a boundary term
+$2r+o(1)$ in \eqref{masses:green} at zero, impossible. Even for an
+$L^2_t$ limit one can move the angular derivative onto the
+smooth adjoint, using the traces just proved. This establishes
+the claimed alternative.
+
+\paragraph{Orthogonality without a choice of complement.}
+Suppose $U_0=(0,G_*)$. Any other physical adjoint with the
+same tail modulo $L^2$ differs by $Z\in\ker H^*$, by testing
+on the core. By the second line of \eqref{transform:ode} the positive cosine
+coefficients of $Z$ satisfy
+\[
+ 2r q'_r=[VZ,e_r]_t,\qquad q_r=[Z,g_r]_t,
+ \qquad |q_r(y)|\le \frac{C}{r}\ee^{-y}\norm Z_{\{y'\ge y\}}
+                  \quad(y\text{ large}).
+\]
+The bound follows by integrating
+from infinity, using square integrability. For half-odd $J$
+the positive cosines are complete, so the same Gronwall
+argument gives $\ker H^*=0$. For integral $J$ the mean is
+uncontrolled by this argument. In fact it can be prescribed
+on any closed interior interval of positive finite length,
+by \cref{thm:transform:mean}.
+
+Here a single derivative selects the adjoint. Differentiation
+at zero gives $H\dot F_0=G_*$ locally in the graphs. Test
+against $Z$ after cutting $\dot F_0$ off with $\chi$ falling
+on $[Y,Y+1]$ with bounded derivative. Then
+\[
+ \int\chi\br{G_*,Z}_t\dd y
+       =-2\int\chi'\br{\partial_t\dot F_0,Z}_t\dd y .
+\]
+The leading derivative is a multiple of $g_r$ of size $O(1+y)$.
+Its pairing tends to zero by the coefficient estimate. The
+error is exponentially small by \cref{thm:masses:mass}. The left
+integrand without cutoff is absolutely integrable after the
+angular pairing by the very same estimates. Thus
+$\int\br{G_*,Z}_t\dd y=0$, proving the claimed mass increase.
+For complex $Z$ apply the result to its real and imaginary parts.
+
+\paragraph{Evaluation.}
+\Cref{thm:masses:mass} gives $M_E=-\partial_p\theta_E(0)$.
+For one denominator $\Gamma((1+d+\zeta)/2)$ in \eqref{masses:gam},
+the derivative of its argument in the ratio contributes
+$-G(r,d)$. The numerator gamma contributes $S_r$.
+Here use $\Rs\psi(x+\ii v)=\Rs\psi(1-x+\ii v)$ on the
+integer and half-odd lattice, by cancellation of opposite
+terms in the recurrence. This also proves the sign symmetry
+of $G(r,d)$ and gives the finite part at a pole since the
+subtracted residue is purely imaginary. The powers of two
+contribute $\mp2\log 2$. This proves \eqref{masses:deficits} and
+\cref{thm:masses:zero}.
+
+\section{From masses to levels}\label{masses:glue}\label{masses:S5}
+
+There is a short direct argument for the passage to levels
+once the count of \cite[Theorem 2.1]{OnePhase} is available.
+In $s>0$ the full source is
+\[
+ H_{\mathrm{full}}=2\partial_s\partial_t+V_L(s,t)+
+   \half\sinh s\sin t\,(2k\ee^{-L}+\ee^{-2L}\cosh s\cos t).
+\]
+For $s\le L/2+1$ it differs from $H_L$ by $O(\ee^{-L/2})$
+in potential. For $s\ge L/2-1$ it differs by the same
+amount from the reflected $-H_R$. This last estimate holds
+to infinity by expanding the hyperbolic functions.
+
+Let $\delta_r$ be the parity of the number of free ends and
+write $a=2\pi r(j-\delta_r/2)$ for $j=1,2,\ldots$.
+Put $\phi_r(p)=\sum_E(\theta_E(2rp)-\theta_E(0))$. The
+two plane pairs match up to a common sign in the original
+coordinate precisely if
+\[
+       pL+\theta_L+\theta_R\equiv0\pmod\pi .
+\]
+Indeed the right source changes sign. Take the small root of
+\[
+          pL+\phi_r(p)=a/(2r),
+\]
+which exists uniquely near zero for large $L$ by monotonicity
+there. Its derivative on the left is $L+O(1)$ and
+$\phi'_r(0)=-M_L-M_R$.
+Join the two physical waves by a
+smooth partition on $|s-L/2|\le1$. The explicit physical
+cutoffs of \cref{masses:waves} preserve the partition
+supports. In particular the right approximants vanish near
+$s=0$. Since the potential differences are bounded on the
+respective supports, the graph errors transfer to the full
+source. Testing the full core gives the adjoint membership.
+Thus the joined pair belongs to the full dilation domain. Its
+norm is $\asymp\sqrt L$ by \eqref{masses:gram} or \eqref{masses:norm}.
+Only differences of the errors enter the two commutators,
+since the planes agree identically there. These errors with
+one angular derivative are $O(L^N\ee^{-L/2})$ by \eqref{masses:pre}.
+Together with the potential error this gives a spectral
+point within $O(L^{N+1}\ee^{-L/2})$ of $2rp$ by
+self-adjointness. It is positive and discrete by compactness
+of the source graph \cite[Theorem 1.2]{Law}.
+
+Take all entries through a fixed leading value, including
+ties. Distinct entries have disjoint windows for large $L$.
+Indeed the algebraic calculation in \cite[Section 2]{Hearing}, which
+uses only the product $T_LT_R$ and the small-root equation here,
+separates tied roots at order $L^{-2}$ or $L^{-4}$. The
+leading count of \cite{OnePhase}, applied also to the next
+index, then leaves no room for extra levels in this group.
+In particular each actual entry satisfies
+\[
+ \frac a\sigma=L-M_L(r)-M_R(r)+O(L^{-2}).
+\]
+The argument does not assume the entry is the lowest one.
+The stronger exponential estimate of \cite{OnePhase} comes
+from matching before discarding any potential terms.
+
+\paragraph{Long necks in geometry.}
+Puchol, Zhang and Zhu treat the Hodge--de Rham operator on a compact manifold with a
+long cylindrical neck. Up to exponentially small errors its small eigenvalues are the roots of an
+equation in the length and the two scattering matrices
+\cite[eq.~(3.15) and Theorem 3.14]{PZZ2021}. The condition $pL+\theta_L+\theta_R\equiv0$ is
+the form that this takes here, one channel at a time.
+
+\section{Why the numerator terminates}\label{masses:rational}\label{masses:S6}
+
+At a free left end the angular products are rational functions of $\ee^{-s}$, and they have
+a simple reciprocity law. Take $m\ge1$, $r,l\in\mathcal A$ and let
+$P_r$ now denote the pure source at zero, with limiting
+value $e_r$. Put
+\[
+ q=\ee^{-s},\quad X=\cosh s,\quad S=\sinh s,\quad
+ a=2m-1,\quad b=2n-1,
+\]
+\[
+ d=\begin{cases}a+b-1&b>0,\\0&b=0,\end{cases}\qquad
+ e=\begin{cases}0&n\in\mathbb Z,\\2a-1&\text{otherwise}.\end{cases}
+\]
+\begin{theorem}{The angular products are rational}{masses:ratform}
+The angular inner product has reduced form
+\[
+ R_{rl}(q)=\int_0^\pi P_r(s,t)P_l(s,t)\dd t
+   =\frac{N_{rl}(q)}{(1+q^2)^d(1+q)^e}.
+\]
+Here $N_{rl}\in\mathbb Q[q]$ is monic of degree $2d+e+r+l$
+with constant term $\one_{r=l}$ and a double zero at $q=1$.
+Moreover
+\begin{equation}\label{masses:recip}
+ R_{rl}(q)+R_{rl}(1/q)
+       =q^{r+l}+q^{-r-l}-q^{r-l}-q^{l-r}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $c=\cos t$ and
+\[
+ U=\frac{1-Xc}{X-c},\quad W=\frac{1+Xc}{X+c},\quad
+ B=\begin{cases}
+ \dfrac{(X^2-1)(1-c^2)}{(X-c)(X+c)}&n\text{ integral},\\[4pt]
+ \dfrac{(X-1)(1-c)}{X-c}&n\text{ half-odd}.
+ \end{cases}
+\]
+By \cite[Lemma 3.1]{OnePhase} the source profiles are linear
+combinations of the separated products
+$B^{j+1/2}A_j(U)C_j(W)$ for $0\le j<m$. Indeed $U,W$ are
+the hyperbolic tangents of the two separated variables there.
+Starting at one, the integral raising steps to index $k$
+act on the appropriate polynomial by
+$(z^2-1)\partial_z+(j+k)z$. For the half-odd second index
+the step to $k+1/2$ acts by $(z^2-1)\partial_z+j+1/2+kz$.
+So $A_j$ has degree and parity $m-1-j$, and $C_j$ has
+degree and parity $n-1-j$ in the integral case or degree
+$n-1/2$ in the half-odd case. Neither vanishes at one,
+and $A_j(-1)\ne0$.
+
+Multiply this basis by $\sqrt2$ in the integral case.
+At $X=\infty$ its elements are $\sqrt2\sin t$ or
+$\sqrt2\sin(t/2)$ times rational polynomials in $c$, as
+are the respective traces of $\sqrt\pi P_r$. Since the
+trace basis spans these modes, rational elimination suffices.
+Multiplying out gives
+\begin{equation}\label{masses:fraction}
+ K(X,c)=\pi P_rP_l=\frac{M(X,c)}{(X-c)^a(X+c)^b},
+                 \qquad M\in\mathbb Q[X,c].
+\end{equation}
+Indeed the power of $B$ in a product is $j+k+1$ and the
+two $A$ degrees sum to $2m-2-j-k$, giving $a$, and similarly
+for $b$ with the stated half-odd modification. Swapping
+$X,c$ changes the signs of $B,U$ and preserves $W$, so
+$K$ is antisymmetric. Its limit in the first variable
+at infinity is $T_{|r-l|}(c)-T_{r+l}(c)$ with
+$T_j(\cos t)=\cos(jt)$. Thus its entire polynomial part
+in $c$ is the constant
+\[
+                C(X)=T_{r+l}(X)-T_{|r-l|}(X).
+\]
+
+\paragraph{Averaging.}
+Let $\alpha_j,\beta_j$ be the coefficients of $(X-c)^{-j}$
+and $(X+c)^{-j}$ in the partial fractions of $K$ in $c$.
+For the respective ranges $1\le j\le a$ or $b$,
+\[
+ \alpha_j=[z^{a-j}]\frac{M(X,X-z)}{(2X-z)^b},\qquad
+ \beta_j=[z^{b-j}]\frac{M(X,-X+z)}{(2X-z)^a}.
+\]
+They have possible finite poles only at $X=0$, of order
+at most $a+b-j$ when $b>0$ and no poles for $b=0$.
+The means over $t$ of either proper fraction with unit
+coefficient are
+\[
+ I_j(X)=\frac{(-\partial_X)^{j-1}}{(j-1)!}\frac1S .
+\]
+For $j=1$ integrate by the tangent half-angle substitution,
+then differentiate. Here $S=(q^{-1}-q)/2$, including the
+negative branch for $-1<q<0$ by reflection.
+Hence $R_{rl}=C+\sum_j(\alpha_j+\beta_j) I_j$ is rational
+in $q$, missing terms taken as zero. Inversion of $q$
+preserves $X$ and reverses $S$, proving \eqref{masses:recip}.
+
+The trace at $q=0$ fixes the constant term. Reciprocity
+gives leading behaviour $q^{r+l}$ at infinity. At $X\to1^+$
+the two variables $U,W$ are bounded by one in modulus and
+tend to one for interior $c$. Also $B/(X-1)$ is bounded
+uniformly and tends to two or one there, respectively.
+Each profile has a nonzero $j=0$ coefficient, since only
+this trace can have a simple zero at $t=0$ and $e_r$ does.
+Thus $P_r/\sqrt{X-1}$ tends boundedly to a nonzero constant
+in the interior. The product average has a double zero at
+$q=1$ since $X-1=(1-q)^2/(2q)$. In the integral case
+$K(-X,-c)=K(X,c)$ by both polynomial parities, hence $R_{rl}$
+is even and regular at $q=-1$ too.
+
+\paragraph{Why the remaining poles survive.}
+We need
+\begin{equation}\label{masses:nonvanish}
+ M(0,0)\ne0,\qquad
+ M(-1,-1)\ne0\quad\text{if }n\text{ is half-odd},
+\end{equation}
+where the first assertion holds in both cases. Use $w=s+\ii t$,
+$v=s-\ii t$ here and let $f$ be a fundamental column for
+$D_L f=r^2 f/4$ with $D_L=\partial_w^2-\mathcal V_L(w)$.
+By \eqref{masses:K} and continuation to zero,
+$D_wP_r=D_vP_r=r^2P_r/4$ using the left equation in the
+respective variable. Indeed the two equations on $\Psi$ have
+eigenvalues $\kappa^2/4$ and $\ol\kappa^2/4$ which agree at zero,
+and the pair gives the full function $\Psi$ there by parity
+in $t$ on both halves. Equivalently pass to the limit
+locally by analyticity of the ordinary data after removal
+of the poles. Oddness gives
+\begin{equation}\label{masses:det}
+                P_r=\lambda_r\det(f(w),f(v)),\qquad
+                \lambda_r\ne0 .
+\end{equation}
+Indeed in independent complex variables the two equations
+give a constant matrix of products of the two solutions.
+Interchange of the variables makes it skew. This identity
+initially near $t=0$ extends to the product of right
+half-planes. So does \eqref{masses:fraction}, since $X\mp c$
+are twice the products of the two hyperbolic sines or
+cosines of the half arguments.
+
+The column of the leading singular coefficients at any
+of $0,\pi\ii,2\pi\ii$ is nonzero. Two such columns are
+dependent precisely if there is a nonzero solution regular
+at both points. Here regular means the larger local exponent.
+For $n=1/2$ the middle point is ordinary. Its lower-exponent
+coefficient means simply the value there.
+We exclude this possibility at $0,\pi\ii$, and also at
+$0,2\pi\ii$ for half-odd $n$.
+
+Suppose a solution regular at zero has pure exponent
+$1/2+\eta n$ times an even analytic unit at $\pi\ii$,
+where $\eta=1$ or, only in the half-odd case, $\eta=-1$.
+Put $z=\cosh w$ and divide the solution by
+$(z-1)^{(1+2m)/4}(z+1)^{(1+2\eta n)/4}$. The quotient $p$
+is analytic at $1,-1$ along the intervening segment. With
+$A=(1+m+\eta n)/2$ it satisfies
+\[
+ (z^2-1)p''+((2A+1)z+m-\eta n)p'+(A^2-r^2/4)p=0 .
+\]
+The coefficients at $1$ obey
+\[
+ 2(j+1)(j+1+m)p_{j+1}=-((j+A)^2-r^2/4)p_j.
+\]
+Without termination the radius is two by the ratio test.
+But the solution extends across every point of the boundary
+circle, by the assumption at $-1$ and the ordinary equation
+elsewhere. Termination requires $r=|1+m+\eta n+2j|$.
+For $\eta=1$ this exceeds $m+n-1$, the maximum in
+$\mathcal A$. For $\eta=-1$, equality with $|1+n-m+2i|$
+would require $n-m$ integral or $i+j=-1$, both impossible.
+
+For half-odd $n$ the solutions are meromorphic at $\pi\ii$,
+with opposite parities in the two pure powers. Indeed the
+inverse square of the regular solution is even meromorphic
+with zero residue, so reduction of order gives the other
+one. A solution regular at $0,2\pi\ii$ would be proportional
+to its reflection about $\pi\ii$ along the intervening
+imaginary segment by uniqueness of the regular germ at zero.
+It would thus have definite parity at $\pi\ii$, just excluded.
+
+In \eqref{masses:det} approach $(w,v)=(\pi\ii,0)$ by positive real
+increments. The leading product of singular powers has nonzero
+coefficient for each profile by the preceding independence.
+The factors $X-c$ and $X+c$ vanish simply in the second and
+first increments respectively. Thus clearing the denominator
+in \eqref{masses:fraction} gives a nonzero limit at $(X,c)=(0,0)$.
+At $(w,v)=(2\pi\ii,0)$ the first factor vanishes as the
+product of the increments and the second stays nonzero.
+This gives the second assertion of \eqref{masses:nonvanish}.
+
+\paragraph{Reading off the orders.}
+If $b>0$, the leading term of $\alpha_1+\beta_1$ at zero is
+\[
+         \frac{2\binom{a+b-2}{a-1} M(0,0)}{(2X)^{a+b-1}} .
+\]
+All higher indices have lower pole order and $I_1$ stays
+nonzero. Since $X$ has simple zeros at $q=\pm\ii$, these
+poles have exactly the claimed order $d$. When $b=0$ they
+are absent.
+
+For half-odd $n$ let $X=-1-\delta$ with $\delta\downarrow0$
+and $-1<q<0$. On $c\ge0$ the separated products stay bounded
+since $|U|,|W|\le1$ and $B$ is bounded there. On $c\le0$
+put $t=\pi-\sqrt\delta\,z$. Then
+\[
+ \delta^{a-1/2} R_{rl}\longrightarrow
+ \frac{(-1)^a M(-1,-1)}{\pi(-2)^b}
+              \int_0^\infty(1+z^2/2)^{-a}\dd z\ne0 .
+\]
+Indeed $|X+c|\ge1$ and $1-\cos(\sqrt\delta\,z)$ is comparable
+to $\delta z^2$ throughout this part, giving an integrable
+majorant. As $X+1=(1+q)^2/(2q)$ the order at $-1$ is $2a-1$.
+These exhaust the possible finite poles. The leading behaviour
+at infinity now gives the asserted degree and leading coefficient.
+\end{proof}
+
+In particular \cref{thm:masses:mass,thm:masses:zero} integrate
+this whole rational matrix,
+\[
+ \int_0^1(\one_{r=l}-R_{rl}(q))\,\frac{\dd q}{q}
+          =\one_{r=l}M_L(r).
+\]
+The mixed entries need not vanish before integration.
+For $m=n=1$ the single entry is
+$(1-q^2)^2/(1+q^2)$, giving $M_L(1)=2\log2-1/2$.
+
+\paragraph{An off-diagonal example.}
+For $m=n=2$ the frequencies are $1,3$. Put $z=q^2$.
+The first mixed entry changes sign. Averaging as above gives
+\[
+ R_{13}(q)=
+   \frac{z(z-1)^2(z^4+6z^3+16z^2+30z-5)}{(1+z)^5}.
+\]
+Here one can see the entire cancellation by differentiation,
+\[
+ \int_0^q R_{13}(x)\frac{\dd x}x=
+       \frac{z(z-1)^3(z^2+5z+10)}{4(1+z)^4}.
+\]
+In contrast the two diagonal deficits are
+$2\log2+1/4$ and $2\log2-17/12$. The script
+\texttt{profiles.py} starts from the raising operations,
+solves for each limiting sine by rational linear elimination,
+takes the partial fractions in $c$ and finally integrates
+the proper fractions in $q$. In the checks with $1\le m\le4$,
+the integral values $n=m,m+1,m+2$ and the half-odd values
+$1/2\le n\le m+3/2$, this gives 80 diagonal and 85 unordered
+mixed products. The reduced denominators, numerator degrees,
+reciprocity and integrated identities hold exactly in that
+finite calculation.
+
+\section{A factor of two in the table}\label{masses:fold}\label{masses:S7}
+
+The direct integrations in \texttt{profiles.py} suggest
+another identity. With subscripts for the two left indices,
+\begin{equation}\label{masses:twice}
+ M_{m,1/2}(r)=2 M_{m,m}(2r)
+          \qquad (r=1/2,3/2,\ldots).
+\end{equation}
+In fact the whole solution, free or closed, satisfies
+\begin{equation}\label{masses:foldwave}
+ U^r_{m,1/2,\sigma}(y,t)
+        = U^{2r}_{m,m,4\sigma}(y/2,t/2)
+\end{equation}
+at every real energy with compatible signs. Thus for the
+free frequencies $R^{m,1/2}_{rl}(q)=R^{m,m}_{2r,2l}(\sqrt q)$.
+This accounts for the change of denominator when $b=0$
+in \cref{thm:masses:ratform}.
+
+Indeed $\mathcal V_{m,1/2}(w)=\mathcal V_{m,m}(w/2)/4$ in the ordinary
+left equation. Normalisation by the leading exponential
+identifies $f_\zeta^{m,1/2}(w)$ with $f_{2\zeta}^{m,m}(w/2)$ for
+nonreal $\zeta$, by uniqueness of the convergent series (the
+equal-index potential has only even powers of $\ee^{-w}$).
+The duplication formula \cite[eq.~(5.5.5)]{DLMF} gives
+\[
+       T_{m,1/2}(\zeta)=2^{m-1/2}T_{m,m}(2\zeta),
+\]
+so the phases agree modulo $\pi$. Now use \eqref{masses:K} and
+continuity through zero. The half-odd wave changes sign
+under $t\mapsto t+2\pi$. Thus in the integral wave on the
+right of \eqref{masses:foldwave}, reflection about its angular
+midpoint preserves $F$ and reverses $G$, by the odd and
+even parts at zero angle. Its angular norm on the full
+interval therefore equals that of the wave on the left,
+since the factor two in $\dd t$ restores the missing half.
+The same holds for the indicated angular products.
+The remaining change of scale in $\dd y$ proves
+\eqref{masses:twice}.
+
+For example these are four of the comparisons, with the
+logarithmic terms removed.
+\[
+\begin{array}{cccc}
+ \toprule
+ m&r&M_{m,1/2}(r)-4\log2&M_{m,m}(2r)-2\log2\\
+ \midrule
+ 1&1/2&-1&-1/2\\
+ 2&1/2&1/2&1/4\\
+ 2&3/2&-17/6&-17/12\\
+ 4&5/2&-137/60&-137/120\\
+ \bottomrule
+\end{array}
+\]
+
+\section{Propagation from the cylinder}\label{transform:evolution}\label{transform:S2}
+
+From here on all frequencies are treated at once. Let $z$ be complex and nonzero in
+\eqref{transform:ode} and write $X=((f_r,q_r))_{r>0}$.
+Use $\mathcal E=\ell^2(\{r\},\mathbb C^2)$ with norm $\norm{\cdot}_0$
+and weighted norm $\norm X_1=\norm{(r X_r)_r}_0$ on its
+natural subspace. Remove $q_0$ by the last line. This gives
+$X'=\Lambda_z X+B_z(y)X+\ell_z(y)$ where
+\[
+ \Lambda_z\big|_r=\frac{z}{2r}\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+For $z$ in a compact subset of $\{z\ne0,\ |\Is z|<1/8\}$
+the bounds, with $\nu(y)=\norm{V(y,\cdot)}_\infty$, are
+\begin{equation}\label{transform:bounds}
+ \norm{B_z X}_1\le C(\nu+\nu^2)\norm X_0,\qquad
+ \norm{\ell_z(y)}_1\le C(1+\nu)\norm{h(y,\cdot)}_{L^2_t}.
+\end{equation}
+Indeed multiplication by $V$ costs $\nu$, projection has norm
+one, and only substitution for the mean uses $V$ twice.
+In particular $X$ has local $H^1$ regularity in $y$ with
+values in $\mathcal E$.
+
+Suppose $h$ is supported in $K$ and choose $Y>1$ beyond $K$.
+For $y\ge Y$ put $\mathcal S_z(y)=\exp(y\Lambda_z)$ and $W=\mathcal S_z(-y)X$.
+Write $b=1/8$. Then $\norm{\mathcal S_z(y)}\le\ee^{b|y|}$ in both
+norms since $2r\ge1$. As $\nu=O(\ee^{-y})$,
+\[
+ W'=\widetilde B_z W,\qquad \widetilde B_z=\mathcal S_z(-y)B_z(y)\mathcal S_z(y),\qquad
+ \norm{\widetilde B_z}_{0\to1}\le C\ee^{-(1-2b)y}.
+\]
+Thus $W$ is bounded by Gronwall and has a limit $a\in\mathcal E$.
+Conversely each $a$ gives a unique solution there by
+\[
+              W(y)=a-\int_y^\infty \widetilde B_z(x)W(x)\dd x.
+\]
+Successive integrals are bounded by the exponential series
+in the integral of the operator norm. This also proves analytic
+dependence on $z$ away from zero, locally uniformly. In particular
+\begin{equation}\label{transform:rem}
+ \norm{X(y)-\mathcal S_z(y)a}_1\le C\ee^{-(1-3b)y}\norm a_0,\qquad
+ |q_0(y)|\le C\ee^{-(1-b)y}\norm a_0
+\end{equation}
+when the mean occurs, with just the first bound otherwise.
+For the first estimate apply the weighted bound on $\widetilde B_z$
+to the integral, then restore $\mathcal S_z(y)$. This estimate does
+not require $a$ to have finite weighted norm.
+
+Continue back to each fixed interior band by the ordinary
+integral equation. The resulting $X$ is bounded there in
+$\mathcal E$ by $C(\norm a_0+\norm h)$ and the recovered mean in
+local $L^2$ by the same expression. If $\norm a_1<\infty$,
+\eqref{transform:bounds} also propagates the weighted bound by variation
+of constants. The finite-band integrals likewise preserve
+analytic dependence.
+
+\section{One estimate for all frequencies}\label{transform:analytic}\label{transform:S3}
+
+For either end write, with $T=T_E$ from \eqref{masses:gam},
+\[
+ \rho_r(z)=T(r+\ii z/(2r))/T(-r-\ii z/(2r)),\qquad
+ \ee^{2\ii\theta_r(z)}=-\rho_r(z)/\rho_r(-z).
+\]
+The equality is the phase convention \eqref{masses:angles} on
+the real line. The right side has no zero or pole throughout
+$|\Is z|<1/8$, including zero after cancellation. Indeed
+nonzero real distances of the unshifted gamma arguments
+from poles are at least $1/2$ and at zero the powers of
+$z$ cancel. Choose analytic square roots with the real-axis
+signs in \eqref{masses:norm}.
+
+On compact subsets of this strip both $\exp(\pm\ii\theta_r)$
+are bounded independently of $r$. To see this, use the
+gamma recurrence to move each real argument $x$ to $1$ or
+$1/2$. Each nonzero shift $j$ in the resulting product has
+logarithmic derivative in $z$ bounded by $C/(r|j|)$.
+There are $O(1+r)$ shifts with consecutive spacings one.
+Zero shifts have cancelled. The shifted gamma factors
+and powers of two contribute $O(1/r)$ in logarithmic
+derivative. Thus the total is $O((1+\log(2+r))/r)$.
+Integrate from the real axis, where the modulus is one.
+
+\begin{lemma}\label{transform:bands}
+On any compact interior band $K$ the synthesis
+\[
+        \mathcal U_K(z)c=\sum_r c_r U^r_z\big|_K
+\]
+is analytic with values in bounded operators from $\ell^2$
+to the pair space of the band, locally bounded in
+$|\Is z|<1/8$, including at zero. In particular
+\begin{equation}\label{transform:bessel}
+               \sum_r |[h,U^r_z]|^2\le C_K\norm h^2
+\end{equation}
+locally uniformly there for $h$ supported in $K$.
+\end{lemma}
+\begin{proof}
+For $z\ne0$ use \cref{transform:evolution} with $h=0$ and
+limiting vector
+$a_r=c_r(\sin\theta_r(z),\cos\theta_r(z))$. It has norm
+bounded by $C\norm c_{\ell^2}$. For real nonzero $z$ the
+limiting data identify the columns by \eqref{masses:norm} since
+$\mathcal S_z$ is unitary. Thus this constructs their simultaneous
+analytic continuation on interior bands. Analyticity in
+operator norm follows from the locally uniform series or
+Cauchy estimates on finite sequences. Take a small circle
+about zero. The bound is uniform on the circle, and each
+column extends through the centre by \cref{thm:masses:mass}
+and uniqueness of continuation. Cauchy's formula gives
+the same extension in operator norm. Duality gives
+\eqref{transform:bessel}.
+\end{proof}
+
+\section{Reading the outgoing amplitudes}\label{transform:read}\label{transform:S4}
+
+Fix a compact real energy interval strictly on one side of
+zero, and an open rectangle about it with closure in
+$|\Is z|<1/8$ avoiding the imaginary axis. Take $h$ as in
+\cref{transform:bands} and
+\[
+ z=\sigma+\ii\eta,\qquad \eta>0,\qquad
+ (F,G)=(\Om-z)^{-1}h .
+\]
+The limiting vector $a$ of \cref{transform:evolution} depends
+analytically on $z$ in the upper part of the rectangle.
+Indeed the resolvent is analytic into the graph,
+\eqref{transform:ode} gives analytic local $H^1$ dependence in $\mathcal E$
+and hence analytic traces, and the limit after removing
+$\mathcal S_z$ is locally uniform. Square integrability rules out
+the growing exponential in every fixed channel by
+\eqref{transform:rem}. Thus
+\[
+        (\mathcal S_z(y)a)_r=A_r(z)\binom{1}{\ii}\ee^{\ii zy/(2r)} .
+\]
+There is no common exponential decay rate in this formula.
+
+\begin{lemma}\label{transform:outgoing}
+In the upper part of the rectangle,
+\begin{equation}\label{transform:amplitude}
+  [h,U^r_z]=2r\ee^{-\ii\theta_r(z)}A_r(z),
+       \qquad \sum_r r^2|A_r(z)|^2\le C_K\norm h^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First work near a real point for one channel. Write
+$U^r_z=(P,Q)$ and take $\chi$ equal to one through $N>Y$
+and falling to zero on $[N,N+1]$ with bounded derivative.
+Then $\chi U^r_z$ belongs to the graph and
+\[
+        (\Om-z)(\chi U^r_z)=2\chi'(Q_t,P_t).
+\]
+This holds for real energy by the graph construction. For
+the complex extension take a neighbourhood valid for one
+fixed cutoff. It works for all later cutoffs in this channel.
+Indeed their differences are supported on compact regular
+bands where the wave and both angular derivatives are analytic
+by \eqref{transform:rem} and propagation with the single-channel data.
+The vector consisting of the difference and its proposed
+image therefore lies in the closed graph by analytic
+continuation, for instance by passing to the quotient by
+the graph.
+
+Use the symmetry of $\Om$ for the bilinear pairing, since
+its graph commutes with conjugation. This gives
+\[
+ [h,U^r_z]=2\int\chi'(y)
+    \big([F,Q_t]_t+[G,P_t]_t\big)\dd y .
+\]
+By \eqref{transform:rem} all products with errors tend to zero on the
+transition band, even with plane growth $O_r(\ee^{by})$.
+The plane contribution in parentheses is
+\[
+ -r A_r\ee^{\ii zy/(2r)}(\cos\alpha-\ii\sin\alpha),
+ \qquad\alpha=zy/(2r)+\theta_r(z).
+\]
+Integration gives \eqref{transform:amplitude} since $\int\chi'=-1$.
+Both sides of the equality are analytic throughout the
+upper rectangle by the limiting construction and
+\cref{transform:bands}. The identity theorem thus removes any
+dependence of the original neighbourhood on $r$. The estimate
+now follows by \eqref{transform:bessel} and the uniform phase bounds.
+\end{proof}
+
+In particular $\norm{X(y)}_1$ is uniformly bounded on every
+compact interior band for $\norm h\le1$, by \eqref{transform:rem}
+and backwards propagation. The mean is bounded in local
+$L^2$. In what follows all uniform bounds allow $\eta\downarrow0$.
+
+\section{No mass is lost at the physical end}\label{transform:physical}\label{transform:S5}
+
+For $\norm h\le1$ let $N_F,N_G$ be the norms on $y\le Y$.
+Taking real parts of the global Hilbert adjoint identity
+$\langle HF,G\rangle=\langle F,H^*G\rangle$ gives
+$|\norm F^2-\norm G^2|\le C$. Indeed $|\Rs z|$ is bounded
+below and the forcing terms are bounded by the local estimates
+on $K$. On $y>Y$ the two plane components have equal norm at
+every section, bounded uniformly by \eqref{transform:amplitude}.
+The errors and the mean in \eqref{transform:rem} are uniformly integrable
+and square integrable. Hence
+\begin{equation}\label{transform:balance}
+                    |N_F^2-N_G^2|\le C .
+\end{equation}
+
+\paragraph{Left end.}
+If $N_F\to\infty$ along a sequence, divide $F$ by $N_F$
+and multiply by a fixed smooth cutoff equal to one through
+$Y$ and zero past $Y+1$. These functions are bounded in
+the source graph of the full strip at $c=1$. Indeed the
+potential difference is bounded on the support, the cutoff
+commutator is bounded by the angular derivative estimate
+and $HF=zG+h_2$ is controlled after division by
+\eqref{transform:balance}.
+
+For membership, the left profile estimate of
+\cite[Lemma 3.1]{OnePhase} gives local convergence of the angular
+derivatives of source core approximants on the transition
+band. To recall the argument, through any fixed $Y'>Y+1$
+that estimate controls the $H^1_t$ slices of each difference
+modulo a finite combination of homogeneous profiles by
+$C_{Y'}$ times the norm of its $H$-image. Take $Y'$ large
+enough that the profiles have a positive lower Gram bound
+on the last unit band by their orthonormal limiting traces.
+Thus the coefficients themselves are controlled by the
+graph norm of the difference, justifying the cutoff.
+
+By compactness of the full source graph embedding
+\cite[Theorem 1.2]{Law} there is a strongly convergent
+subsequence. Its limit vanishes on every interior band by
+the estimates before division, whereas its norm is at least
+one. This proves $N_F+N_G\le C$ on the left.
+
+\paragraph{Right end.}
+Write $u=\ee^{-y}/2$, $v=-\cos t$, $w=\sin t$. The measure is
+$\dd u\dd v/(uw)$ and
+\[
+             H=-(uw/2)\mathcal Z,\qquad \mathcal Z=4\partial_u\partial_v-uv+2k .
+\]
+Take a cutoff $\xi$ rising on $[R,2R]$ with $|\xi'|\le C/R$
+where $R\ge6$ puts this tail below $Y$. Extend $f=\xi F$
+by zero below $R$. Write $\br u=(1+u^2)^{1/2}$. Then
+\begin{align*}
+ f&\in L^2(\dd u\dd v/(\br u w)),\\
+ \norm{\mathcal Zf}_{L^2(\br u w\dd u\dd v)}
+   &\le C\left(\norm{HF}_{u\ge R}
+          +\sup_{R\le u\le2R}\norm{\partial_t F}_{L^2_t}\right).
+\end{align*}
+For the commutator use $\int_R^{2R}u|\xi'|^2\dd u\le C$.
+Locally in $u$ the derivative $f_v$ is square integrable
+with weight $w$ and the lower trace vanishes, as does the
+upper one in the integral case. These facts follow from
+the weighted sine estimate after \cref{transform:outgoing}.
+
+These are precisely the distributional tail hypotheses at
+wall parameter one in \cite[Section 14]{Law}. The rotation estimate
+of \cite[Lemma 15.1]{Law} by Plancherel for odd $2k$, or
+\cite[Proposition 21.1]{Law} for even $2k$, gives
+\[
+        \norm f_{L^2(\dd u\dd v/w)}
+                   \le C_k\norm{\mathcal Zf}_{L^2(\br u w\dd u\dd v)} .
+\]
+On $u>2R$ conversion back to the original norm gains
+$(2R)^{-1/2}$. The commutator and all finite interior
+bands can be included in a constant $C_R$, giving
+\[
+           N_F\le C_R+C R^{-1/2}|z|N_G .
+\]
+The second constant is independent of $R$. Choose $R$ so
+the last coefficient is at most $1/2$. Now \eqref{transform:balance}
+bounds both norms on this end too.
+
+\section{The measure and the range}\label{transform:spectral}\label{transform:S6}
+
+For $h$ supported on $K$, the preceding estimates give
+\[
+ \eta\norm{(\Om-\sigma-\ii\eta)^{-1}h}^2
+   =\sum_r 2r|A_r(\sigma+\ii\eta)|^2\ee^{-\eta Y/r}
+       +O(\eta\norm h^2).
+\]
+Indeed the squared plane norm in channel $r$ at $y$ is
+$2|A_r|^2\ee^{-\eta y/r}$. The tail of the sum for $r>R$
+is $O(\norm h^2/R)$ by \eqref{transform:amplitude}. In each fixed
+channel that formula and continuity on $K$ give a limit,
+so locally uniformly away from zero the display converges to
+\[
+                         \sum_r |[h,U^r_\sigma]|^2/(2r).
+\]
+Divided by $\pi$ the left side is the convolution of the
+scalar spectral measure of $h$ with the Poisson kernel
+$\eta/(\pi(x^2+\eta^2))$. Testing against continuous functions
+supported inside the real interval and using the approximate
+identity gives
+\begin{equation}\label{transform:measure}
+     \dd\mu_h(\sigma)=
+      \sum_r |[h,U^r_\sigma]|^2\frac{\dd\sigma}{2\pi r}
+                     \qquad(\sigma\ne0).
+\end{equation}
+Exhaust both half axes and extend by density.
+Thus $\cF^*\cF=1-\Pi$ where $\Pi$ projects onto $\ker\Om$.
+
+\paragraph{Surjectivity.}
+Take finitely many smooth spectral coefficients $c_r$
+compactly supported away from zero. The packet in
+\cref{thm:transform:planch} is square integrable by local graph
+continuity on the physical side, and on the cylinder by
+\eqref{masses:norm} and integration by parts on the plane terms.
+Testing on interior bands identifies this packet with
+$\cF^*c$.
+
+To compute its squared norm truncate at $y=N$. The two-energy
+identity \eqref{masses:gram}, adding back the integral
+of the planes, gives
+\begin{align*}
+ [U^r_\sigma,U^l_\tau]_{y<N}
+   =2r\,\one_{r=l}
+       \frac{\sin((\sigma-\tau)N/(2r)+
+                      \theta_r(\sigma)-\theta_r(\tau))}
+            {\sigma-\tau}+o(1)
+\end{align*}
+uniformly on the chosen supports, including the diagonal.
+The uniformity also follows directly by integrating the
+exponentially small remainder in the product beyond $N$.
+In distributions the main term tends to
+$2\pi r\,\one_{r=l}\delta(\sigma-\tau)$. Indeed the terms
+involving the sine of the phase difference or its cosine
+minus one give bounded quotients on the supports and vanish
+after oscillatory integration. For the remaining term use
+$\sin(Tx)/x=\half\int_{-T}^T\ee^{\ii ux}\dd u$ and Fourier
+inversion. Hence $\norm{\cF^*c}^2=\norm c_{\cK}^2$.
+Density proves $\cF\cF^*=1$. Polarisation of \eqref{transform:measure}
+now gives the assertion about multiplication by $\sigma$.
+Finally $\ker H=0$ and, in the half-odd case,
+$\ker H^*=0$ by the zero-energy evolution in
+\cref{masses:selection}. This proves \cref{thm:transform:planch}.
+
+\section{Prescribing the missing mean}\label{transform:prescribe}\label{transform:S7}
+
+For half-odd $J$ the assertion $\ker H^*=0$ of \cref{thm:transform:mean} was proved in
+\cref{masses:selection}. Suppose $J$ is integral. Denote by $\iota_K$ the isometry
+$h\mapsto(0,h(y)g_0(t))$ from $L^2(K)$ into the pair space,
+extending by zero. Then $\iota_K^*\Pi\iota_K$ is the product in
+\cref{thm:transform:mean}. Write
+\[
+          \iota_K^*\Pi\iota_K=1-\mathcal C^*\mathcal C,\qquad \mathcal C=\cF\iota_K .
+\]
+
+\paragraph{Compactness.}
+First restrict $\mathcal C$ to $|\sigma|\le R$. By \eqref{transform:bessel},
+the squared operator norm of the discarded channels $r>N$
+on this interval is $O_{K,R}(1/N)$ since the measure has
+the factor $1/r$. For finitely many channels the kernels
+are square integrable by \cref{transform:bands}, giving compactness.
+For the complementary energies the angular mean equation
+for $U^r_\sigma=(P,Q)$ reads $\sigma[Q,g_0]_t=[VP,g_0]_t$.
+Consequently
+\[
+       \sigma (\mathcal C h)_r(\sigma)
+               =\cF(Vh g_0,0)_r(\sigma),
+\]
+where $h$ is again extended by zero. Thus the norm on
+$|\sigma|>R$ is at most $\sup_K\nu/R$ by \cref{thm:transform:planch}.
+This proves compactness of $\mathcal C$.
+
+\paragraph{Strict inequality.}
+Suppose $\Pi\iota_K h=0$. We claim that there is a local
+$L^2$ source $F$ with
+\begin{equation}\label{transform:localinv}
+                   HF=h g_0
+\end{equation}
+on the whole interior in the sense of the angular coefficient
+equations, including the mean. Indeed for $\epsilon>0$ let
+\[
+   u_\epsilon=\cF^*
+      \left(\frac{\one_{|\sigma|>\epsilon}}{\sigma}\,\mathcal C h\right).
+\]
+This vector belongs to the dilation domain and
+$\Om u_\epsilon\to\iota_Kh$ in norm by the assumption. The
+vectors themselves converge on every compact interior band
+$K'$. Only $|\sigma|<1$ needs checking. The contribution
+there, restricted to $K'$, is
+\[
+ \int_{\epsilon<|\sigma|<1}
+  \mathcal U_{K'}(\sigma)
+     \operatorname{diag}\big((2\pi r)^{-1}\big)
+     \mathcal U_K(\sigma)^*\iota_K h\,\frac{\dd\sigma}{\sigma},
+\]
+where in this formula $\iota_K h$ is restricted to $K$.
+This equality follows by testing on $K'$ or by finite
+truncation and \eqref{transform:bessel}. The operator preceding
+$\dd\sigma/\sigma$ is continuously differentiable through
+zero by \cref{transform:bands}. Its value at zero cancels between
+the two halves, and the remaining integral converges in norm.
+Take the source component of the local limit. Passing to the
+coefficient equations of $H$ for the sources of $u_\epsilon$
+proves \eqref{transform:localinv}.
+
+The right side of \eqref{transform:localinv} has \emph{no} positive
+cosine component. Thus the source coefficients obey
+\[
+        2r f'_r=-[VF,g_r]_t\quad (r>0),
+                   \qquad h=[VF,g_0]_t .
+\]
+The first equation is a homogeneous linear evolution with a
+bounded analytic operator coefficient on each interior band.
+Indeed $V$ is analytic in $y$ with values in $L^\infty_t$
+there by its formula, and both angular transforms and the
+division by $2r$ are bounded. The weak solution is locally
+absolutely continuous with values in $\ell^2$, then real
+analytic by the ordinary integral equation on a complex
+disk about each interior point. The last equality makes
+the extension of $h$ real analytic too. It vanishes off
+$K$, hence everywhere.
+
+The positive operator $1-\mathcal C^*\mathcal C$ is therefore injective.
+Since $\mathcal C$ is a compact contraction, $\norm{\mathcal C}<1$. A bounded
+right inverse, in the pair space, is
+\[
+                      \Pi\iota_K(1-\mathcal C^*\mathcal C)^{-1}.
+\]
+The first component is zero, so taking the second proves
+\cref{thm:transform:mean}. The statement is local in $K$. It imposes
+no prescribed continuation of the mean outside the interval.
+
+\section{Reading an end mass from the zero projection}\label{transform:tail}\label{transform:S8}
+
+There is a quantitative version on the whole remaining
+cylinder. Keep $J$ integral and write the first nonzero
+harmonic of the potential as
+\[
+      V(y,t)=A\ee^{-dy}\sin(dt)+O(\ee^{-(d+1)y}).
+\]
+Expansion of the two potentials in \eqref{masses:ends} gives
+\[
+\begin{array}{lcc}
+ \toprule
+   &d&A\\
+ \midrule
+ L,\ n\ne m&1&4(n^2-m^2)\\
+ L,\ n=m&2&4(1-4m^2)\\
+ R,\ k\ne0&1&-k/2\\
+ R,\ k=0&2&-1/16\\
+ \bottomrule
+\end{array}
+\]
+In every row the frequency $d$ is closed by the lists
+\eqref{masses:lists}. Let $M=M_E(d)$ be its adjoint mass
+deficit from \eqref{masses:deficits}. For interior $Y$ put
+\[
+  \iota_Y h=(0,\one_{y\ge Y} h(y-Y)g_0(t)),\qquad
+  B_Y=\iota_Y^*(1-\Pi)\iota_Y\quad\text{on }L^2(0,\infty).
+\]
+Thus $\langle h,B_Yh\rangle$ is the squared mass of the
+prescribed mean outside the zero eigenspace.
+
+\begin{theorem}{The whole remaining cylinder}{transform:tailthm}
+\Cref{thm:transform:mean} also holds for $[Y,\infty)$ with any
+interior $Y$. In operator norm as $Y\to\infty$,
+\begin{equation}\label{transform:tailkernel}
+ \ee^{2dY} B_Y =
+   \frac{A^2}{8d^2}
+   \left[\ee^{-d(x+x')}\big(Y+\min(x,x')-M\big)\right]+o(1),
+\end{equation}
+where brackets denote the integral operator in $x,x'>0$.
+In particular
+\begin{equation}\label{transform:tailnorm}
+ \norm{B_Y}=\frac{A^2}{16d^3}\ee^{-2dY}
+                   \left(Y+\frac{1}{4d}-M+o(1)\right).
+\end{equation}
+\end{theorem}
+
+In \eqref{transform:tailkernel} only the term proportional to $Y$
+has to be removed to obtain a limit. That term has rank one.
+The first correction sees the same finite part of the adjoint
+profile that enters the lengths of the joined strip. It is the deficit $M_E(d)$ of
+\cref{thm:masses:zero}, one of the two that \cref{masses:glue} adds up at $r=d$. So the
+projection $\Pi$, seen far out on the cylinder, determines the mass of
+its end at the frequency $d$.
+
+\begin{proof}
+Let $\mathcal C_Y=\ee^{dY}\cF\iota_Y$. Compare it with the operator
+having only channel $d$,
+\begin{equation}\label{transform:onechannel}
+ (\mathcal T_Yh)_d(\sigma)=\frac A{\sqrt2}
+    \int_0^\infty h(x)\ee^{-dx}
+       \frac{\sin(\sigma(Y+x)/(2d)+\theta_d(\sigma))}
+            {\sigma}\dd x .
+\end{equation}
+Choose the wave sign with $\theta_d(0)=0$. The coefficient
+$1/\sqrt2$ is $[\sin(dt)e_d,g_0]_t$.
+
+\paragraph{Approximating the squared norm.}
+Fix $R>1$. On $|\sigma|\le R$ the comparison holds with
+exponentially small error. To see the uniformity in the
+channel index write $U^r_z=(P^r_z,Q^r_z)$ and consider
+the sequence
+\[
+ N_r(y,z)=[V P^r_z,g_0]_t
+      -\one_{r=d}\frac A{\sqrt2}\ee^{-dy}
+                  \sin(zy/(2d)+\theta_d(z)).
+\]
+On the boundary of a rectangle enclosing $[-R,R]$ in
+$|\Is z|<1/8$, its $\ell^2$ norm is
+$O_R(\ee^{-(d+1/2)y})$ at large $y$. Indeed \eqref{transform:rem}
+applied to arbitrary unit coefficient vectors bounds the
+synthesised difference from the planes by
+$C_R\ee^{-5y/8}$. Multiply by $V=O(\ee^{-dy})$.
+The higher harmonics of $V$ cost $O(\ee^{-(d+1)y})$
+times a plane norm at most $C_R\ee^{y/8}$.
+This proves the bound by duality. The entries are analytic
+even at zero. Indeed the first line of \eqref{transform:ode} upgrades
+band analyticity of the source to $H^1_y(L^2_t)$ without
+dividing by $z$, so evaluation at fixed $y$ is continuous.
+At zero $N$ vanishes by the mean equation and closedness
+of channel $d$. Applying the maximum principle to $N/z$
+against finite unit vectors gives the same bound throughout,
+with a new constant.
+
+Since $z[Q^r_z,g_0]_t=[VP^r_z,g_0]_t$, integration against
+$h$ now yields
+\[
+       \norm{\one_{|\sigma|\le R}(\mathcal C_Y-\mathcal T_Y)}
+                           \le C_R\ee^{-Y/2}.
+\]
+This follows first on bounded radial supports and then by
+density. On this energy interval $\mathcal T_Y$ has norm
+$O_R(\sqrt{1+Y})$ for large $Y$, by squaring the bound
+$C_R\min(1+Y+x,1/|\sigma|)$ on the quotient and integrating
+with weight $\ee^{-2dx}$.
+On $|\sigma|>R$ the norm of $\mathcal C_Y$ is bounded by $C/R$
+using the high energy estimate of \cref{transform:prescribe}
+and $\ee^{dY}\sup_{y\ge Y}\nu(y)=O(1)$. On this same set
+$\mathcal T_Y$ has norm at most $C/\sqrt R$ by integrating the
+squared kernel. Splitting the two Gram operators at $R$,
+then taking $Y\to\infty$ followed by $R\to\infty$, proves
+\[
+                       \norm{\mathcal C_Y^*\mathcal C_Y-\mathcal T_Y^*\mathcal T_Y}=o(1).
+\]
+
+\paragraph{Only the slope of the phase survives.}
+In $\mathcal T_Y^*\mathcal T_Y$ replace $\theta_d(\sigma)$ by
+$-M\sigma/(2d)$. This changes the operator by $o(1)$.
+Indeed the difference-frequency cosine in the product of
+the two sines is unchanged. For the sum-frequency cosine
+the difference, apart from constants and $\ee^{-d(x+x')}$,
+is the real part of a Fourier integral at
+$(2Y+x+x')/(2d)$ of
+\[
+  \frac{\ee^{2\ii\theta_d(\sigma)}-\ee^{-\ii M\sigma/d}}{\sigma^2}.
+\]
+This is integrable at infinity and at zero, since the phase
+has derivative $-M/(2d)$ and is analytic at zero. The integral
+therefore tends uniformly to zero for $x,x'\ge0$ by the
+Riemann--Lebesgue lemma, giving convergence even in the
+squared-kernel norm. For the linear phase use
+\[
+  \int_{\mathbb R}\frac{\sin(a\sigma)\sin(b\sigma)}
+                        {\sigma^2}\dd\sigma=\pi\min(a,b)
+                     \qquad(a,b>0)
+\]
+by Plancherel on two centred intervals. Taking
+$a=(Y+x-M)/(2d)$ and $b=(Y+x'-M)/(2d)$, with the measure
+$\dd\sigma/(2\pi d)$ and the factor $A^2/2$ in the product,
+gives \eqref{transform:tailkernel}.
+
+For \eqref{transform:tailnorm} the leading unit vector is
+$f(x)=\sqrt{2d}\ee^{-dx}$. For a bounded self-adjoint $S$
+the largest Rayleigh quotient of $t f f^*+S$ at large $t$
+is $t+\langle f,Sf\rangle+O(1/t)$. Indeed a perpendicular
+part of norm $b$ costs $tb^2$ and can improve the remaining
+term by at most $4\norm S b$. Here the mean of $\min(x,x')$
+under the two independent densities $f^2$ is
+$\int_0^\infty\ee^{-4ds}\dd s=1/(4d)$, proving the formula.
+
+\paragraph{The whole tail.}
+For fixed interior $Y$, $\cF\iota_Y$ is compact by truncating
+to bounded radial bands using \eqref{transform:tailnorm} for the
+discarded part. Suppose $\Pi\iota_Y h=0$. The local inverse
+argument of \cref{transform:prescribe} works as before. The
+only extra requirement is differentiability in $\ell^2$
+of $([\iota_Yh,U^r_\sigma])_r$ near zero. For a bounded band
+use \cref{transform:bands}. On the remaining tail use the bound
+on $N/z$ above and the leading term of \eqref{transform:onechannel}.
+On a small complex disk that term before radial integration
+is bounded, up to fixed constants, by
+$(1+y)\ee^{-(d-1/8)y}$. Thus radial truncations converge
+locally uniformly there in $\ell^2$ by Cauchy--Schwarz.
+The analytic limit represents $\cF\iota_Yh$ since the same
+truncations converge in $\cK$ by \cref{thm:transform:planch}.
+The local inverse makes the extended mean real analytic.
+It vanishes to the left of $Y$, hence everywhere.
+Compactness gives $\norm{B_Y}<1$ and the same right inverse.
+\end{proof}
+
+\section{A numerical check of the zero projection}\label{transform:S9}
+
+A mass comparison tests the normalisation. A second moment
+also tests the energy scale, even when most of the mass
+belongs to the kernel. The following are floating computations
+from \texttt{packets.py}. On $Y<y<Y+W$ take
+\[
+     f(y)=\sin^6(\pi(y-Y)/W),\qquad Y=1.15,\quad W=3.5,
+\]
+and extend by zero. Test $h=(f e_d,0)$ for $d>0$ and
+$h=(0,f g_0)$ for $d=0$. For $j=0,2$ set
+\[
+ I_j=\frac1{\norm h^2}\sum_r\int_{\mathbb R}\sigma^j
+           |[h,U^r_\sigma]|^2\frac{\dd\sigma}{2\pi r}.
+\]
+Thus $I_0=1-\norm{\Pi h}^2/\norm h^2$ and
+$I_2=\norm{\Om h}^2/\norm h^2$. In the table the last
+column subtracts the second quotient computed by applying
+the differential expression and integrating in $y,t$.
+\[
+\begin{array}{lc r r r r}
+ \toprule
+ \text{End}& (m,n)\text{ or }k &d&I_0&I_2&|\text{difference}|\\
+ \midrule
+ L&(1,2)&2&1.000000000&42.463843724&<10^{-10}\\
+ L&(2,1/2)&3/2&1.000000000&24.156584288&<10^{-10}\\
+ R&1&2&1.000000000&42.188896387&<10^{-10}\\
+ R&-1/2&1/2&1.000000000&2.644106938&<10^{-10}\\
+ \midrule
+ L&(1,2)&0&0.156531834&0.276156885&<10^{-10}\\
+ R&1&0&0.000800493&0.000457518&<10^{-10}\\
+ \bottomrule
+\end{array}
+\]
+We used the ordinary series about the cylinder through
+total degree 35 in $\ee^{-y}$, the first 18 channels, and
+720 Gauss nodes in $0<p<80$, folding by the parity in
+energy. The physical quadrature used 128 nodes on each
+axis. The two lower truncations are in \texttt{packets.txt}.
+The differences are observed discrepancies before rounding.
+No truncation or quadrature error bound is asserted.
+
+\paragraph{Moving the test out.}
+Finally keep the mean test and vary $Y$. Write
+$h(x)=\sin^6(\pi x/W)$ on $[0,W]$, zero elsewhere, and
+$b(x)=\ee^{-dx}h(x)$ with $d$ now the harmonic of
+\cref{transform:tail}. Then \eqref{transform:tailkernel} predicts
+\[
+  Y+\frac{\iint b(x)b(x')\min(x,x')\dd x\dd x'
+       -(8d^2/A^2)\ee^{2dY}\norm h^2 I_0}{(\int b(x)\dd x)^2}
+                 \longrightarrow M_E(d).
+\]
+For the left end $(m,n)=(1,2)$ the values at $Y=2,6,10$
+were $0.93438309$, $0.94702817$, $0.94703897$ against the
+prediction $7/3-2\log2$. The program \texttt{tail.py}
+uses ten channels, degree 22 and 1600 nodes on $0<p<60$.
+All four rows of the potential table gave errors below
+$10^{-8}$ at $Y=10$. These are numerical observations.
+
+\section{How the results were found, and the use of AI}\label{masses:S8}\label{masses:history}\label{transform:S10}\label{transform:history}
+This paper puts together two drafts of December 2026, \emph{Which Wave at Zero?} and
+\emph{All the Waves of One End}. A session of Anthropic's Claude fitted the length correction of
+\cite{OnePhase} to numbers. It
+computed the masses at the two ends separately in examples, guessed \eqref{masses:deficits} from them,
+and saw in power series that the left integrands are rational. It asked for a proof of each
+formula by itself, and for the reason why one adjoint wave is the right one. OpenAI's Codex
+found the proofs of the first draft and first wrote them. The argument of \cref{masses:glue} is close to
+the second proof that \cite[Section 23]{OnePhase} mentions. The two were found separately.
+
+The second draft answers a question that the first one left. For integral $J$ the adjoint wave at
+zero is not unique, and one can ask how much freedom there is. Codex found these proofs too
+and first wrote them. The first version prescribed the mean on a bounded interval. The two
+experiments with the mean in the table of \cref{transform:S9} then suggested \cref{thm:transform:tailthm}, which needed a new
+argument.
+
+\paragraph{Use of AI.}
+Other Codex sessions reviewed each draft in parts and then as a whole. The Claude session that
+had fitted the numbers and asked for the proofs then
+went through it line by line and derived its main steps again. With programs of its own it
+compared \eqref{masses:gram} with computed waves in six cases at the left end. The differences lie
+between $3\cdot10^{-8}$ and $3\cdot10^{-4}$, the size of the cutoff error. It also checked
+\eqref{masses:twice} to thirty decimals. A Claude session went through the second draft line by line
+as well and derived its steps again, among them the proof that
+no mass is lost at the physical end. It also ran the two programs \texttt{packets.py} and
+\texttt{tail.py} again. \texttt{tail.py} gave
+the stored output, and in \texttt{packets.txt} only the last digits changed. These tests are not part of the proofs.
+For each draft the same session searched the literature, added the outside references with the
+sentences that go with them, and set the draft in its form.
+
+Another Claude session put the two drafts together. It removed no proof. The operators of the two
+ends, the gamma ratios, the asymptotic form of the waves and the equations for the angular
+coefficients stood in both drafts and are now stated once. The paper has not yet been read by an
+independent human expert, and it has not been formalised.
+
+\paragraph{The programs.}
+The programs \texttt{profiles.py}, \texttt{packets.py} and \texttt{tail.py} are in the folder
+\texttt{uniform\_gap/growth/patterns/waves/} of the repository. No proof depends on them.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Hearing}
+J.~Z. Fitch, Hearing the spins, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{OnePhase}
+J.~Z. Fitch, One phase for the low levels, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Law}
+J.~Z. Fitch, The square-root law, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{MS2010}
+W.~M\"uller and A.~Strohmaier, Scattering at low energies on manifolds with cylindrical ends
+and stable systoles, \emph{Geom. Funct. Anal.} 20 (2010) 741--778;
+doi:\href{https://doi.org/10.1007/s00039-010-0079-2}{10.1007/s00039-010-0079-2}; numbering as in
+arXiv:0907.3517v2.
+
+\bibitem{Muller1994}
+W.~M\"uller, Eta invariants and manifolds with boundary, \emph{J. Differential Geom.} 40 (1994)
+311--377; doi:\href{https://doi.org/10.4310/jdg/1214455539}{10.4310/jdg/1214455539}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al. (eds.);\newline
+\url{https://dlmf.nist.gov}.
+
+\bibitem{PZZ2021}
+M.~Puchol, Y.~Zhang and J.~Zhu, Scattering matrices and analytic torsions, \emph{Anal. PDE} 14
+(2021) 77--134; doi:\href{https://doi.org/10.2140/apde.2021.14.77}{10.2140/apde.2021.14.77}; numbering as in
+arXiv:1605.01430v2.
+
+\end{thebibliography}
+
+\end{document}

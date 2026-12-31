@@ -1,0 +1,3874 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the drafts this paper is made from.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Growth with the Common Spin},pdfauthor={John Zachary Fitch},
+  pdfsubject={The sharp three-spin bound for all triples, a finite-spin region with the sharp linear bound, and growth past the linear bound for the equal-weight five-valent volume operator},
+  pdfkeywords={loop quantum gravity, volume operator, chirality, Jacobi matrices, orthogonal polynomials, polynomial extension,
+  interval arithmetic, Hardy space, matrix pencils, MSC 2020 81Q10, 47B36, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+
+\begin{document}
+
+\begin{center}
+\estitle{Growth with the Common Spin}\\[4pt]
+\essubtitle{A sharp slope for three spins, and the cost of extending a polynomial}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} We bound the nonzero eigenvalues of the equal-weight five-valent
+volume operator below in terms of the common spin $J$. If $J$ and one outer spin grow
+with their difference fixed, a three-spin operator gives the limiting slope, and no
+nonzero level is lost in the limit. Its least positive modulus over all positive spins
+and all weights is $\sqrt{(5-3\sqrt2)/2}$, attained only at the spins $1/2,1,1$. The
+resulting linear bound also holds at finite spins, in a region where all five may grow.
+The proof extends a polynomial from a diagonal under a cutoff on its degree, and uses two
+finite computations. One total degree costs a logarithm. With $L$
+degrees of the same parity the logarithm is divided by $L$, up to a uniformly bounded
+remainder, which converges to a single constant. A bounded linear extension
+respects every cutoff at once. It follows that every nonzero eigenvalue of eight times the operator has modulus at least
+$c_mJB^{1/4}$, when the three smallest outer spins $A<B<C$ are distinct and agree modulo one and
+$m=C-B$ is fixed, under a condition on $J$. For the three-spin limit we also find
+the next term, and in the invertible case a matrix pencil with an arithmetic spectrum.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 47B36, 83C45.
+\end{quote}
+
+\section{Introduction}\label{chirality:S1}\label{slope:S1}\label{layers:S1}
+
+\subsection{Two long legs}
+
+Consider the equal-weight operator
+\[
+ T=\mathbf J_1\cdot
+   (\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5)
+\]
+on the invariant space of five positive spins. We use Hermitian
+spin matrices in units $\hbar=1$ and write $q$ for a nonzero
+eigenvalue modulus of $8T$. Put $J=j_1$.
+For three other spins $B,C,A$ let the fifth be $J-M$, where $M$ is a
+weight of the triple. A ray keeps $B,C,A,M$ fixed and lets $J$
+grow. On the triple tensor product put
+\[
+ \mathbf U=\mathbf J_B\times\mathbf J_C+
+          \mathbf J_B\times\mathbf J_A+
+          \mathbf J_C\times\mathbf J_A .
+\]
+The subscripts distinguish tensor factors even for equal spins.
+We restrict $U_z$ to weight $M$.
+
+Fitch \cite[Sections 7 and 11]{Fitch} obtained spectral convergence
+of $T/J$ to $-U_z$ on each ray. For the triple $(1/2,1,1)$ at
+$|M|=1/2$ the smallest nonzero modulus of $U_z$ is
+\[
+ \nu_*=\sqrt{(5-3\sqrt2)/2}=0.6153695\ldots .
+\]
+Thus a universal slope cannot exceed $8\nu_*$. Could a nonzero level
+vanish in the limit? Could a larger triple give a smaller slope?
+\Cref{prop:chirality:rank} answers the first question for every
+triple. Here is the answer to the second.
+
+\begin{theorem}{The sharp bound for every triple}{slope:main}
+Every nonzero eigenvalue modulus of $U_z$ is at least $\nu_*$.
+Equality occurs precisely at $(1/2,1,1)$ up to order, with $|M|=1/2$.
+Every other positive modulus exceeds $\sqrt{1.53}/2$.
+\end{theorem}
+
+By \cref{prop:chirality:rank} every limiting zero already occurs
+at finite $J$ once $J$ is sufficiently large. Thus on each ray
+with nonzero levels,
+\[
+ \lim_{J\to\infty}\frac{q_{\min}}J=8\min_{\nu>0}\nu
+       \ \ge\ 8\nu_*=4\sqrt{10-6\sqrt2}=4.922956\ldots ,
+\]
+where $\nu$ runs over the moduli of the limiting operator. The
+theorem specifies all rays attaining this slope. More precisely the least $q$ on a ray is
+$8J\nu+O(1)$, where $\nu$ is the least positive modulus of $U_z$.
+The constant in this asymptotic can depend on the three spins, and a bound for
+rays alone would leave open the growth law for general five-spin sequences.
+
+\subsection{Five finite spins}
+
+\begin{theorem}{A finite-spin region}{slope:finite}
+For five positive spins, order the outer four as $A\le B\le C\le D$. If
+\[
+             J\ge 1000 C,\qquad D\ge100 A^2,
+\]
+then $q>8\nu_* J$. In fact $q>4.93J$ unless
+$(A,B,C)=(1/2,1,1)$ and $|J-D|=1/2$.
+\end{theorem}
+
+The factors $1000$ and $100$ are convenient margins. In particular
+all three smaller spins can grow on the scale $\sqrt J$ with small
+enough coefficients, and the middle two can grow faster. The general
+growth law in \cite[Section 11]{Fitch} and the sharp constant for the
+unrestricted finite gap are separate questions.
+
+For some families of spins the growth is faster than linear.
+
+\begin{theorem}{Growth past the linear bound}{layers:spin}
+Let $A<B<C\le D$ be the ordered outer spins, let $A,B,C$ agree modulo one, and let
+$m=C-B\ge1$ be fixed.
+Suppose either $J$ is integral or $J+D\ge A+B+C$.
+There exists $c_m>0$, depending only on $m$, such that every nonzero eigenvalue modulus $q$ of $8T$ satisfies
+\[
+                         q\ge c_m J B^{1/4}.
+\]
+\end{theorem}
+
+For example all four outer spins can be consecutive integers,
+with any admissible integral $J$. Thus for bounded positive middle
+gap under the hypotheses of the theorem, the ratio $q/J$ tends
+uniformly to infinity as $B$ grows. This excludes such sequences
+from approaching the sharp slope $8\nu_*$. The constant here
+is qualitative. The general conjecture on the least $q/J$ remains
+open.
+
+\subsection{The cost for one polynomial}\label{new:cost}
+
+The three theorems rest on one problem about polynomials. Let $A<B<C$ be positive spins that
+agree modulo one and put $m=C-B$. On unit grids of radii $B,A$ take respectively
+\begin{equation}\label{new:weights}
+ w(x)=\prod_{b=B+1}^C(b^2-x^2),\qquad z(y)=\binom{2A}{A+y},
+ \qquad \Delta=m(B+C+1).
+\end{equation}
+Let $P_i,Q_j,F_r$ be the positive-leading orthonormal polynomials
+for $w,z,wz$, respectively, with the product on the smaller grid.
+The weights need no normalisation. Rescaling
+either weight by a positive constant, with the corresponding change
+in $wz$, has no effect on the coefficients below. Set
+\begin{equation}\label{new:scales}
+ a=A+\tfrac12,\quad R=B+(m+1)/2,\quad
+ \omega_i=(m+i)(m+i+1),\quad \gamma_m=m/\sqrt2 .
+\end{equation}
+
+For $0\le r\le2A$ and an integer $L\ge1$ minimise
+\begin{equation}\label{layers:eq:min}
+ \sum_{i,l}\omega_i|b_{i,l}|^2
+ \quad\text{subject to}\quad
+ F_r=\sqrt{2B+1}\sum_{i,l} b_{i,l} P_i Q_{r-i-2l},
+ \quad 0\le l<L,\quad 0\le i\le r-2l .
+\end{equation}
+Call the minimum $\mathcal C_L(r)$ and write $\mathcal C_\infty(r)$ when every
+nonnegative total degree $r-2l$ is available. We call each such
+degree a layer. Equality on the smaller grid is polynomial equality
+because $r\le 2A$. Feasibility already holds on the first layer by
+the transfer of \cref{slope:S3}.
+
+\begin{theorem}{The cost with $L$ layers}{layers:layers}
+Fix $m\ge1$ and let $0<A<B<C=B+m$ agree modulo one. Put $N=N_r=B/(\sqrt{C^2-a^2}+|r-a|)$. Uniformly in $A,B,r,L$, with implied constants that depend only on $m$,
+\[
+ \boxed{\displaystyle \mathcal C_L(r)=\frac{m^2}{2L}\log(1+N)+O_m(1).}
+\]
+The transfer on the first layer costs at most $\mathcal C_1(r)+O_m(1)$.
+There exists a finite constant $\mathcal E_m>2m$ such that if
+both $N$ and $L$ tend to infinity, the remainder above is
+$\mathcal E_m+o_m(1)$. In particular $\mathcal C_\infty(r)\to\mathcal E_m$
+as $N\to\infty$.
+\end{theorem}
+
+This gives the entire
+transition. Along sequences with $N\to\infty$ bounded energy
+is possible exactly when the number of allowed layers is at
+least a fixed positive multiple of $\log N$. In particular two
+layers halve the leading cost. If $L/\log N\to\tau\in(0,\infty)$
+the limit is $\mathcal E_m+m^2/(2\tau)$. In \cref{layers:S8}
+we enclose the first constant, $2.471<\mathcal E_1<2.485$.
+At fixed $B-A$ and $r=A+O(1)$ the logarithmic term is
+$m^2\log B/(4L)$ up to a bounded error which here can depend
+also on the fixed gap and the bound on $|r-A|$. \Cref{thm:slope:opt} states what this means for a single
+layer. If \emph{all} degree restrictions are removed, even
+the upper cutoff, the minimum is $m(B+C+1)/(2B+1)$ by \cref{new:free}.
+
+The sharp bound for three spins needs explicit constants in place of $O_m(1)$. They are the subject of
+\cref{thm:slope:extension}, which bounds the cost of a single layer when $m<2B$.
+
+\subsection{A simultaneous extension}
+
+The five-spin problem requires an estimate on all inputs at once.
+Bounded cost on individual basis vectors does not imply such
+an estimate. We will also need two other vertical weights. Write
+$\Pi_t(y)=\Gamma(t+1+y)\Gamma(t+1-y)$, let $D\ge C$ be a fourth spin and take
+\[
+ z_-(y)=\Pi_D(y)/\Pi_A(y),\qquad z_+(y)=1/(\Pi_D(y)\Pi_A(y)).
+\]
+Use the corresponding $Q_j,F_r$ whenever the vertical weight changes.
+
+\begin{theorem}{A simultaneous extension}{layers:sim}
+Let $0<A<B<C=B+m$ agree modulo one, with $m\ge1$ fixed, and let $D\ge C$.
+For each of $z,z_-,z_+$, denoted by $\zeta$, there is a linear map
+$f\mapsto(g_0,\ldots,g_{2A})$ on polynomials of degree at most
+$2A$ such that
+\begin{equation}\label{layers:eq:sim}
+ f=\sum_i P_i g_i,\qquad
+ \sum_i\omega_i\norm{g_i}_\zeta^2\ \lesssim_m\
+                   (2B+1)\norm{f}_{w\zeta}^2 .
+\end{equation}
+For $\deg f\le r$, $\deg g_i\le r-i$ with negative degree meaning
+zero. For $f$ of one parity, all $P_i g_i$ have that parity.
+\end{theorem}
+
+The constant depends only on $m$.
+The first part of the proof treats $z$. Adding a multiple of $x-y$
+moves cost between layers. A signed choice will cancel a particular
+moment when many input degrees are present. We then verify the
+inputs to that construction for the finite endpoint laws.
+The ratio of largest to smallest value of $\Pi_D$ on the smaller
+grid can be exponentially large.
+
+\paragraph{A question about the rank.}
+Once one knows that the zero modes persist, it is natural to ask
+where the rank \emph{can} change. The angular momentum parameter
+in the three-spin pencil may be continued to any complex number.
+\Cref{chirality:SA} confines rank drops to a finite interval of
+the spin lattice. In the invertible case we can say exactly where
+they occur, with what multiplicities, and why changing $M$ does
+not move them. The count in \cref{chirality:SB} uses only
+the two colours in a truncated rectangle.
+
+\subsection{Plan and notation}
+
+\Cref{chirality:S2,chirality:S3,chirality:S4,chirality:S6} treat the three-spin limit and reduce
+\cref{thm:slope:main} to \cref{thm:slope:extension}, which
+\cref{slope:S2,slope:S3,slope:S4,slope:S5,slope:S6} prove. \Cref{slope:S7} returns to finite spins.
+\Cref{layers:S2,layers:S3,layers:S4,slope:S9,layers:S5} determine the cost with $L$ layers, and
+\cref{layers:S6,layers:S7} give the simultaneous extension for the finite weights and the growth theorem.
+\Cref{layers:S8} encloses the constant $\mathcal E_1$, and \cref{chirality:S7} returns to the next term on a ray.
+
+Throughout, $J$ is the common spin, $A,B,C$ are three outer spins, $D$ is the fourth, $m=C-B$, and
+$L$ counts layers. The letter $\lambda$ is a singular value up to \cref{slope:S7}, and
+$\lambda=m+\frac12$ in \cref{layers:S3,layers:S4,layers:S5}. We write $n=B+C+1$ in the three-spin sections and
+$n=D-A$ in \cref{layers:S6,layers:S7}. In \cref{slope:S2,slope:S3,slope:S4,slope:S5} and again from \cref{layers:S2} on, $s=B+k$ is the
+radius reached at step $k$ of the transfer. The function $\gamma(t)$ is a ratio of gamma functions, and
+$\gamma_m$ is the number in \eqref{new:scales}. The diagonal factor $\mathcal D$ belongs to the
+limiting grid and $\mathcal D_J$ to the grid of five finite spins. Implicit constants depend only on $m$
+in \cref{layers:S2,layers:S3,layers:S4,slope:S9,layers:S5,layers:S6,layers:S7}, unless specified. Other letters are local to a section or a proof.
+
+\section{The triangle at infinity}\label{chirality:sec:grid}\label{chirality:S2}
+
+Pair two spins $B\le C$ with $m=C-B$ integral. Write $A$ for
+the spectator and $n=B+C+1$. Use the rectangle
+\[
+ \ell=m,\ldots,n-1,\qquad g=-A-M,\ldots,A-M .
+\]
+Let $Z=X\otimes I+I\otimes Y$ be the sum of zero-diagonal Jacobi
+matrices with the following squared links, indexed by the larger
+coordinate. Links out of the rectangle vanish.
+\begin{equation}\label{chirality:eq:links}
+ x_\ell^2=\frac{(n^2-\ell^2)(\ell^2-m^2)}{4\ell^2-1},\qquad
+ y_g^2=(A+1-M-g)(A+M+g).
+\end{equation}
+Keep $|g|\le\ell$. Write $S,P$ for retained sites with $\ell+g$
+odd, even respectively. A vector supported on $S$ extends by zero
+to the rectangle \emph{without changing the norm of its image}.
+Indeed every neighbour belongs to $P$.
+
+\begin{lemma}\label{chirality:lem:grid}
+The positive singular values of
+\[
+ \mathcal U=\mathcal D_P Z_{PS}\mathcal D_S,\qquad
+ \mathcal D_{\ell g}^2=2\gamma((\ell+g)/2)\gamma((\ell-g)/2),\qquad
+ \gamma(t)=\frac{\Gamma(t+1)}{\Gamma(t+1/2)}
+\]
+are the positive eigenvalues of $2U_z$. The negative eigenvalues
+are their opposites. The spectrum is unchanged by any permutation
+of the three spins.
+\end{lemma}
+
+\begin{proof}
+The three-spin pencil \cite[Section 7]{Fitch} gives spectral
+convergence of $2T/J$ to $-2U_z$ for fixed spins and weight.
+We compute the grid limit to count the zeros even before passing
+to the limit. Use the pairs $(B,C),(A,J-M)$ in the grid formula
+of \cite[Section 2]{Uniform}. For $2J-M\ge A+B+C$ and $J-M\ge A$
+the second label is $k=J+g$. The inequalities
+$|\ell-k|\le J\le\ell+k$ reduce to $|g|\le\ell$ since
+$\ell-g\le A+B+C+M\le 2J$. The colours agree as well.
+
+In $4T$ the diagonal factors have squares
+\[
+ 4\gamma((\ell+g)/2)\gamma((\ell-g)/2)
+    \gamma(J+(\ell+g+1)/2)\gamma(J-(\ell-g)/2).
+\]
+Divide the squares by $2J$ to obtain the grid for $2T/J$.
+Since $\gamma(t)\sim\sqrt t$ the resulting squares converge to
+$\mathcal D_{\ell g}^2$. The second chain has squared links
+\[
+ \frac{((J-M+A+1)^2-(J+g)^2)((J+g)^2-(J-M-A)^2)}
+ {4(J+g)^2-1},
+\]
+which converge to $y_g^2$ on internal edges. Thus the limit
+is bipartite with the stated block. Its horizontal and vertical
+links are, respectively,
+\begin{equation}\label{chirality:eq:actual}
+ x_\ell\sqrt{\ell^2-g^2},\qquad
+ y_g\sqrt{(\ell+g)(\ell-g+1)}
+\end{equation}
+by $\gamma(t)\gamma(t+1/2)=t+1/2$. A sign change on one colour
+reverses the spectrum. Outer permutation symmetry of the finite
+operator \cite[Section 2]{Uniform} passes to the limit.
+\end{proof}
+
+\paragraph{The two spectra.}
+In units of two the nodes of $X,Y$ are the unit grids of radii
+$B,A$. Indeed $Y$ is $2J_x$ in spin $A$ and $X$ is the pair
+chain of \cite[Section 3]{Uniform}. The latter reference gives
+the squared first entries of the unit eigenvectors of $X$.
+Choosing these entries positive, we have
+\begin{equation}\label{chirality:eq:weights}
+ X f_u=2u f_u,\qquad f_u(m)^2=\mathrm{const}\cdot
+             \prod_{j=B+1}^{C}(j^2-u^2).
+\end{equation}
+The finite second chain has the same spectrum as $Y$ under the
+size conditions of the proof.
+
+\begin{proposition}{No splitting of zeros}{chirality:rank}
+For mixed parities pair the two spins with integral difference.
+Otherwise take $A\le B\le C$. Write
+\[
+ h=\begin{cases}
+ 0 & \text{for mixed parities},\\
+ \#\{g\in[-A-M,A-M]\cap\mathbb Z: |g|<m,\ m+g\ \text{odd}\}
+     & \text{otherwise}.
+ \end{cases}
+\]
+The nullity of $U_z$ and that of $T$ for
+$2J-M\ge A+B+C$, $J-M\ge A$ both equal
+\begin{equation}\label{chirality:eq:nullity}
+ |P|-|S|+2h .
+\end{equation}
+For any ordering with $B=C$ one may use $h=0$.
+\end{proposition}
+
+\begin{proof}
+The diagonal factors are invertible. In mixed parities the full
+sum has odd eigenvalues and the source has no exterior outputs.
+Consequently the source block is injective. For equal parities
+solve the kernel equation on successive rows, starting with
+arbitrary source data at $\ell=m$ and zero at $m-1$,
+\begin{equation}\label{chirality:eq:propagate}
+ x_{\ell+1}\psi_{\ell+1}=-Y\psi_\ell-x_\ell\psi_{\ell-1}.
+\end{equation}
+One step moves $g$ by at most one, so that the new row is supported
+on the required sites with the required parity. The last equation
+is automatic. After clearing the product of the links its residual
+is, up to sign, $\det(tI-X)$ evaluated at $t=-Y$ on the starting
+row, by the tridiagonal determinant recurrence. The nodes of $Y$
+belong to those of $X$. This construction also proves uniqueness.
+If $B=C$ the first source row is empty, so uniqueness alone suffices
+for any $A$. The argument also applies to the finite second chain.
+The block has rank $|S|-h$, giving \eqref{chirality:eq:nullity}.
+\end{proof}
+
+\paragraph{The size of a site.}
+The ratio $\gamma(t+1)/\gamma(t)=(t+1)/(t+1/2)$ decreases.
+At fixed $\ell$ the minimum on each colour is therefore at
+the ends of that colour's full interval. The minima are
+$2\gamma(0)\gamma(\ell)$ on $P$ and
+$2\gamma(1/2)\gamma(\ell-1/2)$ on $S$. In particular
+\begin{equation}\label{chirality:eq:size}
+\begin{array}{c|ccc}
+ &\ell=0&\ell=1&\ell\ge2\\ \hline
+ \mathcal D_P^2&2/\pi&4/\pi&\ge4/\pi\\
+ \mathcal D_S^2&\text{absent}&\pi/2&\ge3\pi/4
+\end{array}
+\end{equation}
+where the row-one entries apply at all sites of their colours.
+For mixed parities and $m\ge1$ the odd spectrum and
+\eqref{chirality:eq:size} give $\|\mathcal Uv\|^2\ge2\|v\|^2$.
+
+\section{Why a repeated spin can be exceptional}\label{chirality:sec:flat}\label{chirality:S3}
+
+Let $B=C$, so $n=2B+1$, and put
+\[
+ \lambda_*=2\nu_*,\qquad \lambda_*^2=10-6\sqrt2,\qquad
+ t=51/100.
+\]
+The first entries in \eqref{chirality:eq:weights} are all $1/\sqrt n$.
+A source vector vanishes in row zero, so in the product
+eigenbasis each column of coefficients has sum zero. The only
+site with unusually small output weight is $(0,0)$. We keep
+track of how much of a column can return there.
+
+\begin{lemma}\label{chirality:lem:column}
+Let $q$ run over $n\ge4$ consecutive integers of one parity,
+in steps of two. For $\sum_q a_q=0$ and $a\ne0$,
+\[
+ \Sigma=\sum_q(q^2-t)|a_q|^2>0,\qquad
+ \frac1n\left|\sum_q q a_q\right|^2\le\frac{17}{10}\Sigma.
+\]
+\end{lemma}
+
+\begin{proof}
+Without zero, weighted Cauchy--Schwarz gives the constant
+$1+(t/n)\sum_q(q^2-t)^{-1}$. For odd integers the sum is at most
+$2/(1-t)+1/2$, by telescoping the tail with denominators
+$(2j+1)^2-1$. For nonzero even integers the sum is smaller than
+$2\sum_{j\ge1}(4j^2-1)^{-1}=1$. Both estimates suffice.
+
+If zero occurs put $K=\sum_{q\ne0}(q^2-t)^{-1}<1$.
+Eliminating $a_0$ gives a positive diagonal form minus
+$t|\sum_{q\ne0}a_q|^2$, positive definite since $tK<1$.
+The squared dual norm of the functional $\sum q a_q$ is
+\[
+ n-1+tK+
+ \frac{\big(\sum_{q\ne0}q/(q^2-t)\big)^2}{1/t-K}.
+\]
+This follows by inverting the diagonal form with the rank-one
+subtraction, or by multiplying the inverse back. Opposite terms
+cancel, leaving a sum of modulus at most
+$\frac23\sum_{j=1}^{n-1}1/j\le\frac23\sqrt n$.
+For the last inequality check $n=4,5$ and use
+$1/n\le\sqrt{n+1}-\sqrt n$ from $n=5$ on.
+The dual norm squared is thus less than $1.7n$.
+\end{proof}
+
+\begin{proposition}{Two equal spins}{chirality:flat}
+For $B=C$, every positive singular value of $\mathcal U$ is at least
+$\lambda_*$. Equality occurs exactly for $B=C=1$, $A=1/2$ and
+$|M|=1/2$. All other positive values exceed $\sqrt{3t}$.
+\end{proposition}
+
+\begin{proof}
+For $n\ge4$ let $\psi$ be a nonzero source vector and $r=Z\psi$.
+Take $q=2(u+v)$ in each column of fixed second node $v$.
+By \cref{chirality:lem:column},
+\[
+ \Sigma_0=\|r\|^2-t\|\psi\|^2>0,\qquad \|r_{0,*}\|^2\le1.7\Sigma_0.
+\]
+Only $(0,0)$ can occur in this output row, with
+$r_{00}=x_1\psi_{10}$, interpreted as zero for missing sites.
+Since $x_1^2=(n^2-1)/3\ge5$, \eqref{chirality:eq:size} gives
+\begin{align*}
+ \frac{\pi}{4}\left(\|\mathcal D_P r\|^2-
+        3t\|\mathcal D_S^{-1}\psi\|^2\right)
+ &\ge\Sigma_0-\left(\frac12+\frac{t}{2x_1^2}\right)|r_{00}|^2>0.
+\end{align*}
+
+For $n=2,3$ use the actual links \eqref{chirality:eq:actual}. If $|M|\le A$
+put $y=(y_0,y_1)$ with absent links set to zero, so that
+\[
+ H=\|y\|^2=2(A(A+1)-M^2)\ge2A.
+\]
+For $n=2$ the sole possible source is $(1,0)$ and its squared
+column norm is $1+2H\ge3$. For $n=3$ and $|M|>A$ the only possible
+sources are $(2,\pm1)$, each with its own horizontal link of
+size two to a different output on row one.
+
+For $n=3$ and $|M|\le A$ write $u$ for the input at $(1,0)$
+and $v$ for the pair of inputs at $(2,\pm1)$ in increasing order
+of $g$, extending by zero. Discarding outputs at $(2,\pm2)$
+leaves squared norm
+\[
+ \frac83|u|^2+\|\sqrt2\,y u+2v\|^2+
+       \left|\frac4{\sqrt3}u+\sqrt6\,y\cdot v\right|^2 .
+\]
+The part of $v$ perpendicular to $y$ has squared cost four.
+The other two coordinates give the Gram matrix
+\[
+ \begin{pmatrix}
+ 8+2H&6\sqrt{2H}\\
+ 6\sqrt{2H}&4+6H
+ \end{pmatrix}.
+\]
+After subtracting $d=\lambda_*^2$ on the diagonal its determinant is
+$12H^2-(16+8d)H+(8-d)(4-d)$. At $H=1$ the eigenvalues are $10\pm6\sqrt2$.
+For $H\ge2$ the determinant is positive and increasing even
+with $d$ replaced by $3t$, and both diagonal entries stay positive. The only case below
+two is $A=1/2$, $|M|=1/2$. Here $H=1$, the parallel direction
+is available and there are no discarded outputs. This gives
+equality.
+\end{proof}
+
+\section{Recovering the resonant component}\label{chirality:sec:inverse}\label{chirality:S4}
+
+In this section $A<B<C$ agree modulo one.
+Use the product eigenbasis with indices $u,v$ at eigenvalues
+$2u,-2v$ of $X,Y$. Put
+\[
+ w(u)=\prod_{j=B+1}^C(j^2-u^2),\quad \Delta=mn,\quad
+ \mathcal R=\max_{v=-A,\ldots,A}\sum_{\substack{u=-B,\ldots,B\\u\ne v}}
+            \frac{w(u)}{4(u-v)^2 w(v)} .
+\]
+There are two ways to use the free row. Setting all of it to zero
+is particularly simple. Keeping its interior free costs less.
+
+\subsection{A preimage with a zero first row}
+
+Take $r$ in the range of $Z_{PS}$ and extend by zero. We seek a
+source $\psi$ with $Z\psi=r$, estimating the ratio
+$\|\mathcal D_S^{-1}\psi\|/\|\mathcal D_P r\|$. An upper bound on this ratio for one
+preimage of every nonzero $r$ is an upper bound on the reciprocal
+of every positive singular value $\lambda$ of $\mathcal U$, by
+minimum-norm inversion.
+
+We may first choose $\psi$ with row $m$ zero by
+\cref{prop:chirality:rank}. Then
+\[
+ \widehat r_{uv}=2(u-v)\widehat\psi_{uv},\qquad
+ \sum_u\sqrt{w(u)}\,\widehat\psi_{uv}=0 .
+\]
+Write $\psi=p+\phi$ for its parts off and on the diagonal $u=v$.
+Thus $p=Z^\dagger r$ on the rectangle, and by Cauchy--Schwarz
+\begin{equation}\label{chirality:eq:R}
+ \|p\|^2\le\tfrac14\|r\|^2,\qquad \|\phi\|^2\le \mathcal R\|r\|^2 .
+\end{equation}
+The product of the minimum squared weights on retained output rows
+$\ell\ge m$ and input rows $\ell\ge m+1$ is at least
+$4\gamma(0)\gamma(m)\gamma(1/2)\gamma(m+1/2)=2m+1$.
+By orthogonality we obtain
+\begin{equation}\label{chirality:eq:small}
+ \lambda^{-2}\le\frac{\mathcal R+1/4}{2m+1} .
+\end{equation}
+
+If $A+|M|\le m$ there is more to say. Then the full rectangle is retained.
+On the rectangle the nonzero spectrum of $Z$ has modulus at
+least two. Taking $p$ alone then gives $\lambda\ge2\sqrt2$ by
+\eqref{chirality:eq:size}, that is, every positive modulus of $U_z$ is at least $\sqrt2$.
+
+\subsection{An inverse moment for both pieces}
+
+The following estimate allows any choice of the resonant part
+$\phi$ such that $\psi=p+\phi$ is supported on $S$. It works
+even if the first row is nonzero.
+\begin{lemma}\label{chirality:lem:interp}
+If for each $r$ as above we can arrange $\|\phi\|\le\Phi\|r\|$, then
+\begin{equation}\label{chirality:eq:large}
+ \lambda^{-2}\le
+ \frac{(\Phi^2+1/4)^{3/4}(\Phi+\pi/\sqrt{12})^{1/2}}
+ {d_m\sqrt{b_m}\,\Delta^{1/4}},
+ \qquad d_m=2\gamma(0)\gamma(m),\quad
+ b_m=\frac{3m-3/4}{\sqrt{m(m+1)}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be multiplication by $\ell(\ell+1)$ in the horizontal
+coordinate. In the node basis of $X$,
+\begin{equation}\label{chirality:eq:casimir}
+ (Q^{-1})_{uu}=1/\Delta .
+\end{equation}
+Here is the elimination proof, including the sign convention needed
+later. Put $a_u=B(B+1)-u(u+1)$ and $c_u=a_u+\Delta$.
+The matrix of $Q$ has diagonal $a_{u-1}+c_u=a_u+c_{u-1}$
+and link $-\sqrt{a_uc_u}$ from $u$ to $u+1$. Indeed, on vectors
+$\sqrt{w(u)}F(u)$ divide out $\sqrt{w(u)}$. The proposed matrix
+then acts by
+\begin{align*}
+ m(m+1)F(u)&+(B-u)(C+u+1)(F(u)-F(u+1))\\
+           &+(B+u)(C-u+1)(F(u)-F(u-1)).
+\end{align*}
+It preserves degrees with leading multiplier $(m+i)(m+i+1)$
+in degree $i$. By symmetry its eigenvectors are the orthogonal
+polynomials times $\sqrt w$, precisely the successive rows of the
+eigenvector matrix in \eqref{chirality:eq:weights} by the Jacobi recurrence.
+This identifies $Q$. Eliminating from the left gives pivots $c_u$
+since $a_{-B-1}=0$, and from the right $c_{u-1}$ since $a_B=0$.
+Eliminating from both ends down to $u$ leaves $c_u-a_u=\Delta$,
+which proves \eqref{chirality:eq:casimir}.
+
+Orthogonality in the second coordinate now gives
+$\|Q^{-1/2}\phi\|=\|\phi\|/\sqrt\Delta$. For $p$, fix $v$ and
+use the triangle inequality for the sum of columns of $Q^{-1/2}$
+with coefficients $\widehat r_{uv}/(2(u-v))$ for $u\ne v$.
+Each column has norm $\Delta^{-1/2}$. Cauchy--Schwarz and summation
+in $v$ yield
+\[
+ \|Q^{-1/2}p\|\le\frac{\pi}{\sqrt{12\Delta}}\|r\| .
+\]
+
+The recurrence for $\gamma$ implies $\gamma(t)^2\ge t+1/4$
+since the ratio to $t+1/4$ decreases under a unit step and tends
+to one. At the source minimum this gives
+$\mathcal D^4\ge 3(\ell-1/4)\ge b_m\sqrt{\ell(\ell+1)}$, the last
+ratio increasing with $\ell$. Hence
+\[
+ \|\mathcal D_S^{-1}\psi\|^2\le b_m^{-1/2}
+      \|\psi\|^{3/2}\|Q^{-1/2}\psi\|^{1/2}
+\]
+by H\"older. Use orthogonality for the first norm and the triangle
+inequality for the second. As $\mathcal D_P^2\ge d_m$, this gives
+\eqref{chirality:eq:large}.
+\end{proof}
+
+\begin{proposition}{Two spins differing by one}{chirality:one}
+Let $A<B<C$ agree modulo one. For $m=1$ we have $\lambda^{-1}<4/5$.
+\end{proposition}
+\begin{proof}
+Now $w(u)=(B+1)^2-u^2$. Expand at $v$. The constant term costs
+at most $\pi^2/12$ in $\mathcal R$ and the quadratic term is nonpositive.
+Opposite distances cancel in the linear term and
+$|v|/(2w(v))\le1/8$ since $|v|\le B-1$. Hence with $N=2B$,
+\[
+ \mathcal R< F(N)=\frac56+\frac{1+\log N}{8}.
+\]
+For $N\le64$ we have $F(N)<3/2$, so \eqref{chirality:eq:small} suffices.
+For $N=64t$, $t\ge1$, we have $F(N)\le(3/2)t^{1/4}$ by
+differentiation. Take $\Phi=\sqrt{\mathcal R}$ in \eqref{chirality:eq:large}. Using
+$d_1>1.27$, $\sqrt{b_1}>1.26$ and $\Delta=N+2$ yields
+\[
+ \lambda^{-2}<
+ \frac{(7/4)^{3/4}(1.23+.91)^{1/2}}
+ {1.27\cdot1.26\cdot64^{1/4}}<.64 .\qedhere
+\]
+\end{proof}
+
+\section{Wider pairs, and a polynomial test}\label{chirality:sec:wider}\label{chirality:S6}
+
+\subsection{A second moment with the other pairing}
+Retain the ordering $A<B<C$ and the common parity of the three
+spins. In the next proposition alone, use $(A,B)$ as the pair
+and $C$ as the spectator.
+
+\begin{proposition}{A second-moment test}{chirality:moment}
+Write $k=B-A$. If
+\begin{equation}\label{chirality:eq:wide}
+ (5k-1)\big(\tfrac12 C(C+1)-A(A+1)-B(B+1)\big)\ge C^2,
+\end{equation}
+then $\lambda^{-1}<4/5$. In particular this holds for $C\ge3B$.
+\end{proposition}
+\begin{proof}
+Let $\phi$ be any unit vector in the full kernel of the
+rectangular sum. Its coefficients are supported on the diagonal
+of equal nodes in the two spectral coordinates as before. Therefore
+either marginal distribution is a mixture of the one-chain
+distributions with the same probabilities. At node $u$ the
+mean of $\ell(\ell+1)$ is $A(A+1)+B(B+1)-2u^2$, by the diagonal
+of the pair Casimir. The mean of $g^2$ in the other chain is
+$M^2+(C(C+1)-u^2)/2$, by rotation of the spin-$C$ weight vector.
+In fact the two components perpendicular to the quantisation axis
+have equal second moments and zero means. Thus, with $D_0$ denoting
+the quantity in parentheses in \eqref{chirality:eq:wide},
+\[
+ \langle g^2-\ell(\ell+1)\rangle_\phi\ge D_0+M^2 .
+\]
+This observable is nonpositive on $S$, and at most $(C+|M|)^2$
+elsewhere. The squared mass off $S$ is at least
+\[
+ \frac{D_0+M^2}{(C+|M|)^2}\ge
+ \frac{D_0}{C^2+D_0}\ge\frac1{5k}.
+\]
+By taking adjoints, projection onto the full kernel from the
+source has norm at most $\sqrt{1-1/(5k)}$. Hence
+$\|Z\psi\|^2\ge4\|\psi\|^2/(5k)$ on the source. The product of
+the two minimum squared weights is at least
+$4\gamma(0)\gamma(1/2)\gamma(k)\gamma(k-1/2)=2k$.
+This gives $\lambda^2\ge8/5$. Finally,
+$A(A+1)+B(B+1)\le2B^2$ and $C\ge3B$ imply $D_0\ge C^2/4$.
+\end{proof}
+
+\subsection{A certificate with no magnetic weight}\label{chirality:S5}
+
+Return to the pair $(B,C)$ and suppose $m=C-B\ge2$. Use the weights $w,z$, the polynomials
+$P_i,Q_j,F_r$ and the number $\Delta=mn$ of \cref{new:cost}.
+The product $wz$ is taken pointwise without any new normalisation.
+
+\begin{lemma}[A sufficient polynomial test]\label{chirality:lem:lift}
+Let $A<B<C$ agree modulo one, with $m\ge3$, or with $m=2$ and $B\ge43/2$.
+For each $0\le r\le2A$, suppose there are real coefficients $e_0,\ldots,e_r$ such
+that on the smaller grid
+\begin{equation}\label{slope:eq:target}
+ F_r(x)=\sum_{i=0}^r e_iP_i(x)Q_{r-i}(x),\qquad
+ \sum_{i=0}^r (m+i)(m+i+1)e_i^2
+                 \le\Delta^{5/4}\sqrt m .
+\end{equation}
+Then $\lambda^{-1}<4/5$ at \emph{every} magnetic weight.
+\end{lemma}
+
+\begin{proof}
+Normalise $w,z$ to probabilities for the proof. This does not
+change the test, since both sides of the first equation scale alike.
+Identify the full kernel isometrically with the vertical space by the
+isometry $I_0$ that puts $h_v$ at $(v,v)$. To use \cref{chirality:lem:interp}
+we choose the resonant part $I_0h$ of least norm that cancels $p$
+on the \emph{exterior} of the first row. This is enough. Subtract
+any reference solution supported on $S$. The difference is a full
+kernel vector whose starting row is interior, hence it stays inside
+by \eqref{chirality:eq:propagate}. Here we use source parity. The vector $p$
+has that parity since $Z$ interchanges colours, and the minimising
+correction has it by orthogonal projection onto that parity.
+So $\psi=p+I_0 h$ is a solution supported on $S$, and by minimality $h$ belongs to
+the span of the images under $I_0^*$ of exterior sites on that
+row of source parity.
+
+Choose bottom-positive eigenvectors for both axes. Along the first
+axis the row at distance $i$ from its bottom has entries
+$\sqrt{w(u)}P_i(u)$. On the second axis the entries at distance
+$j$ from the bottom or top are, up to a sign depending on $j$,
+\[
+ \sqrt{z(v)}Q_j(v),\qquad
+ (-1)^{A+v}\sqrt{z(v)}Q_j(v).
+\]
+Indeed the endpoint entries of a spin rotated through $\pi/2$
+are the square roots of the binomial probabilities, with relative
+sign $(-1)^{A+v}$ at eigenvalue $-2v$. This also follows by
+expanding $(X+Y)^{A-v}(X-Y)^{A+v}$ in the normalised monomial
+basis. The Jacobi recurrence starting at either end gives the
+polynomials.
+
+At the bottom end a row-$m$ site is exterior with $g<-m$ just
+when $j\le r_-=A+M-m-1$. At the top end the analogous cutoff is
+$r_+=A-M-m-1$. In each case $j$ must have the parity of its
+cutoff. Thus the span defining $h$ has the following orthonormal
+basis, using degrees $r\le2A$ of the required parity up to the
+respective cutoff,
+\[
+ \sqrt{wz}\,F_r,\qquad (-1)^{A+v}\sqrt{wz}\,F_r .
+\]
+Indeed the polynomial change of basis preserves degree filtrations
+and parity. The two lists are orthogonal to one another because
+$2m+r_-+r_+=2A-2$. Their cross inner products are alternating
+binomial sums of polynomials of degree below $2A$ and hence vanish.
+
+Lift a basis element to the linear combination of sites at
+distances $i,r-i$ from the two specified ends, with coefficients
+$e_i$ and the row signs above. Every such site is still exterior,
+since the first label increases by $i$ as the second distance
+decreases by $i$. Its parity is unchanged. Applying $I_0^*$ to
+the combination gives the basis element by \eqref{slope:eq:target}.
+Different degrees use disjoint sites, and the two ends lie in
+opposite exterior regions. Therefore we have an exterior vector
+$e$ with $I_0^*e=h$ and
+\[
+ \|Q^{1/2}e\|^2\le \Delta^{5/4}\sqrt m\,\|h\|^2 ,
+\]
+where $Q$ is the horizontal Casimir of \cref{chirality:lem:interp}.
+Now $\langle e,\psi\rangle=0$. The estimate for $p$ in that lemma
+gives
+\[
+ \|h\|^2=|\langle e,p\rangle|
+ \le\|Q^{1/2}e\|\,\frac{\pi}{\sqrt{12\Delta}}\|r_{\mathrm{out}}\|.
+\]
+Here $r_{\mathrm{out}}=Z\psi$ denotes the right side, to distinguish it
+from a polynomial degree. Thus we may take
+$\Phi=(\pi/\sqrt{12})\sqrt W$ in \eqref{chirality:eq:large}, with
+$W=\sqrt m\,\Delta^{1/4}$. For $m\ge3$ we have $W\ge\sqrt3\,21^{1/4}>3.7$
+and $d_m\sqrt{b_m}\ge (2/\sqrt\pi)\sqrt{m b_3}>1.73\sqrt m$.
+For $m=2$ and $B\ge43/2$ the same bounds $W>3.7$ and $d_m\sqrt{b_m}>1.73\sqrt m$ follow from
+$d_2=16/(3\pi)$ and $\Delta\ge92$.
+Consequently
+\[
+ \lambda^{-2}\le
+ \frac{(.83+.25/3.7)^{3/4}(.91+.91/\sqrt{3.7})^{1/2}}{1.73}
+ <.64 . \qedhere
+\]
+\end{proof}
+
+\Needspace{16\baselineskip}
+\subsection{The extension theorem}\label{new:exttheorem}
+
+The test holds for every triple in the range that we need.
+
+\begin{theorem}{Weighted extension}{slope:extension}
+Let $0<A<B<C$ agree modulo one, $B\ge43/2$ and $1\le m<2B$.
+For each $0\le r\le 2A$ there are real $e_0,\ldots,e_r$ with \eqref{slope:eq:target}.
+\end{theorem}
+
+The degree constraint has a geometric meaning. In the coupled-spin
+grid a product of degrees $i,j$ is a site at distances $i,j$ from
+two edges. A line $i+j=r$ stays outside the allowed triangle if its
+first site does. Distinct lines are disjoint, so extensions on
+successive degrees cost only the largest of their squared norms.
+The extra weight in \eqref{slope:eq:target} is the horizontal Casimir.
+
+\subsection{The calculation for small grids}\label{chirality:sec:finite}
+
+For $2\le m<2B$ and $B<43/2$ the test, or a simpler one, is checked by a finite calculation. In doubled labels
+$a=2A,b=2B,c=2C$, use
+\begin{equation}\label{new:small}
+ 3\le b\le42,\quad a=b-2,b-4,\ldots>0,\qquad 2\le m<b,\quad c=b+2m .
+\end{equation}
+The program \texttt{small.py} calls the rational verifier
+\texttt{shells.py}. It first checks
+whether the right side of \eqref{chirality:eq:small} is below $16/25$.
+This covers $9\,935$ of $11\,270$ triples, including all with
+$m=2$. On the other $1\,335$ triples, which have $m\ge3$, it verifies
+\eqref{slope:eq:target} as follows.
+
+Double the nodes and use the integer weights
+\[
+ W(x)=\prod_{j=1}^m((b+2j)^2-x^2),\qquad
+ Z(y)=\binom a{(a+y)/2}.
+\]
+Rescaling a weight or doubling the argument does not affect
+the criterion. Compute the monic orthogonal polynomials
+$P_i^0,Q_j^0,F_r^0$ for $W,Z,WZ$ and their squared norms
+$h_i,g_j,d_r$. On an even measure the monic polynomials start
+with $1,x$ and satisfy $P_{i+1}^0=xP_i^0-(h_i/h_{i-1})P_{i-1}^0$.
+For a candidate list $t_i$, $0\le i\le\lfloor r/2\rfloor$,
+the verifier checks the following at all nodes $y$ and all degrees.
+\begin{align*}
+ F_r^0(y)&=\sum_i t_i P_i^0(y) Q_{r-i}^0(y),\\
+ \left(\sum_i(m+i)(m+i+1)t_i^2 h_i g_{r-i}\right)^4
+    &\le d_r^4\Delta^5 m^2 .
+\end{align*}
+These are exactly the required identities and inequality with
+$e_i=t_i\sqrt{h_i g_{r-i}/d_r}$ and unused coefficients zero.
+One way to find the list is to pair the first identity against
+$Q_{r-2j}^0$ in the $Z$ inner product. Terms $i<j$ vanish by
+degree, and the coefficient of $t_j$ is $g_{r-j}$ by monicity.
+Solve in decreasing order of $j$.
+The program uses a recurrence from the earlier triangular lift
+calculation in the repository to generate candidates. Only the
+displayed tests on their outputs are needed.
+
+There are $43\,979$ degrees and $1\,475\,051$ node equalities in all.
+The largest squared cost divided by
+$\Delta^{5/4}\sqrt m$ lies in $[.405,.406)$, attained for example
+at $(a,b,c,r)=(39,41,49,19)$.
+
+Run by itself, \texttt{shells.py} applies the same tests to the $1\,335\,909$ triples with
+smallest spin at most $20$ that have $m\ge3$, $B<A^2$ and $C<3B$. There the second-moment test \eqref{chirality:eq:wide},
+a bound by the ratio $w(0)/w(A)$ and the first-row test dispose of $1\,054\,768$,
+$277\,128$ and $3\,105$ triples. The remaining $908$
+require $31\,730$ polynomial degrees and $1\,131\,308$ node
+identities. This larger calculation is a control. No proof here depends on it.
+
+\subsection{Proof of the sharp bound}\label{new:mainproof}
+
+\begin{proof}[Proof of \cref{thm:slope:main}, given \cref{thm:slope:extension}]
+By \cref{chirality:lem:grid} the moduli of $U_z$ are $\lambda/2$ for the positive singular values $\lambda$ of
+$\mathcal U$, in any admissible pairing. If two spins are equal, \cref{prop:chirality:flat} gives the bound,
+the case of equality and the strict bound $\lambda>\sqrt{1.53}$ for every other value.
+For distinct spins it remains to show $\lambda>\sqrt{1.53}$. If they do not all agree modulo one, pair the two with integral
+difference. Then $m\ge1$, and \eqref{chirality:eq:size} gives $\lambda^2\ge2$ as at the end of \cref{chirality:S2}.
+
+Now let $A<B<C$ agree modulo one. For $C\ge3B$ use \cref{prop:chirality:moment}, and for $m=1$ use
+\cref{prop:chirality:one}. This leaves $2\le m<2B$. If $B\ge43/2$ the coefficients of
+\cref{thm:slope:extension} satisfy the hypothesis of \cref{chirality:lem:lift}. If $B\le21$ the triple is one of
+\eqref{new:small}. Either its first-row test succeeds and \eqref{chirality:eq:small} applies, or $m\ge3$ and
+\eqref{slope:eq:target} was verified for all $r$, so \cref{chirality:lem:lift} applies again. In every case
+$\lambda^{-1}<4/5$, and $5/4>\sqrt{1.53}$.
+\end{proof}
+
+\section{Two shifts by half a unit}\label{slope:sec:vertical}\label{slope:S2}
+
+This section and the next four prove \cref{thm:slope:extension}.
+
+\paragraph{Plan of proof.}
+Start with counting measure in the first coordinate and the whole
+product $wz$ in the second. The desired polynomial then costs just
+one coefficient. Move each factor $1-x^2/s^2$ of the rescaled $w$
+to the first coordinate, keeping the trace on the diagonal fixed.
+There is an exact conservation law, but its weights do not cover
+the Casimir. We put a second weight on the variables used to solve
+the transfer equations. It cancels on summation and pays for the
+growth of the horizontal degree. Two inequalities on the vertical
+polynomials make this possible. We prove those first.
+
+Write $\Pi_b(x)=\Gamma(b+1+x)\Gamma(b+1-x)$. In this section $s-A$
+is a positive integer, and $C-s$ is a nonnegative integer. On the
+unit grid of radius $A$ put
+\[
+ \zeta_{A,s,C}(x)=\frac{\Pi_C(x)}{\Pi_A(x)\Pi_s(x)} .
+\]
+Up to an irrelevant factor this is the binomial measure times the
+quadratics still to move after the step at $s$.
+
+For an even measure $\omega$ positive on a symmetric grid of $N$
+points, use monic polynomials $M_j$, including the node polynomial
+$M_N$. Set $M_{N+i}=x^i M_N$ for $i=1,2$. Then
+\[
+ M_{j+1}=xM_j-u_j M_{j-1},\qquad
+ u_j=\norm{M_j}^2/\norm{M_{j-1}}^2\quad(1\le j<N),
+\]
+with $u_0=u_N=u_{N+1}=0$. Write $R_j^\omega(d)=M_{j+1}(d)/M_j(d)$
+whenever defined. To the right of the grid $0<R_j(d)\le d$ for
+$0\le j\le N$, by the location of the zeros and the recurrence.
+At the right endpoint of a nontrivial grid the same holds through
+$j=N-2$, with $R_{N-1}=0$. Indeed the zeros below the node degree
+are interior, by testing against the product of the linear factors
+at which the polynomial changes sign.
+
+\begin{lemma}\label{slope:lem:vertical}
+Put $a=A+1/2$, $N=2A+1$ and
+$p_j(s)=2R_j^{\zeta_{A,s,C}}(s)-s$. Then
+\begin{equation}\label{slope:eq:vertical}
+ \sqrt{s^2-a^2}\le p_j(s)\le s\quad (0\le j\le N),\qquad
+ p_{j+1}(s)-p_j(s)\ge-1\quad (0\le j<N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We compare the coefficient one below the leading term under two
+changes of weight. For degree zero take this coefficient to be zero.
+Let $e>d>0$ with $d$ at or to the right of the endpoint, and omit
+any zero mass after changing the weight.
+
+For $(d-x)\omega$, the monic polynomial in the coordinate $y=x+1/2$
+is
+\[
+ \frac{M_{j+1}(x)-R_j^\omega(d)M_j(x)}{x-d}.
+\]
+Its next coefficient in $y$ is $d-R_j^\omega(d)-j/2$.
+For $(d+x)(e-x)\omega$, the next coefficient in $x$ is $-q_j$, where
+\[
+ Y_j=R_j^\omega(d),\quad Z_j=R_j^\omega(e),\qquad
+ q_j=\frac{dZ_j-eY_j}{Y_j+Z_j}.
+\]
+Indeed $M_{j+2}+(d-e-q_j)M_{j+1}+bM_j$ vanishes at $-d$ and $e$
+for the same $b$, since $(e+q_j)Y_j=(d-q_j)Z_j$.
+Divide by $(x+d)(x-e)$. In both constructions orthogonality follows
+by cancelling the denominator against the weight. This includes
+the new node degree, which is $N-1$ if a mass was lost and $N$
+otherwise. In the latter case $Y_N=d$, $Z_N=e$.
+
+Put $X_j=d-Y_j$. Substitution of
+$Z_j=e-X_jY_{j-1}/Z_{j-1}$ gives the scalar recursion
+\begin{equation}\label{slope:eq:map}
+ q_0=0,\qquad q_j=f_{d,e}(q_{j-1},X_j),\qquad
+ f_{d,e}(q,X)=\frac{(e-d+q)X}{e+q-X}.
+\end{equation}
+On $q\ge0$, $0\le X\le d$ its partial derivatives are nonnegative,
+and their sum has a useful form,
+\[
+ f_q=\frac{X(d-X)}{(e+q-X)^2},\quad
+ f_X=\frac{(e-d+q)(e+q)}{(e+q-X)^2},\quad
+ f_q+f_X=1+\frac{2X-d}{e+q-X}.
+\]
+
+\paragraph{Return to the same grid.}
+Set $c=C+1/2$ and let
+$\rho=\Pi_{C-1/2}/(\Pi_a \Pi_{s-1/2})$ on the grid of radius $a$.
+Cancellation of factorials gives
+\begin{align*}
+ (s-x)\zeta_{A,s,C}(x)&=(a+y)(c-y)\rho(y),
+            & y&=x+1/2,\\
+ (a-y)\rho(y)&=(s+z)(C-z)\zeta_{A,s,C-1}(z),
+            & z&=y+1/2 .
+\end{align*}
+The first line omits $y=-a$, the second $y=a$. When $C=s$, read
+the second right side after cancellation as $1/\Pi_A(z)$.
+It is then even. This observation starts induction on $C-s$.
+
+Write $g_j$ for the scalar $q_j$ on the first right side and $h_j$
+for that on the second, taking $h_j=0$ when $C=s$. Comparing next
+coefficients through degree $N$ gives, with $g_0=h_0=0$,
+\begin{equation}\label{slope:eq:feedback}
+ \begin{aligned}
+ p_j(s)&=s-j+2g_j, & X_j&=a-R_j^\rho(a)=j/2-h_j,\\
+ g_j&=f_{a,c}(g_{j-1},X_j), &
+ h_j&=f_{s,C}(h_{j-1},T_j),\qquad T_j=(s-p'_j)/2 .
+ \end{aligned}
+\end{equation}
+The recursions start at one. Only for $C>s$ do we use the recursion
+for $h_j$, with $p'_j$ from the preceding value $C-1$.
+In particular $g_N=a$, $h_N=0$.
+
+\paragraph{Increments.}
+By induction $0\le T_j\le s/2$ and $T_j-T_{j-1}\le1/2$. Thus
+$h_j-h_{j-1}\le1/2$ by induction on $j$. Indeed along the segment
+between successive arguments of $f_{s,C}$, both displacements are
+at most $1/2$ and the partial derivatives sum to at most one.
+Start with $h_{-1}=T_0=0$.
+For $C=s$ the same conclusion holds directly. Hence $X_j$ is
+nondecreasing and so is $g_j$, by \eqref{slope:eq:map}.
+This proves the increment bound in \eqref{slope:eq:vertical}.
+
+\paragraph{The lower barrier.}
+Put
+\[
+ V=\frac{s-\sqrt{s^2-a^2}}2,\qquad
+ W=\frac{C-\sqrt{C^2-a^2}}2 .
+\]
+Then $W\le V$ and $V(s-V)=W(C-W)=a^2/4$.
+We have $h_j\le V-W$. For $C>s$ use $T_j\le V$ and
+$f_{s,C}(V-W,V)=V-W$. For $C=s$ both sides are zero.
+
+We claim $g_j\ge t=j/2-V$. This holds for $t\le0$.
+Otherwise $X_j\ge t+W$ and by induction $g_{j-1}\ge t-1/2$.
+The two derivatives of $f_{a,c}$ stay nonnegative down to
+$q=t-1/2$ since $c-a+q\ge C-a+t>0$. Hence
+\[
+ g_j\ge f_{a,c}(t-1/2,t+W)
+ =\frac{(C-a+t)(t+W)}{C-W}
+ =t+\frac{(t+W-a/2)^2}{C-W}.
+\]
+The first identity in \eqref{slope:eq:feedback} gives the desired lower
+bound. The upper bound follows from $R_j(s)\le\nobreak s$.
+\end{proof}
+
+\section{The transfer and its energy}\label{slope:sec:transfer}\label{slope:S3}
+
+Let $\sigma_s(x)=1-x^2/s^2$ and $s=B+k$, $1\le k\le m$.
+Use the measures
+\[
+ \mu_s=\prod_{b=B+1}^{s}\sigma_b,\qquad
+ \zeta_s=\frac{1}{\Pi_A}\prod_{b=s+1}^C\sigma_b
+\]
+on the larger and smaller grids, respectively. Their product on
+the diagonal is fixed. The starting measure $\mu_B$ is counting
+measure. We give the whole argument, which also fixes the
+normalisation.
+
+\subsection{One quadratic factor}
+
+The change is from $\mu\otimes(\sigma_s\zeta)$ to
+$(\sigma_s\mu)\otimes\zeta$ with $\mu=\mu_{s-1}$, $\zeta=\zeta_s$.
+Write $P_i,Q_j$ for the orthonormal polynomials before multiplication
+by $\sigma_s$ in the individual measures $\mu,\zeta$ and put tildes on
+the systems after multiplication. Let
+$a_i=R_i^\mu(s)/s$, $\beta_j=R_j^\zeta(s)/s$. Then
+\begin{equation}\label{slope:eq:pair}
+ \begin{aligned}
+ \sqrt{a_{i+1}}\,\widetilde P_i
+       -(x/s)\sqrt{1-a_i}\,\widetilde P_{i-1}
+     &=\sqrt{a_i}\,P_i,\\
+ (x/s)\sqrt{a_{i+1}}\,\widetilde P_i
+       -\sqrt{1-a_i}\,\widetilde P_{i-1}
+     &=\sqrt{1-a_{i+1}}\,P_{i+1},
+ \end{aligned}
+\end{equation}
+and likewise for $Q$. Terms at negative indices vanish.
+In monic notation one has
+\[
+ \sigma_s\widetilde M_i=a_i a_{i+1} M_i-M_{i+2}/s^2
+                        =a_iM_i-xM_{i+1}/s^2,\qquad
+ \widetilde h_i=a_i a_{i+1}h_i ,
+\]
+where $h_i$ is the monic squared norm. The first expression on the
+right vanishes at $\pm s$, and the quotient is monic and orthogonal
+for the modified weight. Pairing with $M_i$ gives the norm.
+Using $u_i=s^2(1-a_i)a_{i-1}$ and the monic recurrence gives the
+second expression and \eqref{slope:eq:pair}. At the last grid degree
+interpret $\sqrt{1-a_{i+1}}P_{i+1}$ as
+$M_{i+1}/(s\sqrt{a_i h_i})$, which vanishes on the grid.
+
+For $0\le i\le r+1$ put
+\[
+ D_i=\sqrt{a_i\beta_{r+1-i}},\quad
+ E_i=\sqrt{(1-a_i)(1-\beta_{r+1-i})},\qquad V_i=D_i^2-E_i^2 .
+\]
+Given old coefficients $o_i$, solve successively for $z_i$ and read
+off the new coefficients $n_i$ by
+\begin{equation}\label{slope:eq:step}
+ o_i=D_i z_i-E_i z_{i-1},\qquad n_{i-1}=D_i z_{i-1}-E_i z_i ,
+ \qquad z_{-1}=z_{r+1}=o_{r+1}=n_{-1}=0 .
+\end{equation}
+The endpoints agree since $E_0=E_{r+1}=0$, and each $D_i>0$.
+The diagonal polynomial is unchanged,
+\[
+ \sum_{i=0}^r o_i P_i\widetilde Q_{r-i}
+       =\sum_{i=0}^r n_i\widetilde P_i Q_{r-i}.
+\]
+Indeed for $j=r-i$ the coefficient of $z_i$ on the left is
+$D_i P_i\widetilde Q_j-E_{i+1}P_{i+1}\widetilde Q_{j-1}$.
+Using \eqref{slope:eq:pair} on the two $P$ terms gives the coefficients
+of $\widetilde P_i,\widetilde P_{i-1}$. The same identities for
+$Q$ give $D_{i+1}\widetilde P_i Q_j-E_i\widetilde P_{i-1} Q_{j+1}$
+as required.
+
+\subsection{Two comparisons}
+
+Set $t=k+i$ for a local equation. Write
+\begin{equation}\label{slope:eq:args}
+ A_i=2a_i-1=1-\frac{i(2B+1-i)}{s(2t-1)},\qquad
+ Z_i=2\beta_{r+1-i}-1=\frac{p_{r+1-i}(s)}s,\qquad V_i=(A_i+Z_i)/2.
+\end{equation}
+For the formula for $A_i$, substitute the displayed $a_i$ into
+$s^2(1-a_i)a_{i-1}$. It gives
+\[
+ \frac{i(i+2k-2)(2B+1-i)(2s-1+i)}
+          {4(4(i+k-1)^2-1)}\quad(i\ge1),
+\]
+the monic link for the pair $(B,s-1)$ read from its lower
+endpoint \cite[Section 3]{Uniform}. This determines $a_i$ from
+$a_0=1$. The numerator of $s(2t-1)A_i$ is
+$t(t-1)+(2k-1)s-k(k-1)>0$. Thus $V_i>0$. \Cref{slope:lem:vertical}
+gives
+\begin{equation}\label{slope:eq:slope}
+ Z_i\ge\sqrt{1-(B-1/2)^2/s^2},\qquad Z_i-Z_{i-1}\le1/s ,
+\end{equation}
+where the second inequality starts at $i=1$.
+
+For $k\ge2$ let $V^{\mathrm{old}}$ denote the preceding step's array.
+For $0\le i\le r$ we have
+\begin{equation}\label{slope:eq:metric}
+ V^{\mathrm{old}}_{i+1}\le \frac{s}{s-1}(V_i-\xi_t),\qquad
+ \xi_t=\frac{1-1/(2s)}{2t-1}.
+\end{equation}
+Indeed, $sA_i-(s-1)A^{\mathrm{old}}_{i+1}=(2s-1)/(2t-1)$.
+For the second coordinate abbreviate $p_j=p_j(s)$,
+$p'_j=p_j(s-1)$. We need $p_{j+1}\ge p'_j$ for $j=r-i$.
+The norm formula following \eqref{slope:eq:pair} evaluates the monic link
+of $\sigma_s\zeta_s$ in two ways,
+\[
+ (s-p_j)(s+p_{j+1})=(s-1-p'_j)(s-1+p'_{j-1})\quad(j\ge1).
+\]
+Set $h_j=1+p_{j+1}-p_j\ge0$, $d_j=p_{j+1}-p'_j$.
+Then $d_0=h_0$ and for $j\ge1$ the identity rearranges to
+\[
+ d_j=h_j+\frac{s-p_j}{s-1+p'_{j-1}}(h_j+d_{j-1})\ge0 .
+\]
+
+\subsection{The energy to propagate}
+
+Subtracting squares in \eqref{slope:eq:step} gives
+\[
+ \frac{|o_i|^2-|n_{i-1}|^2}{V_i}=|z_i|^2-|z_{i-1}|^2 .
+\]
+The sum is zero. The first summand of the weight below retains this
+inverse factor, while the second pays for horizontal degree. Put
+$c_0=3/20$ and define
+\begin{equation}\label{slope:eq:energy}
+ \begin{aligned}
+ W_k(t,v)&=\sqrt{\frac{B+1}s}\left(
+   \frac{c_0\sqrt{t/k}}v+\frac{t(t-1)}{k^{7/4}s^{1/4}}\right),\\
+ \mathcal S_k&=\sum_{i=0}^r W_k(k+i+1,V_{i+1})|n_i|^2 .
+ \end{aligned}
+\end{equation}
+The output at index $i-1$ has argument $t=k+i$. This is also the
+argument of the old weight for input $i$.
+
+Start the first transfer with $o_0=\sqrt{2B+1}$ and the other
+coefficients zero. This represents the unit degree-$r$ polynomial
+for the diagonal measure, since the first orthonormal constant is
+$1/\sqrt{2B+1}$. We prove
+\begin{equation}\label{slope:eq:propagation}
+ \mathcal S_1\le 4(B+1)\frac{579}{1000},\qquad
+ \mathcal S_k\le\mathcal S_{k-1}\quad (2\le k\le m).
+\end{equation}
+To see why these suffice, keep only the second summand of $W_m$.
+The final coefficients $e_i=n_i$ then satisfy
+\[
+ \frac{\sum_i(m+i)(m+i+1)e_i^2}{\Delta^{5/4}\sqrt m}
+ \le 4\frac{579}{1000}\frac{b^{3/4}}{(1+b)^{5/4}}<.999,
+ \qquad b=\frac{C}{B+1}.
+\]
+The maximum is at $b=3/2$ and the fourth power of the last fraction
+there is $108/3125$. This will prove \cref{thm:slope:extension}.
+
+\section{The first transfer}\label{slope:sec:first}\label{slope:S4}
+
+Here $s=B+1$. Put $h=1/s$, $\tau=h^{1/4}$,
+$d=\sqrt{3h-9h^2/4}$, $\rho=(1-d)/(1+d)$ and
+\[
+ A_i=\frac{1+i(i+1)h}{2i+1},\qquad
+ f_i(y)=c_0\sqrt{i+1}+\frac{\tau}2 i(i+1)(A_i+y).
+\]
+Divide the initial coefficient by $\sqrt{2B+1}$ for this calculation.
+Then $z_0=1/D_0$ and, for $i\ge1$, $z_i=(E_i/D_i)z_{i-1}$.
+Define $P_i^*$ by
+\[
+ P_0^*=1,\qquad
+ \frac{P_i^*}{i+1}=\prod_{j=1}^i(E_j/D_j)^2,\qquad
+ P_i^*=P_{i-1}^* R_i\frac{1-Z_i}{1+Z_i},\quad
+ R_i=\frac{2-(i+1)h}{2+ih}.
+\]
+The last identity follows from
+$(1-A_i)/(1+A_i)=iR_i/(i+1)$. In particular $P_{r+1}^*=0$.
+Since $|n_{i-1}|^2=V_i(|z_{i-1}|^2-|z_i|^2)$ for this input,
+\begin{equation}\label{slope:eq:initial}
+ \frac{D_0^2\mathcal S_1}{2B+1}
+ = f_1(Z_1)+\sum_{i=1}^r\frac{P_i^*}{i+1}
+                         \big(f_{i+1}(Z_{i+1})-f_i(Z_i)\big).
+\end{equation}
+Here and below $\mathcal E_1$ refers to the original input.
+
+\paragraph{Why the smallest vertical ratio suffices.}
+Put $b_i=((i+2)A_{i+1}-i A_i)+(i+2)h$, so
+\[
+ b_i=\frac{2(i+1)}{(2i+1)(2i+3)}
+  +(i+1)h\left(\frac32-\frac{1}{2(2i+1)(2i+3)}\right)+(i+2)h .
+\]
+By \eqref{slope:eq:slope}, the increment divided by $i+1$ in
+\eqref{slope:eq:initial} is at most
+\[
+ L_i+\tau Z_i,\qquad
+ L_i=\frac{c_0}{(i+1)(\sqrt{i+2}+\sqrt{i+1})}+\frac{\tau}2 b_i .
+\]
+The term in $Z_i$ is the only one not immediately controlled by
+replacing the ratios by their lower bounds. The recursion gives
+\[
+ 2Z_i P_i^*=(1-Z_i)(R_iP_{i-1}^*-P_i^*)
+           \le(1-d)(R_iP_{i-1}^*-P_i^*).
+\]
+Add the nonnegative term at $r+1$ before summing this inequality.
+The coefficient left at $P_i^*$ for $1\le i\le r$ is then
+$L_i-\tau(1-d)(1-R_{i+1})/2>0$, since
+$1-R_{i+1}\le (2i+3)h/2$.
+
+Set $N=2s-1$ and $\bar P_0=1$, $\bar P_i=\rho R_i\bar P_{i-1}$
+for $1\le i\le N$. These numbers dominate $P_i^*$, and
+$\bar P_N=0$. Thus we may extend the sum with the positive
+coefficients through $N-1$ and undo the summation using equality
+for constant $Z_i=d$. With $Z_1\le Z_0+h$ this gives
+\begin{equation}\label{slope:eq:univariate}
+ \frac{D_0^2\mathcal S_1}{2B+1}
+ \le \tau(Z_0-d)+U,\quad
+ U=f_1(d+h)+\sum_{i=1}^{N-1}\bar P_i(L_i+\tau d).
+\end{equation}
+
+\paragraph{A short uniform bound for the sum.}
+Keep the first eight terms. For $i=8+j$, $j\ge1$, use
+$\bar P_i\le\bar P_8\rho^j$ and
+$b_i\le1/(2i+1)+(3i+4)h$.
+The sum of $1/(2(i+1)^{3/2})$ for $i>8$ is at most $1/3$ by
+integration. Cauchy--Schwarz gives
+\[
+ \sum_{j\ge1}\frac{\rho^j}{2(8+j)+1}
+ \le \frac{\rho}{2\sqrt{8(1-\rho^2)}}=\frac{1-d}{4\sqrt{8d}} .
+\]
+Summing the other two geometric series, with
+$Q=\sqrt{3-9h/4}$ so $d=\tau^2 Q$, yields
+\[
+ \begin{aligned}
+ U&\le f_1(d+h)+\sum_{i=1}^8\bar P_i(L_i+\tau d)+\bar P_8\,T_8
+       =:U_8,\\
+ T_8&=\frac{c_0}{3}+\frac{1-d}{8\sqrt{8Q}}
+       +\frac{\tau}{2}(1-d)
+        \left(1+\frac{56d+3(1+d)}{4Q^2}\right).
+ \end{aligned}
+\]
+The first interval check in \cref{slope:sec:check} gives
+$(1-h/2)U_8/(1+d)<579/1000$ for $0\le\tau\le59/128$,
+which includes $s\ge45/2$. Since $D_0^2=(1+Z_0)/2$ and
+$(1-h/2)\tau<579/1000$, \eqref{slope:eq:univariate} proves the
+first assertion of \eqref{slope:eq:propagation}.
+
+\section{A weight on the auxiliary variables}\label{slope:sec:local}\label{slope:S5}
+
+Take $2\le k\le m$. Suppress the common factor
+$\sqrt{(B+1)/s}$ in \eqref{slope:eq:energy}. In equation $i$ put
+\[
+ \begin{aligned}
+ t&=k+i,\qquad V=V_i,\qquad X=c_0\sqrt{t/k},\qquad
+ Y=\frac{t(t-1)}{k^{7/4}s^{1/4}},\\
+ l&=(1-1/k)^{-1/2}(1-1/s)^{1/2},\qquad
+ q=(1-1/k)^{-7/4}(1-1/s)^{-3/4}.
+ \end{aligned}
+\]
+The letters of this section are local to it. The weight on $n_{i-1}$
+is $a/V$, and that on $o_i$ is at least $b/V$, where
+\[
+ a=X+YV,\qquad b=\frac{lX}{1-\xi_t/V}+qYV .
+\]
+This follows from \eqref{slope:eq:metric}. Use these expressions also at
+the two absent entries. Indeed $V>\xi_t$ throughout, since
+$(2k-1)s-k(k-1)\ge 2s$ in the formula for $A_i$.
+
+Here is the auxiliary weight. Its first term avoids any dependence
+on the vertical polynomial. Its second interpolates between the
+old and new factors with coefficient $(1+V)/2$.
+\begin{equation}\label{slope:eq:aux}
+ H_i=\frac{lX}{1-\xi_t}
+          +YV\left(1+\frac{q-1}{2}(1+V)\right).
+\end{equation}
+Put
+\[
+ T=H_i-a>0,\qquad
+ U=\frac{lX\xi_t}{(V-\xi_t)(1-\xi_t)}+\frac{q-1}{2}YV>0.
+\]
+Then $b-H_i=(1-V)U$. We seek a local inequality
+\begin{equation}\label{slope:eq:local}
+ \frac bV |o_i|^2+H_{i-1}|z_{i-1}|^2
+ \ \ge\ \frac aV |n_{i-1}|^2+H_i|z_i|^2 .
+\end{equation}
+At $i=0$ omit the term with $H_{-1}$. This inequality holds there
+since $E_0=0$ and $b\ge H_0$. Summing it will prove the second
+part of \eqref{slope:eq:propagation}, because both exterior $z$'s vanish.
+
+For $1\le i\le r+1$, $V<1$ since $i<2B+1$. Write
+$\delta=H_i-H_{i-1}$. The difference in \eqref{slope:eq:local} is
+\[
+ \frac{b-a}{V}|D_i z_i-E_i z_{i-1}|^2
+                  -T|z_i|^2+(T-\delta)|z_{i-1}|^2 .
+\]
+The diagonal entry on $z_i$ is $J_*=(1-V)U+(b-a)E_i^2/V>0$.
+The determinant is $T(1-V)U-J_*\delta$. In particular any
+upper bound for $\delta$ can replace it. Since
+$4E_i^2=(1-V)^2-(A_i-V)^2$, the precise inequality we need is
+\begin{equation}\label{slope:eq:det}
+ 4VTU\ge\delta\left[
+ (1+V)^2 U+(1-V)T-\frac{(A_i-V)^2}{1-V}(b-a)\right].
+\end{equation}
+The last term will matter in a small part of the proof.
+
+\subsection{Scaling out the small parameters}
+
+Set
+\[
+ \begin{gathered}
+ u=t-1,\quad n=1/k,\quad x=k/u,\quad z=\sqrt{u/\sqrt{ks}},
+ \quad w=x^2z^4=k/s,\\
+ \alpha=nx=1/u,\quad h=1+\alpha,\quad
+ d=\frac{1-nw/2}{2+\alpha},\qquad d_-=\frac{1-nw/2}{2-\alpha}.
+ \end{gathered}
+\]
+In this subsection $n,z$ without indices are scalars. We have
+$0<n\le1/2$, $0<x\le1$, $3w<2$, $(2+43n)w\le2$, and
+$\xi_t=\alpha d$, $\xi_u=\alpha d_-$.
+Write $V=xv$. By \eqref{slope:eq:args} and \eqref{slope:eq:slope},
+\begin{align}
+ \frac{A_i}{x}&=\frac{z^4 h+2-n-w(1-n)}{2+\alpha},\qquad
+ v\ge v_0=\frac12\left(\frac{A_i}x+
+        z^2\sqrt{2+n-(1+n/2)^2 w}\right),\label{slope:eq:v0}\\
+ V_i-V_{i-1}&\le n x^2 g,\qquad
+ g=\frac{(3-\alpha^2/2)z^4-2+n+w(1-n)}{4-\alpha^2}.\label{slope:eq:g}
+\end{align}
+Indeed the difference of the horizontal contributions in $V$ is
+$(u^2-(2k-1)s+k(k-1))/(s(4u^2-1))$ and the vertical contribution
+increases by at most $1/(2s)$. We may therefore use
+$V_-=V-\alpha xg=(A_{i-1}+Z_i-1/s)/2$ in place of $V_{i-1}$
+to bound $\delta$ from above. It is positive by \eqref{slope:eq:slope}
+and $s\ge23.5$.
+
+Introduce the following scalars, all independent of $v$,
+\[
+ \begin{aligned}
+ L&=(l-1)/n,& Q&=(q-1)/n,& J_0&=\frac{ld}{1-\alpha d},&
+ F&=L+xJ_0,\\
+ C_0&=\frac{z}{c_0\sqrt h},& K&=Qh,& W&=C_0 K ,
+ \end{aligned}
+\]
+\[
+ G=\frac{l}{(1-\alpha d)\sqrt h}
+       \left(\frac1{1+\sqrt h}-\frac{d_--d}{1-\alpha d_-}\right).
+\]
+In particular $0<G<1$, since $d_--d\le4/15$,
+$1-\alpha d_-\ge2/3$, $1/(1+\sqrt h)>2/5$,
+$l\le\sqrt2$ and $\alpha d\le1/4$.
+Define
+\[
+ \begin{aligned}
+ P(v)&=v[Q(v-n)-2]-(1-\alpha)g
+             \left(1+\frac{nQ}{2}(1+2xv-\alpha xg)\right),\\
+ R(v)&=C_0P(v)-G,\qquad
+ \delta_0(v)=Wv^2-R(v).
+ \end{aligned}
+\]
+Then
+\begin{equation}\label{slope:eq:scaled}
+ \frac{T}{nX}=F+(1+V)\frac{Wv}{2},\quad
+ \frac{U}{nX}=\frac{J_0}{v-nd}+\frac{Wv}{2},\quad
+ \frac{\delta}{nxX}\le\delta_0(v).
+\end{equation}
+For the last bound, $Y/X=C_0 h/x$ and the preceding $X,Y$ are
+$X/\sqrt h,Y(1-\alpha)/h$. The first difference in \eqref{slope:eq:aux},
+divided by $nxX$, is $G$. The second, using $V_-$, becomes
+\[
+ C_0\left[2v+nQv(1+V)+(1-\alpha)g
+                \left(1+\frac{nQ}{2}(1+V+V_-)\right)\right]
+       =Wv^2-C_0P(v).
+\]
+
+\subsection{A polynomial and one square}
+
+Use the following polynomials in $v$, with $V=xv$,
+\[
+ \begin{aligned}
+ D(v)&=(1+V)^2 J_0+(1-V)(v-nd)F+W(1+V)v(v-nd),\\
+ I(v)&=(v-nd)F+(1-V)J_0,\qquad S(v)=v^2(1+V),\\
+ N(v)&=R(v)D(v)+4vFJ_0+WS(v)I(v),\\
+ M(v)&=\delta_0(v)\,[I(v)+Wv(v-nd)] .
+ \end{aligned}
+\]
+Substitute \eqref{slope:eq:scaled} in \eqref{slope:eq:det}, replacing $\delta$
+by its upper bound. After division by $x(nX)^2$ and multiplication
+by $v-nd>0$, it suffices to prove
+\begin{equation}\label{slope:eq:last}
+ N(v)+\frac{(A_i-V)^2}{1-V}M(v)\ge0 .
+\end{equation}
+Indeed $D$ is $(v-nd)$ times the first two terms in the bracket
+of \eqref{slope:eq:det} divided by $nX$. The terms in $W^2$ from the
+product on the left cancel those from $Wv^2D$.
+We need only consider $\delta_0(v)>0$, since otherwise the original
+determinant is positive. Thus $M(v)>0$.
+
+For $z\ge5/2$ we have $v\ge z^4/4\ge9$,
+$0\le g\le 4z^4/5$ and $0<V_-\le V\le1$. Also $Q\ge7/4$
+by convexity. Hence
+\[
+ P(v)/Q\ge v(v-1/2-8/7)-(4/7+3/4)\,16v/5>v .
+\]
+It follows that $R(v)>0$, which proves \eqref{slope:eq:last} in this case.
+
+For $0<z\le5/2$ write $N_j$ for the coefficients of $N(v)$
+in increasing powers of $v-v_0$. \Cref{slope:sec:check} verifies
+$N_1,\ldots,N_5\ge0$ and either $N_0>0$ or all four inequalities
+\begin{equation}\label{slope:eq:correction}
+ \begin{aligned}
+ \delta_0(v_0)&>0,\qquad M_0=M(v_0)>0,\\
+ N_0+M_0(20A_i-19xv_0-1)/100&>0,\qquad N_1>19xM_0/100 .
+ \end{aligned}
+\end{equation}
+In the second case $M(v)\ge M_0$. Indeed $I$ has slope $L>0$,
+$v_0>nd$ by the same estimate that gave $V>\xi_t$, and
+\[
+ \delta_0'(v)=C_0[2+nQ+2\alpha Qv+(1-\alpha)g\alpha Q]>0
+\]
+since $g\ge-1$ and $\alpha\le n$. First replace $M(v)$ by $M_0$
+in \eqref{slope:eq:last}, using the nonnegative square quotient. With this
+multiplier fixed, use
+\[
+ \frac{(A_i-V)^2}{1-V}
+      \ge \frac{20A_i-19V-1}{100}
+\]
+by completing the square at $(1-V)/10$. The two coefficients of
+this affine lower bound are precisely those used in
+\eqref{slope:eq:correction}. This proves \eqref{slope:eq:last}, hence
+\eqref{slope:eq:local} and the second part of \eqref{slope:eq:propagation}.
+
+\section{The two interval checks}\label{slope:sec:check}\label{slope:S6}
+
+The program \texttt{certificate.py} uses Arb real balls via
+\texttt{python-flint}. No search over physical spins or degree
+cutoffs occurs in this certificate. Here are the precise tests and
+the finite subdivision rules, so either test can be implemented
+independently.
+
+\paragraph{First step.}
+Evaluate $(1-h/2)U_8/(1+d)$ from \cref{slope:sec:first} with
+$h=\tau^4$, $Q=\sqrt{3-9h/4}$, $d=\tau^2Q$ on $[0,59/128]$.
+Accept a closed interval only if the upper bound is less than
+$579/1000$. Otherwise bisect. There are 35 accepted intervals.
+
+\paragraph{Later steps.}
+Use the formulas of \cref{slope:sec:local}, starting with $v_0$
+in \eqref{slope:eq:v0}. For stable evaluation including $n=0$ put
+$b=(1-n)^{1/4}$ and $e=(1-nw)^{1/4}$. Use
+\[
+ L=\frac{1-w}{(1-n)(1+l)},\quad
+ Q=e^{-3}\left(\frac{w(1+e+e^2)}{(1+e)(1+e^2)}
+        +\frac{1+b+\cdots+b^6}{(1+b)(1+b^2)b^7}\right)
+\]
+by factoring $1-e^3$ and $1-b^7$. Write $D_j,S_j$ for the
+coefficients of $D,S$ at $v_0$, and $I_0=I(v_0)$. Put
+$p=P(v_0)$, $p'=P'(v_0)$, $r_0=C_0p-G$,
+$H=x(2v_0-nd)+1+xv_0$. Then $D_2=-xL+WH$, $D_3=Wx$.
+Multiplication gives
+\begin{align*}
+ N_0&=r_0D_0+4v_0FJ_0+WS_0I_0,\\
+ N_1&=r_0D_1+C_0p'D_0+4FJ_0+W(S_1 I_0+S_0L),\\
+ N_2&=r_0D_2+C_0p'D_1+C_0QD_0+W(S_2 I_0+S_1L)\\
+    &=GxL+C_0[pD_2-GKH+p'D_1+QD_0+K(S_2 I_0+S_1L)],\\
+ N_3&=C_0[r_0Kx+p'D_2+QD_1+K(xI_0+S_2L)],\\
+ N_4&=C_0^2 K[p'x+QH]+C_0(K-Q)xL,\qquad N_5=C_0 Q W x.
+\end{align*}
+Check $N_1>0$ and either $N_0>0$ or \eqref{slope:eq:correction}.
+For $N_2$ check positivity of either the coefficient itself or
+the square bracket. For $N_3,N_4$ check the square brackets.
+Since $K\ge Q$, these tests suffice. The last coefficient needs
+no check.
+
+Start with $x\in[0,1]$, $z\in[0,5/2]$ and either $n=1/j$ for
+$j=2,\ldots,63$ or $n\in[0,1/64]$. Each fixed reciprocal is enclosed
+as a ball. Discard a box only if $3w>2$ or $(2+43n)w>2$
+throughout. Accept it only when all tests hold throughout.
+Otherwise bisect the longest nonfixed side after scaling the
+$n,x,z$ lengths by $2,1/2,2$ respectively, with ties in this order.
+Retain both closed children. The recorded run used 80 bits of
+precision. It accepted $405\,443$ boxes and excluded $10\,303$,
+with maximum depth 24. The end of the file
+\texttt{certificate.txt} gives the totals. Thus the tests include
+arbitrarily large $k$, and \eqref{slope:eq:propagation} completes the
+proofs of \cref{thm:slope:extension,thm:slope:main}.
+
+The alternative program \texttt{integers.py} uses the same tests
+with integer endpoints in units of $2^{-72}$. It rounds outwards
+by integer division and integer square root. It accepts 33 initial
+intervals and $371\,488$ later boxes, excluding $3\,408$.
+
+\section{Two long legs at finite spin}\label{slope:sec:finite}\label{slope:S7}
+
+We prove \cref{thm:slope:finite}. Here $A\le B\le C\le D$ are
+the sorted outer spins. Put $M=J-D$. We may assume the invariant
+space is nonzero, so $|M|\le A+B+C$, and
+$D\ge J-3C\ge997C$. The proof keeps the finite vertical chain.
+Only its two endpoint measures have to be close to their limits,
+and only when its smaller spin is $A$.
+
+\subsection{Separating the diagonal factors}
+
+Pair two of the first three spins, denoted locally by $b\le c$,
+with integral difference $m=c-b$. Call the third $a$ and pair
+it with $D$. Put $\ell=m,\ldots,b+c$ and $k=J+g=D-a,\ldots,D+a$.
+By \cite[Section 2]{Uniform} and the proof of
+\cref{chirality:lem:grid}, the grid is $|g|\le\ell$.
+The source $S$ consists of the sites with $\ell+g$ odd, and the
+target $P$ of the other sites. The rectangular sum $Z$ is the sum
+of the pair chains $(b,c)$ and $(a,D)$. No source output is lost.
+
+Use the limiting diagonal factor of \cref{chirality:lem:grid},
+\[
+ \mathcal D_{\ell g}^2=2\gamma((\ell+g)/2)\gamma((\ell-g)/2),\qquad
+ \gamma(t)=\Gamma(t+1)/\Gamma(t+1/2),
+\]
+and let $\lambda$ denote a positive singular value of
+$\mathcal D_P Z_{PS} \mathcal D_S$. This operator still uses the finite chain.
+For the singular values $q/(4J)$ of the physical block the
+squared diagonal factor is instead $\mathcal D_{\ell g}^2$ times
+\[
+ \frac{\gamma(J+(\ell+g+1)/2)\gamma(J-(\ell-g)/2)}J
+ \ge 1-\frac{2C}{J}\ge .998 ,
+\]
+by $\gamma(t)^2\ge t+1/4$ and $\ell\le2C$. The min--max principle
+on multiplying on both sides by invertible diagonal matrices
+therefore gives $q/(4J)\ge .998\lambda$ in singular-value order.
+It suffices to get $\lambda^2>1.53$ outside the exceptional data.
+
+\paragraph{Mixed residues and repetitions.}
+For mixed residues pair the two spins with integral difference.
+If $m\ge1$ the odd spectrum of $Z$ and the minimum weights give
+$\lambda^2\ge2$ just as in \cref{chirality:S2}.
+For any repetition pair the two equal spins. The proof of
+\cref{prop:chirality:flat} for $2b+1\ge4$ uses only the flat
+first row, the two node grids and the limiting diagonal factors.
+All are unchanged. For $2b+1=2,3$ the same calculation uses the two
+vertical links at $g=0,1$. We give the details of the comparison.
+
+At an internal link indexed by its higher $g$, the finite squared
+link is the limiting one $(a+1-M-g)(a+M+g)$ times
+\[
+ \frac{(k+D+1/2)^2-(a+1/2)^2}{4k^2-1},\qquad k=J+g .
+\]
+This ratio exceeds $.99$, since $|k-D|\le C$, $a+1/2\le2C$ and
+$D\ge997C$. Set absent links to zero. For $|M|\le a$ their squared
+sum $H$ is at least $.99\cdot 2(a(a+1)-M^2)\ge1.98a$.
+For $2b+1=2$ the only possible column has squared norm $1+2H$.
+For $2b+1=3$, the squared costs in the calculation cited above
+are bounded below by four and by the smaller eigenvalue of
+\[
+ \begin{pmatrix}8+2H&6\sqrt{2H}\\6\sqrt{2H}&4+6H\end{pmatrix}
+\]
+on the respective orthogonal parts. For $a\ge1$, subtracting
+$1.53 I$ leaves a positive determinant increasing for $H\ge1.98$,
+with positive diagonal entries. For $|M|>a$ there are no sources
+in the first case, and in the second the possible columns have
+distinct horizontal outputs of size two. The remaining possibility
+is $b=c=1$, $a=1/2$, $|M|=1/2$.
+
+\paragraph{The exceptional grid.}
+Here the second chain has a single link of size one. For $M=-1/2$
+we have $g=0,1$ and $\ell\le2$. The extra factor on the squared
+diagonal is strictly above one, since
+\[
+ (J+(\ell+g)/2+3/4)(J-(\ell-g)/2+1/4)>J^2.
+\]
+Hence $q>8\nu_*J$ by \cref{thm:slope:main}. For $M=1/2$,
+\cite[Section 7]{Fitch} gives
+\[
+ (q_{\min}/8)^2=\tfrac52 J^2+\tfrac32 J-\tfrac94
+       -\tfrac14(3J+4)\sqrt{8J^2-12J+5}.
+\]
+The square root is at most $2\sqrt2 J-2$ for $J\ge1000$.
+The resulting lower bound exceeds $\nu_*^2J^2$ by
+$(3-2\sqrt2)J-1/4>0$.
+
+\subsection{A large third spin}
+
+It remains to consider $A<B<C$ congruent modulo one.
+If $C\ge3B$, pair $(A,B)$ first. In the kernel of the full
+rectangular sum the two node labels have opposite values.
+Both coordinate marginals are therefore mixtures of the respective
+one-chain distributions, with the same mixing probabilities.
+Fix a common node up to sign $v$, $|v|\le A$.
+Then $\mathbb E\ell(\ell+1)=A(A+1)+B(B+1)-2v^2$.
+
+For the finite chain $(C,D)$ put $\Lambda=k(k+1)$,
+$c_\pm=C(C+1)-v(v\pm1)$ and $d_\pm=D(D+1)-v(v\pm1)$.
+The mean and variance at this node are
+\[
+ \mathbb E\Lambda=C(C+1)+D(D+1)-2v^2,\qquad
+ \operatorname{Var}\,\Lambda=c_+d_++c_-d_- .
+\]
+Indeed the matrix of $\Lambda$ in the node basis has this diagonal
+and adjacent entries of moduli $\sqrt{c_\pm d_\pm}$. This follows
+also by subtracting the difference operator in the proof of
+\cite[Lemma 3.1]{Uniform} from $(C+D)(C+D+1)I$ and conjugating
+by the square root of the top weight.
+
+Since $|k-D|\le C$ and $D\ge997C$, we obtain
+\[
+ \begin{aligned}
+ \operatorname{Var}\, k&\ge\frac{\operatorname{Var}\,\Lambda}{(2D+2C+1)^2}
+        \ge .495\,(C(C+1)-v^2),\\
+ |\mathbb E(k-D)|&=
+ \frac{|C(C+1)-2v^2-\mathbb E[(k-D)^2]|}{2D+1}
+ \le C^2/D .
+ \end{aligned}
+\]
+For the first line use two independent copies of $k$ and
+$d_\pm\ge D^2-C^2$. The second uses $C\ge3B>1$.
+As $g=k-D-M$ and $A(A+1)+B(B+1)\le2B^2$, it follows that
+\[
+ \mathbb E[g^2-\ell(\ell+1)]\ge
+ .495 C^2-2B^2+M^2-(C^2+M^2)/997
+ \ge .27 C^2+.99M^2 .
+\]
+The observable is nonpositive inside the triangle and at most
+$(C+|M|)^2$ elsewhere. Since the last lower bound is at least
+$(C+|M|)^2/5$, each unit vector of the full kernel has squared mass
+at least $1/5$ outside. By taking adjoints the squared norm of the
+projection from the source onto this kernel is at most $4/5$.
+The even spectrum then gives squared cost at least $4/5$ for $Z$
+on $S$. The product of the two minimum squared $\mathcal D$ factors is at
+least $2(B-A)$ by the proof of \cref{prop:chirality:moment}. Hence $\lambda^2\ge8/5$.
+
+\subsection{Transferring the extension to finite spin}
+
+Suppose $C<3B$. Pair $(B,C)$ first, so $m=C-B$ and the spectator
+is $A$. Two preliminary tests of \cref{chirality:S4} are
+unchanged. The bottom-row estimate \eqref{chirality:eq:small}
+uses only the nodes and the horizontal first row. The inverse
+moment estimate of \cref{chirality:lem:interp} uses only the nodes, the
+horizontal Casimir and the limiting diagonal factors. Both
+apply since the free first row persists for the finite chain by
+\cref{prop:chirality:rank}. In particular the proof of
+\cref{prop:chirality:one} gives $\lambda^{-1}<4/5$ for $m=1$.
+
+For $m\ge2$ the two vertical endpoint weights at node $-2v$ are,
+up to constants,
+\[
+ z_-(v)=z(v)\Pi_D(v),\qquad z_+(v)=z(v)/\Pi_D(v).
+\]
+Here the factorial products are understood via gamma functions.
+The ratio of the largest to smallest value of either multiplier
+is less than $1.02$. Indeed let $v_0$ be the smallest nonnegative
+node. By the unit-step ratio and $\log(1+t)\le t$,
+\[
+ \log\frac{\Pi_D(A)}{\Pi_D(v_0)}
+ \le\sum_{v=v_0+1}^A\frac{2v-1}{D+1-v}
+ \le\frac{A^2}{D+1-A}<.011 ,
+\]
+using $D\ge100 A^2$ and $D\ge997C$.
+
+\paragraph{Why this comparison costs only once.}
+Whenever the test \eqref{slope:eq:target} holds, a polynomial $f$ on
+the smaller grid of fixed parity and degree at most $r\le2A$
+has an extension of the same parity and total degree at most $r$,
+\[
+ f(v)=\sum_i P_i(v)g_i(v),\qquad
+ \sum_i (m+i)(m+i+1)\norm{g_i}_{z}^2
+         \le\Delta^{5/4}\sqrt m\,\norm{f}_{wz}^2 .
+\]
+Expand $f$ in the $F_j$ and use disjoint total degrees in the
+product basis. Replacing $z$ by either $z_\pm$ in both norms costs
+a factor at most $1.02$ by the preceding comparison. Expansion of
+$g_i$ in the new vertical orthogonal polynomials preserves the
+degree cutoff and parity. The norm used on the left charges only
+the horizontal degree.
+
+For clarity, apply the proof of \cref{chirality:lem:lift} to these
+two cutoff spaces. From the lower and upper ends the allowed
+exterior degrees are $r_-=A+M-m-1$ and $r_+=A-M-m-1$,
+respectively, with the parity of the cutoff. A negative cutoff is
+empty, and any degree
+above $2A$ can be reduced by the symmetric node polynomial.
+The diagonal images at opposite ends are orthogonal. The product
+of their endpoint amplitudes is proportional to
+$(-1)^{A+v}z(v)$, by the endpoint cofactor formula in
+\cite[Lemma 3.1]{Uniform}. The alternating binomial sum vanishes
+because $2m+r_++r_-=2A-2$. Thus one lifts the entire diagonal
+component for each end at once. Its preimage is exterior since
+every term respects the total degree cutoff, and the two
+preimages have disjoint support. This is precisely the exterior
+lift in that proof, with squared cost increased by at most $1.02$.
+
+Consequently, with $W=\sqrt m\,\Delta^{1/4}$, the same inverse
+moment estimate gives
+\[
+ \lambda^{-2}\le
+ \frac{(1.02\,\pi^2/12+.25/W)^{3/4}
+       [(\pi/\sqrt{12})(\sqrt{1.02}+1/\sqrt W)]^{1/2}}
+ {d_m\sqrt{b_m/m}},
+\]
+with $d_m,b_m$ of \eqref{chirality:eq:large}. For $m\ge3$, and for $m=2$ and $B\ge43/2$,
+one has $W>3.7$ and $d_m\sqrt{b_m/m}>1.73$
+as in the proof of \cref{chirality:lem:lift}.
+The right side is less than $.64$, using $\pi^2/12<.83$ and
+$\pi/\sqrt{12}<.91$. This proves the claim for $B\ge43/2$ by
+\cref{thm:slope:extension}.
+
+\paragraph{The smaller grids.}
+For $B<43/2$ and $m\ge2$ the triple is one of \eqref{new:small}. The calculation of
+\cref{chirality:sec:finite} either puts the right side of \eqref{chirality:eq:small} below $16/25$, or verifies
+\eqref{slope:eq:target} in all degrees. In the second case $m\ge3$, so the
+estimate just proved applies. This finishes
+\cref{thm:slope:finite}.
+
+\section{The first layer}\label{layers:sec:first}\label{layers:S2}
+
+The remaining sections on polynomials fix $m\ge1$ and let the grids grow. We use $a,R,\omega_i,\gamma_m$ of
+\eqref{new:scales}. Let $\mathsf p_i,\mathsf q_j$ be the links of multiplication by $2x/R,2y/R$
+in the horizontal and vertical orthonormal bases. Index links
+by the higher degree. Then
+\begin{equation}\label{layers:eq:links}
+ \mathsf p_i^2=\left(1-\frac{(i+m)^2}{4R^2}\right)
+       \left(1-\frac{m^2-1/4}{(i+m)^2-1/4}\right),\qquad
+ \mathsf q_j^2=\frac{a^2-(j-a)^2}{R^2}.
+\end{equation}
+The horizontal formula uses the pair $(B,C)$, that is,
+$k=m+1$ in the monic link following \eqref{slope:eq:args}. For the vertical one, the binomial monic links are $j(2a-j)/4$
+(equivalently, use $2J_x$ in spin $A$).
+The second expression will change for $z_\pm$.
+
+\subsection{A quantitative form of the transfer}
+
+Use $b_i$ for the coefficients in \eqref{layers:eq:min} with $l=0$. They are those of \eqref{slope:eq:target} divided by $\sqrt{2B+1}$.
+We recall the formulas of \cref{slope:S3}, to be used for all three vertical weights $\zeta=z,z_-,z_+$.
+
+In step $k=1,\ldots,m$ let $s=B+k$, $h=2k-1$, and put
+$\zeta_s=\zeta\prod_{s<t\le C}(1-y^2/t^2)$, with unit spacing. If
+$M_j$ are monic for $\zeta_s$, put
+\[
+ \beta_j=\frac{M_{j+1}(s)}{sM_j(s)},\quad
+ A_j=\frac{h}{2j+h}+\frac{j(j+h)}{s(2j+h)},\quad
+ Z_j=2\beta_{r+1-j}-1 .
+\]
+The node polynomial has the next monic multiple $xM_{2A+1}$,
+so $\beta_{2A+1}=1$. Define
+\[
+ D_j=\tfrac12\sqrt{(1+A_j)(1+Z_j)},\quad
+ E_j=\tfrac12\sqrt{(1-A_j)(1-Z_j)},\quad
+ V_j=(A_j+Z_j)/2,\quad t_j=E_j/D_j .
+\]
+Here $D_j$ is local to the transfer. Given input $o$ with
+$o_{r+1}=0$, the output at step $k$ is
+\begin{equation}\label{layers:eq:transfer}
+ \begin{aligned}
+ z_{i-1}&=\sum_{\ell=0}^{i-1}\frac{o_\ell}{D_\ell}
+                         \prod_{j=\ell+1}^{i-1}t_j,\\
+ b_{i-1}^{(k)}&=\frac{V_i}{D_i}z_{i-1}-t_i o_i,\qquad
+ t_j^2=\frac{j}{j+h}\,\frac{2B+1-j}{2s+j}\,
+                         \frac{1-Z_j}{1+Z_j}.
+ \end{aligned}
+\end{equation}
+Start with $b_i^{(0)}=\mathbf1_{i=0}$, let $o=b^{(k-1)}$ and
+take $b=b^{(m)}$. These identities hold for $1\le i\le r+1$.
+Indeed the two-term equations \eqref{slope:eq:step} apply to
+any positive even vertical weight, and \eqref{layers:eq:transfer} solves
+them forwards. Each step moves one quadratic from the vertical to
+the horizontal measure without changing the trace. The factor
+$\sqrt{2B+1}$ comes from the initial horizontal counting measure.
+
+Our proofs will use the following hypotheses on a scale $N_r=N$
+and the transfer output. For all $r$ we require
+\begin{align}
+ N&\gtrsim1,\qquad N^2\lesssim B,\qquad N\lesssim r+1,\qquad
+ |N_r-N_{r'}|\lesssim |r-r'|, \label{layers:eq:scale}\\
+ |1-\mathsf q_j|&\lesssim N^{-2}\quad (|j-r|\le cN), \label{layers:eq:local}\\
+ b_{i-1}&=i^{-3/2}\big[\gamma_m+O_m(i/N+1/i)\big]\quad(1\le i\le cN),
+                                                        \label{layers:eq:near}\\
+ |b_{i-1}|&\lesssim i^{-3/2}(1+i/N)^{-\epsilon}\quad(1\le i\le r+1).
+                                                        \label{layers:eq:far}
+\end{align}
+Here and below $c,\epsilon>0$ may be decreased in terms of $m$.
+Take only existing links. We record how to obtain the local expansion
+once the ratios are controlled.
+
+\begin{lemma}\label{layers:lem:freeze}
+If $|Z_j|\lesssim1/N$ for $0\le j\le cN$ at each step and
+\eqref{layers:eq:scale} holds, then \eqref{layers:eq:near} holds for large $N$
+on a possibly smaller range.
+\end{lemma}
+\begin{proof}
+Freeze $A_j^\circ=h/(2j+h)$ and $Z_j^\circ=0$. With $(i)_d$
+denoting a rising factorial, the exact solution on the half-line is
+\[
+ z_{i-1}^\circ=\frac{\sqrt2(i)_{k-1}}{\sqrt{(i)_{2k-1}}},\qquad
+ b_{i-1}^{\circ(k)}
+ =\frac{k(i)_{k-1}}{\sqrt{(i)_{2k}(2i+2k-1)}} .
+\]
+Indeed $D_0^\circ z_0^\circ=(k-1)!/\sqrt{(2k-1)!}$ is the
+preceding initial entry. Substitution using
+$z_i^\circ/z_{i-1}^\circ=(i+k-1)/\sqrt{i(i+h)}$ gives
+$D_i^\circ z_i^\circ-E_i^\circ z_{i-1}^\circ=b_i^{\circ(k-1)}$
+and the two terms before subtraction in \eqref{layers:eq:transfer} are
+$h/k$ and $(k-1)/k$ times $b_{i-1}^{\circ(k)}$.
+
+Through index $i$ the difference $A_j-A_j^\circ$ is at most
+$j/B\lesssim1/N$. Thus $D_j/D_j^\circ=1+O_m(1/N)$,
+$V_i/V_i^\circ=1+O_m(i/N)$, and each product of $t_j$ for positive
+indices up to $i$ has relative error $O_m(i/N)$ by the product
+formula in \eqref{layers:eq:transfer}. By induction the input has that
+same relative error through index $i$, since $(i+1)/N\le 2i/N$.
+At step zero the input is exact, including zeros. Shrink the
+range by one index at each step, which is harmless for large $N$.
+All model summands for $z_{i-1}^\circ$ are nonnegative, so the
+relative error persists in the sum. The two explicit multiples give
+the same bound after subtraction. Expanding the model at $k=m$
+proves \eqref{layers:eq:near}.
+\end{proof}
+
+\subsection{Profile and decay for the binomial weight}\label{slope:sec:tail}\label{slope:S8}
+
+\begin{lemma}\label{new:lem:decay}
+Take $\zeta=z$ and put
+\[
+ \eta_C=\sqrt{C^2-a^2},\qquad N=\frac{B}{\eta_C+|r-a|},\qquad p_j(s)=s(2\beta_j-1).
+\]
+For $s=B+1,\ldots,C$ and $0\le j\le2A+1$
+\begin{equation}\label{slope:eq:profile}
+ p_j(s)\asymp_m\eta_C+|j-a| .
+\end{equation}
+For $1\le k\le m$ and some $\epsilon_k>0$ that depends only on $m$,
+\begin{equation}\label{slope:eq:decay}
+ |b_{i-1}^{(k)}|\lesssim_m i^{-3/2} e^{-\epsilon_k(i-1)/N}
+                   \qquad(1\le i\le r+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here $p_j(s)$ is the quantity of \cref{slope:lem:vertical}. We begin with \eqref{slope:eq:profile}.
+
+For $s=C$ use the binomial monic links $j(2a-j)/4$. For
+$D_j^*=\sqrt{\eta_C^2+(j-a)^2}$ we have
+\[
+ p_j(C)=\frac{C p_{j-1}(C)+(D_j^*)^2}{C+p_{j-1}(C)},\qquad
+ D_j^*/2\le p_j(C)\le 2D_j^* .
+\]
+Indeed $p_0(C)=D_0^*=C$, $|D_j^*-D_{j-1}^*|\le1$ and
+$(D_j^*)^2\ge C$ since $C-a\ge3/2$. In the increasing fraction
+substitute $(D_j^*-1)/2$ and $2(D_j^*+1)$, respectively.
+
+For general $s$ use \eqref{slope:eq:feedback}. There $0\le2h_j\le\eta_C$
+by the lower barrier proof. For the binomial comparison at $C$ the
+recursion for $g_j$ uses exactly the same $f_{a,c}$ but with argument
+$j/2$ in place of $j/2-h_j$. Thus with $j_0=\lceil\eta_C\rceil$,
+monotonicity gives
+\[
+ p_j(s)\le p_j(C)-(C-s),\qquad
+ p_j(s)\ge p_{j-j_0}(C)-(C-s)-j_0\quad(j\ge j_0).
+\]
+For the latter inequality start at $g_{j_0}\ge0$ and compare with
+the recursion lagging by $j_0$ steps. For $j<j_0$ use $p_j(s)\ge s-j$.
+These bounds give $p_j(s)\ge |j-a|/2-O_m(\eta_C)$.
+Together with $p_j(s)\ge\sqrt{s^2-a^2}\gtrsim_m\eta_C$
+they give \eqref{slope:eq:profile}.
+
+\paragraph{Decay of the coefficients.}
+In \eqref{layers:eq:transfer} we have $Z_j=p_{r+1-j}(s)/s$. For $1\le j\le r+1$, \eqref{slope:eq:profile} implies
+
+\[
+ Z_j+j/s\asymp_m 1/N+j/B .
+\]
+Here $Z_j$ uses index $r+1-j$, so the two sides are comparable
+by the triangle inequality and $\eta_C\ge1$. In particular
+$V_j\lesssim_m 1/j+1/N+j/B$ and $D_j\ge1/2$.
+The last two factors of $t_j^2$ in \eqref{layers:eq:transfer} have product at
+most $\exp(-c_m/N)$ for some $c_m>0$. The first telescopes over
+a run of $j$'s. Consequently, decreasing $c_m$ if necessary,
+\[
+ \prod_{j=\ell+1}^{i-1}t_j
+ \lesssim_m \left(\frac{\ell+1}{i}\right)^{k-1/2}
+                         e^{-c_m(i-1-\ell)/N}.
+\]
+
+We obtain \eqref{slope:eq:decay} by induction, with some $\epsilon_k>0$.
+
+Indeed $|z_{i-1}|\lesssim_m i^{-1/2}e^{-c'(i-1)/N}$ for some
+$c'>0$. For $k=1$ only $\ell=0$ contributes. For $k\ge2$ take
+$c'=\min(c_m,\epsilon_{k-1})$ and sum
+$i^{1/2-k}(\ell+1)^{k-2}$.
+Since $N^2\le B$ and $N$ is bounded below in terms of $m$, the
+factor $iV_i\lesssim_m 1+i/N+(i/N)^2$ is absorbed by halving
+$c'$. The last term $t_io_i$ of $b_{i-1}^{(k)}$ in \eqref{layers:eq:transfer} satisfies the same
+bound.
+\end{proof}
+
+For $z$ take $N$ of \cref{thm:layers:layers}, which is that of \cref{new:lem:decay}. Equation \eqref{layers:eq:scale}
+follows from $\sqrt{C^2-a^2}\ge\sqrt B$ and
+$|r-a|\le B/N$. In particular $r\asymp B$ if $N$ is large.
+Equation \eqref{layers:eq:local} follows from \eqref{layers:eq:links}.
+\Cref{new:lem:decay} gives
+\[
+ |Z_j|\lesssim (\sqrt{C^2-a^2}+|r+1-j-a|)/B,\qquad
+ |b_{i-1}|\lesssim i^{-3/2}e^{-\epsilon i/N}.
+\]
+This gives \eqref{layers:eq:near} and \eqref{layers:eq:far}. In particular
+\begin{equation}\label{layers:eq:one}
+ \sum_i\omega_i|b_i|^2=\gamma_m^2\log(1+N)+O_m(1).
+\end{equation}
+For $i\le cN$ the charge at $i-1$ differs from $\gamma_m^2/i$
+by $O_m(i^{-2}+1/N)$. Beyond $cN$ the sum is bounded by
+\eqref{layers:eq:far}.
+
+\section{A test outside both grids}\label{layers:sec:dual}\label{layers:S3}
+
+In this section use the binomial weight $z$. We prove the lower
+bound in \cref{thm:layers:layers}. Take $N$ large, so $r>N$.
+At $\xi=R\cosh t$ put
+\[
+ H_{i,l}=\frac{P_i(\xi)Q_{r-i-2l}(\xi)}{P_0 Q_r(\xi)},\qquad
+ T_{i,l}=\int_{1/N}^1 t^{m-1}H_{i,l}\dd t .
+\]
+Use a single index for $l=0$. Polynomial equality implies that
+every feasible array $b'$ satisfies
+\begin{equation}\label{layers:eq:pairing}
+                  \sum_{i,l}b'_{i,l} T_{i,l}=\sum_i b_i T_i .
+\end{equation}
+The right side uses the known first layer. The point of evaluating
+outside both grids is that every additional layer reduces the test.
+
+\subsection{Comparison of polynomial values}
+
+Write $\mathsf p_j^2=(1-u_j)h_j$, $u_j=(j+m)^2/(4R^2)$ and
+$\mathsf q_j^2=1-U_j$ as in \eqref{layers:eq:links}. The successive monic ratios
+in the scaled variable start at $2\cosh t$ and obey
+\[
+ X_j=2\cosh t-\mathsf p_j^2/X_{j-1}
+\]
+and the same recursion for $X_j^\circ,Y_j$ with $h_j,\mathsf q_j^2$.
+All ratios lie in $[e^t,2\cosh t]$. Thus
+\begin{equation}\label{layers:eq:ratio}
+ H_i=\prod_{k=1}^i\frac{X_{k-1}\mathsf q_{r-k+1}}{Y_{r-k}\mathsf p_k},
+ \qquad H_{i,l}=H_i\prod_{j=r-i-2l+1}^{r-i}\frac{\mathsf q_j}{Y_{j-1}}
+                       \le e^{-2lt}H_i .
+\end{equation}
+The model value is $H_i^\circ=\prod_{k=1}^i
+X_{k-1}^\circ/(e^t\sqrt{h_k})$. We claim, for $1/N\le t\le1$,
+\begin{equation}\label{layers:eq:compare}
+ H_i\lesssim H_i^\circ\quad(0\le i\le r),\qquad
+ H_i=H_i^\circ(1+O_m(i/N))\quad(i\le N).
+\end{equation}
+
+Let $f(u)=\cosh t+\sqrt{\sinh^2t+u}$, the larger fixed point
+for squared link $1-u$. Since $u_j$ increases,
+\[
+              0\le X_j-X_j^\circ\le f(u_j)-e^t .
+\]
+Indeed for $x=X_{j-1}^\circ$ and $d=X_{j-1}-x$ the difference
+is $h_j(1/x-(1-u_j)/(x+d))$. Bound $h_j$ by one, decrease $x$
+to $e^t$ and increase $d$ to $f(u_j)-e^t$ by induction.
+For the vertical ratios put $e_j=[f(U_{j+1})-Y_j]_+$ for $j<r$.
+Then $e_0=0$ and contraction gives
+\[
+ e_j\le e^{-2t} e_{j-1}+[f(U_{j+1})-f(U_j)]_+ .
+\]
+The fixed point decreases to index $a$ and then increases with
+derivative at most $1/R$. Therefore
+$\sum_{j<r}e_j\le (r-a)_+/(R(1-e^{-2t}))\lesssim1$.
+
+The $k$th smallest of $U_{r-i+1},\ldots,U_r$ is at least
+\[
+  1-a^2/R^2+(k-1)^2/(4R^2)\ge u_k .
+\]
+Indeed an interval containing $k$ distinct integers has length at
+least $k-1$, and $(k+m)^2-(k-1)^2\le4(m+1)A+m^2-1<4(R^2-a^2)$
+since $R-a\ge1+m/2$. With $g(u)=f(u)/\sqrt{1-u}$ increasing,
+\[
+ \frac{H_i}{H_i^\circ}\le
+ \frac{\prod_{k=1}^i g(u_k)}{\prod_{j=r-i+1}^r g(U_j)}
+       \prod_{j=r-i+1}^r\frac{f(U_j)}{Y_{j-1}}
+ \le \exp\Big(\sum_{j<r}e_j\Big).
+\]
+This comparison includes $r>a$, when some fixed points increase.
+
+For $j\le N$, $X_j-X_j^\circ\le\sqrt{u_j}\lesssim1/N$.
+For $r-N\le j\le r$, $0\le d\le j$,
+$U_{j-d}\lesssim N^{-2}+d^2/B^2$. Comparing with the unit link
+at each step,
+\[
+ 0\le Y_j-e^t\le\sum_{d=0}^j e^{-2dt} U_{j-d}
+           \lesssim N^{-2}/t+B^{-2}/t^3\lesssim1/N .
+\]
+Thus for $i\le N$ each factor in \eqref{layers:eq:ratio} differs from its
+model by a relative $O_m(1/N)$. This proves \eqref{layers:eq:compare}.
+
+\subsection{A bounded error after integration}
+
+Set $\lambda=m+1/2$, $\alpha=\lambda-1$, and
+\begin{equation}\label{layers:eq:H}
+ H_i^\circ=\mathcal H_i(e^{-2t}),\quad
+ \mathcal H_i(z)=c_i\sum_{j=0}^i d_jd_{i-j}z^j,\qquad
+ c_i=\sqrt{\frac{(i+\lambda)i!}{\lambda(2\lambda)_i}},\qquad
+ d_j=\frac{(\lambda)_j}{j!}.
+\end{equation}
+Here $h_j$ is the second factor of $\mathsf p_j^2$ in \eqref{layers:eq:links}. Write $C_i^\lambda(y)$ for the
+coefficient of $z^i$ in $(1-2yz+z^2)^{-\lambda}$. Differentiating this generating function gives
+$2(i+\lambda)yC_i^\lambda=(i+1)C_{i+1}^\lambda+(i+2\lambda-1)C_{i-1}^\lambda$,
+with $C_{-1}^\lambda=0$. Thus $c_i C_i^\lambda(y)$ starts at one and has links
+$\sqrt{h_j}$ for multiplication by $2y$. At $y=\cosh t$ this is \eqref{layers:eq:H}, since
+$(1-2yz+z^2)^{-\lambda}=(1-ze^t)^{-\lambda}(1-ze^{-t})^{-\lambda}$.
+Stirling's formula gives $c_i=c i^{-\alpha}(1+O_m(1/i))$ with
+$c=\sqrt{\Gamma(2\lambda)/\lambda}$, and
+$d_j=j^\alpha(1+O_m(1/j))/\Gamma(\lambda)$ for positive indices.
+Since $c_id_{i-j}\lesssim1$,
+$H_i^\circ\lesssim\min((i+1)^\lambda,t^{-\lambda})$ for $t\le1$.
+Consequently $T_i\lesssim\min(\sqrt{i+1},\sqrt N)$.
+
+For $i\ge1$,
+\begin{align*}
+ \int_0^1 t^{m-1} H_i^\circ\dd t
+  &=\frac{\Gamma(m)c_i}{2^m}\sum_{j=1}^i d_jd_{i-j}j^{-m}+O_m(1)\\
+  &=\frac{\Gamma(m)c}{2^m\Gamma(\lambda)^2}
+           \sum_{j=1}^i j^{-1/2}(1-j/i)^\alpha+O_m(1)
+   =\kappa_m\sqrt i+O_m(1),
+\end{align*}
+where $\kappa_m>0$ replaces the last sum by the integral on
+$[0,1]$ of $x^{-1/2}(1-x)^\alpha$ with the same prefactor.
+The $j=0$ term is bounded. Extending the other integrals to
+infinity costs $O_m(\sum_{j\ge1}d_je^{-j}j^{-m})$. The endpoint
+$j=i$ and the Stirling errors cost a bounded amount since
+$\sum_{j=1}^{i-1} j^{-1/2}(j^{-1}+(i-j)^{-1})=O(1)$.
+The integral comparison uses monotonicity. Removing $[0,1/N]$
+costs $O_m((i+1)^\lambda N^{-m})$. By \eqref{layers:eq:compare},
+\[
+ T_i=\kappa_m\sqrt{i+1}
+     +O_m\big(1+(i+1)^{3/2}/N\big)\qquad (i<N).
+\]
+Using \eqref{layers:eq:near} and \eqref{layers:eq:far} gives
+\[
+ \sum_i b_iT_i=\gamma_m\kappa_m\log(1+N)+O_m(1),\qquad
+ \sum_i T_i^2/\omega_i=\kappa_m^2\log(1+N)+O_m(1).
+\]
+The errors through $cN$ are $O_m((i+1)^{-3/2}+1/N)$ per term,
+and the tails use $T_i\lesssim\sqrt N$.
+
+Put $\sigma=\gamma_m/(\kappa_m L)$ and $v_{i,l}=\sigma T_{i,l}/\omega_i$.
+By \eqref{layers:eq:ratio} and \eqref{layers:eq:pairing}, completing the square gives
+\begin{equation}\label{layers:eq:lower}
+ \sum_{i,l}\omega_i\big(|b'_{i,l}|^2-|b'_{i,l}-v_{i,l}|^2\big)
+ \ge 2\sigma\sum_i b_iT_i-L\sigma^2\sum_i T_i^2/\omega_i
+ \ge \frac{\gamma_m^2\log(1+N)-O_m(1)}L .
+\end{equation}
+For $L=1$ this and \eqref{layers:eq:one} prove bounded excess cost of
+the transfer.
+
+\section{Moving cost between degrees}\label{layers:sec:move}\label{layers:S4}
+
+Assume \eqref{layers:eq:scale}--\eqref{layers:eq:far} for now. We keep the trace
+fixed by adding to the first layer, in units of $\sqrt{2B+1}$,
+\begin{equation}\label{layers:eq:null}
+ \frac{2(x-y)}R\sum_{h,l} C_h a_{h,l} P_{h-l}(x) Q_{r-1-h-l}(y).
+\end{equation}
+Choose rows $\rho_{h,l}$ of sum one supported on integers
+$0\le l\le h/2$. Set $a_{h,l}=\sum_{t>l}\rho_{h,t}$ for $l\ge0$,
+and zero for $l<0$. Use $C_{-1}=C_0=0$ and, for $h\ge1$,
+\begin{equation}\label{layers:eq:C}
+ C_h=-2\gamma_m h^{-1/2}\chi(h/N),
+\end{equation}
+where $\chi$ is smooth, one through $\delta$ and zero from
+$2\delta$ onwards. Take $\delta>0$ small in terms of the constants
+in \eqref{layers:eq:scale}--\eqref{layers:eq:near}, so $2h+2\le r$ whenever
+$C_h\ne0$ and every vertical link used is in the local window.
+This is possible even at small $r$, when all the $C_h$ vanish.
+
+At position $(i,l)$ set $h=i+l$, $j=r-i-2l$.
+The change in the coefficient is exactly
+\begin{equation}\label{layers:eq:change}
+ \mathsf p_i C_{h-1}a_{h-1,l}-\mathsf q_j C_h a_{h,l}
+ +\mathsf p_{i+1} C_h a_{h,l-1}-\mathsf q_{j+1} C_{h-1}a_{h-1,l-1},
+\end{equation}
+with absent terms zero. On replacing every link by one and
+including the first layer, this gives
+\begin{equation}\label{layers:eq:spread}
+ d_i\one_{l=0}+C_h\rho_{h,l}-C_{h-1}\rho_{h-1,l},
+ \qquad d_i=b_i-(C_i-C_{i-1}) .
+\end{equation}
+Indeed $a_{h,l-1}-a_{h,l}=\rho_{h,l}-\one_{l=0}$.
+All terms involving $C$ have $l\le h/2$, hence $l\le i$.
+For rows of bounded absolute sum the error of this replacement
+is $O_m((i+1)^{-5/2})$ per position, since $i\asymp h$ there and
+\begin{equation}\label{layers:eq:p}
+ \mathsf p_i=1-\frac{m^2-1/4}{2i^2}+O_m(i^{-3}+i^2/B^2),\qquad
+ \mathsf q_j=1+O_m(N^{-2}).
+\end{equation}
+The residual satisfies
+\begin{equation}\label{layers:eq:residual}
+ \sum_i\omega_i\big(|d_i|^2+(i+1)^{-3/2}|d_i|\big)\lesssim1 .
+\end{equation}
+Indeed for $1\le i<\delta N$ the leading terms cancel and
+$d_i=O_m(i^{-3/2}(1/i+i/N))$ by \eqref{layers:eq:near}. Beyond this range
+use \eqref{layers:eq:far} and $|C_i-C_{i-1}|\lesssim i^{-3/2}$ through
+the end of the cutoff.
+
+\subsection{One input and any number of layers}
+
+Take a smooth nonnegative function $g$ of integral one supported
+compactly in $(0,1/4)$, and put $G(u)=\int_u^\infty g(v)\dd v$.
+Our first choice of rows for $h\ge1$ is
+\begin{equation}\label{layers:eq:smooth}
+             \rho^0_{h,l}=G(l/h)-G((l+1)/h)\qquad (l\ge0).
+\end{equation}
+For $h=0$ put all mass at zero. For a finite $L$ set
+\[
+ \rho_{h,l}=(1-\psi(h/L))\rho^0_{h,l}
+                  +\psi(h/L)L^{-1}\one_{0\le l<L}
+\]
+with $0\le\psi\le1$ smooth, zero through 2 and one from 3 onwards.
+Both active pieces respect $l<L$ and $l\le h/2$.
+
+For $h\le 3L+1$, $\rho_{h,l}=O(1/h)$ and its first difference
+in $h$ is $O(1/h^2)$ for $h\ge2$, uniformly in $l$. This follows
+by integrating $g(t/h)/h$ on $[l,l+1]$ and differentiating in $h$.
+The uniform piece changes its weight only where $h\asymp L$.
+Thus the last two terms in \eqref{layers:eq:spread} together are
+$O_m(h^{-5/2})$, at $O(h)$ positions for each $h\ge1$.
+Their squared cost and that of the link errors are summable.
+For $h>3L+1$ the two terms give $(C_h-C_{h-1})/L$ at $L$
+positions. Since $\omega_{h-l}\le\omega_h$, their total charge
+is at most
+\[
+        \frac1L\sum_{h\ge1}\omega_h|C_h-C_{h-1}|^2
+        =\frac{\gamma_m^2}L\log(1+N)+O_m(1).
+\]
+The mixed term with the link errors has size at most
+$O_m(h^2 h^{-3/2}h^{-5/2})$ per $h$ after summing the $L$
+positions. All terms paired with $d_i$ cost $O_m(1)$ in total by
+\eqref{layers:eq:residual}. This proves the upper estimate of
+\cref{thm:layers:layers}. With every layer available, simply take
+\eqref{layers:eq:smooth} throughout.
+
+\subsection{The whole polynomial space}
+
+If the inputs are $x_r F_r$, the residuals in \eqref{layers:eq:spread}
+add orthogonally as coefficient arrays, since they have distinct
+total degrees. For the rest, at each horizontal index $i$ there
+are $O(i)$ possible shifts $2l$ in total degree. Estimating their
+absolute sum would bring back a logarithm.
+
+This time allow $g$ to be signed, smooth with compact support in
+$(0,1/2)$, and impose
+\begin{equation}\label{layers:eq:moment}
+ \int g=1,\qquad I=\int(1-z)^{-1/2}g(z)\dd z=1-\frac1{4m^2}.
+\end{equation}
+Take a linear combination of two unit bumps on separated intervals.
+Use \eqref{layers:eq:smooth} throughout. The leading coefficient after
+removing $d_i\one_{l=0}$, where $1\le i\le\delta N/2$ and
+$0\le l\le i$, is
+\begin{equation}\label{layers:eq:leading}
+ \gamma_m i^{-5/2}F(l/i)
+   +O_m\left(i^{-5/2}\big(i^{-1}+(i/N)^2+\one_{l=0}\big)\right),
+\end{equation}
+where, with $z=y/(1+y)$,
+\[
+ F(y)=(1+y)^{-5/2}\big(3g(z)+2zg'(z)\big)
+       +2(m^2-1/4)(1+y)^{-1/2}G(z),\qquad y\ge0 .
+\]
+To see this, differentiate $-2\gamma_m h^{-3/2}g(t/h)$ in $h$,
+integrate on $[l,l+1]$, and take the difference from $h-1$ to $h$.
+Evaluating the derivative at $(h,l)$ costs $O_m(h^{-7/2})$ by
+the next derivatives. This gives the first term of $F$.
+The two horizontal errors in \eqref{layers:eq:change} each contribute
+$\gamma_m(m^2-1/4)i^{-2}h^{-1/2}G(l/h)$ to leading order by
+\eqref{layers:eq:p}, except that the second is absent for $l=0$.
+Here $i^2/B^2\lesssim N^{-2}$, so the remaining link errors
+fit \eqref{layers:eq:leading}. Everywhere the coefficient after removal
+of the residual is $O_m(i^{-5/2})$ and vanishes unless
+$1\le i\lesssim\delta N+1$, $0\le l\le i$.
+The term $C_{h-1}$ with $h=1$ is zero.
+
+The required cancellation is
+\begin{equation}\label{layers:eq:cancel}
+            \int_0^\infty F(y)\dd y=I+4(m^2-1/4)(I-1)=0 .
+\end{equation}
+Indeed after changing to $z$, integrate $2z(1-z)^{1/2}g'(z)$
+by parts and integrate $(1-z)^{-3/2}G(z)$ in the opposite order.
+
+Write $d=i+j$ for output degree and extend $x_r$ by zero outside
+$[0,2A]$. Use the leading term in \eqref{layers:eq:leading} when
+$i\le\delta' N_d$, for a sufficiently small $\delta'>0$.
+In that region $r=d+2l$, $l\le i$ implies $N_r\asymp N_d$
+and $i\le\delta N_r/2$ by \eqref{layers:eq:scale} for existing inputs.
+Conversely wherever a $C$ term occurs, $i\le4\delta N_r$
+by integrality and its support. Thus outside the leading region
+on the actual support $i\asymp_m N_r$, shrinking $\delta$ first.
+All errors therefore have the bound in \eqref{layers:eq:leading} with
+$N=N_r$, for $1\le i\lesssim N_r$. The $l=0$ error is summable
+in squared charge. For the rest Cauchy--Schwarz over $O(i)$
+summands, followed by counting at most $i+1$ choices of $d$
+per $(i,r)$, bounds the total squared charge by a constant times
+\[
+ \sum_r |x_r|^2 \sum_{1\le i\lesssim N_r}
+                \frac1i \big(i^{-1}+(i/N_r)^2\big)^2
+ \lesssim \sum_r |x_r|^2 .
+\]
+
+For the leading part we can drop the output restriction when
+bounding the norm. On each parity class of degrees this gives a
+convolution with multiplier
+\[
+ M_i(\xi)=\frac1i\sum_{l\ge0}F(l/i)e^{\ii l\xi},\qquad
+ |M_i(\xi)|\lesssim\min\{i|\xi|+i^{-1},(i|\xi|)^{-1}\},
+ \quad |\xi|\le\pi .
+\]
+At zero use \eqref{layers:eq:cancel} and the Riemann sum error. For
+other frequencies use $|e^{\ii l\xi}-1|\le l|\xi|$ or summation
+by parts and bounded variation. Thus $\sum_{i\ge1}|M_i(\xi)|^2/i$
+is bounded uniformly, by splitting at $i=1/|\xi|$.
+The factor $1/i$ is exactly the order of $\omega_i i^{-3}$.
+Plancherel gives the desired bound. Restoring $\sqrt{2B+1}$ proves
+\cref{thm:layers:sim} under \eqref{layers:eq:scale}--\eqref{layers:eq:far}.
+The construction respects parity and the upper cutoff throughout.
+
+\section{One total degree, and no degree condition}\label{slope:sec:optimal}\label{slope:S9}
+
+For $L=1$, \cref{thm:layers:layers} contains the asymptotic cost of the transfer and the least cost of a
+representation in one total degree. For a representation \eqref{layers:eq:min} with $l=0$ only, that is, with
+products of total degree \emph{exactly} $r$, write $\mathcal C(b)=\sum_{i=0}^r\omega_i|b_i|^2$. Let $b^*$ be the coefficients of the transfer. The fraction of
+the allowance in \eqref{slope:eq:target} used by $b$ is $(2B+1)\,\mathcal C(b)/(\Delta^{5/4}\sqrt m)$.
+
+\begin{corollary}[The least cost in one degree]\label{thm:slope:opt}\label{prop:slope:tail}
+Fix $m\ge1$. Let $0<A<B<C=B+m$ agree modulo one, let $0\le r\le2A$, and take $N$ as in \cref{thm:layers:layers}.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+ \item $\mathcal C(b^*)=O_m(1+\log(1+N))$. Along any sequence with $N\to\infty$,
+ \begin{equation}\label{slope:eq:log}
+  \min_b\mathcal C(b)\ \sim\ \mathcal C(b^*)\ \sim\ \frac{m^2}{2}\log N .
+ \end{equation}
+ \item Fix also $B-A\ge1$ integral. Let $B\to\infty$ with $r=A+O(1)$. Then
+ \[
+  \min_b\mathcal C(b)\ \sim\ \mathcal C(b^*)\ \sim\ \frac{m^2}4\log B .
+ \]
+ Any representation with this leading cost satisfies $\mathcal C(b-b^*)=o(\log B)$.
+ \item In the situation of (2) the fraction of the allowance used by the transfer is asymptotic to
+ \[
+               \frac{m^{1/4}\log B}{4(2B)^{1/4}} .
+ \]
+ The maximum of this fraction over $A,r$, at fixed $B,m$ with $0<A<B$ in the common residue class, has the same asymptotic. So has the
+ maximum over $A,r$ of the \emph{minimum} fraction.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \eqref{layers:eq:one} and \cref{thm:layers:layers} with $L=1$,
+\begin{equation}\label{new:one}
+ \mathcal C(b^*)=\frac{m^2}2\log(1+N)+O_m(1),\qquad
+ \min_b\mathcal C(b)=\frac{m^2}2\log(1+N)+O_m(1),
+\end{equation}
+uniformly in $A,B,r$. This gives (1). In (2) we have $C^2-a^2\asymp B$ and $|r-a|=O(1)$, so $N\asymp\sqrt B$. This gives the
+asymptotics. If $\mathcal C(b)$ has this leading term, the midpoint of $b,b^*$ is again a representation, so its cost is at least
+the minimum, and the parallelogram identity gives
+\[
+ \mathcal C(b-b^*)=2\,\mathcal C(b)+2\,\mathcal C(b^*)-4\,\mathcal C\big((b+b^*)/2\big)\le o(\log B).
+\]
+For (3) use $\Delta=m(2B+m+1)$. Finally $N\le\sqrt B$ always, because $C^2-a^2\ge B$, and $N\asymp_m\sqrt B$ for $B-A=1$ and
+$r$ nearest $A$. So \eqref{new:one} bounds both maxima from above and below by the same leading term.
+\end{proof}
+
+\paragraph{The effect of the second gap.}
+The logarithm is the cost of charging horizontal degree to the
+power two against a squared amplitude proportional to $i^{-3}$, by \eqref{layers:eq:near}.
+There is a qualification to the small-gap pattern. The leading coefficient of both maxima in (3) increases
+as $m^{1/4}$ for fixed $m$. Thus at sufficiently large $B$ the
+maximum at $m=4$ exceeds that at $m=3$, for the transfer and after optimising over representations of one
+total degree. This implies no ordering of the smallest eigenvalues.
+
+\subsection{Without the degree condition}\label{new:free}
+
+Allow arbitrary functions $g_i$ on the smaller grid with
+$\sum_{i=0}^{2B}P_i(v)g_i(v)=F_r(v)$.
+The minimum of $\sum_i\omega_i\norm{g_i}_z^2$ is exactly $\Delta$.
+Indeed the diagonal inverse Casimir identity \eqref{chirality:eq:casimir} reads
+\begin{equation}\label{new:diag}
+ w(v)\sum_i P_i(v)^2/\omega_i=1/\Delta .
+\end{equation}
+Minimise separately at each node by Cauchy--Schwarz and sum. Equality holds
+at
+\[
+ g_i(v)=\Delta w(v)F_r(v)P_i(v)/\omega_i .
+\]
+After division by $2B+1$ the minimum tends to $m$ as $B\to\infty$ with $m$ fixed.
+Those functions need not respect the exterior degree cutoffs.
+
+So the exact degree costs a logarithm, all lower degrees of the same parity together
+remove it by \cref{thm:layers:layers}, and without any degree condition the cost is smaller still.
+
+\subsection{Exact comparisons at finite sizes}
+
+Here $B=A+1$, $C=B+3$. Each entry is a fraction of the allowance in \eqref{slope:eq:target}, rounded down
+to six decimals. The second and third columns give the maximum over \emph{all} degrees, and where it occurs, for the
+triangular solution of \cref{chirality:sec:finite}, which uses only the first half of
+each line of degrees. The transfer can use the whole line. Its maximum over all degrees and the place $r$ of it come next.
+The two maxima can occur at different degrees. The last three columns stay at that $r$ and minimise the cost over products
+of total degree $r$, products of degrees $r,r-2,\ldots$, and
+arbitrary functions as in \cref{new:free}, respectively.
+\begin{center}\small
+\begin{tabular}{r rr rr rrr}
+\toprule
+ &\multicolumn{2}{c}{\estabhead{triangular}}&
+    \multicolumn{2}{c}{\estabhead{transfer}~\eqref{slope:eq:step}}&\multicolumn{3}{c}{\estabhead{least cost at degree $r$}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+ $A$&\estabhead{degree}&\estabhead{fraction}&$r$&\estabhead{fraction}&\estabhead{exact degree}&\estabhead{lower degrees}&\estabhead{unrestricted}\\
+\midrule
+ $20.5$&19&$.439590$&20&$.424667$&$.407073$&$.405717$&$.167546$\\
+ $28$&27&$.427209$&28&$.415604$&$.396967$&$.395000$&$.156336$\\
+ $36$&37&$.417895$&37&$.408144$&$.388346$&$.385805$&$.147616$\\
+ $45$&46&$.409638$&46&$.401569$&$.381866$&$.378682$&$.140149$\\
+ $55$&56&$.402469$&56&$.395477$&$.375882$&$.372050$&$.133673$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rational computation \texttt{slope/profiles.py} checks both diagonal
+identities on every node, using monic coefficients in each case, and \texttt{optimum.py} gives the last three columns.
+The table is a control and no part of a proof depends on it.
+
+\paragraph{Why rational arithmetic suffices.}
+The square roots in \eqref{slope:eq:step} disappear in monic bases.
+In a single step put $j=r-i$ and write $h_i,g_j$ for the
+monic squared norms before multiplying $\mu,\zeta$ respectively by
+$\sigma_s$. Divide the three entries $o_i,z_i,n_i$ by
+\[
+ \sqrt{h_i g_j \beta_j \beta_{j+1}},\qquad
+ \sqrt{h_i g_j \beta_j/a_i},\qquad
+ \sqrt{h_i a_i a_{i+1}g_j},
+\]
+respectively, using the ratios $a_i,\beta_j$ of \cref{slope:sec:transfer}.
+The resulting entries satisfy
+\[
+ \widehat z_i=\widehat o_i+\frac{1-\beta_{j+1}}{a_{i-1}}\widehat z_{i-1},
+ \qquad
+ \widehat n_i=\frac{\beta_j}{a_i}\widehat z_i
+        -\frac{1-a_{i+1}}{a_{i+1}}\widehat z_{i+1},
+\]
+with the preceding term omitted at zero and $\widehat z_{r+1}=0$.
+This follows by the monic norm identity and the expressions for
+the links. Starting with the monic target, the initial monic
+coefficient at zero is one. The code doubles the nodes, so monic
+polynomials of degree $j$ acquire a factor $2^j$. All products have
+degree $r$, hence the coefficients are unchanged. Comparing fourth
+powers removes the last radicals in the normalised cost.
+
+\paragraph{Checking a minimum.}
+The program \texttt{optimum.py} uses monic products and rational arithmetic.
+Let $X$ evaluate the allowed products on $\lfloor r/2\rfloor+1$
+nodes of distinct nonnegative abscissas, taking positive nodes
+for odd $r$. Write $W$ for the diagonal matrix of monic product
+norms squared times the horizontal charges. For target values $f$
+of the monic polynomial the program finds $c,y$ satisfying
+\[
+             Xc=f,\qquad Wc=X^{\mathsf T}y .
+\]
+It checks feasibility on \emph{all} nodes and checks the second
+equality and $c^{\mathsf T}Wc=f^{\mathsf T}y$. Any other feasible
+vector differs by a vector in $\ker X$, perpendicular to $c$ in
+this quadratic form. The reported cost uses the resulting minimum
+divided by the squared norm of the monic target.
+
+\section{The limit with every lower degree}\label{layers:sec:limit}\label{layers:S5}
+
+Return to $z(y)=\binom{2A}{A+y}$ and take any sequence with
+$N\to\infty$. The inverse logarithmic scale in the preceding
+argument came from evaluating close to the edge. Evaluation a
+fixed distance outside gives an exact limiting problem.
+
+\begin{proposition}{The limit problem on the disk}{layers:disk}
+Let $\bar w=\frac12\int_{-1}^1(1-y^2)^m\dd y$ and use \eqref{layers:eq:H}.
+For the Hardy space $H^2$ of power series with square-summable
+coefficients put
+\[
+ \Theta_i(z)=\frac{(1-z)^m\mathcal H_i(z)}{2^m\sqrt{\bar w\omega_i}},
+ \qquad
+ \mathcal E_m=\min_{\sum_i\Theta_i f_i=1}\sum_i\norm{f_i}_{H^2}^2 .
+\]
+Here $z$ in a function argument denotes the disk variable.
+Then $\mathcal C_\infty(r)\to\mathcal E_m>2m$. The minimising arrays
+$(\sqrt{\omega_i}\,b_{i,l})$, extended by zero, converge in
+$\ell^2$ to the coefficients of the unique minimising $(f_i)$.
+\end{proposition}
+
+\begin{proof}
+First we need one family of feasible arrays with uniformly small
+tails in the weighted norm. Use the smooth positive rows of
+\eqref{layers:eq:smooth}, but now set
+\[
+              C_h=-\sum_{u=h+1}^{\lfloor r/2\rfloor} b_u
+               \qquad(h\ge0)
+\]
+with empty sums zero. Here $C_0$ may be nonzero, but $a_{0,l}=0$
+so it makes no change to \eqref{layers:eq:null}. Keep $C_{-1}=0$.
+The residual in \eqref{layers:eq:spread} is supported at zero and
+$i>r/2$. The exponential estimate in \cref{layers:sec:first}
+gives $|C_h|\lesssim(h+1)^{-1/2}e^{-c h/N}$, and the difference
+from $h-1$ to $h$ has the same bound with power $-3/2$ for $h>0$.
+All indices in \eqref{layers:eq:null} exist. On the affected links
+$|1-\mathsf q_j|\lesssim N^{-2}+(h+1)^2/B^2$ by \eqref{layers:eq:links}.
+Hence the argument of \eqref{layers:eq:spread} gives coefficients bounded
+by $O_m((1+h)^{-5/2})$ everywhere. Indeed
+$(1+h)^2(N^{-2}+(h+1)^2/B^2)e^{-c h/N}$ is bounded, and $r\asymp B$
+absorbs the residual tail by the same exponential decay.
+These arrays after weighting by $\sqrt{\omega_i}$ form a relatively
+compact set, since the squared costs at $i+l=h$ are $O_m((1+h)^{-2})$.
+
+We may rescale $w$ to $\prod_{s=B+1}^C(1-x^2/s^2)$, which preserves
+the arrays. Its average on the larger grid tends to $\bar w$.
+For fixed $i$, $P_i(Ry)/P_0\to c_i C_i^\lambda(y)$ coefficientwise
+by the links. The inverse moment identity \eqref{new:diag} holds at the nodes $x$, with $\Delta=m(B+C+1)$.
+Keep any finite number of terms and let $x/R\to y$ in $(-1,1)$.
+This gives
+\[
+       \sum_i\frac{(1-y^2)^m |c_i C_i^\lambda(y)|^2}{M\omega_i}
+          \le 1/m .
+\]
+With $z=e^{2\ii t}$ and $y=\cos t$,
+$\mathcal H_i(z)=e^{\ii it}c_i C_i^\lambda(y)$ by the generating
+function. Thus $\sum_i|\Theta_i(z)|^2\le1/m$ on the circle
+(including $z=1$ termwise). Integrating Cauchy--Schwarz first
+for finite sums gives a bounded map $\Theta$ to $H^2$.
+The first and last coefficients of each $\Theta_i$ have equal
+modulus and are distinct positions. Some interior coefficient is
+nonzero, taking $i=0$ for $m\ge2$ and $i=2$ for $m=1$ since
+$d_1^2\ne d_2$. Thus
+$2\sum_i|\Theta_i(0)|^2<\sum_i\norm{\Theta_i}_{H^2}^2\le1/m$.
+Evaluation at zero gives the strict lower bound claimed.
+
+For $0<t\le1$ fixed, put $z=e^{-2t}$ and $\xi=R\cosh t$.
+By \eqref{layers:eq:ratio}--\eqref{layers:eq:H},
+$H_{i,l}\to\mathcal H_i(z)z^l$ for fixed indices and
+$H_{i,l}\lesssim_t z^l$. Thus the test vectors
+$H_{i,l}/\sqrt{\omega_i}$ converge strongly by the square-summable
+majorant $C_{m,t} z^l/\sqrt{\omega_i}$. The other side of
+the divided trace equation has limit
+\begin{equation}\label{layers:eq:targetlimit}
+             \frac{F_r(\xi)}{\sqrt{2B+1}P_0 Q_r(\xi)}
+                  \longrightarrow \sqrt{\bar w} \left(\frac2{1-z}\right)^m .
+\end{equation}
+Here are details. Multiply the vertical weight in turn by
+$1-y^2/s^2$, $s=C,\ldots,B+1$. Before each multiplication
+$\beta_j\to1/2$ at every fixed offset from $r$ by the profile in
+\cref{layers:sec:first}. The squared links for $2y/R$ there are
+$4s^2(1-\beta_j)\beta_{j-1}/R^2\to1$. The successive monic ratios
+$Y'_r,Y'_{r+1}$ in this variable at $2\cosh t$ tend to $e^t$.
+Indeed each reciprocal is the final diagonal resolvent entry of
+the Jacobi matrix through that degree, by cofactors. The norm of
+the matrix is at most two by support. The geometric expansion
+converges uniformly, and each fixed power at the last site uses
+only finitely many neighbouring links, tending to the unit links.
+The unit-link ratios tend to $e^t$ by contraction. The monic
+polynomial and norm identities following \eqref{slope:eq:pair} now give
+the new orthonormal polynomial of degree $r$ divided by the old
+at $\xi$ as
+\[
+ \frac{\beta_r\beta_{r+1}-R^2Y'_rY'_{r+1}/(4s^2)}
+      {\sqrt{\beta_r\beta_{r+1}}(1-\xi^2/s^2)}
+ \longrightarrow \frac2{1-z}.
+\]
+This proves \eqref{layers:eq:targetlimit}. Every weak limit of bounded
+feasible weighted arrays therefore satisfies $\Theta f=1$ on an
+interval and hence on the disk. We have feasibility, existence
+and uniqueness by closed affine projection, and the lower limit
+inequality for the minima.
+
+For the reverse inequality, finite polynomial vectors in
+$\ker\Theta$ are dense there. Given $u\in\ker\Theta$ and $0<\rho<1$,
+approximate $u/(\Theta_0(0)(1-\rho z)^m)$ in norm by such finite
+polynomial arrays $V$ without imposing the kernel condition.
+Then $\Theta_0 V-\mathbf e_0\Theta V$ are polynomial null vectors
+approximating $((1-z)/(1-\rho z))^m u$. Let $\rho\uparrow1$
+and use dominated convergence on the circle, since the factor
+is bounded by $\rho^{-m/2}$ and tends to one almost everywhere.
+Here $|1-\rho z|^2=(1-\rho)^2+\rho|1-z|^2$ on the circle.
+
+Each fixed polynomial null vector $K$ lifts to exact finite null
+vectors tending to $K$. Expand $P_i Q_{r-i-2l}/P_0$ in the vertical
+basis. The only possible degrees are $r-2l-2j$, $0\le j\le i$,
+for large $N$. The limiting coefficient there is $[z^j]\mathcal H_i(z)$.
+Indeed the vertical links nearby tend to one and replacing the two
+shifts by $s,s^{-1}$ gives the coefficient of $s^{-i+2j}$ in
+$c_i C_i^\lambda((s+s^{-1})/2)$. Sum the expansions with factors
+$K_{i,l}\sqrt{\omega_0/\omega_i}$ as a correction on horizontal
+index zero. This finitely supported correction tends to zero
+because $\sum_i\mathcal H_i K_i/\sqrt{\omega_i}=0$. Subtracting
+it makes the trace identically zero.
+
+Along any subsequence take a further one where the compact
+reference arrays converge in norm to $d$. Approximate the
+difference of the disk minimiser and $d$ by a fixed polynomial
+null vector and add its finite lifts to the reference arrays.
+This gives the upper limit inequality. Every weak cluster point
+of minimisers must now equal the unique disk minimiser, and
+convergence of norms gives strong convergence.
+\end{proof}
+
+\begin{theorem}{The transition}{layers:transition}
+Whenever $N\to\infty$ and $L\to\infty$, at arbitrary relative
+speeds,
+\[
+       \mathcal C_L(r)=\mathcal E_m+\frac{m^2}{2L}\log(1+N)+o_m(1).
+\]
+The error here is absolute, even when the logarithmic term diverges.
+\end{theorem}
+
+\begin{proof}
+Put $a_L=\gamma_m^2\log(1+N)/L$ and use the test vector $v$ in
+\eqref{layers:eq:lower}. Subtract $v$ from any minimising array.
+By \eqref{layers:eq:lower} and the upper estimate of \cref{layers:sec:move},
+the resulting weighted arrays are bounded in norm even if
+$a_L\to\infty$. At each fixed exterior point $0<t\le1$, the
+subtracted trace tends to zero. Indeed
+\[
+ \left|\sum_{i,l} v_{i,l}H_{i,l}\right|
+ \lesssim_{m,t}\frac1L\sum_{i,l\ge0}(i+1)^{-3/2}e^{-2lt}
+ \lesssim_{m,t}1/L
+\]
+by $T_{i,l}\le T_i\lesssim\sqrt{i+1}$ and the comparison in
+\cref{layers:sec:dual}. Therefore every weak limit after subtraction
+still solves the disk equation. By \eqref{layers:eq:lower},
+$\liminf(\mathcal C_L-a_L)\ge\mathcal E_m$.
+
+For the reverse inequality use the compact reference construction
+of \cref{prop:layers:disk}, with the same tail sums $C_h$,
+but take the blended rows for $L$ layers of \cref{layers:sec:move}.
+Separate out the array
+\[
+ U_{h-l,l}=b_h/L\qquad
+       (3L+1<h\le\lfloor r/2\rfloor,\quad 0\le l<L)
+\]
+and zero elsewhere. By \eqref{layers:eq:spread}, the remaining coefficients
+are uniformly $O_m((1+h)^{-5/2})$. Up through $3L+1$ this uses
+the difference estimate for the blended rows, and beyond it the
+two terms involving $\rho$ are exactly $U$. The residual and link
+bounds of \cref{prop:layers:disk} apply in either case. Thus
+the weighted remainders are relatively compact. Every limit $d$
+of them solves the disk equation since the exterior test of $U$
+is $O_{m,t}(1/L)$ by the same summation as above.
+
+The charge of $U$ is $a_L+o_m(1)$. In fact replacing $\omega_{h-l}$
+by $\omega_h$ costs at most $O_m(\sum_{h>3L}h^{-2})$ since the
+difference is $O_m(hL)$, and \eqref{layers:eq:one} divided by $L$ loses
+at most $O_m((1+\log(1+L))/L)$ by omitting the first $3L+1$
+indices and the exponentially decaying tail past $r/2$. Its
+weighted inner product with the remainder is
+$O_m(\sum_{h>3L}h^{-2})$ as well. On any subsequence where the
+remainders converge, approximate the difference of the disk
+minimiser and $d$ by a polynomial null vector as before. Its finite
+lifts have fixed bounded support, so for large $L$ they respect
+the cutoff and have zero inner product with $U$. Taking this
+approximation arbitrarily close gives
+$\limsup(\mathcal C_L-a_L)\le\mathcal E_m$ by subsequence extraction.
+\end{proof}
+
+\section{The two finite endpoint measures}\label{layers:sec:finite}\label{layers:S6}
+
+We verify \eqref{layers:eq:scale}--\eqref{layers:eq:far} for $\zeta=z_-,z_+$.
+The complication is that the vertical chain can now come close
+to its largest link very near one end. There are two useful
+descriptions. When $D-A$ is bounded we can compare norms of
+polynomial evaluation with an explicit chain. For large $D-A$
+we use a weighted inverse estimate preserved by the changes of
+measure. The division between them depends only on $m$.
+
+\subsection{Scales and local ratios}
+
+Write $n=D-A\ge m+1$, $d=D+1/2$, $T=d+a$, and take
+$\kappa_j=n+j$ from the bottom ($-$) or $T-j$ from the top ($+$)
+for $0\le j\le2A+1$. Put
+\[
+ \varphi(K)=\frac{K^2-nT}{2K},\qquad
+ \theta_j^2=1-a^2/R^2+\varphi(\kappa_j)^2/R^2,\qquad N_r=1/\theta_r .
+\]
+The monic recurrence coefficient for $y$ in the original measure,
+equal to the squared orthonormal link, is
+\begin{equation}\label{layers:eq:finiteLink}
+ u_j=\frac{(T^2-\kappa_j^2)(\kappa_j^2-n^2)}{4(4\kappa_j^2-1)}
+   =\frac{a^2-\varphi(\kappa_j)^2}{4(1-1/(4\kappa_j^2))}
+\end{equation}
+by \cite[Lemma 3.1]{Uniform}. This includes endpoint zeros.
+We have $\theta_0=\theta_{2A+1}=1$, $c_m/\sqrt B\le\theta_j\le1$
+and, in the continuous variable $K\in[n,T]$,
+\begin{equation}\label{layers:eq:slow}
+       |\theta'|\lesssim B^{-1}+\theta^2/n .
+\end{equation}
+Indeed if $K^2\ge nT/2$ then $\varphi'\le3/2$. Otherwise
+$|\varphi|\ge nT/(4K)$ and $\varphi'\lesssim nT/K^2$ with
+$T\ge B$. Thus $1/\theta$ is uniformly Lipschitz. This proves
+\eqref{layers:eq:scale}, adjacent comparability and comparability of
+$\theta_j$ on windows of radius $c/\theta_j$. Those windows fit
+inside the chain for small $\theta_j$, by the endpoint values.
+
+Here and below $s=B+k$ with $1\le k\le m$. The original links satisfy
+\begin{equation}\label{layers:eq:gaplink}
+                 1-4u_j/s^2\asymp_m \theta_j^2 .
+\end{equation}
+To check the positive lower bound, after multiplication by
+$s^2(1-1/(4K^2))$ the left side is
+$s^2-a^2+\varphi(K)^2-s^2/(4K^2)$. For $K^2\ge nT/2$
+the subtraction is at most $s^2/(2nT)\le s/4$, since $T\ge s$
+and $n\ge2$, whereas $s-a\ge3/2$. Otherwise it is at most
+$4s^2/(nT)^2$ times $\varphi^2$. We have
+$nT=(D-A)(D+A+1)\ge s(s+1)-(s-2)(s-1)=4s-2$
+since $D\ge s$ and $A\le s-2$. Thus this fraction is bounded
+away from one. Also $s^2-a^2\asymp_m R^2-a^2$.
+In particular $\mathsf q_j=2\sqrt{u_j}/R$ satisfies \eqref{layers:eq:local}.
+Replacing $s$ by $R$ in the scaled link costs $O_m(1/B)$, which
+is $O_m(\theta_j^2)$.
+
+For each intermediate measure $\zeta_s$ use $u_j$ locally for its
+own squared links. Its $\beta_j$ satisfy
+\begin{equation}\label{layers:eq:ric}
+ \beta_0=1,\qquad \beta_j=1-u_j/(s^2\beta_{j-1}),\qquad
+             0<\beta_j\le1 .
+\end{equation}
+Suppose $|1-4u_j/s^2|\lesssim\theta_j^2$. Then
+\begin{equation}\label{layers:eq:beta}
+ |2\beta_j-1|\lesssim\theta_j,\qquad
+ |\beta_j-\beta_{j-1}|\lesssim\theta_j^2 .
+\end{equation}
+In fact with $v_j=2\beta_j-1$ and $\delta_j=1-4u_j/s^2$,
+\[
+ v_j=\frac{v_{j-1}+\delta_j}{1+v_{j-1}},\qquad
+ -v_{j-1}=\frac{-v_j+\delta_j}{1-v_j}.
+\]
+Use the second recursion only on internal links. At small
+$\theta_j$ iterate in each direction towards $j$ for
+$p=\lfloor c/\theta_j\rfloor$ steps. The maps are dominated by
+$f(x)=(x+b^2)/(1+x)$ with $b=C_m\theta_j<1$. Iteration from one
+gives $f^p(1)\le b+1/(p+1)$ since $f(b+y)-b\le y/(1+y)$ for $y\ge0$.
+This proves the first bound. Subtraction now gives the second.
+For larger $\theta_j$ both are immediate.
+
+Multiplication by $\sigma_s=1-y^2/s^2$ multiplies monic squared
+norms at degree $j$ by $\beta_j\beta_{j+1}$ and hence internal
+links $u_j$ by $\beta_{j+1}/\beta_{j-1}$, by
+\eqref{slope:eq:pair} and the norm formula after it. Thus once we have
+\begin{equation}\label{layers:eq:floor}
+                            \beta_j\gtrsim1
+\end{equation}
+at each step, descending from $s=C$ proves \eqref{layers:eq:beta} at
+every step. The link defect changes by $O_m(\theta_j^2)$ by
+\eqref{layers:eq:beta}, and changing $s$ by one costs $O_m(1/B)$.
+In particular \cref{layers:lem:freeze} gives \eqref{layers:eq:near}.
+For bounded $N$ its range can be taken empty.
+
+For the tail we need products. For $0\le l\le j\le 2A$ write
+\begin{equation}\label{layers:eq:prod}
+ \mathcal P(l,j)=\prod_{v=l+1}^j\sqrt{(1-\beta_v)/\beta_v}
+  =\sqrt{\frac{\beta_l}{\beta_j}}\,\frac{\pi_l(s)}{\pi_j(s)},
+\end{equation}
+where $\pi_i$ are orthonormal for $\zeta_s$. This follows from
+\eqref{layers:eq:ric} and $\pi_v(s)/\pi_{v-1}(s)=s\beta_{v-1}/\sqrt{u_v}$.
+For $0\le l<i\le r+1$, the product in \eqref{layers:eq:transfer} satisfies
+\begin{equation}\label{layers:eq:pairProd}
+ \prod_{j=l+1}^{i-1}t_j
+ \lesssim \left(\frac{l+1}{i}\right)^{k-1/2}
+ e^{-c\sum_{j=l+1}^{i-1}j/B}\mathcal P(r+1-i,r-l).
+\end{equation}
+The first two horizontal factors in $t_j^2$ telescope by factorials
+or give the indicated exponential, respectively.
+
+\subsection{Bounded outer spread}\label{layers:sec:small}
+
+Fix a threshold $n_0(m)$ and take $n\le n_0$. We may take $B$
+large in terms of it, as only finitely many cases are excluded.
+In the bottom case set $t=D+C-s$, in the top case $t=D-C+s$,
+and write $\mu$ for the law obtained from $\zeta$ by replacing $D$
+by $t$. Then, up to a scalar,
+\begin{equation}\label{layers:eq:model}
+                  \zeta_s\asymp_m\mu .
+\end{equation}
+Indeed the bottom law replaces the added factors
+$(s+i)^2-y^2$ by $(D+i)^2-y^2$, $1\le i\le C-s$.
+At the top the ratio to the model is up to a scalar the product
+of $((s+i)^2-y^2)/((t+i)^2-y^2)$. The corresponding linear factors
+are comparable since all shifts from $A$ are bounded and at least
+two. We can normalise the scalar once for each $s$.
+
+For this model put $b=t-A$. At the bottom $K_j=b+j$ and
+$b\ge m+1$. At the top $K_j=A+t+1-j$ and $b\ge2$. Formula \eqref{layers:eq:gaplink} applies with $D=t\ge s$,
+and the model scale as well as the original $\theta_j$ is comparable to
+\[
+                         K_j^{-1}+K_j/B .
+\]
+Indeed $nT\asymp B$ here. Away from $K^2\asymp B$ one term in
+$\varphi$ dominates, and on this range the baseline
+$1-a^2/R^2\asymp B^{-1}$ suffices. The model $\beta_j$ are at
+least $1/2$ by \eqref{layers:eq:ric} and the positive link deficit.
+Comparing the extremal monic norms for $\zeta_s,\mu$ and also for
+$\sigma_s\zeta_s,\sigma_s\mu$ gives $\beta_j\beta_{j+1}\gtrsim1$
+for the actual law. This proves \eqref{layers:eq:floor} and thus
+\eqref{layers:eq:beta}.
+
+We claim for $l\le j$ that for \emph{both} laws
+\begin{equation}\label{layers:eq:power}
+ \frac{\pi_l(s)}{\pi_j(s)}\lesssim
+ \left(\frac{\min(K_j,K_l)}{\max(K_j,K_l)}\right)^\alpha
+                    e^{-c|K_j^2-K_l^2|/B},\qquad
+ \alpha=\begin{cases}m+1/4&\text{bottom},\\1&\text{top}.\end{cases}
+\end{equation}
+First use the model. When $K_j\le H=\varepsilon\sqrt B$ with
+$\varepsilon>0$ small enough,
+\[
+                \delta_j\ge (b^2-1/2)/K_j^2 .
+\]
+Indeed in \eqref{layers:eq:finiteLink} with $D=t$,
+$(A+t+1)^2/(4s^2)=1+O_m(1/B)$, so
+$4u_j/s^2\le(1+O_m(1/B))(1-b^2/K_j^2)/(1-1/(4K_j^2))$.
+In this range we claim
+\[
+  v_j\ge\alpha/K_j\quad\text{at the bottom},\qquad
+  v_j\ge 1/K_j-1/H\quad\text{at the top}.
+\]
+For a proposed barrier $w_j$ it suffices to check
+$\delta_j\ge w_j-w_{j-1}+w_jw_{j-1}$.
+At the bottom the start $v_0=1$ suffices and the required amount
+for $j\ge1$ is $\alpha(\alpha-1)/(K_j(K_j-1))$, enough since
+$K_j\ge b+1$ and $\alpha(\alpha-1)(1+1/b)\le b^2-1/2$.
+At the top start from $v_j\ge0$ before entry, using the negative
+barrier at the preceding index. The required amount is at most
+$2/(K_j(K_j+1))$. These barriers give the power in
+\eqref{layers:eq:power} within this range by \eqref{layers:eq:prod} and
+$\sqrt{(1-v)/(1+v)}\le e^{-v}$ for $0\le v\le1$.
+The subtraction $1/H$ costs a bounded factor over at most $H+1$
+indices.
+
+There is also a lower bound $v_j\gtrsim\theta_j$ throughout the
+model. For small $\theta_j$ iterate the forward map from zero on
+the preceding window of length $\lfloor c/\theta_j\rfloor$ using
+$\delta\ge u^2$ with $u=c'\theta_j$. The constant update from
+zero after $p$ steps is $\tanh(p\operatorname{arctanh}u)$
+times $u$. For larger $\theta_j$ use $v_j\ge\delta_j$ or the
+initial value. Summing gives exponential decay in $|K_j^2-K_l^2|/B$.
+On $K\ge H$ half this exponential pays for the required power
+since $\log(K_{\max}/K_{\min})$ grows more slowly than
+$(K_{\max}/K_{\min})^2$ and $H^2/B=\varepsilon^2$. On $K\le H$
+the exponential costs a bounded factor. Splitting at the crossing
+(with a bounded factor for the single crossing step) proves
+\eqref{layers:eq:power} for $\mu$.
+
+To pass to $\zeta_s$ put $S_j=\sum_{l\le j}\pi_l(s)^2$ with lower
+index zero, taking $S_j=0$ for $j<0$. This is the maximum of
+$|f(s)|^2/\norm{f}^2$ through degree $j$, so \eqref{layers:eq:model}
+compares the two $S_j$. For either law
+\[
+ S_j\gtrsim\pi_j(s)^2/\theta_j .
+\]
+Indeed for small $\theta_j$ the preceding $c/\theta_j$ ratios
+of consecutive polynomial values are $1+O_m(\theta_j)$ by
+\eqref{layers:eq:beta} and the link estimate, and otherwise the final
+term suffices. In the model, \eqref{layers:eq:power} gives
+\[
+          \pi_{j-p}(s)^2\lesssim(1+p\theta_j)^{-2}\pi_j(s)^2
+                \quad(0\le p\le j).
+\]
+Use $|K_{j-p}^2-K_j^2|\ge pK_j$ and at either end the power
+factor is at most $(1+p/K_j)^{-1}$ before squaring.
+Thus $S_{j-p}\lesssim(1+p\theta_j)^{-1}S_j$ by summation, also
+for the actual law by comparison.
+
+Take $p=\lceil c_*/\theta_j\rceil$ for a sufficiently large fixed
+number $c_*$ to obtain $S_{j-p}\le S_j/2$. At the bottom reduce $p$ if
+necessary to $\lceil(1-\eta)K_j\rceil$ with a small fixed
+$\eta>0$. This still gives $S_{j-p}\le S_j/2$. Indeed if the
+index exists when this reduction is needed then $K_j\theta_j$
+is bounded in terms of $c_*$ and $K_{j-p}\le\eta K_j$. By the model
+power bound $S_{j-p}\lesssim K_j\eta^{2\alpha+1}\pi_j(s)^2$
+in that model. Use comparison of the $S$'s and the lower estimate
+above and then choose $\eta$. Now all of the last $p$ terms
+that exist have $\theta_{j-i}\lesssim_{m,c_*,\eta}\theta_j$ for
+$0\le i<p$. At the top use $K_{j-i}=K_j+i$ and
+$i/B\lesssim c_*\theta_j$, and at the bottom $K_{j-i}\ge\eta K_j$.
+Their polynomial values are $O_m(\pi_j(s))$ for either law by
+the same consecutive ratio estimate for small $\theta_j$. Otherwise
+there are boundedly many and $\pi_{v-1}(s)/\pi_v(s)\lesssim1$
+by \eqref{layers:eq:floor} and grid support. Thus
+$\pi_j(s)^2\asymp\theta_j S_j$ for both laws, proving
+\eqref{layers:eq:power} for $\zeta_s$.
+
+\paragraph{Summing the transfer.}
+Write $K=\kappa_r$ using the original labels. In the top case set
+$F(x)=x(K+x)/B$, $U(x)=K/(K+x)$, and in the bottom case
+$F(x)=xK/B$, $U(x)=(K-x)/K$, for $0\le x\le r$.
+Equations \eqref{layers:eq:prod}--\eqref{layers:eq:power} give
+\begin{equation}\label{layers:eq:ind}
+ \prod_{j=l+1}^{i-1}t_j\lesssim
+ \left(\frac{l+1}{i}\right)^{k-1/2}
+ \left(\frac{U(i-1)}{U(l)}\right)^\alpha
+                e^{-c(F(i-1)-F(l))}.
+\end{equation}
+At the top the squared difference uses $K+i-1,K+l$, up to a
+bounded shift. At the bottom use $K-i+1,K-l$ and include the
+horizontal sum in \eqref{layers:eq:pairProd}, since
+$(K-l)^2-(K-i+1)^2+2\sum_{j=l+1}^{i-1}j\ge K(i-1-l)$.
+Bounded shifts change the exponential by a bounded factor and all
+positive labels remain comparable.
+
+By \eqref{layers:eq:beta} and the formula for $A_i$,
+$i|V_i|\lesssim1+F(i-1)$ at the top and
+$i|V_i|\lesssim(1+F(i-1))/U(i-1)$ at the bottom.
+At step $k$ we get
+\[
+ |b_{i-1}^{(k)}|\lesssim i^{-3/2}
+                   U(i-1)^{\alpha_k} e^{-c_k F(i-1)}
+\]
+with $\alpha_k=\alpha$ at the top and $\alpha_k=\alpha-k$ at
+the bottom. Indeed \eqref{layers:eq:ind} propagates the previous power
+of $U$ (use $\alpha$ initially) and the smaller exponential rate
+to $z_{i-1}$ with factor $O_m(i^{-1/2})$. Only $l=0$ occurs at
+$k=1$, and thereafter the sum is bounded by
+$i^{1/2-k}\sum_{l<i}(l+1)^{k-2}\lesssim i^{-1/2}$.
+Apply the bounds on $V_i$ and halve the exponential rate.
+The term $t_i o_i$ satisfies the same estimate since $t_i\lesssim1$
+and $U$ decreases. This proves \eqref{layers:eq:far} since
+$1/N\asymp1/K+K/B$, and $i\le K$ at the bottom.
+
+\subsection{Large outer spread}\label{layers:sec:large}
+
+We now choose $n_0(m)$ sufficiently large for a different argument
+when $n>n_0$. All constants in this subsection are independent of
+$n_0$ unless a choice has explicitly been made.
+Let $Y$ denote multiplication by $y$ in the current orthonormal
+basis, and put $\Theta=\operatorname{diag}(\theta_j)_{j=0}^{2A}$.
+Our estimate at each stage is
+\begin{equation}\label{layers:eq:coercive}
+          G=I-Y/s\ \gtrsim\ \Theta^2 .
+\end{equation}
+Initially this follows by bounding each off-diagonal contribution
+by the corresponding two squares, using
+$1-2\sqrt{u_j}/s\gtrsim\theta_j^2$ from \eqref{layers:eq:gaplink}.
+The endpoints have a missing link. By alternating signs the
+estimate holds also for $I+Y/s$, and hence for $H=I-Y^2/s^2$
+by averaging the two inverses. Conversely $G\ge H/2$.
+
+Let $\mathsf L\mathsf L^*$ be the Cholesky factorisation of $H$ or $G$ at a stage
+satisfying \eqref{layers:eq:coercive}. The lower triangular $\mathsf L$ has
+bandwidth at most two and bounded entries. We claim
+\begin{equation}\label{layers:eq:weighted}
+ \norm{\mathsf L^{-1}\Theta}\lesssim1,\qquad
+ \norm{\Theta \mathsf L^{-1}}\lesssim1 .
+\end{equation}
+The first follows by inversion and implies
+$\norm{\mathsf L^{-1}}\lesssim\sqrt B$. By \eqref{layers:eq:slow} the commutator
+$[\Theta,\mathsf L]$ can be written as $E+\Theta F\Theta$ with
+$\norm E\lesssim1/B$ and $\norm F\lesssim1/n$. In fact split
+each entry according to the two bounds on adjacent differences,
+using adjacent comparability and the fixed bandwidth. The identity
+$[\Theta,\mathsf L^{-1}]=-\mathsf L^{-1}[\Theta,\mathsf L]\mathsf L^{-1}$ now gives
+\[
+ \norm{\Theta \mathsf L^{-1}}\le C+C n^{-1}\norm{\Theta \mathsf L^{-1}} .
+\]
+Choose $n_0$ large enough to absorb the last term.
+
+For $H=\mathsf L\mathsf L^*$ the old column of basis polynomials is $\mathsf L$ times
+the new column for $\sigma_s\zeta_s$, by orthonormality under the
+new weight and positive leading coefficients. Hence
+$Y'=\mathsf L^{-1}Y\mathsf L$ and $I-(Y')^2/s^2=\mathsf L^*\mathsf L$. The second bound in
+\eqref{layers:eq:weighted} gives $\mathsf L^*\mathsf L\gtrsim\Theta^2$. If another step
+remains, replacing $s$ by $s-1$ in $I-Y'/s$ costs at most a fixed
+factor by $|y|\le A$, $s-A\ge2$. This proves \eqref{layers:eq:coercive}
+throughout. Each absorption uses only the preceding bound and $m$.
+We can take the maximum of the finitely many required thresholds.
+
+For $G=\mathsf L\mathsf L^*$ the diagonal is $\sqrt{\beta_j}$ and the subdiagonal
+is $-\sqrt{1-\beta_j}$ by \eqref{layers:eq:ric}. Thus
+$\sqrt{\beta_j}\gtrsim\theta_j$ by \eqref{layers:eq:weighted}.
+This gives \eqref{layers:eq:floor} when $\theta_j$ is bounded below.
+For small $\theta_j$ apply \eqref{layers:eq:beta}, descending from $C$
+as explained after \eqref{layers:eq:floor}. This argument uses the
+weighted inequalities before estimating any intermediate links.
+
+\paragraph{Decay of the products.}
+For a sufficiently small fixed $\varepsilon>0$ put
+$W_{jj}=\exp(\varepsilon\sum_{v=0}^j\theta_v)$.
+The inverse of $W\mathsf LW^{-1}$ satisfies both bounds in
+\eqref{layers:eq:weighted}. Indeed $W\mathsf LW^{-1}-\mathsf L$ is both $\Theta E_1$
+and $E_2\Theta$ with $\norm{E_i}\lesssim\varepsilon$. Factor
+$\mathsf L$ on the left or right and use the convergent geometric series.
+The inverse entries at $(j,l)$, $l\le j$, are
+\[
+    \exp\Big(\varepsilon\sum_{v=l+1}^j\theta_v\Big)
+                         \mathcal P(l,j)/\sqrt{\beta_l}.
+\]
+Take a block of columns ending at $l$ of length $\asymp1/\theta_l$
+and rows starting at $j$ of length $\asymp1/\theta_j$.
+Use a sufficiently small multiple of the window length, or just
+one site when the corresponding $\theta$ is bounded below.
+Every entry is positive and at least a constant times the displayed
+quantity. Indeed the extra factors in $\mathcal P$ have logarithms
+$O_m(\theta_l)$ or $O_m(\theta_j)$ by \eqref{layers:eq:beta} on a small
+window, and \eqref{layers:eq:floor} controls the diagonal factors.
+Testing on constant unit vectors on this rectangle gives, with
+the two placements of $\Theta$, the displayed quantity times
+$\sqrt{\theta_j/\theta_l}$ and times $\sqrt{\theta_l/\theta_j}$
+bounded above by constants. In particular
+\begin{equation}\label{layers:eq:exp}
+               \mathcal P(l,j)\lesssim
+                     e^{-\varepsilon\sum_{v=l+1}^j\theta_v}.
+\end{equation}
+
+\paragraph{Using a varying rate.}
+Put $w_j=\theta_{r+1-j}+j/B$ for $1\le j\le r+1$. Combining
+\eqref{layers:eq:pairProd} and \eqref{layers:eq:exp} yields the first factor
+in \eqref{layers:eq:pairProd} times $\exp(-c\sum_{j=l+1}^{i-1}w_j)$.
+Replace $w_j$ by $W_j=w_j+K_0/\sqrt B$ for a large fixed $K_0$
+and halve $c$, paying only a bounded factor depending on $K_0$.
+Indeed over an interval of length $p$, $\sum j/B\ge p^2/(2B)$.
+Denote the reduced rate by $c_0>0$, independent of $K_0$.
+For any fixed small $\delta>0$ we can choose $K_0$ and then
+increase $n_0$ so that
+\[
+               |W_{j+1}-W_j|\le\delta W_j W_{j+1}
+\]
+by \eqref{layers:eq:slow}. In particular $W_1\asymp_m1/N$.
+For $S_i=\sum_{j=1}^i W_j$, $S_0=0$, we have
+\[
+ W_i\le W_1e^{\delta S_i},\qquad
+ S_i\ge\delta^{-1}\log(1+\delta iW_1),\qquad
+ 1+iW_i\lesssim_\delta e^{2\delta S_i}.
+\]
+For the first bound sum the log increments, bounded above by
+$\delta W_{j+1}$, and for the second sum
+$W_j\ge1/(W_1^{-1}+\delta(j-1))$.
+
+As in the proof following \eqref{layers:eq:ind}, the transfer gives
+\[
+ |b_{i-1}^{(k)}|\lesssim i^{-3/2}
+                      e^{-(c_0-2k\delta)S_{i-1}} .
+\]
+Indeed the product in the sum supplies
+$e^{-c_0(S_{i-1}-S_l)}$, so the preceding rate propagates to
+$z_{i-1}$ with the same $i^{-1/2}$ bound. The loss of $2\delta$
+absorbs $i|V_i|\lesssim1+iW_i$ since $W_i$ is bounded.
+Take $\delta<c_0/(4m)$ before choosing $K_0,n_0$. The logarithmic
+lower bound for $S_i$ proves \eqref{layers:eq:far}. This finishes the
+proof of \cref{thm:layers:sim}.
+
+\section{Back to five spins}\label{layers:sec:spin}\label{layers:S7}
+
+We prove \cref{thm:layers:spin}. We use the rectangular grid of
+\cite[Sections 2--3]{Uniform}, with pairs $(B,C)$ and $(A,D)$.
+Write
+\[
+ \ell=m,\ldots,B+C,\quad k=n,\ldots,A+D,\quad
+ Q=\ell(\ell+1),\quad \Lambda=k(k+1),\quad W=\min(Q,\Lambda)
+\]
+for the coordinates and three diagonal operators. Assume the
+invariant space is nonempty. Let $Z=X+Y$ be the sum of the two
+pair chains with respective eigenvalues $2u,-2v$, where
+$u=-B,\ldots,B$ and $v=-A,\ldots,A$. These are the full chains
+before the triangle restriction $|\ell-k|\le J\le\ell+k$.
+Inside the triangle let $S$ have $\ell+k-J$ odd and $P$ even.
+Then $q$ is twice a positive singular value of
+$\mathcal D_{J,P} Z_{PS}\mathcal D_{J,S}$ for the diagonal in
+\cite[Lemma 2.1]{Uniform}. We have
+\begin{equation}\label{layers:eq:diag}
+                  \mathcal D_J^2\gtrsim J W^{1/4} .
+\end{equation}
+Indeed the size estimate in that paper gives a lower bound
+$c(\ell+J)\sqrt{\min(\ell,k,J)}$. If $J$ is smallest use
+$\ell\sqrt J\ge J\sqrt\ell$. The other cases follow directly.
+
+\subsection{Two estimates with weights on both sides}
+
+The pseudoinverse $Z^\dagger$ acts by $1/(2(u-v))$ off the diagonal
+and zero on it. Write $I_0$ for isometric insertion on that diagonal.
+Set $\Delta_x=m(B+C+1)$ and $\Delta_y=n(A+D+1)$, both $\gtrsim B$.
+In the node bases
+\[
+       (Q^{-1})_{uu}=1/\Delta_x,\qquad
+       (\Lambda^{-1})_{vv}=1/\Delta_y .
+\]
+This is the elimination in the proof of \cref{chirality:lem:interp}. It applies
+also to the vertical chain with $n$ half-integral. Indeed the
+bottom law is $\Pi_D/\Pi_A$ and its consecutive ratios give the
+same tridiagonal matrix in that proof for arbitrary $D>A$.
+Choose node phases positive at the bottom.
+For $U=Q,\Lambda$ with corresponding $\Delta=\Delta_x,\Delta_y$,
+\begin{equation}\label{layers:eq:single}
+ \norm{U^{-1/2}I_0 h}=\Delta^{-1/2}\norm h,\qquad
+ \norm{U^{-1/2} Z^\dagger }=\norm{Z^\dagger  U^{-1/2}}\lesssim\Delta^{-1/2}.
+\end{equation}
+For the first identity use orthogonality on the other axis.
+For the second fix that axis and sum the squared column norms,
+using $\sum_{j\ne0} j^{-2}<\infty$ over integers.
+
+We need an additional factor of $B^{-1/2}$ for the correction
+to this inverse. Specifically,
+\begin{equation}\label{layers:eq:double}
+ \norm{Q^{-1/2}Z^\dagger \Lambda^{-1/2}}+
+ \norm{Q^{-1/2}Z^\dagger  Q^{-1/2}}\lesssim B^{-1}.
+\end{equation}
+Let $p_u=\sqrt{\Delta_x}Q^{-1/2}e_u$,
+$t_v=\sqrt{\Delta_y}\Lambda^{-1/2}e_v$, unit vectors.
+For the first term regard the input as vectors $x_u$ on the
+vertical space. Send them isometrically to $p_u\otimes x_u$.
+Apply the discrete Hilbert transform in $u$ with kernel $1/(u-v)$
+off the diagonal, extending by zero to the common unit lattice.
+At $v$ contract the second tensor factor against $t_v$.
+This is the claimed operator times $2\sqrt{\Delta_x\Delta_y}$.
+The transform has norm at most $\pi$ by the Fourier coefficients
+of $\ii(\pi-\xi)$ on $0<\xi<2\pi$, up to sign.
+
+For the second term fix $v$. We must bound uniformly
+\[
+                     \sum_{u\ne v}\frac{p_u p_u^*}{u-v}.
+\]
+For $u<u'$ the same elimination gives
+\begin{equation}\label{layers:eq:corr}
+ \langle p_u,p_{u'}\rangle
+  =\prod_{s=u}^{u'-1}\sqrt{\frac{a_s}{a_s+\Delta_x}},\qquad
+                 a_s=(B-s)(B+s+1).
+\end{equation}
+Indeed the link is $-\sqrt{a_s(a_s+\Delta_x)}$ and the left
+pivot $a_s+\Delta_x$ gives this step in a column of the inverse
+to the left of its diagonal. Set $d_u=B+1-|u|$.
+The factors in \eqref{layers:eq:corr} are at most
+$\sqrt{d/(d+1)}$ with $d=\min(d_s,d_{s+1})$, since
+$a_s\le(2B+1)d$ and $\Delta_x\ge2B+1$.
+Thus the correlation is at most
+$\sqrt{\min(d_u,d_{u'})/\max(d_u,d_{u'})}$ by telescoping
+along the part of the path between these depths.
+For $0<|u-v|\le d_v/2$, $a_s\gtrsim B d_v$ on the intervening
+links, so $\norm{p_u-p_v}\lesssim\sqrt{|u-v|/d_v}$
+by \eqref{layers:eq:corr}. Both signs occur at those distances.
+Subtract $p_vp_v^*$ there and sum the resulting norm bounds
+$\lesssim1/\sqrt{d_v|u-v|}$.
+
+Elsewhere $1/|u-v|\le3/d_u$. The positive operator
+$\sum_u p_u p_u^*/d_u$ has bounded norm. Apply the Schur test to
+the Gram matrix of $p_u/\sqrt{d_u}$ with weights $1/\sqrt{d_u}$.
+The required sums are
+$\sum_{u'}|\langle p_u,p_{u'}\rangle|/d_{u'}$, bounded by
+grouping depths dyadically relative to $d_u$. There are at most
+two nodes at each depth and the correlation contributes geometric
+decay in either direction. This proves \eqref{layers:eq:double}.
+
+\subsection{An inverse respecting the triangle}
+
+No output of a source is lost. At $\ell+k=J$ or $k-\ell=J$
+the parity is even since $\ell$ is integral. At $\ell-k=J$
+it is even for integral $J$, when $k$ is integral too. In the
+other allowed case $\ell-k\le B+C-n\le J$ on the entire rectangle.
+Also a full kernel vector of source parity supported inside on
+row $\ell=m$ stays inside everywhere. For integral $J$ this is
+the free first row proof of \cite[Section 3]{Uniform}, including
+$D=C$. Indeed the vertical nodes still lie among the horizontal
+ones. The ratio of bottom laws extended by zero is proportional to
+$\prod_{s=A+1}^B(s^2-v^2)\prod_{s=C+1}^D(s^2-v^2)$, with the
+last product empty in the equality case. Thus starting from
+$(m,k_0)$ the degree count for a nonzero entry remains
+$\ell-m\le k+k_0-2m$, giving $\ell-k\le k_0-m\le J-1$.
+For the other case the row recurrence moves $k$ by at most one when $\ell$
+increases by one, preserving the first two inequalities, and the
+last is automatic. Each starting row determines at most one full
+kernel vector by the positive internal links.
+
+Let $\mathcal V$ be the span of $I_0^*e$ for exterior sites $e$
+of source parity in row $m$. We claim there is a linear lift
+$E$ of this space supported on exterior source sites such that
+\begin{equation}\label{layers:eq:lift}
+              I_0^* E h=h,\qquad
+              \norm{Q^{1/2}E h}\lesssim\sqrt B\,\norm h .
+\end{equation}
+Here is the application of \cref{thm:layers:sim}.
+Normalise $w,z_\pm$ to probabilities. From the bottom horizontally
+and from either end vertically, the image of a site at distances
+$i,j$ is, up to a constant sign,
+\[
+  \sqrt{w(v)z_\pm(v)}P_i(v) Q_j(v)
+       \ \times\
+       \begin{cases}1&\text{bottom},\\(-1)^{A+v}&\text{top}.\end{cases}
+\]
+This follows from \cite[Lemma 3.1]{Uniform}. The sign at the top
+is the alternating derivative sign of the node polynomial, and
+replacing $v$ by $-v$ in a polynomial contributes only its parity.
+On row $m$ the two exterior regions are $k<J-m$ and $k>J+m$,
+as $k\ge n>m$. The degrees $j$ from the two ends have the parity
+of their respective cutoffs
+\[
+       r_-=A+J-D-m-1,\qquad r_+=A+D-J-m-1 ,
+\]
+and do not exceed them or $2A$. A negative cutoff gives no terms.
+Thus the two spans consist of the displayed weight and sign
+times polynomials of the indicated parity and degree. They are
+orthogonal since $\sqrt{z_+z_-}$ is proportional to the binomial
+law and $2m+r_-+r_+=2A-2$. The alternating sum is a finite
+difference annihilating all polynomials of degree below $2A$.
+
+Lift each polynomial simultaneously through \cref{thm:layers:sim}
+and expand its $g_i$ in the corresponding $Q_j$. The sites with
+$i+j\le r_\pm$ remain exterior in their respective regions
+and have the required parity. The regions are disjoint.
+The weighted squared coefficient sum is exactly the left side
+of \eqref{layers:eq:sim}, and the input norm there is the norm of the
+diagonal data. This proves \eqref{layers:eq:lift}.
+
+Define on the full rectangle
+\[
+                      H=Z^\dagger -I_0E^* Z^\dagger  ,
+\]
+where the adjoint takes values in $\mathcal V$. For $f$ in the
+range of $Z_{PS}$ extended by zero, write a supported reference
+solution as $Z^\dagger f+I_0 h_0$, possible since no output is lost.
+The colouring sign anticommutes with $Z$, hence also with $Z^\dagger $
+by odd functional calculus. Thus $Z^\dagger f$ and $I_0h_0$ have source
+parity. Orthogonality of the reference solution to the image of $E$ gives
+$-E^*Z^\dagger f=\operatorname{proj}_{\mathcal V}h_0$ by \eqref{layers:eq:lift}.
+The projection preserves source parity since $I_0 I_0^*$ commutes
+with the colouring and the spanning sites have that parity.
+The difference between $Hf$ and the reference solution is
+therefore a kernel vector of source parity vanishing on the
+exterior of row $m$. It stays inside by the free row property.
+Consequently $Hf$ is a supported solution.
+
+By \eqref{layers:eq:lift}, $\norm{E^*x}\lesssim\sqrt B\,\norm{Q^{-1/2}x}$.
+Combining \eqref{layers:eq:single} and \eqref{layers:eq:double} gives
+\[
+ \norm H\lesssim1,\qquad
+ \norm{W^{-1/2}H}+\norm{H W^{-1/2}}\lesssim B^{-1/2}.
+\]
+Indeed split $W^{-1/2}$ by which coordinate realises the minimum.
+On the left use \eqref{layers:eq:single} on $I_0$, and on the right
+use \eqref{layers:eq:double} inside $E^*Z^\dagger $.
+The three-lines inequality first between the two weighted bounds
+and then with the unweighted one gives
+\[
+ \norm{W^{-1/4}H W^{-1/4}}\lesssim B^{-1/2},\qquad
+ \norm{W^{-1/8}H W^{-1/8}}\lesssim B^{-1/4}.
+\]
+Here imaginary diagonal powers are unitary. Restrict to the
+triangle and multiply by $\mathcal D_J^{-1}$ on both sides.
+By \eqref{layers:eq:diag} the resulting inverse on the range has norm
+$O_m(J^{-1}B^{-1/4})$. This proves \cref{thm:layers:spin}.
+
+\section{Enclosing the constant at gap one}\label{layers:sec:number}\label{layers:S8}
+
+We give a separate certificate for the limit in
+\cref{prop:layers:disk}. It uses rational input and interval
+arithmetic. None of the preceding results depends on this section.
+
+\begin{proposition}{The constant at gap one}{layers:value}
+                  $2.471<\mathcal E_1<2.485$.
+\end{proposition}
+
+\begin{proof}
+Put $m=1$. Write the coefficient of $z^l$ in $f_i$ as
+$x_{i,l}/\sqrt{2i+3}$. This is precisely the horizontal scaling
+from the frozen transfer of \cref{layers:lem:freeze} after including
+$\sqrt{\omega_i}$. Since $\bar w=2/3$, the disk problem is
+\begin{equation}\label{layers:eq:rational}
+ \min\sum_{i,l\ge0}\frac{|x_{i,l}|^2}{2i+3},\qquad
+ \sum_{i,l\ge0} x_{i,l}z^l B_i(z)=\frac1{1-z},
+ \quad B_i(z)=\frac{\sum_{j=0}^i d_jd_{i-j}z^j}{2(i+1)(i+2)}
+\end{equation}
+where $d_j=(3/2)_j/j!$. Denote coefficients of $B_i$ by $B_{ij}$,
+zero past the degree. In particular $B_0=1/4$.
+We will use $d_i^2\le(4i+3)/3$, by induction with
+$d_{i+1}/d_i=(2i+3)/(2i+2)$. This gives
+\begin{equation}\label{layers:eq:dBound}
+        (2i+3)B_{ij}^2\le\frac{2 d_j^2}{3(i+1)(i+2)}
+\end{equation}
+since $d_{i-j}\le d_i$. Thus all coefficient equations are
+bounded functionals in the stated norm.
+
+\paragraph{Lower certificate.}
+Take $b=192$, $I=8192$ and a real vector $y$ indexed by $0,\ldots,b$.
+Pair the first $b+1$ equations with $y$ and complete the square.
+A lower bound for the minimum is
+\begin{align*}
+ 2\sum_{j=0}^b y_j
+ &-\sum_{i=0}^I (2i+3)\sum_{l=0}^b
+                   \left(\sum_{j=0}^{b-l} B_{ij}y_{j+l}\right)^2\\
+ &-\frac{2}{3(I+2)}\sum_{l=0}^b
+                   \left(\sum_{j=0}^{b-l} d_j|y_{j+l}|\right)^2 .
+\end{align*}
+The last line bounds the omitted part of the squared dual norm
+by \eqref{layers:eq:dBound} and telescoping.
+
+\paragraph{An infinite reference solution.}
+The transfer restricted to the first layer gives
+$\sum_i B_i(z)=1/(1-z)$. Indeed the sum equals
+$\tfrac12\int_0^1 (1-t)^{-1/2}(1-zt)^{-3/2}\dd t$
+by the binomial series, and the integral evaluates by
+differentiating $\sqrt{(1-t)/(1-zt)}$.
+Turn this into a finite-energy solution using
+\[
+ (1+z)B_i=\frac{i+3}{i+3/2}B_{i+1}
+                 +\frac{i}{i+3/2}zB_{i-1}
+\]
+from the Gegenbauer recurrence, dropping the last term at $i=0$.
+Let $T_{i,l}=2i^3/(i+l)^2$ for $i\ge1,l\ge0$, zero otherwise.
+Multiply the recurrence by $T_{i,l}z^l$ and add left minus right
+to the first-layer representation. The resulting entries are
+\[
+ X_{i,l}=\one_{l=0}+T_{i,l}+T_{i,l-1}
+       -\frac{i+2}{i+1/2}T_{i-1,l}
+       -\frac{i+1}{i+5/2}T_{i+1,l-1}.
+\]
+These operations are justified coefficientwise. At a fixed order
+only finitely many $l$ occur. Truncating the added recurrences
+at $i=K$ leaves boundary terms of order $O(K^{-1/2})$, since
+$T_{K,l}=O(K)$ and each fixed-order coefficient of $B_K$ is
+$O(K^{-3/2})$ by \eqref{layers:eq:dBound}. The norm bound below gives
+convergence of the regrouped sums.
+
+For $i,l\ge1$, writing $h=i+l$, direct subtraction gives
+\[
+ X_{i,l}=\frac2{h^2}\left(S_i+V_i\frac{2h-1}{(h-1)^2}\right),
+ \quad S_i=-\frac{18(i^2+3i-1)}{(2i+1)(2i+5)},\quad
+ V_i=\frac{3i^3+6i^2-10i+4}{2i+1}.
+\]
+Also $X_{0,0}=1$, $X_{i,0}=9/(2i+1)$ for $i>0$ and
+$X_{0,l}=-4/(5l^2)$ for $l>0$. We claim
+\begin{equation}\label{layers:eq:tailref}
+                 \sum_{i+l>H}\frac{X_{i,l}^2}{2i+3}\le5/H
+                 \qquad (H\in\mathbb Z,\ H\ge 1024).
+\end{equation}
+Indeed $-9/2\le S_i\le0$, $0\le V_i\le3(i+1)^2/2$ for $i\ge1$.
+For $h>H$ and $0\le i<h$ the modulus is therefore bounded by
+$\max(9/h^2,6.06(i+1)^2/h^3)$, using the opposite signs.
+At each such $h$ the whole sum including $i=h$ is bounded by
+\[
+       \frac{81}{3h^3}+\frac{6.06^2}{8h^2}(1+1/h)^2
+                       +\frac{81}{8h^3}<5/h^2 ,
+\]
+using $\sum_{i=0}^{h-1}(i+1)^3=h^2(h+1)^2/4$.
+This proves \eqref{layers:eq:tailref}.
+
+\paragraph{Upper certificate.}
+Set $H=1280$. On $i+l\le H$ use a trial vector from real numbers
+$t_0,\ldots,t_H$,
+\[
+  x_{i,l}=(2i+3)\sum_{j=0}^i B_{ij}t_{j+l},\quad
+  V=\sum_{i+l\le H}\frac{x_{i,l}^2}{2i+3},\quad
+  e(z)=\sum_{i+l\le H}(X_{i,l}-x_{i,l})z^l B_i(z).
+\]
+The residual $e$ has degree at most $H$. Add $4e$ on horizontal
+index zero. This restores the exact trace of the replaced part.
+Keep $X$ above $H$ and use the triangle inequality below it.
+The minimum is at most
+\[
+              \big(\sqrt V+4\norm{e}_{H^2}/\sqrt3\big)^2+5/H .
+\]
+
+\paragraph{Verification.}
+The files \texttt{lower.txt} and \texttt{upper.txt} give $y,t$
+in order as integers divided by $2^{48}$. The program
+\texttt{disk.py} evaluates the displayed bounds in 128-bit Arb
+balls. The lower value exceeds $2.471$, and the upper value
+is below $2.485$. In the convolutions the coefficient at $b-l$
+of $B_i(z)\sum_{j=0}^b y_jz^{b-j}$ is the inner sum for the
+lower bound, and likewise at $H-l$ for the upper one. This
+explains the reversed lists in the verifier. The approximate
+linear solves in \texttt{witnesses.py} only select the vectors.
+A second verifier, \texttt{integer\_disk.py}, uses integer
+polynomial products, outward rounding and a coefficient absolute
+sum to bound the residual. It constructs its upper vector by
+rounding the trial array and uses the original four recurrence
+terms for the reference entries.
+\end{proof}
+
+\section{What the finite operator remembers}\label{chirality:sec:pencil}\label{chirality:S7}
+
+We return to the rays of the introduction.
+
+The leading term describes a weight space of three spins.
+There is a particularly simple next term. Write $\mathbf G$
+for their total spin, $G^2=\mathbf G\cdot\mathbf G$,
+$R_0=A+B+C$ and
+\[
+ H_J=2J+1-M,\qquad
+ K=\mathbf J_B\cdot(\mathbf J_C\times\mathbf J_A).
+\]
+In this section the order of the small spins in $\mathbf U$ is
+$B,C,A$. Use the orthogonal splitting by total spin $g$ on weight
+$M$. Here $g$ labels an irreducible and no longer denotes the
+grid coordinate.
+
+\begin{theorem}{Symmetric form of the pencil}{chirality:symmetric}
+On the blocks $|M|\le g\le 2J-M$ occurring in the triple, $-2T$
+is unitarily equivalent to a Hermitian matrix $\mathcal H$ with
+\begin{align}
+ \mathcal H_{g,g}&=H_J(U_z)_{g,g}+K_{g,g},\notag\\
+ \mathcal H_{g,g-1}&=\sqrt{H_J^2-g^2}\,(U_z)_{g,g-1}.
+ \label{chirality:eq:hermitian}
+\end{align}
+All other blocks except the adjoints vanish. If $H_J>R_0$, the
+whole weight space occurs since $H_J-R_0$ is integral. In this case
+\begin{equation}\label{chirality:eq:error}
+ \|\mathcal H-H_sU_z-K\|\le
+ \big(H_J-\sqrt{H_J^2-R_0^2}\big)\|U_z\|.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The pencil \cite[Section 7]{Fitch} gives similarity on the stated
+range to the compression of $2sU_z+U_+G_-$. Indeed its second
+matrix is positive there, and the first matrix is
+$(sU_z+\tfrac12\mkern2mu U_+G_-)$ times the second. Now
+\[
+ \tfrac12(U_+G_-+G_+U_-)=K+(1-M)U_z,\qquad
+ [G^2,U_z]=G_+U_--U_+G_- .
+\]
+For the first identity commute $G_+$ past $U_-$ using
+$[G_+,U_-]=2U_z$ and note that $\mathbf U\cdot\mathbf G=K$.
+The two contractions with the factors in each cross product
+cancel, and the other three contribute $K,-K,K$.
+For the second use $G^2=G_+G_-+G_z(G_z-1)$ and the vector
+commutation relations. Thus the matrix before compression is
+\[
+ H_J U_z+K-\tfrac12[G^2,U_z].
+\]
+The scalar $K$ preserves total spin and a vector operator changes
+it by at most one. On the two directions of the link between
+$g-1,g$ the factors on $U_z$ are $H_J-g,H_J+g$, both positive.
+Rescaling successive blocks by positive scalars replaces the two
+factors by their geometric mean, proving \eqref{chirality:eq:hermitian}.
+The resulting Hermitian matrix and $-2T$ are similar, hence
+unitarily equivalent.
+
+To bound the difference, removing the diagonal blocks of $U_z$
+is contractive. It amounts to taking half its difference with the
+conjugate by alternating signs on the blocks. Further multiplying
+each pair of adjacent blocks by a real number of modulus at most
+one is contractive too. Independent random signs with the prescribed
+means can be assigned to the links, and their cumulative products
+to the vertices. Average the resulting unitary conjugates.
+This proves \eqref{chirality:eq:error}.
+\end{proof}
+
+\paragraph{The intercepts.}
+Fix a positive eigenvalue $\nu$ of $U_z$ and write $P_\nu$
+for its spectral projection. Let $\kappa_i$ be the eigenvalues
+with multiplicity of $P_\nu K P_\nu$ on $\operatorname{ran} P_\nu$, including zeros. For fixed
+spins and weight the positive branch of $8T$ near $8J\nu$ has the values
+\begin{equation}\label{chirality:eq:intercept}
+ q_i=4H_J\nu+4\kappa_i+O(H_J^{-1}).
+\end{equation}
+Counting absolute values from both signs would repeat this list
+twice, by spectral symmetry. Indeed in $\mathcal H/H_J$ the off-diagonal blocks between
+$P_\nu$ and its complement are $O(H_J^{-1})$, while the complementary
+block stays separated from $\nu$. Eliminating it changes the
+$\nu$ block by $O(H_J^{-2})$. For multiplicities, the same
+estimate holds while the coupling to the complement varies from
+zero to its full value. Continuity keeps the count in each
+distinct first-order cluster fixed.
+
+In the magnetic basis complex conjugation negates both $U_z$
+and $K$, since every term contains one $y$ component. Combining
+it with a common half-turn around the $y$ axis maps weight $M$
+to $-M$, preserves $U_z$ and negates $K$. Hence the two lists
+of intercepts relative to $4H_J\nu$ are negatives of each other.
+This comparison interchanges the two long spins, keeping $H_J$
+fixed. For a simple level at weight zero the intercept vanishes.
+
+There is also a restriction at the zero level. For \emph{every}
+triple the compression of $K$ to $\ker U_z$ is zero. In fact
+the same perturbation argument applies at zero, and
+\cref{prop:chirality:rank} keeps the entire cluster identically
+zero for large $J$. A Hermitian compression with all eigenvalues
+zero must vanish.
+
+\paragraph{A bound for moving triples.}
+Writing $R_0=A+B+C$, suppose $2J-M\ge R_0$ and $J-M\ge A$
+in the ordering used for the rank calculation.
+For a nonzero level let $\nu$ be the least positive modulus
+of $U_z$. Weyl's inequality with the exact count of zero modes gives
+\[
+ q\ge 8J\nu-12R_0^3 .
+\]
+Indeed $\|U_z\|\le2(AB+AC+BC)\le R_0^2$,
+$\|K\|\le6ABC\le 2R_0^3/9$, $|1-M|\le 5R_0/3$ and the bound
+in \eqref{chirality:eq:error} is at most $R_0^3$. Thus even if the triple
+varies, $R_0=o(J^{1/3})$ suffices
+for $\liminf q/J\ge8\nu_*$. This consequence is also contained in \cref{thm:slope:finite}, while the bound itself
+keeps the level $\nu$ of the triple. The isolated value in \cref{thm:slope:main}
+also shows that a sequence here with $q/J\to8\nu_*$ must eventually
+use the exceptional triple and weight up to the stated symmetries.
+
+\paragraph{The two extremal rays.}
+For the least positive level at $(1/2,1,1)$, expansion of the
+exact formula in \cite[Section 7]{Fitch} for $M=1/2$, followed by
+the weight reversal for $M=-1/2$, gives
+\[
+ q_{\min}=4H_J\nu_*+\operatorname{sign}(M)
+                 \frac{1-1/\sqrt2}{\nu_*}+O(H_J^{-1}).
+\]
+In particular the same leading slope comes with two different
+intercepts even when the length variable $H_J$ is symmetric in
+the long legs.
+
+\section{What remains}\label{chirality:sec:remains}\label{chirality:S8}\label{layers:S9}
+
+\paragraph{A finite comparison.}
+
+Take $m=1$ and $A=r=B-1$. The entries are normalised squared
+costs as in \eqref{layers:eq:min}, rounded down to five decimal places.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$B$ & \estabhead{transfer} & $\mathcal C_1$ & $\mathcal C_2$ & $\mathcal C_\infty$ \\
+\midrule
+ 11 &1.61228&1.59241&1.58705&1.58699\\
+ 21 &1.68131&1.65933&1.64551&1.64511\\
+ 41 &1.77579&1.75199&1.72315&1.72152\\
+ 81 &1.88926&1.86400&1.81227&1.80746\\
+161 &2.01663&1.99028&1.90716&1.89583\\
+321 &2.15427&2.12717&2.00420&1.98154\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are still close at these sizes. Their limits
+differ in kind. The penultimate column diverges and the last
+converges to a number between $2.471$ and $2.485$. A separate
+floating-point calculation at $B=2561$ gives about $2.5791$,
+$2.2923$ and $2.1958$ for the last three columns. These latter
+values are exploratory. No rate of convergence to the disk
+minimum is claimed.
+
+The attached \texttt{minima.py} computes the table over the
+rationals. Use the option \texttt{-{}-large} for the last row alone. It scales the product columns and target to primitive
+integers. At $\lfloor r/2\rfloor+1$ distinct nonnegative nodes
+(positive for odd degree) write $X$ for evaluation of the products,
+$W$ for the diagonal of their squared norms times horizontal
+charge and $f$ for the target. The program checks $Xc=f$,
+$Wc=X^*y$ and equality of the objectives $c^*Wc=f^*y$ after
+clearing denominators. Parity and degree imply the full identity.
+Orthogonality to $\ker X$ in this metric proves minimality.
+The cost divides the common value by $2B+1$ and by the target's
+squared norm. These finite checks are independent of the proofs.
+
+\paragraph{A tempting shortcut.}
+Is there a proof of \cref{thm:slope:main} without the transfer?
+
+In the product eigenbasis the inverse off the diagonal uses
+$1/(2(u-v))$. This suggests comparing individual lines
+$u-v=h$ with the central line. For a polynomial $E$ write
+\[
+ B_h(E)=\sum_{u-v=h}w(u)z(v)|E(u,v)|^2 .
+\]
+Already at $(A,B,C)=(3,4,5)$ a small example shows why parity
+matters. Take the following extension of
+$1-2v+v^2-63/47$,
+\[
+ E(u,v)=1-2\,\frac{9u+101v}{110}
+       +\frac{25u^2+275uv+1768v^2-2772}{2068}.
+\]
+Here $w(u)=25-u^2$. Direct summation gives
+\[
+ \frac{B_1(E)}{B_0(E)}=\frac{876117267}{863203880}>1,\qquad
+ \frac{B_1(E)+B_{-1}(E)}{2B_0(E)}
+   =\frac{806310987}{863203880}<1 .
+\]
+This example mixes parities. It only rules out contraction without
+a parity restriction for this choice of extension. The separate
+note \texttt{parallel.md} records how the example arose and a
+different family of extensions that fails even on one parity.
+An estimate summed over all $h$ with their inverse-square weights
+is not excluded.
+
+\paragraph{Questions.}
+Can one identify the disk minimum $\mathcal E_m$ explicitly? And can
+one keep track of the middle gap in the simultaneous extension
+well enough to let that gap grow in \cref{thm:layers:spin}?
+For half-odd $J$ the case with a cut through the wall $\ell-k=J$
+also requires a new argument. The general sharp bound
+$q\ge 4\sqrt{10-6\sqrt2}\,J$ is a conjecture here. \Cref{thm:slope:finite} proves it in one region.
+For a fixed middle gap and large $B$, \cref{thm:layers:spin} proves more. If the four outer spins stay within a
+bounded distance of each other and $J$ is comparable to $\sqrt B$, then \cite[Theorem 1.1]{Law} gives the exact
+order of $q/J$, which is $\sqrt B$, also for equal spins and for both residues of $J$.
+
+\paragraph{The programs.}
+The programs are in the folders \texttt{chirality/}, \texttt{slope/} and \texttt{layers/} of the three drafts, inside
+\texttt{uniform\_gap/} in the repository.
+The proofs of \cref{thm:slope:main,thm:slope:finite} use two computations, \texttt{certificate.py} for
+\cref{slope:S6} and \texttt{small.py} for \cref{chirality:sec:finite}, both in \texttt{slope/}, with receipts of the same names ending in
+\texttt{.txt}. \Cref{thm:slope:extension} needs only the first. \Cref{prop:layers:value} uses \texttt{disk.py} in \texttt{layers/}. No other result depends on a
+computation. The verifier \texttt{shells.py} is the same file in all three folders, and its run in \texttt{chirality/} is the
+larger calculation mentioned in \cref{chirality:sec:finite}.
+Use Python with assertions enabled and
+\texttt{python-flint} installed. The programs
+\texttt{magnetic.py} and \texttt{arithmetic.py} in \texttt{chirality/} are additional
+checks of \cref{chirality:S7,chirality:SA,chirality:SB}. They build matrices by raising and lowering individual
+spins in the monomial basis. The first compares the pencil with
+the quotient of characteristic polynomials at successive weights
+of the four outer spins. The second tests the rank and the
+arithmetic spectrum directly. The \texttt{README.md} in each folder gives the ranges and commands, and separates
+the proof computations from the algebraic and numerical controls.
+
+\section{How the results were found, and the use of AI}\label{chirality:sec:history}\label{slope:sec:history}\label{layers:sec:history}\label{chirality:S9}\label{slope:S10}\label{layers:S10}
+This paper puts together three drafts of December 2026, \emph{The Three-Spin Limit of the Five-Valent Volume Operator},
+\emph{The Sharp Slope on Every Fixed-Difference Ray} and \emph{The Cost of Lower Degrees in the Five-Spin Problem}.
+The question behind \cref{thm:slope:main} is one of those that \cite[Section 11]{Fitch}
+leaves open. A session of OpenAI's Codex, which had worked on the uniform gap
+\cite{Uniform} and on the sharp gap at common spin one half, was asked to follow
+whatever interested it most. It chose this question, found the results of the first draft and first
+wrote them. That draft had the sharp bound for several classes of triples, among them all with smallest spin at most $20$.
+Three separate attempts at the unresolved triples are part of the record.
+One of them is the comparison of single lines in \cref{chirality:sec:remains}, which fails.
+The first draft had reduced the remaining triples to one polynomial inequality, now \eqref{slope:eq:target}.
+
+Codex went on to that inequality. It
+found the proofs of the second draft and first wrote them. The transfer of
+\cref{slope:sec:transfer} comes from its earlier notes on the uniform gap. The two shifts of
+\cref{slope:sec:vertical} and the weight of \cref{slope:sec:local} were first drafted as two
+separate tasks. The study of the logarithm, now in \cref{slope:sec:tail,slope:sec:optimal}, goes back to a remark by a session of
+Anthropic's Claude. While checking the first draft it had noticed that the costs fall
+slowly along one family of triples.
+
+The second draft left open whether the logarithm is still
+necessary when lower degrees of the same parity are allowed. While checking that
+draft, a session of Claude had watched the least costs rise at moderate
+sizes, and it guessed that a logarithm would remain, at about half the rate. Codex
+took up the question and showed
+that this guess is wrong. It found the proofs of the third draft and first wrote them. The
+estimates of \cref{layers:sec:first,layers:sec:dual} and the disk problem of \cref{layers:sec:limit} were
+first drafted as three separate tasks. The signed average of \cref{layers:sec:move} and the
+step to five spins were found by the session that put the parts together.
+
+\paragraph{Use of AI.}
+Eight further Codex sessions read successive versions of the first draft, nine of the second, three of them only
+its section on the least cost in one degree, and ten of the third. Two of the corrections to the first draft, a
+swapped label in an example and a reversal of the two colours, concerned
+\cref{chirality:sec:rank,chirality:sec:det}. A session of Claude then went through each draft
+line by line and set it in its house style.
+
+Of the first draft it derived \cref{chirality:sec:grid,chirality:sec:flat,chirality:sec:inverse,chirality:sec:wider,chirality:sec:det}
+again, with the section on $C-B=2$ that is no longer here. The rational change
+of basis in the proof of \cref{thm:chirality:complex} it tested only numerically. It tested \cref{thm:chirality:symmetric} against the full five-spin operator on $216$
+assignments, and the count of zeros, the bound and the statements of \cref{chirality:sec:rank,chirality:sec:det}
+on the $1\,740$ weight spaces of the triples with spins at most $4$. It repeated the
+calculation for smallest spin at most $20$ with a second arithmetic library.
+It derived the proofs of the second and third drafts again.
+For \cref{slope:sec:check} it wrote a third
+certificate from the definitions, with its own interval arithmetic
+(\texttt{independent.py}), and it repeated the other programs. It tested
+\cref{thm:slope:extension} at every degree of the $106\,780$ triples with $43\le2B\le90$, and
+\cref{thm:slope:finite} on the five-spin operator itself in $715\,550$ random draws from its
+region. It also compared the asymptotic statements of the second draft, now in \cref{slope:sec:tail,slope:sec:optimal}, with
+computed costs up to $B=51\,200$. For the third draft it tested the bounds of
+\cref{layers:sec:finite} for both endpoint weights up to $B=640.5$, and the inverse of
+\cref{layers:sec:spin} on $67$ grids. On the five-spin operator itself it computed $q/J$ for
+$5\,130$ sets of spins covered by \cref{thm:layers:spin}. For $C-B=1$ the least ratio it found
+rose from $9.18$ at $B=3/2$ to $23.45$ at $B=17$. It repeated all the programs, and its
+own calculation of the constant in \cref{prop:layers:value} gave about $2.473$. These tests are
+not part of the proofs.
+
+Another Claude session put the three drafts together. It removed four arguments. The sharp bound for smallest spin at most
+$20$ had a proof of its own, with the larger calculation of \cref{chirality:sec:finite}, and so had triples with $C-B=2$, without a computation.
+Both are now covered by \cref{thm:slope:extension} and the calculation for small grids. The leading
+coefficient of the logarithm for the transfer, and its optimality in one total degree, had separate proofs in the second draft. They
+now follow from \cref{thm:layers:layers}, which is sharper.
+A further Claude session read the arguments that are new here, in \cref{chirality:lem:lift,new:mainproof,slope:S9}, without
+seeing how they came about, and tested them numerically. It found no error.
+The paper has not yet been read by an independent human expert. All its theorems
+are proved in Lean~4; the file \texttt{uniform\_gap/concordance.md} of the repository names the Lean theorems, leads to
+\texttt{lean/COVERAGE.md}, and says which arguments of the text the Lean proofs do not follow.
+
+\appendix
+\crefalias{section}{appendix}
+\section{Where can the rank change?}\label{chirality:sec:rank}\label{chirality:SA}
+
+There is an algebraic reason for the vanishing of the compressed
+triple product. Keep the order $B,C,A$ from
+\cref{prop:chirality:rank}, and write, on the full weight space,
+\[
+ X_0=U_z,\qquad N=K-\tfrac12[G^2,U_z],\qquad
+ \mathcal L(H)=H X_0+N,\qquad R_0=A+B+C.
+\]
+In particular $H$ is now a complex parameter. We keep \emph{all}
+total-spin blocks even when the physical formula would discard some.
+
+\begin{theorem}{The rank away from the lattice}{chirality:complex}
+For every complex $H$ the rank of $\mathcal L(H)$ is at most
+$\operatorname{rank}X_0$. It is equal to this rank outside
+\[
+ \{-R_0,-R_0+1,\ldots,R_0\}.
+\]
+The exceptional set cannot simply be omitted. For
+$(B,C,A)=(1,1,1/2)$ and $M=1/2$, the rank falls from four to
+three at $H=5/2$.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from \cref{prop:chirality:rank} and the
+pencil similarity. Every minor above the limiting rank vanishes
+at infinitely many physical values of $H$, hence identically.
+We need a lower bound. We handle physical large values first,
+then give an algebraic continuation that also works off the lattice.
+
+\paragraph{Positive lattice points beyond $R_0$.}
+Set $J=(H+M-1)/2$ and $D_0=(H-M-1)/2$, so $D_0=J-M$.
+For $H\in R_0+\mathbb Z$, $H>R_0$, these are nonnegative spins
+with $J+D_0\ge R_0$. If either spin is zero then
+$H=R_0+1$ and $|M|=R_0$. This extreme weight space has dimension
+one, so $X_0$ vanishes and the rank bound already gives equality.
+Otherwise the physical pencil acts on the whole weight space. If $D_0\ge A$ we
+are done by \cref{prop:chirality:rank}.
+
+If $D_0<A$, the second axis of the physical grid now starts at
+$k=A-D_0$. The retained sites do not change, since the new lower
+endpoint $g=A-D_0-J$ is at most $-B-C$. The upper endpoint is
+$g=A-M$. For equal parities take the
+prescribed order $A\le B\le C$, so
+$M\ge R_0-2D_0>B+C-A\ge A+m$. The first row is empty,
+and uniqueness in \eqref{chirality:eq:propagate} suffices. In the optional
+order $B=C<A$ there is no first-row source since $m=0$.
+
+In mixed parities we also need injectivity. Here
+\[
+ A-M\le 2D_0-B-C .
+\]
+For $D_0\le B$ this leaves no sources on row $m$. For $D_0>B$,
+the second chain now has nodes of radius $D_0$. If the two grids
+of nodes do not meet we are done. Otherwise a source kernel vector
+extended by zero is a full kernel vector. Its row $m$ in the
+second spectral coordinate must vanish on the $2(D_0-B)$ nodes
+outside $[-B,B]$. But its physical entries on that row have
+$g\ge-m+1$, so are at distance at most
+$A-M+m-1\le2(D_0-B)-1$ from the top. In spectral coordinates
+they give a polynomial of at most that degree times nonvanishing
+endpoint entries. Hence the row is zero. This proves injectivity.
+The negative lattice points follow by taking adjoints and rotating
+through $\pi$ about the $y$ axis, which identifies
+$\mathcal L(H)$ at $M$ with the adjoint at $-H,-M$ for real $H$.
+
+\paragraph{A rational change of basis.}
+Suppose $H\notin R_0+\mathbb Z$. The point requiring care is that
+equal characteristic polynomials alone do not transfer a rank.
+We describe the change of basis first for large physical spins
+and extend its entries as rational functions.
+
+Use monomials $e_j(t)$ of spin $t$ indexed from the highest vector,
+so $J_+e_j=j e_{j-1}$ and $J_-e_j=(2t-j)e_{j+1}$.
+Projection of a highest vector of spin $J$ in the four outer
+factors onto $e_0(D_0)$ identifies it with a vector $v$ of weight
+$M$ in the triple. Indeed the coefficient at $e_j(D_0)$ is
+$(-1)^jG_+^j v/j!$ by the raising equation, and for large spins
+this sequence ends within the allowed range. By closure, $-2T$
+on these highest vectors is $2(K+\mathbf U\cdot\mathbf J_{D_0})$.
+Its leading coefficient is
+\[
+ (2K+2D_0U_z-U_-G_+)v=(2sU_z+U_+G_-)v=\mathcal L(H)v .
+\]
+Thus projection identifies the operator itself in fixed coordinates.
+
+For a site $(\ell,g)$ put $k=J+g$, $j=A-M-g$, $d=\ell+g$.
+First couple $A,D_0$ to $k$ using the highest vector
+\[
+ v_0=\sum_{r=0}^j(-1)^r\binom jr e_{j-r}(A)\otimes e_r(D_0).
+\]
+Use its lowered vectors $v_p=(J_{A,-}+J_{D_0,-})^p v_0/
+(2k)^{\underline p}$, where the denominator is the falling
+factorial and the zeroth power is one. Coupling $\ell,k$ to $J$
+now uses
+\[
+ \sum_{i=0}^d(-1)^i\binom di e_i(\ell)\otimes v_{d-i}.
+\]
+Both highest-vector formulas follow by cancellation under raising.
+Projecting onto $e_0(D_0)$ replaces $v_p$ by
+\[
+ \frac{(2A-j)^{\underline p}}{(2k)^{\underline p}}e_{j+p}(A),
+\]
+with value zero when $j+p>2A$. For fixed $\ell$ the indices $d$
+run over exactly the indices $i$ of the weight basis
+$e_i(\ell)\otimes e_{\ell+A-M-i}(A)$. Hence the projected columns
+are triangular with diagonal $(-1)^d$. Their only possible poles
+have $2k$ integral and thus $H\in R_0+\mathbb Z$. This gives an
+invertible rational change of basis everywhere under consideration.
+
+\paragraph{Continuing the grid.}
+In that basis $\mathcal L(H)$ is diagonally similar, for all
+large physical spins, to the grid of $-2T$ in
+\cref{chirality:lem:grid} before division by $J$. Each coupled line
+is one-dimensional, so normalisation and phases are the only
+changes. We spell out why the similarity persists.
+
+Use the full second axis $-A-M\le g\le A-M$ and the squared
+second links in the proof of \cref{chirality:lem:grid}. All internal
+links are nonzero and finite off the lattice. Multiply
+$D_{\ell g}^2$ of the limit grid by $\sigma_{\ell+g}\tau_{\ell-g}$
+where $\sigma_0=\tau_0=1$ and, for positive indices,
+\[
+ \sigma_r\sigma_{r-1}=2J+1+r,\qquad
+ \tau_r\tau_{r-1}=2J+1-r .
+\]
+{\emergencystretch=4em Take square roots of the resulting site weights, apply them on
+both sides of the compressed sum of chains, and multiply the matrix
+by $1/2$. For large real $H$ use positive roots. This gives the
+finite grid in modulus. Indeed relative to \eqref{chirality:eq:actual}
+the horizontal link acquires
+$\sqrt{(2J+1+\ell+g)(2J+1-\ell+g)}/2$.
+The vertical link uses the new second chain and acquires
+$\sqrt{(2J+1+\ell+g)(2J-\ell+g)}/2$.
+These are precisely the finite link formulas of
+\cite[Section 2]{Uniform}. A common negative sign is immaterial
+by the two colours. All radicands are rational with no zeros or
+poles off the lattice.\par}
+
+The entries away from the edges vanish identically in the rational
+basis, by vanishing at all large physical values. On any directed
+closed walk the product of entries agrees with that of the new
+symmetric grid for large physical values, since diagonal
+similarities cancel. Both products are rational functions of $H$.
+Indeed each site factor occurs twice per visit, and the walk
+crosses each cut between two rows or two columns an even number
+of times, pairing the chain links. Thus the products agree
+identically, with arbitrary consistent choices of square roots for
+the sites and chain links. Walks of length two show
+that both entries on every edge stay nonzero. All closed products
+agree, so the two matrices are diagonally similar, by multiplying
+the edge ratios along paths from a base vertex in each component.
+
+Finally the characteristic polynomial of the second chain is
+rational in $H$ by the tridiagonal recurrence and has the fixed
+nodes $2v$, $-A\le v\le A$, by agreement at large physical
+values. The site weights are invertible. The free-row argument
+therefore applies in equal parities, and disjoint spectra give
+injectivity in mixed parities. The opposite block is the transpose
+of the source block, so the rank is twice the source rank even
+over the complex numbers.
+
+For the example, use the factor order $B,C,A$. Order the monomials
+by the five index triples $(0,2,0)$, $(1,1,0)$, $(2,0,0)$, $(0,1,1)$,
+$(1,0,1)$. The ladder rules give
+\[
+ 2\mathrm i\,\mathcal L(5/2)=
+ \begin{pmatrix}
+ -2&-3&0&2&0\\
+ 12&4&-4&4&4\\
+ 0&5&6&0&2\\
+ -10&-3&0&-8&-6\\
+ 0&-3&-2&2&0
+ \end{pmatrix}.
+\]
+This matrix has rank three by elimination, while $U_z$ has
+rank four by \cref{prop:chirality:rank}.
+\end{proof}
+
+\paragraph{Identities at zero.}
+Let $P$ project onto $\ker X_0$ and write $X_0^\dagger$ for the
+inverse on its orthogonal complement, extended by zero. Then
+\begin{equation}\label{chirality:eq:tower}
+ P N (X_0^\dagger N)^j P=0\qquad(j=0,1,2,\ldots).
+\end{equation}
+Indeed for small $z$ the complementary block of $X_0+zN$ stays
+invertible. For $u\in\ker X_0$ the unique vector with $P$ component
+$u$ solving the complementary equations is
+$(I+zX_0^\dagger N)^{-1}u$. By the rank bound it solves the full
+system. Expand the remaining equation in $z$ to obtain
+\eqref{chirality:eq:tower}. Its first instance is $PKP=0$.
+
+\section{An arithmetic spectrum}\label{chirality:sec:det}\label{chirality:SB}
+
+A counting argument determines all the exceptional parameters
+when $X_0$ is invertible. In this section $M$ is an occurring
+weight, so that its weight space is nonzero.
+
+\begin{theorem}{The arithmetic spectrum}{chirality:arithmetic}
+The operator $X_0=U_z$ is invertible exactly in mixed parities
+when, in the pairing with $C-B$ integral,
+\begin{equation}\label{chirality:eq:rectangle}
+ C\ge A+B+|M|.
+\end{equation}
+In those cases let $p$ be the integer and $t$ the half-odd-integer
+among $A,B$. The matrix
+\[
+ -X_0^{-1}N
+\]
+is diagonalisable. Its eigenvalues, listed with multiplicities,
+are
+\begin{equation}\label{chirality:eq:list}
+ \boxed{\quad \pm(C-A-B+1+i+2j),\qquad
+    0\le i\le2p,\qquad 0\le j\le t-\tfrac12 .\quad}
+\end{equation}
+The indices are integers. In particular the similarity class is
+independent of $M$ throughout \eqref{chirality:eq:rectangle}.
+\end{theorem}
+
+\begin{proof}
+First read the nullity formula \eqref{chirality:eq:nullity} one column
+at a time. The allowed $g$ form the interval
+$[-A-M,A-M]\cap[-B-C,B+C]$ of integers. On a column with
+$|g|>m$, the first site is even, so its contribution to $|P|-|S|$
+is one if $|g|\equiv B+C\pmod2$, zero otherwise.
+On $|g|\le m$ the column has $2B+1$ sites. It contributes
+$(-1)^{m+g}$ for integral $B$ and zero for half-odd $B$.
+
+When all spins agree modulo one, include the $2h$ term as well.
+For integral $B$ every central column then contributes one.
+For half-odd $B$ the central columns of parity opposite to $m$
+contribute two, the others zero. In this last case the same
+opposite parity gives one on outer columns since $B+C-m=2B$
+is odd. Thus there is always a positive contribution. Indeed
+the interval has consecutive integers unless it consists of a
+single extreme column $|g|=B+C$, which contributes one.
+
+In mixed parities, if the interval stays central the whole
+rectangle is retained and $Z$ is invertible by its odd spectrum.
+This is precisely \eqref{chirality:eq:rectangle}. Otherwise, if the interval
+is entirely outer, two consecutive columns or one extreme again
+suffice. If it meets both regions, for half-odd $B$ the first
+outer column contributes one. For integral $B$ the central
+part begins at $-m$ or ends at $m$, so its sum is nonnegative
+and is one for odd length. Two consecutive outer columns give a
+positive contribution. If there is only one outer column on each
+side, the central part is complete and has odd length. If there
+is just one outer column in total, the interval has the full
+even length $2A+1$ since $2B\ge2$ and $A$ is half-odd. The
+central part again has odd length. This completes the
+invertibility criterion.
+
+\paragraph{Count the roots at physical spins.}
+Put $L=C-A-B\ge|M|$. For each integer $0\le d\le 2A+2B-1$
+take $H=L+1+d$, $J=(H+M-1)/2$, $D_0=(H-M-1)/2$. These are
+physical nonnegative spins $J,D_0$. In the full pencil, the
+total-spin blocks $g\le H-1$ form an invariant subspace. Indeed
+the factor on the link from $H-1$ to $H$ is $H-H=0$.
+The restriction is similar to $-2T$ for this choice of $J,D_0$,
+by the pencil formula before symmetrisation.
+
+Write the physical grid as
+\[
+ \ell=C-B+i',\qquad k=A+D_0-j'.
+\]
+The retained sites are exactly
+\[
+ 0\le i'\le2B,\qquad 0\le j'\le2A,\qquad i'+j'\le d .
+\]
+In fact $\ell\le J+k$ gives the last inequality. It also enforces
+$j'\le2D_0$ since $d\le 2D_0$. The other triangle bound holds
+because $|J-k|=|M-A+j'|\le |M|+A\le C-B$.
+Colour by the parity of $d-i'-j'=J+k-\ell$, interchanging the
+colour names when $J$ is half-odd. Every link changes that parity,
+so the nullity is at least the signed excess
+\[
+ b_d=\sum_{i'+j'\le d}(-1)^{d-i'-j'},
+\]
+with the same individual bounds on $i',j'$. If $J$ or $D_0$
+is zero then $d=0$, and this is the single lowest total-spin copy
+at $g=L=|M|$. Its diagonal entries of $U_z$ and $K$ vanish by
+complex conjugation in a real coupled basis, giving the same
+one-dimensional kernel directly.
+
+The count is positive wherever a pair of indices in
+\eqref{chirality:eq:list} occurs. Indeed it is the coefficient of $x^d$ in
+\[
+ \frac{(1+x+\cdots+x^{2A})(1+x+\cdots+x^{2B})}{1+x}
+   =(1+x+\cdots+x^{2p})(1+x^2+\cdots+x^{2t-1}).
+\]
+This counts exactly the pairs with $i+2j=d$.
+The negative parameters have the same lower bounds on nullity
+by the adjoint and rotation argument, applied at the opposite
+weight. The sum of these lower bounds is
+$2(2p+1)(t+1/2)=(2A+1)(2B+1)$, the entire dimension.
+Since $\ker\mathcal L(H)$ is precisely the $H$-eigenspace of
+$-X_0^{-1}N$, eigenspaces at different parameters are independent.
+There is no dimension left for another eigenvalue or a Jordan
+block.
+\end{proof}
+
+For example take $(A,B,C)=(5/2,2,6)$. For each of the weights
+$\pm1/2,\pm3/2$, the positive eigenvalues run from $5/2$ to
+$21/2$ in steps of one with multiplicities $1,1,2,2,3,2,2,1,1$.
+The arithmetic progression concerns the parameter $H$ of the pencil.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Law}
+J.~Z. Fitch, The square-root law, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Fitch}
+J.~Z. Fitch, The volume gap at five-valent vertices, preprint, version 1.2.0 (December 2026);
+doi:\href{https://doi.org/10.5281/zenodo.25735004}{10.5281/zenodo.25735004};\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\end{thebibliography}
+
+\end{document}
+
