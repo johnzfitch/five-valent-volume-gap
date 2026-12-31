@@ -1,0 +1,12 @@
+distinct, exceptional high 12
+distinct, exceptional low 12
+distinct, exceptional middle 12
+distinct, integral 12
+link pairs 2821
+polynomial identities 1204
+repeated, half-odd 18
+repeated, integral 18
+source columns 9061
+tuples 96
+two residues, integral 12
+PASS. Source nullity, uniqueness given the initial row and polynomial action.

@@ -1,0 +1,3 @@
+sine modes 64 degree 36 intervals 11
+31372364472 < 10^10 times quotient < 31372364473
+PASS. Continuous trial with asymptotic upper bound below 3.137237.

@@ -1,0 +1,2 @@
+PASS. Arcsine moments and 90 radial samples per interval.
+3.1372364472 < quotient < 3.1372364473

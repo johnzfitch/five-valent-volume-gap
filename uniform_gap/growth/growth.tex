@@ -1,0 +1,1015 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Square-Root Growth on the Half-Step Family},pdfauthor={John Zachary Fitch},
+  pdfsubject={Two-sided square-root growth of the least eigenvalue over the common spin for one family of the equal-weight five-valent volume operator},
+  pdfkeywords={loop quantum gravity, volume operator, difference equations, free boundary, hyperbolic operators, spectral gap,
+  MSC 2020 81Q10, 47B36, 83C45}}
+
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Rs}{\operatorname{Re}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Om}{\Omega}
+\newcommand{\LL}{\mathcal L}
+
+\begin{document}
+
+\begin{center}
+\estitle{Square-Root Growth\\[2pt] on the Half-Step Family}\\[4pt]
+\essubtitle{A free boundary in the five-valent volume problem}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} For outer spins $(j-\half,j,j,j)$, let the common spin $J$ be
+comparable to $\sqrt j$. We show that the least nonzero modulus
+of the equal-weight operator, divided by $J$, is comparable to
+$\sqrt j$. At $J\sim 2\sqrt j$ the upper constant can be taken
+strictly below $3.14$. The upper estimate comes from a differential
+operator on a half-strip. For the lower estimate the main difficulty
+is the side where no boundary value is prescribed. A weighted
+difference identity localises the problem to a narrow strip there.
+In a squared radial coordinate, successive columns in this strip
+transfer a test function by an isometry. Averaging over the last
+column gives a summable bound. We also obtain compactness of the
+low states in the rescaled variables.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 47B36, 83C45.
+\end{quote}
+
+\section{Which spin sets the scale?}
+
+On the invariant space of five spins write
+\[
+ 8T=8\,\mathbf J_1\cdot
+ (\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5),
+ \qquad J=j_1.
+\]
+Write $q$ for its least nonzero eigenvalue modulus, when one exists.
+For $J=\half$ and largest outer spin $j$, the minimum over the other
+spins occurs precisely at the outer multiset
+\begin{equation}\label{family}
+                         (j-\half,j,j,j)
+\end{equation}
+and there $q\sim 2\pi j/\log(2j)$ \cite{Sharp}.
+What happens if we are allowed to vary $J$ as well and ask about
+$q/J$? Numerical experiments suggested looking near $J=2\sqrt j$.
+
+Put $a=2j+1$, $K=J+\half$. We take $j\ge1$ with integral double
+and $K$ a positive integer, as required by parity.
+\begin{theorem}{Square-root growth}{main}
+Fix $0<c_0<c_1<\infty$. For \eqref{family} and
+$c_0\le K/\sqrt a\le c_1$, as $j\to\infty$,
+\[
+                           q/J\asymp\sqrt j .
+\]
+The implied constants can depend on $c_0,c_1$. The same order
+holds for each fixed positive level, counted with multiplicity,
+with the upper constant also allowed to depend on the index.
+For each fixed $M$ the number of positive levels below $Ma$ is
+bounded uniformly in this range.
+\end{theorem}
+
+\begin{theorem}{The operator behind the upper bound}{test}
+Suppose $K/\sqrt a\to c>0$ in \eqref{family}. On
+$\Om=(0,\infty)\times(0,\pi)$ put
+\begin{equation}\label{operator}
+ \LL_c F=2F_{st}+\frac{\sinh s\sin t}{2}
+ \left(c^2+c^4\cosh s\cos t+\frac1{(\cosh s-\cos t)^2}\right)F .
+\end{equation}
+For every nonzero $C^2$ function on the closed strip supported
+in bounded $s$, with $F(0,t)=F(s,0)=\nobreak0$,
+\begin{equation}\label{upper}
+ \limsup\frac q{J\sqrt j}\le
+        \frac{2\sqrt2}{c}\frac{\norm{\LL_c F}_2}{\norm{F}_2}
+        \qquad (L^2(\mathrm{d}s\,\mathrm{d}t)).
+\end{equation}
+The value at $t=\pi$ is free. In particular, if $J\sim2\sqrt j$,
+\begin{equation}\label{number}
+                      \limsup\frac q{J\sqrt j}<3.137237 .
+\end{equation}
+\end{theorem}
+
+Thus in any proposed universal inequality $q/J\ge C B^\alpha$,
+where $C>0$ and $B$ is the second smallest outer spin, necessarily
+$\alpha\le\half$. At equality $C$ cannot exceed the upper bound
+in \eqref{number}. The universal lower estimate with this power
+remains open. We do not assume that \eqref{family} minimises $q/J$,
+or that the quotient in \eqref{number} has a limit.
+
+\paragraph{Where the square root enters.}
+The two chains in the grid have leading link $a/2$. Their common
+part takes a mixed difference on a mesh of order $1/K$, at cost
+$a/K^2$. The two quadratic corrections have size $K^2/a$, and
+one link also has an inverse square correction of size $a/K^2$.
+All three terms survive together exactly in the range of
+\cref{thm:main}. \Cref{thm:test} follows by sampling there.
+The harder direction is to exclude states on quite different
+scales.
+
+\paragraph{Guide.}
+\Cref{grid,limit} give the grid and the trial
+inequality. \Cref{volterra} controls incoming values by
+summing a recurrence. \Cref{energy,walls} use
+two decreasing weights to reduce the lower estimate to one strip.
+\Cref{transport,dual} deal with that strip.
+\Cref{compact} finishes the spectral statements. Only
+\eqref{number} uses a proof computation, given in \cref{cert}.
+
+\section{A triangular minor}\label{grid}
+
+We recall the grid lemma and the diagonal bounds of
+\cite[Section 2]{Uniform}, the only previous results needed for the proof.
+Pair $(j,j)$ with $(j-\half,j)$, put $b=a-\half$, and take
+\[
+ \ell=0,\dots,a-1,\qquad k=\half,\tfrac32,\dots,b-1,\qquad
+ u=\ell+k,\quad d=\ell-k .
+\]
+Keep $|d|\le J\le u$. Write $S$ for sites with $u-J$ odd and $\PP$
+for the rest. Between $\ell-1$ and $\ell$ and between $k-1$ and $k$
+the positive links are
+\[
+ x_\ell=\frac{\sqrt{a^2-\ell^2}}{2\sqrt{1-1/(4\ell^2)}},\qquad
+ y_k=\tfrac12\sqrt{b^2-k^2}.
+\]
+Set $x_0=x_a=y_{1/2}=y_b=0$. Let $Z$ sum the two horizontal
+neighbours with coefficients $x$ and subtract the two vertical ones
+with coefficients $y$, using zero values at absent sites. Alternating
+signs on the $k$ axis gives this convention. With
+$\gamma(z)=\Gamma(z+1)/\Gamma(z+1/2)$ put
+\[
+ D^2=4\gamma((u-J)/2)\gamma((u+J+1)/2)
+         \gamma((J+d)/2)\gamma((J-d)/2).
+\]
+The positive eigenvalues of $8T$ are twice the positive singular
+values of $D_{\PP}Z_{\PP S}D_S$. We usually suppress the subscripts.
+Define
+\[
+ U=u+1,\quad H=J+1,\quad \tau=U-J,\quad h=H+d,\quad r=H-d .
+\]
+The bounds $z+1/4\le\gamma(z)^2\le z+1/2$ give
+\begin{equation}\label{D}
+            D^2\asymp\sqrt{U\tau}\sqrt{hr}.
+\end{equation}
+Throughout, implicit constants are uniform for $K/\sqrt a$ in the
+specified compact interval, and we may take $K$ sufficiently large.
+
+Index $\PP$ by $\epsilon=0$ and $S$ by $\epsilon=1$. The sites are
+\begin{equation}\label{coords}
+ (\ell,k)=(i+l+\epsilon,J+i-l),\quad
+ i\ge0,\quad 0\le l<K,\qquad i,l\in\mathbb Z ,
+\end{equation}
+subject to the two upper caps on $\ell,k$. Indeed $u-J=2i+\epsilon$
+and $d+J=2l+\epsilon$. A source array $v$ gives at $(i,l)$ of $\PP$
+\begin{equation}\label{row}
+ (Zv)_{il}=x_{\ell+1}v_{il}+x_\ell v_{i-1,l-1}
+               -y_k v_{i-1,l}-y_{k+1}v_{i,l-1}.
+\end{equation}
+Every source has an output with the same indices. In lexicographic
+order these rows form a triangular minor with positive diagonal.
+Thus on our nonempty source grids
+\begin{equation}\label{quotient}
+ \frac{q}{2a}=\min_{v\ne0}\frac{\norm{D Zv/a}}{\norm{D^{-1}v}} .
+\end{equation}
+There is no kernel to project away. The data outside $i=0$ and
+$l=0$ in \eqref{row} vanish. No equation follows the column $l=K-1$.
+This asymmetry will matter in both directions of the proof.
+
+\section{The half-strip}\label{limit}
+
+Set $s_{-1}=t_{-1}=0$ and
+\[
+ \cosh s_i=1+2(i+1)/K,\qquad \cos t_l=1-2(l+1)/K .
+\]
+On $S$ sample $v_{il}=F(s_i,t_l)$, at the upper right corner of
+a cell of area $A_{il}=(s_i-s_{i-1})(t_l-t_{l-1})$.
+Then \eqref{row} uses exactly its four corners. In particular
+$t_{K-1}=\pi$. On bounded $s$ the caps are inactive for large $K$.
+Put $p=i+1$, $m=l+1$, $z=\min(m,K-l)$. There
+\begin{equation}\label{mesh}
+ A_{il}\asymp (K\sqrt{pz})^{-1},\qquad
+ D^2 A_{il}\asymp1,\qquad D^2 A_{il}\longrightarrow4
+\end{equation}
+on either colour, with the limit on cells containing a fixed
+interior point. Indeed the widths are integrals on $[i,i+1]$ and
+$[l,l+1]$ of $[v(K+v)]^{-1/2}$ and $[v(K-v)]^{-1/2}$, respectively.
+Integrating the endpoint singularities gives the comparison.
+Inside, use $\gamma(v)\sim\sqrt v$ in the four factors. Equivalently
+$D^2/K^2\to\sinh s\sin t$, and the limiting area after multiplication
+by $K^2$ is $4/(\sinh s\sin t)$.
+
+The part with all four links replaced by $a/2$ is $a/2$ times the
+cell integral of $F_{st}$. At a fixed interior point let $X=\cosh s$,
+$Y=\cos t$. Then $\ell/K\to(X-Y)/2$, $k/K\to(X+Y)/2$.
+For the two arguments $v$ of each link the corrections are
+\[
+ x_v-a/2=-v^2/(4a)+a/(16v^2)+o(1),\qquad
+ y_v-a/2=-1/4-v^2/(4a)+o(1).
+\]
+Their signed sum tends to
+$\half+c^2XY/2+1/(2c^2(X-Y)^2)$. Consequently
+\[
+                   D_{\PP}^2 Zv/a\ \longrightarrow\ \LL_cF .
+\]
+This also explains why a shift by half a spin affects the leading
+answer.
+
+To justify integration up to the walls, the active link corrections
+are bounded by $C(1+a/(1+i+l)^2)$ for $x$ and $C$ for $y$ on
+this band. The two zero traces give
+$|F|\lesssim s_i t_l\lesssim\sqrt{pm}/K$ at every corner, by
+integrating $F_{st}$. The singular correction divided by $aA_{il}$
+is therefore bounded by a constant times
+$p\sqrt{mz}/(1+i+l)^2\lesssim1$. Also $aA_{il}\gtrsim1$.
+Thus $D_{\PP}^2 Zv/a$ is bounded on the entire band.
+Both squared norms are integrals of step functions, with densities
+$|v|^2/(D_S^2 A_{il})$ and $|D_{\PP}^2 Zv/a|^2/(D_{\PP}^2 A_{il})$.
+Dominated convergence gives
+\begin{equation}\label{trial}
+ \norm{D^{-1}v}^2\to\tfrac14\norm F_2^2,\qquad
+ \norm{D Zv/a}^2\to\tfrac14\norm{\LL_c F}_2^2 .
+\end{equation}
+Now \eqref{quotient} and $a/(J\sqrt j)\to\sqrt2/c$ give
+\eqref{upper}. Taking finitely many independent trials and polarising
+\eqref{trial} gives the upper bounds in \cref{thm:main} by the
+min--max principle. For uniformity one may pass to a convergent
+subsequence of $K/\sqrt a$.
+
+\section{The two incoming sides}\label{volterra}
+
+For the lower bound normalise
+\[
+        \psi=v/a,\qquad F=Z\psi,\qquad \norm{D_{\PP} F}=1 .
+\]
+Here and below $F$ denotes the finite forcing. We will prove
+$\sum_S |v|^2/D^2\lesssim1$, with a uniformly small tail for
+$U/K$ large. For dyadic $R=4,8,16,\ldots$ call $KR\le U<2KR$
+a shell and use
+\[
+         L=100+\log R,\qquad w=K/R^2 .
+\]
+Only finitely many shells meet a given grid.
+
+\begin{lemma}\label{strip}
+On $U<4K$ we have $|v|\lesssim1$. In a shell,
+\[
+            h\le8w\quad\Longrightarrow\quad |v|\lesssim\sqrt{L/R}.
+\]
+On any band $U\le C_0 K$ we also have
+$|v_{il}|\lesssim_{C_0} \min(1,\sqrt{(i+l+1)/K})$.
+\end{lemma}
+
+\begin{proof}
+Take a rectangle $0\le i<I$, $0\le l<W\le K$, with
+\begin{equation}\label{rectangle}
+             IW(1+(I+W)/K)\lesssim K^2 .
+\end{equation}
+Here $I=O(K^{3/2})$, so the caps are inactive. Divide \eqref{row}
+by $x_{p+1}\asymp a$, $p=i+l$. For the unit backward differences
+we obtain
+\[
+ \Delta_i\Delta_l v_{il}=a F_{il}/x_{p+1}+e_{il}.
+\]
+Here $e_{00}=0$. For $p\ge1$ the error uses only lower values of
+$i+l$, with sum of absolute coefficients at most
+\begin{equation}\label{ep}
+ c_p=\frac{1}{4(p+1)^2}+\frac{C}{(p+1)^3}
+                         +\frac{C(1+p/K)}{K^2}.
+\end{equation}
+Indeed for active $y$ links with argument $z=k$ or $k+1$,
+\[
+ \frac{y_z}{x_{p+1}}=
+ \sqrt{1-\frac1{4(p+1)^2}}\,
+ \sqrt{1+\frac{b^2-a^2+(p+1)^2-z^2}{a^2-(p+1)^2}} .
+\]
+The second factor differs from one by $O((1+p/K)/K^2)$ since
+$|z-p|\lesssim K$. The first contributes $1/(8(p+1)^2)$ in
+absolute value to leading order. Also
+$x_p/x_{p+1}=1+O((p+1)/a^2+(p+1)^{-3})$ by the link formula.
+The missing $y_{1/2}$ in this recurrence multiplies a prescribed zero.
+
+Sum both differences from the two zero sides. The cumulative
+forcing up to $(i,l)$ is bounded by
+\begin{equation}\label{past}
+ C\left(\sum_{q=1}^{i+1}\frac1{\sqrt{q(K+q)}}\right)^{1/2}
+ \left(\sum_{q=1}^{l+1}\frac1{\sqrt{q(K+1-q)}}\right)^{1/2}
+\end{equation}
+by Cauchy--Schwarz and \eqref{D}. The two sums up to $n$ are
+comparable to $\sqrt{n/K}$ for $n\le K$. The first is comparable
+to $1+\log(n/K)$ above $K$.
+
+Let $M_p$ be the maximum of $|v|$ in the rectangle through level $p$.
+Put $B_p$ equal to $c_p$ times the number of sites on level $p$.
+For $p<d_0=\min(I,W)$,
+\[
+ M_p\le C\sqrt{(p+1)/K}+\sum_{q=1}^p B_q M_{q-1}.
+\]
+Now $B_q\le1/(4(q+1))+O((q+1)^{-2}+(q+1)/K^2)$ there.
+Thus $\prod_{q=s+1}^p(1+B_q)\lesssim ((p+1)/(s+1))^{1/4}$.
+Iteration gives
+\[
+ M_p\lesssim K^{-1/2}
+ \left(\sqrt{p+1}+(p+1)^{1/4}\sum_{s=1}^p s^{-3/4}\right)
+ \lesssim\sqrt{(p+1)/K}.
+\]
+This is why the leading constant in \eqref{ep} matters. The cost
+from the early levels is at most $C\sqrt{d_0/K}$, bounded by
+\eqref{past} at the last corner. On the rest,
+\[
+ \sum_{q\ge d_0} B_q\lesssim d_0\sum_{q\ge d_0}q^{-2}
+                    + IW(1+(I+W)/K)/K^2\lesssim1 .
+\]
+A final iteration bounds the maximum by \eqref{past} at the last
+corner up to a constant. Take $W=K$, $I\asymp K$ sufficiently
+large for a fixed band. For a nonempty strip take $I=\lceil KR\rceil$
+and $W=\min(K,\lfloor4w\rfloor)$, since $h=2l+2$ on $S$.
+These choices satisfy \eqref{rectangle} and give the stated bounds.
+\end{proof}
+
+\section{Two decreasing weights}\label{energy}
+
+The difference identity in \cite[Section 2]{Uniform} uses a function of
+$U$ and a function of $d$. We let each depend on both variables.
+Their additional differences retain the energy of neighbouring pairs.
+
+\subsection{The exact identity}
+
+Extend $\psi$ by zero on the full rectangle of labels. At any output
+let $A_\pm$ be the sum in $Z\psi$ from sources of coordinate $h\pm1$,
+and $B_\pm$ the sum from sources of coordinate $U\pm1$. Thus
+\[
+ Z\psi=A_++A_-=B_++B_-,\qquad
+ V=\alpha(A_+-A_-)+\beta(B_+-B_-)
+\]
+for real output weights $\alpha,\beta$.
+Write $\bar\alpha,\delta\alpha$ for the half-sum and half-difference
+of $\alpha$ at $h-1,h+1$, in that order. Use $U-1,U+1$ for
+$\bar\beta,\delta\beta$. Put
+\begin{equation}\label{squares}
+ E=\sum_{\mathrm{outputs}}\sum_{\sigma=\pm1}
+ \big[\delta\alpha(U,h+\sigma)|A_\sigma|^2+
+          \delta\beta(U+\sigma,h)|B_\sigma|^2\big],
+\end{equation}
+omitting directions with no source. At a source put
+$\alpha_\pm=\bar\alpha(U\pm1,h)$, $\beta_\pm=\bar\beta(U,h\pm1)$,
+and
+\begin{align}
+ W={}&\alpha_-(x_\ell^2-y_k^2)-\alpha_+(x_{\ell+1}^2-y_{k+1}^2)
+       \label{diagonal}\\
+ &+\beta_-(x_\ell^2-y_{k+1}^2)-\beta_+(x_{\ell+1}^2-y_k^2).\notag
+\end{align}
+Then
+\[
+ \Rs\langle Z\psi,V\rangle_{\mathrm{full}}= E+\sum_S W|\psi|^2 .
+\]
+Indeed the first pairing is $\sum\alpha(|A_+|^2-|A_-|^2)$.
+Group by the source $h$. The half-difference gives the first
+squares in \eqref{squares}. In the remaining terms two sources
+linked to the same output also meet at the opposite corner of
+a unit square. The means are equal, the link products are equal
+and the signs are opposite. This leaves the diagonal in
+\eqref{diagonal}. The calculation for $B$ is identical with the
+other grouping. Zero end links include the caps in this identity.
+
+On $S$ both $\tau$ and $h$ are even and at least two, with
+$h\le 2K$. The only possible exterior outputs have $h=2H$.
+There we take $\beta=0$, $\alpha\ge0$, so their contribution is
+$-\alpha|Z\psi|^2$. We obtain
+\begin{equation}\label{pair}
+             E+\sum_S W|\psi|^2\le\Rs\langle F,V\rangle_{\PP}.
+\end{equation}
+
+\subsection{The weights}
+
+In the bulk the leading choices are $2K$ and $Kr/U$. Their
+diagonal cancels the term linear in $d$. We vary the first slightly
+in $h$ for a positive square, and use a slowly decreasing common
+factor to make the losses at the incoming side summable. For
+$\tau\ge1$, $1\le h\le2H$ put
+\begin{align}
+ l_U&=100+\log(U/K),\qquad \phi=l_U^{-4},\qquad
+ \chi=\min(1,U\sqrt h/K^{3/2}),\nonumber\\
+ b_0&=1+(1-\sqrt{\tau/K})_+,\qquad
+ \beta=\phi b_0(Kr/U)\chi,\qquad \alpha_0=\tau\beta/h,\label{weights}\\
+ A(h)&=2K+\frac{K}{8\pi}\int_h^{2H}\frac{\dd z}{\sqrt{z(2H-z)}},
+ \qquad \lambda=\min(1,(3-U/K)_+),\nonumber\\
+ \alpha&=\lambda\alpha_0+(1-\lambda)\phi A(h).\nonumber
+\end{align}
+Here $A(h)$ is between $2K$ and $2K+K/8$. The choice
+$\alpha_0=(\tau/h)\beta$ will handle the singular $x$ link.
+The functions $\beta$ and $\beta/h$ decrease in $U$, and
+$\beta/h$ decreases in $h$. Thus $E\ge0$.
+
+At a retained output and either sign having a source,
+\begin{equation}\label{CS}
+ \alpha^2/D^2\lesssim\delta\alpha(U,h\pm1),\qquad
+ \beta^2/D^2\lesssim\delta\beta(U\pm1,h).
+\end{equation}
+Indeed write $f=\sqrt{U\tau}$, $g=\sqrt{hr}$. Then
+$\beta\lesssim\phi r\sqrt{h/K}\lesssim\phi g$.
+For $\tau\ge K/2$ we have $f\asymp U$ and
+$-\partial_U\beta\ge4\beta/(U l_U)$ by the common factor.
+Below this range the derivative of $b_0$ gives
+$-\partial_U\beta\gtrsim\beta/f$. Integrate on the interval
+of length two defining $\delta\beta$, one endpoint being the
+output. The values of $f,\beta,l_U$ remain comparable within it.
+This proves the second bound since $l_U\phi\le1$.
+
+Likewise $-\partial_h\alpha_0\ge\alpha_0/(2h)$ away from bends.
+On the first unit of the interval from $h$ towards $h\pm2$ the
+values of $h,r$ are comparable to the initial ones. Indeed $r\ge2$
+at the output and $h\ge3$ when the minus direction occurs.
+Thus $\delta\alpha_0\gtrsim\alpha_0/h$, sufficient since
+$\alpha_0\lesssim fg/h$. Also $\delta A\gtrsim K/g$, sufficient
+for $\phi A$ where $1-\lambda>0$ since then $f\gtrsim K$.
+Convexity of the square gives \eqref{CS}. With \eqref{pair} this
+bounds the right hand side there by $C\sqrt E$, so
+\begin{equation}\label{halfE}
+               \half E+\sum_S W|\psi|^2\lesssim1 .
+\end{equation}
+
+\subsection{Cancellation in the bulk}
+
+Let $G_R$ consist of the sites in the shell with $h>8w$.
+\begin{lemma}\label{budget}
+For the weights \eqref{weights},
+\[
+          E+\sum_{R} L^{-4}\sum_{G_R}|v|^2/K^2\lesssim1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $p=a^2-b^2=a-1/4$ and $C_\ell=(a^2-\ell^2)/(4(4\ell^2-1))$.
+Then $x_\ell^2=(a^2-\ell^2)/4+C_\ell$ through the top zero link
+and $\ell\ge1$ on $S$. We can use $y_k^2=(b^2-k^2)/4$ for a
+lower bound on $W$. Indeed the exception $k=1/2$ on $S$ requires
+$d=J$, $u=J+1$. There $\beta_+=0$ and the coefficient of $y_k^2$
+is nonpositive. Substitution gives
+\begin{align}
+ W&\ge W_0+C_\ell(\alpha_-+\beta_-)-C_{\ell+1}(\alpha_++\beta_+),
+       \label{W}\\
+ 4W_0&=(p-Ud)(\alpha_--\alpha_++\beta_--\beta_+)
+                 +d(\alpha_-+\alpha_+)+U(\beta_-+\beta_+).\notag
+\end{align}
+
+On $G_R$ all four corners have $\chi=1$ since $U-1\ge U/2$,
+$h-1\ge h/2$. Both differences in \eqref{W} are nonnegative,
+so the correction is favourable. Write $\phi_\pm=\phi(U\pm1)$,
+$m=(\phi_-+\phi_+)/2$, $\Delta=\phi_--\phi_+$,
+$B=U(\phi_-/(U-1)+\phi_+/(U+1))/2$. Then
+\[
+ 4W_0=\bar A\Delta(p-Ud)+2d\bar A m+2KB(H-2d+p/U).
+\]
+Here $\bar A$ is averaged at $h\pm1$. The two terms
+$2d(2K)m$ and $-4Kmd$ cancel. More precisely
+$0\le U\Delta\le m/4$ by the derivative of $\phi$, and
+$B-m=(m+U\Delta/2)/(U^2-1)$. Since
+$|\bar A-2K|\le K/8$ and $|d|\le K$, this leaves
+$W\gtrsim K^2 L^{-4}$.
+
+In the rest of the shell put $\theta=\min(1,\sqrt{h/w})$.
+Here $\chi\lesssim\theta$ at all required corners, so
+\[
+ |\beta_--\beta_+|\lesssim L^{-4}K^2\theta/(Uh),\qquad
+ |\alpha_--\alpha_+|\lesssim L^{-4}K/U .
+\]
+The first follows by differentiation in $h$, since $h\pm1\asymp h$.
+Using $C_{\ell+1}\le C_\ell\lesssim a^2/U^2\lesssim UK$ and
+$|p-Ud|\lesssim UK$, \eqref{W} gives
+\[
+                W\ge-C L^{-4}(K^2+K^3\theta/h) .
+\]
+We have $\sum_{1\le h\le8w}\theta/h\lesssim1$ by comparison
+with $(wh)^{-1/2}$. By \cref{strip} the loss in
+\eqref{halfE} is $O(L^{-4}(KR)K^3 L/(Ra^2))=O(L^{-3})$ per shell.
+
+Finally on $U<4K$ we claim $W\ge-C K^2\sqrt{K/h}$.
+Indeed throughout the required neighbourhood
+\[
+ \beta\lesssim K,\quad \alpha\lesssim K\sqrt{K/h},\qquad
+ |\partial_h\beta|+|\partial_U\alpha|\lesssim\sqrt{K/h}.
+\]
+For the derivatives use $\chi\lesssim\sqrt{h/K}$,
+$|\partial_h\chi|\le\chi/(2h)$, $\tau|\partial_U(\beta/h)|
+\lesssim\beta/h$ and $|\lambda'|\le1/K$ on each smooth piece.
+This proves the claim for $W_0$. When $U+1>2K$ it also bounds
+the loss in the correction since $\ell\gtrsim K$ and
+$0\le C_{\ell+1}\le C_\ell\lesssim K^2$.
+Otherwise let $B_*$ be the mean of $\beta/h$ at the four
+corners $(U\pm1,h\pm1)$. On these corners
+$\alpha=\tau\beta/h$. Monotonicity of $\beta/h$ in both
+variables gives
+\[
+ \alpha_-+\beta_-\ge(\tau+h-2)B_*,\qquad
+ \alpha_++\beta_+\le(\tau+h+2)B_* .
+\]
+Now $\tau+h-2=2\ell$ and
+$(2\ell-1)C_\ell\ge(2\ell+3)C_{\ell+1}$.
+This makes the correction nonnegative even at $\ell=1$.
+Summing the claimed lower bound against $|\psi|^2$ costs
+$O(K^4/a^2)$ by \cref{strip}. Use \eqref{halfE} and
+$K^4\asymp a^2$ to finish.
+\end{proof}
+
+\section{What remains at the free wall}\label{walls}
+
+The input norm uses $D^{-2}$, singular at both ends of the row
+as the grid grows. We now specify the narrow band where the
+unweighted bulk bound must be improved.
+
+\begin{proposition}{The strip at the free wall}{band}
+For sufficiently large dyadic $R$ put $Y=wL^{16}$. If $Y\ge1$,
+\begin{equation}\label{improve}
+          \sum_{G_R,\ r\le Y}|v|^2/K^2\lesssim L^{-23}.
+\end{equation}
+\end{proposition}
+
+We prove this in the next two sections. First we give the deduction.
+On bounded $U/K$, \cref{strip} and \eqref{D} suffice, since
+$\sum D^{-2}$ on such a band is bounded by summing the two
+inverse square roots separately. In a shell,
+\begin{equation}\label{shellweight}
+ D^{-2}\asymp K^{-2}\sqrt{w/\min(h,r)},\qquad
+               \sum_{G_R}|v|^2/K^2\lesssim L^4 .
+\end{equation}
+On $h\le8w$ the sum of $D^{-2}$ is $O(1/R)$, giving input mass
+$O(L/R^2)$ by \cref{strip}. Where $\min(h,r)>Y$,
+\eqref{shellweight} gives cost $O(L^{-4})$. This handles all
+remaining sites if $Y<1$.
+
+Assume $Y\ge1$. Then $K\ge R^2/L^{16}$, so
+$KR/a\lesssim L^{16}/R=o(1)$ and $3Y/K=o(1)$ as $R$ increases.
+Every angular site at a given $U$ in the shell is present.
+For edges $e$ joining consecutive sites of $G_R$ at fixed $U$
+write $r_e$ for the midpoint of their $r$ coordinates. We have
+\begin{equation}\label{edges}
+                    \sum_e \frac{Kr_e}{U^2}|\Delta_e v|^2\lesssim L^4 .
+\end{equation}
+Indeed the sources $(\ell,k),(\ell-1,k+1)$ have at $(\ell-1,k)$
+the sum $B_+=(x_\ell v'-y_{k+1}v'')/a$, using their values
+$v',v''$ in that order. Its weight in \eqref{squares} is at least
+$c_* L^{-4}Kr_e/U^2$ for some $c_*>0$ by taking the difference
+of $\phi(U)/U$ in \eqref{weights}. Also $x_\ell\asymp a$ and
+$|x_\ell-y_{k+1}|\lesssim UK/a$ by subtraction of squares.
+Thus the left side of \eqref{edges} costs at most
+$C L^4 E+C(K^4/a^4)\sum_{G_R}|v|^2$, which suffices.
+
+For $8w<h\le Y$, telescope along the row from $h$ to an even
+$s\in(Y,3Y]$ and average. Cauchy--Schwarz gives
+\[
+ |v(h)|^2\lesssim Y^{-1}\sum_{Y<s\le3Y}|v(s)|^2+
+ Y\sum_{8w<j,\ j+2\le3Y}|v(j+2)-v(j)|^2 .
+\]
+On these edges $r_e\asymp K$. Multiply by \eqref{shellweight},
+using $\sum_{h\le Y}\sqrt{w/h}\lesssim\sqrt{wY}$, and sum
+over rows. By \eqref{edges} the cost is
+\[
+ O\left(L^4\sqrt{w/Y}+Y\sqrt{wY}\,R^2 L^4/K^2\right)
+                 =O(L^{-4}+L^{28}/R^2).
+\]
+
+At the other end the edge weight degenerates. For $r\le w$
+write $v_r$ for the row values and telescope to odd $s\in(w,3w]$.
+Use weights $r,r+2,\ldots,s-2$ in Cauchy--Schwarz and average
+over the $\gtrsim w$ choices. This gives
+\[
+ |v_r|^2\lesssim\frac1w\sum_{w<s\le3w}|v_s|^2
+     +(1+\log(w/r))\sum_{j+2\le3w} j|v_{j+2}-v_j|^2 .
+\]
+Here $Kr_e/U^2\asymp wj/K^2$ on an edge from $j$ to $j+2$.
+For $1\le z\le w$, integrate $r^{-1/2}(1+\log(w/r))$ from
+zero to $z$. By \eqref{shellweight} and \eqref{edges},
+\[
+ \sum_{G_R,\ r\le z}|v|^2/D^2
+       \lesssim L^4\sqrt{z/w}\,(1+\log(w/z)).
+\]
+At $z=wL^{-16}$ this is $O(L^{-4}(1+\log L))$, with an empty
+sum if $z<1$. In the remaining band $wL^{-16}<r\le Y$, the
+weight relative to $K^{-2}$ is $O(L^8)$. \Cref{prop:band}
+therefore gives cost $O(L^{-15})$.
+
+All these bounds are summable over dyadic $R$. Consequently,
+subject to \cref{prop:band},
+\begin{equation}\label{tight}
+ \sum_S |v|^2/D^2\lesssim1,\qquad
+ \lim_{b_*\to\infty}\ \sup\sum_{U>b_* K}|v|^2/D^2=0 ,
+\end{equation}
+where the supremum is over the normalised arrays and the spin
+range of \cref{thm:main} for sufficiently large $K$.
+
+\section{Transport in a squared radial coordinate}\label{transport}
+
+Fix a large shell with $Y=wL^{16}\ge1$.
+The coordinate $r=2n+1$ counts columns from the free edge, with
+$n=0$ at the edge. In the next estimate we need many more than
+the first $Y$ columns. Take
+\begin{equation}\label{scales}
+ U_0=KR,\quad N=\lfloor wL^{320}\rfloor,\quad X=L^{800},
+ \quad P=0.51,\qquad \mu=\frac{K U_0^2}{8a^2}\asymp 1/w.
+\end{equation}
+The large fixed powers serve only to separate the errors. The
+important comparisons are $N/K\le L^{320}/R^2=o(1)$ and
+$U_0\sqrt X/a\lesssim L^{416}/R=o(1)$. We use $L^C$ for fixed
+powers, which can change between lines.
+
+On columns $0\le n\le N$, hence $d=J-2n$, take common nodes
+$U$ in steps of two. With $v_n(U)$ the value at the node, form
+the piecewise linear interpolants
+\[
+               f_n(T_U)=v_n(U)/\sqrt R,\qquad T_U=(U/U_0)^2 .
+\]
+All cells meeting $I=[1,2X]$ have $U$ coordinates between
+$U_0/2$ and $2U_0\sqrt X$. The caps are inactive, $h\asymp K$,
+and all the nodes lie in the sets $G_{R'}$ of their own shells.
+
+\begin{lemma}\label{diff}
+With $\partial=\partial_T$ and norms over $I$,
+\begin{align}
+ \sum_{n=0}^N\norm{T^{-P/2} f_n}_2^2 &\lesssim wL^4,\label{mass}\\
+ \sum_{n<N}\norm{(\partial-\mu)f_n-(\partial+\mu)f_{n+1}}_2
+                                    &\lesssim L^C/R .\label{diffres}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Use full cells meeting $I$ for upper bounds. Write
+\[
+ \eta_U=T_{U+2}-T_U=4(U+1)/U_0^2,\qquad
+ \eta_*=\max\eta_U\lesssim L^{400}/(KR).
+\]
+On each cell denote the two values by $b_n$ and $b_n+e_n$,
+suppressing $U$. In the sum for \eqref{mass}, convexity and
+$\eta_U T_U^{-P}/R\lesssim 2^{(1-2P)j}/(R U_0)$ for
+$2^j U_0\le U<2^{j+1}U_0$ give an upper bound
+\[
+ \frac{C K^2}{R U_0}\sum_{j\ge-1}2^{(1-2P)j}
+                  (L+j\log 2)^4\lesssim wL^4
+\]
+by \cref{budget}. Each endpoint is used at most twice and
+its neighbour has comparable $U$. Dropping the weight costs
+$O(X^P)$, so also
+\begin{equation}\label{B}
+ B=\sum_{n,U}\eta_U(|b_n|^2+|b_n+e_n|^2)\lesssim L^C w .
+\end{equation}
+
+At $(\ell,k)$ of column $n<N$ use output $Q=(\ell,k+1)$,
+between the two columns. Put
+$x=x_{\ell+1}$, $\widetilde x=x_\ell$, $y=y_{k+1}$,
+$\widetilde y=y_{k+2}$. For any of these $x_i,y_j$ we have
+\[
+ 4(x_i^2-y_j^2)=a^2-b^2-(i-j)(i+j)+(a^2-i^2)/(4i^2-1).
+\]
+Here $i+j=U+1+O(1)$ and $i-j=K+O(N+1)$. Relative to $K(U+1)$,
+the total error from replacing the right side by $-K(U+1)$ is
+\[
+ O\left((N+1)/K+1/U+a/(KU)+a^2/(KU^3)\right)=O(R^{-1}).
+\]
+Each link is $(a/2)(1+O(R^{-1}))$, since
+$U^2/a^2\lesssim L^{832}/R^2$ and $i,j\asymp U$. Consequently
+\begin{equation}\label{drift}
+ \frac{x_i-y_j}{x}
+   =-\frac{K(U+1)}{2a^2}(1+O(R^{-1}))
+   =-\mu\eta_U(1+O(R^{-1})).
+\end{equation}
+This last equality is the reason for squaring the radial coordinate.
+
+The exact equation at $Q$ is
+\begin{align*}
+ a F(Q)/\sqrt R
+ &=x(b_n+e_n)-yb_n+\widetilde x b_{n+1}
+                         -\widetilde y(b_{n+1}+e_{n+1})\\
+ &=x(e_n-e_{n+1})+(x-y)b_n
+  +(\widetilde x-\widetilde y)b_{n+1}+(x-\widetilde y)e_{n+1}.
+\end{align*}
+Divide by $x\eta_U$ before approximating any link. By \eqref{drift}
+the absolute residual in \eqref{diffres} is bounded on this cell by
+\begin{equation}\label{three}
+ C\left(\frac{|F(Q)|}{\sqrt R\,\eta_U}+
+ \frac\mu R(|b_n|+|b_{n+1}|)+\mu(|e_n|+|e_{n+1}|)\right).
+\end{equation}
+The last term includes linear interpolation inside the cell.
+
+For the first term $G_n$ in parentheses, $D_Q^2\asymp
+U\sqrt{K(n+1)}$ and $\eta_U^{-1}\lesssim U$.
+All $(n,U)$ give distinct outputs, hence
+\[
+ \sum_{n<N}\sqrt{K(n+1)}\norm{G_n}_2^2\lesssim 1/R,\qquad
+ \sum_{n<N}\norm{G_n}_2\lesssim R^{-1/2}(N/K)^{1/4}
+                                      \le L^{80}/R .
+\]
+The second term costs $O(\mu\sqrt{NB}/R)=O(L^C/R)$
+by \eqref{B} and Cauchy--Schwarz.
+
+For the increments use the two $A$ squares at $Q$,
+\[
+ A_+=\frac{\sqrt R}a(x(b_n+e_n)-yb_n),\qquad
+ A_-=\frac{\sqrt R}a(\widetilde x b_{n+1}
+                      -\widetilde y(b_{n+1}+e_{n+1})).
+\]
+Their weights in \eqref{squares} are $\gtrsim L^{-4}$ by
+\eqref{weights}, since $-A'(h)\gtrsim1$ and $l_{U+1}\asymp L$.
+This includes the half-difference reaching $2H$.
+By \eqref{drift} and \cref{budget},
+\[
+ \sum_{n<N,U}\eta_U(|e_n|^2+|e_{n+1}|^2)
+       \lesssim L^4\eta_*/R+(\mu\eta_*)^2 B .
+\]
+Thus the last term in \eqref{three} costs at most
+\[
+ C\mu\sqrt N\big(L^2\sqrt{\eta_*/R}+\mu\eta_*\sqrt B\big)
+ \lesssim L^C\left(\frac1{\sqrt{wKR^2}}+\frac R{K^2}\right)
+ \lesssim L^C/R^2
+\]
+as $w=K/R^2$ and $K\ge R^2/L^{16}$. This proves \eqref{diffres}.
+\end{proof}
+
+\section{Moving a test off the wall}\label{dual}
+
+Here we prove \cref{prop:band}. A test on one column will
+move through the others by the Fourier multiplier
+$(\ii\xi-\mu)/(\ii\xi+\mu)$. This preserves its norm. Merely
+knowing the norm would allow the test to move far beyond the
+available interval. We remove a little of its low frequencies
+to control its first moment too.
+
+\begin{lemma}\label{off}
+Under \eqref{scales}, $wL^{16}\ge1$ and the two estimates in
+\cref{diff},
+\[
+              \sum_{0\le m\le Y}\int_1^5|f_m(T)|^2\dd T
+                         \lesssim w L^{-23}.
+\]
+\end{lemma}
+\begin{proof}
+Put $a_j=\norm{T^{-P/2}f_j}_{L^2(I)}$ and
+$e_j=(\partial-\mu)f_j-(\partial+\mu)f_{j+1}$, reusing the
+increment letter now for the residual. Fix $m\le Y$ and a unit
+$L^2$ test $g$ supported in $[1,5]$, extended by zero to the line.
+Use
+\[
+ B_b g(T)=\int_{-\infty}^T e^{-b(T-s)}g(s)\dd s\qquad(b>0).
+\]
+It maps $L^2$ to $H^1$ and $(\partial+b)B_b=1$. Set
+\begin{equation}\label{prop}
+ \epsilon=L^{-80},\quad g_0=(1-\epsilon B_\epsilon)^2g,\qquad
+ p_i=B_\mu g_i,\quad g_{i+1}=g_i-2\mu p_i .
+\end{equation}
+These functions vanish below $1$ and $p_i(1)=0$.
+The discarded part $g-g_0$ is the convolution of $g$ with
+$\one_{t\ge0}(2\epsilon-\epsilon^2t)e^{-\epsilon t}$.
+Since $\norm g_1\le2$, translating this kernel by $s\in[1,5]$
+and substituting $u=\epsilon t$ gives
+\begin{equation}\label{discard}
+ \norm{T^{P/2}(g-g_0)}_{L^2(1,\infty)}
+ \lesssim \epsilon^{(1-P)/2}=L^{-19.6}.
+\end{equation}
+
+With the unitary Fourier transform,
+\[
+ \widehat g_i=z^i Q\,\widehat g,\qquad
+ z=\frac{\ii\xi-\mu}{\ii\xi+\mu},\qquad
+ Q=\left(\frac{\ii\xi}{\ii\xi+\epsilon}\right)^2 .
+\]
+We have $|z|=1$, $|Q|=\xi^2/(\xi^2+\epsilon^2)$ and
+$|Q|/|\ii\xi+\mu|^k\le\epsilon^{-k}$ for $k=1,2$.
+Using $p_{i+1}-p_i=-2\mu B_\mu^2 g_i$, Plancherel gives
+\begin{equation}\label{prop-norm}
+ \norm{g_i}_2\le1,\qquad \norm{p_i}_2\le\epsilon^{-1},\qquad
+ \norm{p_{i+1}-p_i}_2\le2\mu\epsilon^{-2}.
+\end{equation}
+Since $|Q'|\le2/\epsilon$, $|z'|=2\mu/(\xi^2+\mu^2)$ and
+$\norm{Tg}_2\le5$, differentiation in frequency gives, for $i\le N$,
+\[
+ \norm{Tg_i}_2\le5+2/\epsilon+2i\mu/\epsilon^2\lesssim L^{480},
+ \qquad
+ \norm{T^{P/2}g_i}_{L^2(1,\infty)}\lesssim L^{122.4}.
+\]
+The last inequality is interpolation with exponent $P/2$.
+
+Let $\zeta$ be one through $X$ and decrease linearly to zero at
+$2X$. For $m\le j<k\le N$, test $e_j$ against $\zeta p_{j-m}$
+on $I$. The test vanishes at both ends and
+$(\partial+\mu)p_i=g_i$, $(\partial-\mu)p_i=g_{i+1}$.
+Integration by parts yields
+\begin{align*}
+ \langle e_j,\zeta p_{j-m}\rangle
+  &=-\langle f_j,\zeta g_{j-m}\rangle
+    +\langle f_{j+1},\zeta g_{j+1-m}\rangle\\
+  &\quad-\langle f_j-f_{j+1},\zeta' p_{j-m}\rangle .
+\end{align*}
+Sum over $j$ and use \eqref{diffres} and \eqref{prop-norm}.
+We obtain
+\[
+ |\langle f_m,\zeta g_0\rangle|
+ \lesssim L^{122.4}a_k+\epsilon^{-1}L^C/R+|E_{m,k}|.
+\]
+Here the last terms must be summed by parts once more, now in $j$,
+\begin{align*}
+ E_{m,k}&=\langle f_m,\zeta'p_0\rangle
+    -\langle f_k,\zeta'p_{k-1-m}\rangle\\
+ &\quad+\sum_{j=m+1}^{k-1}
+             \langle f_j,\zeta'(p_{j-m}-p_{j-1-m})\rangle .
+\end{align*}
+Indeed $\norm{T^{P/2}\zeta'}_\infty\lesssim X^{P/2-1}=L^{-596}$,
+so \eqref{mass} and \eqref{prop-norm} give
+\[
+ |E_{m,k}|\lesssim L^{-596}
+  \left(\epsilon^{-1}(a_m+a_k)+\mu\epsilon^{-2}\sqrt N L^2\sqrt w\right)
+ \lesssim L^{-516}(a_m+a_k)+L^{-274}.
+\]
+The factor $\mu$ on the interior terms removes any dependence on
+the width $w$, which can be arbitrarily large at fixed $R$.
+
+Since $Y\ge1$, we have $N\asymp wL^{320}$ and $Y<N/2$.
+Average over $N/2\le k\le N$. The mean of $a_k$ is
+$O(L^2\sqrt{w/N})=O(L^{-158})$ by \eqref{mass}.
+Also $\epsilon^{-1}L^C/R=O(L^{-100})$ as $R\to\infty$.
+Using \eqref{discard} and $\zeta g=g$ gives
+\[
+ |\langle f_m,g\rangle|\lesssim L^{-35.6}+L^{-19.6}a_m .
+\]
+Taking the supremum over $g$, squaring and summing over
+$m\le Y$ costs $O(wL^{16-71.2}+wL^{4-39.2})$, as required.
+\end{proof}
+
+For each node in the shell the cell to its right lies in $[1,5]$
+for large $R$, and has length $\asymp1/U_0$. The integral of
+$|(1-t)x+ty|^2$ from zero to one is at least $|x|^2/4$.
+Applying this to $x=v_n(U)/\sqrt R$ and summing disjoint cell
+interiors at fixed $n$ gives
+\[
+ \sum_{G_R,\ r\le Y}|v|^2/K^2\lesssim
+ \frac{R U_0}{K^2}\sum_{n\le Y}\int_1^5|f_n|^2\dd T\lesssim L^{-23},
+\]
+since $RU_0/K^2=1/w$. This proves \cref{prop:band} and
+hence \eqref{tight}. In particular \eqref{quotient} gives
+$q\gtrsim a$.
+
+\section{Compactness of the low states}\label{compact}
+
+Here is a consequence of the tail estimate which does not require
+a choice of domain for \eqref{operator}. On the cells of
+\cref{limit} embed $D^{-1}v$ isometrically into $L^2(\Om)$
+by the step function
+\[
+                  \mathcal I_K v=\frac{v_{il}}{D_S(i,l)\sqrt{A_{il}}},
+\]
+set to zero off the grid.
+For each fixed $M$, all these functions with $\norm{D Zv/a}\le M$
+form a relatively compact set as the spins vary in the range of
+\cref{thm:main}.
+
+Indeed we may take $K\to\infty$, since bounded $K$ allows only
+finitely many matrices, all injective on the source side.
+By homogeneity \eqref{tight} gives uniform tightness in $s$,
+since $\cosh s_i=1+2(i+1)/K$.
+On any bounded strip the unweighted steps $v_{il}$ are bounded
+by \cref{strip}. In addition
+\[
+                   \sum_{i,l}|\Delta_i\Delta_l v_{il}|\lesssim1
+\]
+on its cells, with a constant depending on the strip and $M$.
+The absolute forcing sum is bounded by \eqref{past}. For the
+errors use \eqref{ep}, at most $p+1$ cells on level $p$, and
+the corner estimate in \cref{strip}. The singular part is
+bounded by a constant times
+$K^{-1/2}\sum_{p\le C K}(p+1)^{-1/2}$, and the regular part by
+$O(K^2/K^2)$.
+
+Thus $v$ on this strip is a sum of indicators of upper right
+rectangles with bounded sum of absolute coefficients. This follows
+by summing its mixed differences from the two zero sides. These
+indicators form a compact set in $L^2$ as their corners vary in
+a compact rectangle. Replacing them by a finite net approximates
+all the sums by a bounded set in a fixed finite-dimensional space.
+Finally $\mathcal I_K v-v/2$ tends to zero there in $L^2$ by
+\eqref{mesh}, boundedness and dominated convergence.
+Together with the tail this proves the compactness assertion.
+
+For any one grid, orthonormal right singular vectors at levels
+$q_i\le Ma$ are $D^{-1}v_i$ with $\norm{D Zv_i/a}\le M/2$.
+Their images are pairwise at distance $\sqrt2$. A relatively
+compact set contains only a bounded number of points at that
+separation. This finishes \cref{thm:main}. We have not
+identified all possible limits of the embedded states.
+
+\section{An exact trial below 3.14}\label{cert}
+
+We give the only computer-assisted part of the argument.
+Take $c=\sqrt2$ and write $z=e^{-s}$,
+$H_z=1-2z\cos t+z^2$. The test will have the form
+\[
+ F=H_z^2 V,\qquad
+ V=\sum_{n=0}^{63} v_n(z)\sin((n+\half)t).
+\]
+This removes the denominator in \eqref{operator}. All operations
+in the squared norms become polynomial after the change of variable.
+We use continuous piecewise polynomials, zero at $z=1$, with
+$v_n(z)=O(z^3)$ at zero.
+
+These tests are admissible in \eqref{upper} by approximation.
+Cut off the coefficients of $V$ smoothly in $s$ between $S$ and
+$S+1$ with bounded first derivative. The tail of $F$ and its
+first and mixed derivatives is $O(e^{-3s})$, and the potential
+is $O(e^{2s})$ there. Thus the error in both norms tends to zero.
+On the remaining compact interval approximate the coefficients of
+$V$ in $H^1$ by smooth ones vanishing at $s=0$ and supported in
+a slightly larger interval, for instance by odd reflection and
+convolution. Multiplication by $H_z^2$ is retained in the
+approximation. The potential times $H_z^2$ is bounded there, since
+$\cosh s-\cos t=H_z/(2z)$. This proves convergence also for
+$\LL_c F$, including at the singular corner.
+
+\subsection*{Specification of the witness}
+
+The first row of \texttt{trial.txt} gives the number of modes
+$64$, the degree $36$ and the number $10$ of dyadic cells.
+Use $0\le x\le1$ on each cell. In order $k=1,\ldots,10$
+take $w=1+x$, $z=2^{-k}w$. On one last cell take
+$w=x$, $z=2^{-10}w$. For each cell the next $37$ rows of integers
+$c_{in}$ specify
+\[
+        v_n(z)=\left(\frac{w}{w(1)}\right)^3
+               \sum_{i=0}^{36} c_{in}\,\mathrm T_i(2x-1)
+\]
+with $\mathrm T_i$ the Chebyshev polynomials of the first kind.
+A common scalar cancels. The verifier checks all joins and endpoints.
+
+Let $C$ and $S$ multiply a half-odd sine series by $2\cos t$ and
+$2\sin t$ respectively, with $S$ producing cosines. The two
+first entries on input $(v_0,v_1,\ldots)$, one for each map, are
+$v_1-v_0$ and $v_0+v_1$ by reflection. For indices $i\ge1$ they
+are $v_{i-1}+v_{i+1}$ and $v_{i+1}-v_{i-1}$, using zero padding.
+With $f=(1+z^2-zC)^2v$ the sine coefficients of $F$, the cosine
+coefficients of $\LL_{\sqrt2}F$ are
+\begin{equation}\label{verify}
+ -(2i+1)w f_i'(x)
+ +\frac{1-z^2}{8z^2}
+       \left[S\left(2zf+(1+z^2)Cf+4z^3v\right)\right]_i .
+\end{equation}
+Indeed $\partial_s=-w\partial_x$. The largest index required is
+$67$. For each norm integrate the sum of squared coefficients with
+$\dd x/w$ on every cell. All divisions are exact in $\mathbb Q[x]$.
+The common angular norm squared $\pi/2$ cancels.
+
+The program \texttt{verify.py} evaluates these expressions with
+rational arithmetic. For $Q=2\norm{\LL_{\sqrt2}F}_2/\norm F_2$
+its integer comparison gives
+\[
+                    31372364472<10^{10}Q<31372364473 .
+\]
+This proves \eqref{number}. The file \texttt{search.py} uses
+floating-point linear algebra to propose coefficients. No
+optimality property of its output is used.
+
+\paragraph{Open questions.}
+Does the infimum in \eqref{upper} give the actual limit?
+Does the same order of growth hold as a lower bound for every
+choice of five spins when $j$ is replaced by the second smallest
+outer spin? Even on \eqref{family} the estimates here allow
+the constants to deteriorate when $J/\sqrt j$ tends to zero or
+infinity.
+
+\section{How the results were found, and the use of AI}\label{history}
+While checking an earlier paper, a session of Anthropic's Claude had computed $q/J$ for
+many sets of spins. The ratio seemed to grow with the second smallest outer spin, and the
+least values came from the family \eqref{family} with $J$ near $2\sqrt j$, where they were
+about $3.2\sqrt j$. OpenAI's Codex took this up. It found the proofs of this paper and
+first wrote them. Its first lower bound lost the square root of a logarithm at the free
+wall. The weights of \cref{energy} and the moving test function of
+\cref{transport,dual} removed that loss.
+
+\paragraph{Use of AI.}
+Three further Codex sessions read the whole paper, and two more read it together with its
+sequel on arbitrary bounded spin differences. A session of Claude then went through the
+paper line by line and derived its proofs again. It tested the identity of \cref{energy}
+with random weights on $72$ grids and repeated the exact calculation of \cref{cert}. With
+its own form of the operator it followed the family along $K^2=2a$ up to $j=1023.5$, where
+$q/(J\sqrt j)$ is $3.076$. These tests are not part of the proofs. The same session set the
+paper in its present form. The paper has not yet been read by an independent human expert,
+and it has not been formalised.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Sharp}
+J.~Z. Fitch, The sharp five-valent gap at common spin one half, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\end{thebibliography}
+
+\end{document}

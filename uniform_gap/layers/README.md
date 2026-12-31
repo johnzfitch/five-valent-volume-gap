@@ -10,6 +10,8 @@ It continues *The Sharp Slope on Every Fixed-Difference Ray*. That paper bounds 
 
 **Open.** The growth when the gap m also grows, when two of A, B, C are equal, when they do not agree modulo one, and for the half-odd J that Theorem 1.1 leaves out. The lower bound 4√(10 − 6√2) J for all five spins, and the sharp gap for every common spin.
 
+**Proved since, in part.** A later draft, [*The Crossover for Four Spins of Bounded Diameter*](../growth/diameter.pdf), covers equal spins, both residues and all half-odd J, with the exact order √B, when the four outer spins stay close together and J is comparable to √B.
+
 The paper uses the transfer of the slope paper, one lemma of *The Three-Spin Limit of the Five-Valent Volume Operator*, and Sections 2 and 3 of *A Uniform Volume Gap at Equal Weights*. All three are also drafts.
 
 ## The programs

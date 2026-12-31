@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460">
+<title>Two comparisons on the finite half-step family</title>
+<rect width="1080" height="460" rx="14" fill="#f7f9f6"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="35" y="37" font-size="24" fill="#123942" font-weight="650" text-anchor="start">The half-step family on finite grids</text>
+<text x="1046" y="36" font-size="16" fill="#47616a" font-weight="400" text-anchor="end">K = J + ½      a = 2j + 1</text>
+<path d="M35 55 L1046 55" stroke="#cfdad9" fill="none"/>
+<text x="35" y="87" font-size="18" fill="#123942" font-weight="600" text-anchor="start">How the normalisation changes the drift</text>
+<text x="570" y="87" font-size="18" fill="#123942" font-weight="600" text-anchor="start">How the ratio varies at K = 48</text>
+<text x="35" y="112" font-size="15" fill="#47616a" font-weight="400" text-anchor="start">K² = 2a</text>
+<text x="570" y="112" font-size="15" fill="#47616a" font-weight="400" text-anchor="start">q / (K √(a/2))</text>
+<text x="295" y="112" font-size="16" fill="#ac491c" font-weight="600" text-anchor="start">q / (J √j)</text>
+<text x="429" y="112" font-size="16" fill="#00796e" font-weight="600" text-anchor="start">q / a</text>
+<path d="M85 348.4210526315791 L495 348.4210526315791" stroke="#cfdad9" fill="none"/>
+<text x="75" y="353.4210526315791" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.05</text>
+<path d="M85 292.6315789473685 L495 292.6315789473685" stroke="#cfdad9" fill="none"/>
+<text x="75" y="297.6315789473685" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.15</text>
+<path d="M85 236.84210526315792 L495 236.84210526315792" stroke="#cfdad9" fill="none"/>
+<text x="75" y="241.84210526315792" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.25</text>
+<path d="M85 181.05263157894734 L495 181.05263157894734" stroke="#cfdad9" fill="none"/>
+<text x="75" y="186.05263157894734" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.35</text>
+<text x="85.0" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">6</text>
+<text x="187.5" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">12</text>
+<text x="290.0" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">24</text>
+<text x="392.5" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">48</text>
+<text x="495.0" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">96</text>
+<polyline points="85.00,143.58 127.54,207.47 187.50,262.07 230.04,286.24 290.00,308.47 332.54,318.89 365.54,324.92 392.50,328.85 435.04,333.67 468.04,336.50 495.00,338.37" fill="none" stroke="#ac491c" stroke-width="2.5"/>
+<circle cx="85.00" cy="143.58" r="4" fill="#ac491c" stroke="#fff"><title>K = 6, ratio 3.4171738</title></circle>
+<circle cx="127.54" cy="207.47" r="4" fill="#ac491c" stroke="#fff"><title>K = 8, ratio 3.3026505</title></circle>
+<circle cx="187.50" cy="262.07" r="4" fill="#ac491c" stroke="#fff"><title>K = 12, ratio 3.2047736</title></circle>
+<circle cx="230.04" cy="286.24" r="4" fill="#ac491c" stroke="#fff"><title>K = 16, ratio 3.1614485</title></circle>
+<circle cx="290.00" cy="308.47" r="4" fill="#ac491c" stroke="#fff"><title>K = 24, ratio 3.1216017</title></circle>
+<circle cx="332.54" cy="318.89" r="4" fill="#ac491c" stroke="#fff"><title>K = 32, ratio 3.1029316</title></circle>
+<circle cx="365.54" cy="324.92" r="4" fill="#ac491c" stroke="#fff"><title>K = 40, ratio 3.0921202</title></circle>
+<circle cx="392.50" cy="328.85" r="4" fill="#ac491c" stroke="#fff"><title>K = 48, ratio 3.0850732</title></circle>
+<circle cx="435.04" cy="333.67" r="4" fill="#ac491c" stroke="#fff"><title>K = 64, ratio 3.0764434</title></circle>
+<circle cx="468.04" cy="336.50" r="4" fill="#ac491c" stroke="#fff"><title>K = 80, ratio 3.0713602</title></circle>
+<circle cx="495.00" cy="338.37" r="4" fill="#ac491c" stroke="#fff"><title>K = 96, ratio 3.0680107</title></circle>
+<polyline points="85.00,351.68 127.54,349.83 187.50,348.51 230.04,348.05 290.00,347.72 332.54,347.60 365.54,347.55 392.50,347.52 435.04,347.49 468.04,347.48 495.00,347.47" fill="none" stroke="#00796e" stroke-width="2.5"/>
+<circle cx="85.00" cy="351.68" r="4" fill="#00796e" stroke="#fff"><title>K = 6, ratio 3.0441546</title></circle>
+<circle cx="127.54" cy="349.83" r="4" fill="#00796e" stroke="#fff"><title>K = 8, ratio 3.0474722</title></circle>
+<circle cx="187.50" cy="348.51" r="4" fill="#00796e" stroke="#fff"><title>K = 12, ratio 3.0498387</title></circle>
+<circle cx="230.04" cy="348.05" r="4" fill="#00796e" stroke="#fff"><title>K = 16, ratio 3.0506663</title></circle>
+<circle cx="290.00" cy="347.72" r="4" fill="#00796e" stroke="#fff"><title>K = 24, ratio 3.0512572</title></circle>
+<circle cx="332.54" cy="347.60" r="4" fill="#00796e" stroke="#fff"><title>K = 32, ratio 3.0514640</title></circle>
+<circle cx="365.54" cy="347.55" r="4" fill="#00796e" stroke="#fff"><title>K = 40, ratio 3.0515597</title></circle>
+<circle cx="392.50" cy="347.52" r="4" fill="#00796e" stroke="#fff"><title>K = 48, ratio 3.0516116</title></circle>
+<circle cx="435.04" cy="347.49" r="4" fill="#00796e" stroke="#fff"><title>K = 64, ratio 3.0516633</title></circle>
+<circle cx="468.04" cy="347.48" r="4" fill="#00796e" stroke="#fff"><title>K = 80, ratio 3.0516873</title></circle>
+<circle cx="495.00" cy="347.47" r="4" fill="#00796e" stroke="#fff"><title>K = 96, ratio 3.0517003</title></circle>
+<text x="290" y="405" font-size="15" fill="#123942" font-weight="400" text-anchor="middle">K, logarithmic scale</text>
+<path d="M625 354.0 L1035 354.0" stroke="#cfdad9" fill="none"/>
+<text x="615" y="359.0" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.05</text>
+<path d="M625 300.99999999999955 L1035 300.99999999999955" stroke="#cfdad9" fill="none"/>
+<text x="615" y="305.99999999999955" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.08</text>
+<path d="M625 247.9999999999999 L1035 247.9999999999999" stroke="#cfdad9" fill="none"/>
+<text x="615" y="252.9999999999999" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.11</text>
+<path d="M625 194.9999999999995 L1035 194.9999999999995" stroke="#cfdad9" fill="none"/>
+<text x="615" y="199.9999999999995" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.14</text>
+<path d="M625 141.9999999999998 L1035 141.9999999999998" stroke="#cfdad9" fill="none"/>
+<text x="615" y="146.9999999999998" font-size="14" fill="#47616a" font-weight="400" text-anchor="end">3.17</text>
+<text x="625.0" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">1</text>
+<text x="693.3333333333334" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">1.5</text>
+<text x="761.6666666666666" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">2</text>
+<text x="830.0" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">2.5</text>
+<text x="898.3333333333333" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">3</text>
+<text x="966.6666666666667" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">3.5</text>
+<text x="1035.0" y="381" font-size="15" fill="#47616a" font-weight="400" text-anchor="middle">4</text>
+<polyline points="625.00,170.93 666.03,278.79 693.33,317.98 720.72,340.22 734.33,346.40 747.92,349.93 761.67,351.15 775.37,350.32 789.08,347.67 802.58,343.51 829.85,331.10 898.33,282.34 1035.00,143.43" fill="none" stroke="#00796e" stroke-width="2.5"/>
+<circle cx="625.00" cy="170.93" r="4" fill="#00796e" stroke="#fff"><title>a = 2304, ratio 3.1536260</title></circle>
+<circle cx="666.03" cy="278.79" r="4" fill="#00796e" stroke="#fff"><title>a = 1772, ratio 3.0925726</title></circle>
+<circle cx="693.33" cy="317.98" r="4" fill="#00796e" stroke="#fff"><title>a = 1536, ratio 3.0703913</title></circle>
+<circle cx="720.72" cy="340.22" r="4" fill="#00796e" stroke="#fff"><title>a = 1355, ratio 3.0578017</title></circle>
+<circle cx="734.33" cy="346.40" r="4" fill="#00796e" stroke="#fff"><title>a = 1280, ratio 3.0542991</title></circle>
+<circle cx="747.92" cy="349.93" r="4" fill="#00796e" stroke="#fff"><title>a = 1213, ratio 3.0523033</title></circle>
+<circle cx="761.67" cy="351.15" r="4" fill="#00796e" stroke="#fff"><title>a = 1152, ratio 3.0516116</title></circle>
+<circle cx="775.37" cy="350.32" r="4" fill="#00796e" stroke="#fff"><title>a = 1097, ratio 3.0520854</title></circle>
+<circle cx="789.08" cy="347.67" r="4" fill="#00796e" stroke="#fff"><title>a = 1047, ratio 3.0535804</title></circle>
+<circle cx="802.58" cy="343.51" r="4" fill="#00796e" stroke="#fff"><title>a = 1002, ratio 3.0559352</title></circle>
+<circle cx="829.85" cy="331.10" r="4" fill="#00796e" stroke="#fff"><title>a = 922, ratio 3.0629629</title></circle>
+<circle cx="898.33" cy="282.34" r="4" fill="#00796e" stroke="#fff"><title>a = 768, ratio 3.0905642</title></circle>
+<circle cx="1035.00" cy="143.43" r="4" fill="#00796e" stroke="#fff"><title>a = 576, ratio 3.1691916</title></circle>
+<text x="830" y="405" font-size="15" fill="#123942" font-weight="400" text-anchor="middle">K² / a</text>
+<text x="35" y="441" font-size="14" fill="#47616a" font-weight="400" text-anchor="start">Finite-matrix estimates. Lines join sampled values. Hover over a point in the SVG for its numerical value.</text>
+</g></svg>
