@@ -55,6 +55,9 @@ None of these changes a later result.
   of Theorem 6.14 follows from the two-chain inequality of Appendix E with the single value `τ = 3/16`, except for 41 of 55 480 tuples.
 - **Theorem 5.3 (ii)**: the constant `3/8` can be `√3/4 ≈ 0.433`. With `a` first and `b` last links, `P_N² E² ≤ 2·4^(-a)·2^(-b)`, so `P_N² ‖E‖_F² ≤ 16/3`. This is not
   stated in Lean. In floating point the entry bound holds for `N ≤ 45`, and the least ratio `q_min/P_N` there is `0.712`, at `N = 3`.
+- **Theorem 6.1 (h)**: the rigorous floating-point check for spins at most `19` can be replaced by an elimination in integers for the Gram matrix of one colour class
+  (about 618 000 tuples and 52 million pivots). Lean's kernel does it in about two hours of processor time. The other tuples have a spin `1/2`, three small legs or a closed
+  colour class.
 - **Theorem 6.1 (a)**: the constant for `j₁ = 1/2` is `4.5579607`, by the paper on common spin one half.
 - **`sec7_large.tex` 206**, Theorem 7.4: the bound for the second family also holds with `ln K` in place of `ln n` in the numerator, which is slightly sharper.
 - **Lemma H.2** holds with `√2` in place of `√3`, as the end of its proof says.

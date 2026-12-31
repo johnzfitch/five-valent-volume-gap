@@ -1,6 +1,6 @@
 /-
 "The Volume Gap at Five-Valent Vertices", Theorem 6.1 (the gap at equal weights) with Theorems 6.14, 6.15 and
-7.3. One finite computation of the paper, for case (h) of Theorem 6.1, enters as the named proposition `EqualWeightComputations`.
+7.3. No hypothesis is left: the finite computation of the paper for case (h) of Theorem 6.1 is `small_range`, in the kernel.
 -/
 import VolumeGap.Permute
 import VolumeGap.StarkWindows
@@ -14,20 +14,9 @@ import VolumeGap.EqualWeightsFree
 import VolumeGap.EqualWeightsFive
 import VolumeGap.HeronStarkSharp
 import VolumeGap.ThreeHalvesSmall
+import VolumeGap.SmallRange
 
 namespace VolumeGap
-
-/-! ### FROZEN definitions: the finite computations -/
-
-/-- The gap `q ≥ g` for the doubled common spin `S` and all positive doubled outer spins at most `N`. (For a
-spin zero on an outer leg it can fail: the gap at `(1; 1, 1, 0, 1)` is `2√3`.) -/
-def FiniteGap (S N : ℕ) (g : ℝ) : Prop :=
-  ∀ a b c d : ℕ, 1 ≤ a → 1 ≤ b → 1 ≤ c → 1 ≤ d → a ≤ N → b ≤ N → c ≤ N → d ≤ N →
-    GapAtLeast (gridMatrix 2 2 S a b c d) g
-
-/-- What case (h) of Theorem 6.1 takes from computers: all spins at most `19`, with a common spin `3 ≤ j₁ ≤ 19`. The common spins
-`1/2` to `5/2` are proved. -/
-def EqualWeightComputations : Prop := ∀ S, 6 ≤ S → S ≤ 38 → FiniteGap S 38 4.5579607
 
 /-! ### FROZEN statements -/
 
@@ -98,14 +87,14 @@ theorem equal_weight_gap {S : ℕ} {a : Fin 4 → ℕ} (hS : 1 ≤ S)
   · intro i hi
     exact bounded_legs_gap hS ha i hi
 
-/-- **Theorem 6.1**, case (h): all spins at most `19`, or `j₁ = 5/2` and all spins at most `35`. For the common spins `3`
-to `19` this is the finite computation of the paper, taken as the hypothesis `h`. -/
-theorem equal_weight_gap_small (h : EqualWeightComputations) {S : ℕ} {a : Fin 4 → ℕ} (hS : 1 ≤ S) (ha : ∀ i, 1 ≤ a i)
+/-- **Theorem 6.1**, case (h): all spins at most `19`, or `j₁ = 5/2` and all spins at most `35`. No hypothesis. (For a spin zero on
+an outer leg the bound can fail: the gap at `(1; 1, 1, 0, 1)` is `2√3`.) -/
+theorem equal_weight_gap_small {S : ℕ} {a : Fin 4 → ℕ} (hS : 1 ≤ S) (ha : ∀ i, 1 ≤ a i)
     (hr : (S ≤ 38 ∧ ∀ i, a i ≤ 38) ∨ (S = 5 ∧ ∀ i, a i ≤ 70)) :
     GapAtLeast (gridMatrix 2 2 S (a 0) (a 1) (a 2) (a 3)) 4.5579607 := by
   rcases hr with ⟨hS38, h38⟩ | ⟨rfl, h70⟩
   · by_cases h6 : 6 ≤ S
-    · exact h S h6 hS38 _ _ _ _ (ha 0) (ha 1) (ha 2) (ha 3) (h38 0) (h38 1) (h38 2) (h38 3)
+    · exact small_range h6 hS38 (ha 0) (ha 1) (ha 2) (ha 3) ⟨h38 0, h38 1, h38 2, h38 3⟩
     · have h40 : ∀ i, a i ≤ 40 := fun i => (h38 i).trans (by norm_num)
       have h70 : ∀ i, a i ≤ 70 := fun i => (h38 i).trans (by norm_num)
       obtain rfl | rfl | rfl | rfl | rfl : S = 1 ∨ S = 2 ∨ S = 3 ∨ S = 4 ∨ S = 5 := by omega

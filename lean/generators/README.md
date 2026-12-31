@@ -6,7 +6,7 @@ paths and intermediate files that are not included, so they are not meant to run
 
 | Folder | Tables |
 |---|---|
-| `VolumeGap` | `BoundedLegsKernel1` to `11`: three bounded legs (Theorem 7.3) |
+| `VolumeGap` | `BoundedLegsKernel1` to `11`: three bounded legs (Theorem 7.3), from `blk_…`; `SmallRangeKernel1` to `83`: all spins at most 19 (Theorem 6.1 (h)), from `sr_…` (`sr_cnt5.cpp` counts the work, `sr_gen.py` and `sr_patch.py` divide it into files, `sr_em4.cpp` runs the same integer elimination outside Lean) |
 | `SharpHalfGap` | `CrossUp0` to `5`, `CrossDn0` to `5`: the crossing at `M = 10844` |
 | `ThreeSpin` | `ShellsTab`, `ShellsKernel…`: smallest spin at most 20 |
 | `SharpSlope` | `SmallTab`, `SmallKernel…`: the 11 270 triples; `LaterKernel…`: the later steps |

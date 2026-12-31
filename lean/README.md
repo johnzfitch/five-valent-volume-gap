@@ -5,7 +5,7 @@ written by Anthropic's Claude, through Claude Code, in December 2026.
 
 | Library | Paper | What is proved |
 |---|---|---|
-| `VolumeGap` | *The Volume Gap at Five-Valent Vertices* | the normal form, the four-valent law, the gap for one triple product, the theorem that the gap closes, the equal-weight theorems and Sections 7 to 11, for the operator on invariant vectors. Case (h) of Theorem 6.1, for all spins at most 19 and a common spin of at least 3, takes the computation of the paper as a named hypothesis |
+| `VolumeGap` | *The Volume Gap at Five-Valent Vertices* | the normal form, the four-valent law, the gap for one triple product, the theorem that the gap closes, the equal-weight theorems and Sections 7 to 11, for the operator on invariant vectors |
 | `UniformGap` | *A Uniform Volume Gap at Equal Weights* | all results |
 | `SharpHalfGap` | *The Sharp Five-Valent Gap at Common Spin One Half* | all theorems, with the finite check |
 | `ThreeSpin` | *The Three-Spin Limit of the Five-Valent Volume Operator* | all theorems, with the finite computation |
@@ -13,8 +13,8 @@ written by Anthropic's Claude, through Claude Code, in December 2026.
 | `LowerDegrees` | *The Cost of Lower Degrees in the Five-Spin Problem* | all theorems |
 | `SquareRootGrowth` | *Square-root growth in the five-spin crossover* and its supplement on bounded diameter | all theorems, with the number `3.137237` |
 
-- [`COVERAGE.md`](COVERAGE.md) goes through the papers statement by statement. It names the Lean theorem, the hypotheses that are
-  left, the lemmas that the Lean proofs replace by others, and the claims that are not formalized.
+- [`COVERAGE.md`](COVERAGE.md) goes through the papers statement by statement. It names the Lean theorem, the lemmas that
+  the Lean proofs replace by others, and the claims that are not formalized. No theorem takes a computation as a hypothesis.
 - `CORRESPONDENCE.md` in each library prints the Lean statements row by row. `generators/correspondence.py` writes these files from the
   sources.
 - [`generators/`](generators/README.md) has the programs that wrote the tables which the kernel checks. No proof depends on them.

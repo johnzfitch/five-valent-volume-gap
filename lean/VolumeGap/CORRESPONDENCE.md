@@ -127,13 +127,19 @@ theorem five_halves_small {a b c d : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 
 
 ## Theorem 6.1, case (h), all spins at most `19`
 
-Status: proved for `j₁ ≤ 5/2`; for `3 ≤ j₁ ≤ 19` hypothesis `EqualWeightComputations`, the finite computation of the paper
+Status: proved, no hypothesis; the finite computation for `3 ≤ j₁ ≤ 19` is `small_range`, in the kernel
 
 ```lean
 -- VolumeGap/EqualWeights.lean
-theorem equal_weight_gap_small (h : EqualWeightComputations) {S : ℕ} {a : Fin 4 → ℕ} (hS : 1 ≤ S) (ha : ∀ i, 1 ≤ a i)
+theorem equal_weight_gap_small {S : ℕ} {a : Fin 4 → ℕ} (hS : 1 ≤ S) (ha : ∀ i, 1 ≤ a i)
     (hr : (S ≤ 38 ∧ ∀ i, a i ≤ 38) ∨ (S = 5 ∧ ∀ i, a i ≤ 70)) :
     GapAtLeast (gridMatrix 2 2 S (a 0) (a 1) (a 2) (a 3)) 4.5579607
+```
+
+```lean
+-- VolumeGap/SmallRange.lean
+theorem small_range {S a b c d : ℕ} (hS : 6 ≤ S) (hS' : S ≤ 38) (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c) (hd : 1 ≤ d)
+    (h : a ≤ 38 ∧ b ≤ 38 ∧ c ≤ 38 ∧ d ≤ 38) : GapAtLeast (gridMatrix 2 2 S a b c d) 4.5579607
 ```
 
 ## Theorem 3.1 (four-valent law)
@@ -1609,11 +1615,6 @@ def BothColours (S a₂ a₃ a₄ a₅ : ℕ) : Prop :=
 ```
 
 ```lean
--- VolumeGap/EqualWeights.lean
-def EqualWeightComputations : Prop := ∀ S, 6 ≤ S → S ≤ 38 → FiniteGap S 38 4.5579607
-```
-
-```lean
 -- VolumeGap/Operator.lean
 noncomputable def tripleProduct {n : ℕ} (a : Fin n → ℕ) (I K L : Fin n) :
     Matrix (SpinIndex a) (SpinIndex a) ℂ :=
@@ -2657,13 +2658,6 @@ noncomputable def gridEntry (α β : ℝ) (S a₂ a₃ a₄ a₅ : ℕ) : ℤ ×
 -- VolumeGap/HeronStarkSharp.lean
 noncomputable def heronMin (φ ω : ℤ → ℝ) (S a₂ a₃ a₄ a₅ : ℕ) (κ : Bool) : ℝ :=
   ⨅ p : {p : gridSite S a₂ a₃ a₄ a₅ // gridColour S p = κ}, heronSq φ ω p.1
-```
-
-```lean
--- VolumeGap/EqualWeights.lean
-def FiniteGap (S N : ℕ) (g : ℝ) : Prop :=
-  ∀ a b c d : ℕ, 1 ≤ a → 1 ≤ b → 1 ≤ c → 1 ≤ d → a ≤ N → b ≤ N → c ≤ N → d ≤ N →
-    GapAtLeast (gridMatrix 2 2 S a b c d) g
 ```
 
 ```lean

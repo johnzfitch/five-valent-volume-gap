@@ -8,8 +8,8 @@ The library covers the operator on invariant vectors, its normal form, the grid,
 lemmas are replaced by others. `CORRESPONDENCE.md` prints the Lean statements. [`../FINDINGS.md`](../FINDINGS.md) lists the places where
 the text needs a correction or a further condition.
 
-One theorem has a hypothesis: `equal_weight_gap_small`, which is case (h) of Theorem 6.1, takes the finite computation of the paper for
-common spins from `3` to `19` with all spins at most `19` as the named proposition `EqualWeightComputations`.
+No theorem of the paper has a hypothesis left. The finite computation for case (h) of Theorem 6.1, all spins at most `19`, runs in the kernel
+(`SmallRangeKernel1.lean` to `SmallRangeKernel83.lean`) and is the longest part of the build.
 
 ## Where to begin
 
@@ -20,7 +20,7 @@ common spins from `3` to `19` with all spins at most `19` as the named propositi
 | Theorem 1.1, the normal form | `normal_form` | `NormalForm.lean` |
 | Proposition 4.4, the grid as a matrix, and as the operator in a recoupling basis | `gridMatrix`, `operator_eq_grid` | `Grid.lean`, `OperatorGrid.lean` |
 | Theorems 3.1, 5.3 and 5.4 for the operator | `four_valent_operator`, `closing_operator`, `one_product_operator` | `VertexLaws.lean` |
-| Theorems 6.1, 6.14, 6.15, 7.3, equal weights | `equal_weight_gap`, `three_halves_gap`, `spin_two_gap`, `bounded_legs_gap` | `EqualWeights.lean` |
+| Theorems 6.1, 6.14, 6.15, 7.3, equal weights | `equal_weight_gap`, `equal_weight_gap_small`, `three_halves_gap`, `spin_two_gap`, `bounded_legs_gap` | `EqualWeights.lean` |
 | Theorem 8.1, six edges | `six_vertex` | `ValenceSix.lean` |
 
 ## Conventions

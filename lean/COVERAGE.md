@@ -1,7 +1,7 @@
 # What is formalized, paper by paper
 
-Every row compares a numbered statement of a paper with a Lean theorem. The numbers are those printed in the PDF files. They are the same in the versions published on 31 December 2026, which include the corrections listed in `FINDINGS.md`. "Hypothesis" means that the Lean theorem takes a finite
-computation of the paper as an explicit, named assumption. "Replaced" means that the Lean proof of the results that use the lemma goes
+Every row compares a numbered statement of a paper with a Lean theorem. The numbers are those printed in the PDF files. They are the same in the versions published on 31 December 2026, which include the corrections listed in `FINDINGS.md`. "No hypothesis" means that the theorem does not take a finite
+computation as an assumption: the kernel does the computation. This holds for all theorems of the seven papers. "Replaced" means that the Lean proof of the results that use the lemma goes
 another way, so the lemma itself is **not** checked. All theorems use only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## 1. The Volume Gap at Five-Valent Vertices (`VolumeGap`)
@@ -15,7 +15,7 @@ another way, so the lemma itself is **not** checked. All theorems use only `prop
 | Theorem 1.3, Theorem 5.4 (one triple product) | `one_product_operator`, `one_product_operator_eq_iff` | proved |
 | Theorem 1.4, Theorem 6.1 (equal weights), cases (a) to (g) | `equal_weight_gap`, `tone_closed`, `closedCase_iff` | proved, no hypothesis; (a) with the better constant `4.5579607` |
 | Theorem 6.1, case (h), `j₁ = 5/2` with spins at most `35` | `five_halves_small` | proved, no hypothesis |
-| Theorem 6.1, case (h), all spins at most `19` | `equal_weight_gap_small` | proved for `j₁ ≤ 5/2`; for `3 ≤ j₁ ≤ 19` hypothesis `EqualWeightComputations`, the finite computation of the paper |
+| Theorem 6.1, case (h), all spins at most `19` | `equal_weight_gap_small`, `small_range` | proved, no hypothesis; the finite computation for `3 ≤ j₁ ≤ 19` is `small_range`, in the kernel |
 | Theorem 3.1 (four-valent law) | `four_valent_operator`, `four_valent_operator_eq_iff` | proved |
 | Lemma 3.2 (Stark spectrum) | `stark_hasEigenvalue_iff`, `qmin_stark` | proved |
 | Lemmas 3.3, 3.4, 3.5 | `fourSq_eq`, `jacobi_site_scaling`, `site_scaling`, `multiplier_F` and the other `multiplier_…` | proved |
