@@ -69,7 +69,7 @@ The common spin enters only through Γ(J + 1 + ip), and this term is the same fo
 
 ## The evidence
 
-[`allspins.py`](allspins.py) compares the formula with the first three levels on five-spin matrices, for ten patterns and the common spins ½, 3/2, 5/2 or 1, 2, 3. The output is in [`allspins.txt`](allspins.txt). Both programs use [`levels.py`](../levels.py) from [the folder above](../README.md), and they need NumPy and SciPy.
+[`allspins.py`](allspins.py) compares the formula with the first three levels on five-spin matrices, for ten patterns and the common spins ½, 3/2, 5/2 or 1, 2, 3. The output is in [`allspins.txt`](allspins.txt). Both programs use [`levels.py`](../levels.py) from [the folder above](../README.md), and they need NumPy and SciPy. In three runs of `allspins.py` only two lines changed, by at most 10⁻⁹, because the eigenvalue solver starts from a random vector.
 
 - At 2B = 20,000 the relative errors are at most 2.5·10⁻³. At 2B = 200,000, or 100,000 for J = 5/2 and 3, they are at most 6.8·10⁻⁴.
 - With 2p log(J + ½) in place of 2 arg Γ(J + 1 + ip) every error is larger. They then lie between 5.8·10⁻⁴ and 2.7·10⁻².
