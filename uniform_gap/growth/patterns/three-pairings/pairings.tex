@@ -169,7 +169,8 @@ the small positive root of
 \end{equation}
 By \cite[Theorem 1.1]{Two} the positive eigenvalues of $8T$ in increasing order are
 $2M(2rp+O(M^{-\eta}))$ for some $\eta>0$, with the numbers $2rp$ in increasing order, in every fixed
-initial segment. The theorem does not say that two levels with the same leading value
+initial segment. A rule of the same form, with a logarithm and the argument of a gamma function, was found
+earlier for three quarks in quantum chromodynamics \cite[eq.~(4.81)]{BDKM1999}. The theorem does not say that two levels with the same leading value
 $2\pi r(j-\delta_r/2)$ separate. So we show this first.
 
 \begin{lemma}[Simple levels]\label{simple}
@@ -523,7 +524,8 @@ the grid formula. It repeats the test for unequal outer spins.
 
 \Cref{thm:law} says that $\log l_{23}+\log l_{34}-\log(2B+1)$ is small compared with $\log B$ on low
 states. What is left can still be of order one. This section describes it. The statement comes from
-numbers and a rough argument, and it is not proved here. Put
+numbers and a rough argument, and it is not proved here. A proof is in \cite[Theorems 1.1 and 5.1]{Measure}, which was written
+later. Put
 \begin{equation}\label{R}
  R=\log(l_{23}+\half)+\log(l_{34}+\half)-\log(2B+1),\qquad
  \nu=j_2+j_4-j_3-j_5 .
@@ -588,7 +590,7 @@ In the plane, and in the units used here, it says that the mean of
 $\log|x|+\log|\xi|$ is at least $\log2+\psi(\half)$ in every state. On functions with angular
 momentum $\mu$ the sharp bound is $\log2+\psi((1+|\mu|)/2)$. It follows from the sharp constants for
 each angular momentum in \cite{Yafaev1999}, see also \cite[eq.~(1.13)]{BogdanMerz2025}, by
-differentiating at the exponent zero. So if the observation is right, the low states of the volume
+differentiating at the exponent zero. So the low states of the volume
 operator come arbitrarily close to equality in this inequality, at the angular momentum that they
 have.
 
@@ -601,8 +603,8 @@ outer spins. By \cite[eq.~(2.5)]{Hearing},
 \]
 The number $|\nu|$ is one of the $D_i$, the one that belongs to the splitting $24|35$. So the limiting
 mean of $R$ is exactly the share of this splitting in the phase. The three harmonic numbers
-of \cite[Corollary 1.2]{OnePhase} come from these shares. The other two cyclic orders of the outer spins should give the
-other two shares in the same way.
+of \cite[Corollary 1.2]{OnePhase} come from these shares. The other two cyclic orders of the outer spins give the
+other two shares in the same way \cite[Theorem 5.1]{Measure}.
 
 \section{How the results were found, and the use of AI}\label{history}
 A session of Anthropic's Claude guessed the phase rule \eqref{rule} from numbers and wrote it down in
@@ -641,6 +643,12 @@ E.~Bianchi, P.~Don\'a and S.~Speziale, Polyhedra in loop quantum gravity, \emph{
 K.~Bogdan and K.~Merz, Heat kernel bounds for the fractional Laplacian with Hardy potential in angular
 momentum channels, preprint (2025), \href{https://arxiv.org/abs/2506.08115}{arXiv:2506.08115}.
 
+\bibitem{BDKM1999}
+V.~M. Braun, S.~\'E. Derkachov, G.~P. Korchemsky and A.~N. Manashov, Baryon distribution amplitudes in
+QCD, \emph{Nucl. Phys. B} 553 (1999) 355--426;
+doi:\href{https://doi.org/10.1016/S0550-3213(99)00265-5}{10.1016/S0550-3213(99)00265-5}; numbering as in
+arXiv:hep-ph/9902375.
+
 \bibitem{DonohoStark1989}
 D.~L. Donoho and P.~B. Stark, Uncertainty principles and signal recovery, \emph{SIAM J. Appl. Math.}
 49 (1989) 906--931; doi:\href{https://doi.org/10.1137/0149053}{10.1137/0149053}.
@@ -659,6 +667,10 @@ J.~Z. Fitch, Hearing the spins, draft (December 2026);\newline
 
 \bibitem{OnePhase}
 J.~Z. Fitch, One phase for the low levels, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Measure}
+J.~Z. Fitch, What the three pairings measure, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{Numbers}

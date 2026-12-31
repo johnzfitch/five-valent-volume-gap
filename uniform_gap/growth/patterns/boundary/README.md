@@ -4,7 +4,7 @@ A draft of 31 December 2026. No independent expert has read it, and there is no 
 
 - *Prescribing the Mean up to the Boundary*, 17 pages: [`boundary.pdf`](boundary.pdf), source [`boundary.tex`](boundary.tex)
 
-It answers a question that [*All the Waves of One End*](../waves/transform.pdf) left open. When the common spin J is integral, each end of the half-strip has a very large space of zero modes. One can prescribe their mean over the angle on any interval inside the end. This paper lets the interval reach the physical boundary. Let m ≤ n be the two differences within the pairs of outer spins.
+It answers a question that [*Waves at the Ends*](../../../waves/waves.pdf) left open. When the common spin J is integral, each end of the half-strip has a very large space of zero modes. One can prescribe their mean over the angle on any interval inside the end. This paper lets the interval reach the physical boundary. Let m ≤ n be the two differences within the pairs of outer spins.
 
 | End | Interval | Which means occur? |
 |---|---|---|

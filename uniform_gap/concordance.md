@@ -11,9 +11,13 @@
 | 7 | [*Hearing the Spins*](hearing/hearing.pdf) | two drafts |
 | 8 | [*Waves at the Ends*](waves/waves.pdf) | two drafts |
 | 9 | [*The Three Pairings on One State*](growth/patterns/three-pairings/pairings.pdf) | keeps its numbers |
-| 10 | [*Prescribing the Mean up to the Boundary*](growth/patterns/boundary/boundary.pdf) | keeps its numbers, and cites four of the drafts by their old numbers |
+| 10 | [*Prescribing the Mean up to the Boundary*](growth/patterns/boundary/boundary.pdf) | keeps its numbers |
+| 11 | [*The Other Conserved Quantity*](growth/patterns/conserved/conserved.pdf) | a new draft |
+| 12 | [*What the Three Pairings Measure*](growth/patterns/digammas/digammas.pdf) | a new draft |
 
 Five of the papers were put together from eighteen drafts. The tables after the next section say where each section, statement and numbered equation of a draft is now. The drafts are still in their folders, and so are the programs, whose guides use the old numbers.
+
+Paper 12 takes two results from a paper in preparation that is also called *One Phase for the Low Levels*. That is not paper 5.
 
 ## Proved in Lean
 
@@ -43,7 +47,7 @@ The Lean proofs were written for the drafts. They prove the statements above, bu
 
 - **Paper 3.** Lemma 5.2 now also covers C − B = 2 with B ≥ 43/2. That case is not in Lean, where the lemma has C − B ≥ 3. The Lean proof of Theorem 1.1 treats C − B = 2 for all B, by the argument of the first draft that the paper no longer has. Corollary 15.1 is in Lean in its two older forms, Proposition 8.1 and Theorem 9.1 of *The Sharp Slope on Every Fixed-Difference Ray*.
 - **Paper 4.** That the limit in Corollary 23.1 exists is a case of Theorem 1.2. Theorem 1.2, Corollary 1.3 with the number 3.09, and the other results on the half-strip are not formalized. For J ∼ 2√j Lean has the weaker bound 3.137237 of the first draft (`family_number`).
-- **Papers 5 to 10** have no formal proofs.
+- **Papers 5 to 12** have no formal proofs.
 
 [`lean/FINDINGS.md`](../lean/FINDINGS.md) lists the passages that the Lean proofs do not follow.
 

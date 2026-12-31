@@ -1,0 +1,2532 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={What the Three Pairings Measure},pdfauthor={John Zachary Fitch},
+  pdfsubject={The sum of the logarithms of two neighbouring pair spins, measured on a low state of the equal-weight five-valent volume operator, on three scales},
+  pdfkeywords={loop quantum gravity, volume operator, recoupling, digamma function, Mellin transform, logarithmic uncertainty principle, extreme eigenvalues,
+  MSC 2020 81Q10, 81R05, 81S07, 33C45, 47B35}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\ol}{}\renewcommand{\ol}{\overline}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\Dh}{}\renewcommand{\Dh}{\widehat D}
+
+\begin{document}
+
+\begin{center}
+\estitle{What the Three Pairings Measure}\\[4pt]
+\essubtitle{Two digammas, a particle in a box, and the correction to a mean}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Take a low eigenstate of the equal-weight volume operator of a five-valent vertex, at a
+fixed common spin and large outer spins, and measure two neighbouring pair spins. The sum of their logarithms exceeds
+the logarithm $L$ of the outer scale by a term of order one. We find this term on three scales.
+At order one it takes two values, each with probability one half. They are values of the digamma
+function, and a spin component that commutes with the measurement tells which of them occurs. At order
+$L^{-2}$ each value is the lower end of a sequence of levels, spaced like those of a particle in a box, and the state
+has explicit probabilities for them. At order $L^{-1}$ the mean and the variance have corrections,
+which come from the smallest pair spins. For four equal outer spins and common spin one they are
+given by two convergent series. The same description holds for all three ways to pair the outer
+spins, and the measured value is the same one for all three. The main tool is a limit theorem for the
+recoupling of three large spins. In logarithmic coordinates one pair Casimir becomes a radial Laplacian. The results for five
+spins rest on the known form of the low eigenvectors, which is stated in \cref{inputs}.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 81R05, 81S07, 33C45, 47B35.
+\end{quote}
+
+\section{Three scales}\label{results}
+
+Let $\mathbf J_1,\dots,\mathbf J_5$ be angular momenta of spins $j_1,\dots,j_5$ with
+$\sum_i\mathbf J_i=0$ on the invariant subspace, and let
+\[
+ T=\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5)
+\]
+be the equal-weight operator. All spins are positive integers or half-integers with an integral sum.
+Fix the common spin $J=j_1$ and all differences between the four outer spins. Let $B$, the second
+smallest outer spin, tend to infinity, and write
+\[
+ M=2B+1,\qquad L=\log M .
+\]
+Let $\Psi$ be a unit eigenvector at a fixed positive level of $8T$, or at the negative of such a level. For large $M$ the
+level is simple, and it has a \emph{record} $(r,j)$ with an angular weight $r\in\{J,J-1,\dots\}$,
+$r>0$, and an index $j=1,2,\dots$ (\cref{prop:phase}).
+
+For two outer spins let $l_{ij}\ge0$ be the pair spin, so
+$l_{ij}(l_{ij}+1)=(\mathbf J_i+\mathbf J_j)^2$. The paper \cite{Pairings} describes all pair spins on
+$\Psi$ on the scale of $L$. In particular $\big(\log(1+l_{23})+\log(1+l_{34})\big)/L$ tends to one,
+although each of the two terms is spread out over $(0,1)$. Here we study what is left, the self-adjoint operator
+\begin{equation}\label{D}
+ D=\log(1+l_{23})+\log(1+l_{34})-L .
+\end{equation}
+The two logarithms do not commute. But both commute with the spin $g=l_{234}$ of
+$\mathbf J_2+\mathbf J_3+\mathbf J_4$. On invariants $g=l_{15}$, so $H=g-j_5$ takes the values
+$h=-J,\dots,J$. Let $P_h$ be its spectral projections. Put
+\begin{equation}\label{functions}
+\begin{gathered}
+ \kappa=j_2+j_4-j_3-j_5,\qquad q_h=\frac{1+|\kappa-h|}2,\\
+ \tau_h=\psi(q_h),\qquad a_h(s)=\frac{\Gamma(q_h+\ii s/2)}{\Gamma(q_h-\ii s/2)},
+\end{gathered}
+\end{equation}
+where $\psi=\Gamma'/\Gamma$ is the digamma function.
+
+\begin{theorem}{Order one}{law}
+The state satisfies
+\begin{equation}\label{mass}
+ \norm{P_{\pm r}\Psi}^2=\half+O(L^{-1}),\qquad
+ \sum_{h\ne\pm r}\norm{P_h\Psi}^2=O(L^{-1}),
+\end{equation}
+and, uniformly for $s$ in compact real intervals,
+\begin{align}
+ \Big\|\Big(D-\sum_h\tau_hP_h\Big)\Psi\Big\|&=O(L^{-1/2}),\label{Dlaw}\\
+ \Big\|\Big(\ee^{\ii s\log(1+l_{23})}\,\ee^{\ii s\log(1+l_{34})}M^{-\ii s}
+       -\sum_ha_h(s)P_h\Big)\Psi\Big\|&=O(L^{-1/2}).\label{Wlaw}
+\end{align}
+\end{theorem}
+
+So the joint spectral law of $(H,D)$ on $\Psi$ tends to
+$\half\delta_{(r,\tau_r)}+\half\delta_{(-r,\tau_{-r})}$, and the first two moments of $D$ converge as well.
+This proves an observation of \cite[Section 7]{Pairings} that had been found from numbers. If $\kappa=0$ the
+two values agree. For $J=1$ and four equal outer spins both are $\psi(1)=-\gamma$. The second
+estimate keeps the two exponentials apart. It is a different statement, since the phase of $a_h(s)$ has the slope $\tau_h$ at
+$s=0$ but is not linear in $s$. In \cref{three} we use it to recover the phase rule for the levels, and all signed
+differences of the outer spins, from measurements on one state.
+
+\begin{theorem}{Order $L^{-2}$: a particle in a box}{box}
+Let $h=r$ or $h=-r$, and let $c_h=\frac14\sum_{i\ge0}(q_h+i)^{-3}$. For each fixed $s=1,2,\dots$ the
+$s$-th lowest eigenvalue of $D$ in the sector $H=h$ is
+\begin{equation}\label{boxlevels}
+ \tau_h+\frac{\pi^2c_h\,s^2+o(1)}{L^2}.
+\end{equation}
+The probability of finding it on the normalised state $P_h\Psi$ tends to
+\begin{equation}\label{boxprob}
+ 2\Big|\int_0^1\sin(\pi st)\,\ee^{\ii\theta t}\dd t\Big|^2,\qquad
+ \theta=\pi(j-\delta_r/2),
+\end{equation}
+where $\delta_r\in\{0,1\}$ is the bit of the record in \cref{prop:phase}. These limits add up to one.
+\end{theorem}
+
+The function in \eqref{boxprob} is a plane wave on the interval $(0,1)$, and the sines are the states
+of a free particle in a box. The limiting law of $s^2$ has an infinite mean, so the mean of $D$ differs from
+$\tau_h$ by more than the scale $L^{-2}$.
+
+\begin{theorem}{Order $L^{-1}$: the mean for equal spins}{mean}
+Let $J=1$ and $j_2=j_3=j_4=j_5=B$. For $l\ge1$ put $b_l=\log(l+1)-\half\big(\psi(l)+\psi(l+2)\big)$, and
+\begin{equation}\label{CV}
+ C=\sum_{l\ge1}\frac{2l+1}{l(l+1)}\,b_l=1.36807\ldots,\qquad
+ V=\sum_{l\ge1}\frac{2l+1}{l(l+1)}\,b_l^2=0.49861\ldots
+\end{equation}
+Given $H=1$ or $H=-1$, the mean and the variance of $D$ on $\Psi$ are
+\begin{equation}\label{conditional}
+ -\gamma+C/L+o(L^{-1}),\qquad V/L+o(L^{-1}).
+\end{equation}
+Without this condition they are
+\begin{equation}\label{unconditional}
+ -\gamma+\frac{C+\gamma-\half}L+o(L^{-1}),\qquad \frac{V+\half-\gamma+\gamma^2}L+o(L^{-1}).
+\end{equation}
+\end{theorem}
+
+The two versions differ because of the sector $H=0$. Its probability is only about $1/L$. There the state is
+the sum of two vectors of equal norm, one with $l_{23}=0$ and one with $l_{34}=0$. \Cref{bias} has the analogous
+statement for all $J$ and all differences.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+ % left: two atoms and their levels, for B,B,B+1,B and J=1
+ \begin{scope}[shift={(0,0)}]
+  \draw[esPlotGrey,->] (0,-.1)--(0,4.35) node[above,esPlotInk] {$D$};
+  \draw[esPlotBlue,line width=1.5pt] (.35,.45)--(2.0,.45);
+  \draw[esPlotAmber,line width=1.5pt] (2.55,3.05)--(4.2,3.05);
+  \foreach \s in {1,2,3}{
+    \draw[esPlotBlue,line width=.7pt] (.35,{.45+.12*\s*\s})--(2.0,{.45+.12*\s*\s});
+    \draw[esPlotAmber,line width=.7pt] (2.55,{3.05+.055*\s*\s})--(4.2,{3.05+.055*\s*\s});}
+  \draw[esPlotGrid] (0,.45)--(.35,.45) (0,3.05)--(2.55,3.05);
+  \node[left,esPlotInk] at (0,.45) {$\psi(\frac12)$};
+  \node[left,esPlotInk] at (0,3.05) {$\psi(\frac32)$};
+  \node[esPlotBlue] at (1.17,2.05) {probability $\tfrac12$};
+  \node[esPlotAmber] at (3.37,3.95) {probability $\tfrac12$};
+  \node[below,esPlotBlue] at (1.17,.28) {$H=r$};
+  \node[below,esPlotAmber] at (3.37,2.88) {$H=-r$};
+ \end{scope}
+ % right: probabilities of the levels s=1..6
+ \begin{scope}[shift={(6.3,0)},x=1.02cm,y=4.9cm]
+  \draw[esPlotGrey] (.4,0)--(6.75,0);
+  \foreach \y/\t in {.25/{0.25},.5/{0.5},.75/{0.75}}{
+    \draw[esPlotGrid] (.4,\y)--(6.75,\y); \node[left,esPlotInk] at (.4,\y) {$\t$};}
+  \foreach \s/\a/\b in {1/.72051/.5,2/.11528/.36025,3/.04764/0,4/.02614/.05764,5/.01654/0,6/.01142/.02382}{
+    \fill[esPlotWine] ({\s-.3},0) rectangle ({\s-.03},\a);
+    \draw[esPlotInk,fill=white,line width=.7pt] ({\s+.03},0) rectangle ({\s+.3},\b);
+    \node[below,esPlotInk] at (\s,-.01) {$\s$};}
+  \node[below,esPlotInk] at (6.75,-.01) {$s$};
+  \fill[esPlotWine] (3.3,.70) rectangle (3.6,.74); \node[right,esPlotInk] at (3.65,.72) {$\theta=\pi/2$};
+  \draw[esPlotInk,fill=white,line width=.7pt] (3.3,.61) rectangle (3.6,.65); \node[right,esPlotInk] at (3.65,.63) {$\theta=\pi$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:scales}%
+\schemcap{FIG.\ \theesfig}{Left, the two values of $D$ for $J=1$ and the outer spins $B,B,B+1,B$, each with
+the first levels above it. The distance of the two values is $2$. The levels lie at distances proportional to $s^2/L^2$. Right,
+the limiting probabilities \eqref{boxprob} of the levels $s=1,\dots,6$. Filled bars belong to
+four equal outer spins with $J=1$ and open bars to $B,B,B+1,B$, both for the first positive level.}
+
+\paragraph{Where the digamma function comes from.}
+Three of the four large spins couple to a large resultant. Their two intermediate couplings behave like
+the position $x$ and the momentum $\xi$ of a particle in the plane, and $D$ becomes
+$\log|x|+\log|\xi|$ up to a constant. This operator commutes with rotations and dilations, and on
+functions of a fixed angular momentum the Mellin transform makes it a multiplication by a digamma
+function. \Cref{radial} proves this with an error that is a power of the distance from both ends
+of the logarithmic scale. In the plane the same calculation gives the sharp constant in Beckner's
+logarithmic uncertainty principle \cite[Theorem 1]{Beckner1995}, and the sharp constants for each angular momentum are
+due to Yafaev \cite{Yafaev1999}. The low states of the volume operator come arbitrarily close to equality in the
+inequality for their angular momentum.
+
+\paragraph{Where the box comes from.}
+On the logarithmic scale $D$ is, away from the ends, a convolution operator on an interval of length
+$L$. Kac, Murdock and Szeg\H o found that the extreme eigenvalues of such operators behave like those of a
+second derivative with zero boundary values \cite{KMS1953}. Widom extended this to integral operators
+\cite{Widom1958}. Their operators are truncated convolutions. Here the ends are different. At each end the
+operator tends to a matrix built from Jacobi polynomials, and one has to show that the wave
+still vanishes there. \Cref{levels} does this with a positive solution at the threshold. The number of
+levels below a fixed energy is found in \cref{counting}. It is proportional to $L$.
+
+\paragraph{How the sections depend on each other.}
+\Cref{radial,counting,levels} concern three large spins and do not use the five-spin operator. They are
+complete proofs, up to the matrix elements of a pair Casimir and one inequality from
+\cite{Pairings}. \Cref{two,three,shared,bias} concern the state $\Psi$ and use the results of
+\cref{inputs}.
+
+\section{What is used from the earlier papers}\label{inputs}
+
+The statements on $\Psi$ rest on two results about the low levels. We state them here in the form in which they are used, so that
+this section is the only place that depends on them. Their proofs are in the drafts \emph{Every fixed common spin} and \emph{Two ends of one
+spinor integral}, which are being joined to one paper \cite{Low}. That paper is not public yet. An
+independent proof of the phase rule, with a smaller power in the error, is in \cite{Two}.
+
+Choose an order of the two pairs, let $m,n$ be the absolute differences of the spins within the pairs, and let $k$ be the first
+pair sum minus the second, with $m$ and $n-J$ integral, and $m\le n$ if $J$ is integral. Put
+\begin{equation}\label{G}
+ \mathcal G(z)=\frac{\Gamma(1+z)^2}{\prod_{b\in\{m-n,\,m+n,\,k\}}\Gamma((1+b+z)/2)},\qquad
+ \mathcal Q(z)=\frac{\mathcal G(z)}{\mathcal G(-z)} .
+\end{equation}
+Let $\delta_r\in\{0,1\}$ be the order of $\mathcal Q$ at $r$ modulo two, and let $\phi_r(p)$ be the continuous change of $\arg\mathcal Q$
+from $r+\ii0^+$ to $r+\ii p$. It is odd and analytic at $p=0$.
+
+\begin{proposition}{The phase rule}{phase}
+For $r=J,J-1,\dots>0$ and $j=1,2,\dots$ let $p>0$ be the small solution of
+\begin{equation}\label{rule}
+ pL-2\arg\Gamma(J+1+\ii p)+\phi_r(p)=\pi(j-\delta_r/2).
+\end{equation}
+For large $M$ every fixed initial segment of the positive spectrum of $8T$ is simple, and its levels
+are $2M\big(2rp+O(M^{-1/4})\big)$, in the order of the numbers $2rp$.
+\end{proposition}
+In particular $pL\to\theta=\pi(j-\delta_r/2)$. For a negative level replace $p$ by $-p$.
+
+For the second result write $l=l_{23}$, $c=l_{45}$, $d=l-c$, $N=(l+c+1)/2$ and
+$A=\half(j_2+j_3+j_4+j_5)+1=M+O(1)$. Couple $2,3$ to $l$ and $4,5$ to $c$ with real Clebsch--Gordan coefficients whose component with the highest first weight is
+positive, and multiply each basis vector by $(-1)^{l-|j_2-j_3|}$. Let $J_x,J_y,J_z$ be the spin $J$ matrices in
+decreasing order of weights, and let $o_{-J},\dots,o_J$ be the columns of $O=\exp(-\ii\pi J_y/2)$, so
+that $J_xo_b=b\,o_b$.
+
+\begin{proposition}{The low waves}{wave}
+There is a vector $w=(w_{N,d})$ on the grid such that $\Psi$, after a choice of phase, differs from
+$w/\norm w$ by $O(M^{-1/4}L^{7/2})$ in norm. Put $b_+=\rho\,o_r$ with a suitable $|\rho|=1$, and $b_-=o_{-r}$. All
+bounds are uniform in the signed frequency $p$ near zero.
+\begin{enumerate}
+\item For $N\le2\sqrt A$, with bounded values at bounded $N$,
+\begin{equation}\label{lower}
+ w=N^{-1/2}\big(b_+N^{\ii p}+b_-N^{-\ii p}+O(N^{-1}\log^2(2N))\big).
+\end{equation}
+\item For $N\ge\sqrt A$ one has $w=N^{-1/2}F(N/A)$ with
+\begin{equation}\label{upper}
+\begin{gathered}
+ F(z)=b_+(Az)^{\ii p}+b_-(Az)^{-\ii p}+O(z\log(2/z)),\\
+ |F(z)|\lesssim1,\qquad |F'(z)|\lesssim z^{-1}+(1-z)^{-1/2}.
+\end{gathered}
+\end{equation}
+The error keeps its size under $z\partial_z$ near zero. Between $\sqrt A$ and $2\sqrt A$ the two forms are joined by a smooth cutoff.
+\item At each fixed site the values of the lower solution are continuous in $p$ at $p=0$, and they do not all vanish there.
+\end{enumerate}
+\end{proposition}
+
+These estimates hold in every order of the two pairs, and also for integral $J$ if both $m$ and $n$ are half-odd
+\cite[Section 2]{Pairings}. If the pairs are exchanged, the sign $(-1)^{l+c-J}$ of the exchange combines with the two alternating
+signs to a constant, and $d$ changes its sign. As $o_b(-d)=(-1)^{J-b}o_b(d)$, the leading vectors only
+acquire signs, which are absorbed in $\rho$ and in the phase of $w$. For negative levels take complex conjugates.
+
+We also use one inequality for three spins, \cite[Lemma 3.1]{Pairings}. Let $P$ and $P'$ be the projections onto
+any set of pair spins of the first two and of the last two of three factors with the dimensions
+$d_1,d_2,d_3$, and let $n,n'$ be the ranks of these projections on their own two factors. Then
+\begin{equation}\label{rankbound}
+ \norm{P'P}\le\sqrt{nn'/(d_1d_3)} .
+\end{equation}
+
+\section{A radial limit of recoupling}\label{radial}
+
+This section is about three large spins only. Couple spins $a,b,c$ to $g$, working on the multiplicity space
+with one copy of each allowed intermediate spin. Use
+\[
+ a,b,c,g=M/2+O(1),\qquad M\longrightarrow\infty ,
+\]
+with fixed differences, all spins integral or half-odd, and
+$a+b+c+g$ integral. Let $l$ and $k$ be the spin operators
+of the first two and last two factors. Thus, for instance,
+$k(k+1)=(\mathbf J_b+\mathbf J_c)^2$. Define
+\begin{equation}\label{r:obs}
+ X=\log(1+l),\qquad Y=\log(1+k)-\log M,\quad
+ D=X+Y,\qquad W(s)=\ee^{\ii sX}\ee^{\ii sY}.
+\end{equation}
+These are finite matrices. The numbers that matter are
+\begin{align}
+ \nu&=|a-b+c-g|,\qquad q=\frac{1+\nu}2,\label{r:order}\\
+ \cA_\nu(p)&=\frac{\Gamma((1+\nu+\ii p)/2)}
+                 {\Gamma((1+\nu-\ii p)/2)},\qquad
+ m_\nu(p)=-\ii\frac{\cA'_\nu(p)}{\cA_\nu(p)}
+      =\Rs\psi((1+\nu+\ii p)/2).\label{r:symbol}
+\end{align}
+We use the real Clebsch--Gordan
+basis with positive highest first weight, coupling $a,b$
+first, and change the sign on alternate $l$'s so that the
+links of $k(k+1)$ are negative.
+
+\paragraph{Logarithmic coordinates.}
+Let $I$ embed the $l$ sequence isometrically in $L^2(\mathbb R,\dd u)$,
+using intervals
+\[
+ [\log(1+l),\log(2+l))
+\]
+and dividing each component by the square root of the interval
+length. Use zero elsewhere. Write $I_R v(u)=Iv(u+\log R)$,
+$P=-\ii\partial_u$, and $S=M/R$. The Fourier transform in
+$u$ uses $\ee^{-\ii pu}$ and the unitary normalisation.
+
+\begin{theorem}{Recoupling as a multiplier}{packet}
+For any smooth compactly supported function $f$ on the line and
+$R,S$ sufficiently large for that support, put $\delta=R^{-1}+S^{-1}$. Then
+\begin{align}
+ I_R D I_R^* f
+       &=m_\nu(P)f+O(\delta^\eta),\label{r:sum}\\
+ I_R W(s) I_R^* f
+       &=\frac{\cA_\nu(P)}{\cA_\nu(P-s)}f+O(\delta^\eta).\label{r:prod}
+\end{align}
+Here $\eta>0$, errors are in $L^2$, and $s$ ranges over a fixed
+compact real interval. On any fixed compact support the
+constants can be bounded by a finite number of derivative norms
+of $f$. The conclusions hold also for samples
+$(1+l)^{-1/2} f(\log((1+l)/R))$ in place of $I_R^* f$.
+\end{theorem}
+
+The error is a power of $\delta$. So the errors on unit intervals of the logarithmic scale can be
+added up across the whole matrix, outside fixed logarithmic margins at both ends.
+
+The multiplier has its least value at $p=0$, since
+\begin{equation}\label{r:bottom}
+ m_\nu(p)-m_\nu(0)=\sum_{j\ge0}
+ \frac{(p/2)^2}{(q+j)((q+j)^2+(p/2)^2)} .
+\end{equation}
+Thus $m_\nu$ increases strictly for $p>0$ and tends to infinity.
+It grows logarithmically, and has bounded derivative, by the
+digamma series or Stirling's formula.
+
+\subsection{The exact radial weight}
+
+Write
+\[
+ A=a+b+1,\quad C=g+c+1,\quad \alpha=a-b,\quad \beta=g-c,
+ \qquad l_0=\max(|\alpha|,|\beta|).
+\]
+Use $l=l_0,l_0+1,\ldots,\min(A,C)-1$. The matrix $V=k(k+1)$
+has diagonal $v_l$ and link $-w_l$ to $l-1$, where
+\begin{align}
+ v_l&=\frac{A^2+C^2+\alpha^2+\beta^2-2}4
+             -\frac{l(l+1)}2-\frac{\alpha\beta AC}{2l(l+1)},
+                       \label{r:diag}\\
+ w_l&=\frac{\sqrt{(A^2-l^2)(C^2-l^2)
+                 (l^2-\alpha^2)(l^2-\beta^2)}}
+             {2l\sqrt{4l^2-1}}.\label{r:link}
+\end{align}
+At $l=0$ the last term of \eqref{r:diag} is zero. Missing links
+are zero. These are the pair Casimir entries of
+\cite[Section 6]{Pairings}. To recall the calculation, put
+$C_j=j(j+1)$. The projection of $\mathbf J_b$ onto the spin $l$
+block has the coefficient $(C_l+C_b-C_a)/(2C_l)$ times
+$\mathbf J_a+\mathbf J_b$. This gives
+$C_b+C_c+(C_l+C_b-C_a)(C_g-C_l-C_c)/(2C_l)$ on the diagonal.
+For the other entry the vector lowering coefficient of $J_{a,z}$
+from $l$ to $l-1$ at weight $m$ is
+\[
+ \frac{\sqrt{(A^2-l^2)(l^2-\alpha^2)}}{2l\sqrt{4l^2-1}}
+                          \sqrt{l^2-m^2}
+\]
+by the single-pair calculation in \cite[Section 2]{Uniform}.
+For $\mathbf J_b$ it has opposite sign. Contracting the vector
+with $2\mathbf J_c$ gives the second square root
+$\sqrt{(C^2-l^2)(l^2-\beta^2)}$ in \eqref{r:link}, positive
+before the alternating sign is applied.
+
+Put $\alpha_+=\max(\alpha,\beta)$, $\alpha_-=\min(\alpha,\beta)$,
+$t=l+1/2$. The following factor accounts for the lower endpoint.
+\begin{equation}\label{r:weight}
+ b_l=\left(t\prod_{s=\alpha_-+1}^{\alpha_+}
+                    \big(t^2-(s-1/2)^2\big)\right)^{1/2}.
+\end{equation}
+The product is in unit steps, empty for $\nu=0$. It is positive
+even at $l_0$, and $b_l=t^{\nu+1/2}(1+O(t^{-2}))$.
+For $l$ away from the upper cutoff define
+\begin{align}
+ B_l&=\sqrt{(A^2-l^2)(C^2-l^2)},\notag\\
+ \lambda_-&=\frac{l-\nu-\alpha\beta/l}{4t},\qquad
+ \lambda_+=\frac{l+1+\nu-\alpha\beta/(l+1)}{4t} .\label{r:lambda}
+\end{align}
+At zero use $\lambda_-=0$ and read $\alpha\beta/[l(l+1)]$
+as zero. Direct cancellation in \eqref{r:weight} gives
+\[
+ w_l b_{l-1}/b_l=B_l\lambda_-,
+ \qquad w_{l+1} b_{l+1}/b_l=B_{l+1}\lambda_+ .
+\]
+For example the first numerator before division by $4t$ is
+$(l-\alpha_+)(l+\alpha_-)/l$. At the lower endpoint the first
+coefficient vanishes. In particular
+\begin{align}
+ \lambda_-+\lambda_+&=\half-\frac{\alpha\beta}{2l(l+1)},\notag\\
+ \lambda_+-\lambda_-&=\frac{1+2\nu+\alpha\beta/[l(l+1)]}{4t}.
+ \label{r:drift}
+\end{align}
+The drift $1+2\nu$ is $4q-1$. So the matrix acts like a Laplacian in the dimension $4q=2\nu+2$.
+
+\subsection{Comparison with the Laplacian}\label{r:lap}
+
+Use radial $L^2$ on $\mathbb R^{4q}$ with measure $x^{4q-1}\dd x$,
+suppressing the sphere area. Write
+\[
+ G=-\Delta/4,\qquad
+ (\mathcal L F)(u)=\ee^{2qu}F(\ee^u),\qquad
+ G_R=V/S^2 .
+\]
+Take the ordinary whole-space Laplacian restricted to radial
+functions. Use a smooth cutoff $\omega$ on the positive axis,
+one through $1/4$, zero from $1/3$, and sample
+\[
+                (\cT_R F)_l=R^{-2q}b_l\,\omega(t/M)F(t/R).
+\]
+
+\begin{lemma}[Comparison]\label{r:compare}
+For radial Schwartz functions,
+\begin{align}
+ \norm{I_R \cT_R F-\mathcal L F}&\lesssim
+                 \delta^{1/2}\,\mathcal N(F),\label{r:isom}\\
+ \norm{G_R \cT_R F-\cT_R G F}&\lesssim
+                 \delta^{1/2}\,\mathcal N(F),\label{r:generator}
+\end{align}
+where $\mathcal N$ is a finite sum of Schwartz seminorms.
+\end{lemma}
+\begin{proof}
+The weights in squared norm satisfy
+\[
+ R^{-4q} b_l^2\lesssim R^{-1}(t/R)^{4q-1}.
+\]
+On the log cell corresponding to $l$, the difference in
+\eqref{r:isom} before the cutoff is bounded by
+$C_N t^{-1}(t/R)^{2q}(1+t/R)^{-N}$, by the cell length and
+the mean value theorem. Constants here may use finitely many
+seminorms. Squaring and summing costs $O(R^{-2}\log(2R))$
+or less. The missing bottom has squared mass $O(R^{-4q})$,
+and the cutoff and missing top cost $O_N(S^{-N})$.
+
+For \eqref{r:generator} we may first replace $F$ by
+$\omega(x/S)F(x)$ and work without the cutoff on the rows
+meeting its support. The continuous commutator is
+$O_N(S^{-N})$ in the required seminorms for each prescribed $N$.
+On these rows
+\begin{equation}\label{r:cancel}
+              v_l-B_l\lambda_- - B_{l+1}\lambda_+=O(1).
+\end{equation}
+Indeed, putting $K=(A^2+C^2)/2$,
+$B_l=K-l^2+O(1)$ by taking the difference of the arithmetic
+and geometric means, and $K-AC=O(1)$. Use \eqref{r:drift} and
+$l^2\lambda_-+(l+1)^2\lambda_+=l(l+1)/2+O(1)$.
+This last cancellation is important at scales $R$ much larger
+than $\sqrt M$.
+
+Set $c_-=B_l\lambda_-/M^2$ and
+$c_+=B_{l+1}\lambda_+/M^2$. With $e=M^{-1}+t^2/M^2$ we get
+\begin{align*}
+ c_++c_-&=\half+O(t^{-2}+e),\\
+ c_+-c_-&=(4q-1)/(4t)+O(t^{-3}+e/t).
+\end{align*}
+Here $B_{l+1}-B_l=O(t)$ and the coefficients are bounded,
+including in the first row. Divide the action on samples by
+$R^{-2q}b_l$. For $x=t/R$, the difference terms are
+\[
+ R^2\big[c_-(F(x)-F(x-1/R))+c_+(F(x)-F(x+1/R))\big].
+\]
+Use the even radial extension if necessary. Taylor expansion
+gives $-(F''+(4q-1)F'/x)/4$ up to an error bounded by
+\[
+              C_N(t^{-2}+e+R^{-1})(1+x)^{-N},
+\]
+since $F'(x)=O_N(x(1+x)^{-N})$. The term from \eqref{r:cancel}
+is $O_N(S^{-2}(1+x)^{-N})$. The weight bound above now
+gives \eqref{r:generator}, even for $q=\half$.
+\end{proof}
+
+This comparison includes the origin. In order zero the regular
+weight is simply $\sqrt{l+1/2}$. No choice of a boundary
+condition for a punctured plane is needed.
+
+\subsection{The unbounded logarithm}
+
+In this section set $X_R=X-\log R$, $Y_R=Y+\log R$.
+We compare $Y_R$ with $\half\log G$. The latter is defined
+by the spectral theorem. The behaviour at zero energy matters
+for both operators.
+
+\begin{lemma}[Small spins]\label{r:tails}
+If $v$ is supported on $1+l\le C_0 R$ and $u>0$, then
+\[
+        \norm{\one_{(1+k)/S\le u}\,v}
+                     \lesssim_{C_0}\min(1,u)\norm v .
+\]
+\end{lemma}
+\begin{proof}
+The projections onto those pair spaces have ranks
+$O_{C_0}(R^2)$ and $O((uS)^2)$ on the respective pairs, by
+summing $2j+1$ over the allowed spins. The norm of their
+product on the three factors is at most $\sqrt{pq/((2a+1)(2c+1))}$
+for the two ranks $p,q$, by \eqref{rankbound}. Restrict to total spin
+$g$.
+\end{proof}
+
+Take a smooth radial function $F$ supported on a fixed annulus, $v=\cT_R F$.
+\Cref{r:tails} bounds the low tail of $Y_R$ uniformly,
+including the possible eigenvalue $k=0$. At the high end,
+$\norm{G_R v}=O(1)$ by \cref{r:compare}. Thus for $T\ge1$,
+\begin{equation}\label{r:twotails}
+ \norm{\one_{|Y_R|\ge T} v}\lesssim \ee^{-T}.
+\end{equation}
+The same estimates hold for $\half\log G$ on $F$. At zero
+the Fourier transform of $F$ is bounded and $q\ge\half$.
+
+\begin{proposition}{The logarithm of the second Casimir}{calc}
+For $F$ as above and $b(z)=z$ or $b(z)=\ee^{\ii sz}$,
+\[
+  \norm{ I_R b(Y_R) \cT_R F-
+                 \mathcal L b(\half\log G) F}\lesssim\delta^\eta
+\]
+for some $\eta>0$. The constants are controlled as in
+\cref{thm:packet}.
+\end{proposition}
+\begin{proof}
+For real time $w$,
+\[
+ \norm{I_R\ee^{\ii wG_R}\cT_R F-\mathcal L\ee^{\ii wG}F}
+           \lesssim (1+|w|)^N\delta^{1/2}.
+\]
+Indeed compare the two evolutions by differentiating
+$\ee^{\ii(w-u)G_R}\cT_R\ee^{\ii uG}F$ and use both estimates
+of \cref{r:compare}. The seminorms of the free evolution
+grow at most polynomially in time by the Fourier representation.
+
+Choose $0<\epsilon<1/4$ with $1/S\ll\sqrt\epsilon$. Multiply
+$b(\half\log\lambda)$ by a smooth cutoff equal to one on
+$[\epsilon,\epsilon^{-1}]$, zero outside
+$[\epsilon/2,2\epsilon^{-1}]$, made by dilating fixed cutoffs
+at the two ends. Its Fourier transform has weighted $L^1$ norm
+with weight $(1+|w|)^N$ bounded by $C\epsilon^{-K}$ for fixed
+$K$, by $N+2$ integrations by parts. Fourier inversion thus
+compares the cut functions of $G_R,G$ with error
+$O(\epsilon^{-K}\delta^{1/2})$.
+
+On the retained spectrum the replacement of
+$\log(\sqrt{k(k+1)}/S)$ by $\log((1+k)/S)$ costs
+$O(1/(S\sqrt\epsilon))$. On the discarded spectrum, including
+the transitions, the norm cost is $O(\epsilon^{1/3})$ by
+\eqref{r:twotails}, summing the logarithm over unit bands. Indeed
+$k(k+1)/S^2<\epsilon$ implies $(1+k)/S\le2\sqrt\epsilon$,
+and the other tail is at least $\epsilon^{-1/2}$.
+Taking $\epsilon=\delta^\theta$ with a sufficiently small fixed
+$\theta>0$ proves the result.
+\end{proof}
+
+On a fixed annulus the vectors $\cT_R F$, $I_R^*f$ for
+$f=\mathcal L F$ and the samples in \cref{thm:packet}
+differ by $O(1/R)$ in norm, with support in a fixed enlarged
+annulus in $l/R$. This costs $O((1+\log R)/R)$ even after
+applying $D$. Indeed $X_R$ is bounded there, the positive
+part of $Y_R$ is bounded by $\log R+O(1)$ everywhere, and
+\cref{r:tails} controls its negative part. Thus these
+choices of samples are interchangeable.
+
+\subsection{The Mellin calculation}
+
+Use the radial Fourier transform $\mathcal F$ with normalisation
+\[
+ (\mathcal F F)(\xi)=\pi^{-2q}\int_{\mathbb R^{4q}}
+                       \ee^{-2\ii x\cdot\xi}F(x)\dd x .
+\]
+It is unitary, involutive on radial functions, and transforms
+$G$ into $|\xi|^2$. Thus in log coordinates $\half\log G$
+becomes $\mathcal U u\mathcal U$, where
+$\mathcal U=\mathcal L\mathcal F\mathcal L^{-1}$.
+The factor four in the Laplacian fixes the factor two in this
+Fourier kernel.
+
+For $e_p(u)=\ee^{\ii pu}$ one has
+\begin{equation}\label{r:wave}
+                  \mathcal U e_p=\cA_\nu(p)e_{-p}.
+\end{equation}
+To see this write $|x|^{-2q+\ii p}$ as the Mellin integral
+of $\ee^{-t|x|^2}$ with parameter $q-\ii p/2$.
+The Fourier transform of that Gaussian is
+$t^{-2q}\ee^{-|\xi|^2/t}$. Inverting $t$ gives the gamma
+quotient in \eqref{r:symbol}. The integrals are absolutely
+convergent against Schwartz tests on both sides by the local
+integrability of $|x|^{-2q}$. This proves the plane wave
+formula distributionally. Integrating against smooth rapidly
+decreasing Fourier coefficients gives the unitary formula
+on wave packets. The multiplier and all derivatives have
+at most polynomial growth by Stirling's formula.
+
+In particular
+\begin{align}
+ \ee^{\ii su}\mathcal U\ee^{\ii su}\mathcal U e_p
+       &=\cA_\nu(p) \cA_\nu(s-p)e_p,\label{r:ordered}\\
+ (u+\mathcal U u\mathcal U)e_p
+       &=-\ii \cA'_\nu(p) \cA_\nu(p)^{-1} e_p .
+\end{align}
+The second formula follows by differentiating the first at
+$s=0$ on Schwartz packets. This proves the asserted multipliers.
+
+\begin{proof}[Proof of \cref{thm:packet}]
+The $Y_R$ terms were compared in \cref{prop:calc}.
+On the input annulus $X_R$ is multiplication by $u$ up to
+$O(1/R)$ after embedding, giving \eqref{r:sum}. For \eqref{r:prod}
+the multiplier $\ee^{\ii sX_R}$ acts on the output. On the
+cells with $1+l\ge\sqrt R$ its difference from $\ee^{\ii su}$
+is $O(R^{-1/2})$. On the smaller cells the limiting output
+has norm $O(R^{-q})$. Indeed in radial coordinates
+$\mathcal F(|\xi|^{\ii s}\mathcal F F)$ is bounded by the
+$L^1$ norm of $\mathcal F F$ times a fixed constant, and these
+cells have $x=O(R^{-1/2})$. The comparison already proved
+transfers this bound up to $O(\delta^\eta)$. Since
+$X_R+Y_R=D$ and the two scalar phases cancel in the product,
+this proves both conclusions.
+\end{proof}
+
+\subsection{Waves extending over many scales}
+
+Let $L=\log M$. For a smooth function $F$ of the logarithmic
+variable, write
+\[
+             (\mathcal J F)_l=(1+l)^{-1/2}F(\log(1+l)).
+\]
+The alternating sign is already in the choice of basis.
+
+\begin{corollary}[Long waves]\label{r:join}
+Let $(B,b(P))$ be either operator pair in
+\eqref{r:sum}--\eqref{r:prod}. For a smooth $F$ supported in
+$[n_0,L-n_0]$, with $n_0$ sufficiently large and fixed,
+\[
+ \norm{I B\mathcal J F-b(P)F}
+ \le C\sum_n\big(\ee^{-n}+\ee^{n-L}\big)^\eta
+      \max_{j\le N}\sup_{[n-1,n+1]}|F^{(j)}| .
+\]
+Sum over integers $n$ whose intervals $[n-1,n+1]$ meet the support, with fixed $N,\eta>0$.
+The same estimate holds with both operators the identity.
+\end{corollary}
+\begin{proof}
+Use a smooth unit partition subordinate to the translates
+of $(-1,1)$ and \cref{thm:packet} with $R=\ee^n$. The
+limiting multipliers commute with translations. Sum in norm.
+\end{proof}
+
+Take
+\begin{equation}\label{r:slow}
+ F_L(u)=\chi(u)\chi(L-u)\,a(u/L)\ee^{\ii pu}
+\end{equation}
+for a fixed smooth envelope $a$ on $[0,1]$ and a fixed smooth
+cutoff $\chi$ that vanishes through $n_0$ and is one from
+$n_0+1$. Then
+\begin{equation}\label{r:bounded}
+             \norm{(B-b(p))\mathcal J F_L}=O(1).
+\end{equation}
+Indeed the right side of \cref{r:join} is bounded,
+and $\norm{(P-p)F_L}=O(1)$. Both symbols have bounded first
+derivative, for the quotient by the boundedness of
+$m_\nu(v)-m_\nu(v-s)$. Now apply Plancherel.
+The squared norm of $\mathcal J F_L$ is
+$L\int_0^1|a(t)|^2\dd t+O(1)$ by summation on the log mesh.
+
+\paragraph{Inside the interval.}
+If $a$ is smooth and compactly supported in $(0,1)$, the
+error of \cref{r:join} is exponentially small in $L$.
+Thus for every fixed integer $K\ge1$,
+\[
+ \frac{1}{\sqrt L}
+ \left\|B\mathcal J F_L-
+ \mathcal J\left[\ee^{\ii pu}
+ \sum_{j<K}\frac{b^{(j)}(p)}{j!(\ii L)^j}a^{(j)}(u/L)\right]\right\|
+            =O(L^{-K}).
+\]
+This is Taylor's formula on the Fourier side with the
+identity estimate for the sampled terms. The derivatives of
+positive order are bounded by the polygamma series.
+At $p=0$ the first correction for the sum is especially simple.
+\begin{equation}\label{r:second}
+ L^2(D-\psi(q))\frac{\mathcal J F_L}{\sqrt L}
+  =-\frac{\zeta(3,q)}4
+      \frac{\mathcal J[a''(u/L)]}{\sqrt L} +O(L^{-2}),
+ \qquad \zeta(3,q)=\sum_{j\ge0}(q+j)^{-3}.
+\end{equation}
+This uses \eqref{r:bottom} and the evenness of $m_\nu$.
+It concerns packets away from both ends. \Cref{two} treats both ends of the eigenvectors.
+
+\section{Two digammas in one state}\label{two}
+
+We prove \cref{thm:law}. Return to the five spins and the state $\Psi$ of \cref{results}. The state is known on
+the grid of the pair spins $l_{23}$ and $l_{45}$, by \cref{prop:wave}. First we express it in a basis that is adapted
+to $l_{23}$ and $l_{234}$. Then we replace it by a plain wave with its ends cut off, and apply \cref{radial}.
+
+\subsection{The wave in a three-spin basis}\label{a:change}
+
+We use the notation of \cref{inputs}, with $l=l_{23}$, $c=l_{45}$, $d=l-c$ and $N=(l+c+1)/2$.
+Invariant vectors are identified with vectors of spin $J$ in the product of the four outer spins.
+There are two orders of coupling them,
+\[
+       ((23)l,(45)c)J,\qquad (((23)l,4)g,5)J .
+\]
+Multiply the basis vectors by $(-1)^{l-|j_2-j_3|}$ in \emph{both} bases. In the first basis these are the signs of
+\cref{prop:wave}. In the second basis $l_{34}(l_{34}+1)$ has negative links in
+$l$, as in \cref{radial}. The change of coupling is unchanged
+by the simultaneous signs.
+
+\paragraph{A rotation in the weight space.}
+Let $\cC(l)_{h,d}$ be the real change of coefficients from the
+first basis to the second. The matrices $J_x,J_y,J_z$ and $O$ with its columns $o_m$ are those of \cref{inputs}.
+
+\begin{lemma}[Change of coupling]\label{a:rotate}
+For a sufficiently large fixed $K_0$ and
+$K_0\le l\le M-K_0$ both lists have full size and, with
+$z=l/M$,
+\begin{align}
+ \cC(l)&=\cR(z)+O(l^{-1}+M^{-1/2}),\label{a:rot}\\
+ \cR(z)_{h,d}
+ &=(-1)^{J+d}\big[\exp(-\ii\arccos(-z)J_y)\big]_{h,-d},
+ \qquad \cR(0)=O^t .\notag
+\end{align}
+In particular $\cR(0)o_m$ is the $h=m$ coordinate vector.
+\end{lemma}
+
+\begin{proof}
+In the second basis form the tridiagonal matrix
+\[
+                \frac{l_{45}(l_{45}+1)-l(l+1)}{l}.
+\]
+Its links are positive since the sign change is constant on
+this matrix. With $C_u=u(u+1)$ its $h$ diagonal before division
+by $l$ is
+\[
+ \frac{(C_{j_4}-C_g-C_l)(C_g-C_{j_5})
+              +(C_g+C_{j_4}-C_l)C_J}{2C_g}.
+\]
+The link before division, between $h$ and $h-1$, is
+\[
+ \frac{\sqrt{\big((l+j_4+1)^2-g^2\big)
+            \big(g^2-(l-j_4)^2\big)
+            \big((j_5+J+1)^2-g^2\big)
+            \big(g^2-(j_5-J)^2\big)}}{2g\sqrt{4g^2-1}} .
+\]
+These are the pair entries \eqref{r:diag} and \eqref{r:link}.
+The divided diagonal equals $-2zh+O(l^{-1}+M^{-1})$.
+In the first two factors of the radical the four linear
+terms are $l+O(1),l+O(1),M+l+O(1),M-l+O(1)$.
+The other two factors have product
+$M^2(J+h)(J-h+1)(1+O(M^{-1}))$. Thus after division the
+matrix is
+\[
+              2\sqrt{1-z^2}\,J_x-2zJ_z+O(l^{-1}+M^{-1/2}).
+\]
+The limiting eigenvectors in \eqref{a:rot} have eigenvalues
+$-2d$. The exact ones have eigenvalues $-2d+(d^2-d)/l$.
+Uniform separation proves the estimate up to column signs.
+
+In the recoupling convention the top $h=J$ component is
+positive. For example the coefficient is the $6j$ symbol
+$\left\{\begin{smallmatrix}l&j_4&g\\j_5&J&c\end{smallmatrix}\right\}$
+times $(-1)^{l+j_4+j_5+J}\sqrt{(2g+1)(2c+1)}$.
+At $g=j_5+J$ the Racah sum has the single index
+$l+j_4+j_5+J$, so its sign cancels. This sign convention
+is also used in \cite[Section 6]{Pairings}.
+At $z$ near $1/2$ the stated limiting columns have strictly
+positive top entries. Continue the tridiagonal matrix in real
+$l$ across the indicated interval. The links stay positive,
+so no eigenvector can have zero top entry. By choosing $K_0$
+large the projection estimate keeps the absolute overlap
+with the limiting column above $1/2$ everywhere. Its sign is
+therefore fixed throughout, even where the limiting top entry
+is small. Finally $O_{h,-d}=(-1)^{J+h}O_{h,d}$ and
+$O_{d,h}=(-1)^{d-h}O_{h,d}$ give $\cR(0)=O^t$.
+\end{proof}
+
+\subsection{Replacing the two ends}\label{a:ends}
+
+Work in the second basis. The sectors of $H$ are the recoupling spaces of \cref{radial} with the spins
+$a,b,c=j_2,j_3,j_4$, the total spin $g=j_5+h$, and $\nu_h=|\kappa-h|$, so $q=q_h$. Write $m_h=m_{\nu_h}$ for the multiplier.
+In each sector we use $V=l_{34}(l_{34}+1)$. Denote by
+$\mathbf e_h$ the coordinate vector of weight $h$.
+With $u=\log(1+l)$ put
+\begin{equation}\label{a:f}
+ f_l=\frac{\chi(u)\chi(L-u)}{\sqrt{1+l}}
+     \big(\rho\,\mathbf e_r\ee^{\ii pu}+\mathbf e_{-r}\ee^{-\ii pu}\big)
+\end{equation}
+where $\rho$ is the number in \cref{prop:wave} and $\chi$ is as in \eqref{r:slow}, zero through a fixed
+sufficiently large argument and then one from one unit later.
+Thus $f$ avoids both ends.
+
+\begin{lemma}[The wave without its ends]\label{a:replace}
+Let $w$ be the wave of \cref{prop:wave}, expressed in the
+second basis. Then
+\begin{equation}\label{a:errors}
+ \norm{w-f}+\norm{D(w-f)}=O(1),\qquad
+           \sum_l(1+l)^{-1/2}|w_l-f_l|=O(1).
+\end{equation}
+\end{lemma}
+
+The bound on $D(w-f)$ is needed, because a small change of a unit vector in norm can change the mean of an unbounded observable.
+
+\paragraph{Two estimates for errors.}
+On any band $1+l\asymp R$ with $1\le R\lesssim M$ an
+arbitrary supported vector $v$ satisfies
+\begin{equation}\label{a:rough}
+              \norm{Dv}\lesssim (1+\log R)\norm v.
+\end{equation}
+Use $D=\log((1+l)/R)+\log((1+l_{34})R/M)$ and the small-spin
+tail bound of \cref{r:tails}. The positive part of the
+second logarithm is at most $\log R+O(1)$. This also handles
+bounded bands.
+
+For smoother errors use the quadratic form of $V$ in the
+sign convention of \cref{radial}. With diagonal $v_l$ and
+links $-b_l$,
+\begin{equation}\label{a:energy}
+ \langle u,Vu\rangle
+ =\sum_l b_l|u_l-u_{l-1}|^2+
+   \sum_l(v_l-b_l-b_{l+1})|u_l|^2 .
+\end{equation}
+For $l\le M/2$ the link is $O(M^2)$ and the last coefficient
+is $O(M^2/(1+l)^2)$. For $l\ge M/3$ put $T_l=1+l_{\max}-l$
+using the sector's top label. The corresponding bounds are
+$O(MT_l)$ and $O(M/T_l)$. Indeed with $A_1=j_2+j_3+1$,
+$A_2=g+j_4+1$ the link for large $l$ is
+\[
+ \tfrac14\sqrt{(A_1^2-l^2)(A_2^2-l^2)}
+                                      (1+O(l^{-2})).
+\]
+Replacing the geometric mean by the arithmetic mean costs
+$O(1)$ below $M/2$ and $O(M/T_l)$ above $M/3$, by the squared
+difference over the sum of the two factors. Inserting the
+diagonal \eqref{r:diag} gives the stated bounds.
+The top missing link obeys the same estimate with error $O(M)$.
+
+\begin{proof}[Proof of \cref{a:replace}]
+Bounded labels cost $O(1)$ by \eqref{a:rough}. On
+$K_0\le l\le 3\sqrt M$ use \eqref{lower} or the overlap
+expansion \eqref{upper}, since $N=l+O(1)$. The rotation estimate
+and $\cR(z)=\cR(0)+O(z)$ show that on dyadic bands $l\asymp R$
+the error from the two powers in \eqref{a:f}, before cutting
+them off, is bounded pointwise by
+\[
+ C R^{-1/2}\left(\frac{\log^2(2R)}R+
+                    \frac RM\log(2M/R)+M^{-1/2}\right).
+\]
+Multiplying the parentheses by $1+\log R$ still gives a bounded
+dyadic sum on this range. This deals with both norms and the
+weighted sum, including the fixed lower cutoff.
+
+In the remaining rows replace the recoupled upper sample by
+\begin{equation}\label{a:simple}
+                  l^{-1/2}\cR(l/M)F(l/M).
+\end{equation}
+We use this only through $M-K_0$. The bounded number of
+remaining rows have norm $O(M^{-1/2})$. The replacement costs
+$O(M^{-1/2})$ in the coefficient after removal of $l^{-1/2}$,
+by \eqref{a:rot}, $N-l=O(1)$, $A-M=O(1)$ and the derivative
+bound in \eqref{upper}. In particular the change near $z=1$ is
+at most $O(M^{-1/2})$ by integrating the square-root
+singularity. Even multiplied by $O(L)$ these norm errors tend
+to zero. Likewise $1+l$ may be replaced by $l$ in \eqref{a:f}
+on the remaining range. Use a smooth transition between the
+two calculations on $5\sqrt M/2\le l\le3\sqrt M$, of derivative
+$O(M^{-1/2})$. All errors already bounded by \eqref{a:rough} or
+the full operator norm admit bounded multipliers on their input.
+
+After subtracting the two powers, the remaining expression has
+the form $l^{-1/2}E(l/M)$, with
+\begin{align*}
+ |E(z)|+|zE'(z)|&\lesssim z\log(2/z) && (z\le1/2),\\
+ |E(z)|+(1-z)|E'(z)|&\lesssim 1 && (z\ge1/3).
+\end{align*}
+Indeed $\cR(0)o_{\pm r}=\mathbf e_{\pm r}$ and
+$\cR'(z)=O((1-z)^{-1/2})$. The derivatives of the smooth
+cutoffs obey the same estimates for the product since the
+upper cutoff changes at a fixed positive $z$. On the active
+upper piece $z\gtrsim M^{-1/2}$, so replacing $(Az)^{\pm\ii p}$
+by $(Mz)^{\pm\ii p}$ costs $O(1/M)=O(z^2)$, also after
+$z\partial_z$.
+
+For $l\le M/2$ take a smooth dyadic partition into bands
+$l\asymp R$ with increments $O(1/R)$. Write $v$ for one piece
+and $\epsilon_R=(R/M)\log(2M/R)$, using bands bounded above
+by $M/2$. We have $\norm v\lesssim\epsilon_R$,
+$\norm{\Delta v}\lesssim\epsilon_R/R$ and hence
+$\norm{V^{1/2}v}\lesssim(M/R)\epsilon_R$ by \eqref{a:energy}.
+In the decomposition of $D$ preceding \eqref{a:rough}, the
+positive part of the second logarithm is therefore bounded on
+$v$ in norm by $O(\epsilon_R)$, using $\log^+ x\le x$.
+The negative part has the same bound by the small-spin tail.
+The dyadic sum is bounded.
+
+Use an overlapping smooth partition above $M/3$, now on
+$T_l\asymp T$ with increments $O(1/T)$. This includes the
+last bounded number of rows by zero extension. The piece $v$
+satisfies
+\[
+ \norm v\lesssim\sqrt{T/M},\qquad
+ \norm{\Delta v}\lesssim (MT)^{-1/2},\qquad
+ \norm{V^{1/2}v}\lesssim1
+\]
+by \eqref{a:energy}. Here $\log((1+l)/M)$ is bounded and
+$\log^2(1+x)\lesssim\sqrt{x(x+1)}$. Cauchy--Schwarz gives
+$\norm{Dv}\lesssim(T/M)^{1/4}$, again summable. In each of
+the two partitions the weighted sum in \eqref{a:errors} is
+bounded by summing the piece norms times the bounded norm of
+$(1+l)^{-1/2}$ on the piece. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:law}]
+From the weighted error in \cref{a:replace} the squared
+norms in the two main sectors are $L+O(1)$ apiece, since
+$\norm{P_{\pm r} f}^2=L+O(1)$ by summing $1/(1+l)$.
+The rest have total squared norm $O(1)$. Thus $\norm w^2=2L+O(1)$
+and the power-saving norm approximation to the normalised
+state proves \eqref{mass}.
+
+In the two main sectors use the long wave estimate
+\eqref{r:bounded} at momenta $p,-p$ on the two components
+of \eqref{a:f}. In sector $h$ the corresponding multipliers at
+momentum $v$ are
+\[
+ m_h(v)=\Rs\psi(q_h+\ii v/2),\qquad
+ \frac{a_h(v)}{a_h(v-s)} .
+\]
+As $p=O(1/L)$ we may evaluate both at zero at cost
+$O(1/L)$ in the multipliers. Their values are $\tau_h,a_h(s)$.
+The long wave residuals are $O(1)$ before normalisation.
+The same holds on $w$ by \cref{a:replace} and unitarity
+for the second test. Divide by $\norm w$ and use
+$\norm D=O(L)$ on the error $O(M^{-1/4}L^{7/2})$ of the state.
+\end{proof}
+
+\section{All three pairings on the same state}\label{three}
+
+The operator $D$ belongs to the order $2,3,4$ of three outer spins, with the spin $3$ in the middle. Each of
+the spins $2,3,4$ can take this place without changing the state. Two of the measurements then need a conjugation.
+
+For $ij=23,34$ define the self-adjoint unitary
+$S_{ij}=(-1)^{l_{ij}-|j_i-j_j|}$, and put $X_{ij}=\log(1+l_{ij})$.
+\[
+\begin{array}{c|cc|c}
+ i&X_i&Y_i&\kappa_i\\ \hline
+ 3& X_{23}&X_{34}-L&j_2+j_4-j_3-j_5\\
+ 2& X_{23}&S_{23}X_{24}S_{23}-L&j_3+j_4-j_2-j_5\\
+ 4& S_{34}X_{24}S_{34}&X_{34}-L&j_2+j_3-j_4-j_5
+\end{array}
+\]
+Write $D_i=X_i+Y_i$, $W_i(s)=\exp(\ii sX_i)\exp(\ii sY_i)$
+and $q_{i,h},\tau_{i,h},a_{i,h}$ for \eqref{functions} with
+$\kappa_i$ in place of $\kappa$. So $D_3=D$. The three $|\kappa_i|$ are exactly the absolute
+differences of pair sums.
+
+\begin{theorem}{All three pairings}{allthree}
+On the same state $\Psi$ the estimates \eqref{Dlaw} and \eqref{Wlaw}
+hold for each $i$ with these substitutions. For every fixed
+ordered product of $W_i(s)$, bounded continuous functions of
+$D_i$ and functions of $H$, its action on $\Psi$ is, up to
+$o(1)$ in norm, the action of the product obtained by replacing
+each factor on $P_h$ by the corresponding scalar. For $W_i(s)$
+the scalar is $a_{i,h}(s)$. For $D_i$ inside a function it is
+$\tau_{i,h}$. Thus expectations tend to the average at
+$h=r,-r$, using the \emph{same} choice throughout the product.
+\end{theorem}
+\begin{proof}
+Exchanging $2,3$ reverses the first cross product in $T$.
+Conjugation by $S_{23}$ reverses exactly that term because it
+changes $l_{23}$ by one on every link, whereas the other term
+preserves $l_{23}$. The new order $3,2,4,5$ therefore has
+$S_{23}\Psi$ as eigenstate at the same level. Similarly,
+cyclically moving $3,4$ into the first two positions proves the
+claim for their exchange. Both conjugations preserve $g$ and
+$H$. This proves the individual assertions after pulling back.
+All tests commute with $P_h$. For bounded continuous functions
+of $D_i$ the substitution error tends to zero by \eqref{Dlaw}
+and the spectral theorem on each sector. Now apply the factors
+from right to left. At each step the approximating vector is a
+bounded linear combination of the same $P_h\Psi$, which proves
+the product assertion.
+\end{proof}
+
+The product statement uses bounded tests. No claim about
+arbitrary powers of the logarithms growing with $M$ is needed.
+In particular one can measure either the ordered unitary or
+the exponential of the sum in each row without identifying the
+two operations.
+
+\paragraph{Recovering the gamma phase.}
+For large $M$ form the two-dimensional space spanned by
+$P_{\pm r}\Psi$. Let $C_i(s)$ be the compression of $W_i(s)$
+to this space. Its two diagonal entries in the normalised
+sector basis tend to $a_{i,r}(s),a_{i,-r}(s)$ and the
+off-diagonal entries vanish. In the notation of the phase
+rule \eqref{rule}, put $F_s(u)=\Gamma(u+\ii s)/\Gamma(u-\ii s)$.
+Then
+\begin{equation}\label{t:phase}
+  \ee^{2\ii\phi_r(s)}=
+ \frac{[F_s(r)F_s(1+r)]^2}
+      {\displaystyle\lim_{M\to\infty}\prod_{i=2}^4\det C_i(s)} .
+\end{equation}
+The left side is understood by continuation from zero. For the
+fixed-spin phase $P_r(s)=\phi_r(s)-2\arg\Gamma(J+1+\ii s)$,
+divide the right side also by $F_s(J+1)^2$.
+
+Indeed for a signed difference $b$ the corresponding factor of
+$\mathcal Q(r+\ii s)/\mathcal Q(r-\ii s)$ in \eqref{G} is the inverse of
+\[
+ \prod_\pm F_{s/2}((1+b\pm r)/2).
+\]
+After division by its value at zero this is exactly
+$a_{i,r}(s)a_{i,-r}(s)$ if $|b|=|\kappa_i|$. Reflection
+from $x$ to $1-x$ for integer or half-integer $x$ changes
+$F_{s/2}(x)$ by a constant sign, including the removable value
+at zero. The same argument changes $F_s(1-r)$ to $F_s(r)$.
+This proves \eqref{t:phase} from the gamma formula. The constant
+parity bit is removed by normalising at zero.
+
+\paragraph{Recovering the signed differences.}
+Retaining $H$ reads more than the determinants do.
+The digamma is strictly increasing on the positive axis by
+the series for its derivative. Thus the two conditional values
+give the labelled distances
+\[
+       b_{i,\pm}=2\psi^{-1}(\tau_{i,\pm r})-1=|\kappa_i\mp r| .
+\]
+The weights of $H$ give $r>0$. Consequently one can recover
+\begin{equation}\label{t:inverse}
+       \kappa_i=\frac{b_{i,-}^2-b_{i,+}^2}{4r},\qquad
+       j_i-j_5=\frac{\kappa_j+\kappa_k}{2}
+                   \quad(\{i,j,k\}=\{2,3,4\}).
+\end{equation}
+This distinguishes even the integral reflected patterns
+that have the same expansion of every level in powers of $1/L$, see \eqref{rule}. It uses exact limiting measurements
+on one eigenstate. Neither stability under noise nor inversion
+of finitely many observations at a single finite $M$ is asserted.
+
+\section{Counting the levels of the sum}\label{counting}
+
+We stay with three large spins $a,b,c$ coupled to $g$, as in \cref{radial}. Put $L=\log M$ and
+\begin{equation}\label{d:definition}
+ X=\log(1+l),\qquad Z=\log(1+k),\qquad D=X+Z-L.
+\end{equation}
+This is the operator $D$ of \cref{radial}, with $Y=Z-L$. As before $\nu=|a-b+c-g|$, $q=(1+\nu)/2$ and
+$m(p)=\Rs\psi(q+\ii p/2)$. Write $\tau=\psi(q)$ for the least value of $m$, the \emph{threshold}.
+For $E>\tau$ let $p(E)$ be the unique positive solution of
+$m(p)=E$, see \eqref{r:bottom}. Put $p(E)=0$ for $E\le\tau$.
+
+\begin{theorem}{The number of levels below a fixed energy}{weyl}
+There is a constant $C$ independent of $M$ such that $D\ge-C$.
+For every fixed $E\in\mathbb R$,
+\begin{equation}\label{d:count}
+ \lim_{M\to\infty}\frac1L\tr\one_{(-\infty,E]}(D)
+     =\frac{p(E)}{\pi}.
+\end{equation}
+If one inserts $f(X/L)$ in this trace for bounded continuous real or complex
+$f$ on $\mathbb R$, multiply the right side by $\int_0^1 f(t)\dd t$.
+\end{theorem}
+
+So only about $L$ of the roughly $M/2$ levels lie below a fixed energy. In the five-spin space the sector $H=h$ is such a
+three-spin space, with $a,b,c=j_2,j_3,j_4$ and $g=j_5+h$. Each of the numbers $\tau_h$ in \cref{thm:law} is therefore the
+threshold of a whole sequence of levels. Near the threshold the density starts as
+\[
+ \frac{p(\tau+x)}\pi=\frac{2\sqrt x}{\pi\sqrt{\zeta(3,q)}}
+              +O(x^{3/2}),\qquad
+ \zeta(3,q)=\sum_{j\ge0}(j+q)^{-3}.
+\]
+A few levels below the threshold would not contradict \eqref{d:count}. \Cref{levels} excludes them and finds the first levels on the
+scale $L^{-2}$. The square identity of the next lemma resembles the methods for operators that limit both time and frequency, whose
+eigenvalues were counted by Landau and Widom \cite{LandauWidom1980}.
+
+\subsection{Two moving cuts}
+
+Write $P_u=\one_{X\le u}$, $Q_u=\one_{Z\le u}$.
+We use the overlap estimate
+\begin{equation}\label{d:rank}
+                  \norm{P_u Q_v}\le C\ee^{u+v-L}.
+\end{equation}
+Indeed the ranks of the two projections on their own
+two factors are $O(\ee^{2u})$ and $O(\ee^{2v})$, so this is \eqref{rankbound}. For a negative $u$ the projection is zero.
+
+\begin{lemma}[Two moving cuts]\label{d:match}
+For every vector $w$,
+\begin{equation}\label{d:square}
+ \left|\int_\mathbb R\norm{(1-P_u-Q_{L-u})w}^2\dd u
+                   -\langle w,Dw\rangle\right|\le C\norm w^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The operator in parentheses vanishes outside a bounded
+interval for each $M$. Its integral is $D$ by integrating
+the two spectral resolutions. Its square differs from it
+by $P_uQ_{L-u}+Q_{L-u}P_u$.
+
+Split each spectrum into unit bands, with projections $P[i]$,
+$Q[j]$ on $[i,i+1)$ and $[j,j+1)$ for nonnegative integers
+$i,j$. Split the two vectors in
+$\langle P_u w,Q_{L-u}w\rangle$ accordingly. A pair of
+terms contributes only for $i\le u\le L-j$. By \eqref{d:rank}
+the integral of its absolute value is at most
+\[
+ C(L-i-j)_+\,\ee^{i+j-L}\norm{P[i]w}\norm{Q[j]w}.
+\]
+At each fixed $i+j$, the sum of the products of norms is
+at most $\norm w^2$. The remaining coefficients are summable
+uniformly in $L$.
+\end{proof}
+
+This proves the lower bound. A useful consequence for a unit
+vector with $\langle w,Dw\rangle\le E$ is
+\begin{equation}\label{d:opposite}
+ \norm{\one_{X\ge(1-\epsilon)L}w}
+ \le\norm{Q_{2\epsilon L}w}
+       +\sqrt{(E+C)/(\epsilon L)}
+       \qquad(0<\epsilon<1/2).
+\end{equation}
+Choose $u$ in $[(1-2\epsilon)L,(1-\epsilon)L)$ with error
+no larger than the root mean square, then project onto the
+indicated range of $X$. This transfers a bound at one short
+end to the opposite end in the other variable.
+
+\subsection{Resolution on unit intervals}
+
+Use the sign convention of \cref{radial}, with negative links
+for $V=k(k+1)$ in the $l$ basis. Let $I$ embed sequences into
+$L^2(\mathbb R,\dd u)$ by placing $w_l$ on
+$[\log(1+l),\log(2+l))$ divided by the square root of its
+length, and extending by zero. For integers $n$ let $\mathsf T_{n,N}$
+be orthogonal projection in this function space onto the $N$
+equal step intervals in $[n,n+1)$, using constants on each.
+We need approximation in the \emph{sum} of the norms on the unit
+intervals.
+
+\begin{lemma}[Resolution]\label{d:compact}
+Fix $E$. Given $\rho>0$ one can take arbitrarily large dyadic
+integers $N$, and then an integer $b_0$ independent of $M$, so
+that the following hold for all sufficiently large $M$.
+Write $\mathcal N=\{n\in\mathbb Z:b_0\le n\le L-b_0\}$ and
+$U=\bigcup_{n\in\mathcal N}[n,n+1)$. For every unit $w$ with
+$\langle w,Dw\rangle\le E$,
+\begin{equation}\label{d:step}
+ \left\|\one_U Iw-\sum_{n\in\mathcal N}\mathsf T_{n,N}Iw\right\|\le\rho .
+\end{equation}
+There is a space supported on the complement of $U$, of
+dimension bounded independently of $M$, approximating
+$\one_{U^c}Iw$ to within $\rho$ for all such $w$.
+\end{lemma}
+
+\begin{proof}
+Throughout, $C_E$ absorbs the constant in \eqref{d:square}.
+Fix a large number $K$ and average uniformly in $K\le t\le2K$,
+denoting this average by $\mathbb E$. For a given $n$ put
+\[
+ R=\ee^n,\qquad w_n=Q_{L-n+t}w,\qquad
+ A_n=\one_{[n-4,n+5]}(X).
+\]
+Take $K>6$. With $u=n-t$, $A_n P_u=0$, whence
+\begin{equation}\label{d:local}
+ \mathbb E\sum_{n\in\mathcal N}\norm{A_n(w-w_n)}^2
+   \le C_E/K,\qquad
+ \mathbb E\sum_{n\in\mathcal N}\norm{A_n w_n}^2\le C_E.
+\end{equation}
+Indeed, after changing variables separately for each $n$,
+at fixed $u$ the projections $A_n$ overlap only a bounded
+number of times. Explicitly, writing $F_u=1-P_u-Q_{L-u}$,
+\[
+ \frac1K\int\sum_{n\in\mathcal N:\ K\le n-u\le2K}
+ \norm{A_n F_u w}^2\dd u
+ \le\frac{10}K\int\norm{F_u w}^2\dd u .
+\]
+This saves a factor $K$. The second bound
+follows from the first and the same overlap. Also, at every $t$,
+\begin{equation}\label{d:geom}
+ \sum_{n\in\mathcal N}(R/M)^4\norm{V w_n}^2\le C\ee^{8K}.
+\end{equation}
+At each $k$, sum the geometric series in
+$(R(1+k)/M)^4$ up to $R(1+k)/M\le\ee^t$.
+
+We need an estimate for finite differences, with
+$\Delta v_l=v_{l+1}-v_l$. With $b_0$ large enough,
+\begin{equation}\label{d:grad}
+ R^2\!\!\sum_{\log(1+l)\in[n-1,n+2]}|\Delta v_l|^2
+ \le C\left(\norm{A_n v}^2+
+               (R/M)^2\norm{A_n v}\norm{V v}\right).
+\end{equation}
+On the enlarged band the absolute links of $V$ are comparable
+to $M^2$ and each diagonal differs from the sum of adjacent
+absolute links by $O(M^2/R^2)$. In fact, writing
+$A=a+b+1$, $C'=g+c+1$, the link down from $l$
+is
+\[
+ \tfrac14\big((A^2+C'^2)/2-l^2\big)+O(M^2/R^2)
+\]
+by \eqref{r:link}. The geometric and arithmetic means of
+$A^2-l^2,C'^2-l^2$ differ by $O(1)$ here, since $A-C'=O(1)$
+and $l\le M/2$. The diagonal formula gives the stated
+cancellation. Choose a real smooth cutoff $\chi$ on this
+band, one on the smaller band and its neighbours, with
+increments $O(1/R)$. The two forms
+$\langle\chi v,V\chi v\rangle$ and
+$\Rs\langle\chi^2 v,Vv\rangle$ differ by at most
+$CM^2R^{-2}\norm{A_n v}^2$, since their difference uses
+squared cutoff increments on the links. Expanding the former
+as a sum of weighted squared differences plus the diagonal
+remainder gives \eqref{d:grad}.
+
+For $R\ge N$ the squared error of $\mathsf T_{n,N}$ on $Iv$ within
+$[n,n+1)$ is at most
+\begin{equation}\label{d:poin}
+ \frac{C}{N^2}\left(
+  \norm{A_n v}^2+
+ R^2\!\!\sum_{\log(1+l)\in[n-1,n+2]}|\Delta v_l|^2\right).
+\end{equation}
+Indeed any one subinterval crosses at most $CR/N$ jumps,
+so its squared oscillation is bounded by $CR/N$ times the
+sum of squared jumps. Integrate over length $1/N$ and add.
+Each jump is $O(\sqrt R|\Delta v_l|+|v_l|/\sqrt R)$ by
+the normalising cell lengths. This argument allows the
+subintervals to cut the cells.
+
+Apply \eqref{d:poin} to $w_n$, use \eqref{d:grad}, sum, and
+average. By Cauchy--Schwarz, \eqref{d:local} and \eqref{d:geom},
+this costs $C_{E,K}/N^2$. Replacing $w_n$ by $w$ costs
+$C_E/K$ in squared error, up to constant factors. Choose
+$K$ first and then $N$, increasing the margin so $R\ge N$.
+
+Below $U$ there are only $O(\ee^{b_0})$ intersecting cells.
+Above $U$ all intersecting cells have $X\ge L-b_0-2$. Choose
+$u$ between $L-b_0-2-2K$ and $L-b_0-2-K$ using \eqref{d:square}.
+On this region $Iw$ is within $\sqrt{C_E/K}$ of the
+restriction of $I Q_{L-u}w$. All these approximants belong
+to the restriction of $I\operatorname{ran} Q_{b_0+2+2K}$,
+of dimension $O(\ee^{b_0+2+2K})$. This proves the last assertion.
+\end{proof}
+
+\subsection{Counting by local traces}
+
+Let $\Pi=\one_{(-\infty,E]}(D)$ and
+$I_R w(u)=Iw(u+\log R)$. We claim that if
+$n,L-n\to\infty$ with $R=\ee^n$ then
+\begin{equation}\label{d:proj}
+ I_R\Pi I_R^*\ \longrightarrow\
+          \one_{\{m(P)\le E\}}\qquad\text{strongly},
+ \qquad P=-\ii\partial_u .
+\end{equation}
+In fact $I_R D I_R^*$ on the whole line, zero on the
+orthogonal complement of the cells, converges on smooth
+compactly supported tests to $m(P)$ by \cref{thm:packet}.
+Such tests form a core. Fourier truncation first approximates
+in graph norm by $H^1$ functions, and then ordinary $H^1$
+approximation suffices, since $m$ grows only logarithmically.
+This gives strong resolvent convergence by testing the
+resolvents at $\pm\ii$ on the dense ranges of $m(P)\mp\ii$
+on the core. It gives convergence for continuous functions
+vanishing at infinity by uniform approximation with resolvent
+polynomials. For the spectral cut, use the common lower bound
+and squeeze between two continuous cutoffs. The limiting
+spectral measure has no atom at $E$ by \eqref{r:bottom}. This proves
+weak and then strong convergence of the projections, since the
+norm squared is the diagonal matrix element. The extra zero
+space contributes nothing in the limit since $I_R I_R^*\to1$
+strongly by the shrinking mesh. This proves \eqref{d:proj}.
+
+Write $f_j$ for the normalised indicators of the $N$ subintervals
+in $[0,1)$ and use the unitary Fourier convention. By
+\eqref{d:proj},
+\[
+ \tr(\mathsf T_{n,N} I\Pi I^*)\ \longrightarrow\
+ t_N(E)=\sum_{j=1}^N\int_{-p(E)}^{p(E)}
+                       |\widehat f_j(v)|^2\dd v
+\]
+whenever both distances tend to infinity. For $E\le\tau$
+the integral is zero. As $N$ increases through dyadic integers,
+$t_N(E)\to p(E)/\pi$ by projecting the restricted plane waves
+$\ee^{\ii vu}/\sqrt{2\pi}$ on $[0,1)$ onto these nested
+spaces and using Parseval. Each local trace is bounded by
+$N$. Thus summing over $\mathcal N$ and dividing by $L$
+gives $t_N(E)+o(1)$ at any fixed $N,b_0$. Indeed all but a
+bounded number of cells are as close to the limiting trace
+as desired.
+
+This proves a lower bound for the normalised count at each
+$N$. For the upper bound apply \cref{d:compact} to an
+orthonormal basis of the range of $\Pi$. The projection onto
+the chosen steps and the two exterior spaces retains at least
+$1-2\rho^2$ of the squared norm of every member. Consequently
+\[
+ (1-2\rho^2)\tr\Pi
+ \le \sum_{n\in\mathcal N}\tr(\mathsf T_{n,N} I\Pi I^*)+O_{E,\rho,N,b_0}(1).
+\]
+Taking limits and letting $\rho$ decrease to zero proves
+\eqref{d:count}.
+
+Finally, on the embedded cells $f(X/L)$ can be replaced by
+multiplication by $f(u/L)$ with uniform error $o(1)$,
+since the cell lengths are bounded. On unit intervals replace
+this in turn by $f(n/L)$. For nonnegative $f$, the same
+local traces give a lower limit of at least
+$t_N(E)\int_0^1 f(t)\dd t$ by Riemann summation. Let $N$
+increase and use the unweighted result on subtracting from
+a constant. Linearity completes \cref{thm:weyl}.
+
+\section{The first levels above the threshold}\label{levels}
+
+We continue with three large spins and the operator $D=X+Z-L$ of \cref{counting}, with the threshold $\tau=\psi(q)$. Put
+\begin{equation}\label{data}
+ c_q=\tfrac14\zeta(3,q)=\tfrac14\sum_{j\ge0}(q+j)^{-3},\qquad\text{so that}\qquad m(p)=\tau+c_qp^2+O(p^4)
+\end{equation}
+by \eqref{r:bottom}. \Cref{thm:weyl} gives the number of levels per unit of $L$ below a fixed energy. Now we find the
+first levels one by one.
+
+In the $l$ basis use signs giving negative links for $k(k+1)$.
+Write $I$ for the isometry onto normalised step functions on
+the cells $[\log(1+l),\log(2+l))$, extended by zero. Write
+\[
+                 (\cI_L v)(t)=\sqrt L\,(Iv)(Lt).
+\]
+All limits of functions below are in $L^2(\mathbb R)$, with
+functions of $0<t<1$ extended by zero.
+
+\begin{theorem}{The first levels}{edge}
+Order the eigenvalues of $D$ from the bottom, counting
+multiplicities. For every fixed $s=1,2,\ldots$,
+\begin{equation}\label{e:level}
+  \lambda_s(D)=\tau+\frac{c_q\pi^2 s^2+o(1)}{L^2} .
+\end{equation}
+The eigenvalue is eventually simple. For its unit eigenvector
+$v_s$, up to scalar phase,
+\begin{equation}\label{e:sine}
+                 \cI_L v_s\longrightarrow\sqrt2\sin(\pi s t)
+                                      \one_{(0,1)}(t).
+\end{equation}
+This holds also with the roles of $l,k$ reversed, using the
+corresponding signs and allowing a new scalar phase.
+\end{theorem}
+
+The main point in \eqref{e:level} is that the wave must vanish at both ends. Neither the multiplier $m$ nor the counting theorem
+decides this. For truncated convolution operators the corresponding statements are due to Kac, Murdock and Szeg\H o \cite{KMS1953} and to Widom
+\cite{Widom1958}. The multiplier here grows like a logarithm. The operator with the symbol $\log|\xi|^2$ on a bounded domain with
+Dirichlet conditions has been studied by Chen and Weth \cite{ChenWeth2019}.
+
+\subsection{A Jacobi problem at the short end}\label{e:jac}
+
+Put
+\[
+ \alpha=a-b,\quad \beta=g-c,\quad
+ \mu=|\alpha+\beta|,\quad
+ l_0=\max(|\alpha|,|\beta|)=(\nu+\mu)/2,\quad n=l-l_0 .
+\]
+Now $\nu=|\alpha-\beta|$ and $\mu$ are nonnegative integers.
+Use the weight $w(x)=x^\nu(1-x)^\mu$ on $(0,1)$ and the
+orthonormal basis $p_n=P_n/\sqrt{h_n}$, $n\ge0$, where
+\begin{align}
+ P_n(x)&=\frac{1}{n!\,w(x)}
+        \left(\frac{\mathrm d}{\mathrm d x}\right)^n
+                   [x^{n+\nu}(1-x)^{n+\mu}],\notag\\
+ h_n&=\frac{\Gamma(n+\nu+1)\Gamma(n+\mu+1)}
+ {(2n+\nu+\mu+1)\,n!\,\Gamma(n+\nu+\mu+1)} .\label{e:jacobi}
+\end{align}
+The derivative in \eqref{e:jacobi} denotes the ordinary $n$th
+derivative. Let $J_0$ be multiplication by $x$ in this basis
+and on finite sequences define the symmetric operator
+\[
+        D_0=\diag\log(1+l_0+n)+\half\log J_0.
+\]
+The logarithm is multiplication by $\log x$ on polynomials.
+All polynomial columns belong to its domain.
+
+\paragraph{The recurrence.}
+Integration by parts gives orthogonality and the norm in
+\eqref{e:jacobi}, since the leading coefficient of $P_n$ is
+$(-1)^n\binom{2n+\nu+\mu}{n}$. The coefficient immediately
+below the leading one divided by it is
+$-n(n+\nu)/(2n+\nu+\mu)$ for $n>0$. Both follow by expansion
+of the derivative. Comparing the two highest coefficients
+in $xp_n$ gives diagonal and downward link
+\begin{equation}\label{e:rec}
+ \frac12-\frac{\alpha\beta}{2l(l+1)},\qquad
+ -\frac{\sqrt{(l^2-\alpha^2)(l^2-\beta^2)}}{2l\sqrt{4l^2-1}} .
+\end{equation}
+At zero omit the fraction in the diagonal. Missing links are
+zero. Completeness follows by polynomial approximation.
+These are exactly the limits of the entries of $k(k+1)/M^2$ in \eqref{r:diag} and \eqref{r:link}
+in a fixed row.
+
+\begin{lemma}[Comparison at the short end]\label{e:compare}
+Extend finite vectors by zero in the infinite $n$ basis.
+For $v$ supported on $1+l\le M^{1/10}$,
+\begin{equation}\label{e:powersave}
+                   \norm{Dv-D_0v}\le C M^{-1/20}\norm v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $V_M=k(k+1)/M^2$, extended by zero, and suppose
+$\norm v=1$. For the projection $B_T$ onto $1+l\le T$ the
+rank bound \eqref{d:rank} gives
+\[
+ \norm{\one_{[0,y^2]}(V_M) B_T}\le CT(y+1/M)
+\]
+when $B_T$ is contained in the finite space. It gives also
+$\norm{\one_{[0,y^2]}(J_0) B_T}\le CTy$ for all $T,y>0$.
+Indeed take the limit for each fixed $T$ and $y$. The matrix
+entries of polynomial functions converge by \eqref{e:rec} and
+tridiagonality, and spectra are uniformly bounded. Continuous
+approximation gives convergence for the indicated spectral
+cut on the finite list of columns in the sense of Gram
+matrices, since $J_0$ has no point masses. The constant is
+independent of $T,y$.
+
+Take $\delta=M^{-1/5}$ and $N=\lfloor M^{1/2}\rfloor$.
+Approximate both $Z-L$ and $\half\log J_0$ on $v$ by
+evaluating
+\[
+             F_N(x)=-\half\sum_{j=1}^N(1-x)^j/j
+\]
+at $V_M$ and $J_0$. On $x\ge\delta^2$, up to the spectral
+maximum $1+O(1/M)$, the log series has error
+$O(\delta^{-2}\exp(-N\delta^2))$, and in the finite case
+the difference from $Z-L$ costs an additional $O(1/(M\delta))$.
+Below $\delta^2$, $F_N$ and the finite logarithm are $O(L)$
+in absolute value. The infinite logarithm is controlled by
+summing the preceding rank estimate over
+$2^{-j-1}\delta<\sqrt x\le 2^{-j}\delta$, $j\ge0$.
+Thus both errors are $O(L M^{-1/10})$.
+
+On the first $M^{1/10}+N+3$ rows the entries of $V_M$
+and $J_0$ differ by $O(M^{-1})$ by the exact link and
+diagonal formulas \eqref{r:diag} and \eqref{r:link}. The powers of
+$1-V_M$ and $1-J_0$ are contractions. Telescoping the
+$j$th powers on $v$, using tridiagonality, costs $O(j/M)$.
+The polynomials therefore differ on $v$ by $O(N/M)$ in
+norm. The diagonal $X$ is identical.
+\end{proof}
+
+\subsection{The boundary condition}\label{e:wall}
+
+To show that the wave vanishes at the ends we use a positive sequence on the half-line. It consists of the Jacobi coefficients of
+the power $x^{-q}$, which just fails to be square integrable. Everything we need from it follows from two
+beta integrals.
+
+\begin{lemma}[A positive solution at the threshold]\label{e:ground}
+For $n\ne m$ put $K_{nm}=-(D_0)_{nm}$. With $N=n+1$ and
+$T=m+1$ one has
+\begin{equation}\label{e:kernel}
+ K_{nm}\asymp\frac{1}{|n-m|}
+              \left(\frac{\min(N,T)}{\max(N,T)}\right)^{\nu+1/2}.
+\end{equation}
+There are $\omega_n\asymp(n+1)^{-1/2}$, strictly positive,
+such that the absolutely convergent row sums satisfy
+\begin{equation}\label{supersol}
+ \frac{(D_0\omega)_n}{\omega_n}
+  =\tau+\log(1+l)-\half\big(\psi(n+q)+
+                            \psi(n+\nu+\mu+2-q)\big)>\tau .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n>m$, differentiation in $\nu$ gives
+\begin{equation}\label{jlink}
+ K_{nm}=\frac{1}{2\sqrt{h_nh_m}}
+ \frac{\Gamma(m+\nu+1)}{m!}
+ \frac{\Gamma(n+\mu+1)}{\Gamma(n+\nu+\mu+1)}
+ \frac{1}{(n-m)(n+m+\nu+\mu+1)} .
+\end{equation}
+For this, the polynomial operator
+\[
+ B=-x(1-x)\partial_x^2-
+                 \big(\nu+1-(\nu+\mu+2)x\big)\partial_x
+\]
+is symmetric by integration by parts and has eigenpolynomials
+$P_n$ with eigenvalues $\Lambda_n=n(n+\nu+\mu+1)$ by degree.
+Differentiating the equation and orthogonality in the real
+parameter $\nu$ gives
+\[
+ (\Lambda_n-\Lambda_m)\langle P_m,(\log x)P_n\rangle_w
+            =\langle P_m,(1-x)P_n'\rangle_w .
+\]
+The right side is
+$-\nu P_m(0)\int_0^1 x^{\nu-1}(1-x)^\mu P_n(x)\dd x$
+for $\nu>0$, since all polynomial terms after integration
+by parts are orthogonal to $P_n$. The integral is
+$\mathrm B(\nu,n+\mu+1)$ by \eqref{e:jacobi}, where $\mathrm B$
+denotes the beta function \cite[Section 5.12]{DLMF}. Use $P_m(0)=\binom{m+\nu}{m}$
+and pass to $\nu=0$ by continuity. The calculations with
+real $\nu$ follow from the same derivative formula, or from
+its finite Leibniz expansion. This proves \eqref{jlink} and
+hence \eqref{e:kernel} by gamma ratios.
+
+For $0<z\le q$ the second integral is
+\begin{equation}\label{power}
+ f_n(z)=\langle p_n,x^{-z}\rangle_w
+   =\frac{\Gamma(n+z)\mathrm B(\nu+1-z,n+\mu+1)}
+                {\Gamma(z)n!\sqrt{h_n}},
+ \qquad \omega_n=f_n(q).
+\end{equation}
+This too follows by integration by parts. It gives
+$f_n(z)\asymp(n+1)^{2z-\nu-3/2}$ uniformly on compact
+subintervals of $(0,q]$. For $z<q$ the power belongs to the
+domain of multiplication by $\log x$, so
+$(\log J_0)f(z)=-f'(z)$. By \eqref{e:kernel} each row passes
+to the limit $z\uparrow q$ by absolute domination. Logarithmic
+differentiation of \eqref{power} proves \eqref{supersol}.
+The two arguments in the average have midpoint $l+1$.
+The digamma is concave by its derivative series, and
+$\psi(y)<\log y$ for $y>0$ by strict convexity of
+$\log\Gamma$ and the unit shift. Thus the inequality is strict.
+\end{proof}
+
+For finite $v$ write $y_n=v_n/\omega_n$ and set
+$\mathcal E(v)=\langle v,(D_0-\tau)v\rangle$. Expanding the
+squares gives the ground state representation
+\begin{equation}\label{e:energy}
+ \mathcal E(v)=
+ \sum_{n>m} K_{nm}\omega_n\omega_m|y_n-y_m|^2
+   +\sum_n\left(\frac{(D_0\omega)_n}{\omega_n}-\tau\right)|v_n|^2 .
+\end{equation}
+This is the device of \cite{FLS2008} for fractional powers of the Laplacian. Only the first term of the second sum will be needed. It is
+strictly positive for $v_0\ne0$.
+
+\begin{lemma}[Small spins carry little mass]\label{e:pin}
+For $U\ge0$,
+\begin{equation}\label{e:pinned}
+       \norm{\one_{X\le U}v}^2\le C(1+U)^2\mathcal E(v).
+\end{equation}
+If $\chi$ is a bounded real Lipschitz function and
+$\chi_L=\chi(X/L)$, then
+\begin{equation}\label{e:ims}
+ \left|\mathcal E(\chi_L v)-
+    \Rs\langle \chi_L^2v,(D_0-\tau)v\rangle\right|
+                          \le C_\chi L^{-2}\norm v^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Group indices into $B_i=\{2^i\le n+1<2^{i+1}\}$ for $i\ge0$.
+Each has mass $\sum_{B_i}\omega_n^2\asymp1$. Within a block
+and between consecutive blocks,
+$K_{nm}\omega_n\omega_m\gtrsim\omega_n^2\omega_m^2$ for
+$n\ne m$ by \eqref{e:kernel}. Thus \eqref{e:energy} controls
+the sum of weighted variances within blocks and the sum of
+squared differences of successive weighted means $\bar y_i$.
+This follows by expanding the within-block squares and using
+Jensen's inequality between blocks. It controls $|\bar y_0|^2$
+since $B_0=\{0\}$. Hence $|\bar y_i|^2\lesssim(1+i)\mathcal E(v)$
+by telescoping. Summing through $i\le U/\log 2$ proves
+\eqref{e:pinned}.
+
+For \eqref{e:ims} the difference uses only the off-diagonal
+entries times half the squared cutoff differences in the
+double sum. By \eqref{e:kernel} the row sums of
+$K_{nm}|\log((n+1)/(m+1))|^2$ off the diagonal are bounded.
+For comparable indices use $|\log(N/T)|\lesssim|N-T|/N$.
+For the other indices sum by dyadic ratios, gaining at least
+$2^{-j/2}$ against the quadratic factor $O((j+1)^2)$.
+The logarithmic difference for $X$ is no larger. Symmetry
+and $2|v_n v_m|\le |v_n|^2+|v_m|^2$ finish the proof.
+\end{proof}
+
+\begin{proposition}{The ends}{ends}
+For unit eigenvectors of $D$ with eigenvalue
+$\lambda\le\tau+C_0/L^2$, and each fixed $0<\epsilon<1/50$,
+\begin{equation}\label{e:endmass}
+ \limsup_{M\to\infty}
+ \left(\norm{\one_{X\le\epsilon L}v}^2+
+        \norm{\one_{X\ge(1-\epsilon)L}v}^2\right)
+               \le C\epsilon^2 .
+\end{equation}
+The constant may depend on $C_0$ and the fixed differences.
+\end{proposition}
+\begin{proof}
+Use a smooth real $\chi$ equal to one through $1/20$ and
+zero from $1/10$. By \eqref{e:ims} and \cref{e:compare}
+applied to $\chi_L^2v$ on the left of the inner product,
+\[
+       0\le\mathcal E(\chi_L v)
+       \le(\lambda-\tau)\norm{\chi_L v}^2+O(L^{-2})
+       \le C/L^2.
+\]
+No lower estimate on $\lambda-\tau$ was used. By \eqref{e:pinned}
+the mass up to $X=2\epsilon L$ is at most
+$C(2\epsilon+1/L)^2$. Reverse $a,b,c$ to get the same
+estimate for $Z$. The parameter $\nu$ is unchanged.
+By \eqref{d:opposite},
+\[
+ \norm{\one_{X\ge(1-\epsilon)L}v}
+ \le\norm{\one_{Z\le 2\epsilon L}v}+O((\epsilon L)^{-1/2}).
+\]
+Taking the limit with $\epsilon$ fixed proves \eqref{e:endmass}.
+\end{proof}
+
+\subsection{Compactness and the sine modes}\label{e:interior}
+
+We show first that any sequence of the eigenvectors in
+\cref{prop:ends} has a subsequence for which $\cI_L v$
+converges strongly. Two length scales occur in this step. In the variable $u$ we
+approximate by smooth functions at a fixed resolution.
+In the variable $t=u/L$ we need a bound on the frequencies.
+
+Write $F=Iv$. Let $\rho$ be a smooth approximate identity
+kernel of integral one, nonnegative, supported in $[-a_0,a_0]$
+for some fixed $a_0\le1$. For $G=\rho*F$ we have
+\begin{equation}\label{e:smooth}
+ \lim_{a_0\downarrow0}\limsup_{M\to\infty}\norm{G-F}=0 .
+\end{equation}
+Indeed \cref{d:compact} approximates $F$ in the
+interior by steps of fixed width $1/N$ in the variable $u$,
+to arbitrary fixed accuracy. The exterior of those unit
+intervals has vanishing mass by \eqref{e:endmass}, first with
+fixed $\epsilon$ and then as $\epsilon$ decreases. For such
+steps, extended by zero, translation through $|z|\le1/N$
+costs at most $2\sqrt{N|z|}$ times their norm by adding the
+squared jumps. This proves \eqref{e:smooth}.
+
+Fix the kernel now. With $P=-\ii\partial_u$, the eigenvector
+equation and \cref{thm:packet} imply for every fixed
+$0<\epsilon<1/2$,
+\begin{equation}\label{e:smootheq}
+ \sup_{\epsilon L<u<(1-\epsilon)L}
+       |(m(P)-\lambda)G(u)|=O(\exp(-c_\epsilon L)).
+\end{equation}
+To see this, test against $f_u(y)=\overline{\rho(u-y)}$.
+The packet theorem compares $I D I^* f_u$ to $m(P)f_u$
+with the stated error, using $R=\ee^u$. Pair with $F$ and
+use $I^*I=1$. With the inner product conjugate-linear in the first
+argument, $\langle m(P)f_u,F\rangle=(m(P)(\rho*F))(u)$ by
+translation invariance and reality of the symbol. Thus we obtain
+\eqref{e:smootheq} without applying the unbounded multiplier to $F$. The convolution is smooth
+and compactly supported for each $M$.
+
+To localise in the interior take a real smooth $\eta$ compactly
+supported in $(0,1)$, and let $Y(u)=\eta(u/L)G(u)$. We claim
+\begin{equation}\label{e:der}
+       \int_{\mathbb R}\min(p^2,1)|\widehat Y(p)|^2\dd p
+                 \lesssim_{\eta,\rho} L^{-2}.
+\end{equation}
+Indeed the positive digamma series gives
+\[
+ m(p)-\tau
+ =\int_0^\infty (1-\cos(py))\,\frac{2\ee^{-2qy}}{1-\ee^{-2y}}\dd y
+ \gtrsim\min(p^2,1).
+\]
+The identity follows by expanding the denominator and
+integrating. The density in this formula has finite second
+moment. By Plancherel the form is the integral of half the
+squared norm of a translation difference against this density.
+Consequently
+\[
+ \left|\langle Y,(m(P)-\tau)Y\rangle-
+ \Rs\langle\eta(\cdot/L)^2G,(m(P)-\tau)G\rangle\right|
+ \le C_\eta L^{-2}\norm G^2
+\]
+by expanding the difference squares and bounding the squared
+cutoff increment by $C_\eta y^2/L^2$. This proves \eqref{e:der}
+using \eqref{e:smootheq} and $\lambda-\tau\le C_0/L^2$.
+
+For $\sqrt L\,Y(Lt)$ the squared Fourier tail outside $[-A,A]$
+is therefore $O_{\eta,\rho}(A^{-2})$ when $1\le A\le L$.
+These functions have fixed compact support, so form a
+precompact sequence as $L\to\infty$. For example the map from
+that support to a bounded Fourier interval is Hilbert--Schmidt.
+By \eqref{e:endmass} and \eqref{e:smooth} they approximate
+$\cI_Lv$ to arbitrary fixed accuracy on choosing $\eta$
+equal to one except near the ends and then choosing the kernel.
+This proves the desired strong compactness.
+
+\begin{proof}[Proof of \cref{thm:edge}]
+For a smooth $a_0(t)$ compactly supported in $(0,1)$ define
+\[
+        (U_La_0)_l=\frac{a_0(\log(1+l)/L)}{\sqrt{L(1+l)}}.
+\]
+Then $\cI_L U_L a_0\to a_0$ in norm and
+\begin{equation}\label{e:test}
+        L^2(D-\tau)U_La_0=-c_q U_La_0''+o(1)
+\end{equation}
+by \eqref{r:second}. The minimax principle gives
+\[
+          \limsup L^2(\lambda_s-\tau)\le c_q\pi^2 s^2 .
+\]
+Indeed approximate the first $s$ Dirichlet sines by compactly
+supported smooth functions in $H^1_0(0,1)$, apply
+\eqref{e:test} on this fixed finite list and integrate by parts,
+then let the approximation error go to zero.
+
+Take orthonormal eigenvectors through any fixed index, and a
+subsequence with strong limits $v_*$ of all their rescalings.
+The limits are orthonormal and supported in $[0,1]$.
+For each, choose a test function with nonzero pairing with
+$v_*$. Pairing \eqref{e:test} with the eigenvector shows that
+$L^2(\lambda-\tau)$ has a finite limit $\Lambda$ on this
+subsequence, even if one had no prior lower bound on that
+scale. All the tests now give
+\[
+             -c_q v_*''=\Lambda v_*\quad\text{in }(0,1).
+\]
+Every distributional solution of this constant coefficient
+equation is classical and extends smoothly to the closed
+interval. By \eqref{e:endmass} its squared mass within distance
+$\epsilon$ of either end is $O(\epsilon^2)$, by enlarging the
+windows to cover cells cut by the thresholds. Hence both
+boundary values vanish. The allowed eigenvalues are simple
+and equal to $c_q\pi^2 s^2$ for positive integers $s$.
+Orthogonality, ordering and the upper bounds force each index
+to occur in turn. This proves the assertions on every subsequence,
+including simplicity by comparison with neighbouring indices.
+Reversing $a,b,c$ proves the other coordinate assertion.
+\end{proof}
+
+\section{One integer for three measurements}\label{shared}
+
+Return to the five spins, the state $\Psi$, and the three operators $D_2,D_3,D_4$ of \cref{three}. All three
+preserve the sector $H=h$. With $q_{i,h}=(1+|\kappa_i-h|)/2$ and $\tau_{i,h}=\psi(q_{i,h})$ as there, put
+$c_{i,h}=\zeta(3,q_{i,h})/4$, and define rescaled operators sector by sector,
+\begin{equation}\label{s:sc}
+        \Dh_i\big|_{H=h}=
+           \frac{L^2}{\pi^2 c_{i,h}}(D_i-\tau_{i,h})\big|_{H=h}.
+\end{equation}
+
+\begin{proposition}{The same projections}{same}
+Let $\Pi_{i,h,s}$ be the projection onto the $s$th level
+from the bottom of $D_i$ in sector $h$, extended by zero.
+For each fixed $s,h$ and all $i,i'\in\{2,3,4\}$,
+\begin{equation}\label{s:diff}
+             \norm{\Pi_{i,h,s}-\Pi_{i',h,s}}\longrightarrow0
+                 \qquad\text{in operator norm}.
+\end{equation}
+In particular for any continuous function $f$ vanishing at
+infinity, $\norm{f(\Dh_i)-f(\Dh_{i'})}\to0$.
+\end{proposition}
+\begin{proof}
+In the $l_{23}$ basis the two operators $D_3,D_2$ use the
+same alternating convention. Indeed the change from coupling
+$2,3$ to coupling $3,2$ contributes the exchange sign
+$(-1)^{j_2+j_3-l_{23}}$. Its product with $S_{23}$ is
+constant. Thus the basis with negative links for the other
+Casimir in the reversed order pulls back to the very same
+basis up to a constant. \Cref{thm:edge} applies to both,
+with potentially different $q$ but identical limiting unit
+sines. This gives \eqref{s:diff} for $3,2$. In the $l_{34}$
+basis use the orders $4,3,2$ and $3,4,2$ and $S_{34}$,
+giving \eqref{s:diff} for $3,4$. These conclusions are about
+rank-one projections, so the scalar phases play no role.
+For the last assertion use \eqref{e:level} in each sector,
+first on a fixed finite list and then bounding the tail by
+the supremum of $|f|$ above a large fixed energy. The number
+of sectors is fixed.
+\end{proof}
+
+Let $(r,j)$ be the record of the level. The only parameter of the state that we need is
+\begin{equation}\label{s:theta}
+             \theta=\pi(j-\delta_r/2)=\lim_{M\to\infty}|p|L ,
+\end{equation}
+where $p$ is the frequency in \cref{prop:wave}. By \cref{prop:phase} it is also the limit of $8T\,L/(4Mr)$ on a positive level.
+
+\begin{theorem}{The probabilities}{fluct}
+Let $\mathsf h$ take $r,-r$ with probabilities $1/2$ each.
+Independently let $\mathsf s$ have probabilities
+\begin{align}
+ \Pr\{\mathsf s=s\}
+   &=2\left|\int_0^1\!\sin(\pi s t)\ee^{\ii\theta t}\dd t\right|^2
+       \qquad(s=1,2,\ldots)\notag\\
+   &=\frac{4(\pi s)^2(1-(-1)^s\cos\theta)}
+                 {((\pi s)^2-\theta^2)^2} ,
+         \label{s:prob}
+\end{align}
+with value $1/2$ at $\pi s=\theta$. Then in the state $\Psi$
+\begin{equation}\label{s:jointlaw}
+ (H,\Dh_2,\Dh_3,\Dh_4)
+       \longrightarrow(\mathsf h,\mathsf s^2,\mathsf s^2,\mathsf s^2).
+\end{equation}
+The statement means convergence of expectations of every
+fixed ordered product of bounded continuous functions of the
+individual operators. It also holds for the projections onto
+any fixed mode numbers, using the corresponding indicator
+functions of $\mathsf s$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:law} the sector probabilities have
+the stated limit. In sector $h=\pm r$ the normalised projection
+of $\Psi$ in the alternating $l_{23}$ convention tends under
+$\cI_L$, up to a scalar phase, to
+\[
+                 \ee^{\pm\ii\theta t}\one_{(0,1)}(t)
+\]
+with the sign possibly reversed for the negative level.
+Indeed \cref{prop:wave,a:replace} leave
+one power $(1+l)^{-1/2\pm\ii p}$ on that sector, cut off
+within fixed logarithmic distance of the ends, with $O(1)$
+norm error before division by $\sqrt L$. The cell lengths
+are $(1+l)^{-1}(1+O((1+l)^{-1}))$, so the assertion follows
+from \eqref{s:theta} and the vanishing mass of fixed margins.
+
+Now \eqref{e:sine} gives \eqref{s:prob} by taking the squared
+overlap for $D_3$. The integral is elementary and conjugating
+the wave leaves it unchanged in modulus. The probabilities
+sum to one by completeness of the sine basis. In particular,
+arbitrarily little mass remains after keeping sufficiently
+many \emph{fixed} indices, uniformly in the limit.
+For any retained index and sector, \eqref{s:diff} gives the
+same limiting projection in the sense of pairwise norm
+differences. Thus on the range of $\Pi_{3,h,s}$ every
+$f(\Dh_i)$ acts as $f(s^2)$ up to a norm error tending to zero
+by \eqref{e:level}, boundedness and continuity. Every fixed
+product acts accordingly by telescoping. Apply this first
+to the finite retained sum, and bound the error on its
+complement by the product of the sup norms times the omitted
+vector norm. This proves the theorem.
+\end{proof}
+
+\paragraph{Two examples.}
+For $J=1$ at the first positive level with equal outer spins,
+$r=1$, $\delta_r=1$, $\theta=\pi/2$, and $q_{3,\pm r}=1$.
+The two digammas agree at $-\gamma$. Now
+\[
+ \frac{4L^2}{\pi^2\zeta(3)}(D_3+\gamma)
+   \ \longrightarrow\ \mathsf s^2,\qquad
+ \Pr\{\mathsf s=s\}=\frac{4s^2}{\pi^2(s^2-1/4)^2}.
+\]
+Here the negligible sectors may be discarded for weak
+convergence. The first mode has probability $64/(9\pi^2)$.
+For the outer spins $(B,B,B+1,B)$ at $J=1$ the same index
+has $\delta_r=0$ and $\theta=\pi$. Now the two values are
+$\psi(1/2)$ and $\psi(3/2)$, separated by exactly two.
+Half of either conditional distribution goes to the first
+sine, and all the remaining mass goes to even sines. The
+bits in these examples follow from \eqref{G} with $(m,n,k)=(0,0,0)$
+and $(0,1,-1)$, respectively.
+
+\paragraph{What a mean misses.}
+For every $\theta$ above, summing \eqref{s:prob} gives
+\[
+ \Pr\{\mathsf s^2>x\}\sim\frac{4}{\pi^2\sqrt x}
+                     \qquad(x\to\infty).
+\]
+Indeed the alternating part of the tail is one order smaller.
+This is a tail statement for the limiting law. It need not
+hold uniformly at energies growing with $M$.
+In particular, on either normalised sector $h=\pm r$,
+\[
+      L^2\big(\langle D_i\rangle_h-\tau_{i,h}\big)
+                                      \longrightarrow+\infty .
+\]
+By \eqref{e:level} the scaled observable is eventually positive,
+so this follows by bounded truncation. Thus a typical shift
+of order $L^{-2}$ coexists with a larger shift in the mean.
+The first and second moments of $D_i$ itself still converge, by \cref{thm:law}. The reason is simple. The wave arriving from the five-spin problem has
+modulus one right up to both ends in the limit, whereas the
+eigenfunctions used to measure it vanish there.
+
+\begin{proof}[Proof of \cref{thm:box}]
+The first claim is \cref{thm:edge} in the sector $H=h$. The second is the statement for the projections onto single levels in
+\cref{thm:fluct}, divided by the limit $\half$ of the probability of the sector.
+\end{proof}
+
+\section{The correction to the mean}\label{bias}
+
+Now we look at the scale $L^{-1}$. \Cref{thm:mean} is the case of four equal outer spins and $J=1$ of a general statement, which
+expresses the corrections by the shape of the wave at the smallest pair spins.
+
+\subsection{General coefficients}
+
+Let the five spins and the state $\Psi$ be as in \cref{results}, for any $J$ and any differences. Fix $h$ and work with
+\begin{equation}\label{b:u}
+ u=\sqrt{2L}\,P_h\Psi,\qquad
+ q=q_h,\qquad \tau=\tau_h=\psi(q).
+\end{equation}
+Use either order
+\[
+   (a,b,c)=(j_2,j_3,j_4)\quad\text{or}\quad(j_4,j_3,j_2)
+\]
+with $g=j_5+h$ in the recoupling problem of \cref{levels}.
+The first coordinate in the two orders is respectively $l$
+or $k$. We call these orders $X,Z$. In each, use signs giving
+negative links for the second Casimir. In formulas for an
+individual end write $l$ for its own first spin and $n=l-l_0$
+with $l_0=\max(|a-b|,|g-c|)$.
+
+Let $U_X,U_Z$ be the respective pointwise limits of $u$
+in these bases after choosing an overall phase separately in
+each. We give a construction and prove existence below. In
+each order use the Jacobi matrix and the form of \cref{levels},
+\[
+ D_0=\diag\log(1+l)+\half\log J_0,\quad
+ R_0=D_0-\tau,\qquad \mathcal E(v)=\langle v,R_0 v\rangle
+                               \quad(v\text{ finite}).
+\]
+For an infinite profile define $R_0 U$ by its absolutely
+convergent rows and $\mathcal E(U)$ by the positive sum
+\begin{equation}\label{b:form}
+ \sum_{n>m} K_{nm}\omega_n\omega_m
+       \left|\frac{U_n}{\omega_n}-\frac{U_m}{\omega_m}\right|^2+
+                  \sum_n b_n^* |U_n|^2 .
+\end{equation}
+Here $K_{nm}=-(D_0)_{nm}$ off the diagonal,
+$\omega_n$ is the Jacobi coefficient of $x^{-q}$, and
+\[
+ b_n^*=\log(1+l)-\half(\psi(n+q)+\psi(n+\nu+\mu+2-q))>0,
+ \quad\nu=2q-1,\quad\mu=|a-b+g-c|.
+\]
+All three quantities have explicit gamma formulas or series
+in \cref{e:ground}. In particular
+$R_0\omega=b^*\omega$ and $b_n^*=O((1+n)^{-1})$.
+
+\begin{theorem}{Two profiles for the correction}{profiles}
+The following limits are finite, using the appropriate
+$D_0$ in each term.
+\begin{align}
+ \langle u,(D-\tau)u\rangle&\longrightarrow
+           C_h=\mathcal E(U_X)+\mathcal E(U_Z),\label{b:first}\\
+ \norm{(D-\tau)u}^2&\longrightarrow
+           V_h=\norm{R_0 U_X}^2+\norm{R_0 U_Z}^2.\label{b:second}
+\end{align}
+For $h=\pm r$ both constants are strictly positive and
+\[
+ L(\mathbb E_h D-\tau)\to C_h,\qquad
+                 L\Var_h D\to V_h .
+\]
+For $h\ne\pm r$ one has also
+\begin{equation}\label{b:miss}
+             \norm u^2\longrightarrow\norm{U_X}^2+\norm{U_Z}^2 .
+\end{equation}
+The constants at fixed $J$, differences, $r,h$ are the same
+for every fixed radial index and both signs of the level.
+\end{theorem}
+
+\subsection{The two profiles and their energies}
+
+In the order $X$ take the lower solution of \cref{prop:wave} at
+$p=0$, where its two leading coefficients have
+modulus one. At each fixed $l$ multiply by the limit of the
+real change of basis in \cref{a:change} from
+$((23)l,(45)c')J$ to $(((23)l,4)g,5)J$ and take the $h$ entry.
+This gives $U_X$ up to constant phase. To obtain $U_Z$ reverse
+$2,3,4$, keeping $5$ fixed, and use the same prescription.
+This reversal negates $T$ on invariants by the cyclic
+cross-product identity of \cite[Section 1]{Pairings}. Equivalently
+one conjugates the wave in real coordinates to handle the
+change of sign. Complex conjugation has no effect on the constants.
+
+This prescription needs some justification, also at
+the smallest labels. In either order, the fixed-$l$ recoupling
+matrix has a limit. The allowed lists eventually stabilise.
+The tridiagonal matrix of $l_{45}(l_{45}+1)$ in the proof of \cref{a:rotate} in
+the first order has bounded entries since its eigenvalues
+$c'(c'+1)$ stay fixed. Each entry has a limit by its rational
+or square-root formula. Interior links have nonzero limits.
+Indeed the two large linear factors in each pair of differences
+of squares give a product comparable to $M^2$ per pair, with
+the remaining fixed linear factors strictly positive on
+existing links. The eigenvalues are simple. The column signs
+are determined by positivity at the largest allowed $g$.
+Even if this is $l+j_4$ instead of $J+j_5$, the single Racah
+index is still $l+j_4+j_5+J$ by saturation of the triangle.
+These arguments apply in the reversed order as well.
+
+By the last part of \cref{prop:wave} the lower solution at any fixed site is continuous in $p$
+at zero. Thus $p\to0$ gives exactly
+the prescription above, independently of the radial index $j$.
+We are free to choose a scalar phase in each order when
+taking pointwise limits. The norm error
+in replacing $u$ by this matched wave at the actual $p$,
+projected onto $h$, is a negative power of $M$ times a
+power of $L$, apart from a scalar factor $1+O(L^{-1})$ on
+the wave. Indeed its unprojected squared norm is $2L+O(1)$
+by the proof of \cref{thm:law}.
+
+We list some consequences. Write $s_h=1$ for
+$h=r$, $s_h=-1$ for $h=-r$, zero otherwise. In either order
+take the signed frequency $p$ appropriate to that order.
+On $1+l\le M^{1/10}$ the wave after dropping the power-small
+norm error has the form
+\begin{equation}\label{b:tails}
+     A_M(1+l)^{-1/2+\ii s_h p}+e_{n,M},\qquad
+ |e_{n,M}|\le C(1+l)^{-3/2}\log^2(2+l),
+\end{equation}
+where $A_M$ has modulus tending to one on the main sectors
+and is zero otherwise. It converges after the choice of
+phases above. Indeed the low-band estimate in the proof of
+\cref{a:replace} gives this since $(l/M)\log(2M/l)$ and
+$M^{-1/2}$ are $O((1+l)^{-1})$ there.
+On a closed subinterval of $0<X/L<1$ the same leading
+power is accurate in norm to $O(\exp(-cL))$ with $c>0$
+depending on the subinterval. This follows on the upper
+part from the error $O(z\log(2/z))$ for $z=l/M$ there.
+These statements include the common normalisation factor
+in $A_M$. In particular, with $R=D-\tau$,
+\begin{equation}\label{b:norms}
+ \norm u=O(\sqrt L),\qquad \norm{Ru}=O(1)
+\end{equation}
+by \cref{thm:law}. The bound on $Ru$ holds
+sector by sector by orthogonality.
+
+\begin{lemma}[Energy of a profile]\label{b:energy}
+Let $\chi$ be smooth real, one near zero, supported in
+$(-1/10,1/10)$. In order $X$ one has
+\[
+  \mathcal E(\chi(X/L)u)\to\mathcal E(U_X),\qquad
+                   R_0 U_X\in\ell^2 .
+\]
+Both limiting quantities $\mathcal E(U_X)$ and
+$\norm{R_0 U_X}$ are positive if $U_X\ne0$.
+The same assertions hold in order $Z$.
+\end{lemma}
+\begin{proof}
+Write $\omega_n=c_*(1+l)^{-1/2}(1+O((1+l)^{-1}))$,
+$c_*>0$, by \eqref{power}. Separate
+\eqref{b:tails} into
+\[
+       (A_M/c_*)\omega_n\ee^{\ii s_h p X}
+                           +\widetilde e_{n,M}.
+\]
+The remainder obeys the same bound as $e_{n,M}$. On finite
+sequences supported in $1+l\le T$,
+\[
+                \norm{R_0 v}\lesssim (1+\log T)\norm v
+\]
+by the low-tail estimate for $J_0$ in the proof of
+\cref{e:compare}, summing below $\sqrt x=1/T$.
+Thus the omitted power-small error is negligible after
+cutoff even in this norm. The remainders after cutoff
+converge in norm and after $R_0$ to the limiting remainder
+by summing the bounds on dyadic bands. In particular
+$R_0 U_X$ belongs to $\ell^2$ since $b^*\omega$ does.
+The action agrees with the row sums by \cref{e:ground}.
+
+For the first term the diagonal part in \eqref{b:form}
+converges by domination. Its difference part tends to zero.
+Indeed the quotient by $\omega_n$ after cutoff is Lipschitz
+in $X$ with constant $O(1/L)$ and vanishes above $L/10$.
+For each index within the cutoff,
+\begin{equation}\label{b:rowsum}
+ \sum_{m\ne n} K_{nm}\frac{\omega_m}{\omega_n}
+        \left|\log\frac{1+l_0+n}{1+l_0+m}\right|^2\le C .
+\end{equation}
+This follows from \eqref{e:kernel}. For comparable
+indices the log difference cancels the singularity. For
+$m+1$ larger or smaller by a factor of order $2^j$, the
+weighted row sum on that band is $O(2^{-j(\nu+1)}(1+j)^2)$.
+We can count pairs from the end inside the cutoff. Summing
+$\omega_n^2$ there costs $O(L)$, so the difference part costs
+$O(1/L)$. By Cauchy--Schwarz in \eqref{b:form} these estimates
+give convergence of the full energy. Indeed the remainder
+converges also in the norm of the positive form by the
+preceding graph bound on its tails.
+
+Positivity of the energy follows from $b_n^*>0$. If
+$R_0U_X=0$, apply the squared cutoff identity
+\eqref{e:ims} to $U_X$ with cutoff $\chi(X/T)$,
+$T\to\infty$. The identity with one input uncut is valid
+by absolute row convergence, since the cutoff has finite
+support. Its error is $O(1/T)$ by \eqref{b:rowsum} and
+$|U_{X,n}|\lesssim\omega_n$. Thus
+$\mathcal E(\chi(X/T)U_X)\to0$, which forces $U_X=0$
+by the diagonal term. This proves the lemma.
+\end{proof}
+
+\subsection{Separating the first moment}
+
+The two low-spin cutoffs do not commute. To use them together
+we only need to compare their actions on $u$. For smooth
+compactly supported $f$,
+\begin{equation}\label{b:swap}
+ \norm{[f(Z/L)-f(1-X/L)]u}=O_f(L^{-1/2}).
+\end{equation}
+A bound on $\norm{Du}$ alone would
+not justify this. Uniformly in real $t$,
+for some fixed $N$,
+\begin{equation}\label{b:mod}
+      \norm{D\ee^{\ii tX/L}u}\lesssim
+                        \sqrt L\,(1+|t|)^N .
+\end{equation}
+For the main power with fixed logarithmic margins this follows
+from \cref{r:join}. Modulation just shifts the momentum
+by $t/L$. The packet comparison costs at most a fixed polynomial
+in $1+|t|$ by the derivative bounds, and the continuum
+multiplier is bounded from $H^1$ to $L^2$.
+For the error use the proof of \cref{a:replace}. The low dyadic bound for arbitrary supported
+vectors is unchanged by modulation. In the upper pieces
+multiplying by the phase adds at most
+$C|t||v_l|/(L(1+l))$ to the bound for first differences.
+This is absorbed with factor $1+|t|$ in both the bands
+$l\asymp R'$ and the bands $1+l_{\max}-l\asymp T'$ since
+$T'=O(l)$ there. The graph bounds still sum with at most
+polynomial loss. This proves \eqref{b:mod}.
+
+The difference of the two arguments in \eqref{b:swap} is $D/L$.
+Use the integral formula for the difference of their unitary
+groups, placing the $1-X/L$ group on the right. By \eqref{b:mod}
+the norm on $u$ is $O(L^{-1/2}|t|(1+|t|)^N)$ at time $t$.
+Fourier inversion proves \eqref{b:swap}.
+
+Choose the cutoff of \cref{b:energy} and take $f=\chi^2$.
+For $g_0(t)=1-f(t)-f(1-t)$ on $[0,1]$, extended by zero,
+\[
+ \norm{R g_0(X/L)u}=O(L^{-3/2}).
+\]
+Indeed the power replacement on this interior support has
+exponentially small error, and the interior expansion
+\eqref{r:second} has no first derivative term at zero
+momentum. Apply it with envelope
+$g_0(t)\exp(\ii s_h p L t)$, uniformly smooth since $pL$
+is bounded. The extension by zero gives the same partition
+also slightly beyond $1$, since $f$ is one near zero.
+
+Taking the real part of the pairing with $Ru$ now gives
+\begin{align*}
+ \langle u,Ru\rangle
+   &=\Rs\langle f(X/L)u,Ru\rangle
+               +\Rs\langle f(Z/L)u,Ru\rangle+o(1)\\
+   &=\mathcal E_X(\chi(X/L)u)+
+                    \mathcal E_Z(\chi(Z/L)u)+o(1).
+\end{align*}
+The first line uses \eqref{b:norms} and \eqref{b:swap}. In the
+second, move $R$ to the short cutoff, apply the power-saving
+Jacobi comparison and the squared cutoff estimate of
+\cref{e:compare} and \eqref{e:ims}. The latter error is
+$O(L^{-2}\norm u^2)=O(L^{-1})$.
+\Cref{b:energy} proves \eqref{b:first}. In the missing
+sectors $\norm u=O(1)$ and $g_0(X/L)u$ is exponentially
+small. Pairing the same partition with $u$ instead gives
+\eqref{b:miss} by \eqref{b:tails}.
+
+\subsection{The second moment is also at the ends}
+
+Let $P^X_T=\one_{X\le T}$ and $P^Z_T=\one_{Z\le T}$.
+We prove that $Ru$ can be approximated to arbitrary fixed
+norm accuracy, for all large $M$, by the sum of vectors in
+these two ranges for sufficiently large fixed $T$.
+
+First use a smooth partition in $X$ alone. Choose a smooth
+real $\eta$ equal to one through $1$, zero from $2$, and
+split by
+\[
+ \eta(X/A),\qquad \eta((L-X)/A),\qquad
+ 1-\eta(X/A)-\eta((L-X)/A)
+\]
+for large fixed $A$. Apply $R$ after splitting. The first
+part is approximable at bounded $X$ since the input uses
+finitely many columns, each converging in graph norm by
+\cref{e:compare}.
+
+The middle remainder, given by the third cutoff, has image
+of norm tending to zero in the successive limits $M\to\infty$,
+$A\to\infty$, using a limsup in the first. Here are explicit
+bounds. Replace its input by the cut main power. On the low
+bands in the proof of \cref{a:replace} the graph errors are bounded in
+sum by
+\[
+ C\sum_{R'\gtrsim\ee^A}\frac{\log^3(2R')}{R'}+o(1)
+\]
+over dyadic sizes $R'$. On the upper bands with
+$l\le M\exp(-A)$ the sum is
+$O((1+A)\exp(-A))+o(1)$ by the bound
+$O((R'/M)\log(2M/R'))$ on each band. The cutoff has uniformly
+bounded log derivatives so the same estimates apply on
+transition bands. For the cut power use the long packet
+comparison of \cref{r:join}. Its error is $O(\ee^{-cA})$
+for some $c>0$ by summing outside the margins. The continuum
+symbol satisfies $|m(p')-\tau|\lesssim |p'|^2$ for all $p'$.
+The second derivative norm of the cut plane wave is
+\[
+            O(A^{-3/2}+|p|A^{-1/2}+p^2\sqrt L).
+\]
+This proves the claim for the remainder.
+
+It remains to approximate the second part, at
+$1+l\ge M\exp(-2A)$, by bounded $Z$ after applying $R$.
+We give the details to include the last rows. At fixed $A$,
+after the negligible graph errors in the proof of \cref{a:replace},
+the input is a cut sample of
+$l^{-1/2}\cR(l/M)F(l/M)$ in the notation of \eqref{upper} and \cref{a:rotate}. As there, restrict
+this sample to $l\le M-K_0$. Drop the bounded number of
+remaining rows before sampling, at cost $O(M^{-1/2}L)$ in
+graph norm. This avoids evaluating $F$ past one. Remove smoothly the
+strip $1+l_{\max}-l\le\delta M$ with transition up to
+$2\delta M$. This costs $O_A(\delta^{1/4})+o(1)$ in graph
+norm by summing the last dyadic bounds there,
+$O_A((T'/M)^{1/4})$ at deficit $T'$. The transition respects
+their increment bound $O(1/T')$. For the remaining sample
+$v$ and also $(X-L-\tau)v$ the norms and the norms after
+$[k(k+1)]^{1/2}$ are bounded in terms of $A,\delta$.
+Indeed each amplitude is $O_{A,\delta}(M^{-1/2})$ with
+first differences $O_{A,\delta}(M^{-3/2})$ away from both
+edges, so the estimate \eqref{a:energy}
+applies. Thus $Rv=(X-L-\tau)v+Zv$ is approximable at bounded
+$Z$ since $(1+\log(1+k))/\sqrt{k(k+1)}\to0$ as $k\to\infty$.
+This proves the desired two-range approximation.
+
+For fixed $T$, the two projections have product
+$O(\ee^{2T}/M)$ in norm by the rank bound.
+In the respective phase conventions the fixed coordinates of
+$Ru$ tend to those of $R_0 U_X,R_0 U_Z$. To verify this,
+move $R$ onto any fixed basis vector and use the power-saving
+comparison against $\norm u=O(\sqrt L)$. In the resulting
+$R_0$ row the norm beyond $1+l>M^{1/10}$ is $O(M^{-1/10})$
+or smaller by the off-diagonal estimate \eqref{e:kernel}.
+On the remaining terms use \eqref{b:tails} and absolute
+domination, discarding the power-small error.
+Consequently the two squared norms of the projected residual
+converge to the corresponding finite sums of squares.
+They exhaust the full norm in the limit as $T$ increases.
+Indeed on the sum of the two ranges their projection sum is
+within $o(1)$ of the identity at fixed $T$, by their vanishing
+overlap, and the complement has arbitrarily small residual
+by the approximation just proved. This proves \eqref{b:second}.
+
+On either main sector $\norm u^2=L+O(1)$ by \eqref{mass},
+and its profile has nonzero leading coefficient. Dividing
+\eqref{b:first} and \eqref{b:second} by the squared norm, and
+subtracting the squared bias for the variance, proves the
+remaining assertions of \cref{thm:profiles}.
+
+\subsection{Two exact profiles for common spin one}
+
+\begin{proof}[Proof of \cref{thm:mean}]
+Use the grid of \cref{inputs}, where $T$ is $\ii$ times a real skew matrix with links between neighbouring sites \cite[Section 2]{Uniform},
+and write $c'$ for the spin of $45$.
+Here $r=1$. The source sites are $(l,l)$ and the output sites
+$(l,l-1),(l-1,l)$ for $l\ge1$. The two output values in
+each such pair agree exactly. Indeed the skew matrix commutes
+with interchange of the two axes for equal outer spins,
+every source is fixed by this interchange, and the output
+is the image of the source divided by a nonzero eigenvalue
+of the skew matrix.
+
+Take the fixed-site limit of the wave multiplied by $\sqrt{2L}$.
+Its lower equation has zero frequency. It vanishes on the
+sources. In fact the output equation at $(1,0)$ forces the
+first source to vanish, then $(l,l-1)$ successively forces
+the remaining ones to vanish. If $t_l$ denotes the common
+value at the two outputs, the source equation at $(l,l)$ is
+\[
+ \frac{l+1}{\sqrt{4(l+1)^2-1}}\sqrt{2(2l)(2l+3)}\,t_{l+1}
+ =\frac{l}{\sqrt{4l^2-1}}\sqrt{2(2l-1)(2l+2)}\,t_l
+\]
+by \cite[eq.~(2.1) and Lemma 2.1]{Uniform}. In the limit of large outer spins the link between $(l-1,c')$ and $(l,c')$ is
+\[
+ \sqrt{\tfrac{l^2-m^2}{4l^2-1}}\,\sqrt{(J+d)(J-d+1)(l+c'-J)(l+c'+J+1)},\qquad d=l-c',
+\]
+up to a common factor, and here $m=0$. Thus
+$t_{l+1}/t_l=\sqrt{l/(l+1)}$. The entries of $o_1$ and $o_{-1}$ at $d=0$ are $\pm1/\sqrt2$, and the wave vanishes there. So
+\eqref{lower} gives $\rho=1$ at zero frequency.
+The two output entries of $o_1+o_{-1}$ both equal one.
+Consequently
+\[
+                         t_l=1/\sqrt l
+\]
+up to a global phase. The same argument applies in the
+reversed order.
+
+For $l\ge1$ the limiting $45$ Casimir after subtraction of
+$l(l+1)$ in $h=1,0,-1$ order is
+\[
+ \begin{pmatrix}0&b&0\\ b&2&b\\0&b&0\end{pmatrix},
+                      \qquad b=\sqrt{2l(l+1)} ,
+\]
+by the entries in the proof of \cref{a:rotate}. Its normalised columns
+for $c'=l-1,l+1$ with positive top entry are respectively
+\[
+ \frac1{\sqrt{2(2l+1)}}
+ \begin{pmatrix}\sqrt{l+1}\\-\sqrt{2l}\\\sqrt{l+1}\end{pmatrix},
+ \qquad
+ \frac1{\sqrt{2(2l+1)}}
+ \begin{pmatrix}\sqrt l\\\sqrt{2(l+1)}\\\sqrt l\end{pmatrix}.
+\]
+Multiply them by $t_l,t_{l+1}$ and add. At $l=0$ only
+$c'=1,h=0$ occur. Thus, at either end and up to phase,
+\begin{equation}\label{b:profiles}
+ U_{\pm1}(l)=\sqrt{\frac{2l+1}{2l(l+1)}}\quad(l\ge1),
+ \qquad U_0(l)=\one_{\{l=0\}} .
+\end{equation}
+
+For $h=\pm1$ the parameters are $\nu=\mu=1$, $q=1$,
+$n=l-1$. The beta integral \eqref{power}
+gives exactly $U_{\pm1}=\omega/\sqrt2$. Hence the difference
+part of \eqref{b:form} vanishes and $R_0 U_{\pm1}=b_l U_{\pm1}$.
+Adding the two ends gives \eqref{CV} and \eqref{conditional} by \cref{thm:profiles}.
+
+For $h=0$ the parameters are $\nu=\mu=0$. At the first site
+$D_0$ acts on the constant polynomial one by multiplication
+by $\half\log x$ on $[0,1]$ with ordinary Lebesgue measure.
+Thus its first two moments there are $-\half$ and $\half$.
+By \eqref{b:miss}, $\norm u^2\to2$. The two singlet projections
+have limiting squared norms one each on $u$, and vanishing
+mutual overlap by the rank bound. So the normalised state is, up to $o(1)$ in norm,
+\begin{equation}\label{b:sing}
+       \frac{\xi_M|l=0\rangle+\eta_M|k=0\rangle}{\sqrt2},
+             \qquad |\xi_M|=|\eta_M|=1 .
+\end{equation}
+Equations \eqref{b:first} and \eqref{b:second}, after undoing
+the centring by $\tau$, show that the conditional mean and second moment of $D$ tend to $-\half$ and $\half$.
+Finally $\Pr(H=0)=(1+o(1))/L$. Mixing the means and the
+second moments about $-\gamma$ gives \eqref{unconditional}, since the squared total bias is $O(L^{-2})$.
+\end{proof}
+
+The two vectors in \eqref{b:sing} have no weight in the limiting law of \cref{thm:law}. They are seen in the first correction
+to the mean without a condition.
+
+\section{The numbers}\label{numbers}
+
+No proof uses the following numbers. They come from the program \texttt{digammas.py}. For five spins it builds $8T$
+and all pair Casimirs from $6j$ symbols and does not use the formulas of this paper. For three spins it uses \eqref{r:diag} and \eqref{r:link}. At large sizes it
+applies the logarithm of $l_{34}$ to a vector by an integral over resolvents.
+
+\paragraph{Four equal outer spins, $J=1$, first positive level.}
+Here $\bar D$ is the mean of $D$ and $\Var$ its variance, without a condition in the first two columns and given
+$H=1$ in the last two.
+\[
+\begin{array}{r|ccc|cc}
+ &\multicolumn{3}{c|}{\text{all sectors}}&\multicolumn{2}{c}{\text{given }H=1}\\
+ B&L(\bar D+\gamma)&L\Var&L\Pr(H=0)&L(\bar D+\gamma)&L\Var\\ \hline
+ 64&1.3951&0.3458&0.8759&1.5788&0.1464\\
+ 256&1.4164&0.4085&0.9055&1.5463&0.2093\\
+ 1024&1.4260&0.4593&0.9237&1.5201&0.2592\\
+ 4096&1.4310&0.4991&0.9360&1.5001&0.2968\\
+ 16{,}384&1.4340&0.5301&0.9448&1.4846&0.3251\\
+ \text{limit}&1.4453&0.7546&1&1.3681&0.4986
+\end{array}
+\]
+\paragraph{Outer spins $B,B,B+1,B$, $J=1$, first positive level.} Here $r=1$ and $\kappa=1$, so the two values are
+$\tau_1=\psi(\half)$ and $\tau_{-1}=\psi(\tfrac32)$.
+\[
+\begin{array}{r|cc|cc|c}
+ &\multicolumn{2}{c|}{H=1}&\multicolumn{2}{c|}{H=-1}&H=0\\
+ B&\text{probability}&\text{mean of }D&\text{probability}&\text{mean of }D&\text{probability}\\ \hline
+ 64&0.4961&-0.9244&0.3632&+0.2639&0.1406\\
+ 256&0.4950&-1.1174&0.3831&+0.2117&0.1219\\
+ 1024&0.4957&-1.2524&0.3983&+0.1781&0.1060\\
+ 4096&0.4967&-1.3519&0.4103&+0.1550&0.0930\\
+ 16{,}384&0.4975&-1.4281&0.4199&+0.1383&0.0826\\
+ \text{limit}&0.5&-1.9635&0.5&+0.0365&0\\
+\end{array}
+\]
+All these numbers approach their limits slowly, as one expects for errors of the order $1/L$.
+
+\paragraph{The levels in the box.}
+For three spins, the next table has the numbers $L^2(\lambda_s-\psi(q))/(\pi^2c_q)$ for the three lowest levels of $D$, with the
+limits from \cref{thm:edge}.
+\[
+\begin{array}{r|ccc|ccc|ccc}
+ &\multicolumn{3}{c|}{\nu=0}&\multicolumn{3}{c|}{\nu=1}&\multicolumn{3}{c}{\nu=2}\\
+ B&s=1&2&3&1&2&3&1&2&3\\ \hline
+ 128&0.72&1.56&2.18&2.05&4.33&6.47&3.53&6.67&9.61\\
+ 512&0.84&2.00&2.95&2.08&4.95&7.83&3.42&7.41&11.42\\
+ 2048&0.91&2.39&3.68&2.04&5.35&8.89&3.19&7.76&12.68\\
+ 8192&0.96&2.71&4.36&1.96&5.58&9.68&2.93&7.86&13.47\\
+ 32{,}768&0.99&2.97&4.98&1.87&5.70&10.25&2.69&7.80&13.92\\
+ \text{limit}&1&4&9&1&4&9&1&4&9
+\end{array}
+\]
+Most of these numbers are still far from their limits. The reason is that an error of order one in the length $L$ of the box is not small yet, and
+neither is the term of fourth order in $m$. A sharper test avoids both. Write each level as $\lambda_s=m(p)$ with $p>0$, and
+define $c$ by $p\,(L+c)=\pi s$. So $L+c$ is the length of a box in which this level would be a standing wave with exactly the energy $m(p)$.
+If the wave is reflected at the two ends with a phase that depends only on $p$, then $c$ is a function of $p$ alone, the same for
+all $s$ and all $B$. \Cref{fig:length} shows that this is so to good accuracy. The largest distance of the points from one cubic
+polynomial in $p$ is $0.012$ for $\nu=0$, $0.040$ for $\nu=1$ and $0.113$ for $\nu=2$ if all sizes from $B=128$ on are used, and $0.008$, $0.020$ and $0.048$ from $B=512$ on.
+As long as $c$ stays bounded when $p$ becomes small, $p$ is close to $\pi s/L$, and this gives \eqref{e:level}. The numbers support this, but they do not reach small $p$.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=4.6cm,y=.82cm]
+ \foreach \y in {-4,-3,-2,-1,0,1} \draw[esPlotGrid] (.2,\y)--(2.15,\y) node[left,esPlotInk] at (.2,\y) {$\y$};
+ \draw[esPlotGrey,->] (.2,-4.7)--(2.2,-4.7) node[right,esPlotInk] {$p$};
+ \draw[esPlotGrey,->] (.2,-4.7)--(.2,1.8) node[left,esPlotInk] {$c$};
+ \foreach \x in {0.5,1,1.5,2} \draw[esPlotGrey] (\x,-4.7)--(\x,-4.82) node[below,esPlotInk] {$\x$};
+ \fill[esPlotBlue] (0.2929,-0.3655) circle (1.9pt);
+ \fill[esPlotBlue] (0.3331,-0.2739) circle (1.9pt);
+ \fill[esPlotBlue] (0.3848,-0.1532) circle (1.9pt);
+ \fill[esPlotBlue] (0.4528,0.0061) circle (1.9pt);
+ \fill[esPlotBlue] (0.5451,0.2139) circle (1.9pt);
+ \draw[esPlotBlue,fill=white,line width=.7pt] (0.5542,0.2471) circle (1.9pt);
+ \draw[esPlotBlue,fill=white,line width=.7pt] (0.6222,0.3949) circle (1.9pt);
+ \draw[esPlotBlue,fill=white,line width=.7pt] (0.7073,0.5657) circle (1.9pt);
+ \draw[esPlotBlue,line width=.7pt] (0.7974,0.7286) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotBlue,fill=white,line width=.7pt] (0.8168,0.7596) circle (1.9pt);
+ \draw[esPlotBlue,line width=.7pt] (0.8908,0.8759) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotBlue,fill=white,line width=.7pt] (0.9634,0.9730) circle (1.9pt);
+ \draw[esPlotBlue,line width=.7pt] (1.0080,1.0317) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotBlue,line width=.7pt] (1.1603,1.1900) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotBlue,line width=.7pt] (1.3685,1.3379) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \fill[esPlotAmber] (0.3939,-3.1156) circle (1.9pt);
+ \fill[esPlotAmber] (0.4635,-2.9264) circle (1.9pt);
+ \fill[esPlotAmber] (0.5569,-2.6772) circle (1.9pt);
+ \fill[esPlotAmber] (0.6863,-2.3547) circle (1.9pt);
+ \draw[esPlotAmber,fill=white,line width=.7pt] (0.7117,-2.2616) circle (1.9pt);
+ \draw[esPlotAmber,fill=white,line width=.7pt] (0.8171,-2.0145) circle (1.9pt);
+ \fill[esPlotAmber] (0.8726,-1.9489) circle (1.9pt);
+ \draw[esPlotAmber,fill=white,line width=.7pt] (0.9535,-1.7283) circle (1.9pt);
+ \draw[esPlotAmber,line width=.7pt] (0.9972,-1.6389) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotAmber,line width=.7pt] (1.1342,-1.3948) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotAmber,fill=white,line width=.7pt] (1.1361,-1.4020) circle (1.9pt);
+ \draw[esPlotAmber,line width=.7pt] (1.3106,-1.1266) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotAmber,fill=white,line width=.7pt] (1.3932,-1.0390) circle (1.9pt);
+ \draw[esPlotAmber,line width=.7pt] (1.5463,-0.8372) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotAmber,line width=.7pt] (1.8797,-0.5350) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \fill[esPlotWine] (0.4690,-4.3913) circle (1.9pt);
+ \fill[esPlotWine] (0.5621,-4.1152) circle (1.9pt);
+ \fill[esPlotWine] (0.6887,-3.7564) circle (1.9pt);
+ \draw[esPlotWine,fill=white,line width=.7pt] (0.8134,-3.3662) circle (1.9pt);
+ \fill[esPlotWine] (0.8652,-3.3015) circle (1.9pt);
+ \draw[esPlotWine,fill=white,line width=.7pt] (0.9415,-3.0305) circle (1.9pt);
+ \draw[esPlotWine,fill=white,line width=.7pt] (1.1060,-2.6370) circle (1.9pt);
+ \draw[esPlotWine,line width=.7pt] (1.1114,-2.6104) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \fill[esPlotWine] (1.1198,-2.7435) circle (1.9pt);
+ \draw[esPlotWine,line width=.7pt] (1.2667,-2.2639) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotWine,fill=white,line width=.7pt] (1.3220,-2.1797) circle (1.9pt);
+ \draw[esPlotWine,line width=.7pt] (1.4610,-1.8672) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotWine,fill=white,line width=.7pt] (1.6139,-1.6560) circle (1.9pt);
+ \draw[esPlotWine,line width=.7pt] (1.7079,-1.4141) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \draw[esPlotWine,line width=.7pt] (2.0302,-0.9068) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \node[esPlotBlue,right] at (1.42,1.33) {$\nu=0$};
+ \node[esPlotAmber,right] at (1.93,-.5) {$\nu=1$};
+ \node[esPlotWine,right] at (2.05,-.85) {$\nu=2$};
+ \fill[esPlotInk] (1.52,-3.1) circle (1.9pt) node[right=3pt] {$s=1$};
+ \draw[esPlotInk,line width=.7pt] (1.52,-3.6) circle (1.9pt) node[right=3pt] {$s=2$};
+ \draw[esPlotInk,line width=.7pt] (1.52,-4.1) +(-1.9pt,-1.5pt)--+(1.9pt,-1.5pt)--+(0,2pt)--cycle;
+ \node[esPlotInk,right=3pt] at (1.52,-4.1) {$s=3$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:length}%
+\schemcap{FIG.\ \theesfig}{The change $c$ in the length of the box, for the three lowest levels at the five sizes of the table. For each $\nu$ the points for different $s$ and
+different $B$ lie close to one curve. At the left end of each curve is the first level at $B=32{,}768$.}
+
+\paragraph{The probabilities.}
+The following are the probabilities of the levels $s=1,\dots,5$ on the state at $B=512$, given $H=1$.
+\[
+\begin{array}{ll|ccccc}
+ \text{outer spins}&&s=1&2&3&4&5\\ \hline
+ B,B,B,B&\text{computed}&0.7409&0.0975&0.0999&0.0297&0.0200\\ B,B,B,B&\text{limit}&0.7205&0.1153&0.0476&0.0261&0.0165\\ B,B,B+1,B&\text{computed}&0.4948&0.3855&0.0089&0.0865&0.0025\\ B,B,B+1,B&\text{limit}&0.5000&0.3603&0.0000&0.0576&0.0000
+\end{array}
+\]
+\paragraph{The constants.}
+The equation $R_0\omega=b^*\omega$ behind \eqref{CV}, which is \eqref{supersol} for $\nu=\mu=1$, was tested with a truncated matrix of $1500$ rows, whose entries were
+computed by quadrature. For $l=1,2,5,10$ the two sides differ by at most $2\cdot10^{-5}$. The program \texttt{jacobi.py} compares \eqref{jlink} and
+\eqref{power} with direct integration of the polynomials, in exact arithmetic, in $1125$ cases.
+There is also an independent derivation of the first constant in \eqref{unconditional}. For equal outer
+spins the sum of $\psi(1+l)$ over the four neighbouring pairs is conserved, and this gives
+$C+\gamma-\half=\gamma+\sum_{l\ge1}\frac{2l+1}{l(l+1)}\big(\log(1+l)-\psi(1+l)\big)$ \cite[Corollary 6.1]{Conserved}.
+
+\section{How the results were found, and the use of AI}\label{history}
+A session of Anthropic's Claude found the two digamma values and the equal weights in \cref{thm:law} from
+numbers, with a rough argument, and wrote them down in \cite[Section 7]{Pairings}. A session of OpenAI's Codex then proved the
+statement. It found the limit theorem of \cref{radial}, and it went on to the ordered product,
+the counting law, the levels in the box, the probabilities and the corrections to the mean. It wrote these results
+down in five short papers with programs of its own, and separate Codex sessions reviewed each paper.
+
+\paragraph{Use of AI.}
+The Claude session read the five papers and found no error. It followed the estimates, but did not derive all of them a second
+time. It joined the papers to this one, with one notation, wrote \cref{results,inputs,numbers}, and collected in \cref{inputs} what is assumed.
+It wrote \texttt{digammas.py}, tested the results with it, and searched the literature. The outside references and the sentences that go with them are its
+work, and so are \cref{fig:scales,fig:length}. The program \texttt{jacobi.py} is by Codex. The paper has not yet been read by an independent human expert, and it has
+not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Beckner1995}
+W.~Beckner, Pitt's inequality and the uncertainty principle, \emph{Proc. Amer. Math. Soc.} 123 (1995)
+1897--1905; doi:\href{https://doi.org/10.1090/S0002-9939-1995-1254832-9}{10.1090/S0002-9939-1995-1254832-9}.
+
+\bibitem{ChenWeth2019}
+H.~Chen and T.~Weth, The Dirichlet problem for the logarithmic Laplacian, \emph{Comm. Partial
+Differential Equations} 44 (2019) 1100--1139; doi:\href{https://doi.org/10.1080/03605302.2019.1611851}{10.1080/03605302.2019.1611851}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Low}
+J.~Z. Fitch, One phase for the low levels, in preparation.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Pairings}
+J.~Z. Fitch, The three pairings on one state, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Two}
+J.~Z. Fitch, Two reflections at fixed common spin, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{FLS2008}
+R.~L. Frank, E.~H. Lieb and R.~Seiringer, Hardy--Lieb--Thirring inequalities for fractional Schr\"odinger
+operators, \emph{J. Amer. Math. Soc.} 21 (2008) 925--950;
+doi:\href{https://doi.org/10.1090/S0894-0347-07-00582-6}{10.1090/S0894-0347-07-00582-6}.
+
+\bibitem{KMS1953}
+M.~Kac, W.~L. Murdock and G.~Szeg\H o, On the eigen-values of certain Hermitian forms, \emph{J. Rational
+Mech. Anal.} 2 (1953) 767--800; doi:\href{https://doi.org/10.1512/iumj.1953.2.52034}{10.1512/iumj.1953.2.52034}.
+
+\bibitem{LandauWidom1980}
+H.~J. Landau and H.~Widom, Eigenvalue distribution of time and frequency limiting, \emph{J. Math. Anal.
+Appl.} 77 (1980) 469--481; doi:\href{https://doi.org/10.1016/0022-247X(80)90241-3}{10.1016/0022-247X(80)90241-3}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al. (eds.);\newline
+\url{https://dlmf.nist.gov}.
+
+\bibitem{Widom1958}
+H.~Widom, On the eigenvalues of certain Hermitian operators, \emph{Trans. Amer. Math. Soc.} 88 (1958)
+491--522; doi:\href{https://doi.org/10.1090/S0002-9947-1958-0098321-8}{10.1090/S0002-9947-1958-0098321-8}.
+
+\bibitem{Yafaev1999}
+D.~Yafaev, Sharp constants in the Hardy--Rellich inequalities, \emph{J. Funct. Anal.} 168 (1999)
+121--144; doi:\href{https://doi.org/10.1006/jfan.1999.3462}{10.1006/jfan.1999.3462}.
+
+\end{thebibliography}
+
+\end{document}

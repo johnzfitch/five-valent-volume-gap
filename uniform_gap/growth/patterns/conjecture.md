@@ -60,4 +60,6 @@ In the last three rows r = 1 has the same a = 2π. The formula makes the level w
 
 ## The proof
 
+A rule of the same form, with the logarithm of the size and the argument of one gamma function, was found in 1999 for three quarks in quantum chromodynamics: V. M. Braun, S. É. Derkachov, G. P. Korchemsky and A. N. Manashov, *Baryon distribution amplitudes in QCD*, Nucl. Phys. B 553 (1999) 355–426, [arXiv:hep-ph/9902375](https://arxiv.org/abs/hep-ph/9902375), equation (4.81). [*The Other Conserved Quantity*](conserved/conserved.pdf) compares the two problems.
+
 *One Equation for the Five-Spin Strip* does not use the two masses. It solves the equation on the whole strip, and the connection formula has one gamma function for each of the three splits and for each of the two signs of r. Its digamma derivative at zero is C_r. This answers the questions that an earlier version of this note left open: why the three splits enter in the same way, how the poles come in, and what happens to waves that are not free at an end. The two mass formulas above are proved separately in Theorem 1.2 of [*Which Wave at Zero?*](waves/masses.pdf). Theorem 6.1 there shows that the squared norm of the wave at the left end is a rational function of e^(−s).

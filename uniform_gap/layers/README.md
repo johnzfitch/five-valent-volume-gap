@@ -1,6 +1,6 @@
 # The Cost of Lower Degrees in the Five-Spin Problem
 
-Draft of 30 December 2026, 24 pages: [`layers.pdf`](layers.pdf), source [`layers.tex`](layers.tex). No independent expert has read it, and there is no formal proof.
+Draft of 30 December 2026, 24 pages: [`layers.pdf`](layers.pdf), source [`layers.tex`](layers.tex). No independent expert has read it. All its theorems are proved in Lean 4. [`lean/COVERAGE.md`](../../lean/COVERAGE.md) has the list.
 
 It continues *The Sharp Slope on Every Fixed-Difference Ray*. That paper bounds the least nonzero eigenvalue of 8T by a multiple of the common spin J, for the equal-weight operator T. Here the bound grows faster than J.
 

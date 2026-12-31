@@ -18,13 +18,12 @@ This also holds for several measurements in a row, although the pair spins of di
 
 **Why.** The known form of the low eigenvectors gives the first row. For the second row there is an inequality for three spins: a state cannot have a small l₂₃ and a small l₃₄ at once. The third row follows from the sum of the three pair Casimirs.
 
-**What is left on the scale of one.** This part (Section 7) is an observation from numbers and is not proved. Put ν = j₂ + j₄ − j₃ − j₅ and let r be the frequency of the level. On one state log(l₂₃ + ½) + log(l₃₄ + ½) − log M seems to take only the values ψ((1 + |ν + r|)/2) and ψ((1 + |ν − r|)/2), each half of the time, where ψ is the digamma function. For four equal outer spins and J = 1 this is −γ, so the product l₂₃ l₃₄ is close to 0.56 M. These are the sharp constants of the logarithmic uncertainty principle of Beckner, and they are also the terms that make up the harmonic numbers in Corollary 1.2 of [*One Phase for the Low Levels*](../../../one_phase/one_phase.pdf).
+**What is left on the scale of one.** Section 7 finds this part from numbers. It is proved in the later paper [*What the Three Pairings Measure*](../digammas/digammas.pdf). Put ν = j₂ + j₄ − j₃ − j₅ and let r be the frequency of the level. On one state log(l₂₃ + ½) + log(l₃₄ + ½) − log M takes only the values in the limit ψ((1 + |ν + r|)/2) and ψ((1 + |ν − r|)/2), each half of the time, where ψ is the digamma function. For four equal outer spins and J = 1 this is −γ, so the product l₂₃ l₃₄ is close to 0.56 M. These are the sharp constants of the logarithmic uncertainty principle of Beckner, and they are also the terms that make up the harmonic numbers in Corollary 1.2 of [*One Phase for the Low Levels*](../../../one_phase/one_phase.pdf).
 
 The paper uses the phase rule and the estimates of [*Two Reflections at Fixed Common Spin*](../every-common-spin/reflections.pdf).
 
 **Open.**
 
-- A proof of the observation in Section 7.
 - The same law when J grows with the outer spins.
 
 ## The programs

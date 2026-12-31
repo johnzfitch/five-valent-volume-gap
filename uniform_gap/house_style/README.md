@@ -10,4 +10,4 @@ The source is `equal_weight_gap.tex` with `sec*.tex`, `app*.tex` and `refs.tex`.
 
 The proof uses no computer. `code/` has exact checks of its formulas (`signs.py` needs only Python, `identities.py` and `verify.py` need SymPy), and `outputs/` has their results. The three were run again on 30 December 2026 and gave the same output.
 
-No independent expert has read the proof. Theorem 1.1 and Corollary 1.2 are proved in Lean 4. [Proved in Lean](../concordance.md#proved-in-lean) has the list.
+No independent expert has read the proof. Theorem 1.1 and Corollary 1.2 are proved in Lean 4. [`lean/COVERAGE.md`](../../lean/COVERAGE.md) has the list.

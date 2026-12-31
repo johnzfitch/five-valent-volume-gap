@@ -64,10 +64,10 @@ of an earlier paper.
 
 Let the common spin $J$ of a five-valent vertex grow like the square root of the four outer spins,
 and keep the differences of the outer spins fixed. The equal-weight volume operator then tends to a
-differential operator on a half-strip \cite{Patterns}. When the strip is long, each of its two ends
-can be studied by itself \cite{Masses,Waves}. For integral $J$ the operator of one end has a very
+differential operator on a half-strip \cite{Law}. When the strip is long, each of its two ends
+can be studied by itself \cite{Waves}. For integral $J$ the operator of one end has a very
 large space of zero modes. One can prescribe their mean over the angle on any compact interval
-inside the end \cite[Theorem 1.2]{Waves}. The question left open there is what happens when the
+inside the end \cite[Theorem 1.4]{Waves}. The question left open there is what happens when the
 interval reaches the physical boundary.
 
 Use integral common spin throughout. As in \cite{Waves}, take $0<t<\pi$, Lebesgue measure
@@ -168,7 +168,7 @@ right & the whole end & not all\\
 \end{center}
 
 There are no analogous nontrivial prescriptions at half-odd common spin, since $\ker H^*=0$ there
-\cite[Theorem 1.2]{Waves}. The right estimate is one-sided. We make no assertion about the closure of
+\cite[Theorem 1.4]{Waves}. The right estimate is one-sided. We make no assertion about the closure of
 the full right range.
 
 \paragraph{Similar results elsewhere.}
@@ -205,8 +205,8 @@ $n$. A forcing that is constant in the angle also produces a mismatch at $t=\pi/
 forcing to the derivative of this mismatch is, up to normalisation, an invertible perturbation of the
 identity. These two facts give a rank on a short strip. To pass to the full operator we prove
 separately that limits of images have local representatives, and that the constructed representatives
-can be cut off at infinity. The estimates in \cite[Section 3]{Patterns} and the separated solutions in
-\cite[Section 2]{Ends} motivate the proof, but the parts needed on the left are proved here again.
+can be cut off at infinity. The estimates in \cite[Section 19]{Law} and the separated solutions in
+\cite[Section 3]{OnePhase} motivate the proof, but the parts needed on the left are proved here again.
 On the right, only the density needs the transform of \cite{Waves}.
 
 \section{A corner with prescribed data}\label{corn}
@@ -218,7 +218,7 @@ Set $y=t$ on the first half and $y=\pi-t$ on the second. Write $\epsilon=1,-1$ a
 \]
 Here $W$ is bounded uniformly as the square shrinks. Indeed the vanishing denominator before squaring is $R^2/2+O(R^4)$ and the numerator is $sy(1+O(R^2))$. The other denominator stays away from zero.
 
-The local class consists of functions continuous on the closed square with zero traces on its two coordinate axes, $F=O(R^\delta)$ for some $\delta>0$, and $P_dF\in L^2$ distributionally. The data below are exactly the negative-state projections of the continuation used in the proof of \cite[Lemma 3.1]{Patterns}.
+The local class consists of functions continuous on the closed square with zero traces on its two coordinate axes, $F=O(R^\delta)$ for some $\delta>0$, and $P_dF\in L^2$ distributionally. The data below are exactly the negative-state projections of the continuation used in the proof of \cite[Lemma 19.1]{Law}.
 
 \begin{lemma}\label{solve}
 On $(0,b)^2$ for all sufficiently small $b$ there are $d$ linear functionals $\cB_b$ bounded in the supremum norm such that
@@ -527,18 +527,18 @@ Both intervals contain the support of $h_S$ once $S+1<Y$. By \eqref{small} an ex
 $1/j\le C\norm{Z}\ee^{(Y-2j)/2}$ for every sufficiently large $j$, impossible.
 
 \paragraph{Density by subtraction at zero.}
-The next lemma works on either end. It also shortens the local inverse step of \cite[Sections 7--8]{Waves}, since it needs no differentiability of the transformed datum.
+The next lemma works on either end. It also shortens the local inverse step of \cite[Sections 13--14]{Waves}, since it needs no differentiability of the transformed datum.
 \begin{lemma}
 For any $h\in L^2(I)$ with $\Pi\J h=0$, $h$ has a real analytic representative on the open end.
 \end{lemma}
 \begin{proof}
-Use the dilation $\Omega(F,G)=(H^*G,HF)$ and its transform $\mathcal F$ from \cite[Theorem 1.1]{Waves}. Put $c=\mathcal F(0,\J h)$ and $D=\operatorname{diag}((2\pi r)^{-1})$. Thus $D c\in L^2(\R;\ell^2)$ because $D$ is bounded and $\int\norm{D^{1/2}c}^2=\norm{h}^2$. The graph vectors
+Use the dilation $\Omega(F,G)=(H^*G,HF)$ and its transform $\mathcal F$ from \cite[Theorem 1.3]{Waves}. Put $c=\mathcal F(0,\J h)$ and $D=\operatorname{diag}((2\pi r)^{-1})$. Thus $D c\in L^2(\R;\ell^2)$ because $D$ is bounded and $\int\norm{D^{1/2}c}^2=\norm{h}^2$. The graph vectors
 \[
  u_\epsilon=\mathcal F^*(\one_{|\sigma|>\epsilon}c/\sigma)
  \quad\text{satisfy}\quad
  \Omega u_\epsilon\longrightarrow (0,\J h)
 \]
-by the assumption. On a compact interior band $K$ let $\mathcal U_K$ synthesise the standing columns as in \cite[Section 3]{Waves}. From $u_\epsilon|_K$ subtract
+by the assumption. On a compact interior band $K$ let $\mathcal U_K$ synthesise the standing columns as in \cite[Section 9]{Waves}. From $u_\epsilon|_K$ subtract
 \[
  \mathcal U_K(0)\int_{\epsilon<|\sigma|<1}D c(\sigma)\frac{\dd\sigma}{\sigma}.
 \]
@@ -548,7 +548,7 @@ For each fixed $\epsilon>0$ the vector integral is in $\ell^2$ by Cauchy--Schwar
  \frac{\mathcal U_K(\sigma)-\mathcal U_K(0)}{\sigma}
  D c(\sigma)\dd\sigma .
 \]
-The quotient is bounded in operator norm by the analytic synthesis lemma of \cite{Waves}. Hence the integral converges in the band norm by Cauchy--Schwarz. The synthesis identity here follows first for finite channel truncations away from zero and then by the same boundedness on each truncated energy interval. High energies are unchanged. Only the coefficient equations are needed here. The subtracted vectors need not converge by themselves or belong to the global graph. Passing in the coefficient equations gives a local source satisfying \eqref{ode} with $V$ in place of $V_L$, on the whole interior. The same bounded analytic ODE argument applies.
+The quotient is bounded in operator norm by \cite[Lemma 9.1]{Waves}. Hence the integral converges in the band norm by Cauchy--Schwarz. The synthesis identity here follows first for finite channel truncations away from zero and then by the same boundedness on each truncated energy interval. High energies are unchanged. Only the coefficient equations are needed here. The subtracted vectors need not converge by themselves or belong to the global graph. Passing in the coefficient equations gives a local source satisfying \eqref{ode} with $V$ in place of $V_L$, on the whole interior. The same bounded analytic ODE argument applies.
 \end{proof}
 If $h$ annihilates the right means on $(-\infty,Y)$, extend it by zero. The lemma makes it analytic and it vanishes on $(Y,\infty)$. Thus it is zero, proving density and completing \cref{thm:right}. This last reasoning also works for any restriction whose complement has positive measure.
 
@@ -621,7 +621,7 @@ Hence $h$ is an even or odd function of $z$ together with $r$. The coefficients 
 Exact arithmetic for the eleven pairs $(m,n)$ in part 1 of \texttt{count.py}, for $r\le m+n+3$ and
 through order $16$, gives the following. If $r$ is in $\mathcal R$, all coefficients of $h$ vanish.
 Otherwise the coefficient of $z^r$ is not zero. The first $m$ members of $\mathcal R$ are the
-frequencies of the pure sources of the left end \cite[eq.~(4.1)]{Masses}.
+frequencies of the pure sources of the left end \cite[eq.~(4.1)]{Waves}.
 
 \paragraph{Which waves occur.}
 Suppose that $h$ vanishes for every $r$ in $\mathcal R$. Then a member of $\N$ is a sum of these
@@ -641,7 +641,7 @@ still greater cost. It is also open whether the means on the full right end are 
 The paper answers a question that \cite{Waves} left open. A session of OpenAI's Codex had been asked
 to look back over the older papers of this series for mistakes. While it compared the estimates at
 the two corners, it found that they determine the number of missing means. Its first proof used the
-global estimate of \cite[Lemma 2.1]{Ends}. The session then audited its own paper. In doing so it
+global estimate of \cite[Lemma 3.1]{OnePhase}. The session then audited its own paper. In doing so it
 wrote out the construction in \cref{corn}, found the midpoint traces and with them a second proof of
 the count, which is the one given here, and wrote the program \texttt{algebra.py}. That program
 checks the algebra of the bound states, the traces and the ranks in exact arithmetic for
@@ -659,19 +659,15 @@ independent human expert, and it has not been formalised.
 \begin{thebibliography}{99}\small
 
 \bibitem{Waves}
-J.~Z. Fitch, All the waves of one end, draft (December 2026);\newline
+J.~Z. Fitch, Waves at the ends, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
-\bibitem{Patterns}
-J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\bibitem{Law}
+J.~Z. Fitch, The square-root law, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
-\bibitem{Ends}
-J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
-\url{https://github.com/johnzfitch/five-valent-volume-gap}.
-
-\bibitem{Masses}
-J.~Z. Fitch, Which wave at zero?, draft (December 2026);\newline
+\bibitem{OnePhase}
+J.~Z. Fitch, One phase for the low levels, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{DLMF}

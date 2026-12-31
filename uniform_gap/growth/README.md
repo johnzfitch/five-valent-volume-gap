@@ -1,6 +1,6 @@
 # Square-root growth of the least eigenvalue
 
-Two drafts of 30 December 2026. No independent expert has read them, and there are no formal proofs.
+Two drafts of 30 December 2026. No independent expert has read them. All their theorems are proved in Lean 4. [`lean/COVERAGE.md`](../../lean/COVERAGE.md) has the list.
 
 - *Square-Root Growth on the Half-Step Family*, 16 pages: [`growth.pdf`](growth.pdf), source [`growth.tex`](growth.tex)
 - *The Crossover for Four Spins of Bounded Diameter*, 14 pages: [`diameter.pdf`](diameter.pdf), source [`diameter.tex`](diameter.tex)
