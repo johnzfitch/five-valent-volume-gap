@@ -1,0 +1,710 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Which End Is Free?},pdfauthor={John Zachary Fitch},
+  pdfsubject={The complete list of low singular values of the five-spin half-strip operators as their parameter tends to zero, for every fixed pattern of outer-spin differences},
+  pdfkeywords={loop quantum gravity, volume operator, singular perturbation, long cylinders, bound states, Sylvester-Kac matrix,
+  MSC 2020 81Q10, 35P20, 81Q05, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\PP}{}\renewcommand{\PP}{\mathcal P}
+\providecommand{\LL}{}\renewcommand{\LL}{\mathcal L}
+\providecommand{\CC}{}\renewcommand{\CC}{\mathcal C}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+
+\begin{document}
+
+\begin{center}
+\estitle{Which End Is Free?}\\[4pt]
+\essubtitle{The logarithmic spectrum for all fixed differences}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} At small positive $J/\sqrt B$, taken after the limit in spin,
+there are only three possible leading coefficients for the gap.
+They are in the ratios $1:2:4$, with two possibilities for each
+residue of $J$. We give the complete list of levels with
+multiplicities. A mode gets half the usual first frequency if
+it can be continued at exactly one end of a long rectangle.
+For half-odd $J$ this happens precisely when an odd number of
+the three pairings permit it at the far end. For integral $J$
+a finite chain of angular moments decides continuation.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35P20, 81Q05, 83C45.
+\end{quote}
+
+\section{The answer}\label{answer}
+Use the equal-weight operator $8T$ on five spins, with common
+spin $J$ and second smallest outer spin $B$. The four outer
+spins have fixed differences. Pair them with sums plus one
+$a,b$ and absolute differences $m,n$, with $m$ integral and
+$n-J$ integral. Write $\lambda=2(a-b)$ and take
+\[
+ B\to\infty,\qquad \frac{J+1/2}{\sqrt a}\to c>0,\qquad
+ \text{then}\qquad \rho=c^2\downarrow0,\quad L=\log(1/\rho).
+\]
+By \cite[Theorem 1.1]{Patterns}, for every positive level of $8T$
+in increasing order with multiplicity, $q_i/(2a)\to\sigma_i(c)$.
+The positive list is independent of the pairing.
+We calculate $\lim L\sigma_i(c)$.
+
+Use frequencies $r=\half,\tfrac32,\ldots$ if $J$ is half-odd,
+and $r=1,2,\ldots$ if $J$ is integral. The normalised angular
+functions are $e_r(t)=\sqrt{2/\pi}\sin(rt)$.
+Take $m\le n$ for integral $J$, interchanging the pairs if needed.
+Make two lists of frequencies
+\begin{align}
+ \mathcal A&=\{|n-m+1+2j|:0\le j<m\},\label{left}\\
+ \mathcal B&=
+ \begin{cases}
+ \{\ell+\half:\ell\in E_k\}, & \lambda=2k+1,\\
+ \{|k|+1+2j:j\ge0\},&\lambda=2k,
+ \end{cases}\label{right}\\
+ E_k&=\{0\le\ell<k\}\cup
+             \{\ell\ge |k|:\ell-k\text{ even}\} .\notag
+\end{align}
+Indices $j,\ell$ are integers. The absolute values in \eqref{left}
+fold negative frequencies onto positive ones. They produce $m$
+distinct frequencies, since in the half-odd case two opposite
+half-integers cannot differ by an even integer.
+
+\begin{theorem}{The low levels at the logarithmic end}{main}
+The limits $L\sigma_i(c)$ in increasing order are the multiset
+union over $r$ of the lists
+\begin{equation}\label{list}
+ 2\pi r
+ \begin{cases}
+  j+\half,&r\text{ belongs to exactly one of }\mathcal A,\mathcal B,\\
+  j+1,&\text{otherwise},
+ \end{cases}
+ \qquad j=0,1,\ldots .
+\end{equation}
+The source nullity of the limiting strip is
+$|\mathcal A\cap\mathcal B|$.
+\end{theorem}
+
+Here and throughout, source nullity refers to the rectangular
+block producing the positive levels. Each frequency free at
+both ends gives a constant zero mode in the rescaled problem.
+It matters that all those modes come from true zeros.
+
+\paragraph{Long cylinders.}
+A limit of this kind is known for the Laplacian on thin tubes around a graph. To leading
+order a long tube acts like an interval. If its lowest cross-sectional mode is simple, the condition
+at a separate end is Dirichlet or Neumann according as the scattering matrix at the threshold
+is $-1$ or $+1$ \cite[Theorem 3]{Grieser2008}. Here every angular frequency has its own pair of
+ends. The equations at the two ends can be solved, and the two lists record the answers.
+
+\paragraph{A symmetric rule.}
+For half-odd $J$ let $p_1\le p_2\le p_3$ be the three outer
+spins of like residue modulo one and $p_0$ the exceptional spin.
+Define the three integers
+\begin{equation}\label{triple}
+ k_i=p_1+p_2+p_3-2p_i-p_0-\half,\qquad i=1,2,3 .
+\end{equation}
+They decrease weakly and have common parity.
+If $p_i$ is paired with $p_0$ on the second axis, the right
+list uses $k_i$. For the other two indices $j,l$,
+\begin{equation}\label{xor}
+  r=\ell+\half\in\mathcal A
+  \quad\Longleftrightarrow\quad
+       \ell\in E_{k_j}\mathbin{\triangle} E_{k_l},
+\end{equation}
+where $\triangle$ denotes symmetric difference.
+Indeed $2m=|k_j-k_l|$ and $2n=|k_j+k_l+1|$.
+As $u$ increases by two, $E_u$ gains the single index
+$|u+3/2|-1/2$.
+The gained frequencies from the smaller integer to the larger
+are exactly \eqref{left}. Thus a frequency gets the first line
+of \eqref{list} if \emph{an odd number of the three pairings}
+put it on the right list. In particular
+\begin{equation}\label{first}
+ \lim L\sigma_1(c)=
+ \begin{cases}
+ \pi/2,&\#\{i:k_i\ge0\}\text{ odd},\\
+ \pi,&\#\{i:k_i\ge0\}\text{ even}.
+ \end{cases}
+\end{equation}
+For integral $J$ the answer is $\pi$ or $2\pi$, according as
+$r=1$ belongs to exactly one list or fails that test.
+No higher frequency can lower these answers.
+
+\paragraph{Reading the answer from the sorted spins.}
+For integral $J$ there is also a three-pairing rule. For each
+of the three splits take the absolute difference $D$ between
+the two pair sums, including splits that were not used to set
+up the grids. Count a frequency $r$ when
+$r\in\{D+1,D+3,\ldots\}$. An odd number of counts gives
+the first line of \eqref{list}. Indeed the three differences
+are $|k|,n-m,n+m$. The symmetric difference of the last two
+progressions is exactly \eqref{left}.
+
+In particular write $x\le y\le z\le w$ for the outer spins,
+and $\ell=y-x$, $u=w-z$. Then the leading coefficient
+$\lim L\sigma_1$ can be read without constructing either list.
+\[
+ \begin{array}{lcl}
+ \toprule
+ J&\text{coefficient}&\text{condition}\\ \midrule
+ \text{half-odd}&\pi/2&\ell>u\\
+                &\pi&\ell<u\\
+ \text{integral}&\pi&\text{an odd number of splits have equal sums}\\
+                &2\pi&\text{otherwise}\\ \bottomrule
+ \end{array}
+\]
+For half-odd $J$ the three signed differences with the exceptional
+spin on the second side are $k_i+\half$. Their product has sign
+$(-1)^{\#\{i:k_i<0\}}$. Putting $x$ on the second side instead
+flips either zero or two signs, preserving the product. The
+resulting three differences are $\ell-u,\ell+u,\ell+u+2(z-y)$.
+None is zero, proving the rule by \eqref{first}. For integral
+$J$ only $D=0$ counts at $r=1$, giving the stated test.
+
+\paragraph{Moving the largest spin.}
+The first coefficient for $(B-\half,B,B,B)$ is $\pi/2$.
+Here are the ratios to that gap in the stated order of limits.
+\[
+\begin{array}{lcc}
+ \toprule
+ \text{outer spins}&d&\text{ratio}\\ \midrule
+ (B-\half,B,B,B+d)&\half &2\\
+                  &1,2,3,\ldots&2\\
+                  &\tfrac32,\tfrac52,\ldots&4\\
+ (B-\half,B,B+d,B+d)&\half,1,\tfrac32,\ldots&1\\ \bottomrule
+\end{array}
+\]
+Indeed in the first family $\mathcal A$ is empty, $\lambda=1-2d$.
+In the second take the raised pair first to get $\lambda=1+4d$.
+For this last row \cite{Next} gives a strictly positive cost at
+the next order. When the residue changes we compare admissible sequences
+with a common limiting $c$. The table compares fixed changes as $c\downarrow0$,
+leaving open what happens when the spin differences themselves grow.
+
+\section{The left equation}\label{profile}
+We recall the strip from \cite{Patterns}. In $L^2(\dd s\,\dd t)$,
+$s>0$, $0<t<\pi$, put
+\begin{align}
+ \LL&=H+W,\qquad H=2\partial_s\partial_t+V_0,\label{op}\\
+ V_0&=\frac{\sinh s\sin t}{2}
+ \left(\frac{1-4m^2}{(\cosh s-\cos t)^2}
+              +\frac{4n^2-1}{(\cosh s+\cos t)^2}\right),\notag\\
+ W&=\frac{\sinh s\sin t}{2}
+             (\lambda\rho+\rho^2\cosh s\cos t).\notag
+\end{align}
+Use closure from smooth functions $\CC$ of bounded support on
+the closed strip, vanishing near both corners, with zero traces
+at $s=0,t=0$ and also $t=\pi$ for integral $J$.
+The $\sigma_i$ are the positive singular values of this closure.
+
+\begin{lemma}\label{profiles}
+For each $r\in\mathcal A$ there is a solution $P_r$ of $HP_r=0$
+with the specified traces, locally in the closed graph, such that
+\[
+                P_r(s,\cdot)=e_r+O(e^{-s})\quad\text{in }H^1_t
+                        \quad(s\to\infty).
+\]
+For $F\in\CC$ there are scalars $a_r$ such that, with
+$P=\sum_{\mathcal A}a_r P_r$,
+\begin{equation}\label{mod}
+ \sup_{0<s\le S}\norm{F(s)-P(s)}_{H^1_t}
+    \le C\sqrt{1+S}\,\norm{HF}_{s\le S}\qquad(S\ge1).
+\end{equation}
+Here local graph membership means membership after any smooth
+cutoff of bounded support in $s$. Constants depend on the fixed
+spin differences.
+\end{lemma}
+
+\begin{proof}
+Introduce the variables
+\[
+ \alpha=-\log\tanh(s/2),\qquad \beta=\log\tan(t/2),\qquad
+ x=\alpha+\beta,\qquad y=\alpha-\beta .
+\]
+Since $\cosh s=\coth\alpha$, $\cos t=-\tanh\beta$,
+the equation becomes
+\[
+     (H_m^x-H_n^y)P=0,\qquad
+ H_d=-\partial_x^2-(d^2-\tfrac14)\sech^2 x .
+\]
+Indeed the two denominators before squaring are
+$\cosh(\alpha\pm\beta)/(\sinh\alpha\cosh\beta)$.
+For $j=0,\ldots,m-1$ put $\kappa=j+\half$. Start with
+$u_{j+1}(x)=\sech^\kappa x$, then repeatedly use
+\[
+ u_d=(-\partial_x+(d-\half)\tanh x)u_{d-1}
+\]
+up to $d=m$. The factorisation in \cite[Lemma 3.1]{Patterns}
+gives $H_m u_m=-\kappa^2u_m$. In the integral case make $v_n(y)$
+by the same procedure up to $n$. In the half-odd case start
+with $v_{1/2}(y)=e^{-\kappa y}$ and raise to $n$. The same
+differential identity gives $H_n v_n=-\kappa^2v_n$ in either case.
+Thus $u_m(x)v_n(y)$ is a solution.
+
+Each raised function is its starting function times a polynomial
+in $\tanh$ of the corresponding variable. Its leading decaying
+exponential at $+\infty$ has nonzero coefficient, since a raising
+step multiplies that coefficient by $\kappa+d-\half$. For integral
+indices the bound state has parity $(-1)^{d-j-1}$.
+At the first corner the product is $O((st/\sqrt{s^2+t^2})^{2\kappa})$,
+by using $e^{-\kappa y}\sech^\kappa x$ there. At the second corner in
+the integral case use the interchanged estimate. These functions
+have the zero traces, so the local cutoff of \cite[Lemma 3.1]{Patterns}
+applies at each such corner. At the half-odd free corner the
+product is $e^{-2\kappa\alpha}$ times a bounded factor in
+$\tanh x,\tanh y$, smooth away from the corner. Thus it
+extends continuously by zero. This suffices for the free-corner
+approximation of \cite[Section 4]{Patterns}, since the $s$ derivative
+on the transition band away from the corner is bounded.
+Away from these corners the formulas are smooth up to every
+finite edge. At $\alpha=0$ they are smooth in $(\alpha,t)$,
+including the endpoints by the same exponential forms. As
+$\alpha=O(e^{-s})$, it remains to identify their traces at $\alpha=0$.
+
+First form $\sech^\kappa\beta\,v_n(-\beta)$.
+For integral $n$ the starting function is $\sin^{2j+1}t$,
+with frequencies $1,3,\ldots,2j+1$. For half-odd $n$ it is
+$(1-\cos t)^\kappa$, with signed frequencies
+$\half-j,\half-j+2,\ldots,\half+j$. Indeed these fold to all
+positive half-odd frequencies through $j+\half$, which suffice by
+the odd-power sine expansion. A step to $d$ on the $v$ factor acts
+on this product by
+\[
+        \sin t\,\partial_t+(d-\half-\kappa)\cos t .
+\]
+On $\sin(rt)$ it gives frequencies $r\pm1$ with coefficients
+$(d-\half-\kappa\pm r)/2$ respectively. The lower coefficient
+vanishes at the previous bottom frequency $d-1-j$.
+Thus at $n$ the signed range is $n-j,n-j+2,\ldots,n+j$.
+Multiplication by the polynomial in $\tanh\beta=-\cos t$
+from $u_m$ widens the range by $m-1-j$ at each end, preserving
+the two-step spacing after the parity shift. The resulting
+frequencies belong to \eqref{left}. The $m$ traces are independent
+because their orders at $t=0$ are precisely $2j+1$, with nonzero
+coefficients by decay at $+\infty$ for $v_n$ and at $-\infty$
+for $u_m$. They span the stated space. Take linear combinations
+to define $P_r$.
+
+\paragraph{Propagation with the first data fixed.}
+We show that zero values of the $m$ functionals at the first
+corner in \cite[Lemma 3.1]{Patterns}, scaled to a sufficiently
+small fixed square, imply \eqref{mod} with $P=0$. This argument
+applies also to differences with our explicit solutions.
+On that square the cited lemma, absorbing the bounded remainder,
+controls the supremum, first derivatives and tangential derivatives
+on parallel slices by $\norm{HF}_{s\le1}$.
+Up to $s=1$ and short of the second corner the same bound holds
+on fixed smaller bands. Indeed on rectangles with bounded potential
+integrate from two adjacent sides with known values. Iterating the
+potential gives a factorial in each variable and the forcing costs
+its $L^2$ norm times the square root of the area. One integration
+then gives the derivative estimates. One can first extend the small
+square in $t$ and then in $s$, stopping at $t=\pi-\epsilon$.
+
+At the second corner $y=\pi-t$ cut off in $y$ as in
+\cite[Section 4]{Patterns}, so that the top data are zero. The Riemann
+formula of its Lemma 4.1 for $\partial_s\partial_y-(4n^2-1)sy/(s^2+y^2)^2$
+still applies for integral $n$ on $y>0$, replacing the polynomial by
+the power series $Q=\sum c_i z^i$ with
+\[
+ c_0=1,\qquad (i+1)^2 c_{i+1}=(i(i+1)-n^2+1/4)c_i .
+\]
+This solves the same kernel equation and the argument on truncated
+rectangles uses only $z<1$. Since $|c_i|\lesssim1/(i+1)$
+by the recurrence (the successive ratios for $i c_i$ are
+$1+O(i^{-2})$ unless the series terminates), we have
+$|Q|\lesssim1+|\log(1-z)|$ and $|Q'|\lesssim1/(1-z)$.
+With $0<a<s\le1$, $0<y<b\le Y_0$ in that formula,
+\[
+ 1-z=\frac{(s^2+b^2)(a^2+y^2)}{(s^2+y^2)(a^2+b^2)},\qquad
+ |Q|\lesssim1+|\log a|,\qquad
+ |\partial_y Q|\lesssim \frac{2y}{a^2+y^2}.
+\]
+Consequently the integral still maps $L^2$ to uniformly bounded
+$H^1_y$ slices. For the derivative, integrate the absolute forcing
+in $b$ first and apply Schur's test to $y/(a^2+y^2)$ with weight
+$x^{-1/2}$ on both axes. Both Schur integrals converge by scaling.
+The endpoint term is ordinary integration in $a$.
+
+The forcing of the cutoff product consists of the original forcing,
+a controlled band commutator, and a bounded multiplier times the
+product. For its supremum $p(s)$ the formula therefore gives
+\[
+ p(s)\lesssim \norm{HF}_{s\le1}
+                       +\int_0^s(1+|\log a|)p(a)\dd a .
+\]
+Gronwall followed by the derivative estimate gives the full
+$H^1_t$ bound through $s=1$. Beyond one use $|V_0|\lesssim e^{-s}$,
+integrating $2F_{st}=HF-V_0F$ in $s$ and using the zero trace
+at $t=0$. Gronwall gives \eqref{mod} with $P=0$.
+
+The $m$ functionals are thus injective on the $m$-dimensional
+span of our homogeneous solutions. Choose $P$ in this span
+matching their values on $F$ and apply the estimate to $F-P$.
+\end{proof}
+
+\section{The right equation}\label{far}
+Set $U=\rho\cosh s$, $h=\rho\sinh s$, $v=-\cos t$, $w=\sin t$.
+Then $\dd s\,\dd t=\dd U\,\dd v/(hw)$ and
+\begin{equation}\label{rightop}
+ \LL=\frac{hw}2 Z_\lambda+V_0,\qquad
+                    Z_\lambda=4\partial_U\partial_v-Uv+\lambda .
+\end{equation}
+For each $r\in\mathcal B$ we need a continuation $R_r(U,v)$ with
+\[
+ Z_\lambda R_r=0,\quad R_r(0,-\cos t)=e_r(t),\quad
+ \sup_v|R_r(U,v)|\lesssim (1+U)^{-1/2}.
+\]
+It must be smooth in $(U,t)$ at finite points, zero at $v=-1$
+and also at $v=1$ for even $\lambda$. For odd $\lambda$ this
+is \cite[Lemma 2.1]{End}. We give both the construction and
+the constraint behind it for even shifts.
+
+\begin{lemma}\label{mom}
+Let $\lambda=2k$. Suppose $R$ solves $Z_\lambda R=0$ on a short
+interval starting at $U=0$, with both traces zero, continuously
+in $U$ with values in $H^1_t$, and satisfying the integrated equation
+\begin{equation}\label{evol}
+ 4\partial_U R(U,v)=\int_{-1}^v(Uz-\lambda)R(U,z)\dd z .
+\end{equation}
+Then $R(0,\cdot)$ has only frequencies in $\mathcal B$.
+Conversely each such sine has a continuation as above.
+\end{lemma}
+\begin{proof}
+Put $M_l(U)=\int_{-1}^1 v^l R(U,v)\dd v$.
+The integrated equation is a bounded linear evolution on continuous
+functions of $v$ with smooth coefficients, so all $U$ derivatives
+exist. The upper trace and integration give
+\[
+ \lambda M_0=UM_1,\qquad
+ 4(l+1)M_l'=\lambda M_{l+1}-UM_{l+2},\quad l\ge0.
+\]
+Fix $d\ge0$, let $b_i=[U^i]M_{d-i}$ denote Taylor coefficients
+for $0\le i\le d$, and set $b_{-1}=b_{d+1}=0$. Then
+\[
+ \lambda b_i=b_{i-1}+4(i+1)(d-i)b_{i+1}\quad(0\le i\le d).
+\]
+The diagonal change $b_i=z_i/(2^i i!)$ gives the matrix
+$2i z_{i-1}+2(d-i)z_{i+1}$. This is the transpose of
+$2(x\partial_y+y\partial_x)$ on homogeneous degree $d$ monomials
+$x^i y^{d-i}$. In $x+y,x-y$ the eigenvalues are $2(d-2j)$,
+$0\le j\le d$. The matrix is twice the Sylvester--Kac matrix, for which this is classical
+\cite{TausskyTodd1991}, \cite[Theorem 2.1]{EK}. Hence $M_d(0)=0$ unless $d\ge |k|$ and
+$d-k$ is even. Now $\sin(rt)/\sin t$ is a polynomial of degree
+$r-1$ and parity $r-1$ in $v$. Since $\dd v=\sin t\dd t$ this
+proves the necessary condition.
+
+For the converse let $D=|k|$, $\epsilon=\operatorname{sign} k$
+(take $1$ for zero) and integrate over a chord of the unit disk,
+\[
+ R_j(U,v)=\int_{-\sqrt{1-v^2}}^{\sqrt{1-v^2}}
+     e^{\ii pU/2}(p+\ii\epsilon v)^D(p^2+v^2)^j\dd p .
+\]
+In Fourier variables the equation is rotation with shift $2k$.
+The disk indicator and radial power are invariant and the other
+factor has angular weight $k$, proving the equation distributionally.
+The traces vanish, smoothness follows by substituting $p=wz$,
+and one integration by parts gives uniform $O(U^{-1})$ decay.
+At zero the result is $w$ times a polynomial of degree at most
+$D+2j$ and that parity. Its leading coefficient is nonzero.
+After expanding, it is obtained by replacing $w^2$ by $-v^2$
+in all even powers inside the rescaled integral (odd powers
+of $z$ integrate to zero). Up to a nonzero scalar it is
+$\int_{-1}^1(z+\epsilon)^D(1-z^2)^j\dd z$, of constant sign.
+The necessary condition and triangular elimination thus supply
+every sine in \eqref{right}.
+\end{proof}
+
+
+\section{The long rectangle}\label{long}
+Take $b_*=3\log L$, $T=L-b_*$ and $M=T-b_*$ for large $L$.
+For the compactness argument take core functions with
+\begin{equation}\label{scale}
+            \norm F_2\lesssim\sqrt L,\qquad
+            \norm G_2\lesssim L^{-1/2},\qquad G=\LL F .
+\end{equation}
+On $s\le T$ we have $|W|\lesssim L^{-3}$, so
+$\norm{HF}_{s\le T}\lesssim L^{-1/2}$. \Cref{profiles}
+gives a combination $P$ with
+\begin{equation}\label{control}
+ \norm{F(s)-P(s)}_{H^1_t}\lesssim\sqrt{(1+s)/L},\qquad
+                    |a_r|\lesssim1\qquad (0<s\le T).
+\end{equation}
+Indeed on $[L/3,L/2]$ the limiting traces of the profiles are
+orthonormal, so integrating the first bound and using
+\eqref{scale} gives the coefficient bound.
+The individual profiles have uniformly bounded $H^1_t$ norms on
+$s\le1$ by the same propagation estimates as in \cref{profiles}.
+Indeed at the first corner retain their fixed functional values in
+the bound of \cite[Lemma 3.1]{Patterns} and propagate this constant
+through the band and the second corner. Thus the $H^1_t$ norms
+of $F$ are uniformly bounded through
+$T$. They remain so through $L+4$ by integration and Gronwall
+since on $s\ge1$
+\[
+ |V_0|+|W|\lesssim e^{-s}+e^{s-L}+e^{2s-2L}.
+\]
+The forcing on $[T,L+4]$ costs $O(\sqrt{(1+b_*)/L})$ in this bound.
+
+As in \cite[Section 3]{End}, the squared mass on $U\ge6$ is $O(1)$.
+Indeed multiply by a smooth $\chi(U)$ rising from zero to one
+on $[5,6]$. For $f=\chi F$ use
+\[
+  \norm f_{L^2(\dd U\,\dd v/w)}
+           \lesssim \norm{Z_\lambda f}_{L^2(\br U w\dd U\,\dd v)}
+\]
+from \cite[Lemma 4.1]{Strip} or \cite[Proposition 5.1]{Patterns},
+with wall parameter one. On this support $h\asymp U$,
+$|V_0|\lesssim \rho/U$, and the commutator uses $4\chi'F_v$.
+Thus the right side costs at most a constant times
+$\norm G_2+1+\rho\norm f_{L^2(\dd U\,\dd v/w)}$ by the slice
+bound on $5\le U\le6$. Absorb the last term. It follows that
+the squared mass outside $b_*<s<T$ is $O(1+b_*)$.
+
+Put $u_L(x,t)=F(b_*+Mx,t)$ on $0<x<1$. Since the full potential
+is $O(L^{-3})$ on this middle rectangle,
+\[
+ \norm{u_L}_2^2=L^{-1}\norm F_2^2+o(1),\qquad
+ 2\norm{(u_L)_{xt}}_2\le\sqrt L\norm G_2+o(1).
+\]
+The zero trace at $t=0$ and the slice bounds give boundedness
+in $H^1_x H^1_t$. Extract a weak limit $u$ there and a strong
+limit in $L^2$. The endpoint traces converge weakly in $H^1_t$
+and strongly in $C[0,\pi]$ along a subsequence. By \eqref{control},
+$u(0,\cdot)$ has only frequencies in $\mathcal A$.
+
+\paragraph{The right trace.}
+For odd $\lambda$ the proof of \cite[Lemma 3.2]{End} applies.
+Specifically for $r\notin\mathcal B$, the continuation for
+$-\lambda$ exists since $E_{-k-1}$ complements $E_k$.
+Reflect it in $v$ to obtain $A$ with $Z_\lambda A=0$ and upper
+trace zero. On $s\ge T$ its norm is $O(\sqrt{1+b_*})$ by decay,
+and $\norm{\LL A}_{s\ge T}=O(e^{-T})$ since only $V_0$ remains.
+At $T$ it is a nonzero multiple of $\cos(rt)$ up to $O(e^{-b_*})$.
+Green's identity gives
+\[
+ -2\br{F_t(T),A(T)}
+       =\br{G,A}_{s\ge T}-\br{F,\LL A}_{s\ge T}=o(1).
+\]
+Use the slice bound and integrate in $t$ to exclude frequency $r$.
+
+For even $\lambda$ integrate \eqref{rightop} from $t=0$.
+On $T\le s\le\operatorname{arcosh}(1/\rho)$ this gives
+\eqref{evol} with an error integrable in $U$ in the supremum norm,
+of total size at most
+\[
+ 2\sqrt\pi\int_T^{\operatorname{arcosh}(1/\rho)}
+             \norm{G(s)-V_0F(s)}_2\dd s=o(1).
+\]
+Here $\dd U=h\dd s$ cancels the derivative factor.
+Since $U(T)\to0$, continuous dependence in \eqref{evol} gives
+uniform convergence on these intervals to the exact evolution
+from $u(1,\cdot)$ at $U=0$. This evolution also takes values in
+$H^1_t$ by the integral formula. Both traces pass to it.
+\Cref{mom} now restricts $u(1,\cdot)$ to $\mathcal B$.
+
+\paragraph{The limiting form.}
+The squared form on the rectangle is
+\[
+        4\norm{u_{xt}}_2^2=4\sum_r r^2\norm{u_r'}_2^2,\qquad
+        u_r(x)=\br{u(x,\cdot),e_r}.
+\]
+This follows by the corresponding cosine expansion of the derivative,
+with constant coefficient zero when both angular traces vanish.
+For each $r$ impose a Dirichlet condition at zero if
+$r\notin\mathcal A$ and at one if $r\notin\mathcal B$.
+The other endpoints are free. The scalar sine and cosine bases
+give \eqref{list} together with one zero for every common frequency.
+The compactness and lower bound just proved apply to all levels
+including zeros. Indeed take near-minimising subspaces of fixed
+dimension in the core with maximal singular quotient
+$\norm{\LL F}_2/\norm F_2$ within $o(1/L)$ of
+the infimum. Along a sequence with bounded scaled quotients,
+extract simultaneous limits of orthogonal bases of norm $\sqrt L$.
+The limits are orthonormal by polarisation. Lower semicontinuity
+for each linear combination gives the min--max lower bound.
+
+
+\paragraph{Recovery at both ends.}
+Take any separated eigenfunction $a_0(x)e_r(t)$ of the rectangle.
+On $[b_*,T]$ use $a_0((s-b_*)/M)e_r(t)$. At either endpoint
+with zero value extend by zero. Otherwise extend to the left
+with $a_0(0)P_r$ and to the right with $a_0(1)R_r$,
+using smooth interpolation to the corresponding constant-in-$s$
+trace on the unit intervals just outside the rectangle.
+On these intervals the profiles differ from $e_r$ by $O(e^{-b_*})$
+in $H^1_t$ by \cref{profiles} and smoothness at $U=0$.
+Thus the cutoff errors are $O(e^{-b_*})$ in image norm. On the
+left continuation the remaining $W$ costs $O(e^{b_*-L})$ in
+norm, and on the right the remaining $V_0$ costs $O(e^{-T})$.
+The two extensions have squared mass $O(1+b_*)$ by boundedness
+and the decay in $U$. These are graph-domain functions by the
+local approximation for $P_r$, the tail results of \cite[Section 5]{Patterns}
+and ordinary smoothing at the joins, where the $t$ derivative
+agrees across each interface. Thus for each fixed combination
+the squared mass divided by $L$ tends to that on the rectangle
+and the squared image norm times $L$ tends to the stated form.
+Min--max gives the upper bound including zeros.
+
+\section{Counting the true zeros}
+\begin{proof}[Conclusion of \cref{thm:main}]
+For each pairing the strip nullity equals the eventual source
+nullity of the grids by \cite[Theorem 6.1]{Patterns}. In particular
+it is constant for $c>0$ by local norm continuity and the local
+positive gap there. We first choose one pairing for which it
+equals the number of common frequencies.
+
+For half-odd $J$ use $p_2,p_3$ first, so the right list uses
+$k_1$. Since $E_{k_3}\subseteq E_{k_2}\subseteq E_{k_1}$,
+\eqref{xor} gives $\mathcal A\subseteq\mathcal B$.
+For integral $J$ with one residue take the middle two first.
+Then $|a-b|\le n-m$ and $a-b\equiv n-m$ modulo two,
+so again $\mathcal A\subseteq\mathcal B$.
+In both cases all $m$ first-row entries are free by
+\cite[Section 3]{Uniform}, giving nullity $m$. To include ties,
+the row proof there works with $p_1\le p$ and in the integral
+case $p+m\le p_0$ in its notation. Node inclusion still holds
+when used, the gamma-product ratios merely acquire empty products,
+and for $p_0<p_1$ in the half-odd case the degree estimate still
+uses $k+k_0\ge2p+2$. If $m=0$ the triangular recursion alone
+gives injectivity. There are exactly $m$ first-row sites for
+all sufficiently large grids by \cite[Section 1]{Diameter}.
+
+For integral $J$ with two residues pair like residues and put
+the smaller difference first. The parity of $a-b$ is opposite
+to $n-m$, so the lists are disjoint. The grid source kernel
+is zero since the two chain spectra are disjoint and no source
+output is lost at the triangle \cite[Section 3]{Uniform}.
+
+This proves \eqref{list} for the chosen pairings by deleting
+the true zeros. For every other allowed pairing the positive
+list at each $c$ is the same. In particular its first scaled
+positive value stays bounded away from zero as $c\downarrow0$.
+The variational convergence including zeros therefore counts
+exactly the true nullity there as well. Deletion gives the
+asserted list in every case.
+\end{proof}
+
+\paragraph{The remaining tie.}
+Only half-odd $J$ with one or three nonnegative shifts can tie
+the half-step family at leading order. In either case choose
+$k_1$ as right shift. The lowest frequency is then free on the
+right alone. The left has an explicit finite set of higher
+frequencies. This leaves room for a comparison one order finer
+than \eqref{first}.
+
+\section{One switch at fixed total spin}\label{switch}
+There is a finite comparison with no change of residue or
+total outer spin. At $B=16$ put
+\[
+     A=(B-\half,B,B,B+1),\qquad
+     D=(B-\half,B,B+\half,B+\half).
+\]
+For $J=\half,\tfrac32,\tfrac52,\tfrac72$ the smaller first
+positive level is that of $D$. For every half-odd $J$ from
+$\tfrac92$ through $\tfrac{127}2$ it is that of $A$.
+For example the strict separations in units of $J\sqrt B$ are
+\[
+ \begin{array}{ll}
+ J=\tfrac72:& q_D/(J\sqrt B)<5.520<q_A/(J\sqrt B),\\
+ J=\tfrac92:& q_A/(J\sqrt B)<4.957<q_D/(J\sqrt B).
+ \end{array}
+\]
+At $J=129/2$ the invariant space has dimension one and beyond
+it the space is zero.
+
+{\emergencystretch=3em
+This is a separate finite certificate in \texttt{switch.py},
+with all 64 rational separators in \texttt{switch.txt}.
+Take the repeated pair first. The block $C=2D_\PP Z D_S$
+in \cite[Section 2]{Patterns} is injective by the triangular
+recursion since $m=0$. For each separator $t$ the script
+checks $C^*C-t^2 J^2 B$ by band elimination. Squared entries
+of $C$ are rational. In the four gamma ratios the number of
+half-odd arguments is one at an output and three at a source,
+so the powers of $\sqrt\pi$ cancel across each link.
+The signs come from the difference of the two chains. Starting
+with rational squared magnitudes, the script encloses signed
+entries, products and elimination pivots by Arb ball arithmetic.
+A negative pivot after positive pivots proves the least singular
+value is below the threshold, and all positive pivots prove it
+is above. A ball meeting zero gives no decision. In this
+calculation all signs needed were strict at 128 bits.
+This establishes the finite change in order. It gives no
+location for a crossing in the strip limit.\par}
+
+\section{How the results were found, and the use of AI}\label{history}
+This paper grew out of \cite{Patterns}. OpenAI's Codex found the proofs and first wrote them.
+The first version said that the profiles of \cref{profile} are smooth at the free corner. A
+review by another Codex session showed that their derivative there depends on the direction.
+The proof now uses just their continuity and bounds away from the corner.
+
+\paragraph{Use of AI.}
+Four further Codex sessions reviewed parts of the paper. One of them rebuilt the computation of
+\cref{switch}. Another session checked the rules for sorted spins here and in \cite{Three}, and
+one read all three papers together. A session of Anthropic's Claude then went through the paper
+line by line and derived its proofs again. With its own form of the operator it found the same
+order at all $64$ common spins of \cref{switch}. For eight patterns with integral $J$ the least
+levels on matrices with $J$ up to $6$ and $L$ up to $7$ are consistent with \cref{thm:main}. The
+limits can set in late. For $(B-\half,B,B,B+1)$ and $J=\tfrac72$ the least level at $L=10$ is
+still one that appears to tend to $3\pi/2$, just below the one that tends to $\pi$. These tests
+are not part of the proofs. The same session searched the literature and added the outside
+references, with the sentences that go with them. It also set the paper in its present form.
+The paper has not yet been read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{EK}
+A.~Edelman and E.~Kostlan, The road from Kac's matrix to Kac's random polynomials;\newline
+\url{https://math.mit.edu/~edelman/publications/road_from_kacs.pdf}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Next}
+J.~Z. Fitch, Harmonic numbers in the five-spin gap, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Diameter}
+J.~Z. Fitch, The crossover for four spins of bounded diameter, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Strip}
+J.~Z. Fitch, The spectrum on the half-strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Three}
+J.~Z. Fitch, Three harmonic numbers, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{End}
+J.~Z. Fitch, Which angular modes reach the far end?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Grieser2008}
+D.~Grieser, Spectra of graph neighborhoods and scattering, \emph{Proc. Lond. Math. Soc.} 97 (2008)
+718--752; doi:\href{https://doi.org/10.1112/plms/pdn020}{10.1112/plms/pdn020}; numbering as in arXiv:0710.3405v4.
+
+\bibitem{TausskyTodd1991}
+O.~Taussky and J.~Todd, Another look at a matrix of Mark Kac, \emph{Linear Algebra Appl.} 150
+(1991) 341--360; doi:\href{https://doi.org/10.1016/0024-3795(91)90179-Z}{10.1016/0024-3795(91)90179-Z}.
+
+\end{thebibliography}
+
+\end{document}

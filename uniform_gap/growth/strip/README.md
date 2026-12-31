@@ -15,12 +15,12 @@ They continue the two papers in the [folder above](../README.md). Let T be the e
 **Open.**
 
 - Whether q/(J√B) has a positive lower bound over all five spins, and where it is least.
-- Whether the half-step family has the smallest gap at every c. Among the families above, the second and third papers prove this for any finite set of shifts λ when c is small.
+- Whether the half-step family has the smallest gap at every c. Among the families above, the second and third papers prove this for any finite set of shifts λ when c is small. *Three Harmonic Numbers*, in [`patterns/`](../patterns/README.md), extends it to any finite set of fixed patterns.
 - A certified lower bound for σ₁. The papers bound it from above only.
 
 ## The nearest competitors
 
-This is numerical and not proved. Near J = 2√B the closest rivals of the half-step family are not the shifts of the third paper. They raise only the largest spin. The table has the least q₁/(J√B) that was found at B = 256.
+This is numerical and not proved. The limits for these families exist by *Four Outer Spins at Fixed Differences*, in [`patterns/`](../patterns/README.md), but their order near J = 2√B is still open. Near J = 2√B the closest rivals of the half-step family are not the shifts of the third paper. They raise only the largest spin. The table has the least q₁/(J√B) that was found at B = 256.
 
 | Outer spins | Least q₁/(J√B) |
 |---|---:|

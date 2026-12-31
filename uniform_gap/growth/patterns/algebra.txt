@@ -1,0 +1,6 @@
+PASS. Differential identities for the Riemann kernel.
+PASS. Both adjoint equations and the common primitive.
+PASS. Mass primitives and the boundary difference of 2.
+PASS. Divergence for the regularized right mass.
+PASS. Moment-chain characteristic polynomial for degrees 0 to 23.
+PASS. 16575 oriented shifts. Symmetric difference and absolute indices.

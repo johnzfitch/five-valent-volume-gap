@@ -1,0 +1,795 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Three Harmonic Numbers},pdfauthor={John Zachary Fitch},
+  pdfsubject={The second term of the least eigenvalue at the logarithmic end is a sum of three harmonic numbers, one for each way of pairing the four outer spins},
+  pdfkeywords={loop quantum gravity, volume operator, harmonic numbers, effective length, scattering phase,
+  MSC 2020 81Q10, 35P20, 33C45, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\LL}{}\renewcommand{\LL}{\mathcal L}
+\providecommand{\CC}{}\renewcommand{\CC}{\mathcal C}
+
+\begin{document}
+
+\begin{center}
+\estitle{Three Harmonic Numbers}\\[4pt]
+\essubtitle{Separating the smallest five-spin gaps at the logarithmic end}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Among all fixed patterns of outer-spin differences, the half-step
+family uniquely minimises the first positive level at the logarithmic
+end, in the sense of eventual pairwise comparison. We give the
+second term for every pattern with half-odd common spin.
+At each fixed positive outer diameter the optimal pattern
+has its top two spins equal and its bottom two half a spin apart.
+The cost is a sum of three harmonic numbers, one for each way of
+pairing the spins. The common additive constant is
+$5\log 2-4+\gamma$. The proof uses a solution of the adjoint
+equation at one end of a long rectangle. Permutation of the spins
+determines its renormalised mass from two elementary solutions.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35P20, 33C45, 83C45.
+\end{quote}
+
+\section{The comparison}
+Consider the equal-weight five-spin operator $8T$, with common
+spin $J$, second smallest outer spin $B$, and first positive
+level $q$. We fix all outer-spin differences and let
+\[
+ \sigma(c)=\lim\frac{q}{2(2B+1)},\qquad
+ B\to\infty,\qquad \frac{J+1/2}{\sqrt{2B+1}}\to c>0 .
+\]
+All spins are positive with integral doubles and the total spin
+sum is integral. The limit exists by \cite{Patterns}. Write
+\[
+ L=\log(1/c^2),\qquad \eta=\frac{\pi}{2L},\qquad c\downarrow0.
+\]
+By \cite{Ends}, $\sigma/\eta$ tends to $1,2$ or $4$.
+Only half-odd $J$ can give one. In that case write $p_1,p_2,p_3$
+for the three outer spins congruent modulo one and $p_0$ for
+the fourth. The three integers
+\begin{equation}\label{shifts}
+ k_i=p_1+p_2+p_3-2p_i-p_0-\half,\qquad 1\le i\le3 ,
+\end{equation}
+have the same parity. The ratio tends to one exactly when
+one or three of them are nonnegative. This is the case we study.
+
+\begin{theorem}{Three harmonic numbers}{main}
+If $\sigma/\eta\to1$, put $d_i=|k_i+\half|-\half$,
+$H_d=\sum_{j=1}^d 1/j$ and let $\gamma$ be Euler's constant. Then
+\begin{equation}\label{answer}
+ \sigma(c)=\frac{\pi}{2L}+
+ \frac{\pi}{2L^2}
+ \left(5\log2-4+\gamma+\sum_{i=1}^3 H_{d_i}\right)+o(L^{-2}).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{winner}
+Compared with any other fixed pattern of differences,
+$(B-\half,B,B,B)$ gives a strictly smaller $\sigma(c)$
+for all sufficiently small $c>0$. The same comparison then
+holds for $q/[2(2B+1)]$ on sufficiently large grids tending
+to that $c$, hence for $q$ itself at matched $B$.
+\end{corollary}
+\begin{proof}
+Patterns with larger leading terms are already separated.
+For the others, zero cost requires every $k_i$ to be zero or
+$-1$. Equal parity and the sign condition force all three to
+be zero. This gives exactly the displayed family.
+\end{proof}
+
+The comparison holds simultaneously on any prescribed finite
+set of patterns. The threshold may depend on that set. For
+different residues of $J$ the finite comparison uses admissible
+sequences with the same limiting $c$. For the same residue one
+can use the same $J$ and $B$.
+
+\[
+\begin{array}{lcc}
+ \toprule
+ \text{outer spins}& (k_i)\text{ in decreasing order}&\sum H_{d_i}\\
+ \midrule
+ (B-\half,B,B,B)&(0,0,0)&0\\
+ (B-\half,B,B+\half,B+\half)&(1,-1,-1)&1\\
+ (B-\half,B,B+1,B+1)&(2,0,0)&3/2\\
+ (B-\half,B,B+\tfrac32,B+\tfrac32)&(3,-1,-1)&11/6\\
+ (B-1,B,B,B+\half)&(0,-2,-2)&2\\
+ \bottomrule
+\end{array}
+\]
+The five rows are the first five distinct patterns in eventual
+pairwise order. To see this, take one or three nonnegative
+shifts and order them decreasingly. The triples with harmonic
+cost at most two are exactly those in the table. With three
+nonnegative shifts, three odd entries cost at least three, and two
+positive even entries also cost at least three. This leaves
+$(0,0,0)$ and $(2,0,0)$. With one nonnegative shift and even
+parity the two negative entries alone cost at least two,
+with equality only at $-2,-2$. With odd parity the first
+entry costs at least one. Either negative entry below $-1$
+adds at least $H_2$, leaving only $(1,-1,-1)$ and $(3,-1,-1)$.
+Here $H_4>2$. Each triple determines the outer spins
+up to translation and permutation by \eqref{shifts}.
+
+More generally $(B-\half,B,B+k/2,B+k/2)$ has cost $H_k$
+as in \cite{Next}. For even $k$ the shifts are $(k,0,0)$
+and for odd $k$ they are $(k,-1,-1)$.
+
+
+\begin{corollary}[Fixed diameter]\label{diameter}
+For each fixed positive diameter $D$ with integral double, the
+unique minimising pattern for all sufficiently small $c>0$ is
+\begin{equation}\label{minD}
+          (B-\half,\ B,\ B+D-\half,\ B+D-\half).
+\end{equation}
+Its harmonic cost is $H_{2D-1}$.
+\end{corollary}
+\begin{proof}
+Write the sorted spins as $x\le y\le z\le w$ with $y=B$,
+$w-x=D$. Let $\ell=y-x$, $g=z-y$, $u=w-z$. By the
+sorted-spin rule of \cite[Section 1]{Ends} the smallest leading
+coefficient $\pi/2$ requires half-odd $J$ and $\ell>u$.
+This is attained in \eqref{minD}. For any such competitor
+the three indices in increasing order are
+\[
+    a=\ell-u-\half,\qquad b=\ell+u-\half,\qquad d=b+2g .
+\]
+Indeed they are the three absolute pair-sum differences minus
+$\half$. In particular $b+d=2D-1$, so
+\[
+          H_a+H_b+H_d\ \ge\ H_{b+d}=H_{2D-1}.
+\]
+Adding $b$ terms after $H_d$ costs at most $H_b$, strictly
+less if $b,d>0$. Equality therefore requires $a=b=0$,
+or $\ell=\half$, $u=0$, as claimed. Only finitely many
+patterns have this diameter, so a single threshold suffices
+for each fixed $D$.
+\end{proof}
+
+\paragraph{An effective length.}
+By \eqref{answer} the limiting gap is that of an interval of length $L-C$ up to $o(L^{-2})$,
+where $C=5\log2-4+\gamma+\sum_iH_{d_i}$. Grieser and Jerison proved a statement of this kind
+for the Dirichlet Laplacian on a long rectangle with one perturbed end. The eigenvalues there are
+$\pi^2+m^2\pi^2/(N+a)^2+O(N^{-5})$, and $2a$ is the derivative of a scattering phase at the
+threshold \cite[Theorem 1 and Remark 8]{GJ2009}. For truncated Hilbert $L$-matrices \v{S}tampach
+found that the length $\log n$ grows by $\gamma+6\log2$ \cite[Theorem 3]{Stampach2022}.
+
+\section{Two masses}\label{masses}
+Choose a nonnegative shift $k=k_i$ leaving two shifts of the
+same sign class (both nonnegative or both negative). Pair
+$p_i,p_0$ second. Set
+\[
+ m=|p_j-p_l|,\qquad n=|p_i-p_0|=h+\half,\qquad
+ \lambda=2k+1,\qquad \rho=c^2 ,
+\]
+where $j,l$ are the other indices. Since
+$2m=|k_j-k_l|$ and $2n=|k_j+k_l+1|$,
+\begin{equation}\label{pair}
+              h\ge m,\qquad \{h-m,h+m\}=\{d_j,d_l\}
+\end{equation}
+as multisets. On $s>0$, $0<t<\pi$, we use
+\begin{align}
+ \LL&=H+W,\qquad H=2\partial_s\partial_t+V,\notag\\
+ V&=\frac{\sinh s\sin t}{2}
+ \left(\frac{1-4m^2}{(\cosh s-\cos t)^2}
+                  +\frac{4n^2-1}{(\cosh s+\cos t)^2}\right),\label{op}\\
+ W&=\frac{\sinh s\sin t}{2}(\lambda\rho+\rho^2\cosh s\cos t).\notag
+\end{align}
+Take closure in $L^2(\dd s\,\dd t)$ from smooth tests $\CC$
+of bounded support on the closed strip, zero near the corners
+and on $s=0,t=0$. There is no condition at $t=\pi$.
+Then $\sigma(c)$ is the first positive singular value by
+\cite{Patterns}, since $a/(2B+1)\to1$ for each pairing.
+We work over the reals. Write
+\[
+        e=\sqrt{2/\pi}\sin(t/2),\qquad
+        g=2e'=\sqrt{2/\pi}\cos(t/2).
+\]
+Both have unit angular norm. The left list of \cite{Ends}
+starts no lower than $n-m+1\ge3/2$ and the right list contains
+$1/2$. Thus the slowest mode has zero value on the left and
+a free end on the right.
+
+\paragraph{Right mass.}
+Use $U=\rho\cosh s$, $v=-\cos t$. Write $R_k(U,v)$ for the
+continuation in \cite[Lemma 2.1]{End} with
+\[
+ (4\partial_U\partial_v-Uv+2k+1)R_k=0,\qquad
+ R_k(U,-1)=0,\qquad R_k(0,-\cos t)=e(t).
+\]
+It is smooth in $(U,t)$ and $O((1+U)^{-1/2})$.
+Define
+\begin{equation}\label{R}
+ B_k=\log 2+\int_0^\infty
+  \left(\norm{R_k(U,\cdot)}_t^2-\one_{U<1}\right)\frac{\dd U}{U},
+\end{equation}
+where the norm is in $\dd t$. In particular
+$B_0-B_k=H_k$ by the mass identity in \cite[Sections 2--5]{Next}.
+
+\paragraph{Left mass.}
+Use the opposite trace for the adjoint equation in the following
+integrated form.
+\begin{lemma}\label{adj}
+There is a unique $\Psi$ with $\Psi-g\in L^2(\dd s\,\dd t)$ satisfying
+\begin{equation}\label{adm}
+       2\Psi_s(s,t)=\int_t^\pi V(s,y)\Psi(s,y)\dd y .
+\end{equation}
+It satisfies $\norm{\Psi(s)-g}_t=O(e^{-s})$ at infinity.
+The range $H\CC$ is dense in $L^2$.
+\end{lemma}
+\begin{proof}
+Write $P$ for the linear combination of homogeneous solutions
+assigned to $F\in\CC$ by \cite[Lemma 2.1]{Ends}. Then
+\[
+ \norm{F(s)-P(s)}_{H^1_t}\lesssim
+                       \sqrt{1+s}\norm{HF}_2 .
+\]
+Since the limiting trace of $P$ is orthogonal to $e$,
+$\br{e,F(S)-P(S)}\to0$ as $S\to\infty$.
+For $s\ge1$,
+\[
+ \br{g,HF(s)}_t=\partial_s\br{e,F(s)-P(s)}_t+
+                              \br{g,V(s)(F(s)-P(s))}_t .
+\]
+Here $-2g'=e$, $g(\pi)=0$. Integrate and use $V=O(e^{-s})$
+there. On $s<1$ use Cauchy--Schwarz directly. This proves
+$|\br{g,HF}|\lesssim\norm{HF}_2$, even though $g$ itself is
+not square integrable on the whole strip.
+
+Extend the bounded functional $HF\mapsto-\br{g,HF}$ to the
+closure of the range and represent it there by $Y\in L^2$
+and set $\Psi=g+Y$. Then $\br{\Psi,HF}=0$ for every test.
+Taking $F=\chi(s)\int_0^t z(u)\dd u$ with smooth $z$ and
+$\chi$ supported in $s>0$ gives \eqref{adm} in distributions.
+This is an ordinary linear equation in angular $L^2$ away from
+zero. Its coefficient norm is integrable at infinity, $O(e^{-s})$,
+so every solution there is bounded and has a limit with
+$O(e^{-s})$ error. The limit must be $g$ by square integrability
+of $Y$. Backwards uniqueness from this limit follows by Gronwall.
+An $L^2$ function orthogonal to $H\CC$ satisfies the same
+equation with zero limit, so vanishes. This proves density.
+\end{proof}
+Put
+\begin{equation}\label{A}
+          A_{m,h}=\int_0^\infty (1-\norm{\Psi(s)}_t^2)\dd s .
+\end{equation}
+The integral converges absolutely by \cref{adj}.
+We will show that the answer before evaluation is $A_{m,h}-B_k$.
+
+
+\section{Accuracy through the second term}\label{ray}
+\begin{proposition}{The second term as a difference of masses}{cost}
+For the pairing of \cref{masses},
+\[
+       \lim_{c\downarrow0}L^2(\sigma(c)-\eta)
+                  =\frac\pi2(A_{m,h}-B_k).
+\]
+\end{proposition}
+\begin{proof}
+Choose a smooth $\chi(s)$ zero through one and one beyond two.
+For $\delta>0$ fixed we can take $\psi\in\CC$ so that
+\begin{equation}\label{repair}
+ \phi=\chi(s)s e+\psi,\qquad \norm{H\phi-\Psi}_2\le\delta .
+\end{equation}
+Indeed $H(\chi s e)-g$ is square integrable, so \cref{adj}
+applies. A useful consequence of \eqref{adm} for smooth tests $F$ is
+\begin{equation}\label{green}
+        \br{\Psi,HF}_t=\partial_s\br{\Psi,2F_t}_t .
+\end{equation}
+This follows by exchanging the angular integrals and using
+$F(s,0)=0$. For $\phi$, integrating up to $S$ gives
+$S\br{\Psi(S),g}_t=S+o(1)$. At zero $\phi_t=O_\phi(s)$ and
+$s\norm{\Psi(s)}_t$ tends to zero along a sequence by square
+integrability. The derivative in \eqref{green} is integrable
+there, so the lower boundary vanishes.
+Expanding the squared difference in \eqref{repair} gives
+\begin{equation}\label{energy}
+ C_\phi:=\int_0^\infty(\norm{H\phi}_t^2-1)\dd s
+           = A_{m,h}+\norm{H\phi-\Psi}_2^2 .
+\end{equation}
+
+Set $b_*=3\log L$, $T=L-b_*$. Use the trial
+\[
+               u=\chi(s)\sin(\eta s)e+\eta\psi \quad(s\le T).
+\]
+Extend from $T$ by $\sin(\eta T)R_k(U,v)$, interpolating smoothly
+from $\sin(\eta T)e$ on the first unit interval, as in
+\cite[Section 4]{Ends}. The two pieces have matching $t$ derivatives
+at $T$. This gives a graph-domain function with
+$\norm{\LL u}_{s\ge T}=O(e^{-b_*}+e^{-T})$, since $V=O(e^{-s})$
+and $R_k-e=O(e^{-b_*})$ in $H^1_t$ on the transition.
+
+\paragraph{The two quadratic forms.}
+We claim that at fixed $\delta,\phi$,
+\begin{equation}\label{nq}
+ N=\norm u_2^2=L/2+B_k+o(1),\qquad
+ Q=\norm{\LL u}_2^2=\eta^2(L/2+C_\phi+o(1)).
+\end{equation}
+For the mass, the left change on fixed support is $O_\phi(\eta^2)$.
+The missing part of the sine squared integral from $T$ to $L$
+is $b_*+O(\eta^2 b_*^3)$. The right extension has squared mass
+$b_*+B_k+o(1)$. Indeed $U(T)=e^{-b_*}(1+o(1))/2$ and
+$\dd s=(1+O(e^{-2T}))\dd U/U$ on the extension.
+The interpolation costs $O(e^{-b_*})$ and
+$\sin^2(\eta T)=1+O(\eta^2b_*^2)$. This proves the first identity,
+including the $\log2$ in \eqref{R}.
+
+For the image, on $s\le T$ we have in $L^2$
+\begin{equation}\label{image}
+ \LL u=\eta\big(\cos(\eta s)g+H\phi-g\big)
+                             +O_\phi(\eta^3+e^{-b_*}).
+\end{equation}
+Use Taylor expansion on fixed support and bound the potential
+error beyond it by $C\eta^3s^3 e^{-s}$. The $W$ term costs
+$O_\phi(e^{-b_*})$ by integration of $O(e^{s-L})$.
+In squaring, the error is $o(\eta^2)$ since the main norm is
+$O_\phi(\eta\sqrt L)$. We have
+$\int_0^T\cos^2(\eta s)\dd s=L/2+o(1)$, and $H\phi-g$ has
+integrable angular norm. The cross term divided by $\eta^2$
+thus converges by domination. This gives the second identity.
+
+\paragraph{A residual that sees the kernel.}
+For $F\in\CC$ put
+$\norm F_E^2=\norm{\LL F}_2^2+\eta^2\norm F_2^2$.
+We show
+\begin{equation}\label{residual}
+ |\br{\LL u,\LL F}-\eta^2\br{u,F}|
+        \le (C\delta+o_\phi(1))\eta \qquad(\norm F_E\le1)
+\end{equation}
+with $C$ independent of $\delta$. The bounds in
+\cite[Section 4]{Ends} applied to $F/\sqrt L$ give
+\[
+ \sup_{s\le L+4}\norm{F(s)}_{H^1_t}\lesssim\sqrt L,\qquad
+            \norm F_{s\ge L+4}\lesssim\sqrt L .
+\]
+In particular the tail $s\ge T$ contributes $o_\phi(\eta)$
+to \eqref{residual}, since its mass pairing costs at most
+$O(\eta^2(1+b_*)\sqrt L)$ and the image of the trial there
+is $O(L^{-3})$. On the left $\norm{WF}_{s\le T}=O(\sqrt L e^{-b_*})$,
+so we may replace $\LL F$ by $HF$ in the image pairing with
+$o_\phi(\eta)$ error. By \eqref{image} and \eqref{repair}
+we may replace $\LL u$ there by $\eta\cos(\eta s)\Psi$ at cost
+$(C\delta+o_\phi(1))\eta$. Here
+$(1-\cos(\eta s))(\Psi-g)\to0$ in $L^2$.
+
+Use \eqref{green} and integrate by parts. The endpoint at $T$
+costs $O(\eta^2 b_*\sqrt L)=o(\eta)$. At zero $F_t=O_F(s)$,
+so the boundary vanishes along a sequence by local square
+integrability of $\Psi$. The integrals converge absolutely.
+What remains is
+\[
+ \eta^2\int_0^T\sin(\eta s)\br{\Psi,2F_t}_t\dd s
+           =\eta^2\br{\sin(\eta s)e,F}_{s\le T}+o(\eta).
+\]
+Indeed the error from $\Psi-g$ is $O(\eta^2\sqrt L)$ by
+integrability of its angular norm. Replacing the sine trial
+by $u$ on the right costs $O_\phi(\eta^3\sqrt L)$.
+This proves \eqref{residual}.
+
+By \cite[Theorem 1.1]{Ends} the first positive singular value
+is $\sim\eta$ and the next is at least $(3-o(1))\eta$.
+Decompose $u=u_0+u_1+u_>$ into the kernel, the first positive
+right singular space and the rest. Test \eqref{residual},
+extended by density and homogeneity, on $u_>-u_0$.
+The left side is at least
+$\half(\norm{u_>}_E^2+\norm{u_0}_E^2)$ for large $L$.
+Consequently
+\[
+ |Q-\sigma^2 N|
+       \lesssim \norm{u_>}_E^2+\norm{u_0}_E^2
+       \le (C'\delta^2+o_\phi(1))\eta^2 .
+\]
+The sign on the kernel component is essential.
+Inserting \eqref{nq}, using \eqref{energy} and sending
+$\delta\downarrow0$ proves the proposition.
+\end{proof}
+
+\section{Three pairings reduce the calculation to two}\label{sym}
+For nonnegative $u,v$ of the same parity write
+\[
+                 D(u,v)=A_{|u-v|/2,(u+v)/2}.
+\]
+Any three nonnegative integers $u,v,w$ of the same parity occur
+as shifts \eqref{shifts}. Indeed take
+$p_i=p_0+\half+(k_j+k_l)/2$ for $p_0$ sufficiently large.
+In particular every left pair in the definition of $D$ occurs
+with a free fundamental frequency on the right. By
+\cref{prop:cost}, pairing independence and $B_k=B_0-H_k$,
+\[
+ D(u,v)+H_w=D(v,w)+H_u=D(w,u)+H_v .
+\]
+With $p=0$ or $1$ the common parity, applying this twice gives
+\begin{equation}\label{shift}
+          D(u,v)=D(p,p)+H_u+H_v-2H_p .
+\end{equation}
+The two constants still needed are $A_{0,0}$ and $A_{0,1}$.
+A left pair coming from two \emph{negative} shifts already
+has the same $m,h$ as a nonnegative pair by \eqref{pair}.
+So this calculation will cover that case as well.
+
+\section{The two left profiles}\label{anchors}
+Here $m=0$. Put $X=\cosh s$, $x=\cos t$, $d=X-x$,
+$r=\sqrt{(1+x)/(X+1)}$, $z=\operatorname{arctanh}r$.
+Then \eqref{adm} is obtained by integrating
+\begin{equation}\label{hyper}
+ \Psi_{Xx}=\left(\frac1{4(X-x)^2}
+            +\frac{h(h+1)}{(X+x)^2}\right)\Psi
+\end{equation}
+from $x=-1$ with zero trace. At $X=\infty$ the trace is
+$\sqrt{(1+x)/\pi}$.
+For $h=0,1$ respectively the solutions are
+\begin{equation}\label{two}
+ \Psi_0=\sqrt{d/\pi}\,z,\qquad
+ \Psi_1=\frac{\sqrt{d/\pi}}{X+x}
+                  \left(\sqrt{(1+x)(X+1)}-2z\right).
+\end{equation}
+
+To see the relation, first substitute $\Psi_0$ in \eqref{hyper},
+using $z_x=1/(2rd)$ and $z_X=-r/(2d)$.
+Write $D_*=\partial_X+\partial_x$ and
+\[
+ P=\sqrt{d/\pi}\left[
+       \left(1+x+\frac d2\right)z-\half\sqrt{(1+x)(X+1)}\right].
+\]
+Along lines with $d$ fixed this is the integral of $\Psi_0$
+from $x=-1$, since $z=\operatorname{arsinh}\sqrt{(1+x)/d}$.
+For this calculation use the explicit formulas for $\Psi_0,P$
+on the whole region $d>0$, $x>-1$, even where $X\le1$.
+Thus $D_*P=\Psi_0$ and $P$ also solves \eqref{hyper} at $h=0$.
+Indeed $D_*$ commutes with that equation and its residual for
+$P$ vanishes at $x=-1$ by $P=O((1+x)^{3/2})$ with a smooth
+coefficient for fixed $X>1$. Differentiating $P/(X+x)$ gives
+\[
+ \left(\partial_X\partial_x-\frac1{4d^2}-\frac2{(X+x)^2}\right)
+                   \frac{P}{X+x}=-\frac{D_*P}{(X+x)^2}.
+\]
+Hence $\Psi_0-2P/(X+x)$ gives $\Psi_1$ in \eqref{two}.
+In particular the mass difference has a sign even pointwise.
+The integrand defining $P$ increases along each such line,
+so $0<P<(1+x)\Psi_0<(X+x)\Psi_0$ in the interior.
+Thus $|\Psi_1|<\Psi_0\le\sqrt{(1+x)/\pi}$, the last inequality
+by $\operatorname{arsinh} y\le y$. Both profiles have zero
+trace at $x=-1$ and differ from $g$ by $O(1/X)$ uniformly
+at infinity. This verifies \cref{adj}'s characterisation.
+
+\paragraph{The common mass.}
+Set $a=X+1$, so $1+x=ar^2$ and $2<a<2/r^2$.
+If $\mathbb E$ denotes the arcsine probability measure in $a$
+on this interval, the change of variables gives
+\begin{equation}\label{measure}
+ \frac{\dd s\,\dd t}{\pi}=
+ \frac{2\dd r}r\,
+ \frac{\dd a}{\pi\sqrt{(a-2)(2/r^2-a)}} .
+\end{equation}
+In particular $\mathbb E a=(1+r^2)/r^2$.
+Integrate $g^2-\Psi_0^2$ to get
+\begin{align*}
+ A_{0,0}
+ &=\int_0^1\frac{2(1+r^2)}{r^3}
+             \big(r^2-(1-r^2)z^2\big)\dd r\\
+ &=\left[(1/r-r)^2 z^2+2(1/r+r)z+r^2+2\log(1-r^2)\right]_0^1\\
+ &=4\log2-2 .
+\end{align*}
+The endpoint values are $1+4\log2$ and $3$ at one and zero.
+
+\paragraph{The cost of changing parity.}
+Write $S=1+r^2$, $D=aS-2=X+x$. Under \eqref{measure},
+\[
+ \mathbb E(1/D)=\half,\qquad
+ \mathbb E(1/D^2)=\frac{1+r^4}{8r^2}.
+\]
+Indeed the endpoints for $D$ are $2r^2,2/r^2$. For endpoints
+$p,q>0$ the first reciprocal average is $1/\sqrt{pq}$
+by tangent half-angle substitution, and translating both
+endpoints and differentiating gives the second.
+Thus $\mathbb E(a/D)=2/S$ and $\mathbb E(a/D^2)=S/(4r^2)$.
+In $\Psi_1$ use
+\[
+             \frac{ar-2z}D=\frac rS-\frac{2(z-r/S)}D .
+\]
+With $f=z-r/S$ the difference of masses becomes
+\begin{align*}
+ A_{0,1}-A_{0,0}
+ &=\int_0^1\frac{2(1-r^2)}r
+           \mathbb E\left[a\left(z^2-\left(\frac{ar-2z}D\right)^2\right)\right]\dd r\\
+ &=\int_0^1
+ \frac{4(1-r^2)(r^4+6r^2+1)}{r^2 S^2}\, f\dd r\\
+ &=\int_0^1\frac{16r(1-r^2)}{S^3}\dd r=2 .
+\end{align*}
+In the second line the terms in $f^2$ cancel. For the last line
+the coefficient of $f$ has primitive $-4(1-r^2)^2/(rS)$ and
+$f'=4r^2/((1-r^2)S^2)$. Both boundary products vanish.
+Consequently \eqref{shift} reads simply
+\begin{equation}\label{Afinal}
+        A_{m,h}=4\log 2-2+H_{h-m}+H_{h+m}\qquad(h\ge m).
+\end{equation}
+
+
+\section{The common right mass}\label{right}
+We finish by evaluating \eqref{R} at $k=0$.
+With $q=\cot(t/2)$ put $X=U/(2(1+q^2))$.
+The Laguerre representation of \cite[Section 3]{Next} at index zero gives
+\[
+ R_0(U,v)=e(t)\,\mathbb E_x
+       \exp\big(-X(1-x^2)+2\ii x q X\big)
+\]
+for $x$ uniform on $[-1,1]$. Use a second independent variable
+$y$ in the complex conjugate. The angular probability $e^2\dd t$
+is $4\dd q/(\pi(1+q^2)^2)$ on $q>0$, reversing orientation.
+Write
+\[
+     b=2|x-y|,\qquad T=2-x^2-y^2+b.
+\]
+In the $X$ integral the subtraction $\one_{U<1}$ becomes
+$\one_{X<1/(2(1+q^2))}$. Replacing this last cutoff by
+$\one_{X<1}$ adds $\log(2(1+q^2))$ to the regularised answer
+when restoring the original cutoff. The mean of $\log(1+q^2)$
+is $2\log2-1$. Indeed setting $q=\tan\theta$ reduces it to
+$-(8/\pi)\int_0^{\pi/2}\cos^2\theta\log\cos\theta\dd\theta$.
+Use the double-angle formula for the integral of $\log\cos\theta$
+and integrate the $\cos(2\theta)$ term by parts.
+
+The real phase now has angular average $(1+bX)e^{-bX}$
+by the cosine transform in \cite[Section 4]{Next}. The imaginary part
+cancels. The exchanges are absolutely integrable after subtraction.
+At zero use $O(X(1+q))$ with finite mean in $q$.
+At infinity the $x,y$ average of $\exp(-X(2-x^2-y^2))$ is
+$O(X^{-2})$. The cutoff change has integrable logarithm.
+Using $\int_0^\infty(e^{-X}-\one_{X<1})\dd X/X=-\gamma$
+(the constant term of $\Gamma(z)$ at zero) gives
+\[
+ B_0=4\log2-1-\gamma+\mathbb E_{x,y}\left(-\log T+\frac bT\right).
+\]
+
+On $x\ge y$ set $a=(1-x)/2$, $d=(1+y)/2$ and $F=1-a^2-d^2$.
+By symmetry we average uniformly over $a,d\ge0$, $a+d\le1$,
+with $T=4F$, $b=4(1-a-d)$. Here
+\[
+ -\log F+\frac{1-a-d}F
+      =1+\half\operatorname{div}\big((1-a,1-d)\log F\big).
+\]
+The normalised area measure has density two. Thus the mean on
+the left is
+\[
+ 1+\int_0^1\log(2a(1-a))\dd a
+                  -2\int_0^1\log(1-a^2)\dd a=3-3\log2 .
+\]
+The two singular vertices can be cut out at radius $\epsilon$
+with flux $O(\epsilon|\log\epsilon|)$ since $F$ is comparable
+to the distance there inside the triangle. Including $-\log4$
+gives
+\begin{equation}\label{Bfinal}
+                       B_k=2-\log2-\gamma-H_k .
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Insert \eqref{Afinal} and \eqref{Bfinal} in \cref{prop:cost}.
+The right index $k_i$ is nonnegative and equals $d_i$.
+The two remaining indices are $h-m,h+m$ by \eqref{pair}.
+This gives \eqref{answer}.
+\end{proof}
+
+The common term $5\log2-4+\gamma=0.04295\ldots$ is small
+because the two masses are close. The difference of gaps has a
+simpler form than either gap. Each pairing contributes its own
+harmonic number. \Cref{other} gives the corresponding result when the leading
+frequency doubles. Both results are local to the logarithmic end.
+It neither optimises the crossover parameter $c$ nor rules out
+a competing sequence whose outer-spin differences grow.
+
+
+\section{The other half-odd gaps}\label{other}
+There is a second way to use the right mass. If the fundamental
+sine cannot continue, the cosine in the adjoint problem can.
+The same three numbers then correct a different leading term.
+
+\begin{theorem}{All patterns with half-odd common spin}{otherth}
+For half-odd $J$ let $d_i=|k_i+\half|-\half$ as before.
+Put $a_*=\pi/2$ if an odd number of $k_i$ are nonnegative
+and $a_*=\pi$ otherwise. For every fixed pattern,
+\[
+ \sigma(c)=\frac{a_*}L+\frac{a_*}{L^2}
+       \left(5\log2-4+\gamma+\sum_{i=1}^3 H_{d_i}\right)+o(L^{-2}).
+\]
+\end{theorem}
+\begin{proof}
+It remains to treat zero or two nonnegative shifts. Choose
+a negative $k=k_i$ leaving two of the same sign class, and put
+$d=-k-1\ge0$. The relations \eqref{pair} still hold. We use
+$\eta_*=\pi/L$ in place of $\eta$. The fundamental frequency
+is now prescribed zero at both ends. By \cite[Theorem 1.1]{Ends}
+the first positive level is $\sim\eta_*$, with the next at least
+$(3/2-o(1))\eta_*$. We give the changes to the proof of
+\cref{prop:cost}.
+
+On the whole line $x=s-L$ define
+\[
+  u_0=e^x/2,\qquad
+  H_R=2\partial_x\partial_t+V_R,\qquad
+  V_R=\frac{u_0\sin t}2(\lambda+u_0\cos t).
+\]
+Set $A(x,t)=R_d(u_0,\cos t)$, using shift $-\lambda=2d+1$.
+Reflection gives $H_R A=0$ with $A(x,\pi)=0$.
+In particular \eqref{green} holds for $A,H_R$ in $x$.
+At $-\infty$, $A=g+O(e^x)$ in angular norm and at $+\infty$
+it is $O(e^{-x/2})$. By \eqref{R},
+\begin{equation}\label{reflected}
+     \int_{-b_*}^\infty\norm{A(x)}_t^2\dd x=b_*+B_d+o(1).
+\end{equation}
+On all $s\ge T$ the potential of $\LL$ differs from $V_R$ by
+$O(e^{-T})$. Indeed $\rho\sinh s=u_0-\rho e^{-s}/2$ and
+$\rho\cosh s=u_0+\rho e^{-s}/2$, so the cross terms cancel.
+
+The range of $H_R$ on smooth functions compactly supported in
+$x$ with zero trace at $t=0$ is dense. As in \cref{adj},
+any orthogonal function satisfies \eqref{adm} with $V_R$ in
+$x$. This time $V_R=O(e^x)$ at $-\infty$, where the solution
+must have zero limit by square integrability. Uniqueness gives
+zero everywhere. Thus for each $\delta>0$ there is a smooth
+$\phi_R$ zero at $t=0$, equal to $-x e$ for sufficiently
+negative $x$ and zero for sufficiently positive $x$, with
+\[
+                  \norm{H_R\phi_R+A}_2\le\delta .
+\]
+Indeed the sum is square integrable for any smooth cutoff of
+$-x e$ to the indicated ends. By the right Green identity,
+\[
+ \int_{-b_*}^\infty\br{A,H_R\phi_R}_t\dd x
+       =-b_*\br{A(-b_*),g}_t=-b_*+o(1).
+\]
+Expanding the squared sum using \eqref{reflected} now gives
+\begin{equation}\label{RE}
+  \int_{-b_*}^\infty\norm{H_R\phi_R}_t^2\dd x
+            =b_*-B_d+\norm{H_R\phi_R+A}_2^2+o(1).
+\end{equation}
+
+Keep the left trial of \cref{ray} with $\eta_*$ in
+place of $\eta$. At $T$ join to $\eta_*\phi_R(x,t)$, adding
+on $[T,T+1]$ a smooth cutoff times
+$(\sin(\eta_* b_*)-\eta_* b_*)e$ to match the traces.
+The addition and its image cost $O((\eta_* b_*)^3)$ in norm.
+The whole right trial has norm $O_{\phi_R}(\eta_* b_*^{3/2})$.
+Thus $N=L/2+o(1)$. On the left \eqref{image} applies, with
+$\int_0^T\cos^2(\eta_*s)\dd s=L/2-b_*+o(1)$.
+On the right \eqref{RE} supplies the missing $b_*$ and the new
+correction. In total, with the trials fixed before taking the limit,
+\[
+ Q/\eta_*^2=L/2+C_\phi-B_d+\norm{H_R\phi_R+A}_2^2+o(1).
+\]
+Indeed the exponentially small potential difference and the
+joining error are $o(\eta_*^2)$ even when multiplied by the
+full image norm $O(\eta_*\sqrt L)$.
+
+For the residual use the same energy norm with $\eta_*$.
+Repeat the left estimate up to $T$, keeping the boundary term
+$\eta_*\cos(\eta_*T)\br{\Psi(T),2F_t(T)}_t$.
+On the right the mass term costs
+$O_{\phi_R}(\eta_*^2 b_*^{3/2})=o(\eta_*)$ for $\norm F_E\le1$.
+Replace $\LL u$ by $-\eta_* A$ and $\LL F$ by $H_R F$ in
+the image pairing. The first change costs at most
+$(\delta+o(1))\eta_*$ and the second $O(\eta_*\sqrt{1+b_*}
+\,e^{-T} L)$ by \eqref{reflected}. Integration gives the
+boundary term $\eta_*\br{A(-b_*),2F_t(T)}_t$.
+Their sum is $o(\eta_*)$, since
+\[
+ \norm{\cos(\eta_*T)\Psi(T)+A(-b_*)}_t
+     \lesssim (\eta_* b_*)^2+e^{-T}+e^{-b_*},\qquad
+ \norm{F_t(T)}_t\lesssim\sqrt L .
+\]
+Thus \eqref{residual} holds with $\eta_*$.
+Projecting as before works with a smaller positive separation
+constant, for instance $1/4$ for large $L$. Letting $\delta$
+tend to zero gives correction $A_{m,h}-B_d$. Equations
+\eqref{Afinal} and \eqref{Bfinal} finish the proof.
+\end{proof}
+
+\begin{corollary}[Reflection]\label{reflection}
+Reflect the outer spins by $p\mapsto C-p$ with integral $2C$
+and positive resulting spins. For example take $C=y+z$ on each grid
+in sorted notation to keep the same $B$. For any fixed half-odd pattern
+the two leading frequencies are $\pi/2$ and $\pi$, and the
+larger limiting gap divided by the smaller is $2+o(1/L)$.
+\end{corollary}
+\begin{proof}
+Each $k_i$ becomes $-k_i-1$. Thus each assertion $k_i\ge0$
+reverses and \emph{all three} $d_i$ stay unchanged.
+Equivalently, $d_i$ is the absolute difference of the two
+pair sums minus $\half$. The theorem gives
+\[
+      \frac{a_*}{\sigma(c)}
+       =L-(5\log2-4+\gamma)-\sum_{i=1}^3 H_{d_i}+o(1).
+\]
+The right sides agree up to $o(1)$, proving the ratio.
+\end{proof}
+
+For instance $(B,B,B,B+\half)$ has all $k_i=-1$.
+It pays zero harmonic cost, just as $(B-\half,B,B,B)$ does,
+and its leading frequency is doubled.
+
+There is a complementary statement for the complete leading
+lists. At every half-odd angular frequency $r$ the two patterns
+together give exactly
+\[
+                    \pi r,\ 2\pi r,\ 3\pi r,\ \ldots
+\]
+in the limits of $L\sigma_i$. Indeed $E_{-k-1}$ complements
+$E_k$ by its definition in \cite[Section 1]{Ends}. Reversing all
+three memberships reverses their parity. Thus one pattern
+supplies the odd multiples and the other the even multiples at
+this frequency. For integral $J$, reflection instead preserves
+the whole leading list, since the three absolute pair-sum
+differences stay fixed.
+When $C$ is half the sum of the four spins, $p\mapsto C-p$ is the map in Regge's symmetry of
+the $6j$ symbols \cite{Regge1959}. Since $2C$ has to be integral, this choice is possible
+exactly for integral $J$.
+
+\section{How the results were found, and the use of AI}\label{history}
+OpenAI's Codex found the proofs of this paper and first wrote them. The difficulty was the
+energy at the left end. A solution of the adjoint equation turns it into a difference of
+masses, and permuting the three pairings leaves two masses to compute. Their difference came
+out numerically as $1.99999999996$ before Codex found the integral that gives $2$. The first
+version covered just the patterns with the smallest leading coefficient. \Cref{other} was
+added later.
+
+\paragraph{Use of AI.}
+Three further Codex sessions reviewed parts of the paper. Another checked the rules for sorted
+spins here and in \cite{Ends}, and one read this paper together with \cite{Patterns,Ends}. A
+session of Anthropic's Claude then went through the paper line by line and derived its proofs
+again. On five-spin matrices with $J=\tfrac72$ and $L$ from $6$ to $10$ it fitted the number
+$a_*/\sigma(c)-L$ for seven patterns with the smallest leading coefficient. The fits agree with
+\cref{thm:otherth} to within $0.04$. An earlier fit for \cite{Next} had given $0.04$ for the
+common constant before its value $0.04295\ldots$ was known. These tests are not part of the
+proofs. The same session searched the literature and added the outside references, with the
+sentences that go with them. It also set the paper in its present form. The paper has not yet
+been read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Patterns}
+J.~Z. Fitch, Four outer spins at fixed differences, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Next}
+J.~Z. Fitch, Harmonic numbers in the five-spin gap, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{End}
+J.~Z. Fitch, Which angular modes reach the far end?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{GJ2009}
+D.~Grieser and D.~Jerison, Asymptotics of eigenfunctions on plane domains, \emph{Pacific J. Math.}
+240 (2009) 109--133; doi:\href{https://doi.org/10.2140/pjm.2009.240.109}{10.2140/pjm.2009.240.109}; numbering as in
+arXiv:0710.3665v1.
+
+\bibitem{Regge1959}
+T.~Regge, Simmetry properties of Racah's coefficients, \emph{Nuovo Cimento} 11 (1959) 116--117;
+doi:\href{https://doi.org/10.1007/BF02724914}{10.1007/BF02724914}.
+
+\bibitem{Stampach2022}
+F.~\v{S}tampach, Asymptotic spectral properties of the Hilbert $L$-matrix, \emph{SIAM J.
+Matrix Anal. Appl.} 43 (2022) 1658--1679; doi:\href{https://doi.org/10.1137/22M1476794}{10.1137/22M1476794};
+numbering as in arXiv:2202.04116v2.
+
+\end{thebibliography}
+
+\end{document}

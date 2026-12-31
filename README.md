@@ -8,7 +8,7 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 85 pages, release v1.2.0 of December 2026.
 
-**After v1.2.0 (ten drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them, and they have no formal proofs.
+**After v1.2.0 (thirteen drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them, and they have no formal proofs.
 
 - [*A Uniform Volume Gap at Equal Weights*](uniform_gap/house_style/equal_weight_gap.pdf), 46 pages. One lower bound holds for all five spins: every nonzero eigenvalue of 8T has modulus at least 10⁻¹². So an embedding in general position has a gap exactly when some closed half-space contains all five tangents. [Guide](uniform_gap/house_style/README.md)
 - [*The Sharp Five-Valent Gap at Common Spin One Half*](uniform_gap/sharp/sharp.pdf), 17 pages. Conjecture 11.1 holds for common spin ½, with the constant 2√(18 − 2√41), and the two growth constants of Section 7 are π and 2π. For every common spin the conjecture is still open. [Guide](uniform_gap/sharp/README.md)
@@ -20,6 +20,9 @@ This repository holds the paper, its LaTeX sources, the code written for it, and
 - [*The Spectrum on the Half-Strip*](uniform_gap/growth/strip/strip.pdf), 17 pages. On the half-step family and its shifts, the low eigenvalues divided by 2j + 1 have limits, and a differential operator on a half-strip gives them. For j₁ near 2√j the least nonzero eigenvalue divided by j₁√j has a limit below 3.09. [Guide](uniform_gap/growth/strip/README.md)
 - [*Which Angular Modes Reach the Far End?*](uniform_gap/growth/strip/modes.pdf), 8 pages. All low singular values of that operator as its parameter, the limit of (j₁ + ½)/√(2j + 1), tends to zero. They follow an explicit list. [Guide](uniform_gap/growth/strip/README.md)
 - [*Harmonic Numbers in the Five-Spin Gap*](uniform_gap/growth/strip/harmonic.pdf), 9 pages. In the same limit the half-step family and its positive shifts agree to leading order, and the next term is a harmonic number. [Guide](uniform_gap/growth/strip/README.md)
+- [*Four Outer Spins at Fixed Differences*](uniform_gap/growth/patterns/patterns.pdf), 11 pages. The low eigenvalues have such limits for every fixed pattern of the four outer spins, with integral or half-odd j₁. The operator on the half-strip depends on three numbers. [Guide](uniform_gap/growth/patterns/README.md)
+- [*Which End Is Free?*](uniform_gap/growth/patterns/ends.pdf), 11 pages. All low singular values of these operators as the same parameter tends to zero. The first one can be read off from the sorted spins. At second smallest spin 16, a computation in interval arithmetic shows that two patterns change order once. [Guide](uniform_gap/growth/patterns/README.md)
+- [*Three Harmonic Numbers*](uniform_gap/growth/patterns/three.pdf), 12 pages. For half-odd j₁ the next term is a constant plus three harmonic numbers, one for each way to pair the outer spins. So the half-step family has a smaller gap than any other fixed pattern, once the parameter is small enough for that pattern. [Guide](uniform_gap/growth/patterns/README.md)
 
 **What changed in v1.2.0 (December 2026).**
 

@@ -1,0 +1,43 @@
+PASS. 969 patterns and 2259 permitted pairings, 22 angular frequencies.
+All outer diameters 0 to 8 by halves. The first five patterns and all
+fixed-diameter minima in this range match the sorted-spin formulas.
+
+Twice the four spins 31 32 32 32
+Common spin half-odd
+Pair-sum differences (exceptional spin second) 1/2 1/2 1/2
+Limits of L sigma_i / pi, with multiplicity
+1/2 3/2 5/2 5/2 3 7/2 9/2 9/2 11/2 6
+Harmonic indices 0 0 0
+Sum of harmonic numbers 0
+Coefficient in (a*/sigma_1) = L - C + o(1)
+C = 5 log(2) - 4 + EulerGamma + 0 = 0.042951567701
+First take the matrix limit at fixed c, then L = log(1/c^2) -> infinity.
+
+Twice the four spins 31 32 32 33
+Common spin integral
+Pair-sum differences 1 1 0
+Limits of L sigma_i / pi, with multiplicity
+1 3 3 4 5 5 7 7 8 8
+First take the matrix limit at fixed c, then L = log(1/c^2) -> infinity.
+
+Twice the four spins 31 32 32 34
+Common spin half-odd
+Pair-sum differences (exceptional spin second) 3/2 3/2 -1/2
+Limits of L sigma_i / pi, with multiplicity
+1 3/2 2 3 7/2 4 9/2 5 5 11/2
+Harmonic indices 0 1 1
+Sum of harmonic numbers 2
+Coefficient in (a*/sigma_1) = L - C + o(1)
+C = 5 log(2) - 4 + EulerGamma + 2 = 2.042951567701
+First take the matrix limit at fixed c, then L = log(1/c^2) -> infinity.
+
+Twice the four spins 31 32 33 33
+Common spin half-odd
+Pair-sum differences (exceptional spin second) 3/2 -1/2 -1/2
+Limits of L sigma_i / pi, with multiplicity
+1/2 3/2 3/2 5/2 7/2 7/2 9/2 9/2 5 11/2
+Harmonic indices 0 0 1
+Sum of harmonic numbers 1
+Coefficient in (a*/sigma_1) = L - C + o(1)
+C = 5 log(2) - 4 + EulerGamma + 1 = 1.042951567701
+First take the matrix limit at fixed c, then L = log(1/c^2) -> infinity.

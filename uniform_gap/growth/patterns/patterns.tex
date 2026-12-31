@@ -1,0 +1,744 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section, as in the draft and its reviews.
+\numberwithin{equation}{section}
+
+\hypersetup{pdftitle={Four Outer Spins at Fixed Differences},pdfauthor={John Zachary Fitch},
+  pdfsubject={The low eigenvalues of the equal-weight five-valent volume operator, for every fixed pattern of outer-spin differences, converge to the singular values of a differential operator on a half-strip},
+  pdfkeywords={loop quantum gravity, volume operator, continuum limit, singular corners, hyperbolic operators, norm resolvent convergence,
+  MSC 2020 81Q10, 35L20, 47A58, 83C45}}
+
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\PP}{}\renewcommand{\PP}{\mathcal P}
+\providecommand{\LL}{}\renewcommand{\LL}{\mathcal L}
+\providecommand{\HH}{}\renewcommand{\HH}{\mathcal H}
+\providecommand{\CC}{}\renewcommand{\CC}{\mathcal C}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+
+\begin{document}
+
+\begin{center}
+\estitle{Four Outer Spins at Fixed Differences}\\[4pt]
+\essubtitle{The limiting spectrum at the square-root scale}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Fix the differences of the four outer spins and let the common spin
+grow like the square root of their size. We identify the limit of
+every fixed positive level of the five-spin operator. The limit is
+a singular value on a half-strip. Each difference within a pair
+gives a singular corner, the difference between sums gives a rotation
+parameter, and the residue of the common spin decides whether the
+last wall is free. The convergence holds in operator norm for the
+resolvent of the squared problem. We give a local estimate which
+also bounds the number of independent data that can emerge from a corner
+with two zero traces.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 35L20, 47A58, 83C45.
+\end{quote}
+
+\section{The three parameters}
+Let $q_1\le q_2\le\cdots$ be the positive levels with multiplicity of
+\[
+ 8T=8\,\mathbf J_1\cdot
+   (\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5)
+\]
+on invariants. Write $J=j_1$ and let $B$ be the second smallest of
+the other four spins. All spins are positive with integral doubles
+and their sum is integral. We may pair the outer spins at will
+\cite[Section 2]{Uniform}. Take the first pair of the same residue modulo
+one. Put
+\[
+\begin{array}{ll}
+ a=j_2+j_3+1,&m=|j_2-j_3|,\\
+ b=j_4+j_5+1,&n=|j_4-j_5|,\qquad \lambda=2(a-b).
+\end{array}
+\]
+Thus $m$ is integral, $n-J$ is integral, and $\lambda$ has the
+parity of $2J$. The parameters $m,n,\lambda$ are fixed. We let
+$B\to\infty$ with $K=J+\half$ and $c_a=K/\sqrt a\to c\in(0,\infty)$.
+
+On $\HH=L^2((0,\infty)\times(0,\pi),\dd s\,\dd t)$ put $X=\cosh s$,
+$Y=\cos t$ and
+\begin{equation}\label{op}
+ \begin{aligned}
+ \LL F&=2F_{st}+VF,\\
+ V&=\frac{\sinh s\sin t}{2}
+ \left(\lambda c^2+c^4 XY+
+     \frac{1-4m^2}{(X-Y)^2}+\frac{4n^2-1}{(X+Y)^2}\right).
+ \end{aligned}
+\end{equation}
+Take closure from the space $\CC$ of functions smooth on the closed
+strip, supported in bounded $s$, zero in neighbourhoods of $(0,0)$
+and $(0,\pi)$, with
+\begin{equation}\label{sides}
+ F(0,t)=F(s,0)=0,\qquad F(s,\pi)=0\quad\text{if $J$ is integral}.
+\end{equation}
+Testing in the interior shows closability. Use the same symbol for the closure.
+
+\begin{theorem}{The limits of all low levels}{main}
+The graph domain embeds compactly into $\HH$. If $\sigma_i(c)$
+are the positive singular values in increasing order, with
+multiplicity, then
+\[
+ \lim\frac{q_i}{2a}=\sigma_i(c),\qquad
+ \lim\frac{q_i}{J\sqrt B}=\frac{2\sqrt2}{c}\,\sigma_i(c).
+\]
+The limits are continuous in $c$, with errors tending to zero
+uniformly on compact positive intervals when evaluated at $c_a$.
+All permitted pairings give the same positive list.
+\end{theorem}
+
+For example, in $(B-\half,B,B,B+d)$ pair the two $B$'s first.
+Here $m=0$, $n=d+\half$, $\lambda=1-2d$. Increasing $d$ from
+zero to $\half$ both introduces the second corner and closes
+the free wall. Increasing it to one opens that wall again.
+In $(B-\half,B,B+d,B+d)$ we may instead pair the last two first.
+Then $m=0$, $n=\half$, $\lambda=1+4d$, and only the shift changes.
+
+The case $m=0$, $n=\half$ is \cite{Strip}. The key finite input
+for the general case is the compactness argument of \cite{Diameter}.
+The background in loop quantum gravity is described in \cite[Section 1]{Strip}.
+We give the details of the passage to the equation because it has
+to recover the last trace even though the last source column is
+missing. We then identify the domain at the two corners and extend
+the argument at infinity to even shifts. In \cref{res} we
+include the nullspace in the convergence theorem.
+
+\section{The two grids}
+We use the block of \cite[Section 1]{Diameter}. With $\epsilon=1$ on
+sources $S$ and $\epsilon=0$ on outputs $\PP$, retain the sites
+\[
+ \ell=i+l+\epsilon,\quad k=J+i-l,\quad
+ i,l\in\mathbb Z_{\ge0},\quad 2l+\epsilon\le2J,\quad
+ m\le\ell<a,\quad n\le k<b .
+\]
+The links from the preceding label are
+\[
+ x_\ell=\sqrt{(a^2-\ell^2)\frac{\ell^2-m^2}{4\ell^2-1}},
+ \qquad
+ y_k=\sqrt{(b^2-k^2)\frac{k^2-n^2}{4k^2-1}}
+\]
+in the interior, zero at both ends $m,a$ and $n,b$, respectively.
+Extend arrays by zero. With the labels at an output,
+\begin{align}
+ (Zu)_{il}&=x_{\ell+1}u_{il}+x_\ell u_{i-1,l-1}
+           -y_k u_{i-1,l}-y_{k+1}u_{i,l-1},\label{Z}\\
+ A_a&=D_\PP Z D_S/a,\qquad \xi=D_S^{-1}u.\notag
+\end{align}
+Here $D^2$ is four times the product of
+$\Gamma(z+1)/\Gamma(z+1/2)$ at
+\[
+ \frac{\ell+k-J}2,\quad \frac{\ell+k+J+1}2,\quad
+ \frac{J+\ell-k}2,\quad\frac{J-\ell+k}2 .
+\]
+The positive singular values of $A_a$ are $q_i/(2a)$.
+
+Set $M=\lfloor J\rfloor+1$, $s_{-1}=t_{-1}=0$ and
+\[
+ \cosh s_i=1+2(i+1)/K,\qquad \cos t_l=1-2(l+1)/M .
+\]
+Embed the inputs and outputs isometrically by $P_a,Q_a$,
+dividing each entry by the square root of its cell area
+$d_{il}=(s_i-s_{i-1})(t_l-t_{l-1})$ and using zero elsewhere.
+For integral $J$ the column $l=M-1$ has outputs only.
+On bounded strips $D^2d_{il}\asymp1$ on both grids and
+$D^2d_{il}\to4$ at each fixed interior point. Indeed the four
+arguments are $i+\epsilon/2$, $i+K+\epsilon/2$, $l+\epsilon/2$,
+$J-l-\epsilon/2$. The ratios are comparable to $\sqrt{1+z}$ and
+asymptotic to $\sqrt z$. Integrating the derivatives of the mesh
+coordinates gives widths comparable to
+$((1+i)(K+1+i))^{-1/2}$ and $((1+l)(M-l))^{-1/2}$, respectively.
+
+\begin{lemma}\label{cells}
+For $F\in\CC$, sampling $u_{il}=2F(s_i,t_l)$ on $S$ gives
+$P_a\xi\to F$ and $Q_a A_a\xi\to\LL F$ strongly.
+For bounded $\norm\xi+\norm{A_a\xi}$, the inputs $P_a\xi$ are
+relatively compact. If they converge to $F$ and the embedded
+outputs converge weakly to $G$, then $F$ is continuous on each
+bounded closed strip, satisfies \eqref{sides}, and
+\begin{equation}\label{I}
+ F(s,t)=\frac12\int_0^s\int_0^t (G-VF)(x,y)\dd y\dd x.
+\end{equation}
+At each corner $F=O(r^\alpha)$ for some $\alpha>0$, with $r$
+the distance to that corner.
+\end{lemma}
+\begin{proof}
+Write $Zu=(a/2)\Delta_i\Delta_l u+Eu$ with backward differences.
+On bounded strips the upper caps are eventually inactive. The
+signed sum of the four link errors at a fixed interior point tends to
+\[
+ \frac{\lambda}2+\frac{c^2XY}2+
+ \frac{1-4m^2}{2c^2(X-Y)^2}+
+ \frac{4n^2-1}{2c^2(X+Y)^2}.
+\]
+Indeed $\ell/K\to(X-Y)/2$, $k/K\to(X+Y)/2$, and the correction
+to $a/2$ in the first link is
+$(1-4m^2)a/(16\ell^2)-\ell^2/(4a)+o(1)$,
+with an additional $-\lambda/4$ in the analogous second link.
+Since $a d_{il}\to4/(c^2\sinh s\sin t)$, we obtain \eqref{op}.
+More explicitly the mixed difference on a test is twice the cell
+integral of $F_{st}$, including the last column by the zero trace
+when it is prescribed. Missing cells near the corners have zero
+samples in a whole neighbourhood. Elsewhere the corrections are
+bounded on the support and $1/(a d_{il})$ is bounded. The area
+formula thus gives both asserted strong limits by domination.
+
+
+For bounded graph norm, \cite[Section 7]{Diameter} gives uniformly
+small squared input mass on $\ell+k>C_0 K$ as $C_0\to\infty$,
+and on every bounded strip
+\[
+                  |u_{il}|\lesssim ((i+1)/K)^{1/8}.
+\]
+We use the counting argument there, where the initial moments
+are bounded by the input norm. This part applies to every pairing
+under consideration, independently of how the kernel was treated
+for the lower bound. At retained outputs the step density of the
+mixed difference of $u/2$ is
+\begin{equation}\label{steps}
+ \frac{\Delta_i\Delta_l u_{il}}{2d_{il}}
+   =\frac{Q_a A_a\xi}{D_\PP\sqrt{d_{il}}}
+                    -\frac{Eu}{a d_{il}} .
+\end{equation}
+For each neighbouring value the link error divided by $a$ is at most
+\[
+ C\big(K^{-2}+(1+\ell)^{-2}+(1+k)^{-2}\big).
+\]
+For a fixed small label $z=\ell$ or $k$ there are $O(1+z)$ sites
+and $i\le z$. Thus the second term has bounded $L^1$ norm and
+contributes $O((\delta+1/K)^{1/8})$ on either $z\le\delta K$,
+$0<\delta<1/4$. There are only boundedly many missing outputs
+in the band. Their mixed differences contribute $o(1)$ in absolute
+sum by the same pointwise bound.
+
+Consequently $u/2$ is a sum of upper right rectangle indicators
+with bounded total absolute coefficient, by summing mixed
+differences. This family is relatively compact in $L^2$ on the
+band by finite nets for the indicators. Its difference from
+$P_a\xi$ tends to zero by the area formula and boundedness.
+Tightness gives global compactness. The pointwise estimate
+passes to the limit as $O(s^{1/4})$ near $s=0$.
+The first term of \eqref{steps} tends weakly to $G/2$ by bounded
+pointwise convergence of the multiplier. The second tends in
+$L^1$ to $VF/2$ before its minus sign. Away from the corners
+this follows by the link expansion and convergence of neighbouring
+arrays to $2F$ in measure. Indeed one-cell shifts on steps have
+bounded local $L^2$ norms by comparability of adjacent widths,
+so one may approximate by continuous functions. The corner sums
+then remove the excluded regions.
+
+Integrate up to the upper right corner of the cell containing
+$(s,t)$. The rectangle indicators converge in $L^2$ and almost
+everywhere. The integrals equal $u_{il}/2$ and tend to the
+right side of \eqref{I}. This gives the continuous representative
+and its two zero traces. For integral $J$ sum all the way through
+$l=M-1$. The left side sums to zero because the last input column
+is identically zero. Hence the third trace also vanishes.
+\end{proof}
+
+\section{Two zero sides}\label{in}
+Near a corner write $y=t$ or $y=\pi-t$, $r^2=s^2+y^2$.
+After dividing \eqref{op} by $2$ or $-2$ respectively, it differs
+by a bounded multiplier from
+\[
+ P_d=\partial_s\partial_y-(4d^2-1)\frac{sy}{r^4},
+ \qquad d=m\ \text{or}\ n .
+\]
+This follows by Taylor expansion, since $sy/r^2\le1/2$.
+Here we treat a corner with two prescribed traces. The following
+quantitative form will be useful when the strip parameter tends
+to zero.
+
+\begin{lemma}\label{corner}
+On $(0,1)^2$ suppose $d\ge0$ is integral, $F$ is continuous up to
+the boundary, zero on both axes, $F=O(r^\alpha)$ for some $\alpha>0$,
+and $P_d F=f\in L^2$ in distributions. There are $d$ linear
+functionals $b_j(F)$ bounded in the supremum norm such that
+\begin{equation}\label{estimate}
+ \norm F_\infty+\norm{F_s}_2+\norm{F_y}_2
+       \le C_d\left(\norm f_2+\sum_{j=1}^d|b_j(F)|\right).
+\end{equation}
+The same bound holds for the $L^2$ norm of the tangential derivative
+on each opposite edge. Near the origin one can cut $F$ off in graph
+norm, with a smooth localisation supported away from the opposite
+edges. In particular a localised function is a graph limit of smooth
+functions supported in the open square.
+\end{lemma}
+\begin{proof}
+Write $K_d=(4d^2-1)sy/r^4$. Since $K_dF$ is integrable,
+$F$ is the double integral of $f+K_dF$ from the axes. Indeed the
+difference has zero rectangular increments by interior mollification,
+and we can pass to the axes by continuity. Thus
+$F=O(\min(s,y)^\gamma)$ for $0<\gamma<\min(\alpha,1/2)$.
+For the potential term integrate $O(r^{\gamma-2})$ over the
+shorter side and extend the longer side to infinity.
+
+Extend to $s\ge1$, $y\le1$ by
+\[
+ F(s,y)=F(1,y)+\int_1^s\int_0^y K_d(u,v)F(u,v)\dd v\dd u,
+\]
+and symmetrically across $y=1$. The series of iterates converges
+and preserves the bound $O(y^\gamma)$ in the first region,
+since $|K_d|\lesssim s^{-3}$ there and ordering the $s$ variables
+gives a factorial. The extension is bounded by $C_d\norm F_\infty$
+using the unweighted version. The original double primitive identity
+continues to hold for $sy\le1$ with $f$ extended by zero.
+
+Set $s=e^{\tau+x/2}$, $y=e^{\tau-x/2}$, $w(\tau,x)=F(s,y)$ and
+$g=e^\tau f$. On $\tau<0$ we have $\norm g_2=\norm f_2$,
+$|w|\lesssim e^{\gamma\tau-\gamma|x|/2}$ and
+\begin{equation}\label{wave}
+ \tfrac14 w_{\tau\tau}+H_d w=e^\tau g,\qquad
+ H_d=-\partial_x^2-(d^2-\tfrac14)\sech^2 x.
+\end{equation}
+Indeed the Jacobian is $e^{2\tau}$ and
+$s\partial_s=\partial_\tau/2+\partial_x$,
+$y\partial_y=\partial_\tau/2-\partial_x$.
+
+For $d\ge1$, put $q=d-\half$, $A=\partial_x+q\tanh x$. This is the usual ladder for
+the potential $\sech^2$ \cite[eq.~(33)]{CKS1995}. Then
+$A^*A=H_d+q^2$, $AA^*=H_{d-1}+q^2$ on $H^2(\mathbb R)$.
+The kernel of $A$ is spanned by $\sech^q x$ and its adjoint
+has zero kernel. By polar decomposition $H_d$ splits into
+$-q^2$ and a copy of $H_{d-1}$. Since $H_0\ge0$ the negative
+eigenvalues are simple, $-\mu^2/4$ for $\mu=1,3,\ldots,2d-1$.
+Their eigenfunctions are integrable by the same factorisation,
+starting at a power of $\sech$ and applying raising operators $A^*$.
+Use as $b_j$ the projections of $w(0,\cdot)$ on these normalised
+eigenfunctions. The extension bound gives the stated continuity.
+
+On the nonnegative spectral subspace write $H_+$ for the restriction.
+There
+\[
+ w_+(\tau)=4\int_{-\infty}^\tau
+ \frac{\sin(2(\tau-t)\sqrt{H_+})}{2\sqrt{H_+}}\,
+                           e^t g_+(t)\dd t .
+\]
+To justify this first project onto $[0,R]$. Distributional testing
+extends to $H^2$ spatial tests by density. On the bounded spectral
+interval the projected second time derivative is integrable at
+$-\infty$ by the decay of $w$ and the forcing. The first derivative
+has limit zero there and is $O_R(e^{\gamma\tau})$ by integration.
+Both initial terms therefore disappear. The propagator has norm
+at most $\tau-t$, its derivative at most one, and applying
+$\sqrt{H_+}$ costs at most $1/2$. These bounds allow $R\to\infty$
+and give
+\[
+ \norm{w_+(\tau)}_{H^1_x}\lesssim e^\tau\norm g_2,\qquad
+ \norm{e^{-\tau}w_+}_2+\norm{e^{-\tau}\partial_\tau w_+}_2
+      \lesssim\norm g_2 .
+\]
+Use boundedness of the spatial potential for the first and
+convolution by $O((1+u)e^{-u})$ on $u\ge0$ for the second.
+
+A negative component $z$ with forcing coefficient $k$ equals
+\[
+ z(\tau)=b_j e^{\mu\tau}+D(\tau)-e^{\mu\tau}D(0),\qquad
+ D(\tau)=-\frac2\mu\int_{-\infty}^0 e^{-\mu|\tau-t|}e^t k(t)\dd t .
+\]
+This solves the scalar equation with the given endpoint and decay.
+For $\mu>1$, $e^{-\tau}D,e^{-\tau}D'$ are bounded in both $L^2$
+and $L^\infty$ by convolution. For $\mu=1$ their moduli are at most
+\[
+ C\left(\norm k_2+\left|\int_\tau^0 k(t)\dd t\right|\right)
+       \lesssim (1+\sqrt{|\tau|})\norm k_2 .
+\]
+By one-dimensional Sobolev embedding, for any fixed $1/2<\theta<1$
+we have on the square
+\[
+ |F(s,y)|\lesssim (sy)^{\theta/2}
+           \left(\norm f_2+\sum|b_j|\right).
+\]
+Integrating $|K_d|(sy)^{\theta/2}$ in $y$ costs $O(s^{\theta-1})$,
+square integrable. The primitive identity proves \eqref{estimate}
+and the edge bounds. It also gives these tangential bounds
+uniformly on parallel slices.
+
+To cut off the corner multiply by a smooth function of $\tau/N$
+equal to zero below $-2$ and one above $-1$. For the resulting
+$\chi_N(\tau)$ the error besides the truncated forcing has norm
+\[
+ \norm{e^{-\tau}(\chi_N' w_\tau/2+\chi_N'' w/4)}_{L^2(\dd\tau\,\dd x)}
+\]
+restricted to the square. On $[-2N,-N]$ the primitive of $k$
+above is uniformly $o(\sqrt N)$, by splitting at a fixed negative
+time and then making the $L^2$ norm to its left small.
+Thus even the $\mu=1$ component of this error tends to zero.
+All others do so by the displayed estimates. For a localisation
+of $F$ one can apply the entire argument to that product,
+since \eqref{estimate} controls its commutators. Its cutoff now
+has interior compact support, where ordinary convolution gives
+smooth approximation also for the mixed derivative.
+\end{proof}
+
+By scaling to a square of side $a_0$ the forcing in \eqref{estimate}
+costs $a_0\norm f_2$. Thus bounded additional multipliers are
+absorbed for sufficiently small $a_0$, as their cost is at most
+$C a_0^2\norm F_\infty$. The same $d$ functionals on the scaled
+square suffice.
+
+
+\section{The free corner}\label{free}
+Now $y=\pi-t$ and $n=h+\half$ with $h\ge0$ integral. Use a
+rectangle $0<s<S$, $0<y<Y_0$ with $Y_0<\pi$. We have
+$P_n F=f\in L^2$ there if $F,\LL F$ are square integrable.
+Only the side $s=0$ is prescribed. We will use data from the
+interior of the strip to approach $y=0$.
+
+In the variables $\sigma=s^2$, $\eta=y^2$ the homogeneous equation $P_nu=0$ becomes
+$u_{\sigma\eta}=h(h+1)u/(\sigma+\eta)^2$. This is a form of the Euler--Poisson--Darboux
+equation. Its Riemann function goes back to Riemann \cite[eqs.~(14)--(16)]{Zeitsch2018}, see also
+\cite{Copson1957}, and is the function $Q$ below.
+
+\begin{lemma}\label{leg}
+Suppose $F$ is continuous with $F(0,y)=F(s,Y_0)=0$
+and $P_n F=f\in L^2$ in the open rectangle.
+Then
+\begin{equation}\label{riem}
+ F(s,y)=-\int_0^s\int_y^{Y_0} Q(z) f(a,b)\dd b\dd a,\qquad
+ z=\frac{(s^2-a^2)(b^2-y^2)}{(s^2+y^2)(a^2+b^2)},
+\end{equation}
+where $Q(z)=P_h^{\mathrm{Leg}}(1-2z)$ is a Legendre polynomial.
+In particular
+\[
+  \sup_{0<s\le S}\big(\norm{F(s,\cdot)}_\infty+
+                             \norm{F_y(s,\cdot)}_2\big)
+          \lesssim_{S,Y_0,h}\norm f_2 .
+\]
+\end{lemma}
+\begin{proof}
+We have $0\le z\le1$ and
+$z(1-z)Q''+(1-2z)Q'+h(h+1)Q=0$, $Q(0)=1$.
+Differentiating, $z_s z_y=-4sy\,z(1-z)/(s^2+y^2)^2$
+and $z_{sy}=-4sy(1-2z)/(s^2+y^2)^2$.
+Thus $P_n Q(z)=0$ and the two characteristic values are one.
+Differentiating the integral for smooth data gives the equation
+and traces. On each $y\ge\epsilon>0$ uniqueness follows by
+iterating double integration of the bounded coefficient, gaining
+$(j!)^{-2}$ at step $j$.
+
+The supremum estimate follows at once. In the $y$ derivative the
+endpoint term costs at most $\sqrt s\norm f_2$. For the integral use
+\[
+ |z_y|=\frac{2y(s^2-a^2)(s^2+b^2)}{(s^2+y^2)^2(a^2+b^2)}
+       \le\frac{2y}{s^2+y^2}+\frac{2y}{a^2+b^2}.
+\]
+The two squared kernel integrals in $y,a,b$ are bounded respectively by
+\[
+ 4sY_0\int_0^\infty\frac{y^2\dd y}{(s^2+y^2)^2}=\pi Y_0,\qquad
+ \frac43\int_0^{Y_0} b^3\int_0^\infty\frac{\dd a}{(a^2+b^2)^2}\dd b
+ =\frac{\pi Y_0}{3}.
+\]
+These bounds pass the formula to $L^2$ data by approximation.
+Smooth compactly supported data give functions smooth on the
+closed rectangle and zero near $s=0$. This also proves the formula
+at the free wall by continuity.
+\end{proof}
+
+\paragraph{Localising in the right order.}
+For the limits in \cref{cells}, $F_s,F_t$ are square
+integrable on any bounded strip stopping short of $t=\pi$.
+Indeed \cref{corner} treats the first corner, and the
+primitive identity integrates the remaining $L^2$ forcing.
+More explicitly each partial derivative integrates $(G-VF)/2$
+in the other variable. The integral through the corner is
+controlled by the estimates on parallel slices in that lemma.
+For integral $J$ the second corner is treated in exactly the
+same way, using its zero trace and integrating from that side.
+
+For half-odd $J$, first multiply by a smooth $\theta(y)$ equal
+to one near zero and zero near $Y_0$. The new forcing
+$\theta f+\theta'F_s$ belongs to $L^2$ by the preceding band
+estimate. \Cref{leg} now gives the $t$ derivative up to
+the wall. Approximate this forcing by smooth interior data
+supported below a common $Y'<Y_0$. Their integrals vanish above
+$Y'$ and converge in graph norm even after a further cutoff in
+$s$, since the commutator uses just the controlled $t$ derivative.
+
+These constructions give local graph approximation for all
+boundedly supported parts of $F$ obtained by smooth cutoffs in
+$s$. To spell out the remaining regular step, remove the localised
+corners. The remaining function has both first derivatives and
+its mixed derivative in $L^2$, with the prescribed traces.
+Extend oddly across zero sides and evenly across a free side,
+then convolve with product even mollifiers of small support.
+The extensions have the same derivative regularity, by the
+zero trace for odd reflection and agreement of tangential
+derivatives at reflected interfaces. Equivalently apply the
+one-dimensional reflection operators successively in
+$H^1_s H^1_t$. The approximations preserve the traces and
+avoid the corners. In the free case take the first localisation
+equal to one along the whole free side on the bounded support.
+This leaves the regular step away from that side.
+
+\section{Reflection at infinity}\label{tail}
+Set $U=c\cosh s$, $v=-c\cos t$, $h=\sqrt{U^2-c^2}$,
+$w=\sqrt{c^2-v^2}$. Then $\dd s\,\dd t=\dd U\,\dd v/(hw)$ and
+\[
+ \LL=\frac{hw}2\left(Z+\frac{1-4m^2}{(U+v)^2}
+                        +\frac{4n^2-1}{(U-v)^2}\right),
+ \qquad Z=4\partial_U\partial_v-Uv+\lambda.
+\]
+On $U\ge c+1$ the graph norm is equivalent to
+$\norm f_{\mathcal X}+\norm{Zf}_{\mathcal Y}$ with
+\[
+ \mathcal X=L^2(\dd U\,\dd v/(\br U w)),\qquad
+ \mathcal Y=L^2(\br U w\dd U\,\dd v),\qquad
+ \br U=\sqrt{1+U^2}.
+\]
+Indeed both reciprocal squares map $\mathcal X$ boundedly
+to $\mathcal Y$ there. Cut off the tail to zero below $c+4$
+and one above $c+5$, and extend it by zero to the whole $U$-line.
+The preceding local results justify this operation and give
+$f_v\in L^2_{\mathrm{loc}}(\dd U\,;\,L^2(w\dd v))$ with the specified
+traces. For odd $\lambda$ the tail proposition in
+\cite[Section 3]{Strip} now supplies graph approximation supported in
+bounded intervals of $U\ge c+1$ with the lower trace zero.
+
+\begin{proposition}{Smooth functions suffice for even shifts}{even}
+For $\lambda=2k$ integral even, the same conclusion holds with
+both traces zero. Moreover for such tails
+\begin{equation}\label{rotation}
+ \norm f_{L^2(\dd U\,\dd v/w)}\lesssim_{c,k}\norm{Zf}_{\mathcal Y}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use both traces to reflect the tail as
+$F(U,v)=f(U,v)-(-1)^k f(-U,-v)$. Extend $F,ZF$ by zero through
+both walls. The equation survives, since the $v$ derivative
+of the extension has no boundary measure and the remaining
+derivative is tangential. The local derivative is integrable up
+to the walls since $\int\dd v/w=\pi$.
+With unitary Fourier transform in $U$ of phase $e^{-\ii pU/2}$
+put $P=\widehat F$, $g=\widehat{ZF}$. In polar coordinates
+$(p,v)=\ell(\cos\phi,\sin\phi)$ we have
+\[
+ (2\ii\partial_\phi+2k)P=g,\qquad
+ P(-p,-v)=-(-1)^kP(p,v),\qquad
+ g\in\mathcal G=L^2(w\dd v\,;\,H^{1/2}_p).
+\]
+Put $z=\ell^2-c^2$ and $M(z)=\int |g|\dd\phi$ on each circle.
+On $0<\ell<c$ the primitive $e^{-\ii k\phi}P$ changes sign
+after a half turn. Integrate its derivative over that half turn,
+valid also distributionally by translation of tests on subannuli.
+Thus $|P|\le M/4$. On $\ell>c$ integrate from a wall on each
+arc. The extension is zero outside, so the increment over the
+whole arc vanishes and $|P|\le M/2$.
+
+We detail the imports from \cite[Sections 4--7]{Strip}. The estimates
+after angular inversion in its Lemma 4.1 use just this last
+majorant on both types of orbit, $g\in\mathcal G$ and
+$P\in L^2(\dd v/w\,;\,H^{-1/2}_p)$. In particular the latter
+excludes point-supported terms in the $p$ sections at the exceptional
+radii. This proves \eqref{rotation}. Let $\rho$ be smooth, one
+on $[-1,1]$ and zero outside $[-2,2]$, and write
+\[
+ b_j=\rho(2^j z),\quad m_N=1-N^{-1}\sum_{j=N}^{2N-1}b_j,\qquad
+ H_j=\mathcal F^{-1}(b_jP),\quad F_N=\mathcal F^{-1}(m_NP).
+\]
+The multiplier and fixed-interval estimates in Sections 5 and 6
+there give, for every bounded $I$,
+\[
+ \norm{ZF_N}_{\mathcal Y}\lesssim1,\quad
+ \norm{H_j}_{L^2(I\times(-c,c),\dd U\,\dd v/w)}\lesssim_I 2^{-j/4},
+ \quad
+ \norm{(H_j)_v}_{L^2(I\times(-c,c),w\dd U\,\dd v)}\lesssim_I\sqrt{1+j}.
+\]
+Indeed the multiplier estimate is scalar, and the fixed-interval
+proof uses the same angular majorant, the local derivative of $F$
+and the rotation equation with $\lambda$ a fixed coefficient.
+The multipliers commute with rotation and $F_N\to F$ in
+$\mathcal X$ by domination.
+
+We supply the change to the smoothing step of Section 7 there.
+Fix $N$. The part of $m_N P$ on $z>0$ stays a positive radial
+distance from $\ell=c$. On the two branches
+$p_\pm=\pm\sqrt{\ell^2-v^2}$ write $\phi_\pm$ for smooth choices
+of angle. Denote the corresponding forcing by $g^\pm$ in these
+coordinates, including the multiplier. Set
+\[
+ q_\pm=\frac{\ell}{2\ii p_\pm} e^{-\ii k\phi_\pm}g^\pm,\qquad
+ \int_{-c}^c q_\pm(\ell,v)\dd v=0,\qquad
+ (m_N P)_\pm=\frac{e^{\ii k\phi_\pm}}{\ell}\int_{-c}^v q_\pm(\ell,u)\dd u .
+\]
+Here $\partial_v\phi_\pm=1/p_\pm$ at fixed radius. The forcing
+change and its inverse are bounded between $\mathcal G$ on the
+branches and $L^2(w\dd v\,;\,H^{1/2}_\ell)$ away from the excluded
+band. Indeed on a slightly enlarged radial range still above $c$
+the coordinate changes are uniformly bi-Lipschitz and the factors
+and inverses uniformly bounded and Lipschitz in radius. Apply the
+difference quotient norm with denominator $|x-y|^2$.
+Zero extension across the unused margin costs only a constant
+times the $L^2$ norm.
+
+Smooth compactly supported approximation there can preserve
+zero integral. Subtract a fixed smooth interior bump of integral
+one times the integral of each approximation in $v$. This is a
+bounded projection by $\int\dd v/w=\pi$. The primitives now
+vanish near both walls and converge in $L^2(\dd p\,\dd v/w)$
+by Cauchy--Schwarz. Their physical derivatives in $v$ converge
+in the stated local norm, since for differences $P',g'$ we have
+\[
+ \partial_vP'=v\partial_p(P'/p)+vP'/p^2+(g'-2kP')/(2\ii p)
+\]
+and $\partial_p$ costs a bounded factor on each physical interval.
+For the part on $z<0$ use radial convolution in the plane as in
+\cite[Section 7]{Strip}. It preserves the rotation equation, stays
+inside both walls and gives the same convergences. For the local
+derivative, subtract the arc part first, then use that frequency
+translations act by translations in $v$ and modulations in $U$.
+
+For clarity we give the last joining estimate. On $I=[c+2,c+3]$
+we have $F=0$. Let $\chi$ go smoothly from zero to one across $I$.
+By the preceding smoothing, $\chi F_N$ is in the required closure
+for fixed $N$, cutting the smooth rapidly decreasing approximations
+off at infinity. The mean $a_N(v)=\int_I F_N\dd U$ has both traces
+zero, norm $O(2^{-N/4})$ in $L^2(\dd v/w)$ and derivative norm
+$O(\sqrt N)$ in $L^2(w\dd v)$. On $I$ the mixed derivatives are
+uniformly bounded in the latter weight by the equation. Hence
+$\partial_v(F_N-a_N)$ is uniformly bounded there by Poincar\'e
+in $U$. Take $\theta_N$ one through a fixed $A>c+4$ and zero
+past $R=A2^{N/8}$, with a smooth transition in $\log(U/A)/\log(R/A)$.
+Then $\chi(F_N-\theta_N a_N)$ belongs to the same closure by
+$H^1_0(0,\pi)$ approximation of the mean in $t$. It tends to $f$
+in $\mathcal X$ since the correction costs $O(\sqrt N\,2^{-N/4})$.
+Its images are bounded in $\mathcal Y$. The $\chi'$ term uses
+the Poincar\'e bound, the $\theta_N'$ term costs
+$O(N^{-1/2}\sqrt N)$, and the potential on the correction costs
+$O(R^2 2^{-N/4})$. Weak closure of the closed linear graph and
+interior testing give the assertion.
+\end{proof}
+
+
+\section{Convergence with the kernel included}\label{res}
+\begin{theorem}{Norm convergence with the kernel}{norm}
+In the cell embeddings,
+\[
+ R_a=P_a(1+A_a^* A_a)^{-1}P_a^*
+   \longrightarrow R(c)=(1+\LL^*\LL)^{-1}
+\]
+in operator norm. In particular $\dim\ker A_a=\dim\ker\LL$
+eventually along each sequence of \cref{thm:main}.
+\end{theorem}
+\begin{proof}
+\Crefrange{cells}{leg} and \cref{tail} show that
+every strong input and weak output limit of bounded graph pairs
+belongs to the closed graph. Conversely every core function is
+a strong graph limit by sampling. Compactness of the domain
+embedding follows by approximating the $j$th member of any
+graph-bounded sequence first by a core function and then on a
+sufficiently fine grid, within $1/j$ at each step. Grids with
+$c_a\to c$ exist by rounding $K$ in its prescribed residue class.
+Thus $R(c)$ is compact.
+
+For $h_a\rightharpoonup h$ the finite minimisers of
+\[
+ \norm{A_a\xi}^2+\norm\xi^2-2\Rs\br{h_a,P_a\xi}
+\]
+have bounded graph norm by comparison with zero. Every subsequence
+has a further one with strong input and weak output limits. By
+lower semicontinuity and comparison with each sampled core test
+the input limit minimises the corresponding closed form with
+linear term $-2\Rs\br{h,F}$. Its unique minimiser is $R(c)h$.
+Thus $R_a h_a\to R(c)h$. Testing on weakly convergent subsequences
+of unit vectors and using compactness of $R(c)$ gives norm convergence.
+
+By \cite[Theorem 1.1]{Diameter}, positive singular values of $A_a$
+are bounded away from zero uniformly on compact positive ranges
+of $c_a$. Thus the eigenvalue one is separated from the rest of
+the resolvent spectrum whenever present. Norm convergence gives
+the asserted equality of multiplicities, including the case
+where one is absent. This concerns the source kernel only.
+\end{proof}
+\begin{proof}[Proof of \cref{thm:main}]
+Read the eigenvalues strictly below one in decreasing order, using
+the map $x\mapsto(1+x^2)^{-1}$ on positive singular values.
+For continuity at $c$ along $c_j\to c$ choose for each $j$ a grid
+with $a_j>j$, $|c_{a_j}-c_j|<1/j$ and
+$\norm{R_{a_j}-R(c_j)}<1/j$. The norm convergence just proved
+gives continuity, and subsequence extraction gives uniformity.
+Finally $a/B\to2$, so $2a/(J\sqrt B)\to2\sqrt2/c$. This ratio
+has the same limit for every pairing, proving the last assertion.
+\end{proof}
+
+\paragraph{A consequence for the next scale.}
+The local arguments apply unchanged with $c=0$ on bounded
+rectangles. In particular at the first corner, imposing the $m$
+functionals of \cref{corner} makes a homogeneous solution
+zero on a small square. Propagation from there gives a uniqueness
+statement with just $m$ data. The companion paper constructs those
+data explicitly and determines which angular modes they supply.
+
+\section{How the results were found, and the use of AI}\label{history}
+While checking \cite{Strip} and \cite{Next}, a session of Anthropic's Claude computed the least
+levels of many nearby families. The closest rivals of the half-step family raised just one
+spin, and those papers did not cover them. OpenAI's Codex took this up. It found the proofs
+of this paper and first wrote them. The obstacle was an unequal first pair. Its corner can send
+out solutions even when both incoming traces vanish. In logarithmic coordinates Codex saw that
+there are $m$ of them, one for each bound state of a $\sech^2$ potential. This is also the
+number of free entries in the first row of the grid.
+
+\paragraph{Use of AI.}
+Three further Codex sessions reviewed parts of the paper, and one read it together with its
+sequels \cite{Ends,Three}. A session of Claude then went through the paper line by line and
+derived its proofs again. With its own form of the operator it computed the first three levels
+of seven patterns at $c^2=\tfrac12$ on three sizes. Between the two largest sizes, $K$ near $16$
+and $32$, they change by less than $0.005$. These tests are not part of the proofs. The same
+session searched the literature and added the outside references, with the sentences that go
+with them. It also set the paper in its present form. The paper has not yet been read by an
+independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{CKS1995}
+F.~Cooper, A.~Khare and U.~Sukhatme, Supersymmetry and quantum mechanics, \emph{Phys. Rep.} 251
+(1995) 267--385; doi:\href{https://doi.org/10.1016/0370-1573(94)00080-M}{10.1016/0370-1573(94)00080-M}; numbering as in
+arXiv:hep-th/9405029v2.
+
+\bibitem{Copson1957}
+E.~T. Copson, On the Riemann--Green function, \emph{Arch. Ration. Mech. Anal.} 1 (1957) 324--348;
+doi:\href{https://doi.org/10.1007/BF00298013}{10.1007/BF00298013}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Next}
+J.~Z. Fitch, Harmonic numbers in the five-spin gap, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Diameter}
+J.~Z. Fitch, The crossover for four spins of bounded diameter, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Strip}
+J.~Z. Fitch, The spectrum on the half-strip, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Three}
+J.~Z. Fitch, Three harmonic numbers, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Ends}
+J.~Z. Fitch, Which end is free?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Zeitsch2018}
+P.~J. Zeitsch, On the Riemann function, \emph{Mathematics} 6 (2018) 316;
+doi:\href{https://doi.org/10.3390/math6120316}{10.3390/math6120316}.
+
+\end{thebibliography}
+
+\end{document}
