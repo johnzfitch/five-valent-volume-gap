@@ -1,0 +1,9 @@
+D equals C 250
+boundary half odd 38
+excluded leaking grids 102
+half odd 476
+integral 858
+source columns 12270
+trace equalities 4692
+tuples 100
+PASS. Exact weighted projections, ranks, support and both endpoint transfers.

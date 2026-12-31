@@ -10,6 +10,8 @@ It continues *The Three-Spin Limit of the Five-Valent Volume Operator*. Let the 
 
 **Open.** The same bound for five finite spins without the two conditions, and the sharp gap for every common spin.
 
+**Asked here, answered since.** Whether the logarithm of Section 9 stays when lower degrees are allowed. A later draft, [*The Cost of Lower Degrees in the Five-Spin Problem*](../layers/layers.pdf), proves that it goes away.
+
 The paper uses the results of the three-spin paper, the pencil of Section 7 of v1.2.0, and Sections 2 and 3 of *A Uniform Volume Gap at Equal Weights*. Both companions are also drafts.
 
 ## The programs
