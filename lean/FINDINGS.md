@@ -56,7 +56,7 @@ None of these changes a later result.
 - **Theorem 5.3 (ii)**: the constant `3/8` can be `√3/4 ≈ 0.433`. With `a` first and `b` last links, `P_N² E² ≤ 2·4^(-a)·2^(-b)`, so `P_N² ‖E‖_F² ≤ 16/3`. This is not
   stated in Lean. In floating point the entry bound holds for `N ≤ 45`, and the least ratio `q_min/P_N` there is `0.712`, at `N = 3`.
 - **Theorem 6.1 (h)**: the rigorous floating-point check for spins at most `19` can be replaced by an elimination in integers for the Gram matrix of one colour class
-  (about 618 000 tuples and 52 million pivots). Lean's kernel does it in about two hours of processor time. The other tuples have a spin `1/2`, three small legs or a closed
+  (about 620 000 tuples with the outer spins in increasing order, and 52 million pivots). Lean's kernel needs a little over two hours for it. The other tuples have a spin `1/2`, three small legs or a closed
   colour class.
 - **Theorem 6.1 (a)**: the constant for `j₁ = 1/2` is `4.5579607`, by the paper on common spin one half.
 - **`sec7_large.tex` 206**, Theorem 7.4: the bound for the second family also holds with `ln K` in place of `ln n` in the numerator, which is slightly sharper.
@@ -91,5 +91,8 @@ None of these needs a correction. They were not part of the nineteen places.
 - **`uniform_gap/house_style/sec1_intro.tex`**, proof of Corollary 1.2: after the renaming of one vector to `5`, the signs `σ` belong to the new labels. The step is correct
   because the class is invariant under relabelling, which the text does not say. The Lean proof finds a sign `±4` for the original labels.
 - **`uniform_gap/house_style/sec4_join.tex`**: the proof of the margin gives `-1/2` where the text has the weaker `+1/2`, which is enough. The last step of Lemma 4.1 uses only `BK ≥ 14`.
+- **Theorem F.2 (ownership)** is correct, and the paper uses it for `j₁ = 5/2`. It does not seem to be enough for all of Theorem 6.1 (h): in a floating-point search over the
+  parameters, all pairings and both colour classes, it did not reach `4.5579607` for 81 656 tuples with spins at most `19`, the first ones at `j₁ = 7/2`. This is
+  why the Lean proof eliminates in the whole Gram matrix.
 - **`uniform_gap/sharp/sharp.tex` 314**: the argument for `‖F_M‖ < ‖F_{M-1}‖` is stated for `M ≥ 3` and also works for `M = 2`.
 - **Lemma H.3 of paper 1** is stated for odd `n ≥ 3` now. The case `n = 1`, where the determinant is not `√((n+5)/(2n+2))`, is `AppH.lemma_H3_one`.
