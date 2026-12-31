@@ -23,11 +23,10 @@ They extend the three papers on [the half-strip](../strip/README.md) from the ha
 
 **One switch at B = 16.** Raise the half-step family by one unit in total, either all on one spin or half a unit on each of two. For J up to 7/2 the split has the smaller gap. From J = 9/2 to 127/2 the single raised spin does. This is proved with interval arithmetic (second paper, Section 6).
 
-**Answered since.** The next term for integral J, and for all levels after the first, is in [*One Equation for the Five-Spin Strip*](phase/phase.pdf). The note [`conjecture.md`](conjecture.md) has the same formula, found from numbers.
+**Answered since.** The next term for integral J, and for all levels after the first, is in [*One Equation for the Five-Spin Strip*](phase/phase.pdf). The note [`conjecture.md`](conjecture.md) has the same formula, found from numbers. The low levels for a fixed common spin J are in [*Two Reflections at Fixed Common Spin*](every-common-spin/reflections.pdf). The note in the [same folder](every-common-spin/README.md) also has one closed formula for the least gaps at small J.
 
 **Open.**
 
-- The low levels for a fixed common spin J. The note [`every-common-spin`](every-common-spin/README.md) has a formula for them that agrees with the tests made so far. It is not proved. The note also has one closed formula for the least gaps at small J.
 - Whether q₁/(J√B) has a positive lower bound over all five spins, and where it is least.
 - Which fixed pattern has the smallest gap when J is near 2√B. The first paper gives all these limits but does not put them in order, and neither does the exact equation in [`phase`](phase/README.md).
 - What happens when the differences grow with B, up to the case where the largest spin runs away.

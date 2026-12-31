@@ -8,7 +8,7 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 85 pages, release v1.2.0 of December 2026.
 
-**After v1.2.0 (twenty drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them, and they have no formal proofs.
+**After v1.2.0 (twenty-one drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them, and they have no formal proofs.
 
 - [*A Uniform Volume Gap at Equal Weights*](uniform_gap/house_style/equal_weight_gap.pdf), 46 pages. One lower bound holds for all five spins: every nonzero eigenvalue of 8T has modulus at least 10⁻¹². So an embedding in general position has a gap exactly when some closed half-space contains all five tangents. [Guide](uniform_gap/house_style/README.md)
 - [*The Sharp Five-Valent Gap at Common Spin One Half*](uniform_gap/sharp/sharp.pdf), 17 pages. Conjecture 11.1 holds for common spin ½, with the constant 2√(18 − 2√41), and the two growth constants of Section 7 are π and 2π. For every common spin the conjecture is still open. [Guide](uniform_gap/sharp/README.md)
@@ -30,8 +30,9 @@ This repository holds the paper, its LaTeX sources, the code written for it, and
 - [*Six Coefficients of One Level*](uniform_gap/growth/patterns/waves/six.pdf), 6 pages. The leading number of one singular value and the next six coefficients of its expansion are enough to determine the four outer spins, up to a common shift and, for integral j₁, a reflection. Two singular values of one pattern always separate at the fourth inverse power of the length of the strip, or earlier. [Guide](uniform_gap/growth/patterns/waves/README.md)
 - [*Which Wave at Zero?*](uniform_gap/growth/patterns/waves/masses.pdf), 13 pages. Each end of the strip contributes its own mass to the constant in *One Equation for the Five-Spin Strip*. For integral j₁ there are infinitely many solutions at energy zero, and the right one has the least mass. [Guide](uniform_gap/growth/patterns/waves/README.md)
 - [*All the Waves of One End*](uniform_gap/growth/patterns/waves/transform.pdf), 12 pages. The standing waves of one end give a unitary transform for its nonzero spectrum. For integral j₁ the space of zero modes is infinite-dimensional, in a precise sense. [Guide](uniform_gap/growth/patterns/waves/README.md)
+- [*Two Reflections at Fixed Common Spin*](uniform_gap/growth/patterns/every-common-spin/reflections.pdf), 15 pages. When j₁ stays fixed and the four outer spins grow with fixed differences, one phase gives all low eigenvalues of 8T. At one end the operator is twice a Casimir operator of the Lorentz group, and the gamma function in the phase comes from there. [Guide](uniform_gap/growth/patterns/every-common-spin/README.md)
 
-A note on [patterns in the numbers of these papers](uniform_gap/growth/patterns/every-common-spin/README.md) has one closed formula for the least gaps at small j₁, and a conjecture for the low levels at every fixed j₁.
+A note on [patterns in the numbers of these papers](uniform_gap/growth/patterns/every-common-spin/README.md) has one closed formula for the least gaps at small j₁. The formula of the last draft was first found there, from numbers.
 
 **What changed in v1.2.0 (December 2026).**
 
