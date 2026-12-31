@@ -28,6 +28,8 @@ This repository holds the paper, its LaTeX sources, the code written for it, and
 - [*A Crossing at the Bottom of the Strip*](uniform_gap/growth/patterns/phase/crossing.pdf), 9 pages. For the outer spins B − ½, B, B, B + 1 the two lowest singular values change places at one value of the parameter, which is enclosed with interval arithmetic. [Guide](uniform_gap/growth/patterns/phase/README.md)
 - [*Hearing the Four Outer Spins*](uniform_gap/growth/patterns/phase/inverse.pdf), 10 pages. One singular value, known exactly for arbitrarily small values of the parameter, determines the four outer spins up to a common shift. [Guide](uniform_gap/growth/patterns/phase/README.md)
 
+A note on [patterns in the numbers of these papers](uniform_gap/growth/patterns/every-common-spin/README.md) has one closed formula for the least gaps at small j₁, and a conjecture for the low levels at every fixed j₁.
+
 **What changed in v1.2.0 (December 2026).**
 
 - The abstract and Sections 1 to 6 are rewritten to be easier to read, and have small worked examples. All 71 numbered statements were compared with v1.1.0: their numbers are the same, and so are their words, except for two remarks that are split into shorter sentences (Sections 3 and 4) and a full stop in Theorem 7.3.

@@ -23,7 +23,7 @@ They continue the three papers in [the folder above](../README.md). Let T be the
 - An order of the patterns at a given c, for example near J = 2√B. The exact equation gives each level but doesn't compare them.
 - Other crossings.
 - Error bounds in B, and differences that grow with B.
-- The low levels for a fixed common spin J. The strip needs J to grow with B.
+- The low levels for a fixed common spin J. The strip needs J to grow with B. The note [`every-common-spin`](../every-common-spin/README.md) has a conjecture for them.
 
 ## The programs
 

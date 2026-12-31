@@ -27,6 +27,7 @@ They extend the three papers on [the half-strip](../strip/README.md) from the ha
 
 **Open.**
 
+- The low levels for a fixed common spin J. The note [`every-common-spin`](every-common-spin/README.md) has a formula for them that agrees with the tests made so far. It is not proved. The note also has one closed formula for the least gaps at small J.
 - Whether q₁/(J√B) has a positive lower bound over all five spins, and where it is least.
 - Which fixed pattern has the smallest gap when J is near 2√B. The first paper gives all these limits but does not put them in order, and neither does the exact equation in [`phase`](phase/README.md).
 - What happens when the differences grow with B, up to the case where the largest spin runs away.
