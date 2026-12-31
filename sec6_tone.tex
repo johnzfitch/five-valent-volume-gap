@@ -47,7 +47,7 @@ Every nonzero eigenvalue of $8T$ satisfies $q\ge q_*$ in each of the following c
   contains a spin $\frac12$; then $q_*=2\sqrt\mu\ge4\sqrt{2s(s+1)/\pi}$, with $\mu$ the
   rescaling constant of \cref{lem:mu}
   \textup{(}\cref{thm:closed}\textup{)}. For integer $j_1$ this covers every tuple
-  except those whose legs $2$--$5$ are all integers or all half-integers at least
+  with an integral sum of spins, except those whose legs $2$--$5$ are all integers or all half-integers at least
   $\frac32$.
 \item[(f)] Any $j_1$, if one of the legs $2$--$5$ has spin $\frac12$; then $q_*=2.7009$,
   and $q_*=4\sqrt2$ if $j_1\ge1$ \textup{(}\cref{cor:ladder}\textup{)}.
@@ -146,7 +146,8 @@ with those of $M$. Apply this twice.
 \end{proof}
 
 \begin{lemma}[The cost of the rescaling]\label{lem:mu}
-Let $\mu=\min_{\rm one\ colour}\vartheta^2\cdot\min_{\rm other\ colour}\vartheta^2$. Then
+Suppose that the region has sites of both colours. (Otherwise $T=0$, and there is nothing
+to prove.) Let $\mu=\min_{\rm one\ colour}\vartheta^2\cdot\min_{\rm other\ colour}\vartheta^2$. Then
 $\mu\ge(2s+2)\Phi_s\ge8s(s+1)/\pi$, where $\Phi_s=2s$ for integer $s$ and
 $\Phi_s=2s/\mathcal W_{s-1/2}$ for half-integer $s$, with Wallis's product
 $\mathcal W_K=\prod_{l\le K}4l^2/(4l^2-1)<\pi/2$. Hence
@@ -188,8 +189,8 @@ both walls and the corner have colour $0$, so the class of the open sites, on th
 middle diagonal, is closed.
 
 \begin{theorem}{Closed regions}{closed}
-Suppose a colour class $C$ is closed, and either $N_1+N_2$ is odd or one of the two
-pairs contains a spin $\frac12$. Then every nonzero singular value of the bipartite
+Suppose that the region has sites of both colours, that a colour class $C$ is closed, and
+that either $N_1+N_2$ is odd or one of the two pairs contains a spin $\frac12$. Then every nonzero singular value of the bipartite
 block of $W_0$ is at least $1$, and every nonzero eigenvalue satisfies
 $q\ge2\sqrt\mu\ge4\sqrt{2s(s+1)/\pi}$.
 \end{theorem}

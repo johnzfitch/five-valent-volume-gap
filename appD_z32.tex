@@ -36,13 +36,14 @@ its columns $b\in[\max(m_1,m_2-\frac12,\frac12),\min(n_1-1,n_2-\frac32)]$, rows 
 $b\in[\max(m_1,m_2+\frac12,1),\min(n_1-1,n_2-\frac12)]$, and its columns
 $b\in[\max(m_1,m_2+\frac32,\frac32),\min(n_1-1,n_2+\frac12)]$. A zigzag is of type CR, RC,
 RR or CC according to whether its path starts with a column or a row and ends with a
-column or a row. Its imbalance is then $0$, $0$, $+1$ or $-1$.
+column or a row. Its imbalance is then $0$, $0$, $+1$ or $-1$. A zigzag without sites has
+no type, and its imbalance is $0$.
 
 \subsection{Reduction}
 
 \begin{lemma}[All-tall pairings]\label{lem:alltall}
-If in some ordered pairing both zigzags have imbalance $0$ or $+1$, then $B$ is injective
-and $\lambda(T)=\smin(B)$.
+If in some ordered pairing both zigzags have imbalance $0$ or $+1$, then $B$ is injective,
+and $\lambda(T)=\smin(B)$ if $T\ne0$.
 \end{lemma}
 
 \begin{proof}
@@ -83,6 +84,8 @@ Tp & $g_1=0$, $g_3=\frac12$, $g_2=0$ & $(j_2j_3|j_4j_5)$ & RC / RR\\
 \end{center}
 The one-parameter families are Tm $=(\frac32;j,j+\frac12,j+\frac12,j+\frac12)$ and
 Tp $=(\frac32;j,j,j,j+\frac12)$.
+The table gives the types of the zigzags that have a site. The only zigzag without a site is
+zigzag $1$ in R4 when $j_5>j_2+j_3+j_4$, for example at $(\frac32;\frac12,\frac12,\frac12,2)$.
 \end{lemma}
 
 \begin{proof}
@@ -91,11 +94,14 @@ $m_2=g_2+g_3$; in $(j_2j_3|j_4j_5)$, $n_2-n_1=g_1+2g_2+g_3$ and $(m_1,m_2)=(g_1,
 conditions are disjoint and exhaustive because $g_1-g_3$ is a nonzero half-odd integer.
 Substituting into the four range formulas gives the types; for example in R1,
 $m_2+\frac32\le m_1$ and $m_1\ge\frac32$ make every lower end $m_1$, and $n_2\ge n_1+\frac32$
-makes every upper end $n_1-1$.
+makes every upper end $n_1-1$. The formulas also show which zigzags have a site. In R4 the
+rows of zigzag $1$ run from $m_2+\frac12$ to $n_1-1$, so there are none exactly when
+$j_5-j_3+\frac12>j_2+j_4$, that is, when $j_5>j_2+j_3+j_4$. All other zigzags of the table
+have a row.
 \end{proof}
 
 The census of all $54\,019$ tuples with spins at most $20$ (legs $2$--$5$ sorted,
-$\dim\Inv\ge2$) confirms the types, the
+$\dim\Inv\ge2$) confirms the types of all zigzags that have a column, the
 imbalances and the ratio hypotheses below in exact arithmetic.
 
 \begin{proposition}{The coupling identity}{coupling32}
@@ -137,7 +143,7 @@ If $D$ is square with $(Dx)_{R_b}=q_bx_b+p_bx_{b+1}$, then for $k\ge c$
   |(D^{-1})_{ck}|=q_c^{-1}\prod_{t=c}^{k-1}\sqrt{\bar r_t}.
 \] If every $\bar r_t\le1$, then
 $1/\lambda_{\min}(D^TD)\le\sum_c(\mathrm{hi}-c+1)/q_c^2$ and $R_c\le(\mathrm{hi}-c+1)/q_c^2$
-(count form). With $\ell_c\le q_c^2$ the entries obey
+(count form). With $0<\ell_c\le q_c^2$ the entries obey
 $E_{ck}^2\le\ell_c^{-1}\prod_{t=c}^{k-1}p_t^2/\ell_{t+1}$, which gives the forward recursion
 $F=\sum_k\Phi_k$, $\Phi_k=(p_{k-1}^2\Phi_{k-1}+1)/\ell_k$, and the backward recursion
 $R_c=(1+p_c^2R_{c+1})/\ell_c$ (exact-product form).
@@ -242,7 +248,10 @@ $\smin(B)^2\ge \lambda_*$.
 \end{lemma}
 
 \begin{proof}
-Take $\tau=\theta/(\frac43+C_\Lambda)$ with $\theta=1-\lambda_*F_0$. The first term of \cref{cor:FW} is then
+Put $\theta=1-\lambda_*F_0$, which is at least $0$ because $\mathcal C\le1$. If $\theta=0$, then
+$\mathcal C\le1$ forces $F_1=0$. So zigzag $1$ has no columns, and
+$\smin(B)^2\ge\lambda_{\min}(D_0^TD_0)\ge1/F_0=\lambda_*$. If $\theta>0$, take
+$\tau=\theta/(\frac43+C_\Lambda)$. The first term of \cref{cor:FW} is then
 $\lambda_*$, and the second is at least $\lambda_*$ iff $\theta\ge \lambda_*(\frac43+C_\Lambda+\theta)F_1$, which
 follows from $(1-\lambda_*F_0)(1-\lambda_*F_1)\ge1-\lambda_*F_0-\lambda_*F_1\ge \lambda_*(\frac43+C_\Lambda)F_1$, a consequence of
 $\mathcal C\le1$.

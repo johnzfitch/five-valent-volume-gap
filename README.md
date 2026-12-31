@@ -6,7 +6,7 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 **DOI:** [10.5281/zenodo.23589733](https://doi.org/10.5281/zenodo.23589733) (all versions; resolves to the latest). Release `v1.2.0` is archived as [10.5281/zenodo.25735004](https://doi.org/10.5281/zenodo.25735004), `v1.1.0` as [10.5281/zenodo.25731794](https://doi.org/10.5281/zenodo.25731794), and `v1.0.1` as [10.5281/zenodo.23589734](https://doi.org/10.5281/zenodo.23589734).
 
-This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 85 pages, release v1.2.0 of December 2026.
+This repository holds the paper, its LaTeX sources, the code written for it, and the certificates behind its computer-assisted proofs. The paper is [`lqg_volume_gap.pdf`](lqg_volume_gap.pdf), 86 pages: release v1.2.0 of December 2026 with the corrections of 31 December listed below.
 
 **After v1.2.0 (twenty-one drafts, not part of a release).** They are about t = 1, the case that v1.2.0 leaves open. No independent expert has read them, and they have no formal proofs.
 
@@ -33,6 +33,17 @@ This repository holds the paper, its LaTeX sources, the code written for it, and
 - [*Two Reflections at Fixed Common Spin*](uniform_gap/growth/patterns/every-common-spin/reflections.pdf), 15 pages. When j₁ stays fixed and the four outer spins grow with fixed differences, one phase gives all low eigenvalues of 8T. At one end the operator is twice a Casimir operator of the Lorentz group, and the gamma function in the phase comes from there. [Guide](uniform_gap/growth/patterns/every-common-spin/README.md)
 
 A note on [patterns in the numbers of these papers](uniform_gap/growth/patterns/every-common-spin/README.md) has one closed formula for the least gaps at small j₁. The formula of the last draft was first found there, from numbers.
+
+**Corrections after v1.2.0 (31 December 2026, not part of a release).** Proving the paper in Lean, which is still in progress, found fourteen places that were wrong in an edge case, or left out a condition or a formula. All bounds, constants, certificates and numbers of statements are the same, and no later step used the faulty cases. The archived v1.2.0 does not have these corrections.
+
+- **Section 2.2:** the sentence before equation (3) now says that two terms of the sum cancel.
+- **Theorem 5.3:** the proof of the limit now says that the entries with a + b ≥ N are zero.
+- **Theorem 6.1(e)** speaks of tuples with an integral sum of spins. **Lemma 6.4 and Theorem 6.5** assume that the region has sites of both colours. Otherwise T = 0.
+- **Lemma B.2:** the proof treats the case β = s − ½, which occurs when j is a half-integer.
+- **Lemma E.1** has the condition T ≠ 0 in its second claim. **Lemma E.2** gives the types only of the zigzags that have a site. One zigzag in regime R4 can be empty, for example at (3/2; ½, ½, ½, 2). The sentence on the census of 54,019 tuples is worded to match.
+- **Lemma E.5** has the condition ℓ_c > 0, and the proof of **Lemma E.8** treats θ = 0.
+- **Lemma F.3:** the wall chain can only be wide if it has a site, so there is one more condition, n₂ ≥ m₁ + 2. **Lemma F.6** prints the bound W, which was only in the certificate.
+- **Lemma H.2:** one inequality in the proof fails at n = 1, and that case now has its own line. **Lemma H.3** is stated for odd n ≥ 3.
 
 **What changed in v1.2.0 (December 2026).**
 

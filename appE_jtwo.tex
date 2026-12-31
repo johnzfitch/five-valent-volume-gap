@@ -86,8 +86,9 @@ $\Lambda_c=3N_c/(4(2c+1)(2c+3))$ and
 \[
   N_c=(n_1^2+m_1^2-n_2^2-m_2^2)K(c)+2n_1^2m_1^2(c+3)-2n_2^2m_2^2(c-1)-2(n_2^2+m_2^2)+2(2c^2+4c+1)^2,
 \]
-$K(c)=c(2c^2+6c+5)$. $W_-$ is of type RC, CR or RR, or wide exactly when $m_1\ge1$,
-$m_2\le m_1+1$ and $n_2\le n_1+1$.
+$K(c)=c(2c^2+6c+5)$. If $W_-$ has a site, it is of type RC, CR or RR, or wide. It is wide
+exactly when $m_1\ge1$, $m_2\le m_1+1$, $n_2\le n_1+1$ and $n_2\ge m_1+2$, and the last
+condition holds whenever $W_-$ has a site.
 \end{lemma}
 
 The proof needs a pairing in which the wall chain $W_-$ is not \emph{wide} (more columns
@@ -135,8 +136,14 @@ second term is present only when $n_2\ge n_1$.
 Let $\mathsf C=\sup\|M_-x\|^2/\|W_-x\|^2$ on diagonal $-1$, so that
 $\mathsf C\le\frac32+\sum_c\Lambda^+_cR_c$. In C1, $\Lambda_c\le0$ for every column, so
 $\mathsf C\le\frac32$. In C3, $W_-$ is RC and its same-row ratios satisfy
-$\rho_t\le\nu_t\,t/(t+1)$ with an exactly telescoping $n$-ratio $\nu_t$, which gives
-$\mathsf C\le\frac32+\mathsf W$ with an explicit $\mathsf W$. If $\smin(W_-)^2\ge \lambda_W>\lambda_0$,
+$\rho_t\le\nu_t\,t/(t+1)$ with an exactly telescoping $n$-ratio $\nu_t=\mathsf g(t+1)/\mathsf g(t)$.
+Here $\mathsf g(t)$ is $(n_2-t)(n_2-t-1)$, $(n_2-t-1)(n_2+t+1)$ or $(n_2+t)(n_2+t+1)$ for
+$n_2=n_1-1$, $n_1$ or $n_1+1$. This gives $\mathsf C\le\frac32+\mathsf W$ with
+\[
+  \mathsf W=\sum_{c=b_0+1}^{n_2-2}\Lambda_c^+\,\frac{\mathsf g(c)}c
+  \sum_{b=b_0}^{c-1}\frac{b+1}{\mathsf g(b+1)\,p_b^2},\qquad b_0=\max(m_1,m_2-2).
+\]
+If $\smin(W_-)^2\ge \lambda_W>\lambda_0$,
 $\smin(M_+)^2\ge \lambda_M$, $\mathsf C\le\bar{\mathsf C}$ and
 $\lambda_M\ge\lambda_0\bigl(1+\bar{\mathsf C}\,\lambda_W/(\lambda_W-\lambda_0)\bigr)$, then $\smin(B)^2\ge\lambda_0$.
 \end{lemma}

@@ -133,16 +133,22 @@ $x\alpha_+(n)m_n\pm y_nr_{n-1}$ and $x\beta_+(n)m_n$, where $m_n=\pm a_n$ becaus
 $\alpha_-(n)=1$ and $R_-(n)$ does not exist. Since $\alpha_+(n)^2+\beta_+(n)^2=1$,
 \[
   \|\mathsf K\psi\|\le x|m_n|+y_n|r_{n-1}|\le\Bigl(y_n+\frac{\beta_-(n-1)x^2}{y_n}\Bigr)\|W_{n-1}\|,
-  \qquad \frac{\beta_-(n-1)x^2}{y_n}=\frac{n+2}{8\sqrt{n(n+1)}}\le\frac{\sqrt n}4 .
+  \qquad \frac{\beta_-(n-1)x^2}{y_n}=\frac{n+2}{8\sqrt{n(n+1)}} .
 \]
 On the other side $\|\psi\|^2\ge p_0^2+r_0^2$, and $P_0^2\le(\alpha_+(0)^2+\beta_+(0)^2)(p_0^2+r_0^2)
 =p_0^2+r_0^2$, so $1=\|v\|^2=P_0^2+r_0^2\le2\|\psi\|^2$. With $\|W_{n-1}\|=\|\mathsf Tv\|=
-|\det\mathsf T|/\|\mathsf T\|$ this gives $\smin(\mathsf K)\le\|\mathsf K\psi\|/\|\psi\|\le\sqrt2\,(y_n+\frac14
-\sqrt n)|\det\mathsf T|/\|\mathsf T\|$, which is stronger than stated.
+|\det\mathsf T|/\|\mathsf T\|$ this gives
+\[
+  \smin(\mathsf K)\le\frac{\|\mathsf K\psi\|}{\|\psi\|}\le
+  \sqrt2\,\Bigl(y_n+\frac{n+2}{8\sqrt{n(n+1)}}\Bigr)\frac{|\det\mathsf T|}{\|\mathsf T\|} .
+\]
+For $n\ge3$ the last fraction in the bracket is at most $\frac14\sqrt n$, and the bound is
+stronger than stated. For $n=1$ it is $3/(8\sqrt2)$, and the stated bound follows because
+$\sqrt2\cdot3/(8\sqrt2)=\frac38<\frac14\sqrt3$.
 \end{proof}
 
 \begin{lemma}[Determinant]\label{lem:v6det}
-Each two-step factor has $|\det N(i)|^2=(n+3+i)/(n+5+i)$, so
+Each two-step factor has $|\det N(i)|^2=(n+3+i)/(n+5+i)$, so for odd $n\ge3$ we have
 $|\det\mathsf T_{\rm rest}|=\sqrt{(n+5)/(2n+2)}\le1$.
 \end{lemma}
 
