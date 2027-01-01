@@ -1,6 +1,6 @@
 # Every statement, and what is proved in Lean
 
-This table covers the nineteen current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-one current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -34,7 +34,9 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*One Equation in the Exponent*](#one-equation-in-the-exponent) | 7 |  |  |  | 7 |  |
 | [*What the Exponent Measures*](#what-the-exponent-measures) | 11 |  |  |  | 11 |  |
 | [*Moving One Spin Around the Other Three*](#moving-one-spin-around-the-other-three) | 26 |  |  |  | 26 |  |
-| **Together** | 299 | 162 | 22 | 39 | 76 | |
+| [*What One Direction Remembers*](#what-one-direction-remembers) | 8 |  |  |  | 8 |  |
+| [*The Last Condition*](#the-last-condition) | 13 |  |  |  | 13 |  |
+| **Together** | 320 | 162 | 22 | 39 | 97 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -520,3 +522,38 @@ Claims without a number:
 | Lemma 8.1: No common zero at infinity | not in Lean |  |  |
 | Proposition 8.2: The limit of the determinant | not in Lean |  |  |
 | Lemma 8.3: The first two terms | not in Lean |  |  |
+
+## What One Direction Remembers
+
+[PDF](growth/patterns/direction/direction.pdf), [guide](growth/patterns/direction/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: One state generates everything | not in Lean |  |  |
+| Theorem 1.2: The algebra at a coincidence | not in Lean |  |  |
+| Theorem 1.3: Three spins | not in Lean |  |  |
+| Theorem 1.4: Every spin can be read off | not in Lean |  |  |
+| Theorem 1.5: The determinants see one direction | not in Lean |  |  |
+| Theorem 1.6: Without the weight | not in Lean |  |  |
+| Lemma 4.1: Two images | not in Lean |  |  |
+| Proposition 6.1: Two poles | not in Lean |  |  |
+
+## The Last Condition
+
+[PDF](growth/patterns/condition/condition.pdf), [guide](growth/patterns/condition/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Six equations | not in Lean |  |  |
+| Theorem 1.2: Five spins inside three | not in Lean |  |  |
+| Theorem 1.3: One state for every fourth spin | not in Lean |  |  |
+| Theorem 1.4: A polynomial in the fourth spin | not in Lean |  |  |
+| Theorem 1.5: The last condition is a kernel | not in Lean |  |  |
+| Theorem 1.6: Infinitely many exceptions | not in Lean |  |  |
+| Lemma 2.1: Relations | not in Lean |  |  |
+| Lemma 2.2: Alternating form | not in Lean |  |  |
+| Lemma 2.3: Eigenvalue equation | not in Lean |  |  |
+| Lemma 2.4: One determinant is enough | not in Lean |  |  |
+| Proposition 4.1: Properties | not in Lean |  |  |
+| Corollary 5.1: The kernel of $T$ | not in Lean |  |  |
+| Corollary 5.2: An exact level | not in Lean |  |  |

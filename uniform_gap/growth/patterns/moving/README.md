@@ -14,6 +14,8 @@ Put the four outer spins a, b, c, d on a ring and move a past b, c and d. The or
 
 For large spins Theorem 1.2 gives a formula for the phase that no longer contains J (Corollary 1.6).
 
+[*What One Direction Remembers*](../direction/README.md) and [*The Last Condition*](../condition/README.md) continue this paper.
+
 **Related results.** The change of the pairing of four spins goes back to Racah. The polynomial solutions in the proof are those of Baxter's equation for a ring of four unequal spins. Section 1 has the references.
 
 **Open.**

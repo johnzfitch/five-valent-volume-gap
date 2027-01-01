@@ -3,7 +3,7 @@
 These programs belong to [*The Square-Root Law*](../square_root_law/README.md). Two subfolders continue this one:
 
 - [`strip`](strip/README.md): the differential operator on the half-strip
-- [`patterns`](patterns/README.md): every fixed pattern of the outer spins, with eleven of the current papers
+- [`patterns`](patterns/README.md): every fixed pattern of the outer spins, with thirteen of the current papers
 
 The drafts that first came with the programs here, *Square-Root Growth on the Half-Step Family* and *The Crossover for Four Spins of Bounded Diameter*, are in the [archive](../archive/README.md).
 

@@ -1,0 +1,866 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={The Last Condition},pdfauthor={John Zachary Fitch},
+  pdfsubject={Six polynomial equations for the joint levels of the two conserved operators of a five-valent vertex; the larger space that is left if one equation is omitted; when that equation cuts out the states, and infinitely many cases where all equations together do not},
+  pdfkeywords={loop quantum gravity, volume operator, Baxter equation, completeness of the Bethe ansatz, spin chain, cyclic vector, Jordan blocks, Hahn polynomials,
+  MSC 2020 81R12, 81Q10, 82B23, 13H10, 33C45}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\cO}{}\renewcommand{\cO}{\mathcal O}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\sR}{}\renewcommand{\sR}{\mathsf R}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{The Last Condition}\\[4pt]
+\essubtitle{Exact equations for the levels of five spins, and where the last one is not enough}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} At a five-valent vertex with equal weights the volume operator $T$ commutes with a second operator $Q$. We describe the pairs of their eigenvalues exactly, for all spins. They are the solutions of at most six polynomial equations in two unknowns. No solution is false and none is missing. Two equations
+say that a difference equation has a polynomial solution, and each outer spin gives at most one more. Then we leave out the equation of one spin $d$. The others describe a larger space, the states of three spins with one fixed magnetic weight. We show that one state generates all of this space. It is the state in which the
+three spins point in the same direction. Apply one fixed operator to this state. Then its inner product with a true state is never zero, and we give a product formula for it. If $d$ is the largest spin of its kind, then the equation that we left out is an operator on the larger space, and it annihilates exactly the true states. It is natural to expect that for
+every $d$ all equations together do the same. This is false. There are infinitely many exceptions, and one family of them comes from the integer solutions of $x^2+y^2=z^2+1$.
+
+\smallskip\noindent\textsc{MSC 2020.} 81R12 (primary); 81Q10, 82B23, 13H10, 33C45.
+\end{quote}
+
+\section{Six equations, and one of them left out}\label{intro}
+
+Let $J$ be the common spin of a vertex with five legs, and $a,b,c,d$ the outer spins. They may be integers or half-integers, and zero is allowed. Let $T$ be the equal-weight volume operator and $Q$ the second conserved operator of \cite{Conserved}. They commute, and together they have a simple spectrum
+\cite[Section 2]{Moving}. We call a pair $(\theta,\rho)$ a \emph{level} if some state has the eigenvalue $\theta$ for $T$ and $\rho$ for $Q$. Write $C_l=l(l+1)$. In \cite{Moving} the four outer spins stand on a ring, and
+\begin{equation}\label{tau}
+ \tau(s)=\tr\,(s+\bs\cdot\va)(s+\bs\cdot\vb)(s+\bs\cdot\vc)(s+\bs\cdot\vd)=2s^4+\kappa s^2-2\ii T\,s+2Q,\qquad\kappa=C_J-C_a-C_b-C_c-C_d .
+\end{equation}
+
+\subsection{The equations}
+
+Let $X,Y$ be two unknowns. They stand for $-2\ii\theta$ and $2\rho$. Put $N=a+b+c+d-J$ and $\tau(s)=2s^4+\kappa s^2+Xs+Y$. We assume that $N$ is an integer and $N\ge0$, since otherwise there are no states. For polynomials $p(s)$ let
+\begin{equation}\label{baxter}
+ \cD p(s)=\cP_+(s)\,p(s-1)+\cP_-(s)\,p(s+1)-\tau(s)\,p(s),\qquad\cP_\pm(s)=(s\pm a)(s\pm b)(s\pm c)(s\pm d).
+\end{equation}
+The equation $\cD p=0$ is Baxter's equation. One finds
+\begin{equation}\label{lead}
+ \cD s^r=(N-r)(N+2J+1-r)\,s^{r+2}+\text{lower powers}.
+\end{equation}
+So from a polynomial of degree at most $N+1$ one can subtract multiples of $\cD s^{N-1},\dots,\cD s,\cD1$ until a linear polynomial remains. We write $[p]$ for it. Its two coefficients are polynomials in $X,Y$. For two polynomials let $\det([p],[q])$ be the determinant of the coefficients of $[p]$ and $[q]$, with the coefficient of $s$ first.
+
+The \emph{end conditions} are the two equations
+\begin{equation}\label{ends}
+ [\cD s^N]=0 .
+\end{equation}
+The \emph{length conditions} belong to the outer spins. For an outer spin $l$ put
+\begin{equation}\label{string}
+ Z_l(s,u)=\prod_{k=-l}^l(s-u-k),\qquad\Delta_l(u)=\det\big([sZ_l],[Z_l]\big).
+\end{equation}
+Here $k$ runs in steps of one. Sort the outer spins into two lists, the integers and the half-odd numbers. In each list they increase, and equal spins are repeated. If $l$ stands at the place $i$ of its list and $2l+1\le N$, then the condition is
+\begin{equation}\label{lengths}
+ [u^{i-1}]\,\Delta_l(u)=0 .
+\end{equation}
+If $2l+1>N$, there is no condition for $l$.
+
+\begin{theorem}{Six equations}{six}
+The common solutions $(X,Y)$ of the two end conditions and the at most four length conditions are exactly the pairs $(-2\ii\theta,2\rho)$ for the levels $(\theta,\rho)$. The equations generate a radical ideal. So every level is a simple solution.
+\end{theorem}
+
+For four outer spins one and $J=1$ the end conditions have $10$ solutions, counted with multiplicity. The four length conditions reduce them one after the other to $9,8,7$ and $6$, and there are six states.
+
+\subsection{Three spins are enough}
+
+Now we single out the spin $d$. Let $V$ be the product of the three spins $a,b,c$ with the total spin $\mathbf F$. Let
+\begin{equation}\label{M}
+ \sM(s)=(s+\bs\cdot\va)(s+\bs\cdot\vb)(s+\bs\cdot\vc)=\begin{pmatrix}\sA(s)&\sB(s)\\\sC(s)&\sD(s)\end{pmatrix},\qquad V[m]=\{f\in V:F_zf=mf\}.
+\end{equation}
+For a complex number $h$ put
+\begin{equation}\label{family}
+ t_h(s)=(s-h)\,\sA(s)+(s+h)\,\sD(s)-\sC(s)\,F_- .
+\end{equation}
+We write $x^{\underline r}=x(x-1)\cdots(x-r+1)$.
+
+\begin{theorem}{Five spins inside three}{cut}
+Let $m=d-J$.
+\begin{enumerate}
+\item The space of states of the five spins is isomorphic to
+\begin{equation}\label{W}
+ W=\{f\in V[m]:F_+^{2J+1}f=0\}=\{f\in V[m]:F_-^{2d+1}f=0\},
+\end{equation}
+and $\tau(s)$ becomes the restriction of $t_d(s)$. Up to a fixed factor the norm becomes $\displaystyle\sum_{r=0}^{2J}\frac{\|F_+^rf\|^2}{r!\,(2J)^{\underline r}}$.
+\item For every complex $h$ the coefficients of $t_h(s)$ commute on $V[m]$, and only those of $s$ and $1$ are not numbers.
+\item The quotient $V[m]/W$ with $t_d$ is isomorphic to $V[d+J+1]$ with $t_d$ by the map $F_+^{2J+1}$, and to $V[-d-J-1]$ with $t_{-d-1}$ by the map $F_-^{2d+1}$.
+\end{enumerate}
+\end{theorem}
+
+So the quotient looks like the whole space again, with $J$ or $d$ replaced by $-J-1$ or $-d-1$. We write $\widehat X,\widehat Y$ for the coefficients of $s$ and $1$ in $t_d(s)$. On $W$ they are $-2\ii T$ and $2Q$. On the larger space $V[m]$ they may have nilpotent parts.
+
+\subsection{The aligned state in every order}
+
+Let $\Omega_-$ be the state of the three spins in which all point down, and
+\begin{equation}\label{v}
+ v=e^{F_+}\,\Omega_-,\qquad v_m=\frac{F_+^N\,\Omega_-}{N!},\qquad N=a+b+c+m .
+\end{equation}
+In $v$ all spins point in the $x$-direction, and $v_m$ is the part with the weight $m$. This is the \emph{aligned state} of \cite{Direction}. There it generated all states under the coefficients of $\sD(s)$ alone. Here it does so once more. If $m=d-J$, then $N$ is the number from before.
+
+For a complex number $h$ let $R_h$ be the following ring. Replace $d$ by $h$ and $J$ by $h-m$ in \eqref{tau}--\eqref{string}. Take the quotient of $\mathbb C[X,Y]$ by the two end conditions and by the length conditions of the three spins $a,b,c$ \emph{only}, where the places $i$ are counted in the two lists of $a,b,c$ alone.
+
+\begin{theorem}{One state for every fourth spin}{aligned}
+Let $h$ be a complex number such that $2(h-m)$ is none of the numbers $-2,-3,\dots,-N-1$. Then the map $R_h\to V[m]$ that sends a polynomial $p$ to $p(t_h)\,v_m$ is an isomorphism. Here $X,Y$ act as the coefficients of $s$ and $1$ in $t_h(s)$.
+\end{theorem}
+
+So $V[m]$ is generated by one state, and the at most five conditions are all its relations. This is true for every order of the spins and for every $d$, whether $d$ is small or large.
+
+\begin{theorem}{A polynomial in the fourth spin}{poly}
+On $V[m]$ there is exactly one polynomial $\Pi(h)=h^N+P_1h^{N-1}+\dots+P_N$ with operators $P_r$ and
+\begin{equation}\label{shift}
+ \sD(h)\,\Pi(h)=(h+a)(h+b)(h+c)\,\Pi(h-1).
+\end{equation}
+The $P_r$ are polynomials in the coefficients of $\sD$. For spins $d\ge0$ and $J=d-m\ge0$
+\begin{equation}\label{row}
+ \br{v_m,\,\Pi(d)\,\psi}\ne0\qquad\text{for every joint eigenstate }\psi\in W .
+\end{equation}
+Call the three spins $l_1,l_2,l_3$ in their order, and let $v_m(\mathbf m)$ be the part of $v_m$ in which they have the weights $\mathbf m=(m_1,m_2,m_3)$. Then
+\begin{equation}\label{product}
+ \br{v_m,\,\Pi(h)\,\psi}=\sum_{\mathbf m}\;\prod_{i=1}^3\Big(h+l_i+\sum_{j<i}(l_j-m_j)\Big)^{\underline{l_i+m_i}}\;\br{v_m(\mathbf m),\,\psi}.
+\end{equation}
+\end{theorem}
+
+For four outer spins $\half$ and $J=0$ the three products are $1,2,4$. The plain inner product $\br{v_m,\psi}$ vanishes there on all states of the vertex.
+
+\subsection{The last condition}
+
+We now add the condition of $d$ again. Put
+\begin{equation}\label{delta}
+ k=\#\{l\in\{a,b,c\}:l\le d,\;d-l\in\mathbb Z\},\qquad\delta=\begin{cases}[u^k]\Delta_d(u)&2d+1\le N,\\0&2d+1>N,\end{cases}
+\end{equation}
+where $\{a,b,c\}$ is counted with repetitions. So $\delta$ is the left side of the condition of $d$ in \cref{thm:six}. We need a hypothesis on the spins that are larger than $d$ and of the same kind:
+\begin{equation}\label{H}
+ \text{if }l\in\{a,b,c\},\;l>d\text{ and }l-d\in\mathbb Z,\text{ then }l+d+1>N .
+\end{equation}
+This is empty if $d$ is the largest integral or the largest half-odd outer spin.
+
+\begin{theorem}{The last condition is a kernel}{last}
+Suppose that \eqref{H} holds. Then the states of the five spins are exactly the kernel of the last condition,
+\begin{equation}\label{kernel}
+ W=\ker\,\delta(\widehat X,\widehat Y)\subset V[m].
+\end{equation}
+For each level the generalised joint eigenspace in $V[m]$ is isomorphic to $\mathbb C[t]/(t^\ell)$ for some $\ell\ge1$, where $t$ acts as $\delta(\widehat X,\widehat Y)$. So $\delta$ has one Jordan block there. The true state is its kernel.
+\end{theorem}
+
+An exact level follows. If $d$ is the largest of its kind and $J=a+b+c-d-1$ is a nonnegative integer, then
+\begin{equation}\label{exactlevel}
+ T=0,\qquad Q=-(d+1)\,abc
+\end{equation}
+is a level, and $\ell=2$ (\cref{explicit}). For four outer spins $l$ and $J=2l-1$ this is $Q=-(l+1)\,l^3$.
+
+\subsection{Exceptions}
+
+What happens without \eqref{H}? The equations of \cref{thm:six} always annihilate $W$, as operators on $V[m]$. In the first $82$ cases that were computed, the common kernel of all these operators was exactly $W$. So it was natural to ask whether this is always true. It is not.
+
+\begin{theorem}{Infinitely many exceptions}{exceptions}
+Let $a=1$ and $d=0$. Let $b,c>0$ and $J$ satisfy
+\begin{equation}\label{pyth}
+ b(b+1)+c(c+1)=J(J+1),
+\end{equation}
+and let $N=1+b+c-J$ be odd and at least $3$. Then $T=0$, $Q=0$ is a level. In $V[m]$ its generalised eigenspace has the dimension five, and it contains \emph{two} independent joint eigenstates. Only one of them belongs to $W$. So the common kernel of all conditions is larger than $W$.
+
+With $x=2b+1$, $y=2c+1$, $z=2J+1$ equation \eqref{pyth} is $x^2+y^2=z^2+1$. For a given $N$ the solutions are the factorisations
+\begin{equation}\label{factor}
+ (x-2N+1)(y-2N+1)=2N(N-1).
+\end{equation}
+\end{theorem}
+
+For every odd $N\ge3$ there is at least the solution $(b,c,J)=(N-\half,\,N^2-1,\,N^2-\half)$. For $N=3$ there are three, namely $(\tfrac52,8,\tfrac{17}2)$, $(3,5,6)$ and $(\tfrac72,4,\tfrac{11}2)$.
+
+This is no contradiction to \cref{thm:six}. There the six equations are equations for two numbers, and their solutions are the levels. Here the same polynomials act as operators on a space that does not have enough eigenstates. In these examples $d=0$, so the vertex has only four legs. But the same happens with five. For $(a,b,c)=(2,3,3)$, $d=1$, $J=2$ and the level
+$T=0$, $Q=36$ there are again two joint eigenstates in a generalised eigenspace of dimension five (\cref{numbers}).
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+ \tikzset{nd/.style={circle,draw=esPlotInk,fill=white,inner sep=3pt},st/.style={circle,draw=esPlotInk,fill=esPlotInk,inner sep=3pt},ex/.style={circle,draw=esPlotWine,line width=1.3pt,fill=white,inner sep=3pt}}
+ \begin{scope}
+  \node[esPlotInk] at (0,3.15) {simple level};
+  \node[st] at (0,0) {};
+  \node[esPlotInk,right] at (.2,0) {state};
+ \end{scope}
+ \begin{scope}[shift={(3.2,0)}]
+  \node[esPlotInk] at (0,3.15) {\cref{thm:last}, $\ell=2$};
+  \node[nd] (p) at (0,1.15) {}; \node[st] (q) at (0,0) {};
+  \draw[esPlotAmber,->,line width=1.1pt] (p)--(q) node[midway,right,esPlotInk] {$\delta$};
+  \node[esPlotInk,right] at (.2,0) {state};
+ \end{scope}
+ \begin{scope}[shift={(9.4,0)}]
+  \node[esPlotInk] at (0,3.15) {\cref{thm:exceptions}};
+  \node[nd] (o) at (0,2.3) {}; \node[nd] (x) at (-1,1.15) {}; \node[nd] (y) at (1,1.15) {}; \node[ex] (e) at (-1,0) {}; \node[st] (g) at (1,0) {};
+  \draw[esPlotWine,->,line width=1.1pt] (o)--(x) node[midway,left,esPlotInk] {$\widehat X$};
+  \draw[esPlotBlue,->,line width=1.1pt] (o)--(y) node[midway,right,esPlotInk] {$\widehat Y$};
+  \draw[esPlotWine,->,line width=1.1pt] (x)--(e); \draw[esPlotBlue,->,line width=1.1pt] (x)--(g);
+  \draw[esPlotWine,->,line width=1.1pt] (y)--(g); \draw[esPlotBlue,->,line width=1.1pt] (y)--(e);
+  \node[esPlotInk,right] at (1.2,0) {state}; \node[esPlotInk,left] at (-1.2,0) {second eigenstate};
+  \node[esPlotInk,right] at (.15,2.38) {$v_m$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:local}%
+\schemcap{FIG.\ \theesfig}{The generalised eigenspace of one level in the larger space $V[m]$. Each circle is one dimension, and the arrows are the nilpotent parts. The full circle is the true state. Left and middle, the cases of \cref{thm:last}: the condition that was left out removes everything except the state. Right, an exception: two
+different eigenstates with the same eigenvalues, and no polynomial in the two operators can tell them apart.}
+
+\paragraph{How the proofs go.}
+For \cref{thm:six} we start from the state in which all spins point down and apply raising operators. All relations between these operators come from the finite lengths of the spins (\cref{relations}). An eigenstate gives a symmetric polynomial, and this polynomial is a determinant of two by two numbers (\cref{form}). Then one determinant
+for each spin is enough (\cref{single}). For \cref{thm:cut} we take the top component of the common spin (\cref{cutsec}). For \cref{thm:aligned,thm:poly} we replace $d$ by a representation without a top, so that $h$ becomes a variable. The polynomial $\Pi(h)$ compares the raising operators for this $h$ with those for $h\to\infty$
+(\cref{fourth}). For \cref{thm:last} we need that $\Pi(d)$ is invertible, and this is \eqref{H} (\cref{lastsec}). For \cref{thm:exceptions} we use the quotient in \cref{thm:cut}. At the given level it reduces to a problem for two spins, which is solved by Hahn polynomials (\cref{exsec}).
+
+\paragraph{Relation to the other papers.}
+This paper continues \cite{Moving} and \cite{Direction}. From \cite{Moving} we take the exchange relations, the exchange of neighbours and the lemma on raising operators. From \cite{Direction} we take the aligned state. Another reduction to three spins, for $T$ alone, is in \cite[Section 7]{First}. It uses the top component of a different leg, and the
+second operator $Q$ does not appear there. The paper gives nothing new on the size of the volume gap.
+
+\paragraph{Similar results elsewhere.}
+It is well known that the levels of a spin chain belong to polynomial solutions of Baxter's equation, and that some polynomial solutions are false. Tarasov shows for arbitrary spins that a level is true if and only if a second solution is a polynomial, too \cite{Tarasov2018}. Hao, Nepomechie and Sommese study the false solutions for higher
+spins \cite{HNS2014}. Marboe and Volin have a fast method that finds only true ones for spins $\half$ \cite{MV2017}. For spins $\half$ Granet and Jacobsen showed that two remainders are enough \cite{GJ2020}. Hou, Jiang and Zhu treat equal spins of any size by a rational $Q$-system \cite{HJZ2024}. Chernyak, Leurent and Volin prove
+for spins $\half$, and for more general algebras in the defining representation, that the algebra of conserved operators is described by polynomial equations and that the space of states is its regular representation \cite{CLV2022}. \Cref{thm:aligned} has the same form, but on a space that is larger than that of the states. Nieto
+Garc\'ia considers the separation of variables for transfer matrices that cannot be diagonalised \cite{NG2026}.
+
+\paragraph{What is known, and what is new here.}
+The transfer matrix, Baxter's equation and its connection with the levels are known. New to our knowledge are the form of the equations in \cref{thm:six}, with one determinant for each spin and for unequal spins, and \cref{thm:cut,thm:aligned,thm:poly,thm:last,thm:exceptions}. A search of the literature did not find them. The search was not
+exhaustive, and the field is large.
+
+\section{Six equations}\label{sixsec}
+
+In this section we prove \cref{thm:six}. First we find all relations between raising operators. Then we look at one eigenstate, and in the end we work over a ring.
+
+\subsection{Raising operators and their relations}\label{relations}
+
+In this section $\sM(s)=\begin{pmatrix}\sA&\sB\\\sC&\sD\end{pmatrix}$ is the matrix of a chain of $n$ sites with the spins $l_1,\dots,l_n$, and later $n=4$. Let $\Omega_-$ be the state in which all spins point down. Then
+\begin{equation}\label{vac}
+ \sA(s)\,\Omega_-=\prod_i(s-l_i)\,\Omega_-,\qquad\sD(s)\,\Omega_-=\prod_i(s+l_i)\,\Omega_-,\qquad\sB(s)\,\Omega_-=0 .
+\end{equation}
+The operator $\sC(s)$ raises the weight by one. Its leading coefficient is $F_+$. The half turn around the $x$-axis exchanges up and down, $\sA$ and $\sD$, and $\sB$ and $\sC$. So the relations \cite[(2.3)]{Moving} give
+\begin{equation}\label{AC}
+\begin{aligned}
+ \sA(s)\,\sC(w)&=\Big(1+\frac1{s-w}\Big)\sC(w)\,\sA(s)-\frac1{s-w}\,\sC(s)\,\sA(w),\\
+ \sD(s)\,\sC(w)&=\Big(1-\frac1{s-w}\Big)\sC(w)\,\sD(s)+\frac1{s-w}\,\sC(s)\,\sD(w),
+\end{aligned}
+\end{equation}
+the operators $\sC(s)$ commute, and by \cite[Lemma 2.1]{Moving} the vectors $\sC(w_1)\cdots\sC(w_r)\,\Omega_-$ span all states with the weight $-\sum l_i+r$.
+
+\begin{lemma}[Relations]\label{rel}
+For a spin $l$ let $i_l$ be the number of sites with $l_i\le l$ and $l-l_i\in\mathbb Z$.
+\begin{enumerate}
+\item The polynomial $\prod_{k=-l}^l\sC(u+k)\,\Omega_-$ in $u$ is divisible by $u^{i_l}$.
+\item Let $\mathsf b(s)=b_0+b_1s+\dots+b_{n-1}s^{n-1}$ with commuting variables $b_j$. Sort the spins into two lists as above. The map that replaces $\mathsf b$ by $\sC$ and applies the result to $\Omega_-$ is an isomorphism from
+\[
+ \mathbb C[b_0,\dots,b_{n-1}]\Big/\Big([u^{i-1}]\prod_{k=-l}^l\mathsf b(u+k)\;:\;l\text{ at the place }i\text{ of its list}\Big)
+\]
+to the space of all states.
+\end{enumerate}
+The first part also holds if the last site is not a spin but any representation with a vector $v_0$ that is annihilated by lowering and is an eigenvector of the weight. Then $\Omega_-$ contains $v_0$, and only the other sites are counted.
+\end{lemma}
+\begin{proof}
+For the first part give each site $i$ that is counted a shift $\xi_i$, so that $s+\bs\cdot\vJ_i$ becomes $s-\xi_i+\bs\cdot\vJ_i$. For shifts in general position the exchange of neighbours \cite[(2.7)]{Moving} brings the site $i$ to the first place. It commutes with the total spin and fixes $\Omega_-$ up to a factor. Now
+\[
+ \sC(s)=J_i^+\,\sA'(s)+(s-\xi_i-J_i^z)\,\sC'(s),
+\]
+where the prime belongs to the other sites. Apply $\sC(\xi_i-l_i),\sC(\xi_i-l_i+1),\dots,\sC(\xi_i+l_i)$ one after the other. Each time the second term vanishes, and the site $i$ is raised. After $2l_i+1$ steps the result is zero. So $\prod_{k=-l}^l\sC(u+k)\,\Omega_-$ vanishes at $u=\xi_i$ for every site that is counted, and it is
+divisible by the product of all $u-\xi_i$. The quotient is a polynomial in the shifts. Let them go to zero.
+
+By the first part the map in the second part is well defined. It is surjective because the raising operators span. We show that the $n$ relations have no common zero except $\mathsf b=0$. Let $\mathsf b\ne0$ be a complex polynomial that satisfies all relations. In one list the product for the place $i$ contains that for the place $i-1$. By induction it
+vanishes at $u=0$ at least to the order $i$. The order of the last product is the number of zeros of $\mathsf b$ on the numbers $-l,\dots,l$, with multiplicity. So $\mathsf b$ has at least as many integral zeros as there are sites in the first list, and the same for the second list. Together these are $n$ zeros, but the degree of $\mathsf b$ is at
+most $n-1$. This is a contradiction. So the $n$ relations, of the degrees $2l_i+1$, form a regular sequence in $n$ variables. By \cite{Stanley1978} the dimensions of the quotient by degree have the generating function
+\[
+ \prod_i\frac{1-x^{2l_i+1}}{1-x}=\prod_i(1+x+\dots+x^{2l_i}).
+\]
+This is also the generating function of the numbers of states by weight. So the surjective map is an isomorphism.
+\end{proof}
+
+\subsection{An eigenstate is a determinant}\label{form}
+
+Now there are four sites with the outer spins. The states of the five spins correspond to the multiplicity space of the spin $J$ in the four outer spins. We use the quotient of the states with the weight $-J$ by the image of $F_+$. A linear functional $\chi$ on the states with the weight $-J$ with $\chi F_+=0$ is a functional on this quotient. It is determined by
+\begin{equation}\label{sym}
+ \cF(w_1,\dots,w_N)=\chi\big(\sC(w_1)\cdots\sC(w_N)\,\Omega_-\big).
+\end{equation}
+This is a symmetric polynomial. Since $\chi F_+=0$, its degree in each $w_i$ is at most two. Let $V_n$ be the space of polynomials in $s$ of degree at most $n$.
+
+\begin{lemma}[Alternating form]\label{alt}
+For every symmetric polynomial $\cF$ of degree at most two in each of its $N$ variables there is exactly one alternating bilinear form $\omega$ on $V_{N+1}$ with
+\begin{equation}\label{omega}
+ \cF(w_1,\dots,w_N)=\omega(sP,P),\qquad P(s)=\prod_i(s-w_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $e_i$ be the elementary symmetric polynomials of the $w$'s. The products $e_ie_j$ with $0\le j\le i\le N$ are a basis of the polynomials in question, as one sees from their leading terms. Up to signs they are the coefficients of $P(x)P(y)$. So $\cF=\gamma(P(x)P(y))$ with exactly one linear functional $\gamma$ on the symmetric polynomials in $x,y$
+of degree at most $N$ in each. Multiplication by $x-y$ carries these onto the antisymmetric polynomials of degree at most $N+1$. So alternating forms on $V_{N+1}$ are the same as such functionals, by
+\[
+ \omega(p,q)=\gamma\Big(\frac{p(x)q(y)-q(x)p(y)}{x-y}\Big),
+\]
+and for $p=sP$, $q=P$ the quotient is $P(x)P(y)$.
+\end{proof}
+
+\begin{lemma}[Eigenvalue equation]\label{eigen}
+Let $\chi F_+=0$. Then $\chi$ is an eigenfunctional of $\sA(s)+\sD(s)$ with the eigenvalue $\tau(s)$ if and only if
+\begin{equation}\label{radical}
+ \omega(\cD p,q)=0\qquad\text{for all }p\in V_N,\;q\in V_{N+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Move $\sA(s)$ and $\sD(s)$ through the product of the $\sC(w_i)$ with \eqref{AC}. By \eqref{vac} the term with unchanged $w$'s gets the factor $\cP_-(s)P(s+1)/P(s)+\cP_+(s)P(s-1)/P(s)$. In the other terms one $w_j$ is replaced by $s$. Put $P_j(x)=(x-s)P(x)/(x-w_j)$ and $\mathcal R=\cD P$. Collecting the terms in the usual way one finds that the eigenvalue
+equation is
+\[
+ \frac{\mathcal R(s)}{P(s)}\,\gamma\big(P(x)P(y)\big)=\sum_j\frac{\mathcal R(w_j)}{(s-w_j)P'(w_j)}\,\gamma\big(P_j(x)P_j(y)\big).
+\]
+The difference of both sides is $\gamma$ of the polynomial
+\[
+ \frac{(s-y)\mathcal R(x)P(y)-(s-x)P(x)\mathcal R(y)}{x-y} .
+\]
+Indeed, both expressions have a degree of at most $N$ in $x$, and they agree at the $N+1$ points $x=s,w_1,\dots,w_N$. By the formula for $\omega$ the equation is $s\,\omega(\mathcal R,P)-\omega(\mathcal R,xP)=0$ for all $s$. So it says that
+\begin{equation}\label{two}
+ \omega(\cD P,P)=0\qquad\text{and}\qquad\omega(\cD P,sP)=0
+\end{equation}
+for all $P\in V_N$. This follows from \eqref{radical}. For the converse let $H(p,q)=\omega(\cD p,q)$ and $K(p,q)=\omega(\cD p,sq)$ on $V_N$. By \eqref{two} both are alternating. For $p,q\in V_{N-1}$
+\[
+ H(sp,q)=-H(q,sp)=-K(q,p)=K(p,q)=H(p,sq).
+\]
+So $H(s^i,s^j)$ depends only on $i+j$. Hence $H$ is symmetric as well as alternating, and it vanishes. Then $K(p,q)=H(p,sq)=0$ for $q\in V_{N-1}$, and since $K$ is alternating it vanishes, too. This is \eqref{radical}, because $V_{N+1}=V_N+sV_N$.
+\end{proof}
+
+Let $\chi\ne0$ be an eigenfunctional. Then $\omega\ne0$, because the raising operators span. By \eqref{lead} the space $\cD V_{N-1}$ has the codimension two in $V_{N+1}$. It lies in the radical of $\omega$. A nonzero alternating form has at least the rank two. So the radical is $\cD V_{N-1}$, and $\cD s^N$ belongs to it. This is the end condition \eqref{ends}. On
+the two-dimensional quotient there is only one alternating form up to a factor. So
+\begin{equation}\label{detform}
+ \omega(p,q)=\omega(s,1)\,\det([p],[q]),\qquad\omega(s,1)\ne0 .
+\end{equation}
+In particular each pair $(X,Y)$ has at most one eigenfunctional. This proves again that the joint spectrum is simple. Let $\sC_2$ be the coefficient of $s^2$ in $\sC(s)$. Compare the coefficients of $w_1^2\cdots w_N^2$ in \eqref{omega}. This gives
+\begin{equation}\label{one}
+ \chi\big(\sC_2^N\,\Omega_-\big)=\omega(s,1)\ne0 .
+\end{equation}
+
+\subsection{One determinant for each spin}\label{single}
+
+Let $\chi$ be as before and $2l+1\le N$. By \cref{rel} the polynomial \eqref{omega} with $2l+1$ of the $w$'s at $u-l,\dots,u+l$ is divisible by $u^{i_l}$. By \cref{alt}, applied to the other $w$'s, this means that
+\begin{equation}\label{jets}
+ \omega(Z_lf,Z_lg)\equiv0\pmod{u^{i_l}}\qquad\text{for all }f,g\in V_{N-2l} .
+\end{equation}
+For $f=s$, $g=1$ we get the length condition \eqref{lengths}. So every level satisfies all conditions.
+
+\begin{lemma}[One determinant is enough]\label{enough}
+Let $\mathcal R$ be a quotient ring of $\mathbb C[X,Y]$ in which the length conditions \eqref{lengths} hold for the spins of a list, with the places counted in this list. The list may contain all four outer spins or only some of them. Put $\omega(p,q)=\det([p],[q])$ over $\mathcal R$. Then \eqref{jets} holds over $\mathcal R$ for each $l$ in the list with $2l+1\le N$,
+where $i_l$ counts the members of the list.
+\end{lemma}
+\begin{proof}
+Treat the different spins $l$ of one kind in increasing order. Let $l'$ be the largest smaller one in the list, $i'=i_{l'}$, or $i'=0$ if there is none. Let $e=i_l-i'$ be the number of copies of $l$. The polynomial $Z_l$ contains the factor $Z_{l'}$. By induction all numbers in \eqref{jets} are divisible by $u^{i'}$. The next $e$ conditions say that
+$\omega(sZ_l,Z_l)$ is divisible by $u^{i_l}$.
+
+Write $Z=Z_l$ and divide $\cD(Zs^j)$ by $Z$, for $0\le j\le N-2l-2$. Since
+\[
+ \frac{Z(s-1)}{Z(s)}=1-\frac{2l+1}{s-u+l},\qquad\frac{Z(s+1)}{Z(s)}=1+\frac{2l+1}{s-u-l},
+\]
+we get $\cD(Zs^j)=ZG_j+\mu\,\frac{Z}{s-u+l}+\mu'\,\frac{Z}{s-u-l}$. Here $G_j$ is a polynomial in $s$ of degree $j+2$, and by \eqref{lead} its leading coefficient is the nonzero number $(N-2l-1-j)(N+2J-2l-j)$. The number $\mu$ contains the factor $\cP_+(u-l)$ and $\mu'$ the factor $\cP_-(u+l)$. Both are divisible by $u^e$. The two polynomials
+$Z/(s-u\pm l)$ still contain $Z_{l'}$. So by induction their values under $\omega(\,\cdot\,,Zg)$ are divisible by $u^{i'}$. But $\omega(\cD(Zs^j),Zg)=0$, because $[\cD q]=0$ for $q\in V_{N-1}$. Hence $\omega(ZG_j,Zg)$ is divisible by $u^{i_l}$ for all $g$.
+
+The polynomials $1,s,G_0,G_1,\dots,G_{N-2l-2}$ are a basis of $V_{N-2l}$. So in \eqref{jets} only the pair $f=s$, $g=1$ remains, and this is the condition.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:six}]
+Let $I$ be the ideal of all conditions and $\mathcal R=\mathbb C[X,Y]/I$. We have seen that $I$ vanishes at the levels. We define a functional $\Lambda$ on the states with the weight $-J$, with values in $\mathcal R$, by
+\[
+ \Lambda\big(\sC(w_1)\cdots\sC(w_N)\,\Omega_-\big)=\det([sP],[P]).
+\]
+The right side is a symmetric polynomial in the $w$'s. By \cref{enough} it respects the relations in \cref{rel}. So $\Lambda$ is well defined. Its degree in each $w_i$ is at most two, so $\Lambda F_+=0$. By the end conditions \eqref{radical} holds, and the computation in \cref{eigen} shows that $\Lambda$ is an eigenfunctional with the eigenvalue $\tau(s)$ over
+$\mathcal R$. Finally $\Lambda(\sC_2^N\Omega_-)=1$.
+
+Let $f(X,Y)$ be a polynomial that vanishes at all levels. The operators $T$ and $Q$ are Hermitian and commute, so $f(-2\ii T,2Q)=0$. Therefore
+\[
+ 0=\Lambda\big(f(-2\ii T,2Q)\,\sC_2^N\Omega_-\big)=f(X,Y)\,\Lambda(\sC_2^N\Omega_-)=f(X,Y)\quad\text{in }\mathcal R .
+\]
+So $f\in I$. Hence $I$ consists of all polynomials that vanish at the levels. This is a radical ideal, and its zeros are the levels. If there is no state, then $1\in I$.
+\end{proof}
+
+\section{Five spins inside three}\label{cutsec}
+
+From now on $\sM(s)$ is the matrix \eqref{M} of the three spins $a,b,c$. It commutes with $\mathbf F+\half\bs$. This gives
+\begin{equation}\label{comm}
+\begin{aligned}
+ [F_+,\sA]&=-\sC,&[F_+,\sD]&=\sC,&[F_+,\sC]&=0,&[F_+,\sB]&=\sA-\sD,\\
+ [F_-,\sA]&=\sB,&[F_-,\sD]&=-\sB,&[F_-,\sB]&=0,&[F_-,\sC]&=\sD-\sA .
+\end{aligned}
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:cut}]
+\emph{The coordinate.} Let $\vK$ be the operator of the common spin, and $e_0,\dots,e_{2J}$ its basis of monomials, where $e_r$ has $r$ spinors down. So $K_+e_r=r\,e_{r-1}$, $K_-e_r=(2J-r)\,e_{r+1}$, and $\|e_r\|^2=1/\binom{2J}r$ if $\|e_0\|=1$. In an invariant of the five spins take the component in which the spin $d$ points
+down. Up to a fixed factor this gives an isometry onto the vectors $\varphi\in V\otimes V_J$ with the weight $d$ and $(F_++K_+)\varphi=0$. Write $\varphi=\sum_rf_r\otimes e_r$. The last equation is $F_+f_r+(r+1)f_{r+1}=0$ and $F_+f_{2J}=0$. So $\varphi$ is determined by $f=f_0\in V[d-J]$,
+\begin{equation}\label{lift}
+ \varphi=\sum_{r=0}^{2J}\frac{(-1)^r}{r!}\,F_+^rf\otimes e_r,\qquad F_+^{2J+1}f=0 .
+\end{equation}
+This proves the first description of $W$ and the formula for the norm, since $(r!)^2\binom{2J}r=r!\,(2J)^{\underline r}$.
+
+\emph{The transfer matrix.} We have $\tau=\sA(s+d_z)+\sB\,d_++\sC\,d_-+\sD(s-d_z)$, where the spin operators of the fourth spin stand on the right. On invariants we may replace $\vd$ by $-(\mathbf F+\vK)$. On $\varphi$ we have $F_z+K_z=d$ and $F_++K_+=0$. So $\tau\varphi=\big((s-d)\sA+(s+d)\sD-\sC(F_-+K_-)\big)\varphi$. Now take the component at $e_0$. The
+operator $K_-$ does not contribute to it, and what remains is $t_d(s)f$.
+
+\emph{All $h$.} The operator $t_h(s)$ preserves the weight. Fix $m$ and let $d$ be large, with $J=d-m$. Then $F_+^{2J+1}=0$ on $V$, and $W=V[m]$. So the coefficients of $t_d(s)$ commute on $V[m]$ for these $d$, and those of $s^4,s^3,s^2$ are the numbers $2,0,\kappa$. All of this is polynomial in $d$. So it holds for all complex $h$.
+
+\emph{The quotient.} From \eqref{comm} one gets $[F_+,t_d]=2\,\sC\,(d-F_z)$ and $F_-\,t_d-t_{d-1}\,F_-=-2d\,\sB$. Since $F_+$ commutes with $\sC$ and $F_-$ with $\sB$, a summation gives on $V[m]$
+\begin{equation}\label{powers}
+ F_+^r\,t_d-t_d\,F_+^r=r\,(2d-2m-r+1)\,\sC\,F_+^{r-1},\qquad F_-^r\,t_d-t_{d-r}\,F_-^r=-r\,(2d-r+1)\,\sB\,F_-^{r-1} .
+\end{equation}
+For $r=2J+1$ and $r=2d+1$ the right sides vanish. On a multiplet with the spin $l\ge|m|$ the operator $F_+^{2J+1}$ is not zero on the weight $m$ if and only if $l\ge m+2J+1=d+J+1$, and $F_-^{2d+1}$ is not zero there if and only if $-l\le m-2d-1=-(d+J+1)$. So both have the same kernel, and they are surjective onto $V[d+J+1]$ and $V[-d-J-1]$.
+\end{proof}
+
+On a multiplet with the spin $l$ the norm in \cref{thm:cut} is $\dfrac{(J+d+l+1)^{\underline n}}{(2J)^{\underline n}}\,\|f\|^2$ with $n=l-m$. This follows from $\|F_+^rf\|^2=n^{\underline r}\,(l+m+1)(l+m+2)\cdots(l+m+r)\,\|f\|^2$ and the binomial formula for rising powers.
+
+\paragraph{The space does not split.}
+For four outer spins $\half$ and $J=0$ we have $m=\half$. In the basis of the three words with the last, the middle and the first spin down, \eqref{family} gives
+\[
+ \widehat X=\begin{pmatrix}1&1&1\\0&0&0\\-1&-1&-1\end{pmatrix}.
+\]
+The space $W$ consists of the vectors with the sum zero. Here $\widehat X$ vanishes on $W$ and on $V[m]/W$, but not on $V[m]$. So $W$ has no complement that is preserved by $\widehat X$.
+
+\section{The fourth spin as a variable}\label{fourth}
+
+\subsection{A site without a top}
+
+For a complex number $h$ let $\mathcal M_h$ have the basis $v_0,v_1,v_2,\dots$ and the operators
+\begin{equation}\label{free}
+ K_+v_r=v_{r+1},\qquad K_zv_r=(r-h)\,v_r,\qquad K_-v_r=r\,(2h-r+1)\,v_{r-1} .
+\end{equation}
+These are the commutation relations of a spin. If $2h=2d$ is a natural number, the vectors $v_r$ with $r>2d$ span an invariant subspace, and the quotient is the spin $d$.
+
+Put $\mathcal M_h$ after the three spins as the last site. In $V\otimes\mathcal M_h$ divide by the image of the total raising operator $F_++K_+$. In the quotient $f\otimes v_r$ is the same as $(-F_+)^rf\otimes v_0$. So the quotient is a copy of $V$. The matrix elements $\sC$ and $\sA+\sD$ of the four sites commute with the total raising operator. On the quotient they
+become the operators
+\begin{align}
+ g_h(s)&=(s-h)\,\sC(s)-F_+\,\sD(s),\label{gh}\\
+ L_h(s)&=(s-h)\,\sA(s)+(s+h)\,\sD(s)-F_+\,\sB(s).\label{Lh}
+\end{align}
+For instance, the entry $\sC$ of the four sites is $\sC(s)(s+K_z)+\sD(s)K_+$. It carries $f\otimes v_0$ into $(s-h)\,\sC(s)f\otimes v_0+\sD(s)f\otimes v_1$. So the operators $g_h(s)$ commute with each other. In \eqref{gh} the cubic terms cancel, and $g_h(s)$ has the degree two in $s$, like $\sC(s)$.
+
+The two operators $t_h$ and $L_h$ look alike. In $t_h$ the last term is $-\sC F_-$, and in $L_h$ it is $-F_+\sB$. The polynomial $\Pi(h)$ connects them.
+
+\subsection{The polynomial}
+
+By \cref{rel} for three sites, $V$ is the quotient of $\mathbb C[b_0,b_1,b_2]$ by three relations. By the first part of the lemma, for the sites $a,b,c$ and $\mathcal M_h$, the operators $g_h$ satisfy the same three relations. So there is exactly one linear map $\Pi(h)$ on $V[m]$ with
+\begin{equation}\label{Pi}
+ \Pi(h)\;\sC(w_1)\cdots\sC(w_N)\,\Omega_-=(-1)^N\,g_h(w_1)\cdots g_h(w_N)\,\Omega_-
+\end{equation}
+for all $w_1,\dots,w_N$.
+
+\begin{proposition}{Properties}{props}
+\begin{enumerate}
+\item $\Pi(h)$ is a polynomial in $h$ of degree $N$ with the leading coefficient $1$. It satisfies \eqref{shift} and is the only such polynomial. Its coefficients are polynomials in the coefficients of $\sD$.
+\item $\Pi(h)$ is triangular. On the word with the weights $m_1,m_2,m_3$ it has the diagonal entry $\prod_i(h+l_i)^{\underline{l_i+m_i}}$.
+\item $\Pi(h)\,t_h(s)=L_h(s)\,\Pi(h)$ for all $h$ and $s$.
+\item For the opposite order $c,b,a$ of the spins one gets the transposed operator $\Pi(h)^{\mathsf T}$, in a real orthonormal basis of words.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{1.} We have $-g_h(s)=h\,\sC(s)+(F_+\sD(s)-s\,\sC(s))$. So the coefficient of $h^N$ in \eqref{Pi} is $\prod\sC(w_i)\,\Omega_-$, and the leading coefficient is the identity. By the exchange relation $(h-s)\,\sD(h)\sC(s)=(h-s-1)\,\sC(s)\sD(h)+\sC(h)\sD(s)$. Together with $\sD(h)F_+=F_+\sD(h)-\sC(h)$ this gives
+\begin{equation}\label{pass}
+ \sD(h)\,g_h(s)=g_{h-1}(s)\,\sD(h).
+\end{equation}
+Move $\sD(h)$ through all factors in \eqref{Pi} to $\Omega_-$. This proves \eqref{shift}. Now write $\sD(h)=h^3-mh^2+\sD_1h+\sD_0$ on $V[m]$ and compare the coefficients of $h^{N+2-r}$ in \eqref{shift}. The operator $P_r$ enters with the factor
+\[
+ -m-(a+b+c)+(N-r)=-r .
+\]
+So each $P_r$ is a polynomial in $\sD_1,\sD_0$ and the earlier ones. This proves the uniqueness. For $r=1$ one finds that $P_1-\sD_1$ is a number.
+
+\emph{2.} By \cite[Section 3]{Direction} $\sD(h)$ is triangular with the entries $\prod_i(h-m_i)$. So is $\Pi(h)$, and its diagonal entry is the monic solution of \eqref{shift} for these numbers. This is the given product.
+
+\emph{3.} For $N=0$ we have $\sB\Omega_-=F_-\Omega_-=0$, and both sides are equal. Let $N\ge1$, let $h$ be such that $\Pi(h)$ is invertible, and put $T_h(s)=\Pi(h)^{-1}L_h(s)\Pi(h)$. Move $L_h(s)$ through the product in \eqref{Pi} with \eqref{AC}. The variable $h$ enters only through the eigenvalues on the lowest vector, and these are linear in $h$. Choose a basis of $V[m]$ from products $\prod\sC(w_i)\,\Omega_-$. We see that $T_h(s)$ is linear in $h$. Compare
+the coefficients of $h^{N+1}$ and $h^N$ in $\Pi(h)T_h(s)=L_h(s)\Pi(h)$. This gives
+\[
+ T_h(s)=h\,(\sD-\sA)+s\,(\sA+\sD)-F_+\sB+[\sD-\sA,P_1],\qquad[\sD-\sA,P_1]=[\sD_1,\sA(s)].
+\]
+In the exchange relation $(w-s)[\sD(w),\sA(s)]=\sB(s)\sC(w)-\sB(w)\sC(s)$ take the coefficient of $w^2$. It says that $[\sD_1,\sA(s)]=\sB(s)F_+-F_-\sC(s)$. So by \eqref{comm}
+\[
+ -F_+\sB+\sB F_+-F_-\sC=-(\sA-\sD)-\sC F_--(\sD-\sA)=-\sC F_- .
+\]
+Hence $T_h(s)=t_h(s)$, and the claim holds for almost all $h$. Both sides are polynomials in $h$.
+
+\emph{4.} The transpose exchanges rows and columns in each factor of \eqref{M}. So $\sA^{\mathsf T},\sD^{\mathsf T},\sB^{\mathsf T},\sC^{\mathsf T}$ are the entries $\sA,\sD,\sC,\sB$ for the opposite order. Transpose \eqref{shift} and use that $\Pi(h)$ commutes with $\sD(h)$. So $\Pi(h)^{\mathsf T}$ satisfies \eqref{shift} for the opposite order, and we use the uniqueness.
+\end{proof}
+
+\subsection{One state generates everything}
+
+\begin{proof}[Proof of \cref{thm:aligned}]
+We say that $h$ is allowed if $2(h-m)$ is none of the numbers $-2,\dots,-N-1$. Put $J=h-m$. Then the numbers $(N-r)(N+2J+1-r)$ in \eqref{lead} are not zero for $r<N$. So $[p]$ is defined, and its coefficients depend on $h$ without a pole at allowed numbers. By part 3 of \cref{prop:props} the operator $t_h(s)$ acts on the products $\prod\sC(w_i)\,\Omega_-$ in the same way as
+$L_h(s)$ acts on the products of the $g_h(w_i)$. This is the action in the proof of \cref{eigen} with $h$ in the place of $d$. The proofs of \cref{eigen,enough} use $d$ only through $\cP_\pm$ and \eqref{lead}. So both lemmas hold for every allowed $h$.
+
+\emph{Large $d$.} Let $d$ be a large number with $d-m=J\ge0$ an integer or half-integer as required, larger than $a,b,c$, and so large that $V[m]=W$ and $2d+1>N$. By \cref{thm:six} the two end conditions and the length conditions of $a,b,c$ annihilate the two operators $\widehat X,\widehat Y$ on $V[m]$. Let $\chi$ be a joint eigenfunctional of $t_d(s)$ on $V[m]$. \Cref{alt,eigen} apply to it, and by \eqref{detform}
+\begin{equation}\label{value}
+ \chi\big(\sC(w_1)\cdots\sC(w_N)\,\Omega_-\big)=\chi(N!\,v_m)\;\det([sP],[P]),
+\end{equation}
+taken at its eigenvalues. The factor was determined with the coefficient of $w_1^2\cdots w_N^2$, where $\sC(w)=F_+w^2+\cdots$. The eigenfunctionals separate the vectors of $V[m]$. So
+\begin{equation}\label{gen}
+ \sC(w_1)\cdots\sC(w_N)\,\Omega_-=N!\;\det([sP],[P])(\widehat X,\widehat Y)\;v_m .
+\end{equation}
+
+\emph{All allowed $h$.} The statement that the conditions annihilate the two coefficients of $t_h(s)$, and equation \eqref{gen}, are identities between rational functions of $h$. They hold for infinitely many $h$, so they hold for all allowed $h$. By \eqref{gen} the state $v_m$ generates $V[m]$. So $R_h\to V[m]$ is well defined and surjective.
+
+\emph{No other relations.} Define $\Lambda:V[m]\to R_h$ by $\Lambda(\prod\sC(w_i)\,\Omega_-)=\det([sP],[P])$. By \cref{rel} for three sites and \cref{enough} for the list $a,b,c$ it is well defined. By the end conditions and \cref{eigen} it satisfies $\Lambda(t_h(s)f)=\tau(s)\Lambda(f)$, and $\Lambda(N!\,v_m)=1$. If $p(t_h)v_m=0$, then $0=\Lambda(p(t_h)\,N!\,v_m)=p$ in $R_h$. So the map is
+injective.
+\end{proof}
+
+\subsection{The true states}
+
+\begin{proof}[Proof of \eqref{row}]
+Let $d\ge0$ and $J=d-m\ge0$. Use the opposite order of the spins and mark it by a circle. By part 4 of \cref{prop:props} and \eqref{family}, \eqref{Lh}
+\begin{equation}\label{transposed}
+ t_d(s)^{\mathsf T}=L_d^\circ(s),\qquad\Pi(d)^{\mathsf T}=\Pi^\circ(d).
+\end{equation}
+In \eqref{free} with $h=d$ divide by the vectors $v_r$ with $r>2d$. Since $f\otimes v_r$ is $(-F_+)^rf\otimes v_0$, the quotient of $V[m]$ by the image of $F_+^{2d+1}$ is the space of five spins of \cref{form}, with $L_d^\circ(s)$ as the transfer matrix. The functionals that vanish on the image of $F_+^{2d+1}$ are the inner products with the vectors in the kernel of $F_-^{2d+1}$,
+and this is $W$. Let $\psi\in W$ be a joint eigenstate of $t_d(s)$. Then $\chi(f)=\psi^{\mathsf T}f$ is an eigenfunctional as in \cref{form}. By \eqref{one} it does not vanish on $(g_{d,2}^\circ)^N\Omega_-$, where $g_{h,2}$ is the coefficient of $s^2$ in $g_h(s)$. By \eqref{Pi} this vector is a multiple of $\Pi^\circ(d)\,v_m$. So
+$0\ne\psi^{\mathsf T}\Pi^\circ(d)v_m=v_m^{\mathsf T}\,\Pi(d)\,\psi$.
+\end{proof}
+
+It follows that $\Pi(d)$ is injective on $W$, also if $\Pi(d)$ is not invertible on $V[m]$. Indeed, its kernel in $W$ is preserved by $t_d(s)$. If it were not zero, it would contain a joint eigenstate.
+
+\begin{proof}[Proof of \eqref{product}]
+We compute $\Pi^\circ(h)\,v_m=\mathsf K^N\Omega_-/N!$ with $\mathsf K=-g^\circ_{h,2}=F_+(h-F_z)-[s]\,\sC^\circ(s)$. Number the sites in the opposite order, and let $l_i$ be their spins. Then $[s]\sC^\circ=\sum_{i<j}(J_i^+J_j^z-J_i^zJ_j^+)$. So on a word with the weights $\mu_j$ the operator $\mathsf K$ raises the site $i$ with the factor $h-\mu_i-2\sum_{j>i}\mu_j$. Start with $\mu_j=-l_j$, and
+let the site $j$ be raised $r_j$ times. Put $c_i=h+l_i+2\sum_{j>i}l_j$ and $\varrho_i=\sum_{j>i}r_j$. We claim that
+\[
+ \frac{\mathsf K^q\,\Omega_-}{q!}=\sum_{r_1+r_2+r_3=q}\mathsf p(\mathbf r)\prod_i\frac{(J_i^+)^{r_i}}{r_i!}\,\Omega_-,\qquad\mathsf p(\mathbf r)=\prod_i(c_i-\varrho_i)^{\underline{r_i}} .
+\]
+The step from $q-1$ to $q$ is the identity
+\[
+ q\;\mathsf p(\mathbf r)=\sum_ir_i\,(c_i-r_i+1-2\varrho_i)\;\mathsf p(\mathbf r-\mathbf e_i),
+\]
+where $\mathbf e_i$ takes away one step at the site $i$. Put $x_i=c_i-\varrho_i$ and $\eta_i=(x_i+1)/(x_i-r_i+1)$. Divide by $\mathsf p(\mathbf r)$ for generic $h$. The term with the number $i$ becomes $\big((\varrho_i+r_i)-\varrho_i\,\eta_i\big)\prod_{j<i}\eta_j$. Since $\varrho_i+r_i=\varrho_{i-1}$, the sum telescopes to $\varrho_0=q$.
+
+The expansion of $v_m=F_+^N\Omega_-/N!$ is the same sum with $\mathsf p=1$. So $\Pi^\circ(h)v_m$ arises from $v_m$ if each part $v_m(\mathbf m)$ is multiplied by $\mathsf p(\mathbf r)$ with $r_i=l_i+m_i$. Return to the original order. Then $j>i$ becomes $j<i$, and $c_i-\varrho_i=h+l_i+\sum_{j<i}(l_j-m_j)$. With $\Pi(h)=\Pi^\circ(h)^{\mathsf T}$ this is \eqref{product}.
+\end{proof}
+
+With \cref{prop:props} this completes the proof of \cref{thm:poly}.
+
+\section{The last condition}\label{lastsec}
+
+\begin{proof}[Proof of \cref{thm:last}]
+\emph{$\Pi(d)$ is invertible.} By part 2 of \cref{prop:props} $\Pi(d)$ is singular if and only if $(d+l_i)^{\underline{r}}=0$ for a word with $r=l_i+m_i$. This means that $d+l_i$ is an integer and $r\ge d+l_i+1$. The largest possible $r$ for a site is the smaller one of $2l_i$ and $N$. So $\Pi(d)$ is singular if and only if there is a spin $l_i>d$ of the same kind as $d$ with
+$N\ge l_i+d+1$. This is excluded by \eqref{H}.
+
+\emph{The dual space.} By part 3 of \cref{prop:props} and \eqref{transposed} $t_d^{\mathsf T}\,\Pi(d)^{\mathsf T}=\Pi(d)^{\mathsf T}\,t_d^\circ$. So the dual space of $V[m]$ with the transposed operators is isomorphic to $V[m]$ with $t_d^\circ$. By \cref{thm:aligned} for the opposite order this is $R_d$, since the conditions do not depend on the order. Here $d-m=J\ge0$, so $d$ is allowed. Hence
+$V[m]$ with $t_d$ is the dual space of the ring $R_d$.
+
+\emph{The kernel.} A spin $l>d$ of the same kind as $d$ satisfies $2l+1>l+d+1>N$, so it has no length condition. Hence the place of $d$ in the full list does not change any condition of $a,b,c$. So $R_d/(\delta)$ is the ring of \cref{thm:six}. Its dimension is the number of levels, $\dim W$. The kernel of $\delta(\widehat X,\widehat Y)$ on the dual space of $R_d$ is the dual space of
+$R_d/(\delta)$. So it has the dimension $\dim W$. It contains $W$, because there the operators can be diagonalised and $\delta$ vanishes at the levels. This proves \eqref{kernel}.
+
+\emph{One block.} Let $R'$ be the local part of $R_d$ at a level. Then $R'/(\delta)=\mathbb C$, so $\delta$ generates the maximal ideal. Let $\ell$ be the smallest number with $\delta^\ell=0$ in $R'$. Every element of $R'$ is a polynomial in $\delta$, and the powers below $\delta^\ell$ are independent. So $R'=\mathbb C[t]/(t^\ell)$. Its dual space is one Jordan block, and its kernel is a line in $W$.
+\end{proof}
+
+\subsection{What a zero of the volume looks like}
+
+The reflection $s\mapsto-s$ carries $\cD$ with $X$ into $\cD$ with $-X$. So it preserves the end conditions. One finds $\Delta_l(u)$ at $(-X,Y)$ is $\Delta_l(-u)$ at $(X,Y)$. Hence the length conditions are preserved as well, and
+\begin{equation}\label{parity}
+ \delta(-X,Y)=(-1)^k\,\delta(X,Y).
+\end{equation}
+If $d$ is the largest of its kind, then $k$ is odd if and only if $J$ is an integer. Indeed, $3-k$ of the three spins $a,b,c$ are of the other kind, and $N$ is an integer.
+
+\begin{corollary}[The kernel of $T$]\label{zero}
+Suppose that \eqref{H} holds.
+\begin{enumerate}
+\item If $k$ is odd, then every vector in $V[m]$ with $\widehat Xf=0$ is a true state. At each level with $T=0$ the operator $\widehat X$ is a single nilpotent block.
+\item If $k$ is even, then $\widehat X=0$ on the whole generalised eigenspace of each level with $T=0$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If $k$ is odd, $\delta$ is a multiple of $X$ in $\mathbb C[X,Y]$. So $\ker\widehat X\subset\ker\delta(\widehat X,\widehat Y)=W$. At a level with $X=0$ the maximal ideal of $R'$ contains $X$ and is generated by the multiple $\delta$ of $X$. So $X$ generates it, too. If $k$ is even, the reflection $X\mapsto-X$ acts on $R'$ and fixes $\delta$. Since $\delta$ generates $R'$, the reflection is the
+identity, and $X=-X$.
+\end{proof}
+
+\begin{corollary}[An exact level]\label{explicit}
+Let $d$ be the largest outer spin of its kind, and let $J=a+b+c-d-1$ be a nonnegative integer. Then $T=0$, $Q=-(d+1)abc$ is a level, and $\ell=2$ there.
+\end{corollary}
+\begin{proof}
+Here $d+J+1=a+b+c$. So by \cref{thm:cut} the quotient $V[m]/W$ is the line of the highest vector $\Omega$ with $t_d(s)$. Since $\sC\,\Omega=0$, \eqref{comm} gives $\sC F_-\Omega=(\sA-\sD)\,\Omega$. So $t_d(s)$ has the eigenvalue
+\[
+ (s-d-1)\,(s+a)(s+b)(s+c)+(s+d+1)\,(s-a)(s-b)(s-c).
+\]
+This is an even polynomial, and its value at $s=0$ is $-2(d+1)abc$. So the pair $(0,-2(d+1)abc)$ occurs in $V[m]$, and there is a joint eigenvector for it. It satisfies $\widehat Xf=0$. Since $J$ is an integer, $k$ is odd, and by \cref{zero} the vector is a true state. The generalised eigenspace has the dimension $1+1$, because the spectrum on $W$ is simple.
+\end{proof}
+
+\section{Where the last condition is not enough}\label{exsec}
+
+Now we drop the hypothesis \eqref{H}. The first subsection says what one has to count, and the other two prove \cref{thm:exceptions}.
+
+\subsection{Counting eigenstates}
+
+Let $K\subset V[m]$ be the common kernel of all conditions of \cref{thm:six}, evaluated on $\widehat X,\widehat Y$. It contains $W$. The ideal of these conditions is radical, and its zeros are the levels. So at a level it is locally the maximal ideal. Therefore $K$ is the sum of all joint eigenspaces at the levels. This gives a simple criterion:
+\begin{equation}\label{criterion}
+ K=W\quad\Longleftrightarrow\quad\text{at each level $V[m]$ contains only one joint eigenstate.}
+\end{equation}
+By \cref{thm:aligned} the joint eigenstates at a level are the elements of the local ring $R'$ that are annihilated by its maximal ideal. Under \eqref{H} the ring is $\mathbb C[t]/(t^\ell)$, and there is one. In general there can be more.
+
+\subsection{Two spins}
+
+We prove \cref{thm:exceptions}. Let $a=1$, $d=0$, $m=-J$, and put $n=N-1=b+c-J$. This is an even number, and $n\ge2$. From \eqref{pyth} we get $J>b$ and $J>c$, so $n<b$ and $n<c$.
+
+\emph{The level.} Since $d=0$, we have $Q=0$. The spins $1$ and $b$ can form the three pair spins $b-1,b,b+1$, and all of them go together with $c$ and $J$, because $J-c=b-n\le b-1$ and $J+c\ge b+1$. So there are three states. In a real coupled basis $T$ is $\ii$ times a real antisymmetric matrix. Its size is odd, so it has the eigenvalue zero.
+
+\emph{The quotient.} By \cref{thm:cut} the space $V[m]/W$ with $t_0$ is isomorphic to $V[-J-1]$ with $t_{-1}$. We apply \cref{thm:aligned} to it with $h=-1$. There $2(h+J+1)=2J\ge0$, so $h$ is allowed, and the number $N$ becomes $n$. Since $C_{-1}=C_0=0$, we still have $\kappa=C_J-2-C_b-C_c=-2$. The factors for $a=1$ and $h=-1$ combine, and \eqref{baxter} becomes
+\begin{equation}\label{reduced}
+ \cD'p=(s^2-1)\,\cT p-(Xs+Y)\,p,\quad\cT p=(s+b)(s+c)\,p(s-1)+(s-b)(s-c)\,p(s+1)-2s^2p .
+\end{equation}
+So at $X=Y=0$ only the operator $\cT$ of the two spins $b,c$ remains.
+
+\emph{Hahn polynomials.} The operator $\cT$ preserves the degree and the parity, and
+\begin{equation}\label{lambda}
+ \cT s^r=\lambda_rs^r+\text{lower powers},\qquad\lambda_r=C_{b+c-r}-C_J .
+\end{equation}
+So $\lambda_r>0$ for $r<n$ and $\lambda_n=0$, and these numbers are different. Let $\pi_r$ be the monic polynomial of degree $r$ with $\cT\pi_r=\lambda_r\pi_r$. It has the parity of $r$. It is a multiple of the Hahn polynomial $Q_r(s+b;\,-b-c-1,\,-b-c-1,\,2b)$ \cite[Sections 18.20 and 18.22]{DLMF}, and the recurrence of these polynomials gives
+\begin{equation}\label{rec}
+ s\,\pi_r=\pi_{r+1}+\gamma_r\,\pi_{r-1},\qquad\gamma_r=\frac{r\,(2b-r+1)(2c-r+1)(2b+2c-r+2)}{4\,(2b+2c-2r+1)(2b+2c-2r+3)} .
+\end{equation}
+For $1\le r\le n$ we have $\gamma_r>0$. Evaluate $\cT\pi_n=0$ at $s=0$. Since $\pi_n$ is even, this is $2bc\,\pi_n(1)=0$. So
+\[
+ \pi_n(s)=(s^2-1)\,\eta(s)
+\]
+with an even polynomial $\eta$ of degree $n-2$.
+
+On $V_{n-1}$ the operator $\cT$ is invertible. We need the two numbers
+\begin{equation}\label{alphabeta}
+ \alpha=(\cT^{-1}s\eta)(1),\qquad\beta=(\cT^{-1}\eta)(1).
+\end{equation}
+\emph{They are not zero and have the same sign.} Put $h_r=\gamma_1\cdots\gamma_r$. The formula of Christoffel and Darboux at the point $1$ is
+\[
+ \sum_{r<n}\frac{\pi_r(1)\,\pi_r(s)}{h_r}=\frac{\pi_{n-1}(1)}{h_{n-1}}\cdot\frac{\pi_n(s)}{s-1}=\frac{\pi_{n-1}(1)}{h_{n-1}}\,(s+1)\,\eta(s).
+\]
+Here $\pi_{n-1}(1)\ne0$. Otherwise \eqref{rec} would give $\pi_r(1)=0$ for all $r$ down to $\pi_0=1$. Take the odd and the even part, apply $\cT^{-1}$, and evaluate at $1$. With $c_0=h_{n-1}/\pi_{n-1}(1)$
+\begin{equation}\label{signs}
+ \alpha=c_0\sum_{\substack{r<n\\r\text{ odd}}}\frac{\pi_r(1)^2}{h_r\lambda_r},\qquad\beta=c_0\sum_{\substack{r<n\\r\text{ even}}}\frac{\pi_r(1)^2}{h_r\lambda_r} .
+\end{equation}
+The terms are not negative, and those with $r=1$ and $r=0$ are positive, because $\pi_1(1)=\pi_0(1)=1$.
+
+\subsection{The local rings}
+
+\begin{proof}[Proof of \cref{thm:exceptions}]
+Let $\cO=\mathbb C[[X,Y]]$ with the maximal ideal $\fm=(X,Y)$.
+
+\emph{The end conditions of the quotient.} Let $p\in V_{n+1}$ and $p=\cD'f+[p]$ with $f\in V_{n-1}$. Evaluate this at $s=\pm1$. By \eqref{reduced}
+\begin{equation}\label{ev}
+ [p](\pm1)=p(\pm1)+(Y\pm X)\,f(\pm1).
+\end{equation}
+The end conditions are $[\cD's^n]=0$, and we may replace $s^n$ by $\pi_n$. Let $p=\cD'\pi_n=-(Xs+Y)(s^2-1)\,\eta$. Then $p(\pm1)=0$, and to first order $\cT f=-(Xs+Y)\,\eta$. So $f(\pm1)=-(\pm\alpha X+\beta Y)$ up to $\fm^2$. The end conditions are the two equations $e_\pm=0$ with
+\[
+ e_\pm=(Y\pm X)\,f(\pm1)\equiv-(Y\pm X)(\beta Y\pm\alpha X)=-\big(\alpha X^2\pm(\alpha+\beta)XY+\beta Y^2\big)\pmod{\fm^3}.
+\]
+Let $I'=(e_+,e_-)\subset\cO$. Since $\alpha+\beta\ne0$, it contains elements of the form
+\begin{equation}\label{quadrics}
+ q_1=\alpha X^2+\beta Y^2+\cdots,\qquad q_2=XY+\cdots .
+\end{equation}
+
+\emph{All cubic terms vanish.} Since $\alpha,\beta\ne0$, the lowest terms of $Xq_1,Yq_1,Xq_2,Yq_2$ span all cubic forms. So $\fm^3=\fm I'+\fm^4$, and by the lemma of Nakayama $\fm^3=\fm I'$. In particular $\cO/I'$ has the dimension $1+2+1=4$.
+
+\emph{The length conditions of the quotient.} We have $2b+1>n$ and $2c+1>n$. So only $a=1$ can have a condition, and only if $n\ge3$. Integral spins among $b,c$ are larger than $1$. So $a$ stands at the first place, and the condition is $\Delta_1(0)=0$ with $Z_1=s(s^2-1)$. By \eqref{ev} $[Z_1](\pm1)\in\fm$. For $p=sZ_1=s^2(s^2-1)$ we have to lowest order $\cT f=s^2$. A short computation gives
+$\cT(s^2-1)=\lambda_2s^2$, and $\lambda_2\ne0$. So $f=(s^2-1)/\lambda_2$ vanishes at $\pm1$, and $[sZ_1](\pm1)\in\fm^2$. Hence $\Delta_1(0)\in\fm^3\subset I'$, and the condition is no new one.
+
+So by \cref{thm:aligned} the generalised eigenspace of $V[m]/W$ at $X=Y=0$ is $\cO/I'$ and has the dimension four. The spectrum on $W$ is simple, so $W$ contains exactly one state at this level. Together the generalised eigenspace of $V[m]$ has the dimension five.
+
+\emph{Back to the larger space.} By \cref{thm:aligned} this space is $\cO/I$ with an ideal $I$. It contains the line of $W$, which is annihilated by $\fm$, and the quotient by this line is $\cO/I'$. So $I\subset I'$, the line is $I'/I$, and $\fm I'\subset I$. Since $\fm^3=\fm I'$ and $I'\subset\fm^2$, we have $\fm^3\subset I\subset\fm^2$. From $5=1+2+\dim\fm^2/I$ we get $\dim\fm^2/I=2$. All of $\fm^2/I$ is annihilated by $\fm$. So there are two
+independent joint eigenstates.
+
+There are no more. The ideal $I$ contains only $3-2=1$ quadratic form up to a factor, modulo $\fm^3$. Suppose that $x\in\cO/I$ is annihilated by $\fm$ and has the linear part $x_1\ne0$. Then $Xx_1$ and $Yx_1$ both belong to $I$ modulo $\fm^3$. But they are independent. A constant part is excluded in the same way. By \eqref{criterion} the common kernel is larger than $W$.
+
+\emph{The integers.} Put $q=2N-1$. Then $z=x+y-q$, and $x^2+y^2=z^2+1$ becomes $(x-q)(y-q)=(q^2-1)/2=2N(N-1)$. If both factors were negative, $x,y>0$ would give $0<q-x,q-y<q$ and $z=q-(q-x)-(q-y)>0$. So the sum of the two positive numbers $q-x,q-y$ would be less than $q$, and their product less than $q^2/4$, which is less than $(q^2-1)/2$. This is impossible. So both
+factors are positive, and each factorisation gives a solution with $x,y>q$. The factors $1$ and $2N(N-1)$ give $x=2N$, $y=2N^2-1$.
+\end{proof}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=.112cm,y=.056cm]
+ \draw[esPlotGrey] (0,0) rectangle (70,88);
+ \foreach \t in {0,10,...,70}{\draw[esPlotGrey] (\t,0)--(\t,-1.6); \node[esPlotInk,below] at (\t,-2) {$\t$};}
+ \foreach \t in {0,20,...,80}{\draw[esPlotGrey] (0,\t)--(-.8,\t); \node[esPlotInk,left] at (-1,\t) {$\t$};}
+ \node[esPlotInk] at (35,-15) {$x=2b+1$}; \node[esPlotInk,rotate=90] at (-8.5,44) {$y=2c+1$};
+ \begin{scope}
+  \clip (0,0) rectangle (70,88);
+  \foreach \n/\c in {3/esPlotWine,5/esPlotBlue,7/esPlotAmber}{
+   \pgfmathsetmacro\q{2*\n-1}\pgfmathsetmacro\r{2*\n*(\n-1)}
+   \draw[\c,domain=\q+\r/(92-\q):70,samples=400,line width=.7pt] plot (\x,{\q+\r/(\x-\q)});}
+ \end{scope}
+ \foreach \x/\y in {6/17,7/11,8/9,9/8,11/7,17/6}{\fill[esPlotWine] (\x,\y) circle (2pt);}
+ \foreach \x/\y in {10/49,11/29,13/19,14/17,17/14,19/13,29/11,49/10}{\fill[esPlotBlue] (\x,\y) circle (2pt);}
+ \foreach \x/\y in {15/55,16/41,17/34,19/27,20/25,25/20,27/19,34/17,41/16,55/15}{\fill[esPlotAmber] (\x,\y) circle (2pt);}
+ \begin{scope}[shift={(78,70)}]
+  \foreach \k/\n/\c in {0/3/esPlotWine,1/5/esPlotBlue,2/7/esPlotAmber}{\fill[\c] (0,-9*\k) circle (2pt); \node[esPlotInk,right] at (1.5,-9*\k) {$N=\n$};}
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:points}%
+\schemcap{FIG.\ \theesfig}{The exceptions of \cref{thm:exceptions} for $N=3,5,7$ with $y\le88$. Each point is an integer solution of $x^2+y^2=z^2+1$. On the curve for $N$ it is a factorisation of $2N(N-1)$, that is, of $12$, $40$ and $84$. Points that differ by the exchange of $b$ and $c$ belong to the same vertex.}
+
+\section{The numbers}\label{numbers}
+
+No proof uses the following numbers. They come from the program \texttt{condition.py}. It builds all operators from spin matrices and computes with integers modulo the prime $134217689$, and in some places with exact fractions or in floating point.
+
+\paragraph{Six equations.}
+The numbers of solutions, with multiplicity, were computed with exact fractions, first for the end conditions and then after each length condition, with the integral spins first.
+\begin{center}\small
+\begin{tabular}{lcll}
+\toprule
+outer spins&$J$&numbers of solutions&states\\
+\midrule
+$1,1,1,1$&$1$&$10,\;9,\;8,\;7,\;6$&$6$\\
+$1,1,1,1$&$0$&$15,\;12,\;9,\;6,\;3$&$3$\\
+$\half,1,1,\tfrac32$&$1$&$10,\;9,\;8,\;5$&$5$\\[2pt]
+$\half,\half,1,2$&$1$&$10,\;9,\;6,\;3$&$3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Three spins.}
+In $1101$ cases with $2351$ states the restriction of $t_d$ to $W$ has the same traces, for eight products of the two operators, as the transfer matrix of four spins on the highest states with the spin $J$. The two maps to the quotient were tested in $688$ cases.
+
+\paragraph{The aligned state.}
+\Cref{prop:props} and \eqref{product} were tested in $1500$ cases with random $h$, and \cref{thm:aligned} in $2646$ cases, half-integral and negative $h$ included. In $3887$ spaces $\Pi(d)$ is injective on $W$, and in $260$ of them it is singular on $V[m]$. The product \eqref{product} was evaluated on all $9044$ joint eigenstates of $3188$ spaces in floating point. For unit vectors its smallest absolute value is $0.0035$.
+
+\paragraph{The last condition.}
+For all triples with spins up to $3$ and $d\le\tfrac72$ there are $4038$ cases with \eqref{H}. In $872$ of them some spin of the same kind is larger than $d$. In all cases \eqref{kernel} holds. In $453$ cases there is a level with $\ell\ge2$, and never one with $\ell\ge3$. We have no proof that $\ell\le2$. The level \eqref{exactlevel} was confirmed in $133$ cases.
+
+\paragraph{The exceptions.}
+For $a=1$, $d=0$ and \eqref{pyth} the program treats $29$ vertices with $N\le9$. At $T=Q=0$ the generalised eigenspace has the dimension five with two eigenstates if $N$ is odd, and the dimension two with one eigenstate if $N$ is even. So the hypothesis that $N$ is odd is needed. For $N=3$ this was repeated with exact fractions. In these three cases $\widehat X^2$ is a multiple of $\widehat Y^2$ on
+the generalised eigenspace, and the state is a multiple of $\widehat X\widehat Y$ applied to $v_m$, as in \cref{fig:local}. The numbers \eqref{alphabeta} were computed exactly in $27$ cases.
+
+A search through all vertices with outer spins up to $4$ found $12710$ cases, and $2202$ of them do not satisfy \eqref{H}. In only four cases the common kernel of all conditions is larger than $W$, each time by one dimension.
+\begin{center}\small
+\begin{tabular}{lcc ccc}
+\toprule
+$a,b,c$&$d$&$J$&$\dim V[m]$&states&common kernel\\
+\midrule
+$1,\tfrac72,4$&$0$&$\tfrac{11}2$&$9$&$3$&$4$\\[2pt]
+$\tfrac32,\tfrac52,\tfrac72$&$\half$&$3$&$18$&$8$&$9$\\[2pt]
+$2,3,3$&$1$&$2$&$28$&$13$&$14$\\[2pt]
+$3,\tfrac72,4$&$2$&$\tfrac32$&$47$&$19$&$20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the third one, at $T=0$ and $Q=36$, exact fractions confirm a generalised eigenspace of dimension five with two joint eigenstates. This paper has no rule for the exceptions with $d>0$. In its next round Codex found one that covers many of them, see \cref{history}.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+\Cref{thm:six} is from an earlier round. Codex had written it down as a short paper of its own. After \cite{Moving} I asked Codex again to go on with whatever it found most interesting, and it wrote the series of six papers that is described in \cite{Direction}. The last three papers of that series are in this one. They contain \cref{thm:cut,thm:aligned,thm:poly},
+\cref{thm:last} for the case that $d$ is the largest of its kind, and \eqref{exactlevel}. Separate Codex sessions reviewed each paper. At the end Codex listed two questions that it could not answer. Can $\ell$ be larger than two? And do all conditions together always cut out the states, whatever the order of the spins? The first question is still open.
+
+I passed the exception $(2,3,3)$, $d=1$, $J=2$ on to Codex, without \cref{thm:exceptions}. Codex then explained it, and many others, in five new papers. For $d=a-1$ an exception arises if a Clebsch--Gordan coefficient vanishes. This contains \cref{thm:exceptions} in the case that $b$ and $c$ are integers, with another proof. These papers are not a part of this one.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the four papers line by line and found no error in them. It tested all theorems with a program of its own, which is the program of this paper, and it joined the papers to this one with one notation. It rewrote the proofs in \cref{fourth}. Codex had worked with the opposite order of the spins and with transposed operators, and here the polynomial $\Pi(h)$ is defined directly.
+Claude saw that \cref{thm:last} holds under the weaker hypothesis \eqref{H}. It also answered the second question of Codex. In a larger search it found the first exceptions, and then it proved \cref{thm:exceptions}. Then a separate Claude session checked \cref{sixsec,cutsec,fourth,lastsec,exsec} without knowing the program. It tested the theorems with programs of its own. It found no error in the proofs, and a few sentences were corrected. Codex also has a formula for the operators $\sR_k$ of \cite{Direction} on $W$, which is not in this paper. Claude wrote \cref{intro,numbers} and made the figures. It searched
+the literature, and the outside references are its work. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{CLV2022}
+D.~Chernyak, S.~Leurent and D.~Volin, Completeness of Wronskian Bethe equations for rational $\mathfrak{gl}_{m|n}$ spin chains, \emph{Commun. Math. Phys.} 391 (2022) 969--1045;
+doi:\href{https://doi.org/10.1007/s00220-021-04275-9}{10.1007/s00220-021-04275-9}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov}.
+
+\bibitem{First}
+J.~Z. Fitch, The volume gap at five-valent vertices, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Moving}
+J.~Z. Fitch, Moving one spin around the other three, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Direction}
+J.~Z. Fitch, What one direction remembers, draft (January 2027);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{GJ2020}
+E.~Granet and J.~L. Jacobsen, On zero-remainder conditions in the Bethe ansatz, \emph{J. High Energy Phys.} 03 (2020) 178;
+doi:\href{https://doi.org/10.1007/JHEP03(2020)178}{10.1007/JHEP03(2020)178}.
+
+\bibitem{HNS2014}
+W.~Hao, R.~I. Nepomechie and A.~J. Sommese, Singular solutions, repeated roots and completeness for higher-spin chains, \emph{J. Stat. Mech.} (2014) P03024;
+doi:\href{https://doi.org/10.1088/1742-5468/2014/03/P03024}{10.1088/1742-5468/2014/03/P03024}.
+
+\bibitem{HJZ2024}
+J.~Hou, Y.~Jiang and R.-D. Zhu, Spin-$s$ rational $Q$-system, \emph{SciPost Phys.} 16 (2024) 113;
+doi:\href{https://doi.org/10.21468/SciPostPhys.16.4.113}{10.21468/SciPostPhys.16.4.113}.
+
+\bibitem{MV2017}
+C.~Marboe and D.~Volin, Fast analytic solver of rational Bethe equations, \emph{J. Phys. A: Math. Theor.} 50 (2017) 204002;
+doi:\href{https://doi.org/10.1088/1751-8121/aa6b88}{10.1088/1751-8121/aa6b88}.
+
+\bibitem{NG2026}
+J.~M. Nieto Garc\'ia, Separation of variables for non-diagonalisable models, \href{https://arxiv.org/abs/2609.16146}{arXiv:2609.16146} (2026).
+
+\bibitem{Stanley1978}
+R.~P. Stanley, Hilbert functions of graded algebras, \emph{Adv. Math.} 28 (1978) 57--83;
+doi:\href{https://doi.org/10.1016/0001-8708(78)90045-2}{10.1016/0001-8708(78)90045-2}.
+
+\bibitem{Tarasov2018}
+V.~Tarasov, Completeness of the Bethe ansatz for the periodic isotropic Heisenberg model, \emph{Rev. Math. Phys.} 30 (2018) 1840018;
+doi:\href{https://doi.org/10.1142/S0129055X18400184}{10.1142/S0129055X18400184}.
+
+\end{thebibliography}
+
+\end{document}

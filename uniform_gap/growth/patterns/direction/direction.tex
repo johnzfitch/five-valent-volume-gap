@@ -1,0 +1,643 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={What One Direction Remembers},pdfauthor={John Zachary Fitch},
+  pdfsubject={One entry of the transfer matrix of a chain of spins, applied to the state in which all spins point in one direction, generates all states; the algebra at coinciding eigenvalues; how every spin can be read off; what this means for the determinants of the five-valent volume operator},
+  pdfkeywords={loop quantum gravity, volume operator, spin chain, Yangian, Gelfand-Tsetlin algebra, cyclic vector, Jordan blocks, separation of variables,
+  MSC 2020 81R12, 17B37, 81Q10, 82B23, 14M15}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\cM}{}\renewcommand{\cM}{\mathcal M}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\sR}{}\renewcommand{\sR}{\mathsf R}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{What One Direction Remembers}\\[4pt]
+\essubtitle{One state that generates all states, and one matrix entry that knows every spin}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Put several spins in a row and multiply their two by two matrices. One entry of the product is a family of commuting operators. We apply these operators to the state in which all spins point in one direction, at a right angle to the axis. They produce every state, for any number of spins of any
+size. So this entry and this one state know everything about the spins. We show how to read off the raising and lowering operators and every single spin. This works also where the entry has too few eigenvalues. There the operators have nilpotent parts, and we describe them completely. For three spins the blocks can
+have the sizes four and two. For the five-valent volume operator this has a consequence. An earlier paper expressed the phase of moving two spins by a determinant. All these determinants, for every fourth spin and every common spin, come from this one entry for three spins. If the magnetic weight is known, two
+numbers give all the others. If it is not known, then four numbers still decide whether two readings agree, but the number of operators that are needed to generate the rest has no bound.
+
+\smallskip\noindent\textsc{MSC 2020.} 81R12 (primary); 17B37, 81Q10, 82B23, 14M15.
+\end{quote}
+
+\section{One entry of a product}\label{intro}
+
+Let $n$ spins $j_1,\dots,j_n$ stand in a row. They may be integers or half-integers, and zero is allowed. Let $\vJ_i$ be the operator of the spin at the site $i$, let $V$ be the product of the $n$ spin spaces, and $S=\sum_ij_i$. We write $\mathbf F=\sum_i\vJ_i$ for the total spin, with the components $F_z$ and $F_\pm$. With the Pauli
+matrices $\bs$ on an auxiliary spinor put
+\begin{equation}\label{M}
+ \sM(s)=\prod_{i=1}^n\big(s+\bs\cdot\vJ_i\big)=\prod_{i=1}^n\begin{pmatrix}s+J_i^z&J_i^-\\J_i^+&s-J_i^z\end{pmatrix}=\begin{pmatrix}\sA(s)&\sB(s)\\\sC(s)&\sD(s)\end{pmatrix},
+\end{equation}
+with the factors in the order of the sites. This is the matrix of \cite[Section 2]{Moving} without shifts. There $\sA(s)+\sD(s)$ was important, because its coefficients contain the volume operator. Here we look at the single entry
+\begin{equation}\label{Dn}
+ \sD(s)=s^n-F_z\,s^{n-1}+\sD_{n-2}\,s^{n-2}+\dots+\sD_0 .
+\end{equation}
+Its coefficients commute. Let $\cA$ be the algebra that they generate, with the identity. It contains $F_z$.
+
+Let $\Omega$ be the product of the highest vectors, where all spins point up. Put
+\begin{equation}\label{v}
+ v=e^{F_-}\,\Omega .
+\end{equation}
+For one spinor this is up plus down, so it points in the $x$-direction. A spin $j$ consists of the symmetric tensors in $2j$ spinors. So in $v$ all spins point in the $x$-direction. We call $v$ the \emph{aligned state}. Its part with the weight $m$ is $v_m=F_-^{\,S-m}\,\Omega/(S-m)!$.
+
+\begin{theorem}{One state generates everything}{cyclic}
+For any number of spins of any size the map $\cA\to V$, $X\mapsto Xv$, is bijective. So an operator that commutes with $\cA$ belongs to $\cA$. The form $(X,Y)\mapsto\br{v,\,XY\,v}$ on $\cA$ is not degenerate. On the states with the weight $m$ the state $v_m$ takes the place of $v$.
+\end{theorem}
+
+In short, a state is the same thing as an element of a commutative algebra. For spins $\half$ this is known, and we come back to this below.
+
+\subsection{Where eigenvalues coincide}
+
+One could hope that $\cA$ has a basis of eigenstates. This is not true. Call a choice of a number $m_i\in\{-j_i,-j_i+1,\dots,j_i\}$ for each site a \emph{word}. In the basis of words $\sD(s)$ is triangular with the diagonal entries $\prod_i(s-m_i)$. So two words that contain the same numbers in a different order have the same eigenvalues. For
+three spins one the numbers $-1,0,1$ have six orders and only one eigenvalue, $s^3-s$. But by \cref{thm:cyclic} the algebra must tell the six states apart. It does this with nilpotent operators.
+
+Let $\cM$ be a multiset of $n$ numbers, and let $\cA_\cM$ be the part of $\cA$ on the generalised eigenspace of $\cM$. Its dimension is the number of words with these numbers. Separate the integers in $\cM$ from the half-odd numbers. In each of the two lists let $m_1,\dots,m_b$ be the different numbers, ordered such that the absolute values do not
+increase. Let $r_i$ be the multiplicity of $m_i$, and let $N_i$ be the number of sites where $m_i$ is possible.
+
+\begin{theorem}{The algebra at a coincidence}{ring}
+For each $m_i$ take a monic polynomial $P_i(x)$ of degree $r_i$ with unknown coefficients. Then $\cA_\cM$ is the ring of polynomials in all these coefficients with the relations
+\begin{equation}\label{div}
+ P_1(x)\,P_2(x)\cdots P_i(x)\quad\text{divides}\quad x^{N_i}\qquad(1\le i\le b),
+\end{equation}
+for each of the two lists, and there are no others. In it $\sD(s)$ is the product of all $P_i(s-m_i)$.
+\end{theorem}
+
+That a monic polynomial divides another one means that the remainder is zero. This gives the relations between the coefficients. The ring has a geometric meaning. It is the cohomology ring, with complex coefficients, of the space of all chains
+\begin{equation}\label{flags}
+ E_1\subset E_2\subset\dots\subset E_b,\qquad E_i\subset\mathbb C^{N_i},\qquad\dim E_i=r_1+\dots+r_i,
+\end{equation}
+where $\mathbb C^{N_1}\subset\mathbb C^{N_2}\subset\cdots$ is fixed, and of the product of two such spaces if there are two lists. We show this in \cref{geometry}. For spins $\half$ there are only the numbers $\pm\half$, and we get the $r$-dimensional subspaces of $\mathbb C^n$.
+
+\begin{theorem}{Three spins}{three}
+For three spins the algebra $\cA_\cM$ has the dimension $1,2,3,4$ or $6$. The coefficient $\sD_1$ acts on it with Jordan blocks whose sizes depend only on this dimension.
+\begin{center}\small
+\begin{tabular}{ccl}
+\toprule
+number of words&sizes of the blocks&algebra\\
+\midrule
+$1$&$1$&$\mathbb C$\\
+$2$&$2$&$\mathbb C[x]/(x^2)$\\
+$3$&$3$&$\mathbb C[x]/(x^3)$\\
+$4$&$3,\,1$&$\mathbb C[x,y]/(x^2,\;y^2+xy)$\\
+$6$&$4,\,2$&$\mathbb C[x,y]/(x^3,\;y^2+xy+x^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+ % left: aligned spins
+ \begin{scope}[shift={(0,1.55)}]
+  \foreach \i in {0,1,2}{\draw[esPlotGrid] (1.05*\i,-.75)--(1.05*\i,.75); \draw[esPlotWine,->,line width=1.5pt] (1.05*\i,0)--(1.05*\i+.72,0); \fill[esPlotWine] (1.05*\i,0) circle (1.6pt); \node[esPlotInk,below] at (1.05*\i+.1,-.78) {$1$};}
+  \node[esPlotInk] at (1.35,1.15) {the aligned state $v$};
+  \node[esPlotGrey,right] at (-.02,.66) {$z$};
+ \end{scope}
+ % middle: six words
+ \begin{scope}[shift={(4.75,0)}]
+  \node[esPlotInk] at (.95,2.7) {six words, one eigenvalue};
+  \foreach \k/\w in {0/{-1,0,1},1/{-1,1,0},2/{0,-1,1},3/{0,1,-1},4/{1,-1,0},5/{1,0,-1}}{
+    \pgfmathsetmacro\yy{2.15-.42*\k}
+    \foreach \m [count=\q] in \w {
+      \ifnum\m<0 \def\cc{esPlotBlue}\else\ifnum\m>0 \def\cc{esPlotWine}\else\def\cc{esPlotAmber}\fi\fi
+      \node[draw=\cc,fill=\cc!16,minimum width=17pt,minimum height=10pt,inner sep=0pt,rounded corners=2pt] at (.63*\q-.3,\yy) {$\m$};}
+  }
+ \end{scope}
+ % right: the algebra
+ \begin{scope}[shift={(8.9,0)}]
+  \node[esPlotInk] at (1.75,2.7) {the algebra $\mathcal A_{\mathcal M}$};
+  \foreach \x/\y/\n in {0/.55/1a,1.15/.55/2a,2.3/.55/3a,3.45/.55/4a,1.15/1.65/2b,2.3/1.65/3b}{\node[circle,draw=esPlotInk,fill=white,inner sep=2.6pt] (\n) at (\x,\y) {};}
+  \draw[esPlotWine,->,line width=1.1pt] (1a)--(2a); \draw[esPlotWine,->,line width=1.1pt] (2a)--(3a); \draw[esPlotWine,->,line width=1.1pt] (3a)--(4a);
+  \draw[esPlotBlue,->,line width=1.1pt] (2b)--(3b);
+  \foreach \x/\d in {0/0,1.15/1,2.3/2,3.45/3}{\node[esPlotGrey] at (\x,-.15) {$\d$};}
+  \node[esPlotGrey] at (1.72,-.55) {degree};
+  \node[esPlotWine,above] at (.58,.6) {$\mathsf D_1$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:six}%
+\schemcap{FIG.\ \theesfig}{Three spins one at the weight zero. Left, the state $v$: all spins point to the side. Middle, the six words with the numbers $-1,0,1$. The matrix entry has the same eigenvalue on all of them. Right, the six dimensions of the algebra by degree. The nilpotent part of $\mathsf D_1$ moves along one chain of
+length four and one of length two.}
+
+\subsection{Reading off the spins}
+
+The entry $\sD(s)$ is one of four, and its coefficients only commute. So it looks as if most of the information is lost. Together with the aligned state it is all there.
+
+\begin{theorem}{Every spin can be read off}{recover}
+Let the spins $j_1,\dots,j_n$ be known in their order. Let the matrices of the coefficients of $\sD(s)$ and the column of $v$ be given in some unknown basis of $V$. They determine the matrices of all operators $\vJ_1,\dots,\vJ_n$ and the inner product of $V$. One only needs division of polynomials with remainder and linear algebra.
+\end{theorem}
+
+The first step is an explicit formula for $F_+$ and $F_-$. By \cref{thm:cyclic} every state is $p(\sD)v$ with a polynomial $p$ in the coefficients of $\sD$. Let
+\begin{equation}\label{UW}
+ \cP_\pm(t)=\prod_i(t\pm j_i),\qquad\cW(s,t)=\frac{\sD(s)-\sD(t)}{s-t} .
+\end{equation}
+For a polynomial $a(t)$ over $\cA$ let $[a]$ be the coefficient of $t^{n-1}$ in the remainder of $a$ modulo $\sD(t)$. Then
+\begin{equation}\label{shifts}
+ F_\pm\,p(\sD)\,v=\pm\big[\,\cP_\pm(t)\;p\big(\sD(\cdot)\pm\cW(\cdot,t)\big)\big]\,v .
+\end{equation}
+Nothing in this formula is divided by a difference of eigenvalues. So it also holds where they coincide.
+
+\subsection{Back to five spins}
+
+Now we come to the volume operator. Let $J$ be the common spin and $a,b,c,d$ the outer spins. In \cite{Moving} the phase for moving two spins around the ring was expressed by a determinant $H_J$. We also found what this determinant is. Think of the common spin as $2J$ symmetric spinors. In \cite[Theorem 6.1]{Moving} $k$ of them are
+\emph{active}. They pass the pair $\vX=\va+\vc$ or the pair $\vY=\vc+\vb$, with two shifts $u$ and $w$,
+\begin{equation}\label{strings}
+ \sG_X=\prod_{i=1}^k\big(u+i+\bs_i\cdot\vX\big)\,I,\qquad\sG_Y=\prod_{i=1}^k\big(w+i+\bs_i\cdot\vY\big)\,I,
+\end{equation}
+where $I$ includes the symmetric tensors into all tensors. For every split of $2J$ into $k$ active and $2J-k$ passive spinors the determinant is a number times $\sG_Y^\sharp\,\sG_X$. Here $\sharp$ means the adjoint with $u,w$ kept. The operator $\sG_Y^\sharp\,\sG_X$ contains only the three spins $a,c,b$ and the common spin. The fourth spin $d$ is the total
+spin of these four.
+
+Let $\sR_k$ be the matrix element of $\sG_Y^\sharp\,\sG_X$ between the states in which all $2J$ spinors of the common spin point up. This is an operator on $V=V_a\otimes V_c\otimes V_b$. Put $\mu=w+F_z$, where $\mathbf F$ is the sum of the three spins. Let
+\begin{equation}\label{Duw}
+ \sD(s)=\big[(s+\bs\cdot\va)(s+u+\bs\cdot\vc)(s+u-w+\bs\cdot\vb)\big]_{22},\qquad\cC(s)=(s+u)(s+u+1)-C_c,
+\end{equation}
+with $C_c=c(c+1)$. By $\sD(\mu)$ we mean that $\mu$ is inserted after the matrix product has been formed. All these operators commute.
+
+\begin{theorem}{The determinants see one direction}{highest}
+Let $k\ge0$ and $2J\ge k$.
+\begin{enumerate}
+\item The operator $\sR_k$ does not depend on $J$. It determines $\sG_Y^\sharp\,\sG_X$ for every $J$, and so the determinants for all $J$ and all fourth spins $d$.
+\item Put $X=u+a_z+c_z$, $Y=w+c_z+b_z$ and $(x)_r=x(x+1)\cdots(x+r-1)$. Then
+\begin{equation}\label{ordered}
+ \sR_k=\sum_{h=0}^k\binom kh\,(Y+h+1)_{k-h}\,(c_-+b_-)^h\,(a_++c_+)^h\,(X+h+1)_{k-h} .
+\end{equation}
+\item The operators $\sR_0=1,\sR_1,\sR_2,\dots$ commute, and with $\nu=\mu+k$
+\begin{equation}\label{rec}
+ \sR_{k+1}=\big(\sD(\nu+1)-\sD(\nu)-\cC(\nu)\big)\,\sR_k-k\,\sD(\nu)\,\sR_{k-1} .
+\end{equation}
+\item On the states with one fixed weight $\sR_1$ and $\sR_2$ generate the same algebra as the coefficients of $\sD$.
+\end{enumerate}
+\end{theorem}
+
+For example $\sR_1=(Y+1)(X+1)+(c_-+b_-)(a_++c_+)$. So the phase of moving two spins, for every fourth spin and every common spin, goes back to two commuting operators on three spins. For $u=w=0$ they generate the algebra $\cA$ of \cref{thm:cyclic} on each weight.
+
+\subsection{If the weight is not known}
+
+In \eqref{rec} the weight enters through $\mu$. What is left if we only have the operators $\sR_k$? For $u=w=0$ let $\cB$ be the algebra that is generated by all $\sR_k$ on $V$.
+
+\begin{theorem}{Without the weight}{poles}
+Let $u=w=0$.
+\begin{enumerate}
+\item If two joint eigenvalues of $\sR_1,\sR_2,\dots$ agree in the first four numbers, then they agree in all. Three numbers are not enough.
+\item For the spins $(a,c,b)=(c+1,c,c+1)$ with $c\ge\half$ one needs exactly $4c+2$ operators to generate $\cB$, and $\sR_1,\dots,\sR_{4c+2}$ are enough.
+\end{enumerate}
+\end{theorem}
+
+The second part says that four eigenvalues do not see everything. The missing information sits at a single point, where all $\sR_k$ with $k\ge1$ have the eigenvalue zero. There the operators $\sR_k$ are nilpotent and point in $4c+2$ different directions.
+
+\paragraph{How the proofs go.}
+For \cref{thm:cyclic} we turn the picture. Conjugation by $e^{F_-}$ carries $\sD(s)$ into $\sD(s)+\sB(s)$ and $v$ into $\Omega$, and it is known that the lowering operators $\sB(s)$ produce every state from $\Omega$ (\cref{one}). For \cref{thm:ring} we give each site its own shift. Then a product of values of $\sD$ along a string of numbers vanishes at many
+points, and in the limit it is divisible by a power of $x$. This gives the relations. A count shows that there are no more (\cref{coincide}). For \cref{thm:recover} we use the shifts again. Then there are enough eigenstates, and $F_\pm$ can be computed from the relations of the matrix entries. The result is a polynomial in the shifts, so we may put them to zero (\cref{read}).
+For \cref{thm:highest} we look at the determinant as a polynomial in $2J$ and take the highest coefficient. There one factor of the matrix turns into the projection on one spinor, and the trace becomes the entry $\sD$ (\cref{five}). For \cref{thm:poles} we write the recurrence as a sum over two simple poles (\cref{weightless}).
+
+\paragraph{Relation to the other papers.}
+This paper continues \cite{Moving}. There we asked why a determinant knows a phase, and the answer was an inner product of two vectors. Here we ask how much information this inner product contains for all $d$ and $J$ together. From \cite{Moving} we use the exchange relation, the lemma on the lowering operators, and Theorem 6.1. In the next paper \cite{Condition} the
+aligned state returns. There it generates all states of the five-valent vertex itself.
+
+\paragraph{Similar results elsewhere.}
+The algebra of the coefficients of $\sD$ is called a Gelfand--Tsetlin algebra of the Yangian of $\mathfrak{gl}_2$. Nazarov and Tarasov studied representations of Yangians in which such an algebra is diagonal \cite{NT1998}. In our case it is not diagonal, because the sites have no shifts. For spins $\half$ Gorbounov, Rim\'anyi, Tarasov and Varchenko identified this algebra with the
+cohomology ring of the cotangent space of a flag variety, and the states with the algebra itself \cite{GRTV2013}. Their vector for the element $1$ is the sum of all words. So for spins $\half$ \cref{thm:cyclic,thm:ring} are contained in their Theorem 5.4. Spaces of chains with conditions as in \eqref{flags} were studied by Ding, who calls them partition varieties \cite{Ding1997}. The idea to
+produce a basis by applying commuting operators to one good state is the basis of the separation of variables of Maillet and Niccoli \cite{MN2018}. For higher spins see \cite{MN2021} and \cite{Niccoli2013}. They need shifts in general position, and then there are enough eigenstates.
+
+\paragraph{What is known, and what is new here.}
+The matrix \eqref{M}, its relations and the use of a generating state are standard. For spins $\half$ the first two theorems are known. New to our knowledge are \cref{thm:cyclic,thm:ring} for arbitrary spins without shifts, \cref{thm:three,thm:recover}, the connection with the determinants in \cref{thm:highest}, and \cref{thm:poles}. A search of the literature did not find them. The search
+was not exhaustive.
+
+\section{One state generates all states}\label{one}
+
+We need the relations of the entries of $\sM$. The exchange relation \cite[(2.2)]{Moving} says, for the entries of $\sM$,
+\begin{equation}\label{RTT}
+ (s-t)\,[\sM_{ij}(s),\sM_{kl}(t)]=\sM_{kj}(t)\,\sM_{il}(s)-\sM_{kj}(s)\,\sM_{il}(t).
+\end{equation}
+It also holds if the sites have shifts, that is, if $s+\bs\cdot\vJ_i$ is replaced by $s-\xi_i+\bs\cdot\vJ_i$. For $i=j=k=l$ it says that the operators $\sD(s)$ commute, and for $i=k=1$, $j=l=2$ that the operators $\sB(s)$ commute. The matrix $\sM(s)$ commutes with $\mathbf F+\half\bs$. Written out, this is
+\begin{equation}\label{comm}
+\begin{aligned}
+ [F_-,\sA]&=\sB,&[F_-,\sD]&=-\sB,&[F_-,\sB]&=0,&[F_-,\sC]&=\sD-\sA,\\
+ [F_+,\sA]&=-\sC,&[F_+,\sD]&=\sC,&[F_+,\sC]&=0,&[F_+,\sB]&=\sA-\sD .
+\end{aligned}
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:cyclic}]
+From $[\sD,F_-]=\sB$ and $[\sB,F_-]=0$ we get
+\begin{equation}\label{turn}
+ e^{-F_-}\,\sD(s)\,e^{F_-}=\sD(s)+\sB(s).
+\end{equation}
+So $e^{-F_-}$ carries $\sD(s_1)\cdots\sD(s_r)v$ into the vector $\prod_i(\sD(s_i)+\sB(s_i))\,\Omega$. The operator $\sB$ lowers the weight by one, and $\sD$ keeps it. So the part of this vector with the lowest weight, $S-r$, is $\sB(s_1)\cdots\sB(s_r)\Omega$. By \cite[Lemma 2.1]{Moving}, without shifts, these products span all vectors of the weight $S-r$. By induction on
+$r$ the vectors with at most $r$ factors span all weights from $S-r$ to $S$. So $\cA v=V$.
+
+If $Xv=0$ for some $X\in\cA$, then $X$ vanishes on $\cA v=V$. So the map is injective. Let $Z$ commute with $\cA$, and let $Zv=Xv$ with $X\in\cA$. Then $Z$ and $X$ agree on $\cA v$, and $Z=X$. For the form, take the transpose in a real orthonormal basis of words. It carries each factor of \eqref{M} into the factor with exchanged rows and columns. So
+$\sD(s)^{\mathsf T}$ is the operator $\sD(s)$ for the opposite order of the sites. By the first part for this order, the rows $v^{\mathsf T}X$, $X\in\cA$, span the dual space. If $\br{v,XYv}=0$ for all $X$, then $Yv=0$ and $Y=0$. Finally $F_z\in\cA$, so the projections on the weights belong to $\cA$.
+\end{proof}
+
+\section{Coinciding eigenvalues}\label{coincide}
+
+\subsection{The relations}
+
+Order the words lexicographically, such that the first site with the larger $m_i$ comes first. An off-diagonal term in $\sD=\sM_{22}$ leaves the second row of the auxiliary spinor at some site. The first time this happens, the site is raised. So $\sD(s)$ is upper triangular with the diagonal $\prod_i(s-m_i)$.
+
+A linear combination of the coefficients of $\sD$ takes different values on the finitely many multisets $\cM$. Polynomials in it give the projections on the generalised eigenspaces. They belong to $\cA$. By \cref{thm:cyclic} each of these spaces is the algebra $\cA_\cM$ itself, and the elements of $\cA_\cM$ with the eigenvalue zero are an ideal $\fm$ of nilpotent elements.
+
+\begin{proof}[Proof of \cref{thm:ring}]
+\emph{Factors.} Over $\cA_\cM$ the polynomial $\sD(s)$ is congruent to $\prod_i(s-m_i)^{r_i}$ modulo $\fm$, where the product runs over both lists. The factors belong to different zeros. By Hensel's lemma there is exactly one factorisation $\sD(s)=\prod_iP_i(s-m_i)$ with monic $P_i$ and $P_i(x)\equiv x^{r_i}$ modulo $\fm$. The coefficients of the $P_i$ generate
+$\cA_\cM$.
+
+\emph{A string of values.} For $l\in\half\mathbb Z$, $l\ge0$, let $n_l$ be the number of sites with $j_i\le l$ and $l-j_i$ integral. We claim that in $\cA[x]$
+\begin{equation}\label{string}
+ x^{n_l}\quad\text{divides}\quad\prod_{h=-l}^l\sD(x+h),
+\end{equation}
+where $h$ runs in steps of one. Give the site $i$ the shift $it$ with a variable $t$, and let $\sD_t$ be the entry with these shifts. It is triangular with the diagonal $\prod_i(s-it-m_i)$. These polynomials are different for different words, because the zeros have different coefficients of $t$. Let $i$ be one of the sites that are counted in $n_l$. Then
+$\prod_h\sD_t(it+h)$ has only zeros on the diagonal, since each $m_i$ is one of the numbers $h$. It commutes with the operators $\sD_t(s)$. They are diagonalisable over $\mathbb C(t)$, and their joint eigenspaces are lines. So the product is diagonal in their basis and nilpotent, and hence zero. This means that $\prod_h\sD_t(x+h)$ is divisible by $x-it$ for each of these sites. It is
+therefore divisible by the product of these $n_l$ factors, with a quotient that is a polynomial in $x$ and $t$. For $t=0$ this is \eqref{string}.
+
+\emph{The divisors.} Insert the factorisation into \eqref{string}. The factor $P_i(x+h-m_i)$ is invertible as a power series in $x$, except for $h=m_i$. So for each list and each $l$ of its parity $x^{n_l}$ divides $\prod_{|m_i|\le l}P_i(x)$. If $l$ is large, both have the same degree, the number $n_\infty$ of sites of this parity, and they are equal. Now take $l=|m_i|-1$. The sites with
+$j\le l$ are those where $m_i$ is not possible, so $n_l=n_\infty-N_i$. This also holds if $l<0$. Divide the equality for large $l$ by $x^{n_\infty-N_i}$. We see that the product of all $P_h$ with $|m_h|\ge|m_i|$ divides $x^{N_i}$. If several numbers have the same absolute value, then the product over the first ones also divides $x^{N_i}$. This proves \eqref{div}.
+
+\emph{No other relations.} Let $G$ be a monic polynomial of degree $e$ over a finite-dimensional commutative algebra $R$. Adjoin to $R$ the coefficients of a monic polynomial $P$ of degree $r$ with the relation that $P$ divides $G$. The new algebra is free over $R$ of rank $\binom er$. Indeed, adjoin all zeros of $G$ one by one. This gives a free algebra of rank $e!$. The same
+algebra arises if one first adjoins $P$, then the zeros of $P$, and then those of $G/P$, and the last two steps have the rank $r!\,(e-r)!$. See also \cite{EL2005}.
+
+In \eqref{div} we adjoin $P_1$ as a divisor of $x^{N_1}$, then $P_2$ as a divisor of $x^{N_2}/P_1$, and so on. So the ring that is defined by \eqref{div} has the dimension
+\begin{equation}\label{count}
+ \prod_i\binom{N_i-r_1-\dots-r_{i-1}}{r_i}
+\end{equation}
+for each list. This is the number of words. Indeed, write $m_1$ on $r_1$ of the $N_1$ possible sites. All these sites also admit $m_2$. So $N_2-r_1$ sites are left for $m_2$, and so on. The map from this ring onto $\cA_\cM$ is surjective, and both have the same dimension.
+\end{proof}
+
+\subsection{The geometry}\label{geometry}
+
+Choose $E_1$ in \eqref{flags} first. These are the $r_1$-dimensional subspaces of $\mathbb C^{N_1}$. Given $E_1$, the quotient $E_2/E_1$ is an $r_2$-dimensional subspace of $\mathbb C^{N_2}/E_1$, and so on. So the space of chains is a tower of Grassmann bundles, and it is smooth. Let $P_i(x)$ be the polynomial $\prod(x-\eta)$ over the Chern roots $\eta$ of $E_i/E_{i-1}$. The
+cohomology of the Grassmann bundle of a bundle with the Chern polynomial $G$ arises by adjoining the universal monic divisor $P$ of $G$, see \cite[Section 14.6]{Fulton1998}. Here $G=x^{N_i}/(P_1\cdots P_{i-1})$. So the relations are exactly \eqref{div}. The product of the two rings belongs to the product of the two spaces.
+
+For three spins one and the numbers $1,-1,0$ this is the space of complete flags in $\mathbb C^3$. Its cohomology has the dimensions $1,2,2,1$, and this is the picture on the right of \cref{fig:six}.
+
+\subsection{Three spins}
+
+\begin{proof}[Proof of \cref{thm:three}]
+Write $\sD(s)=s^3-F_zs^2+\sD_1s+\sD_0$. On $\cA_\cM$ the weight is a number.
+
+If the three spins do not have the same parity, then at most two of them can exchange their numbers, and there are one or two words. Let all three have the same parity. Three equal numbers give one word.
+
+\emph{Two equal numbers and a third one.} Let $m$ have the multiplicity two and $m'$ the multiplicity one. If $m'$ comes first, then $P_1=x-\eta$ with $\eta^{N_1}=0$ and $P_2=x^3/P_1$. So the algebra is $\mathbb C[\eta]/(\eta^{N_1})$ with $N_1\in\{1,2,3\}$. If $m$ comes first and $N_1=2$, then $P_1=x^2$, and there is one word. If $N_1=3$, we may exchange the roles again and get
+$\mathbb C[\eta]/(\eta^3)$. The zeros of $\sD$ are $m'+\eta$ and two zeros near $m$. The three displacements have the product polynomial $x^3$. So their sum and the sum of their products in pairs are zero, and
+\[
+ \sD_1=\text{const}-(m'-m)\,\eta .
+\]
+This gives one block.
+
+\emph{Three different numbers.} Let $x,y,-x-y$ be the displacements of $m_1,m_2,m_3$. Again the sum of the products in pairs is zero, and
+\begin{equation}\label{L}
+ \sD_1=\text{const}-L,\qquad L=\alpha x+\beta y,\qquad\alpha=m_1-m_3,\quad\beta=m_2-m_3 .
+\end{equation}
+Here $N_3=3$. If $N_1=1$, then $x=0$ and $y^{N_2-1}=0$. This gives one or two words. If $N_1=N_2=2$, then $x^2=0$ and $y=-x$, which gives two words and $L\ne0$. There remain two cases.
+
+For $N_1=2$, $N_2=3$ the relations are $x^2=0$ and, by dividing $t^3$ by $t-x$, $y^2+xy=0$. So
+\[
+ L^2=\beta\,(2\alpha-\beta)\,xy .
+\]
+Some site admits $m_2$ and not $m_1$. So $|m_1|$ is larger than $|m_2|$ and $|m_3|$, and $2\alpha-\beta=2m_1-m_2-m_3\ne0$. Hence $L^2\ne0$. Since $L^3=0$ and the dimension is four, the blocks are $3$ and $1$.
+
+For $N_1=N_2=N_3=3$ the relations are $x^3=0$ and $y^2+xy+x^2=0$. The degrees $0,1,2,3$ have the dimensions $1,2,2,1$. One finds
+\[
+ L^3=3\alpha\beta(\alpha-\beta)\,x^2y\ne0,\qquad L^4=0 .
+\]
+From degree one to degree two, in the bases $x,y$ and $x^2,xy$, the determinant of $L$ is $\alpha^2-\alpha\beta+\beta^2>0$. So $L$ has the rank $1+2+1=4$. There are two blocks, and since $L^3\ne0=L^4$ they have the sizes $4$ and $2$.
+\end{proof}
+
+\section{Reading off the spins}\label{read}
+
+\subsection{Raising and lowering}
+
+\begin{proof}[Proof of \eqref{shifts}]
+Give the sites shifts $\xi_i$, also in $\cP_\pm(t)=\prod_i(t-\xi_i\pm j_i)$. For shifts in general position no two of the numbers $\xi_i+m_i$ of different sites differ by an integer, and the joint eigenspaces of $\sD(s)$ are lines. They belong to the words $q=(q_1,\dots,q_n)$ with $q_i=\xi_i+m_i$, and $\sD(s)$ has the eigenvalue $\sD_q(s)=\prod_i(s-q_i)$. In an open set of shifts the vector $v$
+has a nonzero part in each of them, because this is so if $v$ generates $V$, and by \cref{thm:cyclic} it does at zero shifts. We take these parts as a basis. Then states are functions of $q$, and $v$ is the function $1$.
+
+\emph{The possible steps.} Let $F_+$ have a nonzero entry from the word $p$ to the word $q$. By \eqref{comm} the entry of $\sC(s)$ is $\delta(s)$ times that of $F_+$, where $\delta=\sD_p-\sD_q$. This is monic of degree $n-1$, since the weight of $q$ is larger by one. By \eqref{RTT} $(s-t)[\sD(s),\sC(t)]=\sD(t)\sC(s)-\sD(s)\sC(t)$. For this entry it says that
+\[
+ \frac{\sD_q(s)}{\delta(s)}-s=\frac{\sD_q(t)}{\delta(t)}-t .
+\]
+So $\sD_q(s)=(s-q_i)\,\delta(s)$ for some $i$, and then $\sD_p(s)=(s-q_i+1)\,\delta(s)$. So $p$ arises from $q$ if $q_i$ is replaced by $q_i-1$. In the same way one sees with $\sB=[\sD,F_-]$ that $F_-$ leads to $q$ only from the words in which one $q_i$ is replaced by $q_i+1$, and $\delta=\sD_q-\sD_p$ is again $\sD_q(s)/(s-q_i)$.
+
+\emph{The entries.} On a site that points in the $x$-direction, $\bs\cdot\vJ_i$ has the value $j_i$ if the auxiliary spinor also points in this direction. So the column $(1,1)^{\mathsf T}$ gives
+\begin{equation}\label{align}
+ (\sC(s)+\sD(s))\,v=\cP_+(s)\,v,\qquad(\sD(s)-\sB(s))\,v=\cP_-(s)\,v .
+\end{equation}
+The second formula arises from the row $(-1,1)$, which belongs to the opposite direction. Take the first formula at the word $q$ and put $s=q_i$. Only one step survives. Its entry of $F_+$ is $\cP_+(q_i)/\sD_q'(q_i)$. In the same way the entry of $F_-$ is $-\cP_-(q_i)/\sD_q'(q_i)$. So for a function $f$ of the words
+\[
+ (F_\pm f)(q)=\pm\sum_i\frac{\cP_\pm(q_i)}{\sD_q'(q_i)}\;f(q\text{ with }q_i\mp1).
+\]
+The polynomial of the word with $q_i\mp1$ is $\sD_q(s)\pm\sD_q(s)/(s-q_i)$, and this is $\sD(s)\pm\cW(s,t)$ at $t=q_i$. By the formula of Lagrange $\sum_ia(q_i)/\sD_q'(q_i)$ is the coefficient of $t^{n-1}$ in the remainder of $a(t)$ modulo $\sD_q(t)$. This proves \eqref{shifts} for an open set of shifts. For a fixed polynomial $p$ both sides are polynomials in the shifts, because one divides
+only by a monic polynomial. So \eqref{shifts} holds for all shifts, and in particular for zero.
+\end{proof}
+
+\subsection{One site after the other}
+
+\begin{lemma}[Two images]\label{images}
+Let $j=j_1$, and let $P_\pm$ be the projections on the eigenvalues $j$ and $-j-1$ of $\bs\cdot\vJ_1$. Then $\sM(j+1)$ and $\sM(-j)$ have the same images as $P_+$ and $P_-$. This is also true if other sites have the spin $j$.
+\end{lemma}
+\begin{proof}
+The factor $s+\bs\cdot\vJ_i$ has the eigenvalues $s+j_i$ and $s-j_i-1$. At $s=j+1$ and at $s=-j$ it is invertible if $j_i\ne j$. If $j_i=j$, it is a multiple of the projection $P_{i,+}$ or $P_{i,-}$ for the site $i$. The sites after the first one can be exchanged by conjugation \cite[(2.7)]{Moving}, and this does not change $\bs\cdot\vJ_1$. So we may assume that the sites with the spin $j$ come first. We have to
+show that the product of their projections, with the same sign, has the image of the first one.
+
+Let $i\ne h$ be two of these sites. On the image of $P_{h,\pm}$ the operator $P_{i,\pm}$ is injective. Otherwise there is a vector on which $\bs\cdot\vJ_i$ and $\bs\cdot\vJ_h$ have the two different eigenvalues, and then $\bs\cdot(\vJ_i+\vJ_h)=-1$ on it. But if the pair spin is $p$, this operator has the eigenvalues $p$ and $-p-1$, and the second one does not occur for $p=0$. So $-1$ is impossible. Both images
+have the same dimension, so $P_{i,\pm}$ maps one onto the other. Apply this from the right to the left.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:recover}]
+By \eqref{shifts} we know $F_\pm$ on all vectors $p(\sD)v$, and these are all. Then \eqref{comm} gives $\sC=[F_+,\sD]$, $\sB=[\sD,F_-]$ and $\sA=\sD+[F_+,\sB]$, so we know $\sM(s)$. By \cref{images} the images of $\sM(j_1+1)$ and $\sM(-j_1)$ are two complementary spaces, and $\bs\cdot\vJ_1$ is $j_1$ on the first one and $-j_1-1$ on the second one. Its four entries contain $\vJ_1$. Divide $\sM(s)$ from the left by
+$s+\bs\cdot\vJ_1$. This gives the matrix for the other sites, and we can go on.
+
+The highest vector $\Omega$ is the part of $v$ with the weight $S$. The vectors $\prod_i(J_i^-)^{r_i}\Omega$ are an orthogonal basis, and their norms follow from the commutators of each spin. So the inner product is known as well.
+\end{proof}
+
+\section{Five spins}\label{five}
+
+We prove \cref{thm:highest}. Let $\uparrow$ be the state in which all $2J$ spinors of the common spin point up.
+
+\begin{proof}[Proof of parts 1 and 2]
+In $\sG_Y^\sharp\,\sG_X$ the passive spinors do not occur. If they point up before, they point up afterwards. So the matrix element between $\uparrow$ and $\uparrow$ contains only the $k$ active spinors, and it does not depend on $J$. To compute it, look at the spinors after $\sG_X$ has acted. The spinor $i$ meets only the factor
+\[
+ u+i+\bs_i\cdot\vX:\qquad\uparrow\;\mapsto\;(u+i+\vX_z)\uparrow+\,\vX_+\downarrow .
+\]
+The values of $\sG_X$ and $\sG_Y$ are symmetric in the active spinors \cite[Section 6.2]{Moving}. So all $\binom kh$ patterns with $h$ spinors down give the same contribution, and we may take the first $h$ spinors. The factors $h+1,\dots,k$ act first and give $(X+h+1)_{k-h}$, and then the first $h$ factors give $\vX_+^{\,h}$. The adjoint of $\sG_Y$ gives in the same way $\vY_-^{\,h}$ and then
+$(Y+h+1)_{k-h}$. This is \eqref{ordered}.
+
+The operator $O=\sG_Y^\sharp\,\sG_X$ is rotation invariant on $V\otimes V_J$. Let $K_\pm$ be the components of the common spin. Let $e_0=\uparrow,e_1,\dots,e_{2J}$ be the magnetic basis of $V_J$, where $K_-e_i$ is a nonzero multiple of $e_{i+1}$, and let $O_{ih}$ be the blocks of $O$. From $[F_-+K_-,O]=0$ one gets $O_{0,h+1}$ as a multiple of $[F_-,O_{0h}]$. From $[F_++K_+,O]=0$ one gets
+$O_{i+1,h}$ from $O_{i,h-1}$ and $[F_+,O_{ih}]$. So $O_{00}=\sR_k$ determines all blocks. The part of $V\otimes V_J$ with the total spin $d$ belongs to the invariants for the fourth spin $d$.
+\end{proof}
+
+\begin{proof}[Proof of parts 3 and 4]
+By \cite[Theorem 6.1]{Moving}
+\begin{equation}\label{from}
+ H_{ab}=(-1)^k\,\frac{(2J)!}{2^k\,(2J-k)!}\;\sG_Y^\sharp\,\sG_X,\qquad H_{ab}=2^{-k}\det\big([s^i]\cD_{ab}s^h\big)_{1\le i\le k,\,0\le h<k} .
+\end{equation}
+Take the matrix element between $\uparrow$ and $\uparrow$. On the right we get $\sR_k$ times a polynomial of degree $k$ in $2J$ with the leading coefficient $(-1)^k2^{-k}$. In the proof of that theorem the fourth spin was eliminated by $\vd=-(\mathbf F+\vK)$, where $\vK$ is the common spin. After this each entry of the determinant is affine in $J$ and $\vK$. Since
+$\vK=\half\sum_i\bs_i$, a product of $h$ components of $\vK$ has between $\uparrow$ and $\uparrow$ the leading term $J^h$ if all components are $K_z$, and a lower degree otherwise. So we get the coefficient of $(2J)^k$ if we keep in each entry only the terms with $J$ or $\vK$ and replace $J$ by $\half$ and $\vK$ by $\half e_z$.
+
+In $\cD_{ab}f=\sD^{(ab)}f_-+\sD^{(cd)}f_+-\tau f$ the first term does not contain $d$. The factor of the site $d$ in $\tau$ becomes $\half(1-\sigma_z)$, the projection on the second row. So the trace turns into the entry $\sD(s)$ of \eqref{Duw}. In the second term the site $c$ gives $\cC(s)$, and the site $d$ gives $s-w-k-F_z=s-\mu-k$, see the formula for $D_dU_{d,+}$ in \cite[Section 6.3]{Moving}. With
+\begin{equation}\label{Lam}
+ \Lambda_kf=\cC(s)\,(s-\mu-k)\,f(s+1)-\sD(s)\,f(s)
+\end{equation}
+we have proved that
+\begin{equation}\label{detR}
+ \sR_k=(-1)^k\det\big([s^i]\Lambda_ks^h\big)_{1\le i\le k,\,0\le h<k} .
+\end{equation}
+In particular the operators $\sR_k$ belong to the algebra generated by the coefficients of $\sD$ and by $F_z$, and they commute.
+
+There is a unique series $g=s^{-1}+O(s^{-2})$ with
+\begin{equation}\label{gser}
+ \cC(s)\,(s-\mu)\,g(s+1)=\sD(s)\,g(s).
+\end{equation}
+Indeed $\sD(s)/(\cC(s)(s-\mu))=1-1/s+O(s^{-2})$, and a coefficient of $g$ of the order $-1-h$ enters first at the order $-2-h$ of the quotient, with the factor $-h$. Put $p_k(s)=\prod_{i=1}^k(s-\mu-i)$ and let $\res$ take the coefficient of $s^{-1}$. We claim that
+\begin{equation}\label{res}
+ \sR_k=(-1)^k\,k!\,\res(p_k\,g) .
+\end{equation}
+Since $(s-\mu-k)\,p_k(s+1)=(s-\mu)\,p_k(s)$, we have $\Lambda_k(p_kg)=0$. The series $p_kg$ begins with $s^{k-1}$, and $\Lambda_ks^h=(h+1-k)s^{h+2}+\cdots$. In \eqref{detR} replace the column of $s^{k-1}$ by the column of the polynomial part of $p_kg$. This does not change the determinant. The new column is minus the column of $\res(p_kg)\,s^{-1}$ and of lower powers. So its only entry
+is $k\,\res(p_kg)$ in the row of $s^1$. What remains is triangular with the diagonal entries $1-k,\dots,-1$. Together with the sign of the position this gives \eqref{res}.
+
+For \eqref{rec} let $k\ge1$ and $\nu=\mu+k$. From \eqref{gser} and since $\res$ does not change if $s$ is replaced by $s+1$,
+\[
+ \res\big(\sD\,p_{k-1}\,g\big)=\res\big(\cC(s)(s-\mu)\,p_{k-1}(s)\,g(s+1)\big)=\res\big(\cC(s-1)\,p_k\,g\big),
+\]
+where we used $(s-\mu-1)\,p_{k-1}(s-1)=p_k(s)$. The polynomial $\sD(s)-\cC(s-1)(s-\nu)$ has the degree two and the leading coefficient $k+1$. Expand it at the points $\nu$ and $\nu+1$. Since $\cC(\nu)$ is the value of $\cC(s-1)$ at $\nu+1$,
+\[
+ \sD(s)-\cC(s-1)(s-\nu)=(k+1)(s-\nu)(s-\nu-1)+\big(\sD(\nu+1)-\sD(\nu)-\cC(\nu)\big)(s-\nu)+\sD(\nu).
+\]
+Multiply by $p_{k-1}\,g$ and take the residue. The left side gives zero, because $(s-\nu)\,p_{k-1}=p_k$. The right side gives \eqref{rec}. For $k=0$ the same computation works with $p_{-1}=1/(s-\mu)$.
+
+On a fixed weight $\mu$ is a number. The first step of \eqref{rec} gives $\sR_1$ as $\sD_1$ plus a number. The second step gives $\sR_2$ as a polynomial in $\sR_1$ minus $\sD(\mu+1)$. So $\sR_1,\sR_2$ generate $\sD_1$ and $\sD_0$.
+\end{proof}
+
+\section{If the weight is not known}\label{weightless}
+
+Let $u=w=0$. We write the recurrence in a way that shows how little it contains.
+
+\begin{proposition}{Two poles}{twopoles}
+Let $L=2c+1$ and
+\[
+ \lambda=F_z-c,\qquad\rho=F_z+c+1,\qquad X=\frac{\sD(c)}L,\qquad Y=-\frac{\sD(-c-1)}L .
+\]
+Put $S_i=\lambda^iX+\rho^iY$. Then $\sR_k$ is $(k-1)!\,S_{k-1}$ plus a polynomial in $S_0,\dots,S_{k-2}$ with numerical coefficients and without a constant term.
+\end{proposition}
+\begin{proof}
+Put $q(t)=g(t+F_z)$. Here $\cC(s)=(s-c)(s+c+1)$, so \eqref{gser} says
+\begin{equation}\label{quot}
+ t\,\frac{q(t+1)}{q(t)}=\frac{\sD(t+F_z)}{(t+\lambda)(t+\rho)}=t-1+\frac X{t+\lambda}+\frac Y{t+\rho} .
+\end{equation}
+The last step is the decomposition into partial fractions, with $\rho-\lambda=L$. Write $q=t^{-1}(1+q_1t^{-1}+q_2t^{-2}+\cdots)$. The coefficient of $t^{-k}$ on the left is $-kq_k$ plus a polynomial in $q_1,\dots,q_{k-1}$. On the right it is $(-1)^{k-1}S_{k-1}$. By \eqref{res} $\sR_k=(-1)^kk!\,\res\big(q(t)\prod_{i=1}^k(t-i)\big)$, and this is $(-1)^kk!\,q_k$ plus a linear combination of
+$1,q_1,\dots,q_{k-1}$ with numerical coefficients. Hence $\sR_k=(k-1)!\,S_{k-1}$ plus a polynomial in the earlier $S_i$. If $X=Y=0$, then $q=1/(t-1)$, and the product contains the factor $t-1$. So $\sR_k=0$ in this case, and the polynomial has no constant term.
+\end{proof}
+
+So $\sR_1,\dots,\sR_k$ generate the same algebra as $S_0,\dots,S_{k-1}$. One may think of two masses $X$ and $Y$ at the positions $\lambda$ and $\rho$, which have the distance $2c+1$. The numbers $S_i$ are the moments of these masses.
+
+\begin{proof}[Proof of \cref{thm:poles}, part 1]
+By triangularity a joint eigenvalue belongs to a word. It gives two masses at two positions, and a mass may be zero. Suppose that two words have the same $\sR_1,\dots,\sR_4$, and so the same $S_0,\dots,S_3$. The difference of their masses lives on at most four positions, and its first four moments vanish. By the determinant of Vandermonde it is zero. So all moments agree.
+
+Three numbers are not enough. For the spins $(a,c,b)=(1,\half,\frac92)$ two words have
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$a_z$&$c_z$&$b_z$&$\sR_1$&$\sR_2$&$\sR_3$&$\sR_4$\\
+\midrule
+$-1$&$-\half$&$\frac72$&$-1$&$0$&$\frac{45}2$&$\frac{1575}2$\\[2pt]
+$0$&$-\half$&$-\frac92$&$-1$&$0$&$\frac{45}2$&$-\frac{315}2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+For the second part let $a=b=c+1$ and $c\ge\half$. For a number $s$ let
+\[
+ Z_s=\pi_{s+c}\,X+\pi_{s-c-1}\,Y,
+\]
+where $\pi_m$ is the projection on the weight $m$. So $Z_s$ collects the masses at the position $s$, and $S_i=\sum_ss^iZ_s$. This is a finite sum over different numbers $s$, so the $Z_s$ are linear combinations of the $S_i$. They belong to $\cB$ and generate it.
+
+We use a simple fact. A finite-dimensional commutative algebra over $\mathbb C$ is a sum of local algebras, one for each joint eigenvalue. Let $\fm$ be the maximal ideal of such a part. Some elements generate the whole algebra if and only if they separate the joint eigenvalues, and in each part, after subtracting their eigenvalues, they span $\fm/\fm^2$. So the number of generators is at least the dimension of each
+$\fm/\fm^2$.
+
+\begin{proof}[Proof of \cref{thm:poles}, part 2]
+Look at the joint eigenvalue at which all $\sR_k$ with $k\ge1$ vanish. Here $X$ and $Y$ have the eigenvalue zero. So the word contains the numbers $c$ and $-c-1$ and a third number $t$, and its weight is $t-1$. The positions of the two masses are $t-1-c$ for $X$ and $t+c$ for $Y$. The number $-c-1$ is possible only at the two outer sites. We use \cref{thm:ring} for each $t$ to see whether $X$ and $Y$ vanish modulo
+the square of the maximal ideal. Recall that $X$ and $Y$ are multiples of the values of $\sD$ at $c$ and at $-c-1$. Let $x$ and $y$ be the displacements of the zeros near $-c-1$ and near $c$.
+\begin{itemize}
+\item \emph{$-c\le t<c$.} There are four words. The displacements $x$ and $y$ are independent modulo squares. To first order $X$ is a nonzero multiple of $y$, and $Y$ is a nonzero multiple of $x$.
+\item \emph{$t=c$.} There are two words, $x^2=0$, and the polynomial for the double number $c$ is $x^3/(\cdot)$ with the constant term zero. So $X=0$, and $Y$ is a nonzero multiple of $x$.
+\item \emph{$t=c+1$.} The middle site has to take $c$. The numbers $c+1$ and $-c-1$ can be exchanged, so $x^2=0$. Here $X=0$, and $Y$ is a nonzero multiple of $x$.
+\item \emph{$t=-c-1$.} There is only one word, and $X=Y=0$.
+\end{itemize}
+So $X$ survives at the $2c$ positions $-2c-1,\dots,-2$, and $Y$ survives at the $2c+2$ positions $0,1,\dots,2c+1$ (\cref{fig:poles}). All other $Z_s$ vanish at this joint eigenvalue.
+
+The $4c+2$ operators $Z_s$ that survive are independent modulo $\fm^2$. Indeed, each position $s$ belongs to only one $t$. So a linear relation between the $Z_s$ modulo $\fm^2$ gives, for each $t$, a relation between $X$ and $Y$ modulo the square of the maximal ideal there. Since they are independent, or one of them is zero, all coefficients vanish. So at least $4c+2$ operators are needed.
+
+They are also enough. Let $G=4c+2\ge4$. By part 1 $\sR_1,\dots,\sR_G$ separate the joint eigenvalues. At the eigenvalue zero $S_0,\dots,S_{G-1}$ are combinations of the $G$ surviving $Z_s$ with a Vandermonde matrix, so they span $\fm/\fm^2$. At any other eigenvalue at least one mass is not zero. Its position $s$ fixes the weight up to two possibilities, $s+c$ and $s-c-1$. So at most the three positions
+$s-L$, $s$ and $s+L$ occur, and $S_0,S_1,S_2$ give the three operators $Z$ there.
+\end{proof}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=1.32cm,y=1cm]
+ \draw[esPlotGrey,->] (-4.3,0)--(3.5,0) node[right,esPlotInk] {position};
+ \foreach \s in {-4,...,3}{\draw[esPlotGrey] (\s,-.07)--(\s,.07); \node[esPlotInk,below] at (\s,-.12) {$\s$};}
+ \foreach \t/\c/\st in {-2/esPlotGrey/dashed,-1/esPlotBlue/solid,0/esPlotWine/solid,1/esPlotAmber/solid,2/esPlotInk/solid}{
+  \pgfmathsetmacro\p{\t-2}\pgfmathsetmacro\q{\t+1}\pgfmathsetmacro\m{(\p+\q)/2}
+  \draw[\c,\st,line width=1.1pt] (\p,.1) .. controls (\p+.25,2.3) and (\q-.25,2.3) .. (\q,.1);
+  \node[esPlotInk,above] at (\m,1.78) {$t=\t$};}
+ \foreach \s in {-3,-2,0,1,2,3}{\fill[esPlotInk] (\s,.1) circle (2.6pt);}
+ \foreach \s in {-4,-1}{\draw[esPlotInk,fill=white] (\s,.1) circle (2.6pt);}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:poles}%
+\schemcap{FIG.\ \theesfig}{\Cref{thm:poles} for the spins $(a,c,b)=(2,1,2)$. Each arc belongs to one value of the third number $t$ and joins the positions of the two masses, at the distance $2c+1=3$. A full dot is a position where a nilpotent operator survives. There are $4c+2=6$ of them, and they are independent. For $t=-2$ there is only one word, and nothing survives.}
+
+\section{The numbers}\label{numbers}
+
+No proof uses the following numbers, except for the table in the proof of \cref{thm:poles}. They come from the program \texttt{direction.py}. It builds all operators from spin matrices and computes with integers modulo the prime $268435399$.
+
+\paragraph{The aligned state.}
+\Cref{thm:cyclic} was tested for $132$ chains with three to six sites. In all $919$ weight spaces, with the total dimension $3595$, the aligned state generates everything.
+
+\paragraph{Coincidences.}
+For the $124$ ordered triples of spins up to $2$ with at most $100$ states the program compares the dimension \eqref{count} with the number of words and computes the blocks of $\sD_1$. The numbers of cases are
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+number of words&$1$&$2$&$3$&$4$&$6$\\
+\midrule
+sizes of the blocks&$1$&$2$&$3$&$3,1$&$4,2$\\
+cases&$1462$&$711$&$68$&$24$&$11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There was no other pattern.
+
+\paragraph{Reading off.}
+Formula \eqref{shifts} was compared with the spin matrices for $12$ chains with two, three or four sites, with products of up to three values of $\sD$, in $96$ cases. \Cref{images} was tested for the first site of each chain. Codex carried out the whole reconstruction for $47$ chains with $129$ sites, in exact arithmetic.
+
+\paragraph{Five spins.}
+The recurrence \eqref{rec} and the sum \eqref{ordered} agree in $720$ cases with $k\le6$, half of them with shifts. In $282$ cases with $k\le3$ the operator $\sR_k$ was also computed directly from the two products of spinor factors in \eqref{strings}. For the spins $(c+1,c,c+1)$ with $c=\half,1,\frac32,2$ the nilpotent operators at the eigenvalue zero span $4,6,8,10$ directions modulo products, and the first $4,6,8,10$ of the
+operators $\sR_k$ reach them, and no fewer.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+After \cite{Moving} I asked Codex again to go on with whatever it found most interesting. In its last round it had found the recurrence \eqref{rec} for the operators $\sR_k$, and that on a fixed weight two of them generate all the others. Now it asked what these operators contain. The answers came in a series of six papers, and the first three of them are in this paper: the
+aligned state and the algebra at a coincidence, the two poles with the growing number of generators, and the way back to every single spin. The other three are in \cite{Condition}. Separate Codex sessions reviewed each paper.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the four papers line by line and found no error in them. It tested all theorems with a program of its own, which is the program of this paper. It joined the papers to this one with one notation. On the way it changed some proofs. Codex had proved the first part of \cref{thm:highest} by showing that certain determinants vanish. Here it follows at once from the spinors in \cite{Moving}. Claude added the
+geometry in \cref{geometry}, and it noticed that for spins $\half$ the first two theorems are known. Codex also has a formula for the number of generators for all triples of spins, and a formula for the numbers $\br{v,Xv}$ as a sum over words. They are not in this paper. Claude wrote \cref{intro,numbers} and made the figures. It searched the literature, and the outside references are its work. The paper has not yet been read by an independent
+human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Ding1997}
+K.~Ding, Rook placements and cellular decomposition of partition varieties, \emph{Discrete Math.} 170 (1997) 107--151;
+doi:\href{https://doi.org/10.1016/S0012-365X(96)00002-7}{10.1016/S0012-365X(96)00002-7}.
+
+\bibitem{EL2005}
+T.~Ekedahl and D.~Laksov, Splitting algebras, symmetric functions and Galois theory, \emph{J. Algebra Appl.} 4 (2005) 59--75;
+doi:\href{https://doi.org/10.1142/S0219498805001034}{10.1142/S0219498805001034}.
+
+\bibitem{Condition}
+J.~Z. Fitch, The last condition, draft (January 2027);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Moving}
+J.~Z. Fitch, Moving one spin around the other three, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Fulton1998}
+W.~Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998;
+doi:\href{https://doi.org/10.1007/978-1-4612-1700-8}{10.1007/978-1-4612-1700-8}.
+
+\bibitem{GRTV2013}
+V.~Gorbounov, R.~Rim\'anyi, V.~Tarasov and A.~Varchenko, Quantum cohomology of the cotangent bundle of a flag variety as a Yangian Bethe algebra, \emph{J. Geom. Phys.} 74 (2013) 56--86;
+doi:\href{https://doi.org/10.1016/j.geomphys.2013.07.006}{10.1016/j.geomphys.2013.07.006}.
+
+\bibitem{MN2018}
+J.~M. Maillet and G.~Niccoli, On quantum separation of variables, \emph{J. Math. Phys.} 59 (2018) 091417;
+doi:\href{https://doi.org/10.1063/1.5050989}{10.1063/1.5050989}.
+
+\bibitem{MN2021}
+J.~M. Maillet and G.~Niccoli, On quantum separation of variables beyond fundamental representations, \emph{SciPost Phys.} 10 (2021) 026;
+doi:\href{https://doi.org/10.21468/SciPostPhys.10.2.026}{10.21468/SciPostPhys.10.2.026}.
+
+\bibitem{NT1998}
+M.~Nazarov and V.~Tarasov, Representations of Yangians with Gelfand--Zetlin bases, \emph{J. reine angew. Math.} 496 (1998) 181--212;
+doi:\href{https://doi.org/10.1515/crll.1998.029}{10.1515/crll.1998.029}.
+
+\bibitem{Niccoli2013}
+G.~Niccoli, Form factors and complete spectrum of XXX antiperiodic higher spin chains by quantum separation of variables, \emph{J. Math. Phys.} 54 (2013) 053516;
+doi:\href{https://doi.org/10.1063/1.4807078}{10.1063/1.4807078}.
+
+\end{thebibliography}
+
+\end{document}

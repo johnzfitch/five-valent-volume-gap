@@ -1,0 +1,16 @@
+Theorem 1.1: the aligned state generates every weight space. 132 chains, 919 weight spaces, dimension 3595
+Theorems 1.2 and 1.3: number of words -> block sizes of the coefficient D_1, with the number of cases
+   1 -> (1,): 1462
+   2 -> (2,): 711
+   3 -> (3,): 68
+   4 -> (3, 1): 24
+   6 -> (4, 2): 11
+Theorem 1.4: 96 shifts by division with remainder, 12 sites from two images
+Theorem 1.5: recurrence against the ordered sum in 720 cases, 1800 commutators, 282 products of spinor strings
+Theorem 1.6, spins 1, 1/2, 9/2: two words with the same first three numbers
+   labels -1, -0.5, 3.5  R_1..R_4 = -1, 0, 45/2, 1575/2
+   labels 0, -0.5, -4.5  R_1..R_4 = -1, 0, 45/2, -315/2
+   spins 1.5, 0.5, 1.5: directions needed where all R_k vanish: 4, reached with R_1..R_4
+   spins 2, 1, 2: directions needed where all R_k vanish: 6, reached with R_1..R_6
+   spins 2.5, 1.5, 2.5: directions needed where all R_k vanish: 8, reached with R_1..R_8
+   spins 3, 2, 3: directions needed where all R_k vanish: 10, reached with R_1..R_10

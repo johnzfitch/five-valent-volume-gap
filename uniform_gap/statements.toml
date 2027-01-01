@@ -13,7 +13,7 @@
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
-This table covers the nineteen current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-one current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -2003,3 +2003,100 @@ status = "open"
 label = "F0G0"
 status = "open"
 
+
+[[paper]]
+key = "direction"
+title = "What One Direction Remembers"
+source = "growth/patterns/direction/direction.tex"
+guide = "growth/patterns/direction/README.md"
+
+[[paper.statement]]
+label = "thm:cyclic"
+status = "open"
+
+[[paper.statement]]
+label = "thm:ring"
+status = "open"
+
+[[paper.statement]]
+label = "thm:three"
+status = "open"
+
+[[paper.statement]]
+label = "thm:recover"
+status = "open"
+
+[[paper.statement]]
+label = "thm:highest"
+status = "open"
+
+[[paper.statement]]
+label = "thm:poles"
+status = "open"
+
+[[paper.statement]]
+label = "images"
+status = "open"
+
+[[paper.statement]]
+label = "prop:twopoles"
+status = "open"
+
+
+[[paper]]
+key = "condition"
+title = "The Last Condition"
+source = "growth/patterns/condition/condition.tex"
+guide = "growth/patterns/condition/README.md"
+
+[[paper.statement]]
+label = "thm:six"
+status = "open"
+
+[[paper.statement]]
+label = "thm:cut"
+status = "open"
+
+[[paper.statement]]
+label = "thm:aligned"
+status = "open"
+
+[[paper.statement]]
+label = "thm:poly"
+status = "open"
+
+[[paper.statement]]
+label = "thm:last"
+status = "open"
+
+[[paper.statement]]
+label = "thm:exceptions"
+status = "open"
+
+[[paper.statement]]
+label = "rel"
+status = "open"
+
+[[paper.statement]]
+label = "alt"
+status = "open"
+
+[[paper.statement]]
+label = "eigen"
+status = "open"
+
+[[paper.statement]]
+label = "enough"
+status = "open"
+
+[[paper.statement]]
+label = "prop:props"
+status = "open"
+
+[[paper.statement]]
+label = "zero"
+status = "open"
+
+[[paper.statement]]
+label = "explicit"
+status = "open"
