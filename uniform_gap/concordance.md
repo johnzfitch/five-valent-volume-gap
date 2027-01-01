@@ -12,7 +12,7 @@ All other papers keep their numbers.
 
 ## Proved in Lean
 
-[Every statement, and what is proved in Lean](statements.md) goes through all current papers, with the new and the old numbers and the names of the Lean theorems. The Lean proofs were written for the drafts. They prove the statements that the table marks as proved, but they do not check every argument of the text. [`lean/COVERAGE.md`](../lean/COVERAGE.md) has more detail, with the numbers of the drafts, and [`lean/FINDINGS.md`](../lean/FINDINGS.md) lists the passages that the Lean proofs do not follow.
+[Every statement, and what is proved in Lean](statements.md) goes through all current papers, with the new and the old numbers and the names of the Lean theorems. The Lean proofs were written for the drafts. They prove the statements that the table marks as proved, but they do not check every argument of the text. [`lean/COVERAGE.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/COVERAGE.md) has more detail, with the numbers of the drafts, and [`lean/FINDINGS.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FINDINGS.md) lists the passages that the Lean proofs do not follow.
 
 ## Growth with the Common Spin
 

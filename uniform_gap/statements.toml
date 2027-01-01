@@ -17,7 +17,7 @@ This table covers the seventeen current papers. For every theorem, proposition, 
 - **Another way**: the Lean proof of the main theorems does not use this step, so the step itself is not checked.
 - **Not in Lean**: no formal proof.
 
-Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](../lean/COVERAGE.md) use. [`lean/FINDINGS.md`](../lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too.
+Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/COVERAGE.md) use. [`lean/FINDINGS.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too.
 
 `statements.py` writes this page from [`statements.toml`](statements.toml) and the papers.
 """
@@ -77,7 +77,7 @@ transform = "All the Waves of One End"
 key = "volume-gap"
 title = "The Volume Gap at Five-Valent Vertices"
 source = "../lqg_volume_gap.tex"
-guide = "../README.md"
+guide = "https://github.com/johnzfitch/five-valent-volume-gap/blob/main/README.md"
 
 [[paper.statement]]
 label = "thm:nf-intro"

@@ -20,6 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent / "lean"
+WEB = "https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/"
 KINDS = {"theorem": "Theorem", "proposition": "Proposition", "lemma": "Lemma", "corollary": "Corollary",
          "boxedlemma": "Lemma", "boxedcorollary": "Corollary"}
 PREFIX = {"theorem": "thm", "proposition": "prop", "boxedlemma": "blem", "boxedcorollary": "bcor"}
@@ -111,6 +112,8 @@ def names(root, libraries):
 
 
 def main():
+    if not LEAN.is_dir():
+        sys.exit("run this in the repository five-valent-volume-gap, which has the folder lean/")
     data = tomllib.loads((HERE / "statements.toml").read_text(encoding="utf-8"))
     libraries, papers, archive = data["libraries"], data["paper"], data["archive"]
     bad = []
@@ -125,7 +128,7 @@ def main():
             bad.append(f"{paper}: unknown library in {full}")
         if (libraries.get(lib) or "--lean" in sys.argv) and full not in where:
             bad.append(f"{paper}: no {full} in Lean")
-        return f"[`{short}`](../lean/{where[full]})" if libraries.get(lib) and full in where else f"`{full}`"
+        return f"[`{short}`]({WEB}{where[full]})" if libraries.get(lib) and full in where else f"`{full}`"
 
     def cells(row, paper):
         ns = row.get("lean", [])
