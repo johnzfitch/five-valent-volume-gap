@@ -62,7 +62,7 @@ conserved sum of four digamma functions, the energy. We expand both in the inver
 contains everything. That it has a rational solution fixes the squared level as a function of the momentum. The logarithmic derivative of the solution at exponent one is the
 energy. Its argument at an imaginary exponent is the phase that selects the momentum. Three facts follow. The first two powers of the energy in the momentum
 are never corrected, apart from the mean of two neighbouring digammas at the large spin. The corrections have poles only at the negatives of odd squares,
-and we give the first residue at each of them. At whole exponents the equation is exact at finite spin, and the exponents turn out to be the spins of the neighbouring pairs.
+and we give the first residue at each of them. At whole exponents the equation is exact at finite spin, and it is the equation of the state itself, written for the neighbouring pairs.
 
 \smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 33C45, 39A06, 41A60, 47B36.
 \end{quote}
@@ -171,25 +171,25 @@ For $d=1,3,5$ the residues are $-\frac18$, $-\frac{729}{524288}$ and $-\frac{102
 
 \subsection{Whole exponents}
 
-The last result has no expansion in it. On an eigenvector let $\sqrt{\mu_l}F_l$, with $\mu_l=(2l+1)/(l(l+1))$, be the amplitude that both pairs $23$ and $45$ have the spin $l$, $1\le l\le A-1$, and put $F_0=0$. For $s=1,2,\dots$ let
+The last result has no expansion in it. Couple the spins $2,3$ to $l$, the spins $4,5$ to $c$, and then both to spin one, with the usual real Clebsch--Gordan coefficients, and multiply the basis vector by $(-1)^l$. This is the basis of \cite[Section 2]{Low}. In it let
+$\sqrt{\mu_l}F_l$, with $\mu_l=(2l+1)/(l(l+1))$, be the amplitude of an eigenvector at the spins $(l,l)$ of the pairs $23$ and $45$, $1\le l\le A-1$, and put $F_0=0$. The signs between the $F_l$ matter here. Without the factor $(-1)^l$ the next formulas fail for every $A\ge3$. For $s=1,2,\dots$ let
 \begin{equation}\label{wholemoments}
  m_s=\sum_{l=1}^{A-1}\mu_l\,f_s(l)\,F_l,\qquad f_s(l)=\frac{\Gamma(l+1+s)}{\Gamma(l+1-s)}=\prod_{i=0}^{s-1}\big(l(l+1)-i(i+1)\big).
 \end{equation}
 
-\begin{theorem}{The exponent is a spin}{crossed}
-For every $B$ and every positive level $u$ of $2T/A$,
+\begin{theorem}{Whole exponents and the crossed pairs}{crossed}
+For every $B$ and every positive level $u=u_j$ of $2T/A$,
 \begin{equation}\label{momentrec}
  u^2m_s=4\epsilon s(s+1)m_{s+1}-4s^2\big(1-\epsilon(2s^2+2s+1)\big)m_s-4s^3(s-1)(1-\epsilon s^2)m_{s-1},\qquad m_A=0,
 \end{equation}
 and for $r=1,\dots,A-1$
 \begin{equation}\label{crossing}
- F_r-F_{r-1}=\pm\frac{u}{A^2-1}\,\sum_{s=1}^{r}\frac{(-1)^{s-1}\,m_s}{(s-1)!\,s!\,\prod_{i=2}^s(A^2-i^2)}\;r\prod_{i=1}^{s-1}(r^2-i^2),
+ F_r-F_{r-1}=(-1)^{j-1}\frac{u}{A^2-1}\,\sum_{s=1}^{r}\frac{(-1)^{s-1}\,m_s}{(s-1)!\,s!\,\prod_{i=2}^s(A^2-i^2)}\;r\prod_{i=1}^{s-1}(r^2-i^2),
 \end{equation}
-with one sign for the whole eigenvector. The sum over $s$ is, up to a factor that depends on $r$ only, the amplitude that the pairs $34$ and $52$ have the spins $r-1$ and $r$ in one order or the other.
+If $\sum_l\mu_lF_l^2=1$, the amplitude that the pairs $34$ and $52$ have the spins $(r-1,r)$ is, up to sign, $\sqrt{L_r}/(A^2-1)$ times the sum over $s$, with $L_r=r(1-\epsilon r^2)$. The same holds for $(r,r-1)$.
 \end{theorem}
 
-The left side is the amplitude, up to the same factor, that the pairs $23$ and $45$ have the spins $r-1$ and $r$. So \eqref{crossing} is the symmetry of the vertex under a cyclic shift of the four outer spins, written in moments. For $r=1$ it says $(A^2-1)F_1=\pm u\sum_l(2l+1)F_l$.
-In the matrices that we computed the sign for the $j$-th level is $(-1)^{j-1}$.
+The amplitudes that the pairs $23$ and $45$ have these spins are, up to a phase, $\sqrt{L_r}/u$ times the left side. So \eqref{crossing} is the symmetry of the vertex under a cyclic shift of the four outer spins, written in moments. For $r=1$ it says $(A^2-1)F_1=(-1)^{j-1}u\sum_l(2l+1)F_l$.
 
 \begin{schemfigure}
 \begin{tikzpicture}[font=\footnotesize,>=stealth]
@@ -274,7 +274,7 @@ spins $(l,l)$ give, through their moments with whole exponents, the amplitudes o
 \paragraph{How the proofs go.}
 \Cref{known} collects what we use from \cite{Mirror}. \Cref{zero} treats the momentum zero, where the two ends of the spin chain can be compared by their fluxes. \Cref{row} replaces the energy, which is quadratic in the state, by a linear functional. This is the step that makes
 moments useful. \Cref{high,back} compute the moments with high powers, where only one end contributes, and return to the first power by an exact recurrence. This proves \eqref{energy}. \Cref{exponent} changes the test functions and finds \eqref{ric}. \Cref{smallproof,argument,evensquares,oddsquares} prove the
-theorems on small momentum, on the phase and on the poles, and \cref{whole} the theorem on whole exponents. \Cref{whole} can be read alone.
+theorems on small momentum, on the phase and on the poles, and \cref{whole} the theorem on whole exponents. \Cref{whole} needs only the matrices and the first lines of \cref{known,row}, and no expansion.
 
 \paragraph{Relation to the other papers.}
 The leading rule is proved in \cite{Low}. The expansion of the squared level and of the phase to all orders, for arbitrary outer spins, is \cite[Theorem 1.2]{Mirror}. We use its construction, with $x=y=z=0$. The energy and its conservation are in \cite{Conserved}. Its leading value
@@ -776,7 +776,7 @@ At an even square the direct path contains a step with the coefficient zero. Tha
 
 \section{Whole exponents and the crossed pairs}\label{whole}
 
-Here nothing is expanded, and $B$ is arbitrary. We prove \cref{thm:crossed}. Let $u$ be one of the $A-1$ positive levels of $2T/A$, so $\cD F=u^2F$ with $F_0=0$. For $s=1,2,\dots$ and $r=0,1,\dots$ let
+Here nothing is expanded, and $B$ is arbitrary. We prove \cref{thm:crossed}. Let $u$ be one of the $A-1$ positive levels of $2T/A$, so $\cD F=u^2F$ with $F_0=0$, in the basis of \cref{thm:crossed}. For $s=1,2,\dots$ and $r=0,1,\dots$ let
 \begin{equation}\label{bs}
  b_s(r)=r\prod_{i=1}^{s-1}(r^2-i^2),\qquad a_s=\prod_{i=2}^s\frac{-1}{i(i-1)(A^2-i^2)}=\frac{(-1)^{s-1}}{(s-1)!\,s!\,\prod_{i=2}^s(A^2-i^2)}\quad(s<A).
 \end{equation}
@@ -785,7 +785,7 @@ Here nothing is expanded, and $B$ is arbitrary. We prove \cref{thm:crossed}. Let
 For whole $s$ the functions $f_s$ of \eqref{wholemoments} are polynomials in $X$ that are zero at $l=0$. So \eqref{f} holds on the grid, and the symmetry of $\cD$ gives \eqref{momentrec}. On $1\le l\le A-1$ the function $f_A$ is zero. So $m_A=0$, and the numbers $m_1,\dots,m_{A-1}$ satisfy a finite system. By \cref{row} $m_1\ne0$.
 
 \paragraph{The differences.}
-Put $G=\nabla F$. The difference of \eqref{rec} at $l=r$ and $l=r-1$ is $\widehat{\cD}G=u^2G$ with
+Put $G=\nabla F$. The difference of \eqref{rec} at $l=r$ and $l=r-1$, where the row $l=0$ is zero, is $\widehat{\cD}G=u^2G$ with
 \begin{equation}\label{hat}
  (\widehat{\cD}G)_r=-\frac{r(r+1)}{r+\frac12}\big(L_{r+1}G_{r+1}-L_rG_r\big)+\frac{(r-1)r}{r-\frac12}\big(L_rG_r-L_{r-1}G_{r-1}\big),\qquad1\le r\le A-1 .
 \end{equation}
@@ -829,20 +829,40 @@ $\norm\xi^2=\sum_l(2l+1)l(l+1)=\half A^2(A^2-1)$ and $L_1=(A^2-1)/A^2$. So
 \[
  \kappa_j=\pm\frac{u_j}{A^2-1} .
 \]
-This is \eqref{crossing}. \hfill$\square$
+This is \eqref{crossing} up to the sign. The calculation also gives the length of $q_r$, and
+\begin{equation}\label{unit}
+ \Big\langle\frac{q_r}{\norm{q_r}},x^{(j)}\Big\rangle=\pm\,y_r^{(j)} ,
+\end{equation}
+with a sign that depends on $j$ only.
+
+\paragraph{The sign.}
+For $r=1$ the formula says $F_1=\kappa_jm_1$. So the sign of $\kappa_j$ is the sign of $x_1\langle q_1,x\rangle$ for $x=x^{(j)}$. Let $X$ also denote the multiplication by $l(l+1)$, and put $\cD_t=\cD+tX$ for $t\ge0$, in orthonormal coordinates. In the coordinates $x_l$ this matrix is tridiagonal, and its entries next to the diagonal are those of
+$\cD$, which are negative. The same is true in the basis $q_r/\norm{q_r}$. Indeed $\cD$ has there the symmetric form of $\widehat{\cD}$, by \eqref{unit}, with the entries $-\frac{r(r+1)}{r+1/2}\sqrt{L_rL_{r+1}}$. And $q_r$ is $\sqrt{\mu_l}\,X$ times a polynomial in $X$ of degree $r-1$, whose leading coefficient $a_rb_r(r)$ has the sign
+$(-1)^{r-1}$. Since the $q_r$ are orthogonal, $X$ is tridiagonal in this basis too, and its entry between $r$ and $r+1$ has the sign of $a_rb_r(r)\,a_{r+1}b_{r+1}(r+1)$, which is negative.
+
+So for every $t\ge0$ the eigenvalues of $\cD_t$ are simple, and for each eigenvector $x$ neither $x_1$ nor $\langle q_1,x\rangle$ is zero. Hence the sign of $x_1\langle q_1,x\rangle$ for the $j$-th eigenvalue from below does not depend on $t$. Let $t\to\infty$. The eigenvector, with $x_j>0$, tends to the $j$-th basis vector, and
+$\langle q_1,x\rangle$ becomes positive, since $q_1=\xi$ has positive entries. In the rows $l<j$ the eigenvalue minus the diagonal entry grows like $t\big(j(j+1)-l(l+1)\big)$, while the entries next to the diagonal are fixed and negative. Going down from the first row one sees that $x_l$ and $x_{l+1}$ have opposite signs for all $l<j$, when $t$ is large.
+So $x_1$ has the sign $(-1)^{j-1}$. This proves \eqref{crossing}.
+
+\paragraph{The pairs $34$ and $52$.}
+Denote by $|a,b\rangle$ the state in which the pairs $34$ and $52$ have the spins $a$ and $b$. On these states $\sY$ is $r(r+1)$ for $a=b=r$, and $r^2$ for $\{a,b\}=\{r-1,r\}$. Since $r^2<r(r+1)<(r+1)^2$, the vector $q_r$ is a combination of $|r-1,r\rangle$ and $|r,r-1\rangle$. Let $\Pi$ exchange the spins $2$ with $4$ and $3$ with $5$.
+It commutes with $T$, and it exchanges the pairs $23$ and $45$, and also $34$ and $52$. Two spins that are coupled to spin one give
+\[
+ \Pi|a,b\rangle=(-1)^{a+b-1}|b,a\rangle,
+\]
+and the same rule holds for the pairs $23$ and $45$. So $\Pi=-1$ on the sources. The outputs of an eigenvector are $2T/(Au)$ times its source part, so $\Pi=-1$ on the whole eigenvector. Hence its amplitudes at $|r-1,r\rangle$ and $|r,r-1\rangle$ are opposite, and $q_r/\norm{q_r}=\pm(|r-1,r\rangle-|r,r-1\rangle)/\sqrt2$. The outputs are orthogonal to $q_r$. So
+each of the two amplitudes is $\pm\langle q_r,x\rangle/(\sqrt2\,\norm{q_r})$, where $x$ is the source part, and $\norm{q_r}=(A^2-1)/\sqrt{2L_r}$ by the calculation above. This is the last statement of \cref{thm:crossed}. \hfill$\square$
 
 \paragraph{What the formula means.}
-The eigenvalue $r^2$ of $\sY$ is the mean of $(r-1)r$ and $r(r+1)$. So $q_r$ is the direction in the space of the sources in which the pairs $34$ and $52$ have the spins $r-1$ and $r$. The calculation gives its length, and
-\begin{equation}\label{unit}
- \Big\langle\frac{q_r}{\norm{q_r}},x^{(j)}\Big\rangle=\pm\,y_r^{(j)} .
-\end{equation}
-On the right is the amplitude of the outputs with the spins $r-1$ and $r$ of the pairs $23$ and $45$. The equality of the two lists, up to one sign, is what the cyclic shift $2\to3\to4\to5\to2$ of four equal spins demands. The shift commutes with $T$, so the eigenvector of a simple level can only get a phase. The proof above does not use the shift. It finds the symmetry again in the recurrence of the moments.
+On the right of \eqref{unit} is, up to a factor $\sqrt2$ and a phase, the amplitude of the outputs with the spins $r-1$ and $r$ of the pairs $23$ and $45$. The equality of the two lists, up to one sign, is what the cyclic shift $2\to3\to4\to5\to2$ of four equal spins demands. The shift commutes with $T$, so the eigenvector of a simple level can only get a phase.
+The proof above does not use the shift. It finds the symmetry again in the recurrence of the moments.
 
-So at a whole exponent $s$ the test $f_s$ is one coefficient in the change from one pairing to the neighbouring one. The equation \eqref{momentrec} for the moments is the equation for the state, read in the other pairing. The functional of \cref{exponent} continues this reading to complex $s$.
+The coefficient that leads from the spins $(l,l)$ of the pairs $23,45$ to the spins $r-1,r$ of the pairs $34,52$ is a combination of the tests $f_1,\dots,f_r$, and $f_r$ enters for the first time at the spin $r$. In the polynomials $b_s$ the equation \eqref{momentrec} for the moments is the equation for the state, read in the other pairing. The functional of
+\cref{exponent} continues this reading to complex $s$.
 
 \section{The numbers}\label{numbers}
 
-No proof uses the following numbers. They come from the programs \texttt{equation.py} (exact arithmetic) and \texttt{moments.py} (floating point, with up to $70$ digits).
+No proof uses the following numbers. They come from the programs \texttt{equation.py} (exact arithmetic), \texttt{moments.py} and \texttt{states.py} (floating point, with up to $70$ digits).
 
 \paragraph{The series.}
 The equations \eqref{ric} and \eqref{ratio} were solved through $\epsilon^5$. Through $\epsilon^3$ the results agree with the construction by operators at the two ends, which is a separate program. After \eqref{firstorder} the next terms are
@@ -880,7 +900,7 @@ The coefficients of $w^4$ in $D_1,D_2,\dots$ are, by \eqref{K},
 At $n=10,20,\dots,60$ the quotient of the coefficient $n$ and the one before differs from $-2n(2n-1)/(4\pi^2)$ by less than two per cent. This is the growth of the coefficients $\bern{2n}/(2n)$ in \eqref{em}. So these series very probably diverge for every $\epsilon$, like the one for the digamma function. We have no proof of this.
 
 \paragraph{Whole exponents.}
-Both parts of \cref{thm:crossed} were tested for all positive levels at $A=2,3,4,5,8,13,16,24$, with $60$ digits. The largest error is $2\cdot10^{-44}$. In all these cases the sign in \eqref{crossing} is $(-1)^{j-1}$ for the $j$-th level, if the levels are counted from below. We have not proved this.
+Both parts of \cref{thm:crossed} were tested for all positive levels at $A=2,3,4,5,8,13,16,24$, with $60$ digits. The largest error is $2\cdot10^{-44}$, and the signs are those of \eqref{crossing}. The program \texttt{states.py} does not use the formulas of the paper. It applies $T$ with ladder operators and builds the states of both couplings from Clebsch--Gordan coefficients, for $B=\half,1,\frac32,\dots,4,5,\frac{13}2$. The theorem holds there for all positive levels within $10^{-52}$, including the amplitudes of the pairs $34$ and $52$.
 
 \section{How the results were found, and the use of AI}\label{history}
 
@@ -888,7 +908,8 @@ A session of OpenAI's Codex found \cref{thm:main,thm:low,thm:odd} and wrote them
 
 \paragraph{Use of AI.}
 A session of Anthropic's Claude read the four papers line by line and found no error. It followed the estimates without deriving all of them a second time. It solved the equation in the exponent again with a program of its own, and tested all statements on finite matrices. When it read the equation at whole numbers, it found the symmetry under the change of the
-pairs in numbers. \Cref{thm:crossed} and its proof in \cref{whole} are its work. It joined the papers to this one with one notation, wrote \cref{intro,whole,numbers} and \texttt{moments.py}, and made \cref{fig:poles}. The core of \texttt{equation.py} is a program of the Codex session. It searched the literature, and the outside references are its work. The paper has not yet been read by an
+pairs in numbers. \Cref{thm:crossed} and its proof in \cref{whole} are its work. A second Claude session then checked this theorem from the definition of $T$, with programs of its own. It found that the first version did not fix the signs of the basis, and that the statement on the pairs $34$ and $52$ lacked a proof. Both are corrected. The proof of the sign $(-1)^{j-1}$ is also its work, and the
+first session checked it. The first session also joined the papers to this one with one notation, wrote \cref{intro,whole,numbers} and \texttt{moments.py}, and made \cref{fig:poles}. The core of \texttt{equation.py} is a program of the Codex session. It searched the literature, and the outside references are its work. The paper has not yet been read by an
 independent human expert, and it has not been formalised.
 
 \begin{thebibliography}{99}\small

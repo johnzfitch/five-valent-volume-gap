@@ -34,7 +34,7 @@ $$
 q^2=40d^2-32d-152-8\,|3d+5|\,\sqrt{(d-2)^2+(d-3)^2}.
 $$
 
-- For the fourth spin J − ½ this is Theorem 7.2 of [*The Volume Gap at Five-Valent Vertices*](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lqg_volume_gap.pdf), "The sharp slope", in another variable. It is proved there for every J ≥ 3/2.
+- For the fourth spin J − ½ this is Theorem 7.2 of [*The Volume Gap at Five-Valent Vertices*](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lqg_volume_gap.pdf), "The sharp slope", in another variable. It is proved there for every J ≥ 3/2. For J = 1 it fails: it gives 0, and the least nonzero level has q² = 224. The first version of [*Two Reflections at Fixed Common Spin*](reflections.pdf) left this case out, and the Lean proof of Appendix A found it.
 - For the fourth spin J + ½ it is the same formula with −1 − J in place of J. This change leaves J(J + 1) as it is. Appendix A of [*Two Reflections at Fixed Common Spin*](reflections.pdf) proves it for every J ≥ ½.
 - So the constant 2√(18 − 2√41) of Conjecture 11.1 in that paper and the slope 4√(10 − 6√2) belong to one formula. The first is its value at d = −2, and the second is its growth for large J.
 - Under the root there is always a sum of two consecutive squares: 41 = 4² + 5², 61 = 5² + 6², 5 = 1² + 2², 13 = 2² + 3². At J = 5/2 it is 3² + 4² = 5², and the root disappears.
