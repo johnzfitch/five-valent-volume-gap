@@ -1,6 +1,6 @@
 # The three pairings on one state
 
-A draft of 31 December 2026. No independent expert has read it, and there is no formal proof.
+A draft of 31 December 2026. No independent expert has read it. Theorem 1.1 is proved in Lean 4. These files are not public yet, and [the table](../../../statements.md#the-three-pairings-on-one-state) says what they cover.
 
 - *The Three Pairings on One State*, 12 pages: [`pairings.pdf`](pairings.pdf), source [`pairings.tex`](pairings.tex)
 

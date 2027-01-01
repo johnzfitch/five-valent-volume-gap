@@ -1,8 +1,8 @@
 # Growth with the Common Spin
 
-Draft of 31 December 2026, 59 pages: [`common_spin.pdf`](common_spin.pdf), source [`common_spin.tex`](common_spin.tex). No independent expert has read it. All its theorems are proved in Lean 4. [Proved in Lean](../concordance.md#proved-in-lean) has the list.
+Draft of 31 December 2026, 59 pages: [`common_spin.pdf`](common_spin.pdf), source [`common_spin.tex`](common_spin.tex). No independent expert has read it. All its theorems are proved in Lean 4, and [the table](../statements.md#growth-with-the-common-spin) has the list.
 
-It puts together three drafts: [*The Three-Spin Limit of the Five-Valent Volume Operator*](../chirality/README.md), [*The Sharp Slope on Every Fixed-Difference Ray*](../slope/README.md) and [*The Cost of Lower Degrees in the Five-Spin Problem*](../layers/README.md). [Old and new numbers](../concordance.md) says where each statement went.
+It replaces three drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 
 Let T be the equal-weight operator, J the common spin, and A ≤ B ≤ C ≤ D the four outer spins. Write q for the modulus of a nonzero eigenvalue of 8T.
 
@@ -19,7 +19,7 @@ The paper uses Sections 2 and 3 of *A Uniform Volume Gap at Equal Weights*, whic
 
 ## The programs
 
-The programs are in the folders of the three drafts. Three of them prove something here. The others are checks, and the guides there describe them.
+The programs are in [`chirality`](../chirality/README.md), [`slope`](../slope/README.md) and [`layers`](../layers/README.md). Three of them prove something here. The others are checks, and the guides there describe them.
 
 | Program | What it proves | Where |
 |---|---|---|

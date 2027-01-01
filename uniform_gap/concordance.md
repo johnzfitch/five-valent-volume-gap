@@ -1,57 +1,18 @@
-# Old and new numbers, and what is proved in Lean
+# Old and new numbers
 
-| | Paper | Put together from |
-|---|---|---|
-| 1 | [*A Uniform Volume Gap at Equal Weights*](house_style/equal_weight_gap.pdf) | keeps its numbers |
-| 2 | [*The Sharp Five-Valent Gap at Common Spin One Half*](sharp/sharp.pdf) | keeps its numbers |
-| 3 | [*Growth with the Common Spin*](common_spin/common_spin.pdf) | three drafts |
-| 4 | [*The Square-Root Law*](square_root_law/square_root_law.pdf) | four drafts |
-| 5 | [*One Phase for the Low Levels*](one_phase/one_phase.pdf) | seven drafts |
-| 6 | [*Two Reflections at Fixed Common Spin*](growth/patterns/every-common-spin/reflections.pdf) | keeps its numbers |
-| 7 | [*Hearing the Spins*](hearing/hearing.pdf) | two drafts |
-| 8 | [*Waves at the Ends*](waves/waves.pdf) | two drafts |
-| 9 | [*The Three Pairings on One State*](growth/patterns/three-pairings/pairings.pdf) | keeps its numbers |
-| 10 | [*Prescribing the Mean up to the Boundary*](growth/patterns/boundary/boundary.pdf) | keeps its numbers |
-| 11 | [*The Other Conserved Quantity*](growth/patterns/conserved/conserved.pdf) | a new draft |
-| 12 | [*What the Three Pairings Measure*](growth/patterns/digammas/digammas.pdf) | a new draft |
-| 13 | [*Low Levels at Fixed Common Spin*](growth/patterns/low-levels/low_levels.pdf) | a new draft |
-| 14 | [*Which Frequencies Can the Mean See?*](growth/patterns/boundary-orders/orders.pdf) | a new draft |
-| 15 | [*The Mirror Image of the Low Levels*](growth/patterns/mirror/mirror.pdf) | a new draft |
-| 16 | [*One Equation in the Exponent*](growth/patterns/exponent/exponent.pdf) | a new draft |
+Five of the current papers were put together from eighteen drafts. The tables below say where each section, statement and numbered equation of a draft is now. The drafts are in the [archive](archive/README.md). Their programs are still in the old folders, and the guides there use the numbers of the current papers.
 
-Five of the papers were put together from eighteen drafts. The tables after the next section say where each section, statement and numbered equation of a draft is now. The drafts are still in their folders, and so are the programs, whose guides use the old numbers.
+- [*Growth with the Common Spin*](#growth-with-the-common-spin), from three drafts
+- [*The Square-Root Law*](#the-square-root-law), from four drafts
+- [*One Phase for the Low Levels*](#one-phase-for-the-low-levels), from seven drafts
+- [*Hearing the Spins*](#hearing-the-spins), from two drafts
+- [*Waves at the Ends*](#waves-at-the-ends), from two drafts
+
+All other papers keep their numbers.
 
 ## Proved in Lean
 
-The statements in this table are proved in Lean 4 with Mathlib. The proofs were written by Anthropic's Claude in December 2026. They have no `sorry`, take no computation as a hypothesis, and use only Lean's three standard axioms. [`lean/COVERAGE.md`](../lean/COVERAGE.md) goes through the papers statement by statement, with the lemmas, and uses the old numbers.
-
-| Paper | Statement | Old number | Lean |
-|---|---|---|---|
-| 1 | Theorem 1.1 | | `uniform_gap` |
-| 1 | Corollary 1.2 | | `volumes_accumulate_iff_halfspace`, `vertex_gap_iff_halfspace` |
-| 2 | Theorem 1.1 | | `sharp_gap`, `sharpQ_strictMonoOn`, `sharp_gap_all` |
-| 2 | Theorem 1.2 | | `phase_card`, `phase_quantisation`, `phase_count`, `phase_expansion`, `phase_limit` |
-| 3 | Theorem 1.1 | *Sharp Slope*, Theorem 1.1 | `sharp_slope'`, `ray_slope'`, `three_spin_attained` |
-| 3 | Theorem 1.2 | *Sharp Slope*, Theorem 1.2 | `finite_region_any_order` |
-| 3 | Theorem 1.3 | *Lower Degrees*, Theorem 1.1 | `spin_growth_any_order` |
-| 3 | Theorem 1.4 | *Lower Degrees*, Theorem 1.2 | `layer_cost`, `transfer_excess`, `two_mul_lt_diskMin`, `all_layers_limit`, `transition` |
-| 3 | Theorem 1.5 | *Lower Degrees*, Theorem 1.3 | `simultaneous_extension_all` |
-| 3 | Proposition 2.2 | *Three-Spin Limit*, Proposition 2.2 | `ray_nullity`, `finite_nullity` |
-| 3 | Theorem 5.3 | *Sharp Slope*, Theorem 1.3 | `weighted_extension'` |
-| 3 | Proposition 16.1, Theorem 16.2 | *Lower Degrees*, Proposition 5.1, Theorem 5.2 | `disk_minimiser`, `all_layers_limit`, `transition` |
-| 3 | Proposition 19.1 | *Lower Degrees*, Proposition 8.1 | `disk_value_unconditional` |
-| 3 | Theorem 20.1 | *Three-Spin Limit*, Theorem 7.1 | `symmetric_pencil` |
-| 3 | Theorems A.1, B.1 | *Three-Spin Limit*, Theorems A.1, B.1 | `rank_away`, `rank_example`, `uz_invertible_iff`, `arithmetic_spectrum`, `uz_charpoly` |
-| 4 | Theorem 1.1 | *Bounded Diameter*, Theorem 1.1 | `diameter_any_order` |
-| 4 | Corollary 23.1, with lim sup in place of lim | *Half-Step Family*, Theorem 1.2 | `family_trial` |
-
-The Lean proofs were written for the drafts. They prove the statements above, but they do not check every argument of the text.
-
-- **Paper 3.** Lemma 5.2 now also covers C − B = 2 with B ≥ 43/2. That case is not in Lean, where the lemma has C − B ≥ 3. The Lean proof of Theorem 1.1 treats C − B = 2 for all B, by the argument of the first draft that the paper no longer has. Corollary 15.1 is in Lean in its two older forms, Proposition 8.1 and Theorem 9.1 of *The Sharp Slope on Every Fixed-Difference Ray*.
-- **Paper 4.** That the limit in Corollary 23.1 exists is a case of Theorem 1.2. Theorem 1.2, Corollary 1.3 with the number 3.09, and the other results on the half-strip are not formalized. For J ∼ 2√j Lean has the weaker bound 3.137237 of the first draft (`family_number`).
-- **Papers 5 to 16** have no formal proofs.
-
-[`lean/FINDINGS.md`](../lean/FINDINGS.md) lists the passages that the Lean proofs do not follow.
+[Every statement, and what is proved in Lean](statements.md) goes through all current papers, with the new and the old numbers and the names of the Lean theorems. The Lean proofs were written for the drafts. They prove the statements that the table marks as proved, but they do not check every argument of the text. [`lean/COVERAGE.md`](../lean/COVERAGE.md) has more detail, with the numbers of the drafts, and [`lean/FINDINGS.md`](../lean/FINDINGS.md) lists the passages that the Lean proofs do not follow.
 
 ## Growth with the Common Spin
 
@@ -59,7 +20,7 @@ The Lean proofs were written for the drafts. They prove the statements above, bu
 
 ### The Three-Spin Limit of the Five-Valent Volume Operator
 
-[`chirality/chirality.pdf`](chirality/chirality.pdf)
+[`archive/chirality.pdf`](archive/chirality.pdf)
 
 | There | Here |
 |---|---|
@@ -97,7 +58,7 @@ The cases A² ≤ B and smallest spin at most 20 have no proof of their own any 
 
 ### The Sharp Slope on Every Fixed-Difference Ray
 
-[`slope/slope.pdf`](slope/slope.pdf)
+[`archive/slope.pdf`](archive/slope.pdf)
 
 | There | Here |
 |---|---|
@@ -126,7 +87,7 @@ The proofs of the two statements that are now Corollary 15.1 are replaced by The
 
 ### The Cost of Lower Degrees in the Five-Spin Problem
 
-[`layers/layers.pdf`](layers/layers.pdf)
+[`archive/layers.pdf`](archive/layers.pdf)
 
 | There | Here |
 |---|---|
@@ -158,7 +119,7 @@ Equations: (1.1) → (1.3), (1.2) → (1.4), (2.1) → (12.1), (2.2) → (12.2),
 
 ### Square-Root Growth on the Half-Step Family
 
-[`growth/growth.pdf`](growth/growth.pdf)
+[`archive/growth.pdf`](archive/growth.pdf)
 
 | There | Here |
 |---|---|
@@ -189,7 +150,7 @@ The number 3.137237 and its trial function are only mentioned, because the bound
 
 ### The Crossover for Four Spins of Bounded Diameter
 
-[`growth/diameter.pdf`](growth/diameter.pdf)
+[`archive/diameter.pdf`](archive/diameter.pdf)
 
 | There | Here |
 |---|---|
@@ -210,7 +171,7 @@ Equations: (1.1) → (2.1), (1.2) → (2.4), (1.3) → (2.6), (2.1) → (8.1), (
 
 ### The Spectrum on the Half-Strip
 
-[`growth/strip/strip.pdf`](growth/strip/strip.pdf)
+[`archive/strip.pdf`](archive/strip.pdf)
 
 | There | Here |
 |---|---|
@@ -244,7 +205,7 @@ The limits of all levels are a case of Theorem 1.2.
 
 ### Four Outer Spins at Fixed Differences
 
-[`growth/patterns/patterns.pdf`](growth/patterns/patterns.pdf)
+[`archive/patterns.pdf`](archive/patterns.pdf)
 
 | There | Here |
 |---|---|
@@ -274,7 +235,7 @@ The second proof that the dimension of the kernel does not change in the limit i
 
 ### Which Angular Modes Reach the Far End?
 
-[`growth/strip/modes.pdf`](growth/strip/modes.pdf)
+[`archive/modes.pdf`](archive/modes.pdf)
 
 | There | Here |
 |---|---|
@@ -297,7 +258,7 @@ The list is a case of Theorem 2.1, so its separate proof is gone.
 
 ### Harmonic Numbers in the Five-Spin Gap
 
-[`growth/strip/harmonic.pdf`](growth/strip/harmonic.pdf)
+[`archive/harmonic.pdf`](archive/harmonic.pdf)
 
 | There | Here |
 |---|---|
@@ -318,7 +279,7 @@ The proof with Laguerre polynomials and a flux is removed. The theorem now follo
 
 ### Which End Is Free?
 
-[`growth/patterns/ends.pdf`](growth/patterns/ends.pdf)
+[`archive/ends.pdf`](archive/ends.pdf)
 
 | There | Here |
 |---|---|
@@ -337,7 +298,7 @@ Equations: (1.1) → (2.1), (1.2) → (2.2), (1.3) → (2.5), (1.4) → (1.7), (
 
 ### Three Harmonic Numbers
 
-[`growth/patterns/three.pdf`](growth/patterns/three.pdf)
+[`archive/three.pdf`](archive/three.pdf)
 
 | There | Here |
 |---|---|
@@ -365,7 +326,7 @@ The proof by masses is removed. The theorem now follows from Theorem 1.1, in Sec
 
 ### One Equation for the Five-Spin Strip
 
-[`growth/patterns/phase/phase.pdf`](growth/patterns/phase/phase.pdf)
+[`archive/phase.pdf`](archive/phase.pdf)
 
 | There | Here |
 |---|---|
@@ -387,7 +348,7 @@ Equations: (1.1) → (1.4), (1.2) → (1.5), (1.3) → (1.6), (2.1) → (1.1), (
 
 ### Completeness of Separation
 
-[`growth/patterns/phase/complete.pdf`](growth/patterns/phase/complete.pdf)
+[`archive/complete.pdf`](archive/complete.pdf)
 
 | There | Here |
 |---|---|
@@ -406,7 +367,7 @@ Equations: (1.1) → (1.3), (1.2) → (12.1), (2.1) → (12.2), (3.1) → (13.1)
 
 ### A Crossing at the Bottom of the Strip
 
-[`growth/patterns/phase/crossing.pdf`](growth/patterns/phase/crossing.pdf)
+[`archive/crossing.pdf`](archive/crossing.pdf)
 
 | There | Here |
 |---|---|
@@ -429,7 +390,7 @@ Equations: (2.1) → (17.1), (2.2) → (17.2), (2.3) → (17.3), (3.1) → (18.1
 
 ### Hearing the Four Outer Spins
 
-[`growth/patterns/phase/inverse.pdf`](growth/patterns/phase/inverse.pdf)
+[`archive/inverse.pdf`](archive/inverse.pdf)
 
 | There | Here |
 |---|---|
@@ -454,7 +415,7 @@ The argument with the poles of the continued phase is replaced by Theorem 1.2.
 
 ### Six Coefficients of One Level
 
-[`growth/patterns/waves/six.pdf`](growth/patterns/waves/six.pdf)
+[`archive/six.pdf`](archive/six.pdf)
 
 | There | Here |
 |---|---|
@@ -475,7 +436,7 @@ Equations: (1.1) → (1.2), (1.2) → (2.3), (1.3) → (2.4), (1.4) → (1.3), (
 
 ### Which Wave at Zero?
 
-[`growth/patterns/waves/masses.pdf`](growth/patterns/waves/masses.pdf)
+[`archive/masses.pdf`](archive/masses.pdf)
 
 | There | Here |
 |---|---|
@@ -497,7 +458,7 @@ No number any more: (4.2).
 
 ### All the Waves of One End
 
-[`growth/patterns/waves/transform.pdf`](growth/patterns/waves/transform.pdf)
+[`archive/transform.pdf`](archive/transform.pdf)
 
 | There | Here |
 |---|---|

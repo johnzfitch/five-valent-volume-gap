@@ -1,6 +1,6 @@
 # The mean up to the boundary
 
-A draft of 31 December 2026. No independent expert has read it, and there is no formal proof.
+A draft of 31 December 2026. No independent expert has read it. Both theorems are proved in Lean 4. These files are not public yet, and [the table](../../../statements.md#prescribing-the-mean-up-to-the-boundary) says what they cover.
 
 - *Prescribing the Mean up to the Boundary*, 17 pages: [`boundary.pdf`](boundary.pdf), source [`boundary.tex`](boundary.tex)
 

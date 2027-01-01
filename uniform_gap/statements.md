@@ -1,0 +1,469 @@
+# Every statement, and what is proved in Lean
+
+This table covers the seventeen current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+
+- **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
+- **In part**: Lean has a part of it, and the note says which.
+- **Another way**: the Lean proof of the main theorems does not use this step, so the step itself is not checked.
+- **Not in Lean**: no formal proof.
+
+Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](../lean/COVERAGE.md) use. [`lean/FINDINGS.md`](../lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too.
+
+`statements.py` writes this page from [`statements.toml`](statements.toml) and the papers.
+
+Names without a link belong to libraries that are written and not public yet. So nobody else can check these entries now. A full build of all libraries together and the check of the axioms have to run before they are published: `HalfStrip`, `AngularModes`, `HarmonicGap`, `FixedDifferences`, `FreeEnd`, `ThreeHarmonic`, `PhaseRule`, `Separation`, `LevelCrossing`, `HearingSpins`, `SixCoefficients`, `ZeroWaves`, `WaveTransform`, `TwoReflections`, `ThreePairings`, `PrescribedMean`, `ConservedQuantity`, `PairingMeasurements`.
+
+| Paper | Statements | Proved | In part | Another way | Not in Lean | Lean files |
+|---|---|---|---|---|---|---|
+| [*The Volume Gap at Five-Valent Vertices*](#the-volume-gap-at-five-valent-vertices) | 65 | 62 | 2 | 1 |  | public |
+| [*A Uniform Volume Gap at Equal Weights*](#a-uniform-volume-gap-at-equal-weights) | 17 | 7 | 10 |  |  | public |
+| [*The Sharp Five-Valent Gap at Common Spin One Half*](#the-sharp-five-valent-gap-at-common-spin-one-half) | 8 | 8 |  |  |  | public |
+| [*Growth with the Common Spin*](#growth-with-the-common-spin) | 24 | 22 | 1 | 1 |  | public |
+| [*The Square-Root Law*](#the-square-root-law) | 27 | 11 | 4 | 12 |  | partly public |
+| [*One Phase for the Low Levels*](#one-phase-for-the-low-levels) | 22 | 15 | 4 | 3 |  | not public yet |
+| [*Two Reflections at Fixed Common Spin*](#two-reflections-at-fixed-common-spin) | 4 | 3 | 1 |  |  | not public yet |
+| [*Hearing the Spins*](#hearing-the-spins) | 7 | 7 |  |  |  | not public yet |
+| [*Waves at the Ends*](#waves-at-the-ends) | 8 | 6 |  | 2 |  | not public yet |
+| [*The Three Pairings on One State*](#the-three-pairings-on-one-state) | 5 | 2 | 2 | 1 |  | not public yet |
+| [*Prescribing the Mean up to the Boundary*](#prescribing-the-mean-up-to-the-boundary) | 5 | 2 |  | 3 |  | not public yet |
+| [*The Other Conserved Quantity*](#the-other-conserved-quantity) | 8 | 7 |  | 1 |  | not public yet |
+| [*What the Three Pairings Measure*](#what-the-three-pairings-measure) | 25 | 7 | 1 | 15 | 2 | not public yet |
+| [*Low Levels at Fixed Common Spin*](#low-levels-at-fixed-common-spin) | 14 |  |  |  | 14 | none |
+| [*Which Frequencies Can the Mean See?*](#which-frequencies-can-the-mean-see) | 10 |  |  |  | 10 | none |
+| [*The Mirror Image of the Low Levels*](#the-mirror-image-of-the-low-levels) | 6 |  |  |  | 6 | none |
+| [*One Equation in the Exponent*](#one-equation-in-the-exponent) | 7 |  |  |  | 7 | none |
+| **Together** | 262 | 159 | 25 | 39 | 39 | |
+
+## The Volume Gap at Five-Valent Vertices
+
+[PDF](../lqg_volume_gap.pdf), [guide](../README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Normal form | proved | [`normal_form`](../lean/VolumeGap/NormalForm.lean) |  |
+| Theorem 1.2: The gap closes for unequal weights | proved | [`closing_tendsto`](../lean/VolumeGap/Closing.lean), [`closing_i`](../lean/VolumeGap/Closing.lean), [`closing_ii`](../lean/VolumeGap/Closing.lean), [`closing_ii_limit`](../lean/VolumeGap/Closing.lean), [`closing_operator`](../lean/VolumeGap/VertexLaws.lean), [`vertex_gap_closes`](../lean/VolumeGap/VertexLaws.lean) |  |
+| Theorem 1.3: The gap survives when the products do not compete | proved | [`one_product_operator`](../lean/VolumeGap/VertexLaws.lean), [`one_product_operator_eq_iff`](../lean/VolumeGap/VertexLaws.lean) |  |
+| Theorem 1.4: The gap survives when they compete equally, on these classes | proved | [`equal_weight_gap`](../lean/VolumeGap/EqualWeights.lean), [`tone_closed`](../lean/VolumeGap/HeronStarkSharp.lean), [`closedCase_iff`](../lean/VolumeGap/HeronStarkSharp.lean) | Case (a) has the better constant 4.5579607. |
+| Theorem 3.1: Sharp four-valent law | proved | [`four_valent_operator`](../lean/VolumeGap/VertexLaws.lean), [`four_valent_operator_eq_iff`](../lean/VolumeGap/VertexLaws.lean) |  |
+| Lemma 3.2: The Stark spectrum | proved | [`stark_hasEigenvalue_iff`](../lean/VolumeGap/StarkSpectrum.lean), [`qmin_stark`](../lean/VolumeGap/StarkSpectrum.lean) |  |
+| Lemma 3.3: Factorisation | proved | [`Sorted4.fourSq_eq`](../lean/VolumeGap/FourValent.lean) |  |
+| Lemma 3.4: Site scaling | proved | [`jacobi_site_scaling`](../lean/VolumeGap/Basic.lean), [`site_scaling`](../lean/VolumeGap/Basic.lean) |  |
+| Lemma 3.5: The multiplier | proved | [`Sorted4.multiplier_F`](../lean/VolumeGap/FourValent.lean) |  |
+| Lemma 4.1: Relabelling | proved | [`moveMatrix_volumeQ`](../lean/VolumeGap/NormalFormRelabel.lean) |  |
+| Proposition 4.2: Orbits | proved | [`card_chirotope`](../lean/VolumeGap/SignOrbits.lean), [`chirotope_realised`](../lean/VolumeGap/SignOrbits.lean), [`sign_orbits`](../lean/VolumeGap/SignOrbits.lean) | The kernel does the count. |
+| Lemma 4.3 | proved | [`collapse`](../lean/VolumeGap/NormalForm.lean) |  |
+| Proposition 4.4: The grid | proved | [`operator_eq_grid`](../lean/VolumeGap/OperatorGrid.lean), [`gridMatrix_eq_zero_of_colour`](../lean/VolumeGap/Grid.lean) |  |
+| Proposition 4.5: Symmetry at equal weights | proved | [`equal_weight_formulas`](../lean/VolumeGap/Permute.lean), [`gridMatrix_perm`](../lean/VolumeGap/OperatorGrid.lean), [`charpoly_perm`](../lean/VolumeGap/Permute.lean) |  |
+| Lemma 5.1: Even chains | proved | [`even_chain`](../lean/VolumeGap/EvenChainSpectrum.lean), [`det_even_chain`](../lean/VolumeGap/EvenChainSpectrum.lean) |  |
+| Proposition 5.2: The chain | proved | [`closingMatrix_eq_jacobi`](../lean/VolumeGap/Closing.lean) |  |
+| Theorem 5.3: Gap closing | proved | [`closing_tendsto`](../lean/VolumeGap/Closing.lean), [`closing_i`](../lean/VolumeGap/Closing.lean), [`closing_ii`](../lean/VolumeGap/Closing.lean), [`closing_ii_limit`](../lean/VolumeGap/Closing.lean), [`closing_operator`](../lean/VolumeGap/VertexLaws.lean), [`vertex_gap_closes`](../lean/VolumeGap/VertexLaws.lean) |  |
+| Theorem 5.4: One triple product | proved | [`one_product_operator`](../lean/VolumeGap/VertexLaws.lean), [`one_product_operator_eq_iff`](../lean/VolumeGap/VertexLaws.lean) |  |
+| Theorem 6.1: The gap at equal weights | proved | [`equal_weight_gap`](../lean/VolumeGap/EqualWeights.lean), [`tone_closed`](../lean/VolumeGap/HeronStarkSharp.lean), [`closedCase_iff`](../lean/VolumeGap/HeronStarkSharp.lean), [`five_halves_small`](../lean/VolumeGap/EqualWeightsFive.lean), [`equal_weight_gap_small`](../lean/VolumeGap/EqualWeights.lean), [`small_range`](../lean/VolumeGap/SmallRange.lean) | Case (h) is a finite computation in the kernel. Case (a) has the better constant 4.5579607. |
+| Theorem 6.2: Heron–Stark congruence | proved | [`heron_stark`](../lean/VolumeGap/HeronStark.lean) |  |
+| Lemma 6.3: Scaling with kernels | in part | [`GapAtLeast.scale`](../lean/VolumeGap/Basic.lean) | For symmetric matrices that join two colours, the form that the paper uses. |
+| Lemma 6.4: The cost of the rescaling | proved | [`gap_two_sqrt_mu`](../lean/VolumeGap/HeronStarkSharp.lean), [`heronMu_lower`](../lean/VolumeGap/HeronStarkSharp.lean), [`heronMu_unique`](../lean/VolumeGap/HeronStarkSharp.lean) |  |
+| Theorem 6.5: Closed regions | proved | [`closed_region_mu`](../lean/VolumeGap/HeronStarkSharp.lean) |  |
+| Lemma 6.6: One-sided Stark bound | proved | [`one_sided_stark`](../lean/VolumeGap/HeronStark.lean) |  |
+| Theorem 6.7: Shifted Stark windows | proved | [`stark_window`](../lean/VolumeGap/StarkWindows.lean), [`stark_window_sharp`](../lean/VolumeGap/StarkWindows.lean) |  |
+| Corollary 6.8: Ladders | proved | [`ladder_gap`](../lean/VolumeGap/StarkWindows.lean), [`ladder_gap_mu`](../lean/VolumeGap/HeronStarkSharp.lean) |  |
+| Lemma 6.9: Inner and outer pairs | proved | [`inner_outer_even`](../lean/VolumeGap/Remaining.lean), [`inner_outer_odd`](../lean/VolumeGap/Remaining.lean) |  |
+| Theorem 6.10: The spin-$\frac12$ slice | proved | [`spin_half_gap`](../lean/VolumeGap/EqualWeightsHalf.lean) | With the larger sharp constant 4.5579607. |
+| Proposition 6.11: The pencil at $j_1=1$ | proved | [`pencil_one`](../lean/VolumeGap/SpinOne.lean) |  |
+| Theorem 6.12: The slice $j_1=1$ | proved | [`spin_one_gap`](../lean/VolumeGap/SpinOne.lean), [`spin_one_gap_sqrt_two`](../lean/VolumeGap/SpinOne.lean) | With 4√2 in place of 4.558. |
+| Proposition 6.13: Zigzag structure | proved | [`zigzag_structure`](../lean/VolumeGap/Remaining.lean), [`zBlock_gram_sub`](../lean/VolumeGap/Grid.lean) |  |
+| Theorem 6.14: The slice $j_1=\frac32$ | proved | [`three_halves_gap`](../lean/VolumeGap/EqualWeights.lean), [`three_halves_gap_twenty`](../lean/VolumeGap/EqualWeights.lean) | The finite computations run in the kernel. They are not those of Appendix E. |
+| Theorem 6.15: The slice $j_1=2$ | proved | [`spin_two_gap`](../lean/VolumeGap/EqualWeights.lean) | The finite computation runs in the kernel. It is not the one of Appendix F. |
+| Theorem 7.1: Three-spin pencil | proved | [`pencil_forms`](../lean/VolumeGap/Pencil.lean), [`pencilB_scalar`](../lean/VolumeGap/Pencil.lean), [`pencilB_beta`](../lean/VolumeGap/PencilBeta.lean), [`pencil_spectrum`](../lean/VolumeGap/Pencil.lean) |  |
+| Theorem 7.2: The sharp slope | proved | [`slope_family`](../lean/VolumeGap/SharpSlopeFamily.lean), [`qmin_slope_family_bounds`](../lean/VolumeGap/SharpSlopeFamily.lean), [`slope_le`](../lean/VolumeGap/SharpSlopeFamily.lean), [`uz_charpoly`](../lean/ThreeSpin/PencilForm.lean) |  |
+| Theorem 7.3: Linear law on three bounded legs | proved | [`bounded_legs_gap`](../lean/VolumeGap/EqualWeights.lean), [`bounded_legs_small`](../lean/VolumeGap/EqualWeights.lean) | The finite computation runs in the kernel. |
+| Theorem 7.4: Sublinear growth in the largest spin | proved | [`qmin_growth_half`](../lean/VolumeGap/LargestSpin.lean), [`qmin_growth_half_tendsto`](../lean/VolumeGap/LargestSpin.lean), [`qmin_growth_one`](../lean/VolumeGap/SecondFamily.lean) |  |
+| Theorem 8.1: Factorial gap closing at valence six | proved | [`six_vertex`](../lean/VolumeGap/ValenceSix.lean), [`six_kernel`](../lean/VolumeGap/ValenceSix.lean), [`six_gap_closes`](../lean/VolumeGap/ValenceSix.lean), [`six_bound_size`](../lean/VolumeGap/ValenceSix.lean) |  |
+| Theorem 9.1: Rovelli–Smolin gap with a spin-$\frac12$ edge | proved | [`rovelli_smolin_gap`](../lean/VolumeGap/RovelliSmolin.lean), [`giesel_thiemann_gap`](../lean/VolumeGap/RovelliSmolin.lean) |  |
+| Proposition 11.1: $T$ is a $J_x(s)$ ladder with a diagonal defect | proved | [`link_eq_ladder`](../lean/VolumeGap/SuTwoLadder.lean), [`ladder_defect`](../lean/VolumeGap/SuTwoLadder.lean) |  |
+| Theorem 11.2: The su(2) ladder without defect | proved | [`su_two_ladder_split`](../lean/VolumeGap/LadderSplit.lean), [`su_two_ladder_gap`](../lean/VolumeGap/LadderSplit.lean), [`ladderBlock_singularValues_mono`](../lean/VolumeGap/LadderSplit.lean), [`ladderChain_bottom`](../lean/VolumeGap/LadderSplit.lean), [`su_two_ladder_sharp`](../lean/VolumeGap/LadderSplit.lean) |  |
+| Lemma B.1: End weights | in part | [`stark_basis`](../lean/VolumeGap/HeronStarkEnds.lean) | In the form in which the paper uses it. |
+| Lemma B.2: Window identity | another way | [`rail_dichotomy`](../lean/VolumeGap/StarkWindowsLadder.lean) | Another argument, which also covers half-integer j. |
+| Lemma C.1: Shape of the chain | proved | [`chain_shape`](../lean/VolumeGap/Remaining.lean) |  |
+| Lemma D.1: Discrete Hardy inequality | proved | [`discrete_hardy`](../lean/VolumeGap/SpinOne.lean) |  |
+| Lemma D.2: Identical pairs | proved | [`identical_pairs`](../lean/VolumeGap/Remaining.lean) | By another argument, with a constant four times better. |
+| Lemma E.1: All-tall pairings | proved | [`lemma_E1`](../lean/VolumeGap/AppE.lean) |  |
+| Lemma E.2: Regimes | proved | [`lemma_E2`](../lean/VolumeGap/AppE.lean), [`lambda_eq_smin`](../lean/VolumeGap/AppE.lean), [`lemma_E2_R4_empty`](../lean/VolumeGap/AppE.lean) |  |
+| Proposition E.3: The coupling identity | proved | [`proposition_E3`](../lean/VolumeGap/AppE.lean), [`link_table`](../lean/VolumeGap/AppE.lean) |  |
+| Corollary E.4 | proved | [`corollary_E4`](../lean/VolumeGap/AppE.lean), [`corollary_E4_T`](../lean/VolumeGap/AppE.lean) | For all matrices with the coupling identity and for the blocks of T. |
+| Lemma E.5: CR chains | proved | [`lemma_E5`](../lean/VolumeGap/AppE.lean) | For all such chains. The zigzags are not rewritten as these chains. |
+| Lemma E.6: RC chains | proved | [`lemma_E6`](../lean/VolumeGap/AppE.lean) | For all such chains. The zigzags are not rewritten as these chains. |
+| Lemma E.7: Tall chains | proved | [`lemma_E7`](../lean/VolumeGap/AppE.lean) | For all such chains. The zigzags are not rewritten as these chains. |
+| Lemma E.8 | proved | [`lemma_E8`](../lean/VolumeGap/AppE.lean), [`lemma_E8_T`](../lean/VolumeGap/AppE.lean) |  |
+| Lemma F.1 | proved | [`row_diagonal_formula`](../lean/VolumeGap/Remaining.lean), [`zBlock_gram_sub`](../lean/VolumeGap/Grid.lean) |  |
+| Theorem F.2: Ownership | proved | [`F2_ownership`](../lean/VolumeGap/AppF.lean) |  |
+| Lemma F.3: Chains | proved | [`F3_ranges`](../lean/VolumeGap/AppF.lean), [`F3_links`](../lean/VolumeGap/AppF.lean), [`F3_mirror`](../lean/VolumeGap/AppF.lean), [`F3_coupling`](../lean/VolumeGap/AppF.lean), [`F3_types`](../lean/VolumeGap/AppF.lean), [`F3_wide`](../lean/VolumeGap/AppF.lean), [`F3_wide_condition`](../lean/VolumeGap/AppFPrinted.lean), [`F3_wide_counterexample`](../lean/VolumeGap/AppF.lean) | The last name is the example that needs the condition n₂ ≥ m₁ + 2. |
+| Lemma F.4: Routing | proved | [`F4_routing`](../lean/VolumeGap/AppF.lean), [`F4_sizes`](../lean/VolumeGap/AppF.lean) |  |
+| Lemma F.5: Chain bounds | proved | [`F5_chain_bounds`](../lean/VolumeGap/AppF.lean), [`F5_constants`](../lean/VolumeGap/AppF.lean) |  |
+| Lemma F.6: Coupling and two stages | proved | [`F6_coupling`](../lean/VolumeGap/AppF.lean), [`F6_coupling_printed`](../lean/VolumeGap/AppFPrinted.lean), [`F6_two_stages`](../lean/VolumeGap/AppF.lean) |  |
+| Lemma G.1: Structural stability | proved | [`structural_stability`](../lean/VolumeGap/Remaining.lean) |  |
+| Proposition H.1: The ladder | proved | [`AppH.proposition_H1`](../lean/VolumeGap/AppH.lean), [`IsSixBasis.ladder`](../lean/VolumeGap/SixLinks.lean) |  |
+| Lemma H.2: Quasimode | proved | [`AppH.lemma_H2`](../lean/VolumeGap/AppH.lean), [`AppH.lemma_H2_sqrt_two`](../lean/VolumeGap/AppH.lean) |  |
+| Lemma H.3: Determinant | proved | [`AppH.lemma_H3`](../lean/VolumeGap/AppH.lean), [`AppH.lemma_H3_one`](../lean/VolumeGap/AppH.lean) |  |
+| Lemma H.4: Cone | proved | [`AppH.lemma_H4`](../lean/VolumeGap/AppH.lean) |  |
+
+## A Uniform Volume Gap at Equal Weights
+
+[PDF](house_style/equal_weight_gap.pdf), [guide](house_style/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: One bound for all five spins | proved | [`uniform_gap`](../lean/UniformGap/Main.lean), [`uniform_gap_matrix`](../lean/UniformGap/Main.lean) |  |
+| Corollary 1.2: Five-valent classification | proved | [`volumes_accumulate_iff_halfspace`](../lean/UniformGap/HalfSpace.lean), [`vertex_gap_iff_halfspace`](../lean/UniformGap/HalfSpace.lean) |  |
+| Lemma 2.1 | proved | [`gridMatrix_eq_DZD`](../lean/UniformGap/Diagonal.lean) | That the grid is the operator: VolumeGap/OperatorGrid.lean. |
+| Lemma 2.2: Removal of the growing coefficient | proved | [`comm_src`](../lean/UniformGap/Multiplier.lean), [`comm_tgt`](../lean/UniformGap/Multiplier.lean) |  |
+| Lemma 3.1 | in part | [`Z_norm_le`](../lean/UniformGap/FreeRow.lean) | Only the norm bound that the proof uses, with 2B for each pair of chains. |
+| Lemma 3.2: Free first row | proved | [`free_row_exists`](../lean/UniformGap/FreeRow.lean), [`free_row_unique`](../lean/UniformGap/FreeRow.lean) |  |
+| Lemma 4.1: Joining the two colours | in part | [`join`](../lean/UniformGap/Join.lean) | For the coefficients that the paper uses later. |
+| Proposition 5.1: The source estimate above the cut | proved | [`upper_coeff`](../lean/UniformGap/Upper.lean), [`upper_weight`](../lean/UniformGap/Upper.lean), [`upper_infimum`](../lean/UniformGap/Upper.lean) |  |
+| Lemma 6.1 | proved | [`near_cost`](../lean/UniformGap/Corner.lean) |  |
+| Lemma 6.2 | in part | [`corner`](../lean/UniformGap/Corner.lean) | Lean says that a multiplier exists. |
+| Proposition 7.1: The lower estimate in the middle range | in part | [`middle`](../lean/UniformGap/Middle.lean) | Some constants are looser than in the text. |
+| Lemma 7.2 | in part | [`MidSite.quadratic`](../lean/UniformGap/MiddleQuad.lean) | Some constants are looser than in the text. |
+| Lemma 7.3 | in part | [`MidSite.weight`](../lean/UniformGap/MiddleWeight.lean) | Some constants are looser than in the text. |
+| Lemma 7.4 | in part | [`MidSite.margin`](../lean/UniformGap/MiddleMargin.lean) | Some constants are looser than in the text. |
+| Lemma 7.5 | in part | [`mid_cost`](../lean/UniformGap/MiddleNeighbours.lean) | Some constants are looser than in the text. |
+| Proposition 8.1: The lower estimate in the outer range | in part | [`outer`](../lean/UniformGap/Outer.lean) | Some constants are looser than in the text. |
+| Lemma 8.2 | in part | [`OutSite.weight_above`](../lean/UniformGap/OuterWeight.lean), [`OutSite.weight_below`](../lean/UniformGap/OuterWeight.lean) | Some constants are looser than in the text. |
+
+Claims without a number:
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Section 9: The checkable test for one grid. | proved | [`lower_test`](../lean/UniformGap/Main.lean) |  |
+
+## The Sharp Five-Valent Gap at Common Spin One Half
+
+[PDF](sharp/sharp.pdf), [guide](sharp/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: The least gap at each largest spin | proved | [`sharp_gap`](../lean/SharpHalfGap/Sharp.lean), [`sharpQ_strictMonoOn`](../lean/SharpHalfGap/Sharp.lean), [`sharpQ_two`](../lean/SharpHalfGap/Sharp.lean), [`sharp_gap_all`](../lean/SharpHalfGap/Sharp.lean) |  |
+| Theorem 1.2: The low spectrum at large spin | proved | [`phase_card`](../lean/SharpHalfGap/Phase.lean), [`phase_quantisation`](../lean/SharpHalfGap/Phase.lean), [`phase_count`](../lean/SharpHalfGap/Phase.lean), [`phase_expansion`](../lean/SharpHalfGap/Phase.lean), [`phase_limit`](../lean/SharpHalfGap/Phase.lean) |  |
+| Lemma 2.1 | proved | [`odd_lemma`](../lean/SharpHalfGap/OddLemma.lean) |  |
+| Lemma 3.1 | proved | [`lemma_approx`](../lean/SharpHalfGap/Lemmas.lean) | With one constant for all M ≥ 1. |
+| Lemma 3.2 | proved | [`lemma_match`](../lean/SharpHalfGap/Lemmas.lean), [`angles_spec`](../lean/SharpHalfGap/Lemmas.lean) | The angles solve the integrated equation. |
+| Lemma 4.1 | proved | [`lemma_moment`](../lean/SharpHalfGap/Lemmas.lean) |  |
+| Proposition A.1: The two ratios and their limits | proved | [`second_ratio_lt`](../lean/SharpHalfGap/Phase.lean), [`first_ratio_gt`](../lean/SharpHalfGap/Phase.lean), [`crossing'`](../lean/SharpHalfGap/CrossingCheck.lean) | The crossing at M = 10844 is a finite computation in the kernel. |
+| Lemma A.2 | proved | [`lemma_finite`](../lean/SharpHalfGap/LemmaFinite.lean), [`finite_integrable`](../lean/SharpHalfGap/Lemmas.lean), [`coefD_eq_add`](../lean/SharpHalfGap/LemmaFinite.lean) |  |
+
+## Growth with the Common Spin
+
+[PDF](common_spin/common_spin.pdf), [guide](common_spin/README.md)
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Theorem 1.1: The sharp bound for every triple | proved | [`sharp_slope'`](../lean/SharpSlope/Unconditional.lean), [`ray_slope'`](../lean/SharpSlope/Unconditional.lean), [`ray_asymptotic`](../lean/ThreeSpin/Rank.lean) |  | *The Sharp Slope on Every Fixed-Difference Ray*, Theorem 1.1 |
+| Theorem 1.2: A finite-spin region | proved | [`finite_region'`](../lean/SharpSlope/Unconditional.lean), [`finite_region_any_order`](../lean/SharpSlope/Unconditional.lean) | For the outer spins in any order. | *The Sharp Slope on Every Fixed-Difference Ray*, Theorem 1.2 |
+| Theorem 1.3: Growth past the linear bound | proved | [`spin_growth`](../lean/LowerDegrees/Main.lean), [`spin_growth_any_order`](../lean/LowerDegrees/Main.lean) | For the outer spins in any order. | *The Cost of Lower Degrees in the Five-Spin Problem*, Theorem 1.1 |
+| Theorem 1.4: The cost with $L$ layers | proved | [`layer_cost`](../lean/LowerDegrees/Layers.lean), [`transfer_excess`](../lean/LowerDegrees/Layers.lean), [`two_mul_lt_diskMin`](../lean/LowerDegrees/Layers.lean), [`all_layers_limit`](../lean/LowerDegrees/Layers.lean) |  | *The Cost of Lower Degrees in the Five-Spin Problem*, Theorem 1.2 |
+| Theorem 1.5: A simultaneous extension | proved | [`simultaneous_extension_all`](../lean/LowerDegrees/SpinExtension.lean) |  | *The Cost of Lower Degrees in the Five-Spin Problem*, Theorem 1.3 |
+| Lemma 2.1 | proved | [`ray_basis`](../lean/ThreeSpin/Grid.lean), [`isUzEigenvalue_iff`](../lean/ThreeSpin/Grid.lean), [`isUzEigenvalue_perm`](../lean/ThreeSpin/Grid.lean) | Directly for the operator, not as a limit. | *The Three-Spin Limit of the Five-Valent Volume Operator*, Lemma 2.1 |
+| Proposition 2.2: No splitting of zeros | proved | [`ray_nullity`](../lean/ThreeSpin/Rank.lean), [`finite_nullity`](../lean/ThreeSpin/Rank.lean) |  | *The Three-Spin Limit of the Five-Valent Volume Operator*, Proposition 2.2 |
+| Lemma 3.1 | proved | [`column_bound`](../lean/ThreeSpin/Flat.lean), [`column_general`](../lean/ThreeSpin/FlatColumn.lean) |  | *The Three-Spin Limit of the Five-Valent Volume Operator*, Lemma 3.1 |
+| Proposition 3.2: Two equal spins | proved | [`ray_equal`](../lean/ThreeSpin/Flat.lean), [`ray_equal_sharp`](../lean/ThreeSpin/Flat.lean) |  | *The Three-Spin Limit of the Five-Valent Volume Operator*, Proposition 3.2 |
+| Lemma 4.1 | proved | [`ray_interp`](../lean/ThreeSpin/InverseInterp.lean) |  | *The Three-Spin Limit of the Five-Valent Volume Operator*, Lemma 4.1 |
+| Proposition 4.2: Two spins differing by one | proved | [`ray_one`](../lean/ThreeSpin/Inverse.lean) |  | *The Three-Spin Limit of the Five-Valent Volume Operator*, Proposition 4.2 |
+| Proposition 5.1: A second-moment test | proved | [`ray_moment`](../lean/ThreeSpin/Wide.lean), [`moment_of_three_mul_le`](../lean/ThreeSpin/Wide.lean) |  | *The Three-Spin Limit of the Five-Valent Volume Operator*, Proposition 6.1 |
+| Lemma 5.2: A sufficient polynomial test | in part | [`ray_lift`](../lean/ThreeSpin/Wide.lean) | Lean has C − B ≥ 3. The case C − B = 2 with B ≥ 43/2 is new in the paper. Theorem 1.1 covers it in Lean by another argument. | *The Three-Spin Limit of the Five-Valent Volume Operator*, Lemma 6.2 |
+| Theorem 5.3: Weighted extension | proved | [`weighted_extension'`](../lean/SharpSlope/Unconditional.lean) |  | *The Sharp Slope on Every Fixed-Difference Ray*, Theorem 1.3 |
+| Lemma 6.1 | proved | [`vertical`](../lean/SharpSlope/Extension.lean) |  | *The Sharp Slope on Every Fixed-Difference Ray*, Lemma 2.1 |
+| Lemma 12.1 | proved | [`lemma_freeze`](../lean/LowerDegrees/Freeze.lean), [`lemma_freeze_transfer`](../lean/LowerDegrees/Freeze.lean) | With weaker hypotheses than printed. The Lean proofs of the theorems do not use it. | *The Cost of Lower Degrees in the Five-Spin Problem*, Lemma 2.1 |
+| Lemma 12.2 | another way |  | New in the joined paper. The Lean proof of Theorem 1.3 uses other estimates. |  |
+| Corollary 15.1: The least cost in one degree | proved | [`logarithm_necessary`](../lean/SharpSlope/Tail.lean), [`optimal_unique`](../lean/SharpSlope/Tail.lean), [`maxMin_tendsto`](../lean/SharpSlope/TailMax.lean), [`transfer_cost_le`](../lean/SharpSlope/Tail.lean), [`transfer_cost_asymp`](../lean/SharpSlope/Tail.lean), [`transfer_fraction_asymp`](../lean/SharpSlope/TailMax.lean), [`maxTransfer_tendsto`](../lean/SharpSlope/TailMax.lean) | In Lean in its two older forms. Cutoffs and sums are replaced by an exact model. | *The Sharp Slope on Every Fixed-Difference Ray*, Theorem 9.1; *The Sharp Slope on Every Fixed-Difference Ray*, Proposition 8.1 |
+| Proposition 16.1: The limit problem on the disk | proved | [`disk_minimiser`](../lean/LowerDegrees/Layers.lean), [`two_mul_lt_diskMin`](../lean/LowerDegrees/Layers.lean), [`all_layers_limit`](../lean/LowerDegrees/Layers.lean) |  | *The Cost of Lower Degrees in the Five-Spin Problem*, Proposition 5.1 |
+| Theorem 16.2: The transition | proved | [`transition`](../lean/LowerDegrees/Layers.lean) |  | *The Cost of Lower Degrees in the Five-Spin Problem*, Theorem 5.2 |
+| Proposition 19.1: The constant at gap one | proved | [`disk_value_unconditional`](../lean/LowerDegrees/DiskCheck.lean) | The finite computation runs in the kernel. | *The Cost of Lower Degrees in the Five-Spin Problem*, Proposition 8.1 |
+| Theorem 20.1: Symmetric form of the pencil | proved | [`symmetric_pencil`](../lean/ThreeSpin/PencilForm.lean) |  | *The Three-Spin Limit of the Five-Valent Volume Operator*, Theorem 7.1 |
+| Theorem A.1: The rank away from the lattice | proved | [`rank_away`](../lean/ThreeSpin/PencilForm.lean), [`rank_example`](../lean/ThreeSpin/PencilForm.lean), [`rank_example_matrix`](../lean/ThreeSpin/Intercept.lean) | By another argument. | *The Three-Spin Limit of the Five-Valent Volume Operator*, Theorem A.1 |
+| Theorem B.1: The arithmetic spectrum | proved | [`uz_invertible_iff`](../lean/ThreeSpin/PencilForm.lean), [`arithmetic_spectrum`](../lean/ThreeSpin/PencilForm.lean), [`uz_charpoly`](../lean/ThreeSpin/PencilForm.lean) |  | *The Three-Spin Limit of the Five-Valent Volume Operator*, Theorem B.1 |
+
+Claims without a number:
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Section 5.4: The 11,270 small triples. | proved | [`smallTriples`](../lean/SharpSlope/SmallTriples.lean) | A finite computation in the kernel. | |
+| Section 10: The two interval checks. | proved | [`firstStepCheck`](../lean/SharpSlope/ExtFirstCheck.lean), [`laterStepsCheck`](../lean/SharpSlope/LaterCheck.lean) | Finite computations in the kernel. | |
+| Section 15: The least cost without a condition on the degree. | proved | [`noCutoff_min`](../lean/SharpSlope/TailMaxCutoff.lean) |  | |
+| Section 20: The intercepts of the low levels. | proved | [`intercepts`](../lean/ThreeSpin/Intercept.lean), [`intercepts_at`](../lean/ThreeSpin/Intercept.lean), [`kappa_list`](../lean/ThreeSpin/Intercept.lean), [`eightT_symmetric`](../lean/ThreeSpin/Intercept.lean) | With multiplicities. | |
+| Section 20: The intercepts at opposite weights, and at weight zero. | proved | [`kappa_reverse`](../lean/ThreeSpin/Intercept.lean), [`intercepts_reverse`](../lean/ThreeSpin/Intercept.lean), [`kappa_zero`](../lean/ThreeSpin/Intercept.lean), [`intercept_zero`](../lean/ThreeSpin/Intercept.lean) |  | |
+| Section 20: The correction vanishes on the kernel. | proved | [`compression_vanishes`](../lean/ThreeSpin/Intercept.lean), [`compression_form`](../lean/ThreeSpin/Intercept.lean), [`zero_cluster`](../lean/ThreeSpin/Intercept.lean) |  | |
+| Section 20: The bound for moving triples. | proved | [`norm_bounds`](../lean/ThreeSpin/Intercept.lean), [`moving_bound`](../lean/ThreeSpin/Intercept.lean), [`moving_liminf`](../lean/ThreeSpin/Intercept.lean), [`moving_exceptional`](../lean/ThreeSpin/Intercept.lean) | With one condition less than in the text. | |
+| Section 20: The two extremal rays. | proved | [`qmin_intercept`](../lean/ThreeSpin/Intercept.lean), [`extremal_rays`](../lean/ThreeSpin/Intercept.lean) |  | |
+| Appendix A: The identities at zero. | proved | [`tower_vanishes`](../lean/ThreeSpin/InterceptTower.lean), [`tower_first`](../lean/ThreeSpin/InterceptTower.lean), [`tower_weight`](../lean/ThreeSpin/InterceptTower.lean), [`uzDagger_spec`](../lean/ThreeSpin/InterceptTower.lean), [`uzDagger_unique`](../lean/ThreeSpin/InterceptTower.lean) |  | |
+
+## The Square-Root Law
+
+[PDF](square_root_law/square_root_law.pdf), [guide](square_root_law/README.md)
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Theorem 1.1: Growth for spins of bounded diameter | proved | [`diameter_any_order`](../lean/SquareRootGrowth/Main.lean), [`diameter_ne_zero`](../lean/SquareRootGrowth/DiamWindow.lean), [`diameter_levels`](../lean/SquareRootGrowth/Main.lean), [`diameter_gap`](../lean/SquareRootGrowth/Main.lean), [`diameter_count`](../lean/SquareRootGrowth/Main.lean) | For the outer spins in any order. | *The Crossover for Four Spins of Bounded Diameter*, Theorem 1.1 |
+| Theorem 1.2: The limits of all low levels | proved | `FixedDifferences.strip_operator`, `FixedDifferences.levels_limit`, `FixedDifferences.levels_uniform`, `FixedDifferences.sigma_continuous`, `FixedDifferences.pairing_independent` | With multiplicities. | *Four Outer Spins at Fixed Differences*, Theorem 1.1 |
+| Corollary 1.3 | proved | `HalfStrip.family_operator`, `HalfStrip.family_levels_limit`, `HalfStrip.family_levels_uniform`, `HalfStrip.familySigma_continuous`, `HalfStrip.family_number` | The number 3.09 has its own rational certificate, which the kernel checks. | *The Spectrum on the Half-Strip*, Theorem 1.1 |
+| Lemma 3.1 | another way |  | Lean has an exact column identity in place of the Fourier transport. | *Square-Root Growth on the Half-Step Family*, Lemma 4.1 |
+| Lemma 4.1 | another way |  | Lean has an exact column identity in place of the Fourier transport. | *Square-Root Growth on the Half-Step Family*, Lemma 5.1 |
+| Proposition 5.1: The strip at the free wall | another way |  | Lean has an exact column identity in place of the Fourier transport. | *Square-Root Growth on the Half-Step Family*, Proposition 6.1 |
+| Lemma 6.1 | another way |  | Lean has an exact column identity in place of the Fourier transport. | *Square-Root Growth on the Half-Step Family*, Lemma 7.1 |
+| Lemma 7.1 | another way |  | Lean has an exact column identity in place of the Fourier transport. | *Square-Root Growth on the Half-Step Family*, Lemma 8.1 |
+| Lemma 8.1 | another way |  | Lean has a ladder between the bottom labels (firstCorner). | *The Crossover for Four Spins of Bounded Diameter*, Lemma 2.1 |
+| Lemma 11.1 | proved | [`Diam.Wave.wave`](../lean/SquareRootGrowth/DiamBaseWave.lean) | The row bound is stated for the integral formula of the kernel. | *The Crossover for Four Spins of Bounded Diameter*, Lemma 5.1 |
+| Lemma 11.2 | proved | [`Diam.baseBand`](../lean/SquareRootGrowth/DiamBaseMain.lean) |  | *The Crossover for Four Spins of Bounded Diameter*, Lemma 5.2 |
+| Lemma 13.1 | proved | `HalfStrip.sampling`, `HalfStrip.compactness` | In terms of the pairs in `InDomain`. | *Four Outer Spins at Fixed Differences*, Lemma 2.1 |
+| Lemma 14.1 | another way |  | New in the joined paper. HalfStrip/FamilyTest.lean has the same for a C² function. |  |
+| Lemma 14.2 | proved | `HalfStrip.half_local`, `HalfStrip.half_density` |  | *The Spectrum on the Half-Strip*, Lemma 3.1 |
+| Proposition 14.3: Smooth functions suffice at infinity | proved | `HalfStrip.tail_free` | For every shift, by another argument. | *The Spectrum on the Half-Strip*, Proposition 3.2 |
+| Lemma 15.1 | another way |  | It serves the proof of Proposition 14.3, and Lean proves that in another way. | *The Spectrum on the Half-Strip*, Lemma 4.1 |
+| Lemma 16.1 | another way |  | It serves the proof of Proposition 14.3, and Lean proves that in another way. | *The Spectrum on the Half-Strip*, Lemma 5.1 |
+| Lemma 17.1 | another way |  | It serves the proof of Proposition 14.3, and Lean proves that in another way. | *The Spectrum on the Half-Strip*, Lemma 6.1 |
+| Lemma 18.1 | another way |  | It serves the proof of Proposition 14.3, and Lean proves that in another way. | *The Spectrum on the Half-Strip*, Lemma 7.1 |
+| Lemma 19.1 | in part | `HalfStrip.corner_closed` | Only the consequence that the proof uses, for every m: the pair can be cut off at the corner. | *Four Outer Spins at Fixed Differences*, Lemma 3.1 |
+| Lemma 20.1 | another way | `HalfStrip.corner_free` | Lean cuts off at the free corner without the formula with Legendre polynomials. | *Four Outer Spins at Fixed Differences*, Lemma 4.1 |
+| Proposition 21.1: Smooth functions suffice for even shifts | in part | `HalfStrip.tail_closed`, `HalfStrip.tail_free` | For a closed and for a free wall and every shift. The bound on the rotation is not stated. | *Four Outer Spins at Fixed Differences*, Proposition 5.1 |
+| Theorem 22.1: Norm convergence with the kernel | proved | `FixedDifferences.norm_convergence` | With the dimension of the kernel. | *Four Outer Spins at Fixed Differences*, Theorem 6.1 |
+| Corollary 22.2 | in part | `HalfStrip.family_norm_convergence` | Lean has the case m = 0. The other patterns should follow from Theorem 22.1 and the count of zero modes. | *The Spectrum on the Half-Strip*, Theorem 8.1 |
+| Corollary 22.3 | proved | `HalfStrip.family_minimum` |  | *The Spectrum on the Half-Strip*, Corollary 8.2 |
+| Corollary 23.1 | in part | [`family_trial`](../lean/SquareRootGrowth/Main.lean) | Lean has the upper limit. That the limit exists is part of Theorem 1.2. | *Square-Root Growth on the Half-Step Family*, Theorem 1.2 |
+| Proposition 23.2: Convergent upper bounds | proved | `HalfStrip.polySigma_converges`, `HalfStrip.polyTrial_rational`, `HalfStrip.pieceSigma_converges`, `HalfStrip.pieceTrial_rational` | For polynomials and for rational breakpoints. | *The Spectrum on the Half-Strip*, Proposition 9.1 |
+
+Claims without a number:
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Section 1: The half-step family, a case of Theorem 1.1. | proved | [`family_gap`](../lean/SquareRootGrowth/Main.lean), [`family_levels`](../lean/SquareRootGrowth/Main.lean), [`family_count`](../lean/SquareRootGrowth/Main.lean) |  | |
+| Section 23: The weaker bound 3.137237. | proved | [`family_number`](../lean/SquareRootGrowth/Main.lean) | With another trial function. | |
+
+## One Phase for the Low Levels
+
+[PDF](one_phase/one_phase.pdf), [guide](one_phase/README.md)
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Theorem 1.1: The phase rule | proved | `PhaseRule.phase_rule`, `PhaseRule.approx_unique`, `PhaseRule.labelled`, `PhaseRule.levels_simple`, `PhaseRule.linear_test`, `PhaseRule.connection`, `Separation.every_wave_separates` | The levels with their errors, their simplicity for large L, and the ordinary equation behind every eigenfunction. | *One Equation for the Five-Spin Strip*, Theorem 1.1 |
+| Corollary 1.2: All patterns with half-odd common spin | in part | `ThreeHarmonic.second_term` | Lean has the error o(1/L²). The error O(1/L³) should follow from `effective_length`. | *Three Harmonic Numbers*, Theorem 7.1; *Three Harmonic Numbers*, Theorem 1.1 |
+| Theorem 1.3: The whole positive spectrum | proved | `Separation.every_wave_separates`, `Separation.products_independent`, `Separation.global_branches` | By another argument, at every fixed length. The branches come from a count. | *Completeness of Separation*, Theorem 1.1 |
+| Theorem 1.4: The two lowest levels cross | proved | `LevelCrossing.lowest_levels_cross` | The crossing is certified in the kernel to 14 digits. | *A Crossing at the Bottom of the Strip*, Theorem 1.1 |
+| Theorem 2.1: The low levels at the logarithmic end | proved | `FreeEnd.low_levels`, `FreeEnd.nullity` | With multiplicities, and the nullity for every c > 0. | *Which End Is Free?*, Theorem 1.1 |
+| Corollary 2.2 | proved | `AngularModes.low_spectrum`, `AngularModes.modeLevel_zero` | With multiplicities. | *Which Angular Modes Reach the Far End?*, Theorem 1.1 |
+| Lemma 3.1 | in part | `FreeEnd.left_exists`, `FreeEnd.left_unique`, `FreeEnd.left_estimate` | With integrated traces in place of the norm of the closed graph. | *Which End Is Free?*, Lemma 2.1 |
+| Lemma 4.1 | proved | `FreeEnd.right_exists` |  | *Which Angular Modes Reach the Far End?*, Lemma 2.1 |
+| Lemma 4.2 | in part | `FreeEnd.right_exists`, `FreeEnd.right_dual` | The solutions exist as in the text. A dual solution replaces the first claim. | *Which End Is Free?*, Lemma 3.1 |
+| Lemma 7.1 | another way |  | Lean defines the growing coefficient by a limit. | *One Equation for the Five-Spin Strip*, Lemma 2.1 |
+| Proposition 7.2: A linear test | proved | `PhaseRule.linear_test` |  | *One Equation for the Five-Spin Strip*, Proposition 2.2 |
+| Lemma 8.1 | proved | `PhaseRule.linear_test` | Lean proves it together with Proposition 7.2. | *One Equation for the Five-Spin Strip*, Lemma 3.1 |
+| Lemma 9.1 | proved | `PhaseRule.connection` | With the error as a factor. | *One Equation for the Five-Spin Strip*, Lemma 4.1 |
+| Corollary 11.1 | proved | `ThreeHarmonic.winner`, `ThreeHarmonic.winner_grids` | On the strip and on large grids. | *Three Harmonic Numbers*, Corollary 1.2 |
+| Corollary 11.2 | proved | `HarmonicGap.harmonic_difference` | From the phase rule. | *Harmonic Numbers in the Five-Spin Gap*, Theorem 1.1 |
+| Corollary 11.3: Fixed diameter | proved | `ThreeHarmonic.fixed_diameter` | With one bound for c for all patterns of the diameter. | *Three Harmonic Numbers*, Corollary 1.3 |
+| Corollary 11.4: Reflection | proved | `ThreeHarmonic.reflection` |  | *Three Harmonic Numbers*, Corollary 7.2 |
+| Corollary 11.5 | proved | `PhaseRule.integral_lengths`, `PhaseRule.integral_winner`, `PhaseRule.integral_diameter`, `PhaseRule.integral_diameter_one` |  | *One Equation for the Five-Spin Strip*, Corollary 6.1 |
+| Proposition 12.1: Where the mass lies | another way |  | The Lean proof of Theorem 1.3 does not need it. | *Completeness of Separation*, Proposition 2.1 |
+| Lemma 14.1 | another way |  | The Lean proof of Theorem 1.3 does not need it. | *Completeness of Separation*, Lemma 4.1 |
+| Lemma 17.1 | in part | `LevelCrossing.Third.third_level` | Only in the short interval that contains the crossing, which is enough for Theorem 1.4. | *A Crossing at the Bottom of the Strip*, Lemma 2.1 |
+| Lemma 18.1 | proved | `PhaseRule.linear_test`, `LevelCrossing.Loc.singular_g` |  | *A Crossing at the Bottom of the Strip*, Lemma 3.1 |
+
+Claims without a number:
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Section 2.1: The first four limits for three shifts of the half-step family, and the iterated limit. | proved | `AngularModes.first_four`, `AngularModes.iterated_limit` |  | |
+| Section 11.1: The effective length. | proved | `PhaseRule.effective_length`, `HarmonicGap.effective_length` |  | |
+| Section 11: The slopes of the phase, with examples. | proved | `PhaseRule.slope_half`, `PhaseRule.slope_one`, `PhaseRule.slope_example`, `PhaseRule.diffCost_values` |  | |
+| Section 11.1: The order of the shifts, the quotient for negative shifts, and the table of small costs. | proved | `HarmonicGap.gaps_increasing`, `HarmonicGap.negative_ratio`, `ThreeHarmonic.cost_le_two`, `ThreeHarmonic.shape_of_shifts` |  | |
+
+## Two Reflections at Fixed Common Spin
+
+[PDF](growth/patterns/every-common-spin/reflections.pdf), [guide](growth/patterns/every-common-spin/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: One phase for a fixed common spin | proved | `TwoReflections.fixed_spin_rule`, `TwoReflections.prediction_unique` | For every pattern of the four outer spins. |
+| Lemma 2.1 | proved | `TwoReflections.Left.left_solution`, `TwoReflections.Left.left_solution_strong` | By an algebraic proof on the grid, with an explicit error. |
+| Lemma 3.1 | proved | `TwoReflections.Right.right_solution`, `TwoReflections.Right.right_solution_both` |  |
+| Lemma 4.1 | in part | `TwoReflections.Glue.fixed_quasi_mode` | In the form that some level is close to the prediction of each record. |
+
+Claims without a number:
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Section 4: The two reflections glued together, and no other small levels. | proved | `TwoReflections.Glue.glue_identity`, `TwoReflections.Glue.fixed_low_levels`, `TwoReflections.Glue.nullity_fixed` | By compactness. |
+| used in later papers: Every fixed level is simple for large spins, and its eigenvector is close to an explicit wave. | proved | `TwoReflections.Count.fixed_levels_simple`, `TwoReflections.Count.fixed_wave_explicit`, `TwoReflections.Count.cluster_wave` |  |
+| Appendix A: The two columns. | proved | `TwoReflections.least_level_plus`, `TwoReflections.least_level_minus`, `TwoReflections.least_level_exception` | The last name is the case in which the formula fails. The paper now leaves it out. |
+
+## Hearing the Spins
+
+[PDF](hearing/hearing.pdf), [guide](hearing/README.md)
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Theorem 1.1: One level determines the spins | proved | `HearingSpins.strictly_ordered`, `HearingSpins.one_level_determines` | For any two levels of any two patterns. | *Hearing the Four Outer Spins*, Theorem 1.1 |
+| Theorem 1.2: Six coefficients determine the spins | proved | `SixCoefficients.expansion_exists`, `SixCoefficients.six_coefficients` | For the expansion in the level. The remark on the expansion in 1/L is not stated. | *Six Coefficients of One Level*, Theorem 1.2 |
+| Theorem 2.1: The first two corrections | proved | `SixCoefficients.two_corrections`, `SixCoefficients.phase_expansion`, `SixCoefficients.coeffD_zero`, `SixCoefficients.secondCorr_form`, `SixCoefficients.secondCorr_irrational`, `SixCoefficients.zeta_three_irrational`, `SixCoefficients.frequency_of_secondCorr` | This contains the irrationality of ζ(3). | *Six Coefficients of One Level*, Theorem 1.1 |
+| Lemma 4.1 | proved | `SixCoefficients.multiset_eq_of_polygamma_sums`, `SixCoefficients.diffs_of_coeffs` |  | *Six Coefficients of One Level*, Lemma 4.1 |
+| Theorem 6.1: The exact length derivative | proved | `HearingSpins.length_derivative` | From an exact ratio at two lengths. | *Hearing the Four Outer Spins*, Theorem 3.1 |
+| Proposition 7.1: The same period trace for all pairings | proved | `HearingSpins.energy_first_order`, `HearingSpins.trace_perm` | By an integral transform over one period. | *Hearing the Four Outer Spins*, Proposition 4.1 |
+| Theorem 8.1: The first exponentially small term | proved | `HearingSpins.first_exponential_term`, `HearingSpins.bracket_neg` |  | *Hearing the Four Outer Spins*, Theorem 5.1 |
+
+Claims without a number:
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Section 3: The tie of the levels 86 and 87. | proved | `SixCoefficients.tie` |  | |
+| Section 5: The product τ for sorted spins. | proved | `HearingSpins.tau_sorted`, `HearingSpins.shape_of_tau`, `HearingSpins.shape_of_diffs` |  | |
+| Section 9: The phase determines the frequency and the differences. | proved | `HearingSpins.phase_determines` |  | |
+| Section 1: For reflected patterns the larger upper gap has the smaller levels. | proved | `HearingSpins.upper_gap_wins` |  | |
+
+## Waves at the Ends
+
+[PDF](waves/waves.pdf), [guide](waves/README.md)
+
+| Statement | State | Lean | Note | In the draft |
+|---|---|---|---|---|
+| Theorem 1.1: Overlaps at two energies | proved | `ZeroWaves.exists_waves`, `ZeroWaves.overlaps` | For both ends and integral or half-odd common spin. | *Which Wave at Zero?*, Theorem 1.1 |
+| Theorem 1.2: The wave at zero | proved | `ZeroWaves.wave_at_zero` |  | *Which Wave at Zero?*, Theorem 1.2 |
+| Theorem 1.3: The standing waves resolve the nonzero spectrum | proved | `WaveTransform.standing_waves_resolve` |  | *All the Waves of One End*, Theorem 1.1 |
+| Theorem 1.4: The mean of a zero mode can be prescribed | proved | `PrescribedMean.no_zeroModes`, `PrescribedMean.left_interior`, `PrescribedMean.right_interior`, `WaveTransform.interior_defect` | Without the wave transform. | *All the Waves of One End*, Theorem 1.2 |
+| Theorem 6.1: The angular products are rational | proved | `ZeroWaves.exists_source`, `ZeroWaves.IsSource.equation`, `ZeroWaves.angular_rational` |  | *Which Wave at Zero?*, Theorem 6.1 |
+| Lemma 9.1 | another way |  | The Lean proof of Theorem 1.3 follows the free motion of a packet. | *All the Waves of One End*, Lemma 3.1 |
+| Lemma 10.1 | another way |  | The Lean proof of Theorem 1.3 follows the free motion of a packet. | *All the Waves of One End*, Lemma 4.1 |
+| Theorem 14.1: The whole remaining cylinder | proved | `WaveTransform.remaining_cylinder` |  | *All the Waves of One End*, Theorem 8.1 |
+
+## The Three Pairings on One State
+
+[PDF](growth/patterns/three-pairings/pairings.pdf), [guide](growth/patterns/three-pairings/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: One variable for three pairings | proved | `ThreePairings.one_variable` |  |
+| Lemma 2.1: Simple levels | in part | `ThreePairings.levels_simple` | The lower bound L⁻⁴ for the differences of the predictions is not stated. |
+| Lemma 2.2: The wave | another way |  | The Lean proofs use the wave in one order of the outer spins. |
+| Lemma 3.1: Two overlapping pairs | proved | `ThreePairings.overlap_le` |  |
+| Corollary 5.1 | in part | `ThreePairings.off_diagonal`, `ThreePairings.uniform_low` | The second part is proved for continuous functions, not for indicators of intervals. |
+
+## Prescribing the Mean up to the Boundary
+
+[PDF](growth/patterns/boundary/boundary.pdf), [guide](growth/patterns/boundary/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Left end | proved | `PrescribedMean.left_injective`, `PrescribedMean.left_codimension`, `PrescribedMean.left_obstruction`, `PrescribedMean.left_bounded`, `PrescribedMean.left_short`, `PrescribedMean.left_long`, `PrescribedMean.left_zero` |  |
+| Theorem 1.2: Right end | proved | `PrescribedMean.right_dense`, `PrescribedMean.right_impossible`, `PrescribedMean.right_cost`, `PrescribedMean.right_not_onto` | Without the wave transform. |
+| Lemma 2.1 | another way |  | Lean has an index argument. |
+| Lemma 3.1 | another way |  | Lean has an index argument. |
+| Lemma 6.1 | another way |  | The Lean proof of Theorem 1.2 does not state it. |
+
+## The Other Conserved Quantity
+
+[PDF](growth/patterns/conserved/conserved.pdf), [guide](growth/patterns/conserved/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Two coefficients of one polynomial | proved | `ConservedQuantity.transfer_commute`, `ConservedQuantity.transfer_eq`, `ConservedQuantity.opQ_opT_comm` |  |
+| Theorem 1.2: Four equal outer spins | proved | `ConservedQuantity.digammaSum_commute`, `ConservedQuantity.digammaSum_comm_opT_opQ`, `ConservedQuantity.pairSpin_spec` |  |
+| Theorem 1.3: Reading the weight and the frequency | proved | `ConservedQuantity.reading` | The operator is tested against one packet in the middle of the grid. |
+| Theorem 1.4: The value of the digamma sum | proved | `ConservedQuantity.digamma_value`, `ConservedQuantity.half_sum` | With the state itself as the test vector. |
+| Proposition 2.1: Exchange of two sites | proved | `ConservedQuantity.exchange` |  |
+| Proposition 4.1: The links of $Q$ | proved | `ConservedQuantity.links_of_Q` |  |
+| Lemma 5.1: The quartic operator in the middle | another way |  | Lean has an estimate for one packet. |
+| Corollary 6.1: First correction to the mean | proved | `ConservedQuantity.mean_correction`, `ConservedQuantity.share_one`, `ConservedQuantity.mean_constant` |  |
+
+## What the Three Pairings Measure
+
+[PDF](growth/patterns/digammas/digammas.pdf), [guide](growth/patterns/digammas/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Order one | proved | `PairingMeasurements.order_one`, `PairingMeasurements.exists_record` | Uniformly for s in compact intervals. |
+| Theorem 1.2: Order $L^{-2}$: a particle in a box | proved | `PairingMeasurements.box_levels`, `PairingMeasurements.box_probability`, `PairingMeasurements.box_total`, `PairingMeasurements.boxProb_eq` |  |
+| Theorem 1.3: Order $L^{-1}$: the mean for equal spins | proved | `PairingMeasurements.const_values`, `PairingMeasurements.conditional_mean`, `PairingMeasurements.unconditional_mean` | For every level. The proof does not use Theorem 9.1. |
+| Proposition 2.1: The phase rule | another way |  | Quoted from *Low Levels at Fixed Common Spin*. The Lean proofs use the theorems of *Two Reflections at Fixed Common Spin*. |
+| Proposition 2.2: The low waves | another way |  | Quoted from *Low Levels at Fixed Common Spin*. The Lean proofs use the theorems of *Two Reflections at Fixed Common Spin*. |
+| Theorem 3.1: Recoupling as a multiplier | another way |  | Lean has exact identities for the eigenvectors in one sector. |
+| Lemma 3.2: Comparison | another way |  | Lean has exact identities for the eigenvectors in one sector. |
+| Lemma 3.3: Small spins | another way |  | Lean has exact identities for the eigenvectors in one sector. |
+| Proposition 3.4: The logarithm of the second Casimir | another way |  | Lean has exact identities for the eigenvectors in one sector. |
+| Corollary 3.5: Long waves | another way |  | Lean has exact identities for the eigenvectors in one sector. |
+| Lemma 4.1: Change of coupling | another way |  | Lean has exact identities for the eigenvectors in one sector. |
+| Lemma 4.2: The wave without its ends | another way |  | Lean has exact identities for the eigenvectors in one sector. |
+| Theorem 5.1: All three pairings | proved | `PairingMeasurements.ordered_products` |  |
+| Theorem 6.1: The number of levels below a fixed energy | in part | `PairingMeasurements.levels_below` | The number of levels and the lower bound for D are proved. The trace with a function f(X/L) is not formalised. |
+| Lemma 6.2: Two moving cuts | another way |  | The Lean proofs of the levels go another way. |
+| Lemma 6.3: Resolution | another way |  | The Lean proofs of the levels go another way. |
+| Theorem 7.1: The first levels | proved | `PairingMeasurements.first_levels`, `PairingMeasurements.StateSite.first_vectors`, `PairingMeasurements.same_levels` | For the three operators, with the eigenvectors. |
+| Lemma 7.2: Comparison at the short end | another way |  | The Lean proofs of the levels go another way. |
+| Lemma 7.3: A positive solution at the threshold | another way |  | The Lean proofs of the levels go another way. |
+| Lemma 7.4: Small spins carry little mass | another way |  | The Lean proofs of the levels go another way. |
+| Proposition 7.5: The ends | another way |  | The Lean proofs of the levels go another way. |
+| Proposition 8.1: The same projections | proved | `PairingMeasurements.same_levels`, `PairingMeasurements.same_projections`, `PairingMeasurements.same_functions` | In operator norm. |
+| Theorem 8.2: The probabilities | proved | `PairingMeasurements.joint_law`, `PairingMeasurements.joint_modes` | For ordered products. |
+| Theorem 9.1: Two profiles for the correction | not in Lean |  | Only the case of Theorem 1.3 is proved. |
+| Lemma 9.2: Energy of a profile | not in Lean |  | It serves the proof of Theorem 9.1. |
+
+## Low Levels at Fixed Common Spin
+
+[PDF](growth/patterns/low-levels/low_levels.pdf), [guide](growth/patterns/low-levels/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Every fixed index | not in Lean |  |  |
+| Theorem 1.2: Every bounded interval | not in Lean |  |  |
+| Theorem 3.1: The waves at the two ends | not in Lean |  |  |
+| Lemma 3.2: Invariance | not in Lean |  |  |
+| Lemma 3.3: The Casimir operator on the grid | not in Lean |  |  |
+| Lemma 4.1: Two approximate solutions | not in Lean |  |  |
+| Lemma 4.2: Separation | not in Lean |  |  |
+| Lemma 5.1: Limits | not in Lean |  |  |
+| Lemma 5.2: The upper cap | not in Lean |  |  |
+| Lemma 6.1: Boundary values | not in Lean |  |  |
+| Lemma 6.2: Zero levels | not in Lean |  |  |
+| Lemma 7.1: The matched waves | not in Lean |  |  |
+| Lemma 8.1: The shape of a possible extra state | not in Lean |  |  |
+| Proposition 11.1: The low waves | not in Lean |  |  |
+
+## Which Frequencies Can the Mean See?
+
+[PDF](growth/patterns/boundary-orders/orders.pdf), [guide](growth/patterns/boundary-orders/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Orders at infinity | not in Lean |  |  |
+| Theorem 1.2: Three cases | not in Lean |  |  |
+| Theorem 1.3: Orders at the physical boundary | not in Lean |  |  |
+| Theorem 1.4: The cost of a long interval | not in Lean |  |  |
+| Theorem 3.1: The mean of one wave | not in Lean |  |  |
+| Proposition 4.1: Which frequencies a pure source contains | not in Lean |  |  |
+| Proposition 4.2: The remaining question | not in Lean |  |  |
+| Proposition 7.1: The scalar equation | not in Lean |  |  |
+| Lemma 8.1: A comparison function | not in Lean |  |  |
+| Proposition 10.1: Identities for a counterexample | not in Lean |  |  |
+
+## The Mirror Image of the Low Levels
+
+[PDF](growth/patterns/mirror/mirror.pdf), [guide](growth/patterns/mirror/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: The shift | not in Lean |  |  |
+| Theorem 1.2: Every order | not in Lean |  |  |
+| Theorem 1.3: The first correction | not in Lean |  |  |
+| Lemma 3.1: The algebra of $D$, $X$ and $Z$ | not in Lean |  |  |
+| Lemma 4.1: The corrections at the upper end | not in Lean |  |  |
+| Lemma 8.1: The vector identity | not in Lean |  |  |
+
+## One Equation in the Exponent
+
+[PDF](growth/patterns/exponent/exponent.pdf), [guide](growth/patterns/exponent/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: One equation, three readings | not in Lean |  |  |
+| Theorem 1.2: What is never corrected | not in Lean |  |  |
+| Theorem 1.3: Only the odd squares | not in Lean |  |  |
+| Theorem 1.4: Whole exponents and the crossed pairs | not in Lean |  |  |
+| Proposition 3.1: The constant and linear terms | not in Lean |  |  |
+| Proposition 4.1: The energy is linear | not in Lean |  |  |
+| Lemma 5.1: High moments | not in Lean |  |  |

@@ -1,8 +1,8 @@
 # Hearing the Spins
 
-Draft of 31 December 2026, 15 pages: [`hearing.pdf`](hearing.pdf), source [`hearing.tex`](hearing.tex) with the figure [`plot.tex`](plot.tex). No independent expert has read it.
+Draft of 31 December 2026, 15 pages: [`hearing.pdf`](hearing.pdf), source [`hearing.tex`](hearing.tex) with the figure [`plot.tex`](plot.tex). No independent expert has read it. All its results are proved in Lean 4. These files are not public yet, and [the table](../statements.md#hearing-the-spins) says what they cover.
 
-It puts together two drafts: [*Hearing the Four Outer Spins*](../growth/patterns/phase/README.md) and [*Six Coefficients of One Level*](../growth/patterns/waves/README.md). [Old and new numbers](../concordance.md) says where each statement went.
+It replaces two drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 
 It continues [*One Phase for the Low Levels*](../one_phase/README.md) and uses its notation: the levels σ₁ ≤ σ₂ ≤ … of the limiting strip for four outer spins with fixed differences, and the length L of the strip.
 

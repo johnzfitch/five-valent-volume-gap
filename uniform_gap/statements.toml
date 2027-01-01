@@ -1,0 +1,1788 @@
+# What is proved in Lean, for every statement of the current papers.
+#
+# statements.py turns this file into statements.md. It reads the numbers and titles from the papers.
+#
+# status: "proved"    a Lean theorem says it, or something stronger, or the same in other words
+#         "part"      Lean has a part of it, and the note says which
+#         "bypassed"  the Lean proofs of the theorems go another way, and nobody has checked this statement in Lean
+#         "open"      no Lean proof
+# lean:   full names, with the library first
+# was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
+
+intro = """
+This table covers the seventeen current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+
+- **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
+- **In part**: Lean has a part of it, and the note says which.
+- **Another way**: the Lean proof of the main theorems does not use this step, so the step itself is not checked.
+- **Not in Lean**: no formal proof.
+
+Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](../lean/COVERAGE.md) use. [`lean/FINDINGS.md`](../lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too.
+
+`statements.py` writes this page from [`statements.toml`](statements.toml) and the papers.
+"""
+waiting = """
+Names without a link belong to libraries that are written and not public yet. So nobody else can check these entries now. A full build of all libraries together and the check of the axioms have to run before they are published:
+"""
+
+[libraries] # true once the library is in lean/
+VolumeGap = true
+UniformGap = true
+SharpHalfGap = true
+ThreeSpin = true
+SharpSlope = true
+LowerDegrees = true
+SquareRootGrowth = true
+HalfStrip = false
+AngularModes = false
+HarmonicGap = false
+FixedDifferences = false
+FreeEnd = false
+ThreeHarmonic = false
+PhaseRule = false
+Separation = false
+LevelCrossing = false
+HearingSpins = false
+SixCoefficients = false
+ZeroWaves = false
+WaveTransform = false
+TwoReflections = false
+ThreePairings = false
+PrescribedMean = false
+ConservedQuantity = false
+PairingMeasurements = false
+
+[archive]
+chirality = "The Three-Spin Limit of the Five-Valent Volume Operator"
+slope = "The Sharp Slope on Every Fixed-Difference Ray"
+layers = "The Cost of Lower Degrees in the Five-Spin Problem"
+growth = "Square-Root Growth on the Half-Step Family"
+diameter = "The Crossover for Four Spins of Bounded Diameter"
+strip = "The Spectrum on the Half-Strip"
+patterns = "Four Outer Spins at Fixed Differences"
+modes = "Which Angular Modes Reach the Far End?"
+harmonic = "Harmonic Numbers in the Five-Spin Gap"
+ends = "Which End Is Free?"
+three = "Three Harmonic Numbers"
+phase = "One Equation for the Five-Spin Strip"
+complete = "Completeness of Separation"
+crossing = "A Crossing at the Bottom of the Strip"
+inverse = "Hearing the Four Outer Spins"
+six = "Six Coefficients of One Level"
+masses = "Which Wave at Zero?"
+transform = "All the Waves of One End"
+
+
+[[paper]]
+key = "volume-gap"
+title = "The Volume Gap at Five-Valent Vertices"
+source = "../lqg_volume_gap.tex"
+guide = "../README.md"
+
+[[paper.statement]]
+label = "thm:nf-intro"
+status = "proved"
+lean = ["VolumeGap.normal_form"]
+
+[[paper.statement]]
+label = "thm:closing-intro"
+status = "proved"
+lean = ["VolumeGap.closing_tendsto", "VolumeGap.closing_i", "VolumeGap.closing_ii", "VolumeGap.closing_ii_limit", "VolumeGap.closing_operator", "VolumeGap.vertex_gap_closes"]
+
+[[paper.statement]]
+label = "thm:t0-intro"
+status = "proved"
+lean = ["VolumeGap.one_product_operator", "VolumeGap.one_product_operator_eq_iff"]
+
+[[paper.statement]]
+label = "thm:t1-intro"
+status = "proved"
+lean = ["VolumeGap.equal_weight_gap", "VolumeGap.tone_closed", "VolumeGap.closedCase_iff"]
+note = "Case (a) has the better constant 4.5579607."
+
+[[paper.statement]]
+label = "thm:sharp4"
+status = "proved"
+lean = ["VolumeGap.four_valent_operator", "VolumeGap.four_valent_operator_eq_iff"]
+
+[[paper.statement]]
+label = "blem:starkspec"
+status = "proved"
+lean = ["VolumeGap.stark_hasEigenvalue_iff", "VolumeGap.qmin_stark"]
+
+[[paper.statement]]
+label = "lem:fact"
+status = "proved"
+lean = ["VolumeGap.Sorted4.fourSq_eq"]
+
+[[paper.statement]]
+label = "lem:sitescale"
+status = "proved"
+lean = ["VolumeGap.jacobi_site_scaling", "VolumeGap.site_scaling"]
+
+[[paper.statement]]
+label = "lem:multiplier"
+status = "proved"
+lean = ["VolumeGap.Sorted4.multiplier_F"]
+
+[[paper.statement]]
+label = "lem:relabel"
+status = "proved"
+lean = ["VolumeGap.moveMatrix_volumeQ"]
+
+[[paper.statement]]
+label = "prop:orbits"
+status = "proved"
+lean = ["VolumeGap.card_chirotope", "VolumeGap.chirotope_realised", "VolumeGap.sign_orbits"]
+note = "The kernel does the count."
+
+[[paper.statement]]
+label = "lem:collapse"
+status = "proved"
+lean = ["VolumeGap.collapse"]
+
+[[paper.statement]]
+label = "prop:grid"
+status = "proved"
+lean = ["VolumeGap.operator_eq_grid", "VolumeGap.gridMatrix_eq_zero_of_colour"]
+
+[[paper.statement]]
+label = "prop:S4"
+status = "proved"
+lean = ["VolumeGap.equal_weight_formulas", "VolumeGap.gridMatrix_perm", "VolumeGap.charpoly_perm"]
+
+[[paper.statement]]
+label = "blem:evenchain"
+status = "proved"
+lean = ["VolumeGap.even_chain", "VolumeGap.det_even_chain"]
+
+[[paper.statement]]
+label = "prop:chain"
+status = "proved"
+lean = ["VolumeGap.closingMatrix_eq_jacobi"]
+
+[[paper.statement]]
+label = "thm:closing"
+status = "proved"
+lean = ["VolumeGap.closing_tendsto", "VolumeGap.closing_i", "VolumeGap.closing_ii", "VolumeGap.closing_ii_limit", "VolumeGap.closing_operator", "VolumeGap.vertex_gap_closes"]
+
+[[paper.statement]]
+label = "thm:t0"
+status = "proved"
+lean = ["VolumeGap.one_product_operator", "VolumeGap.one_product_operator_eq_iff"]
+
+[[paper.statement]]
+label = "thm:tone"
+status = "proved"
+lean = ["VolumeGap.equal_weight_gap", "VolumeGap.tone_closed", "VolumeGap.closedCase_iff", "VolumeGap.five_halves_small", "VolumeGap.equal_weight_gap_small", "VolumeGap.small_range"]
+note = "Case (h) is a finite computation in the kernel. Case (a) has the better constant 4.5579607."
+
+[[paper.statement]]
+label = "thm:heron-stark"
+status = "proved"
+lean = ["VolumeGap.heron_stark"]
+
+[[paper.statement]]
+label = "lem:scalekernel"
+status = "part"
+lean = ["VolumeGap.GapAtLeast.scale"]
+note = "For symmetric matrices that join two colours, the form that the paper uses."
+
+[[paper.statement]]
+label = "lem:mu"
+status = "proved"
+lean = ["VolumeGap.gap_two_sqrt_mu", "VolumeGap.heronMu_lower", "VolumeGap.heronMu_unique"]
+
+[[paper.statement]]
+label = "thm:closed"
+status = "proved"
+lean = ["VolumeGap.closed_region_mu"]
+
+[[paper.statement]]
+label = "lem:onesided"
+status = "proved"
+lean = ["VolumeGap.one_sided_stark"]
+
+[[paper.statement]]
+label = "thm:SW"
+status = "proved"
+lean = ["VolumeGap.stark_window", "VolumeGap.stark_window_sharp"]
+
+[[paper.statement]]
+label = "cor:ladder"
+status = "proved"
+lean = ["VolumeGap.ladder_gap", "VolumeGap.ladder_gap_mu"]
+
+[[paper.statement]]
+label = "lem:innerouter"
+status = "proved"
+lean = ["VolumeGap.inner_outer_even", "VolumeGap.inner_outer_odd"]
+
+[[paper.statement]]
+label = "thm:B2"
+status = "proved"
+lean = ["VolumeGap.spin_half_gap"]
+note = "With the larger sharp constant 4.5579607."
+
+[[paper.statement]]
+label = "prop:pencil1"
+status = "proved"
+lean = ["VolumeGap.pencil_one"]
+
+[[paper.statement]]
+label = "thm:jone"
+status = "proved"
+lean = ["VolumeGap.spin_one_gap", "VolumeGap.spin_one_gap_sqrt_two"]
+note = "With 4√2 in place of 4.558."
+
+[[paper.statement]]
+label = "prop:zigzag"
+status = "proved"
+lean = ["VolumeGap.zigzag_structure", "VolumeGap.zBlock_gram_sub"]
+
+[[paper.statement]]
+label = "thm:z32"
+status = "proved"
+lean = ["VolumeGap.three_halves_gap", "VolumeGap.three_halves_gap_twenty"]
+note = "The finite computations run in the kernel. They are not those of Appendix E."
+
+[[paper.statement]]
+label = "thm:jtwo"
+status = "proved"
+lean = ["VolumeGap.spin_two_gap"]
+note = "The finite computation runs in the kernel. It is not the one of Appendix F."
+
+[[paper.statement]]
+label = "thm:pencil"
+status = "proved"
+lean = ["VolumeGap.pencil_forms", "VolumeGap.pencilB_scalar", "VolumeGap.pencilB_beta", "VolumeGap.pencil_spectrum"]
+
+[[paper.statement]]
+label = "thm:slope"
+status = "proved"
+lean = ["VolumeGap.slope_family", "VolumeGap.qmin_slope_family_bounds", "VolumeGap.slope_le", "ThreeSpin.uz_charpoly"]
+
+[[paper.statement]]
+label = "thm:C6"
+status = "proved"
+lean = ["VolumeGap.bounded_legs_gap", "VolumeGap.bounded_legs_small"]
+note = "The finite computation runs in the kernel."
+
+[[paper.statement]]
+label = "thm:N1"
+status = "proved"
+lean = ["VolumeGap.qmin_growth_half", "VolumeGap.qmin_growth_half_tendsto", "VolumeGap.qmin_growth_one"]
+
+[[paper.statement]]
+label = "thm:v6"
+status = "proved"
+lean = ["VolumeGap.six_vertex", "VolumeGap.six_kernel", "VolumeGap.six_gap_closes", "VolumeGap.six_bound_size"]
+
+[[paper.statement]]
+label = "thm:rs"
+status = "proved"
+lean = ["VolumeGap.rovelli_smolin_gap", "VolumeGap.giesel_thiemann_gap"]
+
+[[paper.statement]]
+label = "prop:Tladder"
+status = "proved"
+lean = ["VolumeGap.link_eq_ladder", "VolumeGap.ladder_defect"]
+
+[[paper.statement]]
+label = "thm:ladderA"
+status = "proved"
+lean = ["VolumeGap.su_two_ladder_split", "VolumeGap.su_two_ladder_gap", "VolumeGap.ladderBlock_singularValues_mono", "VolumeGap.ladderChain_bottom", "VolumeGap.su_two_ladder_sharp"]
+
+[[paper.statement]]
+label = "lem:endweights"
+status = "part"
+lean = ["VolumeGap.stark_basis"]
+note = "In the form in which the paper uses it."
+
+[[paper.statement]]
+label = "lem:window"
+status = "bypassed"
+lean = ["VolumeGap.rail_dichotomy"]
+note = "Another argument, which also covers half-integer j."
+
+[[paper.statement]]
+label = "lem:shape"
+status = "proved"
+lean = ["VolumeGap.chain_shape"]
+
+[[paper.statement]]
+label = "lem:hardy"
+status = "proved"
+lean = ["VolumeGap.discrete_hardy"]
+
+[[paper.statement]]
+label = "lem:nodal"
+status = "proved"
+lean = ["VolumeGap.identical_pairs"]
+note = "By another argument, with a constant four times better."
+
+[[paper.statement]]
+label = "lem:alltall"
+status = "proved"
+lean = ["VolumeGap.lemma_E1"]
+
+[[paper.statement]]
+label = "lem:regimes"
+status = "proved"
+lean = ["VolumeGap.lemma_E2", "VolumeGap.lambda_eq_smin", "VolumeGap.lemma_E2_R4_empty"]
+
+[[paper.statement]]
+label = "prop:coupling32"
+status = "proved"
+lean = ["VolumeGap.proposition_E3", "VolumeGap.link_table"]
+
+[[paper.statement]]
+label = "cor:FW"
+status = "proved"
+lean = ["VolumeGap.corollary_E4", "VolumeGap.corollary_E4_T"]
+note = "For all matrices with the coupling identity and for the blocks of T."
+
+[[paper.statement]]
+label = "lem:CR"
+status = "proved"
+lean = ["VolumeGap.lemma_E5"]
+note = "For all such chains. The zigzags are not rewritten as these chains."
+
+[[paper.statement]]
+label = "lem:RC"
+status = "proved"
+lean = ["VolumeGap.lemma_E6"]
+note = "For all such chains. The zigzags are not rewritten as these chains."
+
+[[paper.statement]]
+label = "lem:tall"
+status = "proved"
+lean = ["VolumeGap.lemma_E7"]
+note = "For all such chains. The zigzags are not rewritten as these chains."
+
+[[paper.statement]]
+label = "lem:sufficient"
+status = "proved"
+lean = ["VolumeGap.lemma_E8", "VolumeGap.lemma_E8_T"]
+
+[[paper.statement]]
+label = "lem:rowdiag"
+status = "proved"
+lean = ["VolumeGap.row_diagonal_formula", "VolumeGap.zBlock_gram_sub"]
+
+[[paper.statement]]
+label = "thm:ownership"
+status = "proved"
+lean = ["VolumeGap.F2_ownership"]
+
+[[paper.statement]]
+label = "lem:j2chains"
+status = "proved"
+lean = ["VolumeGap.F3_ranges", "VolumeGap.F3_links", "VolumeGap.F3_mirror", "VolumeGap.F3_coupling", "VolumeGap.F3_types", "VolumeGap.F3_wide", "VolumeGap.F3_wide_condition", "VolumeGap.F3_wide_counterexample"]
+note = "The last name is the example that needs the condition n₂ ≥ m₁ + 2."
+
+[[paper.statement]]
+label = "lem:routing"
+status = "proved"
+lean = ["VolumeGap.F4_routing", "VolumeGap.F4_sizes"]
+
+[[paper.statement]]
+label = "lem:j2bounds"
+status = "proved"
+lean = ["VolumeGap.F5_chain_bounds", "VolumeGap.F5_constants"]
+
+[[paper.statement]]
+label = "lem:twostage"
+status = "proved"
+lean = ["VolumeGap.F6_coupling", "VolumeGap.F6_coupling_printed", "VolumeGap.F6_two_stages"]
+
+[[paper.statement]]
+label = "lem:stable"
+status = "proved"
+lean = ["VolumeGap.structural_stability"]
+
+[[paper.statement]]
+label = "prop:ladder"
+status = "proved"
+lean = ["VolumeGap.AppH.proposition_H1", "VolumeGap.IsSixBasis.ladder"]
+
+[[paper.statement]]
+label = "lem:quasimode"
+status = "proved"
+lean = ["VolumeGap.AppH.lemma_H2", "VolumeGap.AppH.lemma_H2_sqrt_two"]
+
+[[paper.statement]]
+label = "lem:v6det"
+status = "proved"
+lean = ["VolumeGap.AppH.lemma_H3", "VolumeGap.AppH.lemma_H3_one"]
+
+[[paper.statement]]
+label = "lem:v6cone"
+status = "proved"
+lean = ["VolumeGap.AppH.lemma_H4"]
+
+
+[[paper]]
+key = "uniform-gap"
+title = "A Uniform Volume Gap at Equal Weights"
+source = "house_style/equal_weight_gap.tex"
+guide = "house_style/README.md"
+
+[[paper.statement]]
+label = "thm:gap"
+status = "proved"
+lean = ["UniformGap.uniform_gap", "UniformGap.uniform_gap_matrix"]
+
+[[paper.statement]]
+label = "bcor:classification"
+status = "proved"
+lean = ["UniformGap.volumes_accumulate_iff_halfspace", "UniformGap.vertex_gap_iff_halfspace"]
+
+[[paper.statement]]
+label = "lem:grid"
+status = "proved"
+lean = ["UniformGap.gridMatrix_eq_DZD"]
+note = "That the grid is the operator: VolumeGap/OperatorGrid.lean."
+
+[[paper.statement]]
+label = "lem:comm"
+status = "proved"
+lean = ["UniformGap.comm_src", "UniformGap.comm_tgt"]
+
+[[paper.statement]]
+label = "lem:chain"
+status = "part"
+lean = ["UniformGap.Z_norm_le"]
+note = "Only the norm bound that the proof uses, with 2B for each pair of chains."
+
+[[paper.statement]]
+label = "lem:free"
+status = "proved"
+lean = ["UniformGap.free_row_exists", "UniformGap.free_row_unique"]
+
+[[paper.statement]]
+label = "blem:join"
+status = "part"
+lean = ["UniformGap.join"]
+note = "For the coefficients that the paper uses later."
+
+[[paper.statement]]
+label = "prop:upper"
+status = "proved"
+lean = ["UniformGap.upper_coeff", "UniformGap.upper_weight", "UniformGap.upper_infimum"]
+
+[[paper.statement]]
+label = "lem:nearN"
+status = "proved"
+lean = ["UniformGap.near_cost"]
+
+[[paper.statement]]
+label = "lem:corner"
+status = "part"
+lean = ["UniformGap.corner"]
+note = "Lean says that a multiplier exists."
+
+[[paper.statement]]
+label = "prop:middle"
+status = "part"
+lean = ["UniformGap.middle"]
+note = "Some constants are looser than in the text."
+
+[[paper.statement]]
+label = "lem:mid-quadratic"
+status = "part"
+lean = ["UniformGap.MidSite.quadratic"]
+note = "Some constants are looser than in the text."
+
+[[paper.statement]]
+label = "lem:mid-weight"
+status = "part"
+lean = ["UniformGap.MidSite.weight"]
+note = "Some constants are looser than in the text."
+
+[[paper.statement]]
+label = "lem:mid-addition"
+status = "part"
+lean = ["UniformGap.MidSite.margin"]
+note = "Some constants are looser than in the text."
+
+[[paper.statement]]
+label = "lem:mid-neighbours"
+status = "part"
+lean = ["UniformGap.mid_cost"]
+note = "Some constants are looser than in the text."
+
+[[paper.statement]]
+label = "prop:outer"
+status = "part"
+lean = ["UniformGap.outer"]
+note = "Some constants are looser than in the text."
+
+[[paper.statement]]
+label = "lem:out-weight"
+status = "part"
+lean = ["UniformGap.OutSite.weight_above", "UniformGap.OutSite.weight_below"]
+note = "Some constants are looser than in the text."
+
+[[paper.claim]]
+place = "Section 9"
+text = "The checkable test for one grid."
+status = "proved"
+lean = ["UniformGap.lower_test"]
+
+
+[[paper]]
+key = "sharp-gap"
+title = "The Sharp Five-Valent Gap at Common Spin One Half"
+source = "sharp/sharp.tex"
+guide = "sharp/README.md"
+
+[[paper.statement]]
+label = "thm:sharp"
+status = "proved"
+lean = ["SharpHalfGap.sharp_gap", "SharpHalfGap.sharpQ_strictMonoOn", "SharpHalfGap.sharpQ_two", "SharpHalfGap.sharp_gap_all"]
+
+[[paper.statement]]
+label = "thm:phase"
+status = "proved"
+lean = ["SharpHalfGap.phase_card", "SharpHalfGap.phase_quantisation", "SharpHalfGap.phase_count", "SharpHalfGap.phase_expansion", "SharpHalfGap.phase_limit"]
+
+[[paper.statement]]
+label = "lem:odd"
+status = "proved"
+lean = ["SharpHalfGap.odd_lemma"]
+
+[[paper.statement]]
+label = "lem:approx"
+status = "proved"
+lean = ["SharpHalfGap.lemma_approx"]
+note = "With one constant for all M ≥ 1."
+
+[[paper.statement]]
+label = "lem:match"
+status = "proved"
+lean = ["SharpHalfGap.lemma_match", "SharpHalfGap.angles_spec"]
+note = "The angles solve the integrated equation."
+
+[[paper.statement]]
+label = "lem:moment"
+status = "proved"
+lean = ["SharpHalfGap.lemma_moment"]
+
+[[paper.statement]]
+label = "prop:cross"
+status = "proved"
+lean = ["SharpHalfGap.second_ratio_lt", "SharpHalfGap.first_ratio_gt", "SharpHalfGap.crossing'"]
+note = "The crossing at M = 10844 is a finite computation in the kernel."
+
+[[paper.statement]]
+label = "lem:finite"
+status = "proved"
+lean = ["SharpHalfGap.lemma_finite", "SharpHalfGap.finite_integrable", "SharpHalfGap.coefD_eq_add"]
+
+
+[[paper]]
+key = "common-spin"
+title = "Growth with the Common Spin"
+source = "common_spin/common_spin.tex"
+guide = "common_spin/README.md"
+drafts = true
+
+[[paper.statement]]
+label = "thm:slope:main"
+status = "proved"
+lean = ["SharpSlope.sharp_slope'", "SharpSlope.ray_slope'", "ThreeSpin.ray_asymptotic"]
+was = [["slope", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:slope:finite"
+status = "proved"
+lean = ["SharpSlope.finite_region'", "SharpSlope.finite_region_any_order"]
+note = "For the outer spins in any order."
+was = [["slope", "Theorem 1.2"]]
+
+[[paper.statement]]
+label = "thm:layers:spin"
+status = "proved"
+lean = ["LowerDegrees.spin_growth", "LowerDegrees.spin_growth_any_order"]
+note = "For the outer spins in any order."
+was = [["layers", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:layers:layers"
+status = "proved"
+lean = ["LowerDegrees.layer_cost", "LowerDegrees.transfer_excess", "LowerDegrees.two_mul_lt_diskMin", "LowerDegrees.all_layers_limit"]
+was = [["layers", "Theorem 1.2"]]
+
+[[paper.statement]]
+label = "thm:layers:sim"
+status = "proved"
+lean = ["LowerDegrees.simultaneous_extension_all"]
+was = [["layers", "Theorem 1.3"]]
+
+[[paper.statement]]
+label = "chirality:lem:grid"
+status = "proved"
+lean = ["ThreeSpin.ray_basis", "ThreeSpin.isUzEigenvalue_iff", "ThreeSpin.isUzEigenvalue_perm"]
+note = "Directly for the operator, not as a limit."
+was = [["chirality", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "prop:chirality:rank"
+status = "proved"
+lean = ["ThreeSpin.ray_nullity", "ThreeSpin.finite_nullity"]
+was = [["chirality", "Proposition 2.2"]]
+
+[[paper.statement]]
+label = "chirality:lem:column"
+status = "proved"
+lean = ["ThreeSpin.column_bound", "ThreeSpin.column_general"]
+was = [["chirality", "Lemma 3.1"]]
+
+[[paper.statement]]
+label = "prop:chirality:flat"
+status = "proved"
+lean = ["ThreeSpin.ray_equal", "ThreeSpin.ray_equal_sharp"]
+was = [["chirality", "Proposition 3.2"]]
+
+[[paper.statement]]
+label = "chirality:lem:interp"
+status = "proved"
+lean = ["ThreeSpin.ray_interp"]
+was = [["chirality", "Lemma 4.1"]]
+
+[[paper.statement]]
+label = "prop:chirality:one"
+status = "proved"
+lean = ["ThreeSpin.ray_one"]
+was = [["chirality", "Proposition 4.2"]]
+
+[[paper.statement]]
+label = "prop:chirality:moment"
+status = "proved"
+lean = ["ThreeSpin.ray_moment", "ThreeSpin.moment_of_three_mul_le"]
+was = [["chirality", "Proposition 6.1"]]
+
+[[paper.statement]]
+label = "chirality:lem:lift"
+status = "part"
+lean = ["ThreeSpin.ray_lift"]
+note = "Lean has C − B ≥ 3. The case C − B = 2 with B ≥ 43/2 is new in the paper. Theorem 1.1 covers it in Lean by another argument."
+was = [["chirality", "Lemma 6.2"]]
+
+[[paper.statement]]
+label = "thm:slope:extension"
+status = "proved"
+lean = ["SharpSlope.weighted_extension'"]
+was = [["slope", "Theorem 1.3"]]
+
+[[paper.statement]]
+label = "slope:lem:vertical"
+status = "proved"
+lean = ["SharpSlope.vertical"]
+was = [["slope", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "layers:lem:freeze"
+status = "proved"
+lean = ["LowerDegrees.lemma_freeze", "LowerDegrees.lemma_freeze_transfer"]
+note = "With weaker hypotheses than printed. The Lean proofs of the theorems do not use it."
+was = [["layers", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "new:lem:decay"
+status = "bypassed"
+note = "New in the joined paper. The Lean proof of Theorem 1.3 uses other estimates."
+
+[[paper.statement]]
+label = "thm:slope:opt"
+status = "proved"
+lean = ["SharpSlope.logarithm_necessary", "SharpSlope.optimal_unique", "SharpSlope.maxMin_tendsto", "SharpSlope.transfer_cost_le", "SharpSlope.transfer_cost_asymp", "SharpSlope.transfer_fraction_asymp", "SharpSlope.maxTransfer_tendsto"]
+note = "In Lean in its two older forms. Cutoffs and sums are replaced by an exact model."
+was = [["slope", "Theorem 9.1"], ["slope", "Proposition 8.1"]]
+
+[[paper.statement]]
+label = "prop:layers:disk"
+status = "proved"
+lean = ["LowerDegrees.disk_minimiser", "LowerDegrees.two_mul_lt_diskMin", "LowerDegrees.all_layers_limit"]
+was = [["layers", "Proposition 5.1"]]
+
+[[paper.statement]]
+label = "thm:layers:transition"
+status = "proved"
+lean = ["LowerDegrees.transition"]
+was = [["layers", "Theorem 5.2"]]
+
+[[paper.statement]]
+label = "prop:layers:value"
+status = "proved"
+lean = ["LowerDegrees.disk_value_unconditional"]
+note = "The finite computation runs in the kernel."
+was = [["layers", "Proposition 8.1"]]
+
+[[paper.statement]]
+label = "thm:chirality:symmetric"
+status = "proved"
+lean = ["ThreeSpin.symmetric_pencil"]
+was = [["chirality", "Theorem 7.1"]]
+
+[[paper.statement]]
+label = "thm:chirality:complex"
+status = "proved"
+lean = ["ThreeSpin.rank_away", "ThreeSpin.rank_example", "ThreeSpin.rank_example_matrix"]
+note = "By another argument."
+was = [["chirality", "Theorem A.1"]]
+
+[[paper.statement]]
+label = "thm:chirality:arithmetic"
+status = "proved"
+lean = ["ThreeSpin.uz_invertible_iff", "ThreeSpin.arithmetic_spectrum", "ThreeSpin.uz_charpoly"]
+was = [["chirality", "Theorem B.1"]]
+
+[[paper.claim]]
+place = "Section 5.4"
+text = "The 11,270 small triples."
+status = "proved"
+lean = ["SharpSlope.smallTriples"]
+note = "A finite computation in the kernel."
+
+[[paper.claim]]
+place = "Section 10"
+text = "The two interval checks."
+status = "proved"
+lean = ["SharpSlope.firstStepCheck", "SharpSlope.laterStepsCheck"]
+note = "Finite computations in the kernel."
+
+[[paper.claim]]
+place = "Section 15"
+text = "The least cost without a condition on the degree."
+status = "proved"
+lean = ["SharpSlope.noCutoff_min"]
+
+[[paper.claim]]
+place = "Section 20"
+text = "The intercepts of the low levels."
+status = "proved"
+lean = ["ThreeSpin.intercepts", "ThreeSpin.intercepts_at", "ThreeSpin.kappa_list", "ThreeSpin.eightT_symmetric"]
+note = "With multiplicities."
+
+[[paper.claim]]
+place = "Section 20"
+text = "The intercepts at opposite weights, and at weight zero."
+status = "proved"
+lean = ["ThreeSpin.kappa_reverse", "ThreeSpin.intercepts_reverse", "ThreeSpin.kappa_zero", "ThreeSpin.intercept_zero"]
+
+[[paper.claim]]
+place = "Section 20"
+text = "The correction vanishes on the kernel."
+status = "proved"
+lean = ["ThreeSpin.compression_vanishes", "ThreeSpin.compression_form", "ThreeSpin.zero_cluster"]
+
+[[paper.claim]]
+place = "Section 20"
+text = "The bound for moving triples."
+status = "proved"
+lean = ["ThreeSpin.norm_bounds", "ThreeSpin.moving_bound", "ThreeSpin.moving_liminf", "ThreeSpin.moving_exceptional"]
+note = "With one condition less than in the text."
+
+[[paper.claim]]
+place = "Section 20"
+text = "The two extremal rays."
+status = "proved"
+lean = ["ThreeSpin.qmin_intercept", "ThreeSpin.extremal_rays"]
+
+[[paper.claim]]
+place = "Appendix A"
+text = "The identities at zero."
+status = "proved"
+lean = ["ThreeSpin.tower_vanishes", "ThreeSpin.tower_first", "ThreeSpin.tower_weight", "ThreeSpin.uzDagger_spec", "ThreeSpin.uzDagger_unique"]
+
+
+[[paper]]
+key = "square-root-law"
+title = "The Square-Root Law"
+source = "square_root_law/square_root_law.tex"
+guide = "square_root_law/README.md"
+drafts = true
+
+[[paper.statement]]
+label = "thm:diameter:th"
+status = "proved"
+lean = ["SquareRootGrowth.diameter_any_order", "SquareRootGrowth.diameter_ne_zero", "SquareRootGrowth.diameter_levels", "SquareRootGrowth.diameter_gap", "SquareRootGrowth.diameter_count"]
+note = "For the outer spins in any order."
+was = [["diameter", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:patterns:main"
+status = "proved"
+lean = ["FixedDifferences.strip_operator", "FixedDifferences.levels_limit", "FixedDifferences.levels_uniform", "FixedDifferences.sigma_continuous", "FixedDifferences.pairing_independent"]
+note = "With multiplicities."
+was = [["patterns", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:strip:main"
+status = "proved"
+lean = ["HalfStrip.family_operator", "HalfStrip.family_levels_limit", "HalfStrip.family_levels_uniform", "HalfStrip.familySigma_continuous", "HalfStrip.family_number"]
+note = "The number 3.09 has its own rational certificate, which the kernel checks."
+was = [["strip", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "growth:strip"
+status = "bypassed"
+note = "Lean has an exact column identity in place of the Fourier transport."
+was = [["growth", "Lemma 4.1"]]
+
+[[paper.statement]]
+label = "growth:budget"
+status = "bypassed"
+note = "Lean has an exact column identity in place of the Fourier transport."
+was = [["growth", "Lemma 5.1"]]
+
+[[paper.statement]]
+label = "prop:growth:band"
+status = "bypassed"
+note = "Lean has an exact column identity in place of the Fourier transport."
+was = [["growth", "Proposition 6.1"]]
+
+[[paper.statement]]
+label = "growth:diff"
+status = "bypassed"
+note = "Lean has an exact column identity in place of the Fourier transport."
+was = [["growth", "Lemma 7.1"]]
+
+[[paper.statement]]
+label = "growth:off"
+status = "bypassed"
+note = "Lean has an exact column identity in place of the Fourier transport."
+was = [["growth", "Lemma 8.1"]]
+
+[[paper.statement]]
+label = "diameter:green"
+status = "bypassed"
+note = "Lean has a ladder between the bottom labels (firstCorner)."
+was = [["diameter", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "diameter:wave"
+status = "proved"
+lean = ["SquareRootGrowth.Diam.Wave.wave"]
+note = "The row bound is stated for the integral formula of the kernel."
+was = [["diameter", "Lemma 5.1"]]
+
+[[paper.statement]]
+label = "diameter:base"
+status = "proved"
+lean = ["SquareRootGrowth.Diam.baseBand"]
+was = [["diameter", "Lemma 5.2"]]
+
+[[paper.statement]]
+label = "patterns:cells"
+status = "proved"
+lean = ["HalfStrip.sampling", "HalfStrip.compactness"]
+note = "In terms of the pairs in `InDomain`."
+was = [["patterns", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "new:corners"
+status = "bypassed"
+note = "New in the joined paper. HalfStrip/FamilyTest.lean has the same for a C² function."
+
+[[paper.statement]]
+label = "strip:local"
+status = "proved"
+lean = ["HalfStrip.half_local", "HalfStrip.half_density"]
+was = [["strip", "Lemma 3.1"]]
+
+[[paper.statement]]
+label = "prop:strip:core"
+status = "proved"
+lean = ["HalfStrip.tail_free"]
+note = "For every shift, by another argument."
+was = [["strip", "Proposition 3.2"]]
+
+[[paper.statement]]
+label = "strip:arc"
+status = "bypassed"
+note = "It serves the proof of Proposition 14.3, and Lean proves that in another way."
+was = [["strip", "Lemma 4.1"]]
+
+[[paper.statement]]
+label = "strip:mult"
+status = "bypassed"
+note = "It serves the proof of Proposition 14.3, and Lean proves that in another way."
+was = [["strip", "Lemma 5.1"]]
+
+[[paper.statement]]
+label = "strip:seam"
+status = "bypassed"
+note = "It serves the proof of Proposition 14.3, and Lean proves that in another way."
+was = [["strip", "Lemma 6.1"]]
+
+[[paper.statement]]
+label = "strip:off"
+status = "bypassed"
+note = "It serves the proof of Proposition 14.3, and Lean proves that in another way."
+was = [["strip", "Lemma 7.1"]]
+
+[[paper.statement]]
+label = "patterns:corner"
+status = "part"
+lean = ["HalfStrip.corner_closed"]
+note = "Only the consequence that the proof uses, for every m: the pair can be cut off at the corner."
+was = [["patterns", "Lemma 3.1"]]
+
+[[paper.statement]]
+label = "patterns:leg"
+status = "bypassed"
+lean = ["HalfStrip.corner_free"]
+note = "Lean cuts off at the free corner without the formula with Legendre polynomials."
+was = [["patterns", "Lemma 4.1"]]
+
+[[paper.statement]]
+label = "prop:patterns:even"
+status = "part"
+lean = ["HalfStrip.tail_closed", "HalfStrip.tail_free"]
+note = "For a closed and for a free wall and every shift. The bound on the rotation is not stated."
+was = [["patterns", "Proposition 5.1"]]
+
+[[paper.statement]]
+label = "thm:patterns:norm"
+status = "proved"
+lean = ["FixedDifferences.norm_convergence"]
+note = "With the dimension of the kernel."
+was = [["patterns", "Theorem 6.1"]]
+
+[[paper.statement]]
+label = "thm:strip:normconv"
+status = "part"
+lean = ["HalfStrip.family_norm_convergence"]
+note = "Lean has the case m = 0. The other patterns should follow from Theorem 22.1 and the count of zero modes."
+was = [["strip", "Theorem 8.1"]]
+
+[[paper.statement]]
+label = "strip:min"
+status = "proved"
+lean = ["HalfStrip.family_minimum"]
+was = [["strip", "Corollary 8.2"]]
+
+[[paper.statement]]
+label = "thm:growth:test"
+status = "part"
+lean = ["SquareRootGrowth.family_trial"]
+note = "Lean has the upper limit. That the limit exists is part of Theorem 1.2."
+was = [["growth", "Theorem 1.2"]]
+
+[[paper.statement]]
+label = "prop:strip:polyprop"
+status = "proved"
+lean = ["HalfStrip.polySigma_converges", "HalfStrip.polyTrial_rational", "HalfStrip.pieceSigma_converges", "HalfStrip.pieceTrial_rational"]
+note = "For polynomials and for rational breakpoints."
+was = [["strip", "Proposition 9.1"]]
+
+[[paper.claim]]
+place = "Section 1"
+text = "The half-step family, a case of Theorem 1.1."
+status = "proved"
+lean = ["SquareRootGrowth.family_gap", "SquareRootGrowth.family_levels", "SquareRootGrowth.family_count"]
+
+[[paper.claim]]
+place = "Section 23"
+text = "The weaker bound 3.137237."
+status = "proved"
+lean = ["SquareRootGrowth.family_number"]
+note = "With another trial function."
+
+
+[[paper]]
+key = "one-phase"
+title = "One Phase for the Low Levels"
+source = "one_phase/one_phase.tex"
+guide = "one_phase/README.md"
+drafts = true
+
+[[paper.statement]]
+label = "thm:phase:answer"
+status = "proved"
+lean = ["PhaseRule.phase_rule", "PhaseRule.approx_unique", "PhaseRule.labelled", "PhaseRule.levels_simple", "PhaseRule.linear_test", "PhaseRule.connection", "Separation.every_wave_separates"]
+note = "The levels with their errors, their simplicity for large L, and the ordinary equation behind every eigenfunction."
+was = [["phase", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:three:otherth"
+status = "part"
+lean = ["ThreeHarmonic.second_term"]
+note = "Lean has the error o(1/L²). The error O(1/L³) should follow from `effective_length`."
+was = [["three", "Theorem 7.1"], ["three", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:complete:complete"
+status = "proved"
+lean = ["Separation.every_wave_separates", "Separation.products_independent", "Separation.global_branches"]
+note = "By another argument, at every fixed length. The branches come from a count."
+was = [["complete", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:crossing:switch"
+status = "proved"
+lean = ["LevelCrossing.lowest_levels_cross"]
+note = "The crossing is certified in the kernel to 14 digits."
+was = [["crossing", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:ends:main"
+status = "proved"
+lean = ["FreeEnd.low_levels", "FreeEnd.nullity"]
+note = "With multiplicities, and the nullity for every c > 0."
+was = [["ends", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:modes:main"
+status = "proved"
+lean = ["AngularModes.low_spectrum", "AngularModes.modeLevel_zero"]
+note = "With multiplicities."
+was = [["modes", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "ends:profiles"
+status = "part"
+lean = ["FreeEnd.left_exists", "FreeEnd.left_unique", "FreeEnd.left_estimate"]
+note = "With integrated traces in place of the norm of the closed graph."
+was = [["ends", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "modes:continuation"
+status = "proved"
+lean = ["FreeEnd.right_exists"]
+was = [["modes", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "ends:mom"
+status = "part"
+lean = ["FreeEnd.right_exists", "FreeEnd.right_dual"]
+note = "The solutions exist as in the text. A dual solution replaces the first claim."
+was = [["ends", "Lemma 3.1"]]
+
+[[paper.statement]]
+label = "phase:sector"
+status = "bypassed"
+note = "Lean defines the growing coefficient by a limit."
+was = [["phase", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "prop:phase:suff"
+status = "proved"
+lean = ["PhaseRule.linear_test"]
+was = [["phase", "Proposition 2.2"]]
+
+[[paper.statement]]
+label = "phase:collapselemma"
+status = "proved"
+lean = ["PhaseRule.linear_test"]
+note = "Lean proves it together with Proposition 7.2."
+was = [["phase", "Lemma 3.1"]]
+
+[[paper.statement]]
+label = "phase:coefficient"
+status = "proved"
+lean = ["PhaseRule.connection"]
+note = "With the error as a factor."
+was = [["phase", "Lemma 4.1"]]
+
+[[paper.statement]]
+label = "three:winner"
+status = "proved"
+lean = ["ThreeHarmonic.winner", "ThreeHarmonic.winner_grids"]
+note = "On the strip and on large grids."
+was = [["three", "Corollary 1.2"]]
+
+[[paper.statement]]
+label = "thm:harmonic:theorem"
+status = "proved"
+lean = ["HarmonicGap.harmonic_difference"]
+note = "From the phase rule."
+was = [["harmonic", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "three:diameter"
+status = "proved"
+lean = ["ThreeHarmonic.fixed_diameter"]
+note = "With one bound for c for all patterns of the diameter."
+was = [["three", "Corollary 1.3"]]
+
+[[paper.statement]]
+label = "three:reflection"
+status = "proved"
+lean = ["ThreeHarmonic.reflection"]
+was = [["three", "Corollary 7.2"]]
+
+[[paper.statement]]
+label = "phase:integral"
+status = "proved"
+lean = ["PhaseRule.integral_lengths", "PhaseRule.integral_winner", "PhaseRule.integral_diameter", "PhaseRule.integral_diameter_one"]
+was = [["phase", "Corollary 6.1"]]
+
+[[paper.statement]]
+label = "prop:complete:mass"
+status = "bypassed"
+note = "The Lean proof of Theorem 1.3 does not need it."
+was = [["complete", "Proposition 2.1"]]
+
+[[paper.statement]]
+label = "complete:synthesis"
+status = "bypassed"
+note = "The Lean proof of Theorem 1.3 does not need it."
+was = [["complete", "Lemma 4.1"]]
+
+[[paper.statement]]
+label = "crossing:third"
+status = "part"
+lean = ["LevelCrossing.Third.third_level"]
+note = "Only in the short interval that contains the crossing, which is enough for Theorem 1.4."
+was = [["crossing", "Lemma 2.1"]]
+
+[[paper.statement]]
+label = "crossing:test"
+status = "proved"
+lean = ["PhaseRule.linear_test", "LevelCrossing.Loc.singular_g"]
+was = [["crossing", "Lemma 3.1"]]
+
+[[paper.claim]]
+place = "Section 2.1"
+text = "The first four limits for three shifts of the half-step family, and the iterated limit."
+status = "proved"
+lean = ["AngularModes.first_four", "AngularModes.iterated_limit"]
+
+[[paper.claim]]
+place = "Section 11.1"
+text = "The effective length."
+status = "proved"
+lean = ["PhaseRule.effective_length", "HarmonicGap.effective_length"]
+
+[[paper.claim]]
+place = "Section 11"
+text = "The slopes of the phase, with examples."
+status = "proved"
+lean = ["PhaseRule.slope_half", "PhaseRule.slope_one", "PhaseRule.slope_example", "PhaseRule.diffCost_values"]
+
+[[paper.claim]]
+place = "Section 11.1"
+text = "The order of the shifts, the quotient for negative shifts, and the table of small costs."
+status = "proved"
+lean = ["HarmonicGap.gaps_increasing", "HarmonicGap.negative_ratio", "ThreeHarmonic.cost_le_two", "ThreeHarmonic.shape_of_shifts"]
+
+
+[[paper]]
+key = "two-reflections"
+title = "Two Reflections at Fixed Common Spin"
+source = "growth/patterns/every-common-spin/reflections.tex"
+guide = "growth/patterns/every-common-spin/README.md"
+
+[[paper.statement]]
+label = "thm:main"
+status = "proved"
+lean = ["TwoReflections.fixed_spin_rule", "TwoReflections.prediction_unique"]
+note = "For every pattern of the four outer spins."
+
+[[paper.statement]]
+label = "left"
+status = "proved"
+lean = ["TwoReflections.Left.left_solution", "TwoReflections.Left.left_solution_strong"]
+note = "By an algebraic proof on the grid, with an explicit error."
+
+[[paper.statement]]
+label = "right"
+status = "proved"
+lean = ["TwoReflections.Right.right_solution", "TwoReflections.Right.right_solution_both"]
+
+[[paper.statement]]
+label = "quasi"
+status = "part"
+lean = ["TwoReflections.Glue.fixed_quasi_mode"]
+note = "In the form that some level is close to the prediction of each record."
+
+[[paper.claim]]
+place = "Section 4"
+text = "The two reflections glued together, and no other small levels."
+status = "proved"
+lean = ["TwoReflections.Glue.glue_identity", "TwoReflections.Glue.fixed_low_levels", "TwoReflections.Glue.nullity_fixed"]
+note = "By compactness."
+
+[[paper.claim]]
+place = "used in later papers"
+text = "Every fixed level is simple for large spins, and its eigenvector is close to an explicit wave."
+status = "proved"
+lean = ["TwoReflections.Count.fixed_levels_simple", "TwoReflections.Count.fixed_wave_explicit", "TwoReflections.Count.cluster_wave"]
+
+[[paper.claim]]
+place = "Appendix A"
+text = "The two columns."
+status = "proved"
+lean = ["TwoReflections.least_level_plus", "TwoReflections.least_level_minus", "TwoReflections.least_level_exception"]
+note = "The last name is the case in which the formula fails. The paper now leaves it out."
+
+
+[[paper]]
+key = "hearing"
+title = "Hearing the Spins"
+source = "hearing/hearing.tex"
+guide = "hearing/README.md"
+drafts = true
+
+[[paper.statement]]
+label = "thm:inverse:inverse"
+status = "proved"
+lean = ["HearingSpins.strictly_ordered", "HearingSpins.one_level_determines"]
+note = "For any two levels of any two patterns."
+was = [["inverse", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:six:finite"
+status = "proved"
+lean = ["SixCoefficients.expansion_exists", "SixCoefficients.six_coefficients"]
+note = "For the expansion in the level. The remark on the expansion in 1/L is not stated."
+was = [["six", "Theorem 1.2"]]
+
+[[paper.statement]]
+label = "thm:six:main"
+status = "proved"
+lean = ["SixCoefficients.two_corrections", "SixCoefficients.phase_expansion", "SixCoefficients.coeffD_zero", "SixCoefficients.secondCorr_form", "SixCoefficients.secondCorr_irrational", "SixCoefficients.zeta_three_irrational", "SixCoefficients.frequency_of_secondCorr"]
+note = "This contains the irrationality of ζ(3)."
+was = [["six", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "six:moments"
+status = "proved"
+lean = ["SixCoefficients.multiset_eq_of_polygamma_sums", "SixCoefficients.diffs_of_coeffs"]
+was = [["six", "Lemma 4.1"]]
+
+[[paper.statement]]
+label = "thm:inverse:connection"
+status = "proved"
+lean = ["HearingSpins.length_derivative"]
+note = "From an exact ratio at two lengths."
+was = [["inverse", "Theorem 3.1"]]
+
+[[paper.statement]]
+label = "prop:inverse:perm"
+status = "proved"
+lean = ["HearingSpins.energy_first_order", "HearingSpins.trace_perm"]
+note = "By an integral transform over one period."
+was = [["inverse", "Proposition 4.1"]]
+
+[[paper.statement]]
+label = "thm:inverse:expcorr"
+status = "proved"
+lean = ["HearingSpins.first_exponential_term", "HearingSpins.bracket_neg"]
+was = [["inverse", "Theorem 5.1"]]
+
+[[paper.claim]]
+place = "Section 3"
+text = "The tie of the levels 86 and 87."
+status = "proved"
+lean = ["SixCoefficients.tie"]
+
+[[paper.claim]]
+place = "Section 5"
+text = "The product τ for sorted spins."
+status = "proved"
+lean = ["HearingSpins.tau_sorted", "HearingSpins.shape_of_tau", "HearingSpins.shape_of_diffs"]
+
+[[paper.claim]]
+place = "Section 9"
+text = "The phase determines the frequency and the differences."
+status = "proved"
+lean = ["HearingSpins.phase_determines"]
+
+[[paper.claim]]
+place = "Section 1"
+text = "For reflected patterns the larger upper gap has the smaller levels."
+status = "proved"
+lean = ["HearingSpins.upper_gap_wins"]
+
+
+[[paper]]
+key = "waves"
+title = "Waves at the Ends"
+source = "waves/waves.tex"
+guide = "waves/README.md"
+drafts = true
+
+[[paper.statement]]
+label = "thm:masses:mass"
+status = "proved"
+lean = ["ZeroWaves.exists_waves", "ZeroWaves.overlaps"]
+note = "For both ends and integral or half-odd common spin."
+was = [["masses", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:masses:zero"
+status = "proved"
+lean = ["ZeroWaves.wave_at_zero"]
+was = [["masses", "Theorem 1.2"]]
+
+[[paper.statement]]
+label = "thm:transform:planch"
+status = "proved"
+lean = ["WaveTransform.standing_waves_resolve"]
+was = [["transform", "Theorem 1.1"]]
+
+[[paper.statement]]
+label = "thm:transform:mean"
+status = "proved"
+lean = ["PrescribedMean.no_zeroModes", "PrescribedMean.left_interior", "PrescribedMean.right_interior", "WaveTransform.interior_defect"]
+note = "Without the wave transform."
+was = [["transform", "Theorem 1.2"]]
+
+[[paper.statement]]
+label = "thm:masses:ratform"
+status = "proved"
+lean = ["ZeroWaves.exists_source", "ZeroWaves.IsSource.equation", "ZeroWaves.angular_rational"]
+was = [["masses", "Theorem 6.1"]]
+
+[[paper.statement]]
+label = "transform:bands"
+status = "bypassed"
+note = "The Lean proof of Theorem 1.3 follows the free motion of a packet."
+was = [["transform", "Lemma 3.1"]]
+
+[[paper.statement]]
+label = "transform:outgoing"
+status = "bypassed"
+note = "The Lean proof of Theorem 1.3 follows the free motion of a packet."
+was = [["transform", "Lemma 4.1"]]
+
+[[paper.statement]]
+label = "thm:transform:tailthm"
+status = "proved"
+lean = ["WaveTransform.remaining_cylinder"]
+was = [["transform", "Theorem 8.1"]]
+
+
+[[paper]]
+key = "three-pairings"
+title = "The Three Pairings on One State"
+source = "growth/patterns/three-pairings/pairings.tex"
+guide = "growth/patterns/three-pairings/README.md"
+
+[[paper.statement]]
+label = "thm:law"
+status = "proved"
+lean = ["ThreePairings.one_variable"]
+
+[[paper.statement]]
+label = "simple"
+status = "part"
+lean = ["ThreePairings.levels_simple"]
+note = "The lower bound L⁻⁴ for the differences of the predictions is not stated."
+
+[[paper.statement]]
+label = "wave"
+status = "bypassed"
+note = "The Lean proofs use the wave in one order of the outer spins."
+
+[[paper.statement]]
+label = "unc"
+status = "proved"
+lean = ["ThreePairings.overlap_le"]
+
+[[paper.statement]]
+label = "off"
+status = "part"
+lean = ["ThreePairings.off_diagonal", "ThreePairings.uniform_low"]
+note = "The second part is proved for continuous functions, not for indicators of intervals."
+
+
+[[paper]]
+key = "boundary"
+title = "Prescribing the Mean up to the Boundary"
+source = "growth/patterns/boundary/boundary.tex"
+guide = "growth/patterns/boundary/README.md"
+
+[[paper.statement]]
+label = "thm:left"
+status = "proved"
+lean = ["PrescribedMean.left_injective", "PrescribedMean.left_codimension", "PrescribedMean.left_obstruction", "PrescribedMean.left_bounded", "PrescribedMean.left_short", "PrescribedMean.left_long", "PrescribedMean.left_zero"]
+
+[[paper.statement]]
+label = "thm:right"
+status = "proved"
+lean = ["PrescribedMean.right_dense", "PrescribedMean.right_impossible", "PrescribedMean.right_cost", "PrescribedMean.right_not_onto"]
+note = "Without the wave transform."
+
+[[paper.statement]]
+label = "solve"
+status = "bypassed"
+note = "Lean has an index argument."
+
+[[paper.statement]]
+label = "invert"
+status = "bypassed"
+note = "Lean has an index argument."
+
+[[paper.statement]]
+label = "analytic"
+status = "bypassed"
+note = "The Lean proof of Theorem 1.2 does not state it."
+
+
+[[paper]]
+key = "conserved"
+title = "The Other Conserved Quantity"
+source = "growth/patterns/conserved/conserved.tex"
+guide = "growth/patterns/conserved/README.md"
+
+[[paper.statement]]
+label = "thm:finite"
+status = "proved"
+lean = ["ConservedQuantity.transfer_commute", "ConservedQuantity.transfer_eq", "ConservedQuantity.opQ_opT_comm"]
+
+[[paper.statement]]
+label = "thm:sum"
+status = "proved"
+lean = ["ConservedQuantity.digammaSum_commute", "ConservedQuantity.digammaSum_comm_opT_opQ", "ConservedQuantity.pairSpin_spec"]
+
+[[paper.statement]]
+label = "thm:reading"
+status = "proved"
+lean = ["ConservedQuantity.reading"]
+note = "The operator is tested against one packet in the middle of the grid."
+
+[[paper.statement]]
+label = "thm:value"
+status = "proved"
+lean = ["ConservedQuantity.digamma_value", "ConservedQuantity.half_sum"]
+note = "With the state itself as the test vector."
+
+[[paper.statement]]
+label = "prop:exchange"
+status = "proved"
+lean = ["ConservedQuantity.exchange"]
+
+[[paper.statement]]
+label = "prop:links"
+status = "proved"
+lean = ["ConservedQuantity.links_of_Q"]
+
+[[paper.statement]]
+label = "middle"
+status = "bypassed"
+note = "Lean has an estimate for one packet."
+
+[[paper.statement]]
+label = "bias"
+status = "proved"
+lean = ["ConservedQuantity.mean_correction", "ConservedQuantity.share_one", "ConservedQuantity.mean_constant"]
+
+
+[[paper]]
+key = "measure"
+title = "What the Three Pairings Measure"
+source = "growth/patterns/digammas/digammas.tex"
+guide = "growth/patterns/digammas/README.md"
+
+[[paper.statement]]
+label = "thm:law"
+status = "proved"
+lean = ["PairingMeasurements.order_one", "PairingMeasurements.exists_record"]
+note = "Uniformly for s in compact intervals."
+
+[[paper.statement]]
+label = "thm:box"
+status = "proved"
+lean = ["PairingMeasurements.box_levels", "PairingMeasurements.box_probability", "PairingMeasurements.box_total", "PairingMeasurements.boxProb_eq"]
+
+[[paper.statement]]
+label = "thm:mean"
+status = "proved"
+lean = ["PairingMeasurements.const_values", "PairingMeasurements.conditional_mean", "PairingMeasurements.unconditional_mean"]
+note = "For every level. The proof does not use Theorem 9.1."
+
+[[paper.statement]]
+label = "prop:phase"
+status = "bypassed"
+note = "Quoted from *Low Levels at Fixed Common Spin*. The Lean proofs use the theorems of *Two Reflections at Fixed Common Spin*."
+
+[[paper.statement]]
+label = "prop:wave"
+status = "bypassed"
+note = "Quoted from *Low Levels at Fixed Common Spin*. The Lean proofs use the theorems of *Two Reflections at Fixed Common Spin*."
+
+[[paper.statement]]
+label = "thm:packet"
+status = "bypassed"
+note = "Lean has exact identities for the eigenvectors in one sector."
+
+[[paper.statement]]
+label = "r:compare"
+status = "bypassed"
+note = "Lean has exact identities for the eigenvectors in one sector."
+
+[[paper.statement]]
+label = "r:tails"
+status = "bypassed"
+note = "Lean has exact identities for the eigenvectors in one sector."
+
+[[paper.statement]]
+label = "prop:calc"
+status = "bypassed"
+note = "Lean has exact identities for the eigenvectors in one sector."
+
+[[paper.statement]]
+label = "r:join"
+status = "bypassed"
+note = "Lean has exact identities for the eigenvectors in one sector."
+
+[[paper.statement]]
+label = "a:rotate"
+status = "bypassed"
+note = "Lean has exact identities for the eigenvectors in one sector."
+
+[[paper.statement]]
+label = "a:replace"
+status = "bypassed"
+note = "Lean has exact identities for the eigenvectors in one sector."
+
+[[paper.statement]]
+label = "thm:allthree"
+status = "proved"
+lean = ["PairingMeasurements.ordered_products"]
+
+[[paper.statement]]
+label = "thm:weyl"
+status = "part"
+lean = ["PairingMeasurements.levels_below"]
+note = "The number of levels and the lower bound for D are proved. The trace with a function f(X/L) is not formalised."
+
+[[paper.statement]]
+label = "d:match"
+status = "bypassed"
+note = "The Lean proofs of the levels go another way."
+
+[[paper.statement]]
+label = "d:compact"
+status = "bypassed"
+note = "The Lean proofs of the levels go another way."
+
+[[paper.statement]]
+label = "thm:edge"
+status = "proved"
+lean = ["PairingMeasurements.first_levels", "PairingMeasurements.StateSite.first_vectors", "PairingMeasurements.same_levels"]
+note = "For the three operators, with the eigenvectors."
+
+[[paper.statement]]
+label = "e:compare"
+status = "bypassed"
+note = "The Lean proofs of the levels go another way."
+
+[[paper.statement]]
+label = "e:ground"
+status = "bypassed"
+note = "The Lean proofs of the levels go another way."
+
+[[paper.statement]]
+label = "e:pin"
+status = "bypassed"
+note = "The Lean proofs of the levels go another way."
+
+[[paper.statement]]
+label = "prop:ends"
+status = "bypassed"
+note = "The Lean proofs of the levels go another way."
+
+[[paper.statement]]
+label = "prop:same"
+status = "proved"
+lean = ["PairingMeasurements.same_levels", "PairingMeasurements.same_projections", "PairingMeasurements.same_functions"]
+note = "In operator norm."
+
+[[paper.statement]]
+label = "thm:fluct"
+status = "proved"
+lean = ["PairingMeasurements.joint_law", "PairingMeasurements.joint_modes"]
+note = "For ordered products."
+
+[[paper.statement]]
+label = "thm:profiles"
+status = "open"
+note = "Only the case of Theorem 1.3 is proved."
+
+[[paper.statement]]
+label = "b:energy"
+status = "open"
+note = "It serves the proof of Theorem 9.1."
+
+
+[[paper]]
+key = "low-levels"
+title = "Low Levels at Fixed Common Spin"
+source = "growth/patterns/low-levels/low_levels.tex"
+guide = "growth/patterns/low-levels/README.md"
+
+[[paper.statement]]
+label = "thm:fixed"
+status = "open"
+
+[[paper.statement]]
+label = "thm:window"
+status = "open"
+
+[[paper.statement]]
+label = "thm:conn"
+status = "open"
+
+[[paper.statement]]
+label = "cov"
+status = "open"
+
+[[paper.statement]]
+label = "casimir"
+status = "open"
+
+[[paper.statement]]
+label = "sample"
+status = "open"
+
+[[paper.statement]]
+label = "split"
+status = "open"
+
+[[paper.statement]]
+label = "compact"
+status = "open"
+
+[[paper.statement]]
+label = "cap"
+status = "open"
+
+[[paper.statement]]
+label = "bc"
+status = "open"
+
+[[paper.statement]]
+label = "zeros"
+status = "open"
+
+[[paper.statement]]
+label = "pack"
+status = "open"
+
+[[paper.statement]]
+label = "structure"
+status = "open"
+
+[[paper.statement]]
+label = "prop:wave"
+status = "open"
+
+
+[[paper]]
+key = "frequencies"
+title = "Which Frequencies Can the Mean See?"
+source = "growth/patterns/boundary-orders/orders.tex"
+guide = "growth/patterns/boundary-orders/README.md"
+
+[[paper.statement]]
+label = "thm:infinity"
+status = "open"
+
+[[paper.statement]]
+label = "thm:cases"
+status = "open"
+
+[[paper.statement]]
+label = "thm:zero"
+status = "open"
+
+[[paper.statement]]
+label = "thm:cost"
+status = "open"
+
+[[paper.statement]]
+label = "thm:onewave"
+status = "open"
+
+[[paper.statement]]
+label = "prop:purelist"
+status = "open"
+
+[[paper.statement]]
+label = "prop:square"
+status = "open"
+
+[[paper.statement]]
+label = "prop:scalar"
+status = "open"
+
+[[paper.statement]]
+label = "barrier"
+status = "open"
+
+[[paper.statement]]
+label = "prop:moment"
+status = "open"
+
+
+[[paper]]
+key = "mirror"
+title = "The Mirror Image of the Low Levels"
+source = "growth/patterns/mirror/mirror.tex"
+guide = "growth/patterns/mirror/README.md"
+
+[[paper.statement]]
+label = "thm:shift"
+status = "open"
+
+[[paper.statement]]
+label = "thm:all"
+status = "open"
+
+[[paper.statement]]
+label = "thm:main"
+status = "open"
+
+[[paper.statement]]
+label = "algebra"
+status = "open"
+
+[[paper.statement]]
+label = "cap"
+status = "open"
+
+[[paper.statement]]
+label = "vector"
+status = "open"
+
+
+[[paper]]
+key = "exponent"
+title = "One Equation in the Exponent"
+source = "growth/patterns/exponent/exponent.tex"
+guide = "growth/patterns/exponent/README.md"
+
+[[paper.statement]]
+label = "thm:main"
+status = "open"
+
+[[paper.statement]]
+label = "thm:low"
+status = "open"
+
+[[paper.statement]]
+label = "thm:odd"
+status = "open"
+
+[[paper.statement]]
+label = "thm:crossed"
+status = "open"
+
+[[paper.statement]]
+label = "prop:zeroprop"
+status = "open"
+
+[[paper.statement]]
+label = "prop:one"
+status = "open"
+
+[[paper.statement]]
+label = "large"
+status = "open"

@@ -2,7 +2,7 @@
 
 The witness programs are in [`witness/`](witness). The other working notes mentioned below are not published.
 
-A record of a failed shortcut in [Section 8](chirality.pdf). The three examples below test particular polynomial extensions. The question of finding a good extension remains open. The [proof for the finite range](shells.py) uses a different test.
+A record of a failed shortcut in [Section 8](../archive/chirality.pdf). The three examples below test particular polynomial extensions. The question of finding a good extension remains open. The [proof for the finite range](shells.py) uses a different test.
 
 ## Why expect contraction?
 

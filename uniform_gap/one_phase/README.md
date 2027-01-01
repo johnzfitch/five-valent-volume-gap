@@ -1,8 +1,8 @@
 # One Phase for the Low Levels
 
-Draft of 31 December 2026, 48 pages: [`one_phase.pdf`](one_phase.pdf), source [`one_phase.tex`](one_phase.tex). No independent expert has read it.
+Draft of 31 December 2026, 48 pages: [`one_phase.pdf`](one_phase.pdf), source [`one_phase.tex`](one_phase.tex). No independent expert has read it. All its theorems are proved in Lean 4, and Corollary 1.2 with a weaker error. These files are not public yet, and [the table](../statements.md#one-phase-for-the-low-levels) says what they cover.
 
-It puts together seven drafts: [*Which Angular Modes Reach the Far End?* and *Harmonic Numbers in the Five-Spin Gap*](../growth/strip/README.md), [*Which End Is Free?* and *Three Harmonic Numbers*](../growth/patterns/README.md), and [*One Equation for the Five-Spin Strip*, *Completeness of Separation* and *A Crossing at the Bottom of the Strip*](../growth/patterns/phase/README.md). [Old and new numbers](../concordance.md) says where each statement went.
+It replaces seven drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 
 It continues [*The Square-Root Law*](../square_root_law/README.md). Let J be the common spin and B the second smallest outer spin. Keep the differences of the four outer spins fixed, and let B grow so that (J + ½)/√(2B + 1) tends to c > 0. Then the positive levels of 8T, divided by 2(2B + 1), tend to numbers σ₁ ≤ σ₂ ≤ …. Put L = log(1/c²).
 
@@ -17,7 +17,7 @@ It continues [*The Square-Root Law*](../square_root_law/README.md). Let J be the
 
 ## The programs
 
-The programs are in the folders of the drafts. Two of them prove something here. The others are checks and calculators, and the guides linked above describe them.
+The programs are in [`strip`](../growth/strip/README.md), [`patterns`](../growth/patterns/README.md) and [`phase`](../growth/patterns/phase/README.md). Two of them prove something here. The others are checks and calculators, and the guides there describe them.
 
 | Program | What it proves | Where |
 |---|---|---|

@@ -4,7 +4,7 @@ A note of 31 December 2026. A session of Anthropic's Claude found what is in it 
 
 - *Two Reflections at Fixed Common Spin*, 15 pages: [`reflections.pdf`](reflections.pdf), source [`reflections.tex`](reflections.tex)
 
-No independent expert has read the draft, and there is no formal proof. The search for the least gaps below is still only a search.
+No independent expert has read the draft. Its theorem is proved in Lean 4. These files are not public yet, and [the table](../../../statements.md#two-reflections-at-fixed-common-spin) says what they cover. The search for the least gaps below is still only a search.
 
 T is the equal-weight operator, J the common spin, and q the least positive eigenvalue of 8T. The four outer spins are written in order, and B is the second smallest.
 
@@ -43,7 +43,7 @@ A search does not prove that no other spins have a smaller gap. For J = ½ this 
 
 # One phase for every common spin
 
-[*One Equation for the Five-Spin Strip*](../phase/phase.pdf) gives all low levels when J grows with the outer spins. The first paper and *The Sharp Five-Valent Gap at Common Spin One Half* also have results for large outer spins with J fixed. The numbers of both cases come from a single formula.
+[*One Equation for the Five-Spin Strip*](../../../archive/phase.pdf) gives all low levels when J grows with the outer spins. The first paper and *The Sharp Five-Valent Gap at Common Spin One Half* also have results for large outer spins with J fixed. The numbers of both cases come from a single formula.
 
 Fix J and the differences of the four outer spins, and let B grow. Let φ_r and δ_r be the phase and the parity of that paper. They depend only on the angular frequency r and on the absolute differences of the pair sums.
 
@@ -58,7 +58,7 @@ The common spin enters only through Γ(J + 1 + ip), and this term is the same fo
 
 This was a conjecture in the first version of the note. Theorem 1.1 of [*Two Reflections at Fixed Common Spin*](reflections.pdf) proves it for every fixed J, with an error of at most a negative power of 2B + 1 in q/(2(2B + 1)). [*Low Levels at Fixed Common Spin*](../low-levels/low_levels.pdf) proves it in another way, with the power ¼ and the eigenvectors. **Where the gamma function comes from:** at the first end the volume operator is twice a Casimir operator of the Lorentz group, in a product of two representations. Its waves are known, and the end reflects them with a factor Γ(J + 1 − ip)/Γ(J + 1 + ip). The other end is the same problem in reverse, with two large labels, and gives the same factor again.
 
-**Each end separately.** [*Which Wave at Zero?*](../waves/masses.pdf) describes the two ends of the strip, where J grows with the outer spins, by two phases θ_L and θ_R. Let R_L and R_R be the reflection factors of the two ends at fixed J. Then
+**Each end separately.** [*Which Wave at Zero?*](../../../archive/masses.pdf) describes the two ends of the strip, where J grows with the outer spins, by two phases θ_L and θ_R. Let R_L and R_R be the reflection factors of the two ends at fixed J. Then
 
 $$
 R_L=-2^{4ip}\,W\,e^{2i\theta_L},\qquad R_R=-2^{-4ip}\,W\,e^{2i\theta_R},\qquad W=\frac{\Gamma(J+1-ip)}{\Gamma(J+1+ip)}.
@@ -87,14 +87,14 @@ So a fixed and a growing common spin differ only by the factor W, and it is the 
 
 - At 2B = 20,000 the relative errors are at most 2.5·10⁻³. At 2B = 200,000, or 100,000 for J = 5/2 and 3, they are at most 6.8·10⁻⁴.
 - With 2p log(J + ½) in place of 2 arg Γ(J + 1 + ip) every error is larger. They then lie between 5.8·10⁻⁴ and 2.7·10⁻².
-- For J = 3/2 and the outer spins B − ½, B, B, B + 1 the formula lets the two lowest levels meet at B = 178,523. On the matrices they are 0.0001690 apart at B = 175,000, then 0.0000036 at 178,500 and 0.0001719 at 182,000. This is the crossing of [*A Crossing at the Bottom of the Strip*](../phase/crossing.pdf) at a finite J.
+- For J = 3/2 and the outer spins B − ½, B, B, B + 1 the formula lets the two lowest levels meet at B = 178,523. On the matrices they are 0.0001690 apart at B = 175,000, then 0.0000036 at 178,500 and 0.0001719 at 182,000. This is the crossing of [*A Crossing at the Bottom of the Strip*](../../../archive/crossing.pdf) at a finite J.
 
 [`reflections.py`](reflections.py) tests the two reflections of the paper one at a time, in floating point. It needs NumPy and SciPy. The output is in [`reflections.txt`](reflections.txt), and the proofs do not use it.
 
 # Numbers with no short form yet
 
 - The least value of q/(J√B) near J = 2√B is about 3.0517. It comes from the ordinary differential equation at a finite length, so a short form is not expected. The equation gives as many digits as one wants.
-- The constant of [*The Cost of Lower Degrees in the Five-Spin Problem*](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/uniform_gap/layers/layers.pdf), between 2.471 and 2.485, is open.
+- The constant of [*The Cost of Lower Degrees in the Five-Spin Problem*](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/uniform_gap/archive/layers.pdf), between 2.471 and 2.485, is open.
 - The bounds 3.0891403505 and 3.137237 come from trial functions. They only bound such values from above.
 
 What the three pairings of the outer spins measure on one of these states is in [*The Three Pairings on One State*](../three-pairings/pairings.pdf).

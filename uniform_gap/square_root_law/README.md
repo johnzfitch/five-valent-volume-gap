@@ -1,8 +1,8 @@
 # The Square-Root Law
 
-Draft of 31 December 2026, 48 pages: [`square_root_law.pdf`](square_root_law.pdf), source [`square_root_law.tex`](square_root_law.tex). No independent expert has read it. Theorem 1.1 is proved in Lean 4, and so is Corollary 23.1 with lim sup in place of lim. The other results are not. [Proved in Lean](../concordance.md#proved-in-lean) has the list.
+Draft of 31 December 2026, 48 pages: [`square_root_law.pdf`](square_root_law.pdf), source [`square_root_law.tex`](square_root_law.tex). No independent expert has read it. All its theorems and Corollary 1.3 are proved in Lean 4. Only the files for Theorem 1.1 are public now, and [the table](../statements.md#the-square-root-law) says what they cover.
 
-It puts together four drafts: [*Square-Root Growth on the Half-Step Family* and *The Crossover for Four Spins of Bounded Diameter*](../growth/README.md), [*The Spectrum on the Half-Strip*](../growth/strip/README.md) and [*Four Outer Spins at Fixed Differences*](../growth/patterns/README.md). [Old and new numbers](../concordance.md) says where each statement went.
+It replaces four drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 
 Let T be the equal-weight operator, J the common spin, and B the second smallest of the four outer spins. Write q₁ ≤ q₂ ≤ … for the positive levels of 8T.
 
@@ -18,6 +18,6 @@ The paper uses Sections 2 and 3 of *A Uniform Volume Gap at Equal Weights*, whic
 
 ## The programs
 
-Only the bound 3.09 depends on a computation. [`growth/strip/verify.py`](../growth/strip/verify.py) proves it from the integers in [`trial.txt`](../growth/strip/trial.txt), in exact arithmetic, and [`growth/strip/moments.py`](../growth/strip/moments.py) proves it again by another method. The other programs are checks. The guides of the [first two drafts](../growth/README.md), the [third](../growth/strip/README.md) and the [fourth](../growth/patterns/README.md) describe them.
+Only the bound 3.09 depends on a computation. [`growth/strip/verify.py`](../growth/strip/verify.py) proves it from the integers in [`trial.txt`](../growth/strip/trial.txt), in exact arithmetic, and [`growth/strip/moments.py`](../growth/strip/moments.py) proves it again by another method. The other programs are checks. The guides of the folders [`growth`](../growth/README.md), [`strip`](../growth/strip/README.md) and [`patterns`](../growth/patterns/README.md) describe them.
 
 The source uses the etch-and-sketch style files and LuaLaTeX.

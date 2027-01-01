@@ -1,4 +1,4 @@
-"""Typeset the two phase predictions against L in inverse.tex."""
+"""Typeset the two phase predictions against L for hearing/plot.tex."""
 from pathlib import Path
 from runpy import run_path
 record = run_path(str(Path(__file__).with_name("levels.py")))["record"]

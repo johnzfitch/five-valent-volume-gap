@@ -1,6 +1,6 @@
 # The Sharp Five-Valent Gap at Common Spin One Half
 
-Draft of 30 December 2026, 17 pages: [`sharp.pdf`](sharp.pdf), source [`sharp.tex`](sharp.tex). No independent expert has read it. Both theorems are proved in Lean 4. [`lean/COVERAGE.md`](../../lean/COVERAGE.md) has the list. On 31 December one sentence in Section 2.2 got its reason: why the inequality is strict for K < M.
+Draft of 30 December 2026, 17 pages: [`sharp.pdf`](sharp.pdf), source [`sharp.tex`](sharp.tex). No independent expert has read it. Both theorems are proved in Lean 4. [The table](../statements.md#the-sharp-five-valent-gap-at-common-spin-one-half) has the list. On 31 December one sentence in Section 2.2 got its reason: why the inequality is strict for K < M.
 
 Let T = J₁·(J₂×J₃ + J₄×J₅) on the invariant space of five spins, with common spin j₁ = ½. All statements are on the moduli of the eigenvalues of 8T. The dimensionless volume is the square root.
 

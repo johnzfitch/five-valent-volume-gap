@@ -1,0 +1,190 @@
+"""Write statements.md from statements.toml, the papers and the Lean files.
+
+    python statements.py            write statements.md
+    python statements.py --check    write nothing, fail if statements.md is out of date
+    python statements.py --lean DIR look up the names of the unpublished libraries in DIR
+
+statements.toml says for every theorem, proposition, lemma and corollary of the
+current papers what is proved in Lean. The numbers and titles are not in it. This
+program reads them from the LaTeX sources. It stops if a statement has no entry, if an
+entry has no statement, or if a Lean name of a published library does not exist.
+
+To publish a library, add it to lean/ and set `published = true` in statements.toml.
+Needs Python 3.11 or later and nothing else.
+"""
+import re
+import sys
+import tomllib
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LEAN = HERE.parent / "lean"
+KINDS = {"theorem": "Theorem", "proposition": "Proposition", "lemma": "Lemma", "corollary": "Corollary",
+         "boxedlemma": "Lemma", "boxedcorollary": "Corollary"}
+PREFIX = {"theorem": "thm", "proposition": "prop", "boxedlemma": "blem", "boxedcorollary": "bcor"}
+STATUS = {"proved": "proved", "part": "in part", "bypassed": "another way", "open": "not in Lean"}
+
+
+def source(path):
+    """The LaTeX source without comments and with its \\input files."""
+    text = re.sub(r"(?<!\\)%.*", "", path.read_text(encoding="utf-8"))
+
+    def insert(m):
+        p = path.parent / m.group(1)
+        p = p if p.suffix == ".tex" else p.with_name(p.name + ".tex")
+        return source(p) if p.exists() else ""
+    return re.sub(r"\\input\{([^}]+)\}", insert, text)
+
+
+def group(text, i):
+    """The braced group that opens at i, and the place after it."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] in "{}" and text[j - 1] != "\\":
+            depth += 1 if text[j] == "{" else -1
+            if depth == 0:
+                return text[i + 1:j], j + 1
+    raise ValueError("open brace")
+
+
+def statements(path):
+    """(number with its kind, title, labels) for every numbered statement, in order."""
+    text = source(path)
+    text = text[text.index(r"\begin{document}"):]
+    section = count = 0
+    appendix = False
+    out = []
+    for m in re.finditer(r"\\section\{|\\appendix\b|\\begin\{(" + "|".join(KINDS) + r")\}", text):
+        if m.group(0) == r"\section{":
+            section, count = section + 1, 0
+            continue
+        if m.group(0) == r"\appendix":
+            appendix, section = True, 0
+            continue
+        kind = m.group(1)
+        count += 1
+        body = text[m.end():text.index(r"\end{" + kind + "}", m.end())]
+        start = len(body) - len(body.lstrip())
+        title, labels = "", []
+        if kind in PREFIX:
+            title, j = group(body, start)
+            label, _ = group(body, j + len(body[j:]) - len(body[j:].lstrip()))
+            labels += [PREFIX[kind] + ":" + label] if label else []
+        elif body[start:start + 1] == "[":
+            depth = 0
+            for j in range(start, len(body)):
+                depth += (body[j] == "[") - (body[j] == "]")
+                if depth == 0:
+                    title = body[start + 1:j]
+                    break
+        plain = re.sub(r"\\begin\{(equation|align|gather|multline)\*?\}.*?\\end\{\1\*?\}", "", body, flags=re.S)
+        labels += re.findall(r"\\label\{([^}]+)\}", plain)
+        title = re.sub(r"\\texorpdfstring\{((?:[^{}]|\{[^{}]*\})*)\}\{[^{}]*\}", r"\1", " ".join(title.split()))
+        title = title.replace("--", "–")
+        out.append((f"{KINDS[kind]} {chr(64 + section) if appendix else section}.{count}", title, labels))
+    return out
+
+
+def names(root, libraries):
+    """Full name -> file for every declaration of the libraries that are in root."""
+    found = {}
+    for lib in libraries:
+        files = sorted((root / lib).rglob("*.lean")) + [root / (lib + ".lean")]
+        for f in files:
+            if not f.exists():
+                continue
+            spaces = []
+            for line in f.read_text(encoding="utf-8").splitlines():
+                if m := re.match(r"namespace (\S+)", line):
+                    spaces.append(m.group(1))
+                elif re.match(r"(noncomputable )?section\b", line):
+                    spaces.append(None)
+                elif re.match(r"end\b", line) and spaces:
+                    spaces.pop()
+                elif m := re.match(r"(?:@\[[^\]]*\]\s*)?(?:(?:protected|noncomputable|nonrec) )*"
+                                   r"(?:theorem|lemma|def|abbrev|structure) ([^\s:({\[]+)", line):
+                    n = m.group(1)
+                    full = n[7:] if n.startswith("_root_.") else ".".join([s for s in spaces if s] + [n])
+                    found.setdefault(full, f.relative_to(root).as_posix())
+    return found
+
+
+def main():
+    data = tomllib.loads((HERE / "statements.toml").read_text(encoding="utf-8"))
+    libraries, papers, archive = data["libraries"], data["paper"], data["archive"]
+    bad = []
+    public = [k for k, v in libraries.items() if v]
+    where = names(LEAN, public)
+    if "--lean" in sys.argv:
+        where |= names(Path(sys.argv[sys.argv.index("--lean") + 1]), [k for k, v in libraries.items() if not v])
+
+    def lean(full, paper):
+        lib, short = full.split(".", 1)
+        if lib not in libraries:
+            bad.append(f"{paper}: unknown library in {full}")
+        if (libraries.get(lib) or "--lean" in sys.argv) and full not in where:
+            bad.append(f"{paper}: no {full} in Lean")
+        return f"[`{short}`](../lean/{where[full]})" if libraries.get(lib) and full in where else f"`{full}`"
+
+    def cells(row, paper):
+        ns = row.get("lean", [])
+        if row["status"] not in STATUS:
+            bad.append(f"{paper}: status {row['status']}")
+        if row["status"] in ("proved", "part") and not ns:
+            bad.append(f"{paper}: {row.get('label', row.get('place'))} has no Lean name")
+        return ", ".join(lean(n, paper) for n in ns), STATUS[row["status"]], row.get("note", "")
+
+    tables, summary, total = [], [], Counter()
+    for p in papers:
+        found, rows = statements(HERE / p["source"]), {r["label"]: r for r in p["statement"]}
+        old, count, lines, used = bool(p.get("drafts")), Counter(), [], set()
+        for number, title, labels in found:
+            hit = [l for l in labels if l in rows]
+            if len(hit) != 1:
+                bad.append(f"{p['title']}: {number} ({', '.join(labels) or 'no label'}) has {len(hit)} entries")
+                continue
+            row = rows[hit[0]]
+            used.add(hit[0])
+            count[row["status"]] += 1
+            ns, status, note = cells(row, p["title"])
+            was = "; ".join(f"*{archive[d]}*, {n}" for d, n in row.get("was", []))
+            lines.append(f"| {number}{': ' + title if title else ''} | {status} | {ns} | {note} |" + (f" {was} |" if old else ""))
+        bad += [f"{p['title']}: entry {l} fits no statement" for l in rows if l not in used]
+        claims = []
+        for c in p.get("claim", []):
+            ns, status, note = cells(c, p["title"])
+            claims.append(f"| {c['place']}: {c['text']} | {status} | {ns} | {note} |" + (" |" if old else ""))
+        total += count
+        libs = [l for l in libraries if any(n.startswith(l + ".") for r in p["statement"] + p.get("claim", []) for n in r.get("lean", []))]
+        state = "none" if not libs else "public" if all(libraries[l] for l in libs) else "not public yet" if not any(libraries[l] for l in libs) else "partly public"
+        anchor = re.sub(r"[^a-z0-9 -]", "", p["title"].lower()).replace(" ", "-")
+        summary.append(f"| [*{p['title']}*](#{anchor}) | {len(found)} | " + " | ".join(str(count[s] or "") for s in STATUS) + f" | {state} |")
+        head = "| Statement | State | Lean | Note |" + (" In the draft |" if old else "")
+        rule = "|---|---|---|---|" + ("---|" if old else "")
+        pdf = p["source"].removesuffix(".tex") + ".pdf"
+        guide = f", [guide]({p['guide']})" if p.get("guide") else ""
+        tables += [f"## {p['title']}", "", f"[PDF]({pdf}){guide}", "", head, rule, *lines, ""]
+        if claims:
+            tables += ["Claims without a number:", "", head, rule, *claims, ""]
+    summary.append(f"| **Together** | {sum(total.values())} | " + " | ".join(str(total[s]) for s in STATUS) + " | |")
+    if bad:
+        sys.exit("\n".join(bad))
+    waiting = [l for l, v in libraries.items() if not v]
+    intro = data["intro"].strip()
+    if waiting:
+        intro += "\n\n" + data["waiting"].strip() + " " + ", ".join(f"`{l}`" for l in waiting) + "."
+    out = "\n".join(["# Every statement, and what is proved in Lean", "", intro, "",
+                     "| Paper | Statements | " + " | ".join(s[0].upper() + s[1:] for s in STATUS.values()) + " | Lean files |",
+                     "|---|---|---|---|---|---|---|", *summary, "", *tables]).rstrip() + "\n"
+    target = HERE / "statements.md"
+    if "--check" in sys.argv:
+        if not target.exists() or target.read_text(encoding="utf-8") != out:
+            sys.exit("statements.md is out of date: run python statements.py")
+    else:
+        target.write_text(out, encoding="utf-8", newline="\n")
+    print(f"{sum(total.values())} statements in {len(papers)} papers: " + ", ".join(f"{total[s]} {STATUS[s]}" for s in STATUS))
+
+
+if __name__ == "__main__":
+    main()

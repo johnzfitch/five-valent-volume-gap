@@ -1,8 +1,8 @@
 # Waves at the Ends
 
-Draft of 31 December 2026, 24 pages: [`waves.pdf`](waves.pdf), source [`waves.tex`](waves.tex). No independent expert has read it.
+Draft of 31 December 2026, 24 pages: [`waves.pdf`](waves.pdf), source [`waves.tex`](waves.tex). No independent expert has read it. All its theorems are proved in Lean 4. These files are not public yet, and [the table](../statements.md#waves-at-the-ends) says what they cover.
 
-It puts together two drafts, [*Which Wave at Zero?* and *All the Waves of One End*](../growth/patterns/waves/README.md). [Old and new numbers](../concordance.md) says where each statement went.
+It replaces two drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 
 It continues [*One Phase for the Low Levels*](../one_phase/README.md). For small c the strip there is long, and each of its two ends can be studied by itself.
 

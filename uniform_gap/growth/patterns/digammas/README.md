@@ -1,6 +1,6 @@
 # What the three pairings measure
 
-A draft of 31 December 2026. No independent expert has read it, and there is no formal proof.
+A draft of 31 December 2026. No independent expert has read it. Theorems 1.1, 1.2 and 1.3 are proved in Lean 4. These files are not public yet, and [the table](../../../statements.md#what-the-three-pairings-measure) says what they cover.
 
 - *What the Three Pairings Measure*, 39 pages: [`digammas.pdf`](digammas.pdf), source [`digammas.tex`](digammas.tex)
 
