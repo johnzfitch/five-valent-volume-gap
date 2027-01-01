@@ -1,7 +1,8 @@
 \section{The middle range}\label{sec:middle}
 
 \begin{proposition}{The lower estimate in the middle range}{middle}
-Suppose \(B\ge4\), \(c=|Q-h|\le A\), and put
+For the pairing \eqref{eq:pair} with \(B\ge4\) and spread less than \(8H\),
+suppose \(c=|Q-h|\le A\) and put
 \[
  e=A-c,\qquad R=A+c,\qquad T_i=e+s+\delta,\qquad b_i^0=\min(x,T_i).
 \]
@@ -21,7 +22,8 @@ For \(h\ge A/100\) the multiplier satisfies all of
 \end{proposition}
 
 Throughout this section \(A+h\le K\le2(A+h)\). There is no bend of
-the upper line since \(Q\le A+h=P+H\). We use \(1/2\le\tau\le1\)
+the upper line, and the addition of \(B/Q\) under \eqref{eq:upper-shift-condition}
+does not occur, since \(Q\le A+h=P+H\). We use \(1/2\le\tau\le1\)
 and the bound \eqref{eq:nearN} with constant \(5\cdot10^4\) for \(x\ge A/8\).
 The margin estimate in \eqref{eq:scales} gives
 \(M\ge3B-15/4\ge2B\ge8\). We will use also
@@ -579,7 +581,7 @@ This gives the \(h/A\) term and also the \(1/\sqrt h\) term when
 
 Suppose now \(xh<A/100\), so \(mh<A/100\).
 We show \(P-Q\ge A/(5m)\). Write \(j(v)=\sqrt{v^2-1/4}\).
-The larger roots in \eqref{eq:scales} give
+The equations that define \(P\) and \(Q\) in \cref{sec:profiles} give
 \[
  |P^2-a j(m)|\le1,\qquad |Q^2-b j(n)|\le1 .
 \]

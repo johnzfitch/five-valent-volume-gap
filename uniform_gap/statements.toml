@@ -476,8 +476,9 @@ tex = 'Only the norm bound that the proof uses, with $2B$ for each pair of chain
 
 [[paper.statement]]
 label = "lem:free"
-status = "proved"
+status = "part"
 lean = ["UniformGap.free_row_exists", "UniformGap.free_row_unique"]
+note = "With the bound on the spread from Section 3 as a further assumption."
 
 [[paper.statement]]
 label = "blem:join"
@@ -503,26 +504,23 @@ note = "Lean says that a multiplier exists."
 
 [[paper.statement]]
 label = "prop:middle"
-status = "part"
+status = "proved"
 lean = ["UniformGap.middle"]
-note = "Some constants are looser than in the text."
 
 [[paper.statement]]
 label = "lem:mid-quadratic"
-status = "part"
+status = "proved"
 lean = ["UniformGap.MidSite.quadratic"]
-note = "Some constants are looser than in the text."
 
 [[paper.statement]]
 label = "lem:mid-weight"
-status = "part"
-lean = ["UniformGap.MidSite.weight"]
-note = "Some constants are looser than in the text."
+status = "proved"
+lean = ["UniformGap.MidSite.margin"]
 
 [[paper.statement]]
 label = "lem:mid-addition"
 status = "part"
-lean = ["UniformGap.MidSite.margin"]
+lean = ["UniformGap.MidSite.weight"]
 note = "Some constants are looser than in the text."
 
 [[paper.statement]]
@@ -533,9 +531,8 @@ note = "Some constants are looser than in the text."
 
 [[paper.statement]]
 label = "prop:outer"
-status = "part"
+status = "proved"
 lean = ["UniformGap.outer"]
-note = "Some constants are looser than in the text."
 
 [[paper.statement]]
 label = "lem:out-weight"

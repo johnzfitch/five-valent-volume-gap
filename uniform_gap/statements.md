@@ -16,7 +16,7 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | Paper | Statements | Proved | In part | Another way | Not in Lean | Lean file |
 |---|---|---|---|---|---|---|
 | [*The Volume Gap at Five-Valent Vertices*](#the-volume-gap-at-five-valent-vertices) | 65 | 62 | 2 | 1 |  | [`Papers/LqgVolumeGap.lean`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Papers/LqgVolumeGap.lean) |
-| [*A Uniform Volume Gap at Equal Weights*](#a-uniform-volume-gap-at-equal-weights) | 17 | 7 | 10 |  |  | [`Papers/EqualWeightGap.lean`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Papers/EqualWeightGap.lean) |
+| [*A Uniform Volume Gap at Equal Weights*](#a-uniform-volume-gap-at-equal-weights) | 17 | 10 | 7 |  |  | [`Papers/EqualWeightGap.lean`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Papers/EqualWeightGap.lean) |
 | [*The Sharp Five-Valent Gap at Common Spin One Half*](#the-sharp-five-valent-gap-at-common-spin-one-half) | 8 | 8 |  |  |  | [`Papers/Sharp.lean`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Papers/Sharp.lean) |
 | [*Growth with the Common Spin*](#growth-with-the-common-spin) | 24 | 22 | 1 | 1 |  | [`Papers/CommonSpin.lean`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Papers/CommonSpin.lean) |
 | [*The Square-Root Law*](#the-square-root-law) | 27 | 13 | 2 | 12 |  | [`Papers/SquareRootLaw.lean`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Papers/SquareRootLaw.lean) |
@@ -36,7 +36,7 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*Moving One Spin Around the Other Three*](#moving-one-spin-around-the-other-three) | 26 |  |  |  | 26 |  |
 | [*What One Direction Remembers*](#what-one-direction-remembers) | 8 |  |  |  | 8 |  |
 | [*The Last Condition*](#the-last-condition) | 13 |  |  |  | 13 |  |
-| **Together** | 320 | 162 | 22 | 39 | 97 | |
+| **Together** | 320 | 165 | 19 | 39 | 97 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -121,17 +121,17 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | Lemma 2.1 | proved | [`gridMatrix_eq_DZD`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Diagonal.lean) | That the grid is the operator: VolumeGap/OperatorGrid.lean. |
 | Lemma 2.2: Removal of the growing coefficient | proved | [`comm_src`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Multiplier.lean), [`comm_tgt`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Multiplier.lean) |  |
 | Lemma 3.1 | in part | [`Z_norm_le`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/FreeRow.lean) | Only the norm bound that the proof uses, with 2B for each pair of chains. |
-| Lemma 3.2: Free first row | proved | [`free_row_exists`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/FreeRow.lean), [`free_row_unique`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/FreeRow.lean) |  |
+| Lemma 3.2: Free first row | in part | [`free_row_exists`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/FreeRow.lean), [`free_row_unique`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/FreeRow.lean) | With the bound on the spread from Section 3 as a further assumption. |
 | Lemma 4.1: Joining the two colours | in part | [`join`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Join.lean) | For the coefficients that the paper uses later. |
 | Proposition 5.1: The source estimate above the cut | proved | [`upper_coeff`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Upper.lean), [`upper_weight`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Upper.lean), [`upper_infimum`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Upper.lean) |  |
 | Lemma 6.1 | proved | [`near_cost`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Corner.lean) |  |
 | Lemma 6.2 | in part | [`corner`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Corner.lean) | Lean says that a multiplier exists. |
-| Proposition 7.1: The lower estimate in the middle range | in part | [`middle`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Middle.lean) | Some constants are looser than in the text. |
-| Lemma 7.2 | in part | [`MidSite.quadratic`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/MiddleQuad.lean) | Some constants are looser than in the text. |
-| Lemma 7.3 | in part | [`MidSite.weight`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/MiddleWeight.lean) | Some constants are looser than in the text. |
-| Lemma 7.4 | in part | [`MidSite.margin`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/MiddleMargin.lean) | Some constants are looser than in the text. |
+| Proposition 7.1: The lower estimate in the middle range | proved | [`middle`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Middle.lean) |  |
+| Lemma 7.2 | proved | [`MidSite.quadratic`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/MiddleQuad.lean) |  |
+| Lemma 7.3 | proved | [`MidSite.margin`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/MiddleMargin.lean) |  |
+| Lemma 7.4 | in part | [`MidSite.weight`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/MiddleWeight.lean) | Some constants are looser than in the text. |
 | Lemma 7.5 | in part | [`mid_cost`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/MiddleNeighbours.lean) | Some constants are looser than in the text. |
-| Proposition 8.1: The lower estimate in the outer range | in part | [`outer`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Outer.lean) | Some constants are looser than in the text. |
+| Proposition 8.1: The lower estimate in the outer range | proved | [`outer`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/Outer.lean) |  |
 | Lemma 8.2 | in part | [`OutSite.weight_above`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/OuterWeight.lean), [`OutSite.weight_below`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/UniformGap/OuterWeight.lean) | Some constants are looser than in the text. |
 
 Claims without a number:
