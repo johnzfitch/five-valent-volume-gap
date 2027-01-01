@@ -1,5 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{etch-math}
+\usepackage{longtable}
 \usepackage{array,colortbl}
 
 % Equations are numbered by section, as in the drafts this paper is made from.
@@ -14,6 +15,8 @@
 \providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
 \providecommand{\one}{}\renewcommand{\one}{\mathbf1}
 \providecommand{\dd}{}\renewcommand{\dd}{\,\mathrm{d}}
+
+\input{leanlinks}
 
 \begin{document}
 
@@ -79,7 +82,7 @@ vanish in the limit? Could a larger triple give a smaller slope?
 \Cref{prop:chirality:rank} answers the first question for every
 triple. Here is the answer to the second.
 
-\begin{theorem}{The sharp bound for every triple}{slope:main}
+\begin{theorem}{The sharp bound for every triple}{slope:main}\lean{thm:slope:main}
 Every nonzero eigenvalue modulus of $U_z$ is at least $\nu_*$.
 Equality occurs precisely at $(1/2,1,1)$ up to order, with $|M|=1/2$.
 Every other positive modulus exceeds $\sqrt{1.53}/2$.
@@ -100,7 +103,7 @@ rays alone would leave open the growth law for general five-spin sequences.
 
 \subsection{Five finite spins}
 
-\begin{theorem}{A finite-spin region}{slope:finite}
+\begin{theorem}{A finite-spin region}{slope:finite}\lean{thm:slope:finite}
 For five positive spins, order the outer four as $A\le B\le C\le D$. If
 \[
              J\ge 1000 C,\qquad D\ge100 A^2,
@@ -117,7 +120,7 @@ unrestricted finite gap are separate questions.
 
 For some families of spins the growth is faster than linear.
 
-\begin{theorem}{Growth past the linear bound}{layers:spin}
+\begin{theorem}{Growth past the linear bound}{layers:spin}\lean{thm:layers:spin}
 Let $A<B<C\le D$ be the ordered outer spins, let $A,B,C$ agree modulo one, and let
 $m=C-B\ge1$ be fixed.
 Suppose either $J$ is integral or $J+D\ge A+B+C$.
@@ -166,7 +169,7 @@ degree a layer. Equality on the smaller grid is polynomial equality
 because $r\le 2A$. Feasibility already holds on the first layer by
 the transfer of \cref{slope:S3}.
 
-\begin{theorem}{The cost with $L$ layers}{layers:layers}
+\begin{theorem}{The cost with $L$ layers}{layers:layers}\lean{thm:layers:layers}
 Fix $m\ge1$ and let $0<A<B<C=B+m$ agree modulo one. Put $N=N_r=B/(\sqrt{C^2-a^2}+|r-a|)$. Uniformly in $A,B,r,L$, with implied constants that depend only on $m$,
 \[
  \boxed{\displaystyle \mathcal C_L(r)=\frac{m^2}{2L}\log(1+N)+O_m(1).}
@@ -205,7 +208,7 @@ $\Pi_t(y)=\Gamma(t+1+y)\Gamma(t+1-y)$, let $D\ge C$ be a fourth spin and take
 \]
 Use the corresponding $Q_j,F_r$ whenever the vertical weight changes.
 
-\begin{theorem}{A simultaneous extension}{layers:sim}
+\begin{theorem}{A simultaneous extension}{layers:sim}\lean{thm:layers:sim}
 Let $0<A<B<C=B+m$ agree modulo one, with $m\ge1$ fixed, and let $D\ge C$.
 For each of $z,z_-,z_+$, denoted by $\zeta$, there is a linear map
 $f\mapsto(g_0,\ldots,g_{2A})$ on polynomials of degree at most
@@ -274,7 +277,7 @@ odd, even respectively. A vector supported on $S$ extends by zero
 to the rectangle \emph{without changing the norm of its image}.
 Indeed every neighbour belongs to $P$.
 
-\begin{lemma}\label{chirality:lem:grid}
+\begin{lemma}\label{chirality:lem:grid}\lean{chirality:lem:grid}
 The positive singular values of
 \[
  \mathcal U=\mathcal D_P Z_{PS}\mathcal D_S,\qquad
@@ -333,7 +336,7 @@ Choosing these entries positive, we have
 The finite second chain has the same spectrum as $Y$ under the
 size conditions of the proof.
 
-\begin{proposition}{No splitting of zeros}{chirality:rank}
+\begin{proposition}{No splitting of zeros}{chirality:rank}\lean{prop:chirality:rank}
 For mixed parities pair the two spins with integral difference.
 Otherwise take $A\le B\le C$. Write
 \[
@@ -401,7 +404,7 @@ eigenbasis each column of coefficients has sum zero. The only
 site with unusually small output weight is $(0,0)$. We keep
 track of how much of a column can return there.
 
-\begin{lemma}\label{chirality:lem:column}
+\begin{lemma}\label{chirality:lem:column}\lean{chirality:lem:column}
 Let $q$ run over $n\ge4$ consecutive integers of one parity,
 in steps of two. For $\sum_q a_q=0$ and $a\ne0$,
 \[
@@ -434,7 +437,7 @@ $1/n\le\sqrt{n+1}-\sqrt n$ from $n=5$ on.
 The dual norm squared is thus less than $1.7n$.
 \end{proof}
 
-\begin{proposition}{Two equal spins}{chirality:flat}
+\begin{proposition}{Two equal spins}{chirality:flat}\lean{prop:chirality:flat}
 For $B=C$, every positive singular value of $\mathcal U$ is at least
 $\lambda_*$. Equality occurs exactly for $B=C=1$, $A=1/2$ and
 $|M|=1/2$. All other positive values exceed $\sqrt{3t}$.
@@ -542,7 +545,7 @@ least two. Taking $p$ alone then gives $\lambda\ge2\sqrt2$ by
 The following estimate allows any choice of the resonant part
 $\phi$ such that $\psi=p+\phi$ is supported on $S$. It works
 even if the first row is nonzero.
-\begin{lemma}\label{chirality:lem:interp}
+\begin{lemma}\label{chirality:lem:interp}\lean{chirality:lem:interp}
 If for each $r$ as above we can arrange $\|\phi\|\le\Phi\|r\|$, then
 \begin{equation}\label{chirality:eq:large}
  \lambda^{-2}\le
@@ -602,7 +605,7 @@ inequality for the second. As $\mathcal D_P^2\ge d_m$, this gives
 \eqref{chirality:eq:large}.
 \end{proof}
 
-\begin{proposition}{Two spins differing by one}{chirality:one}
+\begin{proposition}{Two spins differing by one}{chirality:one}\lean{prop:chirality:one}
 Let $A<B<C$ agree modulo one. For $m=1$ we have $\lambda^{-1}<4/5$.
 \end{proposition}
 \begin{proof}
@@ -631,7 +634,7 @@ Retain the ordering $A<B<C$ and the common parity of the three
 spins. In the next proposition alone, use $(A,B)$ as the pair
 and $C$ as the spectator.
 
-\begin{proposition}{A second-moment test}{chirality:moment}
+\begin{proposition}{A second-moment test}{chirality:moment}\lean{prop:chirality:moment}
 Write $k=B-A$. If
 \begin{equation}\label{chirality:eq:wide}
  (5k-1)\big(\tfrac12 C(C+1)-A(A+1)-B(B+1)\big)\ge C^2,
@@ -674,7 +677,7 @@ Return to the pair $(B,C)$ and suppose $m=C-B\ge2$. Use the weights $w,z$, the p
 $P_i,Q_j,F_r$ and the number $\Delta=mn$ of \cref{new:cost}.
 The product $wz$ is taken pointwise without any new normalisation.
 
-\begin{lemma}[A sufficient polynomial test]\label{chirality:lem:lift}
+\begin{lemma}[A sufficient polynomial test]\label{chirality:lem:lift}\lean{chirality:lem:lift}
 Let $A<B<C$ agree modulo one, with $m\ge3$, or with $m=2$ and $B\ge43/2$.
 For each $0\le r\le2A$, suppose there are real coefficients $e_0,\ldots,e_r$ such
 that on the smaller grid
@@ -770,7 +773,7 @@ Consequently
 
 The test holds for every triple in the range that we need.
 
-\begin{theorem}{Weighted extension}{slope:extension}
+\begin{theorem}{Weighted extension}{slope:extension}\lean{thm:slope:extension}
 Let $0<A<B<C$ agree modulo one, $B\ge43/2$ and $1\le m<2B$.
 For each $0\le r\le 2A$ there are real $e_0,\ldots,e_r$ with \eqref{slope:eq:target}.
 \end{theorem}
@@ -891,7 +894,7 @@ $j=N-2$, with $R_{N-1}=0$. Indeed the zeros below the node degree
 are interior, by testing against the product of the linear factors
 at which the polynomial changes sign.
 
-\begin{lemma}\label{slope:lem:vertical}
+\begin{lemma}\label{slope:lem:vertical}\lean{slope:lem:vertical}
 Put $a=A+1/2$, $N=2A+1$ and
 $p_j(s)=2R_j^{\zeta_{A,s,C}}(s)-s$. Then
 \begin{equation}\label{slope:eq:vertical}
@@ -1768,7 +1771,7 @@ Here and below $c,\epsilon>0$ may be decreased in terms of $m$.
 Take only existing links. We record how to obtain the local expansion
 once the ratios are controlled.
 
-\begin{lemma}\label{layers:lem:freeze}
+\begin{lemma}\label{layers:lem:freeze}\lean{layers:lem:freeze}
 If $|Z_j|\lesssim1/N$ for $0\le j\le cN$ at each step and
 \eqref{layers:eq:scale} holds, then \eqref{layers:eq:near} holds for large $N$
 on a possibly smaller range.
@@ -2211,7 +2214,7 @@ representation in one total degree. For a representation \eqref{layers:eq:min} w
 products of total degree \emph{exactly} $r$, write $\mathcal C(b)=\sum_{i=0}^r\omega_i|b_i|^2$. Let $b^*$ be the coefficients of the transfer. The fraction of
 the allowance in \eqref{slope:eq:target} used by $b$ is $(2B+1)\,\mathcal C(b)/(\Delta^{5/4}\sqrt m)$.
 
-\begin{corollary}[The least cost in one degree]\label{thm:slope:opt}\label{prop:slope:tail}
+\begin{corollary}[The least cost in one degree]\label{thm:slope:opt}\label{prop:slope:tail}\lean{thm:slope:opt}
 Fix $m\ge1$. Let $0<A<B<C=B+m$ agree modulo one, let $0\le r\le2A$, and take $N$ as in \cref{thm:layers:layers}.
 \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
  \item $\mathcal C(b^*)=O_m(1+\log(1+N))$. Along any sequence with $N\to\infty$,
@@ -2354,7 +2357,7 @@ $N\to\infty$. The inverse logarithmic scale in the preceding
 argument came from evaluating close to the edge. Evaluation a
 fixed distance outside gives an exact limiting problem.
 
-\begin{proposition}{The limit problem on the disk}{layers:disk}
+\begin{proposition}{The limit problem on the disk}{layers:disk}\lean{prop:layers:disk}
 Let $\bar w=\frac12\int_{-1}^1(1-y^2)^m\dd y$ and use \eqref{layers:eq:H}.
 For the Hardy space $H^2$ of power series with square-summable
 coefficients put
@@ -2482,7 +2485,7 @@ of minimisers must now equal the unique disk minimiser, and
 convergence of norms gives strong convergence.
 \end{proof}
 
-\begin{theorem}{The transition}{layers:transition}
+\begin{theorem}{The transition}{layers:transition}\lean{thm:layers:transition}
 Whenever $N\to\infty$ and $L\to\infty$, at arbitrary relative
 speeds,
 \[
@@ -3128,7 +3131,7 @@ We give a separate certificate for the limit in
 \cref{prop:layers:disk}. It uses rational input and interval
 arithmetic. None of the preceding results depends on this section.
 
-\begin{proposition}{The constant at gap one}{layers:value}
+\begin{proposition}{The constant at gap one}{layers:value}\lean{prop:layers:value}
                   $2.471<\mathcal E_1<2.485$.
 \end{proposition}
 
@@ -3266,7 +3269,7 @@ $B,C,A$. Use the orthogonal splitting by total spin $g$ on weight
 $M$. Here $g$ labels an irreducible and no longer denotes the
 grid coordinate.
 
-\begin{theorem}{Symmetric form of the pencil}{chirality:symmetric}
+\begin{theorem}{Symmetric form of the pencil}{chirality:symmetric}\lean{thm:chirality:symmetric}
 On the blocks $|M|\le g\le 2J-M$ occurring in the triple, $-2T$
 is unitarily equivalent to a Hermitian matrix $\mathcal H$ with
 \begin{align}
@@ -3541,9 +3544,19 @@ coefficient of the logarithm for the transfer, and its optimality in one total d
 now follow from \cref{thm:layers:layers}, which is sharper.
 A further Claude session read the arguments that are new here, in \cref{chirality:lem:lift,new:mainproof,slope:S9}, without
 seeing how they came about, and tested them numerically. It found no error.
-The paper has not yet been read by an independent human expert. All its theorems
-are proved in Lean~4; the file \texttt{uniform\_gap/concordance.md} of the repository names the Lean theorems, leads to
-\texttt{lean/COVERAGE.md}, and says which arguments of the text the Lean proofs do not follow.
+The paper has not yet been read by an independent human expert. 
+
+\paragraph{Proofs in Lean.}
+All theorems of this paper are also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement, and \textsf{part} means that Lean has only a part of it. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. The finite computations run again in Lean's kernel, so the Lean proofs do not depend on the programs above. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements. In the last row Lean's proof goes another way.
+
+\leantable
 
 \appendix
 \crefalias{section}{appendix}
@@ -3559,7 +3572,7 @@ triple product. Keep the order $B,C,A$ from
 In particular $H$ is now a complex parameter. We keep \emph{all}
 total-spin blocks even when the physical formula would discard some.
 
-\begin{theorem}{The rank away from the lattice}{chirality:complex}
+\begin{theorem}{The rank away from the lattice}{chirality:complex}\lean{thm:chirality:complex}
 For every complex $H$ the rank of $\mathcal L(H)$ is at most
 $\operatorname{rank}X_0$. It is equal to this rank outside
 \[
@@ -3745,7 +3758,7 @@ A counting argument determines all the exceptional parameters
 when $X_0$ is invertible. In this section $M$ is an occurring
 weight, so that its weight space is nonzero.
 
-\begin{theorem}{The arithmetic spectrum}{chirality:arithmetic}
+\begin{theorem}{The arithmetic spectrum}{chirality:arithmetic}\lean{thm:chirality:arithmetic}
 The operator $X_0=U_z$ is invertible exactly in mixed parities
 when, in the pairing with $C-B$ integral,
 \begin{equation}\label{chirality:eq:rectangle}

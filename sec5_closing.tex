@@ -14,7 +14,7 @@ the two triple products. For such a chain with an even number of sites the inver
 be written down. The smallest eigenvalue modulus is then the reciprocal of the norm of
 a lower-triangular matrix whose entries are products of ratios of consecutive links.
 
-\begin{boxedlemma}{Even chains}{evenchain}
+\begin{boxedlemma}{Even chains}{evenchain}\lean{blem:evenchain}
 Let $J$ be a zero-diagonal Jacobi matrix of size $2K$ with links $c_1,\dots,c_{2K-1}>0$.
 Then $J$ is invertible, its eigenvalues are $\pm$ the singular values of the
 $K\times K$ lower bidiagonal matrix $B$ with diagonal $c_1,c_3,\dots$ and subdiagonal
@@ -129,7 +129,7 @@ starts.}
 
 On the family of \cref{fig:tplot} the links have a closed form.
 
-\begin{proposition}{The chain}{chain}
+\begin{proposition}{The chain}{chain}\lean{prop:chain}
 Let $j_1=\frac12$, $\alpha\beta\ne0$ and $N=2j$. For the spins
 $(\frac12;\,j-\frac12,j;\,j,j)$ the operator $iA_{\alpha,\beta}$ is a zero-diagonal
 Jacobi matrix on $2N$ sites whose links alternate
@@ -149,7 +149,7 @@ is $X_l$ at $b=l+\frac12$. The $D$-link is the same with $n_2=N+1$, $m_2=0$ and
 $c=l$.
 \end{proof}
 
-\begin{theorem}{Gap closing}{closing}
+\begin{theorem}{Gap closing}{closing}\lean{thm:closing}
 In the setting of \cref{prop:chain}, with $t=\beta/\alpha$:
 \begin{enumerate}
 \item[(i)] if $0<|t|<1$, then $A$ is invertible and $\qm\le|\alpha|\,N\sqrt{2N+1}\,|t|^N$;
@@ -218,7 +218,7 @@ With $\beta=0$ only the product $J_1\cdot(J_2\times J_3)$ is left. Its three edg
 couple to a total spin $c$, and for each value of $c$ the product is a four-valent
 operator. So the four-valent law gives the gap.
 
-\begin{theorem}{One triple product}{t0}
+\begin{theorem}{One triple product}{t0}\lean{thm:t0}
 For $t=0$, $A=-8i\,J_1\cdot(J_2\times J_3)$, and every nonzero eigenvalue satisfies
 $q\ge2\sqrt3$, with equality exactly when $j_1=j_2=j_3=\frac12$ and $|j_4-j_5|=\frac12$.
 \end{theorem}

@@ -1,6 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{etch-math}
 \usepackage{etch-plot}
+\usepackage{longtable}
 \usepackage{array,colortbl}
 
 % Equations are numbered by section.
@@ -32,6 +33,8 @@
 \providecommand{\half}{}\renewcommand{\half}{\tfrac12}
 \providecommand{\ran}{}\renewcommand{\ran}{\operatorname{ran}}
 \providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+
+\input{leanlinks}
 
 \begin{document}
 
@@ -98,7 +101,7 @@ extension by zero first. Write $T=T_I$ for the whole end $I$. The \emph{cost} $C
 over unit data on $K$ of the least $L^2$ norm of a zero mode with this mean. It is infinite if some
 datum is not a mean. As $\J$ is an isometry, a cost of one is the best possible.
 
-\begin{theorem}{Left end}{left}
+\begin{theorem}{Left end}{left}\lean{thm:left}
 The full mean $T$ is injective and has closed range of codimension $n$. The obstruction space
 $\N=\ker T^*$ consists of analytic functions in the open end, analytic also in $z=\ee^{-s}$ at $z=0$
 with zero constant term. \Cref{count} constructs a basis by solving $n$ linear problems. For each
@@ -114,7 +117,7 @@ and
 For $n=0$ the costs stay bounded even on the entire end.
 \end{theorem}
 
-\begin{theorem}{Right end}{right}
+\begin{theorem}{Right end}{right}\lean{thm:right}
 For every finite $Y$ the range of $T_{(-\infty,Y)}$ is dense and proper. Fix a smooth unit $L^2$
 bump $\eta$ supported in $(0,1)$. One impossible mean on this interval is
 \[
@@ -660,7 +663,20 @@ wrote \texttt{count.py}, whose first version had an error in the trial functions
 also found the closed form of the traces and the observation of \cref{orders}, searched the
 literature, added the outside references with the sentences that go with them, drew
 \cref{fig:corners}, and set the paper in its present form. The paper has not yet been read by an
-independent human expert, and it has not been formalised.
+independent human expert.
+
+\paragraph{Proofs in Lean.}
+Both theorems of this paper are also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements. The last rows are steps that Lean does not check, because its
+proofs of the main results go another way.
+
+\leantable
 
 \begin{thebibliography}{99}\small
 

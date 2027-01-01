@@ -1,7 +1,7 @@
-"""Write statements.md from statements.toml, the papers and the Lean files.
+"""Write statements.md and the leanlinks.tex of each paper from statements.toml, the papers and the Lean files.
 
-    python statements.py            write statements.md
-    python statements.py --check    write nothing, fail if statements.md is out of date
+    python statements.py            write the files
+    python statements.py --check    write nothing, fail if a file is out of date
     python statements.py --lean DIR look up the names of the unpublished libraries in DIR
 
 statements.toml says for every theorem, proposition, lemma and corollary of the
@@ -9,11 +9,19 @@ current papers what is proved in Lean. The numbers and titles are not in it. Thi
 program reads them from the LaTeX sources. It stops if a statement has no entry, if an
 entry has no statement, or if a Lean name of a published library does not exist.
 
+leanlinks.tex has the marks in the margin of a paper and the table at its end. Their links
+lead to the lines of one commit, `commit` in statements.toml. To move them to a later
+state of lean/, change that value, run this program and build the papers again.
+
 To publish a library, add it to lean/ and set `published = true` in statements.toml.
 Needs Python 3.11 or later and nothing else.
 """
+import io
 import re
+import subprocess
 import sys
+import tarfile
+import tempfile
 import tomllib
 from collections import Counter
 from pathlib import Path
@@ -88,7 +96,7 @@ def statements(path):
 
 
 def names(root, libraries):
-    """Full name -> file for every declaration of the libraries that are in root."""
+    """Full name -> (file, line) for every declaration of the libraries that are in root."""
     found = {}
     for lib in libraries:
         files = sorted((root / lib).rglob("*.lean")) + [root / (lib + ".lean")]
@@ -96,7 +104,7 @@ def names(root, libraries):
             if not f.exists():
                 continue
             spaces = []
-            for line in f.read_text(encoding="utf-8").splitlines():
+            for number, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
                 if m := re.match(r"namespace (\S+)", line):
                     spaces.append(m.group(1))
                 elif re.match(r"(noncomputable )?section\b", line):
@@ -104,11 +112,81 @@ def names(root, libraries):
                 elif re.match(r"end\b", line) and spaces:
                     spaces.pop()
                 elif m := re.match(r"(?:@\[[^\]]*\]\s*)?(?:(?:protected|noncomputable|nonrec) )*"
-                                   r"(?:theorem|lemma|def|abbrev|structure) ([^\s:({\[]+)", line):
+                                   r"(?:theorem|lemma|def|abbrev|structure|alias) ([^\s:({\[]+)", line):
                     n = m.group(1)
                     full = n[7:] if n.startswith("_root_.") else ".".join([s for s in spaces if s] + [n])
-                    found.setdefault(full, f.relative_to(root).as_posix())
+                    found.setdefault(full, (f.relative_to(root).as_posix(), number))
     return found
+
+
+def texname(name):
+    """A Lean name that can break after a dot or an underscore."""
+    return r"\texttt{" + name.replace("_", r"\_\allowbreak ").replace(".", r".\allowbreak ") + "}"
+
+
+def texnote(row):
+    """The remark for the table of the paper. `tex` in statements.toml replaces `note` where that needs formulas."""
+    note = row.get("tex", row.get("note", ""))
+    if "tex" not in row and re.search(r"[^\x00-\x7f–’]|[`*/<>=_^&%#$\\]", note):
+        raise ValueError(f"{row['label']}: this note needs a tex version: {note}")
+    return note
+
+
+def texfile(paper, found, rows, where, commit):
+    """leanlinks.tex: a mark for each statement that Lean has, and the table."""
+    short = commit[:7]
+    stem = paper["file"].removeprefix("Papers/").removesuffix(".lean")
+    marks, checked, skipped = [], [], {}
+    shown = [k for number, _, labels in found if number.split()[0] in ("Lemma", "Proposition")
+             for l in labels if l in rows and rows[l]["status"] in ("proved", "part") for k in rows[l]["lean"]]
+    home = {k.split(".")[0] for k in shown}
+    home = home.pop() + "." if len(home) == 1 else ""          # one library for all names: it goes to the head of the table
+    for number, _, labels in found:
+        row = next(rows[l] for l in labels if l in rows)
+        label, note, part = row["label"], texnote(row), row["status"] == "part"
+        kind, n = number.lower().split()
+        if row["status"] in ("proved", "part"):
+            start = f"Papers.{stem}.{kind}_{n.replace('.', '_')}"
+            own = [k for k in where if k == start or k.startswith(start + "_")]
+            if kind in ("theorem", "corollary") and not own:
+                raise ValueError(f"{paper['title']}: {number} is not in lean/{paper['file']}")
+            if own:
+                file, line = min((where[k] for k in own), key=lambda v: v[1])
+                lean = rf"\leanlink{{{file}\#L{line}}}{{{texname(start.split('.')[-1])}}}"
+            else:
+                file, line = where[row["lean"][0]]
+                lean = ", ".join(rf"\leanlink{{{where[k][0]}\#L{where[k][1]}}}{{{texname(k.removeprefix(home))}}}" for k in row["lean"])
+            marks.append(rf"\leantarget{{{label}}}{{{file}\#L{line}}}{{{'Lean, part' if part else 'Lean'}}}")
+            checked.append(rf"\Cref{{{label}}} & {lean} & {'In part. ' if part else ''}{note} \\")
+        else:
+            skipped.setdefault(note, []).append(label)
+    out = ["% Written by uniform_gap/statements.py from statements.toml. Do not edit.",
+           r"\makeatletter",
+           rf"\newcommand{{\leancommit}}{{\href{{https://github.com/johnzfitch/five-valent-volume-gap/tree/{commit}/lean}}{{\texttt{{{short}}}}}}}",
+           rf"\newcommand{{\leanlink}}[2]{{\href{{https://github.com/johnzfitch/five-valent-volume-gap/blob/{commit}/lean/#1}}{{#2}}}}",
+           rf"\newcommand{{\leanpaper}}{{\leanlink{{{paper['file']}}}{{{texname('lean/' + paper['file'])}}}}}",
+           r"% A mark in the right margin. It is set below the first line of the statement and takes no space.",
+           r"\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss",
+           r"  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}",
+           r"\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}",
+           r"\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}",
+           r"\makeatother", *marks,
+           r"\newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%",
+           r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}",
+           r"\toprule", "Statement & Name in Lean" + (rf" (lemmas and propositions in {texname(home[:-1])})" if home else "") + r" & Remark \\", r"\midrule", r"\endhead", r"\bottomrule", r"\endfoot", *checked]
+    if skipped:
+        out += [r"\midrule", r"\multicolumn{3}{@{}l}{\emph{Not checked in Lean}}\\*"]
+        out += [rf"\multicolumn{{2}}{{@{{}}>{{\raggedright\arraybackslash}}p{{0.62\linewidth}}}}{{\Cref{{{','.join(ls)}}}}} & {note} \\" for note, ls in skipped.items()]
+    return "\n".join(out + [r"\end{longtable}}}", ""])
+
+
+def at_commit(commit):
+    """The folder lean/ at that commit, in a temporary folder."""
+    data = subprocess.run(["git", "-C", str(HERE.parent), "archive", commit, "lean"], capture_output=True, check=True).stdout
+    folder = tempfile.TemporaryDirectory()
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        tar.extractall(folder.name, filter="data")
+    return folder
 
 
 def main():
@@ -128,7 +206,7 @@ def main():
             bad.append(f"{paper}: unknown library in {full}")
         if (libraries.get(lib) or "--lean" in sys.argv) and full not in where:
             bad.append(f"{paper}: no {full} in Lean")
-        return f"[`{short}`]({WEB}{where[full]})" if libraries.get(lib) and full in where else f"`{full}`"
+        return f"[`{short}`]({WEB}{where[full][0]})" if libraries.get(lib) and full in where else f"`{full}`"
 
     def cells(row, paper):
         ns = row.get("lean", [])
@@ -138,7 +216,9 @@ def main():
             bad.append(f"{paper}: {row.get('label', row.get('place'))} has no Lean name")
         return ", ".join(lean(n, paper) for n in ns), STATUS[row["status"]], row.get("note", "")
 
-    tables, summary, total = [], [], Counter()
+    tables, summary, total, files = [], [], Counter(), {}
+    folder = at_commit(data["commit"])
+    fixed = names(Path(folder.name) / "lean", [*public, "Papers"])
     for p in papers:
         found, rows = statements(HERE / p["source"]), {r["label"]: r for r in p["statement"]}
         old, count, lines, used = bool(p.get("drafts")), Counter(), [], set()
@@ -159,6 +239,11 @@ def main():
             ns, status, note = cells(c, p["title"])
             claims.append(f"| {c['place']}: {c['text']} | {status} | {ns} | {note} |" + (" |" if old else ""))
         total += count
+        if p.get("file") and not bad:
+            try:
+                files[(HERE / p["source"]).parent / "leanlinks.tex"] = texfile(p, found, rows, fixed, data["commit"])
+            except (KeyError, ValueError) as e:
+                bad.append(str(e))
         file = p.get("file")
         if file and not (LEAN / file).is_file():
             bad.append(f"{p['title']}: no file lean/{file}")
@@ -182,12 +267,13 @@ def main():
     out = "\n".join(["# Every statement, and what is proved in Lean", "", intro, "",
                      "| Paper | Statements | " + " | ".join(s[0].upper() + s[1:] for s in STATUS.values()) + " | Lean file |",
                      "|---|---|---|---|---|---|---|", *summary, "", *tables]).rstrip() + "\n"
-    target = HERE / "statements.md"
-    if "--check" in sys.argv:
-        if not target.exists() or target.read_text(encoding="utf-8") != out:
-            sys.exit("statements.md is out of date: run python statements.py")
-    else:
-        target.write_text(out, encoding="utf-8", newline="\n")
+    files[HERE / "statements.md"] = out
+    for target, text in files.items():
+        if "--check" in sys.argv:
+            if not target.exists() or target.read_text(encoding="utf-8") != text:
+                sys.exit(f"{target.name} in {target.parent} is out of date: run python statements.py")
+        else:
+            target.write_text(text, encoding="utf-8", newline="\n")
     print(f"{sum(total.values())} statements in {len(papers)} papers: " + ", ".join(f"{total[s]} {STATUS[s]}" for s in STATUS))
 
 

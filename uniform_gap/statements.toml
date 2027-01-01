@@ -8,6 +8,8 @@
 #         "open"      no Lean proof
 # lean:   full names, with the library first
 # file:   the Lean file that states the theorems of the paper under its own numbers
+# note:   a remark for statements.md
+# tex:    the same remark for the table in the paper, where it needs formulas or should be shorter
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
@@ -27,6 +29,9 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 waiting = """
 Names without a link belong to libraries that are not public yet:
 """
+
+# The marks and tables in the PDF files lead to this commit. Change it only together with the PDF files.
+commit = "9c6d9a167928923b48d2086221e667fb50562143"
 
 [libraries] # true once the library is in lean/
 VolumeGap = true
@@ -103,6 +108,7 @@ label = "thm:t1-intro"
 status = "proved"
 lean = ["VolumeGap.equal_weight_gap", "VolumeGap.tone_closed", "VolumeGap.closedCase_iff"]
 note = "Case (a) has the better constant 4.5579607."
+tex = 'Case~(a) has the better constant $4.5579607$.'
 
 [[paper.statement]]
 label = "thm:sharp4"
@@ -180,6 +186,7 @@ label = "thm:tone"
 status = "proved"
 lean = ["VolumeGap.equal_weight_gap", "VolumeGap.tone_closed", "VolumeGap.closedCase_iff", "VolumeGap.five_halves_small", "VolumeGap.equal_weight_gap_small", "VolumeGap.small_range"]
 note = "Case (h) is a finite computation in the kernel. Case (a) has the better constant 4.5579607."
+tex = 'Case~(h) is a finite computation in the kernel. Case~(a) has the better constant $4.5579607$.'
 
 [[paper.statement]]
 label = "thm:heron-stark"
@@ -227,6 +234,7 @@ label = "thm:B2"
 status = "proved"
 lean = ["VolumeGap.spin_half_gap"]
 note = "With the larger sharp constant 4.5579607."
+tex = 'With the larger sharp constant $4.5579607$.'
 
 [[paper.statement]]
 label = "prop:pencil1"
@@ -238,6 +246,7 @@ label = "thm:jone"
 status = "proved"
 lean = ["VolumeGap.spin_one_gap", "VolumeGap.spin_one_gap_sqrt_two"]
 note = "With 4√2 in place of 4.558."
+tex = 'With $4\sqrt2$ in place of $4.558$.'
 
 [[paper.statement]]
 label = "prop:zigzag"
@@ -308,6 +317,7 @@ label = "lem:window"
 status = "bypassed"
 lean = ["VolumeGap.rail_dichotomy"]
 note = "Another argument, which also covers half-integer j."
+tex = 'Lean has another argument, which also covers half-integer~$j$.'
 
 [[paper.statement]]
 label = "lem:shape"
@@ -345,6 +355,7 @@ label = "cor:FW"
 status = "proved"
 lean = ["VolumeGap.corollary_E4", "VolumeGap.corollary_E4_T"]
 note = "For all matrices with the coupling identity and for the blocks of T."
+tex = 'For all matrices with the coupling identity and for the blocks of~$T$.'
 
 [[paper.statement]]
 label = "lem:CR"
@@ -384,6 +395,7 @@ label = "lem:j2chains"
 status = "proved"
 lean = ["VolumeGap.F3_ranges", "VolumeGap.F3_links", "VolumeGap.F3_mirror", "VolumeGap.F3_coupling", "VolumeGap.F3_types", "VolumeGap.F3_wide", "VolumeGap.F3_wide_condition", "VolumeGap.F3_wide_counterexample"]
 note = "The last name is the example that needs the condition n₂ ≥ m₁ + 2."
+tex = 'The last name is an example that needs the condition $n_2\ge m_1+2$.'
 
 [[paper.statement]]
 label = "lem:routing"
@@ -448,6 +460,7 @@ label = "lem:grid"
 status = "proved"
 lean = ["UniformGap.gridMatrix_eq_DZD"]
 note = "That the grid is the operator: VolumeGap/OperatorGrid.lean."
+tex = 'The file \texttt{VolumeGap/\allowbreak OperatorGrid.lean} proves that the grid is the operator.'
 
 [[paper.statement]]
 label = "lem:comm"
@@ -459,6 +472,7 @@ label = "lem:chain"
 status = "part"
 lean = ["UniformGap.Z_norm_le"]
 note = "Only the norm bound that the proof uses, with 2B for each pair of chains."
+tex = 'Only the norm bound that the proof uses, with $2B$ for each pair of chains.'
 
 [[paper.statement]]
 label = "lem:free"
@@ -563,6 +577,7 @@ label = "lem:approx"
 status = "proved"
 lean = ["SharpHalfGap.lemma_approx"]
 note = "With one constant for all M ≥ 1."
+tex = 'With one constant for all $M\ge1$.'
 
 [[paper.statement]]
 label = "lem:match"
@@ -580,6 +595,7 @@ label = "prop:cross"
 status = "proved"
 lean = ["SharpHalfGap.second_ratio_lt", "SharpHalfGap.first_ratio_gt", "SharpHalfGap.crossing'"]
 note = "The crossing at M = 10844 is a finite computation in the kernel."
+tex = 'The crossing at $M=10844$ is a finite computation in the kernel.'
 
 [[paper.statement]]
 label = "lem:finite"
@@ -676,6 +692,7 @@ status = "part"
 lean = ["ThreeSpin.ray_lift"]
 note = "Lean has C − B ≥ 3. The case C − B = 2 with B ≥ 43/2 is new in the paper. Theorem 1.1 covers it in Lean by another argument."
 was = [["chirality", "Lemma 6.2"]]
+tex = 'For $C-B\ge3$. \Cref{thm:slope:main} covers $C-B=2$ in Lean by another argument.'
 
 [[paper.statement]]
 label = "thm:slope:extension"
@@ -700,6 +717,7 @@ was = [["layers", "Lemma 2.1"]]
 label = "new:lem:decay"
 status = "bypassed"
 note = "New in the joined paper. The Lean proof of Theorem 1.3 uses other estimates."
+tex = 'The Lean proof of \cref{thm:layers:spin} uses other estimates.'
 
 [[paper.statement]]
 label = "thm:slope:opt"
@@ -707,6 +725,7 @@ status = "proved"
 lean = ["SharpSlope.logarithm_necessary", "SharpSlope.optimal_unique", "SharpSlope.maxMin_tendsto", "SharpSlope.transfer_cost_le", "SharpSlope.transfer_cost_asymp", "SharpSlope.transfer_fraction_asymp", "SharpSlope.maxTransfer_tendsto"]
 note = "In Lean in its two older forms. Cutoffs and sums are replaced by an exact model."
 was = [["slope", "Theorem 9.1"], ["slope", "Proposition 8.1"]]
+tex = 'In two parts, with an exact model in place of cutoffs and sums.'
 
 [[paper.statement]]
 label = "prop:layers:disk"
@@ -833,6 +852,7 @@ status = "proved"
 lean = ["HalfStrip.family_operator", "HalfStrip.family_levels_limit", "HalfStrip.family_levels_uniform", "HalfStrip.familySigma_continuous", "HalfStrip.family_number"]
 note = "The number 3.09 has its own rational certificate, which the kernel checks."
 was = [["strip", "Theorem 1.1"]]
+tex = 'The number $3.09$ has its own rational certificate, which the kernel checks.'
 
 [[paper.statement]]
 label = "growth:strip"
@@ -869,6 +889,7 @@ label = "diameter:green"
 status = "bypassed"
 note = "Lean has a ladder between the bottom labels (firstCorner)."
 was = [["diameter", "Lemma 2.1"]]
+tex = 'Lean has a ladder between the lowest labels.'
 
 [[paper.statement]]
 label = "diameter:wave"
@@ -889,11 +910,13 @@ status = "proved"
 lean = ["HalfStrip.sampling", "HalfStrip.compactness"]
 note = "In terms of the pairs in `InDomain`."
 was = [["patterns", "Lemma 2.1"]]
+tex = 'For every pattern.'
 
 [[paper.statement]]
 label = "new:corners"
 status = "bypassed"
 note = "New in the joined paper. HalfStrip/FamilyTest.lean has the same for a C² function."
+tex = 'Lean has the same for a $C^2$ function.'
 
 [[paper.statement]]
 label = "strip:local"
@@ -938,6 +961,7 @@ status = "part"
 lean = ["HalfStrip.corner_closed"]
 note = "Only the consequence that the proof uses, for every m: the pair can be cut off at the corner."
 was = [["patterns", "Lemma 3.1"]]
+tex = 'Only the consequence that the proof uses, for every~$m$: the pair can be cut off at the corner.'
 
 [[paper.statement]]
 label = "patterns:leg"
@@ -966,6 +990,7 @@ status = "proved"
 lean = ["FixedDifferences.inverse_convergence", "HalfStrip.family_norm_convergence"]
 note = "For all the patterns that it names."
 was = [["strip", "Theorem 8.1"]]
+tex = ''
 
 [[paper.statement]]
 label = "strip:min"
@@ -979,6 +1004,7 @@ status = "proved"
 lean = ["HalfStrip.family_test", "SquareRootGrowth.family_trial"]
 note = "With the existence of the limit for every c > 0."
 was = [["growth", "Theorem 1.2"]]
+tex = ''
 
 [[paper.statement]]
 label = "prop:strip:polyprop"
@@ -1015,6 +1041,7 @@ status = "proved"
 lean = ["PhaseRule.phase_rule", "PhaseRule.approx_unique", "PhaseRule.labelled", "PhaseRule.levels_simple", "PhaseRule.linear_test", "PhaseRule.connection", "Separation.every_wave_separates"]
 note = "The levels with their errors, their simplicity for large L, and the ordinary equation behind every eigenfunction."
 was = [["phase", "Theorem 1.1"]]
+tex = 'With the ordinary equation behind every eigenfunction.'
 
 [[paper.statement]]
 label = "thm:three:otherth"
@@ -1022,6 +1049,7 @@ status = "proved"
 lean = ["ThreeHarmonic.second_term_cubic", "ThreeHarmonic.second_term"]
 note = "With the error O(1/L³)."
 was = [["three", "Theorem 7.1"], ["three", "Theorem 1.1"]]
+tex = ''
 
 [[paper.statement]]
 label = "thm:complete:complete"
@@ -1036,6 +1064,7 @@ status = "proved"
 lean = ["LevelCrossing.lowest_levels_cross"]
 note = "The crossing is certified in the kernel to 14 digits."
 was = [["crossing", "Theorem 1.1"]]
+tex = 'The kernel certifies the crossing to $14$ digits.'
 
 [[paper.statement]]
 label = "thm:ends:main"
@@ -1043,6 +1072,7 @@ status = "proved"
 lean = ["FreeEnd.low_levels", "FreeEnd.nullity"]
 note = "With multiplicities, and the nullity for every c > 0."
 was = [["ends", "Theorem 1.1"]]
+tex = 'With multiplicities, and the nullity for every $c>0$.'
 
 [[paper.statement]]
 label = "thm:modes:main"
@@ -1089,6 +1119,7 @@ status = "proved"
 lean = ["PhaseRule.linear_test"]
 note = "Lean proves it together with Proposition 7.2."
 was = [["phase", "Lemma 3.1"]]
+tex = 'Together with \cref{prop:phase:suff}.'
 
 [[paper.statement]]
 label = "phase:coefficient"
@@ -1117,6 +1148,7 @@ status = "proved"
 lean = ["ThreeHarmonic.fixed_diameter", "ThreeHarmonic.fixed_diameter_cost"]
 note = "With one bound for c for all patterns of the diameter."
 was = [["three", "Corollary 1.3"]]
+tex = 'With one bound for $c$ for all patterns of the diameter.'
 
 [[paper.statement]]
 label = "three:reflection"
@@ -1252,6 +1284,7 @@ status = "proved"
 lean = ["SixCoefficients.expansion_exists", "SixCoefficients.six_coefficients"]
 note = "For the expansion in the level. The remark on the expansion in 1/L is not stated."
 was = [["six", "Theorem 1.2"]]
+tex = 'For the expansion in the level. The remark on the expansion in $1/L$ is not stated.'
 
 [[paper.statement]]
 label = "thm:six:main"
@@ -1259,6 +1292,7 @@ status = "proved"
 lean = ["SixCoefficients.two_corrections", "SixCoefficients.phase_expansion", "SixCoefficients.coeffD_zero", "SixCoefficients.secondCorr_form", "SixCoefficients.secondCorr_irrational", "SixCoefficients.zeta_three_irrational", "SixCoefficients.frequency_of_secondCorr"]
 note = "This contains the irrationality of ζ(3)."
 was = [["six", "Theorem 1.1"]]
+tex = 'With the irrationality of $\zeta(3)$.'
 
 [[paper.statement]]
 label = "six:moments"
@@ -1387,6 +1421,7 @@ label = "simple"
 status = "part"
 lean = ["ThreePairings.levels_simple"]
 note = "The lower bound L⁻⁴ for the differences of the predictions is not stated."
+tex = 'The lower bound $L^{-4}$ for the differences of the predictions is not stated.'
 
 [[paper.statement]]
 label = "wave"
@@ -1501,6 +1536,7 @@ label = "thm:law"
 status = "proved"
 lean = ["PairingMeasurements.order_one", "PairingMeasurements.exists_record"]
 note = "Uniformly for s in compact intervals."
+tex = 'Uniformly for $s$ in compact intervals.'
 
 [[paper.statement]]
 label = "thm:box"
@@ -1517,11 +1553,13 @@ note = "For every level. The proof does not use Theorem 9.1."
 label = "prop:phase"
 status = "bypassed"
 note = "Quoted from *Low Levels at Fixed Common Spin*. The Lean proofs use the theorems of *Two Reflections at Fixed Common Spin*."
+tex = 'Quoted from \cite{Low}. The Lean proofs use the theorems of \cite{Two}.'
 
 [[paper.statement]]
 label = "prop:wave"
 status = "bypassed"
 note = "Quoted from *Low Levels at Fixed Common Spin*. The Lean proofs use the theorems of *Two Reflections at Fixed Common Spin*."
+tex = 'Quoted from \cite{Low}. The Lean proofs use the theorems of \cite{Two}.'
 
 [[paper.statement]]
 label = "thm:packet"
@@ -1568,6 +1606,7 @@ label = "thm:weyl"
 status = "part"
 lean = ["PairingMeasurements.levels_below"]
 note = "The number of levels and the lower bound for D are proved. The trace with a function f(X/L) is not formalised."
+tex = 'The number of levels and the lower bound for $D$. The trace with a function $f(X/L)$ is missing.'
 
 [[paper.statement]]
 label = "d:match"

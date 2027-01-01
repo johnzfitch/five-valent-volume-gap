@@ -2,7 +2,7 @@
 
 A draft of 31 December 2026. No independent expert has read it. All four theorems are proved in Lean 4. [The table](../../../statements.md#the-other-conserved-quantity) has the name of each Lean theorem.
 
-- *The Other Conserved Quantity*, 12 pages: [`conserved.pdf`](conserved.pdf), source [`conserved.tex`](conserved.tex)
+- *The Other Conserved Quantity*, 13 pages: [`conserved.pdf`](conserved.pdf), source [`conserved.tex`](conserved.tex)
 
 T is the equal-weight operator with common spin J and outer spins j₂, j₃, j₄, j₅. The paper reads the four outer spins as the sites of a ring. Such rings are well known as integrable spin chains, and T turns out to be one of their conserved quantities. So there are others.
 

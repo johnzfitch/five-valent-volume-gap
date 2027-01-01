@@ -1,5 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{etch-math}
+\usepackage{longtable}
 \usepackage{array,colortbl}
 
 % Equations are numbered by section, as in the drafts this paper is made from.
@@ -21,6 +22,8 @@
 \providecommand{\cX}{}\renewcommand{\cX}{\mathcal X}
 % Colours of plot.tex.
 \definecolor{deep}{HTML}{2C3E50}\definecolor{lagoon}{HTML}{4A6E8A}\definecolor{rust}{HTML}{C97D2C}
+
+\input{leanlinks}
 
 \begin{document}
 
@@ -68,7 +71,7 @@ The first limit is the strip theorem \cite[Theorem 1.2]{Law}.
 All indices are fixed in the second limit. Two patterns are the same
 if their sorted outer spins differ by a common translation.
 
-\begin{theorem}{One level determines the spins}{inverse:inverse}
+\begin{theorem}{One level determines the spins}{inverse:inverse}\lean{thm:inverse:inverse}
 Any two different fixed patterns are strictly ordered by
 $\sigma_1(L)$ for all sufficiently large $L$. In particular
 equality along any unbounded sequence of lengths tending to
@@ -103,7 +106,7 @@ at exactly one end of the strip, zero otherwise.
 The eventual assignment of tied entries is that of
 \cite[Theorem 1.1]{OnePhase}.
 
-\begin{theorem}{Six coefficients determine the spins}{six:finite}
+\begin{theorem}{Six coefficients determine the spins}{six:finite}\lean{thm:six:finite}
 Consider a single positive level, with its index and the spins
 unknown. The leading number $a$ and the six coefficients
 $d_0,\ldots,d_5$ in
@@ -166,7 +169,7 @@ With errors $O(L^N\ee^{-L})$ in $\sigma$ one has
 A proof using just the two ends, with a weaker exponential
 estimate sufficient for this section and the next two, is in \cite{Waves}.
 
-\begin{theorem}{The first two corrections}{six:main}
+\begin{theorem}{The first two corrections}{six:main}\lean{thm:six:main}
 Put $\psi=\Gamma'/\Gamma$ and use the finite part at a pole.
 In the eventual labelling,
 \begin{align}
@@ -337,7 +340,7 @@ The next observation applies to arbitrary positive arguments.
 No arithmetic independence of the higher odd zeta values is
 needed.
 
-\begin{lemma}\label{six:moments}
+\begin{lemma}\label{six:moments}\lean{six:moments}
 A multiset of $N$ positive reals is determined by
 $\sum_x\psi^{(2h)}(x)$ for $0\le h<N$, with $\psi^{(0)}=\psi$.
 \end{lemma}
@@ -454,7 +457,7 @@ bounded parameter losses.
 
 \section{Two period averages}\label{inverse:S3}
 
-\begin{theorem}{The exact length derivative}{inverse:connection}
+\begin{theorem}{The exact length derivative}{inverse:connection}\lean{thm:inverse:connection}
 On any local analytic branch of \eqref{inverse:discr} with $t>0$,
 $|\mu|\ne1$ and $\partial_E\Delta\ne0$,
 \begin{equation}\label{inverse:action}
@@ -578,7 +581,7 @@ The formula for the first correction requires only the diagonal
 coefficient below. The two adjacent coefficients explain why
 the \emph{whole} trace agrees when one changes the pairing.
 
-\begin{proposition}{The same period trace for all pairings}{inverse:perm}
+\begin{proposition}{The same period trace for all pairings}{inverse:perm}\lean{prop:inverse:perm}
 The period trace $\Delta(E,t)$ is identical for all three
 pairings, for all $E,t$. For $\kappa\notin\mathbb Z$,
 \begin{equation}\label{inverse:E1}
@@ -716,7 +719,7 @@ also after one $\kappa$ derivative of the expansion. This justifies
 \end{equation}
 using the small branch of the logarithm.
 
-\begin{theorem}{The first exponentially small term}{inverse:expcorr}
+\begin{theorem}{The first exponentially small term}{inverse:expcorr}\lean{thm:inverse:expcorr}
 For a fixed record $(r,j)$ put
 \[
  p L+\phi_r(p)=\pi(j-\delta_r/2),\qquad
@@ -880,7 +883,7 @@ searched the literature and added the outside references, except
 Another Claude session put the two drafts together. It replaced one argument. The first draft
 recovered the three differences from the whole phase, by the poles of its continuation. The proof
 in \cref{inverse:S6} uses \cref{thm:six:finite} instead. The paper has not yet been read by an
-independent human expert, and it has not been formalised.
+independent human expert.
 
 {\emergencystretch=3em
 \paragraph{The programs.}
@@ -888,6 +891,18 @@ They are in \texttt{uniform\_gap/growth/patterns/} in the repository. The subfol
 \texttt{waves/} has \texttt{coefficients.py}, and \texttt{phase/} has \texttt{series.py},
 \texttt{shoot.py} and \texttt{crossing.py}. Of the results here only the count of the tied levels and the
 rational bounds in that example use a computation, the one in \texttt{coefficients.py}.\par}
+
+\paragraph{Proofs in Lean.}
+All numbered results of this paper are also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements.
+
+\leantable
 
 \begin{thebibliography}{99}\small
 

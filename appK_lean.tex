@@ -1,0 +1,16 @@
+% !TEX root = lqg_volume_gap.tex
+\section{What is proved in Lean}\label{app:lean}
+
+All theorems of this paper are also proved in the proof assistant Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement, and \textsf{part} means that Lean has only a part of it. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. The finite computations run in Lean's kernel, so the Lean proofs do not depend on the certificates of \cref{sec:computer}. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements. In the last row Lean's proof goes another way.
+
+Some proofs follow the text and others do not. The file \leanlink{FINDINGS.md}{\texttt{lean/FINDINGS.md}} lists the passages that Lean does
+not follow, and the small corrections to this paper that came out of this work.
+
+\leantable

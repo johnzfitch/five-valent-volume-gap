@@ -1,6 +1,6 @@
 # Hearing the Spins
 
-Draft of 31 December 2026, 15 pages: [`hearing.pdf`](hearing.pdf), source [`hearing.tex`](hearing.tex) with the figure [`plot.tex`](plot.tex). No independent expert has read it. All its results are proved in Lean 4. [The table](../statements.md#hearing-the-spins) has the name of each Lean theorem.
+Draft of 31 December 2026, 16 pages: [`hearing.pdf`](hearing.pdf), source [`hearing.tex`](hearing.tex) with the figure [`plot.tex`](plot.tex). No independent expert has read it. All its results are proved in Lean 4. [The table](../statements.md#hearing-the-spins) has the name of each Lean theorem.
 
 It replaces two drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 

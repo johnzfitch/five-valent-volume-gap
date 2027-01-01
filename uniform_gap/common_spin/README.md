@@ -1,6 +1,6 @@
 # Growth with the Common Spin
 
-Draft of 31 December 2026, 59 pages: [`common_spin.pdf`](common_spin.pdf), source [`common_spin.tex`](common_spin.tex). No independent expert has read it. All its theorems are proved in Lean 4, and [the table](../statements.md#growth-with-the-common-spin) has the list.
+Draft of 31 December 2026, 61 pages: [`common_spin.pdf`](common_spin.pdf), source [`common_spin.tex`](common_spin.tex). No independent expert has read it. All its theorems are proved in Lean 4, and [the table](../statements.md#growth-with-the-common-spin) has the list.
 
 It replaces three drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 

@@ -1,5 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{etch-math}
+\usepackage{longtable}
 \usepackage{array,colortbl}
 
 % Equations are numbered by section, as in the draft and its reviews.
@@ -21,6 +22,8 @@
 \providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
 \providecommand{\cG}{}\renewcommand{\cG}{\mathcal G}
 \providecommand{\bk}{}\renewcommand{\bk}{\mathcal K}
+
+\input{leanlinks}
 
 \begin{document}
 
@@ -76,7 +79,7 @@ argument from $r+\ii0^+$ to $r+\ii p$. Remove the real power of
 $z-r$ first. All phases below start continuously at the indicated
 one-sided limit.
 
-\begin{theorem}{One phase for a fixed common spin}{main}
+\begin{theorem}{One phase for a fixed common spin}{main}\lean{thm:main}
 For each fixed initial segment of the positive spectrum of $8T$,
 with multiplicity, use the small positive roots
 \begin{equation}\label{phase}
@@ -194,7 +197,7 @@ the low end $2T/a$ tends, up to its sign, to $(\mathbf L_1+\mathbf L_2)\cdot(\ma
 K_2)$. This is one of the two Casimir operators of the Lorentz group. Here, and in the angular part of the proof below, $M$ is a
 magnetic number and not $2B+1$.
 
-\begin{lemma}\label{left}
+\begin{lemma}\label{left}\lean{left}
 Let $\sigma=2rp$ for small real $p>0$. The left problem has
 a solution of $A_{m,n}^* A_{m,n} F=\sigma^2 F$ on every row with
 \begin{equation}\label{R}
@@ -571,7 +574,7 @@ For later negative $D_l$ the outward geometric convolution preserves
 the displayed square root logarithm since
 $\sum_{b\ge0}2^{-b/2}\sqrt{1+b}<\infty$. This proves the estimate.
 
-\begin{lemma}\label{right}
+\begin{lemma}\label{right}\lean{right}
 There is a solution $\bk^*\bk F=\sigma^2 F$ with
 $\int_0^1(|F|^2+|\bk F|^2)\tanh t\,dt<\infty$ and, for $x=\cosh t$,
 \[
@@ -673,7 +676,7 @@ in increasing $l$ and decreasing $i$. The divisor $Y_{t+1}$ is
 bounded below for a retained source. Use \eqref{capest} at the
 remaining end.
 
-\begin{lemma}\label{quasi}
+\begin{lemma}\label{quasi}\lean{quasi}
 For each fixed matched record there are finite sources $f$ of
 norm comparable to $\sqrt L$ with
 \[
@@ -872,8 +875,20 @@ spins are doubled. These tests are not part of the proofs. The same session adde
 on the Lorentz group in \cref{discrete}. It searched the literature and added the outside
 references, except \cite{DS2019}, with the sentences that go with them, and it set the paper in
 its present form. The formula also gives the place $B=178{,}523$ that \cite{OnePhase} mentions
-for $J=\tfrac32$. The paper has not yet been read by an independent human expert, and it has not
-been formalised.
+for $J=\tfrac32$. The paper has not yet been read by an
+independent human expert.
+
+\paragraph{Proofs in Lean.}
+\Cref{thm:main} is also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement, and \textsf{part} means that Lean has only a part of it. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements.
+
+\leantable
 
 \appendix
 

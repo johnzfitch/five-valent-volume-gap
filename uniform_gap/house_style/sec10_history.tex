@@ -26,7 +26,17 @@ floating point, on the $34\,272$ assignments with distinct outer spins up to $9$
 \cref{sec:row} leaves to them, and in a search for counterexamples over $454\,491$ larger
 assignments. None failed. These tests are not part of the proof. The claim rests on the
 written argument and on the cited results for the other sign classes. It has not yet been
-checked by an independent human expert. \Cref{thm:gap,bcor:classification} are proved in Lean~4;
-the file \texttt{uniform\_gap/concordance.md} of the repository names the Lean theorems and leads to
-\texttt{lean/COVERAGE.md}. Responsibility
+checked by an independent human expert. Responsibility
 for the content, and for any error that remains, is mine.
+
+\paragraph{Proofs in Lean.}
+\Cref{thm:gap,bcor:classification} are also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement, and \textsf{part} means that Lean has only a part of it. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements.
+
+\leantable

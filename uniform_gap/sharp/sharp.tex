@@ -1,5 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{etch-math}
+\usepackage{longtable}
 \usepackage{array,colortbl}
 
 % Equations are numbered by section, as in the draft and its reviews.
@@ -19,6 +20,8 @@
 \newcommand{\ar}{\operatorname{arg}}
 \newcommand{\Rs}{\operatorname{Re}}
 \newcommand{\Is}{\operatorname{Im}}
+
+\input{leanlinks}
 
 \begin{document}
 
@@ -69,7 +72,7 @@ the previous analytic lower bound was $6\sqrt2/\pi$. We prove the
 stronger, level-by-level assertion on this slice.
 
 \Needspace{17\baselineskip}
-\begin{theorem}{The least gap at each largest spin}{sharp}
+\begin{theorem}{The least gap at each largest spin}{sharp}\lean{thm:sharp}
 Fix $J=\half$ and $M=2\max_i j_i\ge2$. Put
 \begin{equation}\label{eq:F}
  (F_M)_{ij}=\frac{\one_{j\le i}}{\sqrt{i(M+1+i)\,j(M+1-j)}},
@@ -117,7 +120,7 @@ All logarithms are natural. Define
 The summands in $S$ are $O(n^{-3})$ on bounded intervals.
 
 \Needspace{14\baselineskip}
-\begin{theorem}{The low spectrum at large spin}{phase}
+\begin{theorem}{The low spectrum at large spin}{phase}\lean{thm:phase}
 Put $p=M+1$ and $\omega_{d,k}=q_{d,k}/(2dp)$. For each fixed $W>0$,
 uniformly over $0<\omega=\omega_{d,k}\le W$ as $M\to\infty$,
 \begin{equation}\label{eq:quant}
@@ -236,7 +239,7 @@ In fact $2x=a+M-b-c-1$. Put $D=K+1$, $h=y+z$. The block has
 one extra row. It would be possible to delete a row at the outset,
 but a useful sign appears if we keep both endpoints for one more step.
 
-\begin{lemma}\label{lem:odd}
+\begin{lemma}\label{lem:odd}\lean{lem:odd}
 For $\xi_i=v_i/\sqrt{i(D-i)}$, $1\le i<D$, with $v_i\ge0$ and
 $v_0=v_D=0$, there are weights $W_j$ such that
 \begin{equation}\label{eq:odd}
@@ -446,7 +449,7 @@ Both coefficients decay exponentially at infinity. Indeed
 $|a(x)|\le 2/i$ on the $i$th interval and $v_i\le 2+\log i$.
 The logarithmic singularity of $b$ at zero is square integrable.
 
-\begin{lemma}\label{lem:approx}
+\begin{lemma}\label{lem:approx}\lean{lem:approx}
 For $(E,f)=(D(x),a(x))$ or $(D(L-x),b(x))$ one has
 \[
  \int_0^{L/2}\bigl(|E-f|+|E^2-f^2|\bigr)\dd x
@@ -519,7 +522,7 @@ Set
 \]
 The next lemma isolates the only approximation in the proof.
 
-\begin{lemma}\label{lem:match}
+\begin{lemma}\label{lem:match}\lean{lem:match}
 The limits exist and are continuous for $\omega\ge0$, vanishing
 at zero. Uniformly on $[0,W]$,
 \[
@@ -590,7 +593,7 @@ follow by integrating the logarithmic norm derivative. The bounded
 derivative then gives the limit with the stated error.
 Since $b(y)=O(t)$, $\delta_R$ is a continuous argument of $C$.
 
-\begin{lemma}\label{lem:moment}
+\begin{lemma}\label{lem:moment}\lean{lem:moment}
 The right phase is
 \[
  \delta_R=2S(r)-S(2r).
@@ -792,9 +795,19 @@ with $M\le44$ that have a nonzero eigenvalue. It also recomputed the table in \c
 digits, repeated the four programs, and set the paper in its present form.
 These tests are not part of the proofs. The one computation that a proof uses is
 \texttt{crossing.py}, for the levels $M<50000$ in \cref{prop:cross}. The paper has
-not yet been read by an independent human expert. \Cref{thm:sharp,thm:phase} are proved in
-Lean~4, including this computation; the file \texttt{uniform\_gap/concordance.md} of the repository names the Lean theorems and
-leads to \texttt{lean/COVERAGE.md}.
+not yet been read by an independent human expert.
+
+\paragraph{Proofs in Lean.}
+\Cref{thm:sharp,thm:phase} are also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. The finite computations run again in Lean's kernel, so the Lean proofs do not depend on \texttt{crossing.py}. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements.
+
+\leantable
 
 \appendix
 \crefalias{section}{appendix}
@@ -802,7 +815,7 @@ leads to \texttt{lean/COVERAGE.md}.
 The phase formula explains the eventual signs. This appendix locates
 the crossing exactly, using one finite calculation for $d=1$.
 
-\begin{proposition}{The two ratios and their limits}{cross}
+\begin{proposition}{The two ratios and their limits}{cross}\lean{prop:cross}
 For $M\ge2$ the two lowest positive eigenvalues in the respective
 families satisfy
 \[
@@ -863,7 +876,7 @@ On $I_i$, with $y=L-x$, write $D(x)=A(x)+B(x)$, where
 \]
 Both terms are nonnegative. In the following estimates integrals
 without limits run from $0$ to $L$.
-\begin{lemma}\label{lem:finite}
+\begin{lemma}\label{lem:finite}\lean{lem:finite}
 For these parameters,
 \begin{align*}
  &0.115<E_*<0.117,\qquad \omega<0.146,\qquad

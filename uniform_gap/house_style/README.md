@@ -1,6 +1,6 @@
 # A Uniform Volume Gap at Equal Weights
 
-Draft of December 2026, 46 pages: [`equal_weight_gap.pdf`](equal_weight_gap.pdf). Not part of a release.
+Draft of December 2026, 47 pages: [`equal_weight_gap.pdf`](equal_weight_gap.pdf). Not part of a release.
 
 Corrected on 31 December 2026, after the proof had been formalized in Lean. Three reasons that were missing are now given: why the second coordinate is 1 or at least 2 (Sections 4 and 5), why ρ changes by at most √8 along an edge (Lemma 4.1), and why A/100 ≥ √B/128 (Section 6). No statement or constant changed.
 

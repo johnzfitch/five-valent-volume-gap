@@ -1,6 +1,6 @@
 # Waves at the Ends
 
-Draft of 31 December 2026, 24 pages: [`waves.pdf`](waves.pdf), source [`waves.tex`](waves.tex). No independent expert has read it. All its theorems are proved in Lean 4. [The table](../statements.md#waves-at-the-ends) has the name of each Lean theorem.
+Draft of 31 December 2026, 25 pages: [`waves.pdf`](waves.pdf), source [`waves.tex`](waves.tex). No independent expert has read it. All its theorems are proved in Lean 4. [The table](../statements.md#waves-at-the-ends) has the name of each Lean theorem.
 
 It replaces two drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 

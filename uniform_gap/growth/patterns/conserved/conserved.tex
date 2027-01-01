@@ -1,6 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{etch-math}
 \usepackage{etch-plot}
+\usepackage{longtable}
 \usepackage{array,colortbl}
 
 % Equations are numbered by section.
@@ -32,6 +33,8 @@
 \providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
 \providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
 \providecommand{\ve}{}\renewcommand{\ve}{\mathbf e}
+
+\input{leanlinks}
 
 \begin{document}
 
@@ -87,7 +90,7 @@ entries, and
 with the trace over the spinor. This is the transfer polynomial of the spin chain with the four sites
 $2,3,4,5$ and periodic ends \cite{Faddeev1996}.
 
-\begin{theorem}{Two coefficients of one polynomial}{finite}
+\begin{theorem}{Two coefficients of one polynomial}{finite}\lean{thm:finite}
 Let the five spins be arbitrary. On the multiplicity space
 \begin{equation}\label{poly}
  t(u)=u^4-\half\Big(C_J-\sum_{i=2}^5C_{j_i}\Big)u^2-u\,T+Q ,
@@ -95,7 +98,7 @@ Let the five spins be arbitrary. On the multiplicity space
 and $[t(u),t(v)]=0$ for all $u,v$. In particular $[Q,T]=0$.
 \end{theorem}
 
-\begin{theorem}{Four equal outer spins}{sum}
+\begin{theorem}{Four equal outer spins}{sum}\lean{thm:sum}
 Let $j_2=j_3=j_4=j_5$, and let $l_{ij}\ge0$ be the spin operator of a pair, so that
 $l_{ij}(l_{ij}+1)=(\mathbf J_i+\mathbf J_j)^2$. Then
 \begin{equation}\label{S}
@@ -172,7 +175,7 @@ product of $r$ and $p$ only. To see both numbers, put $m=|j_2-j_3|$, $n=|j_4-j_5
 \end{aligned}
 \end{equation}
 
-\begin{theorem}{Reading the weight and the frequency}{reading}
+\begin{theorem}{Reading the weight and the frequency}{reading}\lean{thm:reading}
 Let $\Psi$ be a unit eigenvector at a fixed positive level of $8T$ with the record $(r,j)$. For large
 $M$ it is an eigenvector of $\cQ$ as well, and
 \begin{equation}\label{complex}
@@ -181,7 +184,7 @@ $M$ it is an eigenvector of $\cQ$ as well, and
 For the corresponding negative level replace $p$ by $-p$.
 \end{theorem}
 
-\begin{theorem}{The value of the digamma sum}{value}
+\begin{theorem}{The value of the digamma sum}{value}\lean{thm:value}
 Let in addition the four outer spins be equal. Then $J$ and $r$ are integers, and for some $\eta>0$
 \begin{equation}\label{E}
  \cS\Psi=\Big(2\log M+2\Rs\psi\Big(\frac{1+r+\ii p}2\Big)+O(M^{-\eta})\Big)\Psi .
@@ -236,7 +239,7 @@ four triples.
 The outer spins enter $T$ in a fixed order. The next identity changes the order of two neighbours
 by a unitary operator.
 
-\begin{proposition}{Exchange of two sites}{exchange}
+\begin{proposition}{Exchange of two sites}{exchange}\lean{prop:exchange}
 Let $a,b$ be two sites with arbitrary spins $j_a,j_b$ and pair spin $l$. For real $s$ put
 \begin{equation}\label{U}
  U_{ab}(s)=(-1)^{\,l-|j_a-j_b|}\,\frac{\Gamma(1+l-\ii s)}{\Gamma(1+l+\ii s)} .
@@ -337,7 +340,7 @@ vector by $(-1)^{l-m}$. With $a=j_2+j_3+1$ and $b=j_4+j_5+1$ put
 The labels satisfy $m\le l<a$, $n\le c<b$ and $|d|\le J\le v$, in steps of one. An entry between two
 sites is called a link. Links to missing sites are left out.
 
-\begin{proposition}{The links of $Q$}{links}
+\begin{proposition}{The links of $Q$}{links}\lean{prop:links}
 The diagonal of $Q$ is $\frac14(C_l-S_a)(C_c-S_b)$. The only other entries, up to transposition,
 belong to the moves
 \begin{align}
@@ -512,7 +515,7 @@ By \eqref{share} and \eqref{E},
 There is no term of order $1/\mathcal L$. Such a term in the mean of $D$ comes only from the difference
 $\log(1+l)-\psi(1+l)$, which is felt at small $l$.
 
-\begin{corollary}[First correction to the mean]\label{bias}
+\begin{corollary}[First correction to the mean]\label{bias}\lean{bias}
 For equal outer spins let $U(l)^2$ be the limit of $2\mathcal L$ times the probability of $l_{23}=l$. Then
 \begin{equation}\label{biasformula}
  \mathcal L\Big(\langle D\rangle-\psi\Big(\frac{1+r}2\Big)\Big)\longrightarrow
@@ -621,8 +624,21 @@ for equal spins, which it then found to be a known property of such chains. It w
 value \eqref{E} first in the numbers and then proved it, and derived \cref{bias}, which confirms a constant
 that Codex had found in another way. It tested \eqref{baxter} and \eqref{zeros}, searched the literature,
 wrote \cref{quarks}, drew \cref{fig:ring}, and arranged the paper in its present form with the finite
-statements first. The proofs of \cref{thm:value} and \cref{bias} have been checked only by the session that wrote them. The paper has not yet been read by an independent human expert, and it has not
-been formalised.
+statements first. The proofs of \cref{thm:value} and \cref{bias} given
+here have been checked only by the session that wrote them, but both results are now proved in Lean as well. The paper has not yet been read by an
+independent human expert.
+
+\paragraph{Proofs in Lean.}
+All theorems of this paper and \cref{bias} are also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements. In the last row Lean's proof goes another way.
+
+\leantable
 
 \begin{thebibliography}{99}\small
 

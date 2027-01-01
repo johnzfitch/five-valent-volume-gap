@@ -18,7 +18,7 @@ conditions that follow from the identities between $3\times3$ determinants.
 General position is the hypothesis of \cref{thm:nf-intro}, and \cref{rem:nongeneric}
 says what changes without it.
 
-\begin{lemma}[Relabelling]\label{lem:relabel}
+\begin{lemma}[Relabelling]\label{lem:relabel}\lean{lem:relabel}
 Let $\pi$ permute the edges. The unitary that permutes the tensor factors maps the
 operator of $(\epsilon;j_1,\dots,j_5)$ to the operator of
 $(\epsilon^\pi;j_{\pi(1)},\dots,j_{\pi(5)})$, where $\epsilon^\pi$ is the relabelled
@@ -37,7 +37,7 @@ So two sign vectors in the same relabelling orbit have the same set of spectra, 
 over all spin assignments. We find the orbits by an exact finite computation
 (\cref{sec:computer}).
 
-\begin{proposition}{Orbits}{orbits}
+\begin{proposition}{Orbits}{orbits}\lean{prop:orbits}
 Exactly $384$ of the $2^{10}$ sign vectors satisfy the three-term
 Grassmann--Pl\"ucker relations, and each is realised by integer tangent vectors with
 entries in $[-4,4]$. Under relabelling they form four orbits, of sizes $24$, $120$,
@@ -59,7 +59,7 @@ $-\sigma$, so this $\sigma$ is zero, and the operator vanishes on the first orbi
 The next identity holds on the invariant space. In the proof of \cref{thm:nf-intro} it
 turns three triple products into two.
 
-\begin{lemma}\label{lem:collapse}
+\begin{lemma}\label{lem:collapse}\lean{lem:collapse}
 On $\Inv(j_1\otimes\cdots\otimes j_5)$, $J_1\cdot\bigl((J_2+J_3)\times J_4\bigr)=
 J_1\cdot(J_4\times J_5)$.
 \end{lemma}
@@ -140,7 +140,7 @@ it is the four-valent operator of $\Inv(j_2,j_3,s,c)$. The product
 $D=J_1\cdot(J_4\times J_5)$ commutes with $b$ and moves $c$, so it gives the vertical
 links.
 
-\begin{proposition}{The grid}{grid}
+\begin{proposition}{The grid}{grid}\lean{prop:grid}
 A diagonal unitary gauge carries $iA_{\alpha,\beta}$, up to an overall sign, to the real
 symmetric, entrywise nonnegative matrix on the sites with links
 \begin{align*}
@@ -220,7 +220,7 @@ of \cref{sec:closing}.}
 At $t=1$ the four legs $2$--$5$ can be paired in three ways, and all three give the same
 eigenvalue moduli. So for each tuple we may use the pairing that suits it best.
 
-\begin{proposition}{Symmetry at equal weights}{S4}
+\begin{proposition}{Symmetry at equal weights}{S4}\lean{prop:S4}
 At $t=1$, with $T=J_1\cdot(J_2\times J_3+J_4\times J_5)$, the moduli of the
 spectrum of $T$ are invariant under every permutation of $j_2,j_3,j_4,j_5$. On the
 invariant space $T=-\sum_{2\le a<b<c\le5}J_a\cdot(J_b\times J_c)$ and

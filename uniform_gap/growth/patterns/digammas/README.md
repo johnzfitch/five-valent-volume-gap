@@ -2,7 +2,7 @@
 
 A draft of 31 December 2026. No independent expert has read it. Theorems 1.1, 1.2 and 1.3 are proved in Lean 4. [The table](../../../statements.md#what-the-three-pairings-measure) has the name of each Lean theorem.
 
-- *What the Three Pairings Measure*, 39 pages: [`digammas.pdf`](digammas.pdf), source [`digammas.tex`](digammas.tex)
+- *What the Three Pairings Measure*, 40 pages: [`digammas.pdf`](digammas.pdf), source [`digammas.tex`](digammas.tex)
 
 It continues [*The Three Pairings on One State*](../three-pairings/pairings.pdf) and proves the observation in Section 7 there. T is the equal-weight operator with common spin J and outer spins j₂, j₃, j₄, j₅. Write l₂₃ for the spin of the pair 2, 3, and so on. Fix J and the differences of the outer spins, let B, the second smallest one, grow, and put M = 2B + 1 and L = log M. On one low eigenstate each of log(1 + l₂₃) and log(1 + l₃₄) is spread out over a range of length L. Their sum is almost constant. The paper studies what is left,
 

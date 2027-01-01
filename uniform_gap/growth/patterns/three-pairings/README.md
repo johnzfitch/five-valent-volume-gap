@@ -2,7 +2,7 @@
 
 A draft of 31 December 2026. No independent expert has read it. Theorem 1.1 is proved in Lean 4. [The table](../../../statements.md#the-three-pairings-on-one-state) has the name of each Lean theorem.
 
-- *The Three Pairings on One State*, 12 pages: [`pairings.pdf`](pairings.pdf), source [`pairings.tex`](pairings.tex)
+- *The Three Pairings on One State*, 13 pages: [`pairings.pdf`](pairings.pdf), source [`pairings.tex`](pairings.tex)
 
 T is the equal-weight operator with common spin J and outer spins j₂, j₃, j₄, j₅. The four outer spins can be paired in three ways: 23 with 45, 34 with 52, and 24 with 35. Write l₂₃ for the spin of the pair 2, 3, and so on. Fix J and the differences of the outer spins, let B, the second smallest one, grow, and put M = 2B + 1.
 

@@ -1,0 +1,57 @@
+% Written by uniform_gap/statements.py from statements.toml. Do not edit.
+\makeatletter
+\newcommand{\leancommit}{\href{https://github.com/johnzfitch/five-valent-volume-gap/tree/9c6d9a167928923b48d2086221e667fb50562143/lean}{\texttt{9c6d9a1}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/johnzfitch/five-valent-volume-gap/blob/9c6d9a167928923b48d2086221e667fb50562143/lean/#1}{#2}}
+\newcommand{\leanpaper}{\leanlink{Papers/SquareRootLaw.lean}{\texttt{lean/Papers/SquareRootLaw.\allowbreak lean}}}
+% A mark in the right margin. It is set below the first line of the statement and takes no space.
+\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss
+  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}
+\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}
+\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}
+\makeatother
+\leantarget{thm:diameter:th}{Papers/SquareRootLaw.lean\#L22}{Lean}
+\leantarget{thm:patterns:main}{Papers/SquareRootLaw.lean\#L89}{Lean}
+\leantarget{thm:strip:main}{Papers/SquareRootLaw.lean\#L137}{Lean}
+\leantarget{diameter:wave}{SquareRootGrowth/DiamBaseWave.lean\#L182}{Lean}
+\leantarget{diameter:base}{SquareRootGrowth/DiamBaseMain.lean\#L14}{Lean}
+\leantarget{patterns:cells}{HalfStrip/Sampling.lean\#L166}{Lean}
+\leantarget{strip:local}{HalfStrip/Local.lean\#L62}{Lean}
+\leantarget{prop:strip:core}{HalfStrip/FreeTailMain.lean\#L15}{Lean}
+\leantarget{patterns:corner}{HalfStrip/Corner.lean\#L18}{Lean, part}
+\leantarget{prop:patterns:even}{HalfStrip/Tail.lean\#L33}{Lean, part}
+\leantarget{thm:patterns:norm}{Papers/SquareRootLaw.lean\#L180}{Lean}
+\leantarget{thm:strip:normconv}{Papers/SquareRootLaw.lean\#L201}{Lean}
+\leantarget{strip:min}{Papers/SquareRootLaw.lean\#L221}{Lean}
+\leantarget{thm:growth:test}{Papers/SquareRootLaw.lean\#L240}{Lean}
+\leantarget{prop:strip:polyprop}{HalfStrip/Main.lean\#L158}{Lean}
+\newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Statement & Name in Lean & Remark \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\Cref{thm:diameter:th} & \leanlink{Papers/SquareRootLaw.lean\#L22}{\texttt{theorem\_\allowbreak 1\_\allowbreak 1}} & For the outer spins in any order. \\
+\Cref{thm:patterns:main} & \leanlink{Papers/SquareRootLaw.lean\#L89}{\texttt{theorem\_\allowbreak 1\_\allowbreak 2}} & With multiplicities. \\
+\Cref{thm:strip:main} & \leanlink{Papers/SquareRootLaw.lean\#L137}{\texttt{corollary\_\allowbreak 1\_\allowbreak 3}} & The number $3.09$ has its own rational certificate, which the kernel checks. \\
+\Cref{diameter:wave} & \leanlink{SquareRootGrowth/DiamBaseWave.lean\#L182}{\texttt{SquareRootGrowth.\allowbreak Diam.\allowbreak Wave.\allowbreak wave}} & The row bound is stated for the integral formula of the kernel. \\
+\Cref{diameter:base} & \leanlink{SquareRootGrowth/DiamBaseMain.lean\#L14}{\texttt{SquareRootGrowth.\allowbreak Diam.\allowbreak baseBand}} &  \\
+\Cref{patterns:cells} & \leanlink{HalfStrip/Sampling.lean\#L166}{\texttt{HalfStrip.\allowbreak sampling}}, \leanlink{HalfStrip/Compact.lean\#L178}{\texttt{HalfStrip.\allowbreak compactness}} & For every pattern. \\
+\Cref{strip:local} & \leanlink{HalfStrip/Local.lean\#L62}{\texttt{HalfStrip.\allowbreak half\_\allowbreak local}}, \leanlink{HalfStrip/Density.lean\#L24}{\texttt{HalfStrip.\allowbreak half\_\allowbreak density}} &  \\
+\Cref{prop:strip:core} & \leanlink{HalfStrip/FreeTailMain.lean\#L15}{\texttt{HalfStrip.\allowbreak tail\_\allowbreak free}} & For every shift, by another argument. \\
+\Cref{patterns:corner} & \leanlink{HalfStrip/Corner.lean\#L18}{\texttt{HalfStrip.\allowbreak corner\_\allowbreak closed}} & In part. Only the consequence that the proof uses, for every~$m$: the pair can be cut off at the corner. \\
+\Cref{prop:patterns:even} & \leanlink{HalfStrip/Tail.lean\#L33}{\texttt{HalfStrip.\allowbreak tail\_\allowbreak closed}}, \leanlink{HalfStrip/FreeTailMain.lean\#L15}{\texttt{HalfStrip.\allowbreak tail\_\allowbreak free}} & In part. For a closed and for a free wall and every shift. The bound on the rotation is not stated. \\
+\Cref{thm:patterns:norm} & \leanlink{Papers/SquareRootLaw.lean\#L180}{\texttt{theorem\_\allowbreak 22\_\allowbreak 1}} & With the dimension of the kernel. \\
+\Cref{thm:strip:normconv} & \leanlink{Papers/SquareRootLaw.lean\#L201}{\texttt{corollary\_\allowbreak 22\_\allowbreak 2}} &  \\
+\Cref{strip:min} & \leanlink{Papers/SquareRootLaw.lean\#L221}{\texttt{corollary\_\allowbreak 22\_\allowbreak 3}} &  \\
+\Cref{thm:growth:test} & \leanlink{Papers/SquareRootLaw.lean\#L240}{\texttt{corollary\_\allowbreak 23\_\allowbreak 1}} &  \\
+\Cref{prop:strip:polyprop} & \leanlink{HalfStrip/Main.lean\#L158}{\texttt{HalfStrip.\allowbreak polySigma\_\allowbreak converges}}, \leanlink{HalfStrip/Main.lean\#L172}{\texttt{HalfStrip.\allowbreak polyTrial\_\allowbreak rational}}, \leanlink{HalfStrip/Trials.lean\#L41}{\texttt{HalfStrip.\allowbreak pieceSigma\_\allowbreak converges}}, \leanlink{HalfStrip/Trials.lean\#L51}{\texttt{HalfStrip.\allowbreak pieceTrial\_\allowbreak rational}} & For polynomials and for rational breakpoints. \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Not checked in Lean}}\\*
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{growth:strip,growth:budget,prop:growth:band,growth:diff,growth:off}} & Lean has an exact column identity in place of the Fourier transport. \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{diameter:green}} & Lean has a ladder between the lowest labels. \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{new:corners}} & Lean has the same for a $C^2$ function. \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{strip:arc,strip:mult,strip:seam,strip:off}} & It serves the proof of Proposition 14.3, and Lean proves that in another way. \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{patterns:leg}} & Lean cuts off at the free corner without the formula with Legendre polynomials. \\
+\end{longtable}}}

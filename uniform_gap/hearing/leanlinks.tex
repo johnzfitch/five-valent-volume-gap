@@ -1,0 +1,34 @@
+% Written by uniform_gap/statements.py from statements.toml. Do not edit.
+\makeatletter
+\newcommand{\leancommit}{\href{https://github.com/johnzfitch/five-valent-volume-gap/tree/9c6d9a167928923b48d2086221e667fb50562143/lean}{\texttt{9c6d9a1}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/johnzfitch/five-valent-volume-gap/blob/9c6d9a167928923b48d2086221e667fb50562143/lean/#1}{#2}}
+\newcommand{\leanpaper}{\leanlink{Papers/Hearing.lean}{\texttt{lean/Papers/Hearing.\allowbreak lean}}}
+% A mark in the right margin. It is set below the first line of the statement and takes no space.
+\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss
+  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}
+\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}
+\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}
+\makeatother
+\leantarget{thm:inverse:inverse}{Papers/Hearing.lean\#L21}{Lean}
+\leantarget{thm:six:finite}{Papers/Hearing.lean\#L40}{Lean}
+\leantarget{thm:six:main}{Papers/Hearing.lean\#L51}{Lean}
+\leantarget{six:moments}{SixCoefficients/Moments.lean\#L185}{Lean}
+\leantarget{thm:inverse:connection}{Papers/Hearing.lean\#L125}{Lean}
+\leantarget{prop:inverse:perm}{HearingSpins/Period.lean\#L26}{Lean}
+\leantarget{thm:inverse:expcorr}{Papers/Hearing.lean\#L142}{Lean}
+\newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Statement & Name in Lean & Remark \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\Cref{thm:inverse:inverse} & \leanlink{Papers/Hearing.lean\#L21}{\texttt{theorem\_\allowbreak 1\_\allowbreak 1}} & For any two levels of any two patterns. \\
+\Cref{thm:six:finite} & \leanlink{Papers/Hearing.lean\#L40}{\texttt{theorem\_\allowbreak 1\_\allowbreak 2}} & For the expansion in the level. The remark on the expansion in $1/L$ is not stated. \\
+\Cref{thm:six:main} & \leanlink{Papers/Hearing.lean\#L51}{\texttt{theorem\_\allowbreak 2\_\allowbreak 1}} & With the irrationality of $\zeta(3)$. \\
+\Cref{six:moments} & \leanlink{SixCoefficients/Moments.lean\#L185}{\texttt{SixCoefficients.\allowbreak multiset\_\allowbreak eq\_\allowbreak of\_\allowbreak polygamma\_\allowbreak sums}}, \leanlink{SixCoefficients/Corrections.lean\#L140}{\texttt{SixCoefficients.\allowbreak diffs\_\allowbreak of\_\allowbreak coeffs}} &  \\
+\Cref{thm:inverse:connection} & \leanlink{Papers/Hearing.lean\#L125}{\texttt{theorem\_\allowbreak 6\_\allowbreak 1}} & From an exact ratio at two lengths. \\
+\Cref{prop:inverse:perm} & \leanlink{HearingSpins/Period.lean\#L26}{\texttt{HearingSpins.\allowbreak energy\_\allowbreak first\_\allowbreak order}}, \leanlink{HearingSpins/Exchange.lean\#L15}{\texttt{HearingSpins.\allowbreak trace\_\allowbreak perm}} & By an integral transform over one period. \\
+\Cref{thm:inverse:expcorr} & \leanlink{Papers/Hearing.lean\#L142}{\texttt{theorem\_\allowbreak 8\_\allowbreak 1}} &  \\
+\end{longtable}}}

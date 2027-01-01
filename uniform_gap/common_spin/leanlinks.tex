@@ -1,0 +1,69 @@
+% Written by uniform_gap/statements.py from statements.toml. Do not edit.
+\makeatletter
+\newcommand{\leancommit}{\href{https://github.com/johnzfitch/five-valent-volume-gap/tree/9c6d9a167928923b48d2086221e667fb50562143/lean}{\texttt{9c6d9a1}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/johnzfitch/five-valent-volume-gap/blob/9c6d9a167928923b48d2086221e667fb50562143/lean/#1}{#2}}
+\newcommand{\leanpaper}{\leanlink{Papers/CommonSpin.lean}{\texttt{lean/Papers/CommonSpin.\allowbreak lean}}}
+% A mark in the right margin. It is set below the first line of the statement and takes no space.
+\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss
+  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}
+\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}
+\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}
+\makeatother
+\leantarget{thm:slope:main}{Papers/CommonSpin.lean\#L24}{Lean}
+\leantarget{thm:slope:finite}{Papers/CommonSpin.lean\#L60}{Lean}
+\leantarget{thm:layers:spin}{Papers/CommonSpin.lean\#L85}{Lean}
+\leantarget{thm:layers:layers}{Papers/CommonSpin.lean\#L109}{Lean}
+\leantarget{thm:layers:sim}{Papers/CommonSpin.lean\#L146}{Lean}
+\leantarget{chirality:lem:grid}{ThreeSpin/Grid.lean\#L16}{Lean}
+\leantarget{prop:chirality:rank}{ThreeSpin/Rank.lean\#L188}{Lean}
+\leantarget{chirality:lem:column}{ThreeSpin/Flat.lean\#L50}{Lean}
+\leantarget{prop:chirality:flat}{ThreeSpin/Flat.lean\#L72}{Lean}
+\leantarget{chirality:lem:interp}{ThreeSpin/InverseInterp.lean\#L183}{Lean}
+\leantarget{prop:chirality:one}{ThreeSpin/Inverse.lean\#L95}{Lean}
+\leantarget{prop:chirality:moment}{ThreeSpin/Wide.lean\#L15}{Lean}
+\leantarget{chirality:lem:lift}{ThreeSpin/Wide.lean\#L43}{Lean, part}
+\leantarget{thm:slope:extension}{Papers/CommonSpin.lean\#L166}{Lean}
+\leantarget{slope:lem:vertical}{SharpSlope/Extension.lean\#L15}{Lean}
+\leantarget{layers:lem:freeze}{LowerDegrees/Freeze.lean\#L335}{Lean}
+\leantarget{thm:slope:opt}{Papers/CommonSpin.lean\#L181}{Lean}
+\leantarget{prop:layers:disk}{LowerDegrees/Layers.lean\#L28}{Lean}
+\leantarget{thm:layers:transition}{Papers/CommonSpin.lean\#L237}{Lean}
+\leantarget{prop:layers:value}{LowerDegrees/DiskCheck.lean\#L60}{Lean}
+\leantarget{thm:chirality:symmetric}{Papers/CommonSpin.lean\#L256}{Lean}
+\leantarget{thm:chirality:complex}{Papers/CommonSpin.lean\#L279}{Lean}
+\leantarget{thm:chirality:arithmetic}{Papers/CommonSpin.lean\#L322}{Lean}
+\newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Statement & Name in Lean & Remark \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\Cref{thm:slope:main} & \leanlink{Papers/CommonSpin.lean\#L24}{\texttt{theorem\_\allowbreak 1\_\allowbreak 1}} &  \\
+\Cref{thm:slope:finite} & \leanlink{Papers/CommonSpin.lean\#L60}{\texttt{theorem\_\allowbreak 1\_\allowbreak 2}} & For the outer spins in any order. \\
+\Cref{thm:layers:spin} & \leanlink{Papers/CommonSpin.lean\#L85}{\texttt{theorem\_\allowbreak 1\_\allowbreak 3}} & For the outer spins in any order. \\
+\Cref{thm:layers:layers} & \leanlink{Papers/CommonSpin.lean\#L109}{\texttt{theorem\_\allowbreak 1\_\allowbreak 4}} &  \\
+\Cref{thm:layers:sim} & \leanlink{Papers/CommonSpin.lean\#L146}{\texttt{theorem\_\allowbreak 1\_\allowbreak 5}} &  \\
+\Cref{chirality:lem:grid} & \leanlink{ThreeSpin/Grid.lean\#L16}{\texttt{ThreeSpin.\allowbreak ray\_\allowbreak basis}}, \leanlink{ThreeSpin/Grid.lean\#L58}{\texttt{ThreeSpin.\allowbreak isUzEigenvalue\_\allowbreak iff}}, \leanlink{ThreeSpin/Grid.lean\#L107}{\texttt{ThreeSpin.\allowbreak isUzEigenvalue\_\allowbreak perm}} & Directly for the operator, not as a limit. \\
+\Cref{prop:chirality:rank} & \leanlink{ThreeSpin/Rank.lean\#L188}{\texttt{ThreeSpin.\allowbreak ray\_\allowbreak nullity}}, \leanlink{ThreeSpin/Rank.lean\#L209}{\texttt{ThreeSpin.\allowbreak finite\_\allowbreak nullity}} &  \\
+\Cref{chirality:lem:column} & \leanlink{ThreeSpin/Flat.lean\#L50}{\texttt{ThreeSpin.\allowbreak column\_\allowbreak bound}}, \leanlink{ThreeSpin/FlatColumn.lean\#L147}{\texttt{ThreeSpin.\allowbreak column\_\allowbreak general}} &  \\
+\Cref{prop:chirality:flat} & \leanlink{ThreeSpin/Flat.lean\#L72}{\texttt{ThreeSpin.\allowbreak ray\_\allowbreak equal}}, \leanlink{ThreeSpin/Flat.lean\#L99}{\texttt{ThreeSpin.\allowbreak ray\_\allowbreak equal\_\allowbreak sharp}} &  \\
+\Cref{chirality:lem:interp} & \leanlink{ThreeSpin/InverseInterp.lean\#L183}{\texttt{ThreeSpin.\allowbreak ray\_\allowbreak interp}} &  \\
+\Cref{prop:chirality:one} & \leanlink{ThreeSpin/Inverse.lean\#L95}{\texttt{ThreeSpin.\allowbreak ray\_\allowbreak one}} &  \\
+\Cref{prop:chirality:moment} & \leanlink{ThreeSpin/Wide.lean\#L15}{\texttt{ThreeSpin.\allowbreak ray\_\allowbreak moment}}, \leanlink{ThreeSpin/Wide.lean\#L30}{\texttt{ThreeSpin.\allowbreak moment\_\allowbreak of\_\allowbreak three\_\allowbreak mul\_\allowbreak le}} &  \\
+\Cref{chirality:lem:lift} & \leanlink{ThreeSpin/Wide.lean\#L43}{\texttt{ThreeSpin.\allowbreak ray\_\allowbreak lift}} & In part. For $C-B\ge3$. \Cref{thm:slope:main} covers $C-B=2$ in Lean by another argument. \\
+\Cref{thm:slope:extension} & \leanlink{Papers/CommonSpin.lean\#L166}{\texttt{theorem\_\allowbreak 5\_\allowbreak 3}} &  \\
+\Cref{slope:lem:vertical} & \leanlink{SharpSlope/Extension.lean\#L15}{\texttt{SharpSlope.\allowbreak vertical}} &  \\
+\Cref{layers:lem:freeze} & \leanlink{LowerDegrees/Freeze.lean\#L335}{\texttt{LowerDegrees.\allowbreak lemma\_\allowbreak freeze}}, \leanlink{LowerDegrees/Freeze.lean\#L347}{\texttt{LowerDegrees.\allowbreak lemma\_\allowbreak freeze\_\allowbreak transfer}} & With weaker hypotheses than printed. The Lean proofs of the theorems do not use it. \\
+\Cref{thm:slope:opt} & \leanlink{Papers/CommonSpin.lean\#L181}{\texttt{corollary\_\allowbreak 15\_\allowbreak 1}} & In two parts, with an exact model in place of cutoffs and sums. \\
+\Cref{prop:layers:disk} & \leanlink{LowerDegrees/Layers.lean\#L28}{\texttt{LowerDegrees.\allowbreak disk\_\allowbreak minimiser}}, \leanlink{LowerDegrees/Layers.lean\#L33}{\texttt{LowerDegrees.\allowbreak two\_\allowbreak mul\_\allowbreak lt\_\allowbreak diskMin}}, \leanlink{LowerDegrees/Layers.lean\#L38}{\texttt{LowerDegrees.\allowbreak all\_\allowbreak layers\_\allowbreak limit}} &  \\
+\Cref{thm:layers:transition} & \leanlink{Papers/CommonSpin.lean\#L237}{\texttt{theorem\_\allowbreak 16\_\allowbreak 2}} &  \\
+\Cref{prop:layers:value} & \leanlink{LowerDegrees/DiskCheck.lean\#L60}{\texttt{LowerDegrees.\allowbreak disk\_\allowbreak value\_\allowbreak unconditional}} & The finite computation runs in the kernel. \\
+\Cref{thm:chirality:symmetric} & \leanlink{Papers/CommonSpin.lean\#L256}{\texttt{theorem\_\allowbreak 20\_\allowbreak 1}} &  \\
+\Cref{thm:chirality:complex} & \leanlink{Papers/CommonSpin.lean\#L279}{\texttt{theorem\_\allowbreak a\_\allowbreak 1}} & By another argument. \\
+\Cref{thm:chirality:arithmetic} & \leanlink{Papers/CommonSpin.lean\#L322}{\texttt{theorem\_\allowbreak b\_\allowbreak 1}} &  \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Not checked in Lean}}\\*
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{new:lem:decay}} & The Lean proof of \cref{thm:layers:spin} uses other estimates. \\
+\end{longtable}}}

@@ -1,0 +1,43 @@
+% Written by uniform_gap/statements.py from statements.toml. Do not edit.
+\makeatletter
+\newcommand{\leancommit}{\href{https://github.com/johnzfitch/five-valent-volume-gap/tree/9c6d9a167928923b48d2086221e667fb50562143/lean}{\texttt{9c6d9a1}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/johnzfitch/five-valent-volume-gap/blob/9c6d9a167928923b48d2086221e667fb50562143/lean/#1}{#2}}
+\newcommand{\leanpaper}{\leanlink{Papers/Digammas.lean}{\texttt{lean/Papers/Digammas.\allowbreak lean}}}
+% A mark in the right margin. It is set below the first line of the statement and takes no space.
+\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss
+  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}
+\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}
+\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}
+\makeatother
+\leantarget{thm:law}{Papers/Digammas.lean\#L23}{Lean}
+\leantarget{thm:box}{Papers/Digammas.lean\#L39}{Lean}
+\leantarget{thm:mean}{Papers/Digammas.lean\#L82}{Lean}
+\leantarget{thm:allthree}{Papers/Digammas.lean\#L114}{Lean}
+\leantarget{thm:weyl}{Papers/Digammas.lean\#L133}{Lean, part}
+\leantarget{thm:edge}{Papers/Digammas.lean\#L150}{Lean}
+\leantarget{prop:same}{PairingMeasurements/Joint.lean\#L27}{Lean}
+\leantarget{thm:fluct}{Papers/Digammas.lean\#L193}{Lean}
+\newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Statement & Name in Lean (lemmas and propositions in \texttt{PairingMeasurements}) & Remark \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\Cref{thm:law} & \leanlink{Papers/Digammas.lean\#L23}{\texttt{theorem\_\allowbreak 1\_\allowbreak 1}} & Uniformly for $s$ in compact intervals. \\
+\Cref{thm:box} & \leanlink{Papers/Digammas.lean\#L39}{\texttt{theorem\_\allowbreak 1\_\allowbreak 2}} &  \\
+\Cref{thm:mean} & \leanlink{Papers/Digammas.lean\#L82}{\texttt{theorem\_\allowbreak 1\_\allowbreak 3}} & For every level. The proof does not use Theorem 9.1. \\
+\Cref{thm:allthree} & \leanlink{Papers/Digammas.lean\#L114}{\texttt{theorem\_\allowbreak 5\_\allowbreak 1}} &  \\
+\Cref{thm:weyl} & \leanlink{Papers/Digammas.lean\#L133}{\texttt{theorem\_\allowbreak 6\_\allowbreak 1}} & In part. The number of levels and the lower bound for $D$. The trace with a function $f(X/L)$ is missing. \\
+\Cref{thm:edge} & \leanlink{Papers/Digammas.lean\#L150}{\texttt{theorem\_\allowbreak 7\_\allowbreak 1}} & For the three operators, with the eigenvectors. \\
+\Cref{prop:same} & \leanlink{PairingMeasurements/Joint.lean\#L27}{\texttt{same\_\allowbreak levels}}, \leanlink{PairingMeasurements/Modes.lean\#L16}{\texttt{same\_\allowbreak projections}}, \leanlink{PairingMeasurements/Modes.lean\#L21}{\texttt{same\_\allowbreak functions}} & In operator norm. \\
+\Cref{thm:fluct} & \leanlink{Papers/Digammas.lean\#L193}{\texttt{theorem\_\allowbreak 8\_\allowbreak 2}} & For ordered products. \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Not checked in Lean}}\\*
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{prop:phase,prop:wave}} & Quoted from \cite{Low}. The Lean proofs use the theorems of \cite{Two}. \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{thm:packet,r:compare,r:tails,prop:calc,r:join,a:rotate,a:replace}} & Lean has exact identities for the eigenvectors in one sector. \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{d:match,d:compact,e:compare,e:ground,e:pin,prop:ends}} & The Lean proofs of the levels go another way. \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{thm:profiles}} & Only the case of Theorem 1.3 is proved. \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}}{\Cref{b:energy}} & It serves the proof of Theorem 9.1. \\
+\end{longtable}}}

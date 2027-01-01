@@ -15,7 +15,7 @@ call the states with a fixed $i$ a block. In
 $\mathfrak B_2$ write $L_c(i)$ for $h=e-\frac12$ and $R_c(i)$ for $h=e+\frac12$. Row $c_-$ has
 $h\in[1,n]$ ($2n$ states) and row $c_+$ has $h\in[0,n+1]$ ($2n+2$ states).
 
-\begin{proposition}{The ladder}{ladder}
+\begin{proposition}{The ladder}{ladder}\lean{prop:ladder}
 Up to the signs of its entries:
 (Y) for each row $c$ and each $h=1,\dots,n$, $Y$ has the single link $R_c(h-1)$--$L_c(h)$ of
 modulus $y_h=\frac14\sqrt{(n+1-h)(n+2+h)h(h+1)}$, and its only zero rows are $L_+(0)$ and
@@ -115,7 +115,7 @@ with $\mathsf a_1,\mathsf b_1,\mathsf c_1$ the entries of $M_1(i)$ and
 $\mathsf a_2,\mathsf b_2,\mathsf c_2$ those of $M_2(i+1)$. Every $\alpha_\pm$, $\beta_\pm$ is at
 most $1$, so $\epsilon_1(i)\le x^2/y_{i+1}^2$ and $\epsilon_2(i)\le x^2/y_{i+2}^2$.
 
-\begin{lemma}[Quasimode]\label{lem:quasimode}
+\begin{lemma}[Quasimode]\label{lem:quasimode}\lean{lem:quasimode}
 For odd $n$, let $v$ be a unit singular vector of $\mathsf T$ for its smaller singular value
 $|\det\mathsf T|/\|\mathsf T\|$ and build $\psi$ from $W_0=v$. All equations hold except two at block
 $n$, and $\smin(\mathsf K)\le\sqrt3\,(y_n+\frac14\sqrt n)\,|\det\mathsf T|/\|\mathsf T\|$.
@@ -147,7 +147,7 @@ stronger than stated. For $n=1$ it is $3/(8\sqrt2)$, and the stated bound follow
 $\sqrt2\cdot3/(8\sqrt2)=\frac38<\frac14\sqrt3$.
 \end{proof}
 
-\begin{lemma}[Determinant]\label{lem:v6det}
+\begin{lemma}[Determinant]\label{lem:v6det}\lean{lem:v6det}
 Each two-step factor has $|\det N(i)|^2=(n+3+i)/(n+5+i)$, so for odd $n\ge3$ we have
 $|\det\mathsf T_{\rm rest}|=\sqrt{(n+5)/(2n+2)}\le1$.
 \end{lemma}
@@ -167,7 +167,7 @@ $\beta_+(i+1)^2/\beta_+(i+2)^2=(n+4+i)/(n+5+i)$, whose product is $(n+3+i)/(n+5+
 $i=2,4,\dots,n-3$ the product telescopes to $(n+5)/(2n+2)$.
 \end{proof}
 
-\begin{lemma}[Cone]\label{lem:v6cone}
+\begin{lemma}[Cone]\label{lem:v6cone}\lean{lem:v6cone}
 For $n\ge5$ and $3\le j\le n-1$, $y_j\ge3x$. On each two-step factor $N(i)$ of
 $\mathsf T_{\rm rest}$ the cone $|P|\le2|r|$ is invariant, and
 \[

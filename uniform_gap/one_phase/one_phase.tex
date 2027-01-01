@@ -1,5 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{etch-math}
+\usepackage{longtable}
 \usepackage{array,colortbl}
 
 % Equations are numbered by section, as in the drafts this paper is made from.
@@ -28,6 +29,8 @@
 \providecommand{\ol}{}\renewcommand{\ol}{\overline}
 % Harmonic numbers are upright, the operator H is not.
 \providecommand{\Har}{}\renewcommand{\Har}{\mathrm H}
+
+\input{leanlinks}
 
 \begin{document}
 
@@ -140,7 +143,7 @@ with continuous argument and $\phi_r(0)=0$. This is real analytic
 and odd at zero, including at poles and zeros, by removing a real
 integer power of $z-r$.
 
-\begin{theorem}{The phase rule}{phase:answer}
+\begin{theorem}{The phase rule}{phase:answer}\lean{thm:phase:answer}
 Use one record for every $(r,j)$ with $j=1,2,\ldots$. Solve
 \begin{equation}\label{phase:level}
  pL+\phi_r(p)=\pi(j-\delta_r/2),\qquad
@@ -192,7 +195,7 @@ Define the three integers
 \end{equation}
 They decrease weakly and have common parity. The numbers $|u_i+\half|$ are the $D_i$.
 
-\begin{corollary}[All patterns with half-odd common spin]\label{thm:three:otherth}\label{thm:three:main}
+\begin{corollary}[All patterns with half-odd common spin]\label{thm:three:otherth}\label{thm:three:main}\lean{thm:three:otherth}
 For half-odd $J$ put $d_i=|u_i+\half|-\half$,
 $\Har_d=\sum_{j=1}^d 1/j$ and let $\gamma$ be Euler's constant.
 Put $\beta_1=\pi/2$ if an odd number of the $u_i$ are nonnegative
@@ -214,7 +217,7 @@ outer spins by the length $4\log2-2$, see \cref{phase:integral}.
 
 The phase uses the limit $c\downarrow0$. The ordinary equation behind it is exact at every scale.
 
-\begin{theorem}{The whole positive spectrum}{complete:complete}
+\begin{theorem}{The whole positive spectrum}{complete:complete}\lean{thm:complete:complete}
 For every real $L$ the following prescription gives the whole
 positive list with multiplicities. Take any $E$ with $\Is E>0$.
 Solve $Df=Ef$ for a basis column $f$ and perform the real
@@ -257,7 +260,7 @@ predicts an intersection near $11.353046$. A check
 of the leading list on matrices had shown a change in
 the lowest wave between lengths eleven and twelve.
 
-\begin{theorem}{The two lowest levels cross}{crossing:switch}
+\begin{theorem}{The two lowest levels cross}{crossing:switch}\lean{thm:crossing:switch}
 There is a length $L_*$ with
 \begin{align*}
  11.35253539877367 &< L_* <11.35253539877368,\\
@@ -336,7 +339,7 @@ For $u\ge0$, the complement starts at $u+1$ and has every second
 index thereafter. The other cases follow by involution. Replacing
 $k$ by $-k$ replaces $u$ by $-u-1$.
 
-\begin{theorem}{The low levels at the logarithmic end}{ends:main}
+\begin{theorem}{The low levels at the logarithmic end}{ends:main}\lean{thm:ends:main}
 The limits $L\sigma_i(c)$ in increasing order are the multiset
 union over $r$ of the lists
 \begin{equation}\label{ends:list}
@@ -457,7 +460,7 @@ leaving open what happens when the spin differences themselves grow.
 The simplest case has two equal spins in one pair and two spins differing by one half in the other.
 Then $m=0$, $n=\half$ and the left list is empty.
 
-\begin{corollary}\label{thm:modes:main}
+\begin{corollary}\label{thm:modes:main}\lean{thm:modes:main}
 Let $u$ be a fixed integer. Pair $(x,x)$ with $(x-(u+1)/2,x-u/2)$, so $k=u+\half$.
 For each fixed $i$, $L\sigma_i$ tends to the $i$th
 member in increasing order of the multiset
@@ -553,7 +556,7 @@ Thus raising those two spins increases $q_1$ and decreases $q_2$.
 At the left end we solve the equation $H_0P=0$ explicitly and show that these solutions account for every
 nonzero limiting trace.
 
-\begin{lemma}\label{ends:profiles}
+\begin{lemma}\label{ends:profiles}\lean{ends:profiles}
 For each $r\in\mathcal A$ there is a solution $P_r$ of $H_0P_r=0$
 with the specified traces, locally in the closed graph, such that
 \[
@@ -723,7 +726,7 @@ and also at $\nu=1$ for integral $J$. For half-odd $J$ we construct it by a frac
 projection. For integral $J$ we give both the construction and
 the constraint behind it.
 
-\begin{lemma}\label{modes:continuation}
+\begin{lemma}\label{modes:continuation}\lean{modes:continuation}
 Let $k=u+\half$ with $u$ integral. For every $\ell\in E_u$ and $r=\ell+\half$ there is a function
 $R_r(U,\nu)$ on $U\ge0$,
 $-1\le \nu\le1$, smooth in $(U,t)$ up to all finite boundaries, with
@@ -836,7 +839,7 @@ $\ell$ in $\cos t$. Both constructions vanish at $\nu=-1$, and
 this proves the lemma.
 \end{proof}
 
-\begin{lemma}\label{ends:mom}
+\begin{lemma}\label{ends:mom}\lean{ends:mom}
 Let $k$ be integral. Suppose $R$ solves $Z_k R=0$ on a short
 interval starting at $U=0$, with both traces zero, continuously
 in $U$ with values in $H^1_t$, and satisfying the integrated equation
@@ -1184,7 +1187,7 @@ The letter $B$ here denotes a column, used only in the
 ordinary equation. For a Hermitian matrix $C$ call a column
 $u$ null when $u^*Cu=0$.
 
-\begin{proposition}{A linear test}{phase:suff}
+\begin{proposition}{A linear test}{phase:suff}\lean{prop:phase:suff}
 Suppose a nonzero Hermitian $C$ satisfies
 \begin{align}
  R^* C R&=C,\qquad M^* C M=\epsilon C,\label{phase:sym}\\
@@ -1253,7 +1256,7 @@ coefficients at zero are nonzero and scale each to one.
 We call a column real up to scale if its entries have real ratio
 in the projective sense.
 
-\begin{lemma}\label{phase:collapselemma}
+\begin{lemma}\label{phase:collapselemma}\lean{phase:collapselemma}
 In this basis it suffices that $B$ be real up to scale.
 One can then take $K=\Is(f_+\overline{f_-})$.
 \end{lemma}
@@ -1298,7 +1301,7 @@ The crucial normalisation is the constant Laurent coefficient
 of a periodic function. It can be read on either side of the
 long strip.
 
-\begin{lemma}\label{phase:coefficient}
+\begin{lemma}\label{phase:coefficient}\lean{phase:coefficient}
 There is a continuous solution of \eqref{phase:trace} with
 $E=\kappa^2/4+O_*(\rho)$. Both lower singular coefficients are
 nonzero. After scaling them to one, the ratio of the two entries
@@ -1535,7 +1538,7 @@ $2-\log2-\gamma-\Har_{|k|-1/2}$. How the correction splits into two masses, for 
 The common term $5\log2-4+\gamma=0.04295\ldots$ is small
 because the two masses are close.\label{three:S2}
 
-\begin{corollary}\label{three:winner}
+\begin{corollary}\label{three:winner}\lean{three:winner}
 Compared with any other fixed pattern of differences,
 $(B-\half,B,B,B)$ gives a strictly smaller $\sigma_1(c)$
 for all sufficiently small $c>0$. The same comparison then
@@ -1589,7 +1592,7 @@ For $u=0,1,2,\ldots$ take the outer spins
 \end{equation}
 The second smallest spin is $B$ throughout. For even $u$ the shifts are $(u,0,0)$
 and for odd $u$ they are $(u,-1,-1)$. So the cost is $\Har_u$.
-\begin{corollary}\label{thm:harmonic:theorem}
+\begin{corollary}\label{thm:harmonic:theorem}\lean{thm:harmonic:theorem}
 Let $\sigma^{(u)}(c)$ be the first singular value for \eqref{harmonic:family}. For each fixed integer $u\ge0$,
 \begin{equation}\label{harmonic:main}
       \lim_{c\downarrow0} L^2
@@ -1616,7 +1619,7 @@ We do not locate a minimum over $c$ or give a
 comparison at arbitrary $c$. The comparison of the limiting
 values of $q_1/(J\sqrt B)$ around $c=\sqrt2$ remains open.
 
-\begin{corollary}[Fixed diameter]\label{three:diameter}
+\begin{corollary}[Fixed diameter]\label{three:diameter}\lean{three:diameter}
 For each fixed positive diameter $\Delta$ with integral double, the
 unique minimising pattern for all sufficiently small $c>0$ is
 \begin{equation}\label{three:minD}
@@ -1667,7 +1670,7 @@ $\pi^5/(2\log^2 n)$ to leading order \cite{dBW1962}. For the matrix with entries
 To this order $\log n$ is replaced by the length
 $\log n+\gamma+6\log2$.
 
-\begin{corollary}[Reflection]\label{three:reflection}
+\begin{corollary}[Reflection]\label{three:reflection}\lean{three:reflection}
 Reflect the outer spins by $p\mapsto C-p$ with integral $2C$
 and positive resulting spins. For example take $C=x_2+x_3$ on each grid
 in sorted notation to keep the same $B$. For any fixed half-odd pattern
@@ -1718,7 +1721,7 @@ Otherwise apply the recurrence once. The first values are
 \]
 In particular a difference of one helps.
 
-\begin{corollary}\label{phase:integral}
+\begin{corollary}\label{phase:integral}\lean{phase:integral}
 Among integral-$J$ patterns the eventual strict minimum against
 any other fixed pattern is attained at
 $(B-\half,B,B,B+\half)$. More generally at each fixed positive
@@ -2500,7 +2503,7 @@ Indeed $|W|\le\ee^{-S}$ on the left. On the right
 $V_0\le9\ee^{-s}/(1-\ee^{-s})^4$ and
 $|W-V_R|\le\ee^{-L-s}$.
 
-\begin{lemma}\label{crossing:third}
+\begin{lemma}\label{crossing:third}\lean{crossing:third}
 For $L\ge11$ exactly two singular values of $H_{\mathrm{cut}}$, counting
 any source zeros, are below $5.04/L$, and none lie in
 $[5.04/L,5.84/L]$. Consequently
@@ -2696,7 +2699,7 @@ coefficients on the positive ray. Indeed $\mathsf Y$ grows there by
 the estimate in \cref{crossing:bounds}, and the recessive
 solution divided by $\mathsf Y$ tends to zero.
 
-\begin{lemma}\label{crossing:test}
+\begin{lemma}\label{crossing:test}\lean{crossing:test}
 Assume $a\ne0$ and that the three ratios are defined with
 $R_1\ne R_0$. For real $\rho>0$ and $\sigma>0$ the two conditions
 \begin{equation}\label{crossing:two}
@@ -3082,7 +3085,7 @@ removed the separate proof of the leading list for the half-step family, which i
 A further Claude session read \cref{phase:S6} without seeing how it came about. It compared the constants with its own
 solutions of the ordinary equation and with finite grids, and found one wrong reference, in the proof of \cref{ends:profiles}.
 The paper has not yet been read by an
-independent human expert, and it has not been formalised.
+independent human expert.
 
 {\emergencystretch=3em
 \paragraph{The programs.}
@@ -3091,6 +3094,19 @@ the result of \cref{ends:switch}, and its subfolder \texttt{phase/} has \texttt{
 enclosures in \cref{thm:crossing:switch}. No other result depends on a computation. The programs
 \texttt{masses.py}, next to \texttt{switch.py}, and \texttt{algebra.py}, in the folder
 \texttt{growth/strip/}, belong to the removed proofs.\par}
+
+\paragraph{Proofs in Lean.}
+All theorems and corollaries of this paper are also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement, and \textsf{part} means that Lean has only a part of it. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. The finite computations run again in Lean's kernel, so the Lean proofs do not depend on the programs above. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements. The last rows are steps that Lean does not check, because its
+proofs of the main results go another way.
+
+\leantable
 
 \begin{thebibliography}{99}\small
 

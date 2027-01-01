@@ -1,5 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{etch-math}
+\usepackage{longtable}
 \usepackage{array,colortbl}
 
 % Equations are numbered by section, as in the drafts this paper is made from.
@@ -25,6 +26,8 @@
 \providecommand{\ol}{}\renewcommand{\ol}{\overline}
 \providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
 \providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+
+\input{leanlinks}
 
 \begin{document}
 
@@ -140,7 +143,7 @@ $+\infty$ is
 We call $\mathring U^r_\sigma$ the plane pair. Independent overall signs in the
 channels $r$ make no difference.
 
-\begin{theorem}{Overlaps at two energies}{masses:mass}
+\begin{theorem}{Overlaps at two energies}{masses:mass}\lean{thm:masses:mass}
 For either end and every $r$ there are real solutions
 \eqref{masses:norm} analytic in $\sigma\in\mathbb R$ on interior
 bands and in the cutoff graphs. The estimate in \eqref{masses:norm}
@@ -172,7 +175,7 @@ through $Y$. Define
 with $\psi=\Gamma'/\Gamma$ and its finite part at poles.
 In particular $G(r,d)=G(r,-d)$ on the lattice used here.
 
-\begin{theorem}{The wave at zero}{masses:zero}
+\begin{theorem}{The wave at zero}{masses:zero}\lean{thm:masses:zero}
 At a free frequency the wave $U^r_0$ is pure source. At every
 other frequency it is pure adjoint. Choose its sign to give
 $e_r$ or $g_r$ at infinity. In the latter case the adjoint
@@ -197,7 +200,7 @@ relates the two ends to the levels directly.
 \paragraph{All energies at once.}
 The same waves resolve the operator of each end.
 
-\begin{theorem}{The standing waves resolve the nonzero spectrum}{transform:planch}
+\begin{theorem}{The standing waves resolve the nonzero spectrum}{transform:planch}\lean{thm:transform:planch}
 For pairs $h$ supported on compact interior radial bands put
 \[
    (\cF h)_r(\sigma)=[h,U^r_\sigma],\qquad
@@ -213,7 +216,7 @@ is given in the $L^2$ sense by
 \]
 \end{theorem}
 
-\begin{theorem}{The mean of a zero mode can be prescribed}{transform:mean}
+\begin{theorem}{The mean of a zero mode can be prescribed}{transform:mean}\lean{thm:transform:mean}
 For half-odd $J$, $\ker H^*=0$. For integral $J$ and any
 nondegenerate compact interval $K$ interior to the radial
 domain, the map
@@ -644,7 +647,7 @@ value $e_r$. Put
  d=\begin{cases}a+b-1&b>0,\\0&b=0,\end{cases}\qquad
  e=\begin{cases}0&n\in\mathbb Z,\\2a-1&\text{otherwise}.\end{cases}
 \]
-\begin{theorem}{The angular products are rational}{masses:ratform}
+\begin{theorem}{The angular products are rational}{masses:ratform}\lean{thm:masses:ratform}
 The angular inner product has reduced form
 \[
  R_{rl}(q)=\int_0^\pi P_r(s,t)P_l(s,t)\dd t
@@ -1382,7 +1385,7 @@ deficit from \eqref{masses:deficits}. For interior $Y$ put
 Thus $\langle h,B_Yh\rangle$ is the squared mass of the
 prescribed mean outside the zero eigenspace.
 
-\begin{theorem}{The whole remaining cylinder}{transform:tailthm}
+\begin{theorem}{The whole remaining cylinder}{transform:tailthm}\lean{thm:transform:tailthm}
 \Cref{thm:transform:mean} also holds for $[Y,\infty)$ with any
 interior $Y$. In operator norm as $Y\to\infty$,
 \begin{equation}\label{transform:tailkernel}
@@ -1613,11 +1616,24 @@ sentences that go with them, and set the draft in its form.
 Another Claude session put the two drafts together. It removed no proof. The operators of the two
 ends, the gamma ratios, the asymptotic form of the waves and the equations for the angular
 coefficients stood in both drafts and are now stated once. The paper has not yet been read by an
-independent human expert, and it has not been formalised.
+independent human expert.
 
 \paragraph{The programs.}
 The programs \texttt{profiles.py}, \texttt{packets.py} and \texttt{tail.py} are in the folder
 \texttt{uniform\_gap/growth/patterns/waves/} of the repository. No proof depends on them.
+
+\paragraph{Proofs in Lean.}
+All theorems of this paper are also proved in Lean~4 with its library Mathlib.
+Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
+theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
+of a statement. The links keep to one state of the repository,
+the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
+axioms. No independent human expert has compared the
+Lean statements with the text. The table has all numbered statements. The last rows are steps that Lean does not check, because its
+proofs of the main results go another way.
+
+\leantable
 
 \begin{thebibliography}{99}\small
 
