@@ -207,6 +207,7 @@ The spins are doubled natural numbers, and the levels are numbered from zero.
 | Lemmas 4.1, 5.1, 6.1, 7.1 | none | replaced: they serve the proof of Proposition 3.2 in the text |
 | Theorem 8.1 (convergence in operator norm) | `family_norm_convergence` | proved |
 | Corollary 8.2 (minima over an interval) | `family_minimum` | proved, with the accumulation points of the minimising parameters |
+| *The Square-Root Law*, Corollary 23.1 (the trial inequality with the limit) | `family_test` | proved: for the spins `(j - 1/2, j, j, j)` the limit of `q₁ / (J √j)` exists for every `c > 0`, with the upper bound for every trial function |
 | Proposition 9.1 (convergent upper bounds) | `polySigma_converges`, `polyTrial_rational`, `pieceSigma_converges`, `pieceTrial_rational` | proved, for polynomials and for rational breakpoints; for `k` counted from zero the dimension suffices when `k + 1 ≤ (D + 1) D` |
 
 ## 9. Which Angular Modes Reach the Far End? (`AngularModes`)
@@ -242,6 +243,7 @@ The spins are doubled natural numbers, and the levels are numbered from zero.
 | Lemma 4.1 (the free corner) | `corner_free` | replaced: the cutoff at the free corner is proved without the formula with Legendre polynomials |
 | Proposition 5.1 (density at infinity) | `tail_closed`, `tail_free` | proved for a closed and for a free wall and every `λ`. The bound (rotation) is not stated separately |
 | Theorem 6.1 (norm convergence with the kernel) | `norm_convergence` | proved, with the dimension of the kernel |
+| *The Square-Root Law*, Corollary 22.2 (convergence of the inverse) | `inverse_convergence` | proved, for every pattern with `m = 0` and for integral common spin with two outer spins of each residue; the strip then has no kernel for any `c > 0`, by `stripGraph_ker_zero` |
 
 ## 12. Which End Is Free? (`FreeEnd`)
 
@@ -257,8 +259,10 @@ The spins are doubled natural numbers, and the levels are numbered from zero.
 | Statement | Lean | Status |
 |---|---|---|
 | Theorem 1.1 and Theorem 7.1 | `second_term` | proved, no hypothesis, for every pattern with half-odd common spin. It is deduced from the phase rule of paper 14 |
+| *One Phase for the Low Levels*, Corollary 1.2 (the error `O(L⁻³)`) | `second_term_cubic` | proved, for every pattern with half-odd common spin |
 | Corollary 1.2 | `winner`, `winner_grids` | proved, on the strip and on large grids |
 | Corollary 1.3 | `fixed_diameter` | proved, with one bound for `c` for all patterns of the diameter |
+| *One Phase for the Low Levels*, Corollary 11.3, the harmonic cost | `fixed_diameter_cost` | proved |
 | Corollary 7.2 | `reflection` | proved |
 | The table of small costs | `cost_le_two`, `shape_of_shifts` | proved |
 | Lemma 2.1, Proposition 3.1 | none | not used: the second term comes from the slope of the phase, `slope_half` |
@@ -412,3 +416,12 @@ Theorem 1.4 and Corollary 6.1 use lemmas from the folders `ThreePairings` and `P
 | Propositions 2.1 and 2.2 (the phase rule and the low waves) | none | the paper quotes them from *Low Levels at Fixed Common Spin* (Theorem 1.1 and Proposition 11.1 there), which has no Lean proof. They are not checked in this form; the Lean proofs use the theorems of section 21 instead |
 | Theorem 3.1 (recoupling as a multiplier), Lemmas 3.2 and 3.3, Proposition 3.4, Corollary 3.5, Lemmas 4.1 and 4.2 | none | replaced by exact identities for the eigenvectors in one sector, see `PairingMeasurements/MULTIPLIER.md` |
 | Lemmas 6.2, 6.3, 7.2, 7.3, 7.4 and Proposition 7.5 | none | replaced or not used; the proofs of the levels do not follow the paper |
+
+## The theorems of the current papers (`Papers`)
+
+One file for each of the thirteen current papers with Lean proofs. It states the theorems and corollaries under the numbers of the paper, and
+each statement is closed by the theorem of the rows above that proves it. Two statements are there only in part: Theorem 6.1 of *What the Three
+Pairings Measure* without the trace, and Corollary 5.1 of *The Three Pairings on One State* with continuous functions in place of indicators of
+intervals. The last sentence of Theorem 1.2 of *Hearing the Spins*, on the expansion in `1/L`, is not stated. Theorem 3.1, Corollary 3.5 and
+Theorem 9.1 of *What the Three Pairings Measure* are left out. The papers *Low Levels at Fixed Common Spin*, *Which Frequencies Can the Mean
+See?*, *The Mirror Image of the Low Levels* and *One Equation in the Exponent* have no Lean proofs, and so no file.

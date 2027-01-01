@@ -135,6 +135,23 @@ theorem norm_convergence (m dn : ℕ) (lam : ℤ) (hpar : (lam - dn) % 2 = 0) {c
               Module.finrank ℝ (graphKer (stripGraph m (dn / 2) lam c (Even dn)))
 ```
 
+## *The Square-Root Law*, Corollary 22.2 (convergence of the inverse)
+
+Status: proved, for every pattern with `m = 0` and for integral common spin with two outer spins of each residue; the strip then has no kernel for any `c > 0`, by `stripGraph_ker_zero`
+
+```lean
+-- FixedDifferences/Inverse.lean
+theorem inverse_convergence (h : NoKernel m dn lam) (hpar : (lam - dn) % 2 = 0) :
+    ∃ R : ℝ → H →L[ℝ] H, (∀ c, 0 < c → IsGramInverse (stripGraph m (dn / 2) lam c (Even dn)) (R c) ∧ IsCompactOperator (R c) ∧
+        (∀ h, 0 ≤ inner ℝ (R c h) h) ∧ Function.Injective (R c)) ∧ ContinuousOn R (Ioi 0) ∧
+      (∀ c, 0 < c → ∀ ε > 0, ∃ δ > 0, ∃ a₀ : ℝ, ∀ S o₂ o₃ o₄ o₅ : ℕ, IsFamily m dn lam S o₂ o₃ o₄ o₅ → a₀ ≤ pairSum o₂ o₃ →
+        |ratio S o₂ o₃ - c| ≤ δ →
+          ∃ Ra : H →L[ℝ] H, IsGramInverse (Submodule.span ℝ (finiteGraph S o₂ o₃ o₄ o₅)) Ra ∧ ‖Ra - R c‖ ≤ ε) ∧
+      ∀ c₀ c₁ : ℝ, 0 < c₀ → ∀ ε > 0, ∃ a₀ : ℝ, ∀ S o₂ o₃ o₄ o₅ : ℕ, IsFamily m dn lam S o₂ o₃ o₄ o₅ → a₀ ≤ pairSum o₂ o₃ →
+        ratio S o₂ o₃ ∈ Icc c₀ c₁ →
+          ∃ Ra : H →L[ℝ] H, IsGramInverse (Submodule.span ℝ (finiteGraph S o₂ o₃ o₄ o₅)) Ra ∧ ‖Ra - R (ratio S o₂ o₃)‖ ≤ ε
+```
+
 ## Definitions that these statements use
 
 ```lean
@@ -249,6 +266,18 @@ def IsResolvent (G : Submodule ℝ (E × F)) (R : E →L[ℝ] E) : Prop :=
 ```lean
 -- HalfStrip/Cells.lean
 def graphKer (G : Submodule ℝ (E × F)) : Submodule ℝ E := G.comap (LinearMap.inl ℝ E F)
+```
+
+```lean
+-- FixedDifferences/Inverse.lean
+def NoKernel (m dn : ℕ) (lam : ℤ) : Prop :=
+  m = 0 ∨ ∃ S o₂ o₃ o₄ o₅ : ℕ, IsFamily m dn lam S o₂ o₃ o₄ o₅ ∧ Even S ∧ Even o₂ ∧ Even o₃ ∧ Odd o₄ ∧ Odd o₅
+```
+
+```lean
+-- HalfStrip/Cells.lean
+def IsGramInverse (G : Submodule ℝ (E × F)) (R : E →L[ℝ] E) : Prop :=
+  ∀ h, ∃ g, (R h, g) ∈ G ∧ ∀ p ∈ G, inner ℝ p.2 g = inner ℝ p.1 h
 ```
 
 ```lean

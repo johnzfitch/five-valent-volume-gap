@@ -108,6 +108,12 @@ Never run `lake update`, `lake exe cache get` or `lake clean`: `.lake/packages` 
   which foreign file a `sorryAx` enters); helper modules and reusable lemmas; what is left, as exact Lean statements; errors or unclear points in
   the paper with the TeX line; compile times. Claim only what you checked.
 
+### The current papers (31 December 2026)
+
+`Papers/` states the theorems and corollaries of the thirteen current papers with Lean proofs under their present numbers, one file for each. Each statement is closed by
+the theorem that proves it, so a changed statement in a library stops the build there. Three corollaries of the current papers say more than the drafts did. Their proofs are in
+`ThreeHarmonic/Cubic.lean`, `FixedDifferences/Inverse.lean` and `HalfStrip/FamilyUpper.lean`.
+
 ### State of papers 8 to 25 (31 December 2026)
 
 **Proved, axioms checked.** `ThreePairings/Overlap.lean` (Lemma 3.1), `TwoReflections/TwoColumns.lean` (Appendix A), `SixCoefficients/Moments.lean`

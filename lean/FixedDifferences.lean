@@ -1,2 +1,3 @@
 import FixedDifferences.Main
 import FixedDifferences.Spins
+import FixedDifferences.Inverse

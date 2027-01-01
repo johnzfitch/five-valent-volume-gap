@@ -30,11 +30,14 @@ written by Anthropic's Claude, through Claude Code, in December 2026.
 | `PrescribedMean` | *Prescribing the Mean up to the Boundary* | all theorems |
 | `ConservedQuantity` | *The Other Conserved Quantity* | all theorems, with the correction to the mean |
 | `PairingMeasurements` | *What the Three Pairings Measure* | the three theorems of the introduction and the joint law; the general correction to the mean (Theorem 9.1) is not formalized |
+| `Papers` | the thirteen current papers with Lean proofs, one file each | the theorems and corollaries under the numbers of the current papers, each closed by the theorem above that proves it |
 
 - [`COVERAGE.md`](COVERAGE.md) goes through the papers statement by statement. It names the Lean theorem, the lemmas that
   the Lean proofs replace by others, and the claims that are not formalized. No theorem takes a computation as a hypothesis.
 - Papers 4 to 20 of [`PLAN.md`](PLAN.md) were formalized from drafts that are now in [`uniform_gap/archive/`](../uniform_gap/archive/README.md). Five current papers
   replace them, with other numbers. [`uniform_gap/statements.md`](../uniform_gap/statements.md) lists every statement of the current papers with its Lean name.
+- [`Papers/`](Papers) is the place to start if you have a current paper in hand. `Papers/OnePhase.lean`, for example, states the theorems and
+  corollaries of *One Phase for the Low Levels* with their present numbers.
 - `CORRESPONDENCE.md` in each library prints the Lean statements row by row. `generators/correspondence.py` writes these files from the
   sources.
 - [`generators/`](generators/README.md) has the programs that wrote the tables which the kernel checks. No proof depends on them.

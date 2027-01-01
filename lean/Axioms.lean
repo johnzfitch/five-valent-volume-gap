@@ -34,6 +34,7 @@ import PrescribedMean
 import WaveTransform
 import HearingSpins
 import LevelCrossing
+import Papers
 
 open Lean Elab Command
 
@@ -42,7 +43,7 @@ def libraries : List Name :=
   [`VolumeGap, `SharpHalfGap, `UniformGap, `ThreeSpin, `SharpSlope, `LowerDegrees, `SquareRootGrowth,
     `SixCoefficients, `TwoReflections, `ThreePairings, `ConservedQuantity, `PairingMeasurements, `HalfStrip, `FixedDifferences,
     `ZeroWaves, `HarmonicGap, `AngularModes, `FreeEnd, `PhaseRule, `Separation, `ThreeHarmonic,
-    `PrescribedMean, `HearingSpins, `LevelCrossing, `WaveTransform]
+    `PrescribedMean, `HearingSpins, `LevelCrossing, `WaveTransform, `Papers]
 
 def allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 

@@ -7,7 +7,7 @@ This table covers the seventeen current papers. For every theorem, proposition, 
 - **Another way**: the Lean proof of the main theorems does not use this step, so the step itself is not checked.
 - **Not in Lean**: no formal proof.
 
-Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/COVERAGE.md) use. [`lean/FINDINGS.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too.
+Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/COVERAGE.md) use. [`lean/FINDINGS.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too. The files in [`lean/Papers/`](https://github.com/johnzfitch/five-valent-volume-gap/tree/main/lean/Papers) state the theorems and corollaries of each paper with its present numbers.
 
 `statements.py` writes this page from [`statements.toml`](statements.toml) and the papers.
 
@@ -17,8 +17,8 @@ Five of the papers were put together from eighteen drafts, and the Lean proofs w
 | [*A Uniform Volume Gap at Equal Weights*](#a-uniform-volume-gap-at-equal-weights) | 17 | 7 | 10 |  |  | public |
 | [*The Sharp Five-Valent Gap at Common Spin One Half*](#the-sharp-five-valent-gap-at-common-spin-one-half) | 8 | 8 |  |  |  | public |
 | [*Growth with the Common Spin*](#growth-with-the-common-spin) | 24 | 22 | 1 | 1 |  | public |
-| [*The Square-Root Law*](#the-square-root-law) | 27 | 11 | 4 | 12 |  | public |
-| [*One Phase for the Low Levels*](#one-phase-for-the-low-levels) | 22 | 15 | 4 | 3 |  | public |
+| [*The Square-Root Law*](#the-square-root-law) | 27 | 13 | 2 | 12 |  | public |
+| [*One Phase for the Low Levels*](#one-phase-for-the-low-levels) | 22 | 16 | 3 | 3 |  | public |
 | [*Two Reflections at Fixed Common Spin*](#two-reflections-at-fixed-common-spin) | 4 | 3 | 1 |  |  | public |
 | [*Hearing the Spins*](#hearing-the-spins) | 7 | 7 |  |  |  | public |
 | [*Waves at the Ends*](#waves-at-the-ends) | 8 | 6 |  | 2 |  | public |
@@ -30,7 +30,7 @@ Five of the papers were put together from eighteen drafts, and the Lean proofs w
 | [*Which Frequencies Can the Mean See?*](#which-frequencies-can-the-mean-see) | 10 |  |  |  | 10 | none |
 | [*The Mirror Image of the Low Levels*](#the-mirror-image-of-the-low-levels) | 6 |  |  |  | 6 | none |
 | [*One Equation in the Exponent*](#one-equation-in-the-exponent) | 7 |  |  |  | 7 | none |
-| **Together** | 262 | 159 | 25 | 39 | 39 | |
+| **Together** | 262 | 162 | 22 | 39 | 39 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -223,9 +223,9 @@ Claims without a number:
 | Lemma 20.1 | another way | [`corner_free`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/FreeCorner.lean) | Lean cuts off at the free corner without the formula with Legendre polynomials. | *Four Outer Spins at Fixed Differences*, Lemma 4.1 |
 | Proposition 21.1: Smooth functions suffice for even shifts | in part | [`tail_closed`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Tail.lean), [`tail_free`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/FreeTailMain.lean) | For a closed and for a free wall and every shift. The bound on the rotation is not stated. | *Four Outer Spins at Fixed Differences*, Proposition 5.1 |
 | Theorem 22.1: Norm convergence with the kernel | proved | [`norm_convergence`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FixedDifferences/Main.lean) | With the dimension of the kernel. | *Four Outer Spins at Fixed Differences*, Theorem 6.1 |
-| Corollary 22.2 | in part | [`family_norm_convergence`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean) | Lean has the case m = 0. The other patterns should follow from Theorem 22.1 and the count of zero modes. | *The Spectrum on the Half-Strip*, Theorem 8.1 |
+| Corollary 22.2 | proved | [`inverse_convergence`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FixedDifferences/Inverse.lean) | For all the patterns that it names. | *The Spectrum on the Half-Strip*, Theorem 8.1 |
 | Corollary 22.3 | proved | [`family_minimum`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Minimum.lean) |  | *The Spectrum on the Half-Strip*, Corollary 8.2 |
-| Corollary 23.1 | in part | [`family_trial`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/Main.lean) | Lean has the upper limit. That the limit exists is part of Theorem 1.2. | *Square-Root Growth on the Half-Step Family*, Theorem 1.2 |
+| Corollary 23.1 | proved | [`family_test`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/FamilyUpper.lean) | With the existence of the limit for every c > 0. | *Square-Root Growth on the Half-Step Family*, Theorem 1.2 |
 | Proposition 23.2: Convergent upper bounds | proved | [`polySigma_converges`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean), [`polyTrial_rational`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean), [`pieceSigma_converges`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Trials.lean), [`pieceTrial_rational`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Trials.lean) | For polynomials and for rational breakpoints. | *The Spectrum on the Half-Strip*, Proposition 9.1 |
 
 Claims without a number:
@@ -242,7 +242,7 @@ Claims without a number:
 | Statement | State | Lean | Note | In the draft |
 |---|---|---|---|---|
 | Theorem 1.1: The phase rule | proved | [`phase_rule`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`approx_unique`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`labelled`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`levels_simple`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`linear_test`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean), [`connection`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean), [`every_wave_separates`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Separation/Main.lean) | The levels with their errors, their simplicity for large L, and the ordinary equation behind every eigenfunction. | *One Equation for the Five-Spin Strip*, Theorem 1.1 |
-| Corollary 1.2: All patterns with half-odd common spin | in part | [`second_term`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) | Lean has the error o(1/L²). The error O(1/L³) should follow from `effective_length`. | *Three Harmonic Numbers*, Theorem 7.1; *Three Harmonic Numbers*, Theorem 1.1 |
+| Corollary 1.2: All patterns with half-odd common spin | proved | [`second_term_cubic`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Cubic.lean) | With the error O(1/L³). | *Three Harmonic Numbers*, Theorem 7.1; *Three Harmonic Numbers*, Theorem 1.1 |
 | Theorem 1.3: The whole positive spectrum | proved | [`every_wave_separates`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Separation/Main.lean), [`products_independent`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Separation/Main.lean), [`global_branches`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Separation/Branches.lean) | By another argument, at every fixed length. The branches come from a count. | *Completeness of Separation*, Theorem 1.1 |
 | Theorem 1.4: The two lowest levels cross | proved | [`lowest_levels_cross`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/LevelCrossing/Main.lean) | The crossing is certified in the kernel to 14 digits. | *A Crossing at the Bottom of the Strip*, Theorem 1.1 |
 | Theorem 2.1: The low levels at the logarithmic end | proved | [`low_levels`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Main.lean), [`nullity`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Main.lean) | With multiplicities, and the nullity for every c > 0. | *Which End Is Free?*, Theorem 1.1 |
@@ -256,7 +256,7 @@ Claims without a number:
 | Lemma 9.1 | proved | [`connection`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean) | With the error as a factor. | *One Equation for the Five-Spin Strip*, Lemma 4.1 |
 | Corollary 11.1 | proved | [`winner`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean), [`winner_grids`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) | On the strip and on large grids. | *Three Harmonic Numbers*, Corollary 1.2 |
 | Corollary 11.2 | proved | [`harmonic_difference`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HarmonicGap/Main.lean) | From the phase rule. | *Harmonic Numbers in the Five-Spin Gap*, Theorem 1.1 |
-| Corollary 11.3: Fixed diameter | proved | [`fixed_diameter`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) | With one bound for c for all patterns of the diameter. | *Three Harmonic Numbers*, Corollary 1.3 |
+| Corollary 11.3: Fixed diameter | proved | [`fixed_diameter`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean), [`fixed_diameter_cost`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Cubic.lean) | With one bound for c for all patterns of the diameter. | *Three Harmonic Numbers*, Corollary 1.3 |
 | Corollary 11.4: Reflection | proved | [`reflection`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) |  | *Three Harmonic Numbers*, Corollary 7.2 |
 | Corollary 11.5 | proved | [`integral_lengths`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`integral_winner`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`integral_diameter`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`integral_diameter_one`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean) |  | *One Equation for the Five-Spin Strip*, Corollary 6.1 |
 | Proposition 12.1: Where the mass lies | another way |  | The Lean proof of Theorem 1.3 does not need it. | *Completeness of Separation*, Proposition 2.1 |

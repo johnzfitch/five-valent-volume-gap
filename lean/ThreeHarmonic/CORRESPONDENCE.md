@@ -15,6 +15,17 @@ theorem second_term {p : Fin 3 → ℕ} {p₀ : ℕ} (hp : IsOdd p p₀) :
       (𝓝 (lead p p₀ * (5 * Real.log 2 - 4 + Real.eulerMascheroniConstant + cost p p₀)))
 ```
 
+## *One Phase for the Low Levels*, Corollary 1.2 (the error `O(L⁻³)`)
+
+Status: proved, for every pattern with half-odd common spin
+
+```lean
+-- ThreeHarmonic/Cubic.lean
+theorem second_term_cubic {p : Fin 3 → ℕ} {p₀ : ℕ} (hp : IsOdd p p₀) : ∃ C c₀ : ℝ, 0 < c₀ ∧ ∀ c ∈ Set.Ioo 0 c₀,
+    |spinSigma (quad p p₀) c 0 - (lead p p₀ / len c +
+      lead p p₀ / len c ^ 2 * (5 * Real.log 2 - 4 + Real.eulerMascheroniConstant + cost p p₀))| ≤ C / len c ^ 3
+```
+
 ## Corollary 1.2
 
 Status: proved, on the strip and on large grids
@@ -41,6 +52,16 @@ Status: proved, with one bound for `c` for all patterns of the diameter
 -- ThreeHarmonic/Main.lean
 theorem fixed_diameter {d : ℕ} (hd : 1 ≤ d) : diameter ![0, 1, d, d] = d ∧ ∃ c₀ > (0 : ℝ), ∀ c ∈ Set.Ioo 0 c₀, ∀ o : Fin 4 → ℕ, diameter o = d →
     ¬SameShape o ![0, 1, d, d] → spinSigma ![0, 1, d, d] c 0 < spinSigma o c 0
+```
+
+## *One Phase for the Low Levels*, Corollary 11.3, the harmonic cost
+
+Status: proved
+
+```lean
+-- ThreeHarmonic/Cubic.lean
+theorem fixed_diameter_cost {d : ℕ} (hd : 1 ≤ d) : ∃ (p : Fin 3 → ℕ) (p₀ : ℕ), IsOdd p p₀ ∧ SameShape (quad p p₀) ![0, 1, d, d] ∧
+    lead p p₀ = Real.pi / 2 ∧ cost p p₀ = harmonic (d - 1)
 ```
 
 ## Corollary 7.2

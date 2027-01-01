@@ -143,6 +143,18 @@ theorem family_minimum {Λ : Finset ℤ} (hΛ : Λ.Nonempty) (hodd : ∀ lam ∈
             lam' ∈ Λ ∧ c' ∈ Icc u v ∧ limitValue lam' c' = μ
 ```
 
+## *The Square-Root Law*, Corollary 23.1 (the trial inequality with the limit)
+
+Status: proved: for the spins `(j - 1/2, j, j, j)` the limit of `q₁ / (J √j)` exists for every `c > 0`, with the upper bound for every trial function
+
+```lean
+-- HalfStrip/FamilyUpper.lean
+theorem family_test {c : ℝ} (hc : 0 < c) : ∃ l : ℝ,
+    (∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∃ a₀ : ℝ, ∀ S o₂ o₃ o₄ o₅ : ℕ, IsHalfStep 1 S o₂ o₃ o₄ o₅ → a₀ ≤ pairSum o₂ o₃ → |ratio S o₂ o₃ - c| ≤ δ →
+      |level (gridMatrix 2 2 S o₂ o₃ o₄ o₅) 0 / ((S : ℝ) / 2 * √((secondSmallest o₂ o₃ o₄ o₅ : ℝ) / 2)) - l| ≤ ε) ∧
+    ∀ F, IsTrial F → l ≤ 2 * √2 / c * (stripNorm (stripOp c F) / stripNorm F)
+```
+
 ## Proposition 9.1 (convergent upper bounds)
 
 Status: proved, for polynomials and for rational breakpoints; for `k` counted from zero the dimension suffices when `k + 1 ≤ (D + 1) D`
@@ -321,6 +333,28 @@ def IsParameter (Λ : Finset ℤ) (u v : ℝ) (o : ℕ) (lam : ℤ) (S o₄ : �
 -- HalfStrip/Minimum.lean
 noncomputable def finiteValue (S o₂ o₃ o₄ o₅ : ℕ) : ℝ :=
   level (gridMatrix 2 2 S o₂ o₃ o₄ o₅) 0 / ((S : ℝ) / 2 * √((secondSmallest o₂ o₃ o₄ o₅ : ℝ) / 2))
+```
+
+```lean
+-- SquareRootGrowth/Defs.lean
+def IsTrial (F : ℝ × ℝ → ℝ) : Prop :=
+  ContDiff ℝ 2 F ∧ (∃ s₀, ∀ s t, s₀ ≤ s → 0 ≤ t → t ≤ Real.pi → F (s, t) = 0) ∧
+    (∀ t, 0 ≤ t → t ≤ Real.pi → F (0, t) = 0) ∧ (∀ s, 0 ≤ s → F (s, 0) = 0) ∧
+    ∃ s t, 0 < s ∧ 0 < t ∧ t < Real.pi ∧ F (s, t) ≠ 0
+```
+
+```lean
+-- SquareRootGrowth/Defs.lean
+noncomputable def stripNorm (F : ℝ × ℝ → ℝ) : ℝ :=
+  √(∫ p in Set.Ioi (0 : ℝ) ×ˢ Set.Ioo (0 : ℝ) Real.pi, F p ^ 2)
+```
+
+```lean
+-- SquareRootGrowth/Defs.lean
+noncomputable def stripOp (c : ℝ) (F : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
+  2 * deriv (fun s => deriv (fun t => F (s, t)) p.2) p.1 +
+    Real.sinh p.1 * Real.sin p.2 / 2 *
+      (c ^ 2 + c ^ 4 * Real.cosh p.1 * Real.cos p.2 + 1 / (Real.cosh p.1 - Real.cos p.2) ^ 2) * F p
 ```
 
 ```lean

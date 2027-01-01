@@ -3,7 +3,7 @@ version = "1.0.0"
 defaultTargets = ["VolumeGap", "SharpHalfGap", "UniformGap", "ThreeSpin", "SharpSlope", "LowerDegrees", "SquareRootGrowth",
   "SixCoefficients", "TwoReflections", "ThreePairings", "ConservedQuantity", "PairingMeasurements", "HalfStrip",
   "FixedDifferences", "ZeroWaves", "HarmonicGap", "AngularModes", "FreeEnd", "PhaseRule", "Separation", "ThreeHarmonic",
-  "PrescribedMean", "WaveTransform", "HearingSpins", "LevelCrossing"]
+  "PrescribedMean", "WaveTransform", "HearingSpins", "LevelCrossing", "Papers"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -91,3 +91,6 @@ name = "HearingSpins"
 
 [[lean_lib]]
 name = "LevelCrossing"
+
+[[lean_lib]]
+name = "Papers"

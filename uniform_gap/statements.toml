@@ -17,7 +17,7 @@ This table covers the seventeen current papers. For every theorem, proposition, 
 - **Another way**: the Lean proof of the main theorems does not use this step, so the step itself is not checked.
 - **Not in Lean**: no formal proof.
 
-Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/COVERAGE.md) use. [`lean/FINDINGS.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too.
+Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/COVERAGE.md) use. [`lean/FINDINGS.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too. The files in [`lean/Papers/`](https://github.com/johnzfitch/five-valent-volume-gap/tree/main/lean/Papers) state the theorems and corollaries of each paper with its present numbers.
 
 `statements.py` writes this page from [`statements.toml`](statements.toml) and the papers.
 """
@@ -954,9 +954,9 @@ was = [["patterns", "Theorem 6.1"]]
 
 [[paper.statement]]
 label = "thm:strip:normconv"
-status = "part"
-lean = ["HalfStrip.family_norm_convergence"]
-note = "Lean has the case m = 0. The other patterns should follow from Theorem 22.1 and the count of zero modes."
+status = "proved"
+lean = ["FixedDifferences.inverse_convergence"]
+note = "For all the patterns that it names."
 was = [["strip", "Theorem 8.1"]]
 
 [[paper.statement]]
@@ -967,9 +967,9 @@ was = [["strip", "Corollary 8.2"]]
 
 [[paper.statement]]
 label = "thm:growth:test"
-status = "part"
-lean = ["SquareRootGrowth.family_trial"]
-note = "Lean has the upper limit. That the limit exists is part of Theorem 1.2."
+status = "proved"
+lean = ["HalfStrip.family_test"]
+note = "With the existence of the limit for every c > 0."
 was = [["growth", "Theorem 1.2"]]
 
 [[paper.statement]]
@@ -1009,9 +1009,9 @@ was = [["phase", "Theorem 1.1"]]
 
 [[paper.statement]]
 label = "thm:three:otherth"
-status = "part"
-lean = ["ThreeHarmonic.second_term"]
-note = "Lean has the error o(1/L²). The error O(1/L³) should follow from `effective_length`."
+status = "proved"
+lean = ["ThreeHarmonic.second_term_cubic"]
+note = "With the error O(1/L³)."
 was = [["three", "Theorem 7.1"], ["three", "Theorem 1.1"]]
 
 [[paper.statement]]
@@ -1105,7 +1105,7 @@ was = [["harmonic", "Theorem 1.1"]]
 [[paper.statement]]
 label = "three:diameter"
 status = "proved"
-lean = ["ThreeHarmonic.fixed_diameter"]
+lean = ["ThreeHarmonic.fixed_diameter", "ThreeHarmonic.fixed_diameter_cost"]
 note = "With one bound for c for all patterns of the diameter."
 was = [["three", "Corollary 1.3"]]
 
