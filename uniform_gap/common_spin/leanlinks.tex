@@ -1,37 +1,7 @@
 % Written by uniform_gap/statements.py from statements.toml. Do not edit.
-\makeatletter
 \newcommand{\leancommit}{\href{https://github.com/johnzfitch/five-valent-volume-gap/tree/9c6d9a167928923b48d2086221e667fb50562143/lean}{\texttt{9c6d9a1}}}
 \newcommand{\leanlink}[2]{\href{https://github.com/johnzfitch/five-valent-volume-gap/blob/9c6d9a167928923b48d2086221e667fb50562143/lean/#1}{#2}}
 \newcommand{\leanpaper}{\leanlink{Papers/CommonSpin.lean}{\texttt{lean/Papers/CommonSpin.\allowbreak lean}}}
-% A mark in the right margin. It is set below the first line of the statement and takes no space.
-\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss
-  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}
-\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}
-\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}
-\makeatother
-\leantarget{thm:slope:main}{Papers/CommonSpin.lean\#L24}{Lean}
-\leantarget{thm:slope:finite}{Papers/CommonSpin.lean\#L60}{Lean}
-\leantarget{thm:layers:spin}{Papers/CommonSpin.lean\#L85}{Lean}
-\leantarget{thm:layers:layers}{Papers/CommonSpin.lean\#L109}{Lean}
-\leantarget{thm:layers:sim}{Papers/CommonSpin.lean\#L146}{Lean}
-\leantarget{chirality:lem:grid}{ThreeSpin/Grid.lean\#L16}{Lean}
-\leantarget{prop:chirality:rank}{ThreeSpin/Rank.lean\#L188}{Lean}
-\leantarget{chirality:lem:column}{ThreeSpin/Flat.lean\#L50}{Lean}
-\leantarget{prop:chirality:flat}{ThreeSpin/Flat.lean\#L72}{Lean}
-\leantarget{chirality:lem:interp}{ThreeSpin/InverseInterp.lean\#L183}{Lean}
-\leantarget{prop:chirality:one}{ThreeSpin/Inverse.lean\#L95}{Lean}
-\leantarget{prop:chirality:moment}{ThreeSpin/Wide.lean\#L15}{Lean}
-\leantarget{chirality:lem:lift}{ThreeSpin/Wide.lean\#L43}{Lean, part}
-\leantarget{thm:slope:extension}{Papers/CommonSpin.lean\#L166}{Lean}
-\leantarget{slope:lem:vertical}{SharpSlope/Extension.lean\#L15}{Lean}
-\leantarget{layers:lem:freeze}{LowerDegrees/Freeze.lean\#L335}{Lean}
-\leantarget{thm:slope:opt}{Papers/CommonSpin.lean\#L181}{Lean}
-\leantarget{prop:layers:disk}{LowerDegrees/Layers.lean\#L28}{Lean}
-\leantarget{thm:layers:transition}{Papers/CommonSpin.lean\#L237}{Lean}
-\leantarget{prop:layers:value}{LowerDegrees/DiskCheck.lean\#L60}{Lean}
-\leantarget{thm:chirality:symmetric}{Papers/CommonSpin.lean\#L256}{Lean}
-\leantarget{thm:chirality:complex}{Papers/CommonSpin.lean\#L279}{Lean}
-\leantarget{thm:chirality:arithmetic}{Papers/CommonSpin.lean\#L322}{Lean}
 \newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
 \toprule

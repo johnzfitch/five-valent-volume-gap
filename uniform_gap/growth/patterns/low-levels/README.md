@@ -2,7 +2,7 @@
 
 A draft of 31 December 2026. No independent expert has read it, and there is no formal proof.
 
-- *Low Levels at Fixed Common Spin*, 27 pages: [`low_levels.pdf`](low_levels.pdf), source [`low_levels.tex`](low_levels.tex)
+- *Low Levels at Fixed Common Spin*, 28 pages: [`low_levels.pdf`](low_levels.pdf), source [`low_levels.tex`](low_levels.tex)
 
 T is the equal-weight operator. Fix the common spin J and the differences of the four outer spins, and let the outer spins grow. Put A = ½(j₂ + j₃ + j₄ + j₅) + 1. A phase made of gamma functions gives a list of predictions 2rp. Here r runs over the weights J, J − 1, … > 0, and for each r there is a sequence of frequencies p.
 

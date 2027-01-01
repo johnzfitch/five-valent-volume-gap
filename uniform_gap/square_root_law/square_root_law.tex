@@ -79,7 +79,7 @@ $q_1/J$? Numerical experiments suggested looking near $J=2\sqrt j$. We show that
 scale $q_1/J$ has the order $\sqrt B$ whenever the outer spins are close to each other, and we
 identify the limits of all low levels.
 
-\begin{theorem}{Growth for spins of bounded diameter}{diameter:th}\lean{thm:diameter:th}
+\begin{theorem}{Growth for spins of bounded diameter}{diameter:th}
 Fix $D_0<\infty$ and $0<c_0<c_1<\infty$. Suppose the four outer
 spins differ pairwise by at most $D_0$, their sum plus $J$ is integral,
 and $c_0\sqrt B\le J\le c_1\sqrt B$. Then for $B$ sufficiently large
@@ -129,7 +129,7 @@ and $(0,\pi)$, with
 \end{equation}
 Testing in the interior shows closability. Use the same symbol for the closure.
 
-\begin{theorem}{The limits of all low levels}{patterns:main}\lean{thm:patterns:main}
+\begin{theorem}{The limits of all low levels}{patterns:main}
 The graph domain embeds compactly into $\HH$. If $\sigma_i(c)$
 are the positive singular values in increasing order, with
 multiplicity, then
@@ -161,7 +161,7 @@ The simplest case is $m=0$, $n=\half$. The pairs are
 with $a=2j+1$ and $K$ a positive integer. For $\lambda=1$ this is \eqref{growth:family}.
 There is one singular corner, and no condition at $t=\pi$.
 Write $\LL_{c,\lambda}$ and $\sigma_k(c,\lambda)$ in this case.
-\begin{corollary}\label{thm:strip:main}\lean{thm:strip:main}
+\begin{corollary}\label{thm:strip:main}
 Fix an odd integer $\lambda$ and take $m=0$, $n=\half$. The operator $\LL_{c,\lambda}$ is
 bounded below in norm, and
 \[
@@ -1326,7 +1326,7 @@ We now use an infinite comparison chain in the $k$ direction.
 The reason is that near the far end of the first rows the error
 in replacing its links by $1/2$ need not be small.
 
-\begin{lemma}\label{diameter:wave}\lean{diameter:wave}
+\begin{lemma}\label{diameter:wave}
 Let $C$ be the zero-diagonal tridiagonal matrix on $n,n+1,\ldots$
 with links $A_k^{(n)}$, and $\mathsf U_t$ the Chebyshev polynomial
 of the second kind. Uniformly in $k$,
@@ -1366,7 +1366,7 @@ Interpolation gives $\ell^8$ norm $O(\rho^{7/8}A)$.
 Sum the two geometric series on either side of $\rho=1/(1+t)$.
 \end{proof}
 
-\begin{lemma}\label{diameter:base}\lean{diameter:base}
+\begin{lemma}\label{diameter:base}
 Let $\varepsilon$ be $\eta$ plus the maximum in \eqref{diameter:small},
 so $\varepsilon=o(1)$. For every fixed $C_0$,
 \[
@@ -1642,7 +1642,7 @@ asymptotic to $\sqrt z$. Integrating the derivatives of the mesh
 coordinates gives widths comparable to
 $((1+i)(K+1+i))^{-1/2}$ and $((1+l)(N_J-l))^{-1/2}$, respectively.
 
-\begin{lemma}\label{patterns:cells}\lean{patterns:cells}
+\begin{lemma}\label{patterns:cells}
 For $F\in\CC$, sampling $v_{il}=2F(s_i,t_l)$ on $S$ and setting $\xi=D_S^{-1}v$ gives
 $P_a\xi\to F$ and $Q_a A_a\xi\to\LL F$ strongly.
 For $\xi=D_S^{-1}v$ with bounded $\norm\xi+\norm{A_a\xi}$, the inputs $P_a\xi$ are
@@ -1784,7 +1784,7 @@ Here $I$ is the double integral
   I h(s,t)=\int_0^s\!\int_0^t h(x,y)\dd y\dd x .
 \]
 
-\begin{lemma}\label{strip:local}\lean{strip:local}
+\begin{lemma}\label{strip:local}
 Every limit in \cref{patterns:cells} belongs to $\DD$ with $\LL F=G$.
 Every member of $\DD$ supported in bounded $s$ is a graph limit
 of elements of $\CC$.
@@ -1874,7 +1874,7 @@ $\partial_t=w\partial_v$. The cutoff commutator is controlled by
 the local derivative. We will prove the following
 assertion. It concerns only $\mathcal Z$ and \eqref{strip:tail}, and so it serves for all $m,n$ with
 $\lambda$ odd.
-\begin{proposition}{Smooth functions suffice at infinity}{strip:core}\lean{prop:strip:core}
+\begin{proposition}{Smooth functions suffice at infinity}{strip:core}
 Let $\lambda$ be odd. Every $f$ satisfying \eqref{strip:tail} is approximable in $\mathcal X$ with
 $\mathcal Z$-images converging in $\mathcal Y$ by smooth functions supported in
 bounded intervals of $U\ge c+1$ and vanishing on $v=-c$.
@@ -2325,7 +2325,7 @@ Here we treat a corner with two prescribed traces. The following
 quantitative form will be useful when the strip parameter tends
 to zero.
 
-\begin{lemma}\label{patterns:corner}\lean{patterns:corner}
+\begin{lemma}\label{patterns:corner}
 On $(0,1)^2$ suppose $d\ge0$ is integral, $F$ is continuous up to
 the boundary, zero on both axes, $F=O(r^\alpha)$ for some $\alpha>0$,
 and $P_d F=f\in L^2$ in distributions. There are $d$ linear
@@ -2558,7 +2558,7 @@ traces. For odd $\lambda$ \cref{prop:strip:core}
 now supplies graph approximation supported in
 bounded intervals of $U\ge c+1$ with the lower trace zero.
 
-\begin{proposition}{Smooth functions suffice for even shifts}{patterns:even}\lean{prop:patterns:even}
+\begin{proposition}{Smooth functions suffice for even shifts}{patterns:even}
 For $\lambda=2k$ integral even, the same conclusion holds with
 both traces zero. Moreover for such tails
 \begin{equation}\label{patterns:rotation}
@@ -2685,7 +2685,7 @@ interior testing give the assertion.
 
 \section{Convergence in operator norm}\label{patterns:S6}\label{strip:S8}
 
-\begin{theorem}{Norm convergence with the kernel}{patterns:norm}\lean{thm:patterns:norm}
+\begin{theorem}{Norm convergence with the kernel}{patterns:norm}
 In the cell embeddings,
 \[
  \mathcal R_a=P_a(1+A_a^* A_a)^{-1}P_a^*
@@ -2751,7 +2751,7 @@ If there is no kernel, the squares can be inverted themselves. Write
  \mathcal K(c)=(\LL^*\LL)^{-1}
 \]
 on $\HH$. Thus the finite inverse is zero off the embedded input space.
-\begin{corollary}\label{thm:strip:normconv}\lean{thm:strip:normconv}
+\begin{corollary}\label{thm:strip:normconv}
 Suppose that $m=0$, or that $J$ is integral with two outer spins of each residue, the integers
 paired first. Then $\mathcal K(c)$ exists and is compact, positive and injective. If $a\to\infty$
 and $c_a\to c>0$, then $\norm{\mathcal K_a-\mathcal K(c)}\to0$ in operator norm.
@@ -2789,7 +2789,7 @@ but not in norm \cite[Theorem 1.2]{CGJ2023}. For lattice Schr\"odinger operators
 Tadano proved convergence in norm \cite{NT2021}. Here it comes from the compactness in
 \cref{patterns:cells}.
 
-\begin{corollary}\label{strip:min}\lean{strip:min}
+\begin{corollary}\label{strip:min}
 Fix a closed interval $[u,v]\subset(0,\infty)$ of positive
 length and a finite nonempty set $\mathcal O$ of odd integers.
 At each $j$ minimise $q_1/(J\sqrt B)$ in \eqref{strip:family} over
@@ -2822,7 +2822,7 @@ data explicitly and determines which angular modes they supply.
 \section{A convergent family of upper bounds}\label{strip:S9}
 
 Take $m=0$, $n=\half$ in this section. Every function in $\DD$ gives an upper bound.
-\begin{corollary}\label{thm:growth:test}\lean{thm:growth:test}
+\begin{corollary}\label{thm:growth:test}
 Suppose $K/\sqrt a\to c>0$ in \eqref{growth:family}. For every nonzero $C^2$ function on the
 closed strip supported in bounded $s$, with $F(0,t)=F(s,0)=\nobreak0$,
 \begin{equation}\label{growth:upper}
@@ -2846,7 +2846,7 @@ $H=1+x^2-2x\cos t$. Take
 The polynomials may be global. Continuous piecewise polynomials
 on a fixed finite partition are also allowed.
 
-\begin{proposition}{Convergent upper bounds}{strip:polyprop}\lean{prop:strip:polyprop}
+\begin{proposition}{Convergent upper bounds}{strip:polyprop}
 Compute $\sigma_k$ by min--max in \eqref{strip:poly} for increasing $D$,
 starting when the dimension is at least $k$. The results converge
 monotonically from above to $\sigma_k(c,\lambda)$, uniformly on compact
@@ -3006,6 +3006,11 @@ there are $m$ of them, one for each bound state of a $\sech^2$ potential. This i
 number of free entries in the first row of the grid.
 
 \paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
 Three further Codex sessions read the whole first draft, three the whole second one, and two more read
 these two together. One examined the count of the levels, in the form that the second draft gave it.
 Five further Codex sessions reviewed versions of the third draft, and two more read it together
@@ -3035,7 +3040,7 @@ the fourth draft and \emph{Which End Is Free?}, now in \cite{OnePhase}, and foun
 and the second proof of kernel stability mentioned in \cref{patterns:S6}, with an exact test on $154$ finite
 grids. The Claude session read the additions and repeated the test.
 
-Another Claude session put the four drafts together. It removed what was stated or proved twice. The count of
+At my request another Claude session put the four drafts together. It removed what was stated or proved twice. The count of
 the levels in \cref{thm:diameter:th} now follows from the compactness in \cref{patterns:cells}, where the
 second draft rounded corners of rectangles. The inverses of the squares now converge by
 \cref{thm:patterns:norm} and functional calculus, where the third draft repeated the variational
@@ -3043,7 +3048,8 @@ argument. The second proof of kernel stability and the specification of the earl
 mentioned. The session added \cref{new:corners}, which joins the cores of the third and fourth drafts.
 A further Claude session read the arguments that are new here, without seeing how they came about, and compared the limits with finite
 grids. It found no error, and a few reasons that were missing are now given.
-The paper has not yet been read by an independent human expert. 
+The paper has not yet been read by an independent human expert.
+Responsibility for the content, and for any error that remains, is mine. 
 
 \paragraph{The programs.}
 The names above are paths in the folder \texttt{uniform\_gap} of the repository. Only the bound
@@ -3051,10 +3057,9 @@ The names above are paths in the folder \texttt{uniform\_gap} of the repository.
 
 \paragraph{Proofs in Lean.}
 All theorems and corollaries of this paper are also proved in Lean~4 with its library Mathlib.
-Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+Anthropic's Claude wrote these proofs in Claude Code sessions that I ran in December 2026. They are in the folder \texttt{lean/} of the
 repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
-theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
-of a statement, and \textsf{part} means that Lean has only a part of it. The links keep to one state of the repository,
+theorems and corollaries have the numbers of this paper. The links in the table keep to one state of the repository,
 the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
 axioms. The finite computations run again in Lean's kernel, so the Lean proofs do not depend on the programs above. No independent human expert has compared the
 Lean statements with the text. The table has all numbered statements. The last rows are steps that Lean does not check, because its

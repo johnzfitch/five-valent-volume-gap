@@ -1611,12 +1611,18 @@ A later paper proves \eqref{xyz} and the expansion to every order in $1/A$ \cite
 levels of $(2T/A)^2$ by exactly $2xyz/A$ \cite[Theorem 1.1]{Mirror}. For $J=2$ the coefficient of $xyz/A$ depends on $p$, and \cite[Theorem 1.3]{Mirror} has the first correction for every $J$. The product $xyz$ appears naturally, since the change $j\mapsto-1-j$ of all four outer spins changes the signs of $A,x,y,z$ and does not change their Casimir numbers $j(j+1)$.
 
 \section{How the results were found, and the use of AI}\label{history}
-A session of Anthropic's Claude had guessed the rule \eqref{rule} from numbers \cite{Numbers}. Two sessions of OpenAI's Codex then proved it independently of each other. One proof is \cite{Two}. The other one is here. That session found the integral \eqref{field} and its two readings, and the count with the test functions of
+I had asked whether the numbers of the earlier papers follow a pattern, and a session of Anthropic's Claude guessed the rule \eqref{rule} from them \cite{Numbers}. Two sessions of OpenAI's Codex, which I ran side by side, then proved it independently of each other. One proof is \cite{Two}. The other one is here. That session found the integral \eqref{field} and its two readings, and the count with the test functions of
 \cref{traces}. Later it found the argument of \cref{shape,double,group} for a bounded interval. It wrote the results down in three short papers. Separate Codex sessions reviewed each of them.
 
 \paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
 A Claude session read the three papers line by line and found no error. It derived the algebraic steps again and followed the estimates, but did not derive all of them a second time. It joined the papers to this one, with one notation, wrote \cref{rulesec,matrix,later,numbers} and \texttt{levels.py}, and tested the results with it. It saw
 \eqref{xyz} in the numbers, and a later Codex session proved it \cite{Mirror}. It searched the literature, and the outside references and \cref{fig:levels} are its work. No independent human expert has read the paper yet, and it has not been formalised.
+Responsibility for the content, and for any error that remains, is mine.
 
 \begin{thebibliography}{99}\small
 

@@ -24,13 +24,13 @@ Five of the papers were put together from eighteen drafts, and the Lean proofs w
 
 Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github.com/johnzfitch/five-valent-volume-gap/tree/main/lean/Papers). It states the theorems and corollaries under the numbers of the paper, and each one is closed by the theorem named here.
 
-`statements.py` writes this page from [`statements.toml`](statements.toml) and the papers. It also writes `leanlinks.tex` in the folder of each of the thirteen papers, with the links in the margins and the table near the end of the PDF. They lead to one fixed commit, the `commit` in `statements.toml`.
+`statements.py` writes this page from [`statements.toml`](statements.toml) and the papers. It also writes `leanlinks.tex` in the folder of each of the thirteen papers, with the table near the end of the PDF. Its links lead to one fixed commit, the `commit` in `statements.toml`.
 """
 waiting = """
 Names without a link belong to libraries that are not public yet:
 """
 
-# The marks and tables in the PDF files lead to this commit. Change it only together with the PDF files.
+# The tables in the PDF files lead to this commit. Change it only together with the PDF files.
 commit = "9c6d9a167928923b48d2086221e667fb50562143"
 
 [libraries] # true once the library is in lean/

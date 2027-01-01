@@ -82,7 +82,7 @@ directly to measure either adjacent pairing in the same state. The full permutat
 spectrum \cite[Lemma 2.1]{Uniform} uses an extra unitary transformation. So one cannot infer the
 distribution of the third pairing in that state just by permuting the spins.
 
-\begin{theorem}{One variable for three pairings}{law}\lean{thm:law}
+\begin{theorem}{One variable for three pairings}{law}
 Let $\Psi$ be a unit eigenvector at a fixed positive index of
 $8T$, or at its negative. Put $X=X_{23}$.
 For any fixed ordered product $W$ of continuous functions of
@@ -176,7 +176,7 @@ initial segment. A rule of the same form, with a logarithm and the argument of a
 earlier for three quarks in quantum chromodynamics \cite[eq.~(4.81)]{BDKM1999}. The theorem does not say that two levels with the same leading value
 $2\pi r(j-\delta_r/2)$ separate. So we show this first.
 
-\begin{lemma}[Simple levels]\label{simple}\lean{simple}
+\begin{lemma}[Simple levels]\label{simple}
 For distinct records in a fixed finite list, the numbers $2rp$ differ by at least a constant times
 $L^{-4}$. Consequently every fixed initial segment of the positive spectrum is simple for large $M$.
 \end{lemma}
@@ -299,7 +299,7 @@ The following estimate involves just three spins. Use orthogonal projections $P,
 pair-spin spaces in $V_2\otimes V_3$ and $V_3\otimes V_4$, respectively. Write $d_i=\dim V_i$ and
 $p,q$ for the two ranks on their own pairs.
 
-\begin{lemma}[Two overlapping pairs]\label{unc}\lean{unc}
+\begin{lemma}[Two overlapping pairs]\label{unc}
 On the full product space, with any spectator factors,
 \begin{equation}\label{rank}
                        \norm{QP}\le\sqrt{pq/(d_2 d_4)} .
@@ -437,7 +437,7 @@ records. If this requires putting $45$ first, its exponent differs from $X$ by $
 record is a record together with the sign of the eigenvalue, written as $(r,g)$ with $g$ positive or
 negative.
 
-\begin{corollary}\label{off}\lean{off}
+\begin{corollary}\label{off}
 For two fixed signed records,
 \[
  \lim\langle\Psi_{r,g},W\Psi_{r',g'}\rangle
@@ -610,14 +610,20 @@ of \cite[Corollary 1.2]{OnePhase} come from these shares. The other two cyclic o
 other two shares in the same way \cite[Theorem 5.1]{Measure}.
 
 \section{How the results were found, and the use of AI}\label{history}
-A session of Anthropic's Claude guessed the phase rule \eqref{rule} from numbers and wrote it down in
-a note \cite{Numbers}. Two separate sessions of OpenAI's Codex proved it in different ways. One of
+I had asked whether the numbers of the earlier papers follow a pattern. A session of Anthropic's Claude
+guessed the phase rule \eqref{rule} from them and wrote it down in a note \cite{Numbers}. Two separate
+sessions of OpenAI's Codex, which I ran side by side, proved it in different ways. One of
 the proofs is in \cite{Two}. The other session then asked what the three splittings, which had only
 appeared in a phase, measure in one eigenstate. It found \cref{thm:law}, its proof and
 \cref{off}, wrote the program \texttt{measure.py}, and first wrote Sections 1 to 6. It ended with the
 question what is left on the scale of one.
 
 \paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
 Another Codex session reviewed the draft. The Claude session then read it line by line and derived
 its main steps again. In Codex's draft \cref{wave} rests on its own proof of the phase rule, in a companion
 paper. The Claude session based it on \cite{Two} instead and rewrote the proof of the lemma for this
@@ -625,15 +631,14 @@ purpose. \Cref{simple} is taken from the companion paper. The Claude session als
 \cref{unc} on $48$ pairs of projections. It found the observation of \cref{left}, first by the rough
 argument given there and then in the numbers. It searched the literature, added the outside
 references except \cite{Beukers1979} with the sentences that go with them, drew
-\cref{fig:law}, and set the paper in its present form. The paper has not yet been read by an
-independent human expert.
+\cref{fig:law}, and set the paper in its present form. The paper has not yet been read by an independent human expert.
+Responsibility for the content, and for any error that remains, is mine.
 
 \paragraph{Proofs in Lean.}
 \Cref{thm:law} is also proved in Lean~4 with its library Mathlib.
-Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+Anthropic's Claude wrote these proofs in Claude Code sessions that I ran in December 2026. They are in the folder \texttt{lean/} of the
 repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
-theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
-of a statement, and \textsf{part} means that Lean has only a part of it. The links keep to one state of the repository,
+theorems and corollaries have the numbers of this paper. The links in the table keep to one state of the repository,
 the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
 axioms. No independent human expert has compared the
 Lean statements with the text. The table has all numbered statements. In the last row Lean's proof goes another way.

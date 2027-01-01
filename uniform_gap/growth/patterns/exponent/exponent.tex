@@ -907,10 +907,15 @@ Both parts of \cref{thm:crossed} were tested for all positive levels at $A=2,3,4
 A session of OpenAI's Codex found \cref{thm:main,thm:low,thm:odd} and wrote them down in four papers, one after the other. The first one explained why two neighbouring digammas occur, and proved the expansion of the energy. The second one found the equation in the exponent, the third one the reading of the phase, and the fourth one the missing poles. Separate Codex sessions reviewed each of them.
 
 \paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
 A session of Anthropic's Claude read the four papers line by line and found no error. It followed the estimates without deriving all of them a second time. It solved the equation in the exponent again with a program of its own, and tested all statements on finite matrices. When it read the equation at whole numbers, it found the symmetry under the change of the
 pairs in numbers. \Cref{thm:crossed} and its proof in \cref{whole} are its work. A second Claude session then checked this theorem from the definition of $T$, with programs of its own. It found that the first version did not fix the signs of the basis, and that the statement on the pairs $34$ and $52$ lacked a proof. Both are corrected. The proof of the sign $(-1)^{j-1}$ is also its work, and the
-first session checked it. The first session also joined the papers to this one with one notation, wrote \cref{intro,whole,numbers} and \texttt{moments.py}, and made \cref{fig:poles}. The core of \texttt{equation.py} is a program of the Codex session. It searched the literature, and the outside references are its work. The paper has not yet been read by an
-independent human expert, and it has not been formalised.
+first session checked it. The first session also joined the papers to this one with one notation, wrote \cref{intro,whole,numbers} and \texttt{moments.py}, and made \cref{fig:poles}. The core of \texttt{equation.py} is a program of the Codex session. It searched the literature, and the outside references are its work. The paper has not yet been read by an independent human expert, and it has not been formalised.
+Responsibility for the content, and for any error that remains, is mine.
 
 \begin{thebibliography}{99}\small
 

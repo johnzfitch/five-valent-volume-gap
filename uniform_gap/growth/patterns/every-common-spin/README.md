@@ -2,7 +2,7 @@
 
 A note of 31 December 2026. A session of Anthropic's Claude found what is in it and wrote it, when it looked for exact forms of the numbers in the earlier papers. Its two formulas started as guesses from numbers. **The phase, and the half of the closed formula that had no proof, are now proved in a later draft:**
 
-- *Two Reflections at Fixed Common Spin*, 15 pages: [`reflections.pdf`](reflections.pdf), source [`reflections.tex`](reflections.tex)
+- *Two Reflections at Fixed Common Spin*, 16 pages: [`reflections.pdf`](reflections.pdf), source [`reflections.tex`](reflections.tex)
 
 No independent expert has read the draft. Its theorem is proved in Lean 4. [The table](../../../statements.md#two-reflections-at-fixed-common-spin) has the name of each Lean theorem. The search for the least gaps below is still only a search.
 

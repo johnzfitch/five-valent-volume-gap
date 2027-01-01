@@ -41,7 +41,7 @@ no type, and its imbalance is $0$.
 
 \subsection{Reduction}
 
-\begin{lemma}[All-tall pairings]\label{lem:alltall}\lean{lem:alltall}
+\begin{lemma}[All-tall pairings]\label{lem:alltall}
 If in some ordered pairing both zigzags have imbalance $0$ or $+1$, then $B$ is injective,
 and $\lambda(T)=\smin(B)$ if $T\ne0$.
 \end{lemma}
@@ -62,7 +62,7 @@ one-parameter families in which only one leg differs from the others, by $-\frac
 the smallest leg) or $+\frac12$ (Tp, the largest). For example,
 $(\frac32;1,\frac32,\frac32,\frac32)$ has the gaps $\frac12,0,0$ and lies in Tm.
 
-\begin{lemma}[Regimes]\label{lem:regimes}\lean{lem:regimes}
+\begin{lemma}[Regimes]\label{lem:regimes}
 Sort $j_2\le j_3\le j_4\le j_5$ and put $g_1=j_3-j_2$, $g_2=j_4-j_3$, $g_3=j_5-j_4$; then
 $g_1+g_3\equiv\frac12\pmod1$. Every tuple falls in exactly one of the following regimes,
 and in the pairing listed both zigzags have imbalance in $\{0,1\}$.
@@ -104,7 +104,7 @@ The census of all $54\,019$ tuples with spins at most $20$ (legs $2$--$5$ sorted
 $\dim\Inv\ge2$) confirms the types of all zigzags that have a column, the
 imbalances and the ratio hypotheses below in exact arithmetic.
 
-\begin{proposition}{The coupling identity}{coupling32}\lean{prop:coupling32}
+\begin{proposition}{The coupling identity}{coupling32}
 On the columns of zigzag $0$, $N^TN=\frac43D_0^TD_0+\diag(\Lambda)$ with
 $\Lambda_c=n^+_c{}^2+n^-_{c+1}{}^2-\frac43(q_c^2+p_{c-1}^2)=\Lambda^1_c+\Lambda^2_c$,
 \[
@@ -116,7 +116,7 @@ $\Lambda_c=n^+_c{}^2+n^-_{c+1}{}^2-\frac43(q_c^2+p_{c-1}^2)=\Lambda^1_c+\Lambda^
 This is \cref{prop:zigzag} with $\mathsf r=F(0)/F(-1)=\frac43$. The formula holds at every
 column, the ends included, because the link of a missing row vanishes.
 
-\begin{corollary}\label{cor:FW}\lean{cor:FW}
+\begin{corollary}\label{cor:FW}
 Let $F_0\ge1/\lambda_{\min}(D_0^TD_0)$, $F_1\ge1/\lambda_{\min}(D_1^TD_1)$ and
 $C_\Lambda \ge\sup_xx^T\Lambda x/|D_0x|^2$ ($C_\Lambda =0$ if $\Lambda\le0$). Then for every $\tau>0$,
 \[
@@ -137,7 +137,7 @@ norm of $\Lambda^{+1/2}D_0^{-1}$ by its Frobenius norm.
 Each lemma uses only the explicit inverse of a bidiagonal path. For a row $R_b$ write
 $r_b=p_b^2/q_b^2$ (same-row ratio) and $\bar r_b=p_b^2/q_{b+1}^2$ (same-column ratio).
 
-\begin{lemma}[CR chains]\label{lem:CR}\lean{lem:CR}
+\begin{lemma}[CR chains]\label{lem:CR}
 If $D$ is square with $(Dx)_{R_b}=q_bx_b+p_bx_{b+1}$, then for $k\ge c$
 \[
   |(D^{-1})_{ck}|=q_c^{-1}\prod_{t=c}^{k-1}\sqrt{\bar r_t}.
@@ -149,13 +149,13 @@ $F=\sum_k\Phi_k$, $\Phi_k=(p_{k-1}^2\Phi_{k-1}+1)/\ell_k$, and the backward recu
 $R_c=(1+p_c^2R_{c+1})/\ell_c$ (exact-product form).
 \end{lemma}
 
-\begin{lemma}[RC chains]\label{lem:RC}\lean{lem:RC}
+\begin{lemma}[RC chains]\label{lem:RC}
 If the rows $R_{\rm lo},\dots,R_{\rm hi}$ are matched to the columns above them by $p$, then
 $|E_{c,i}|=p_i^{-1}\prod_{t=i+1}^{c-1}q_t/p_t$ for $i<c$; if every $r_t\ge1$, then
 $1/\lambda_{\min}\le\sum_i(\mathrm{hi}-i+1)/p_i^2$ and $R_c\le\sum_{i<c}1/p_i^2$.
 \end{lemma}
 
-\begin{lemma}[Tall chains]\label{lem:tall}\lean{lem:tall}
+\begin{lemma}[Tall chains]\label{lem:tall}
 If the rows are $R_{\rm lo},\dots,R_{\rm hi}$, the columns $C_{\rm lo+1},\dots,C_{\rm hi}$,
 and $r_t$ is strictly decreasing on the interior rows, then
 $1/\lambda_{\min}(D^TD)\le\sum_{i<\mathrm{hi}}(\mathrm{hi}-i)/p_i^2+\sum_{i>\mathrm{lo}}(i-\mathrm{lo})/q_i^2$.
@@ -242,7 +242,7 @@ $3.7774$ exceeds the constant $3.7$ of \cref{thm:z32}.
 
 Beyond the box we use a sufficient condition that needs no choice of $\tau$.
 
-\begin{lemma}\label{lem:sufficient}\lean{lem:sufficient}
+\begin{lemma}\label{lem:sufficient}
 Let $\lambda_*=(3.7/8)^2$ and $\mathcal C=\lambda_*[F_0+\frac73F_1+C_\Lambda F_1]$. If $\mathcal C\le1$, then
 $\smin(B)^2\ge \lambda_*$.
 \end{lemma}

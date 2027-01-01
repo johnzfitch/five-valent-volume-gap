@@ -101,7 +101,7 @@ extension by zero first. Write $T=T_I$ for the whole end $I$. The \emph{cost} $C
 over unit data on $K$ of the least $L^2$ norm of a zero mode with this mean. It is infinite if some
 datum is not a mean. As $\J$ is an isometry, a cost of one is the best possible.
 
-\begin{theorem}{Left end}{left}\lean{thm:left}
+\begin{theorem}{Left end}{left}
 The full mean $T$ is injective and has closed range of codimension $n$. The obstruction space
 $\N=\ker T^*$ consists of analytic functions in the open end, analytic also in $z=\ee^{-s}$ at $z=0$
 with zero constant term. \Cref{count} constructs a basis by solving $n$ linear problems. For each
@@ -117,7 +117,7 @@ and
 For $n=0$ the costs stay bounded even on the entire end.
 \end{theorem}
 
-\begin{theorem}{Right end}{right}\lean{thm:right}
+\begin{theorem}{Right end}{right}
 For every finite $Y$ the range of $T_{(-\infty,Y)}$ is dense and proper. Fix a smooth unit $L^2$
 bump $\eta$ supported in $(0,1)$. One impossible mean on this interval is
 \[
@@ -647,7 +647,7 @@ construction there controls one family of nearly impossible means and does not r
 still greater cost. It is also open whether the means on the full right end are dense.
 
 \section{How the results were found, and the use of AI}\label{history}
-The paper answers a question that \cite{Waves} left open. A session of OpenAI's Codex had been asked
+The paper answers a question that \cite{Waves} left open. I had asked a session of OpenAI's Codex
 to look back over the older papers of this series for mistakes. While it compared the estimates at
 the two corners, it found that they determine the number of missing means. Its first proof used the
 global estimate of \cite[Lemma 3.1]{OnePhase}. The session then audited its own paper. In doing so it
@@ -657,20 +657,23 @@ checks the algebra of the bound states, the traces and the ranks in exact arithm
 $0\le m\le n\le12$.
 
 \paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
 Codex wrote \cref{corn,midpoint,count,costs,rightend}, both theorems and most of \cref{answer}. A
 session of Anthropic's Claude then read the paper line by line and derived its main steps again. It
 wrote \texttt{count.py}, whose first version had an error in the trial functions for one corner. It
 also found the closed form of the traces and the observation of \cref{orders}, searched the
 literature, added the outside references with the sentences that go with them, drew
-\cref{fig:corners}, and set the paper in its present form. The paper has not yet been read by an
-independent human expert.
+\cref{fig:corners}, and set the paper in its present form. The paper has not yet been read by an independent human expert.
+Responsibility for the content, and for any error that remains, is mine.
 
 \paragraph{Proofs in Lean.}
 Both theorems of this paper are also proved in Lean~4 with its library Mathlib.
-Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+Anthropic's Claude wrote these proofs in Claude Code sessions that I ran in December 2026. They are in the folder \texttt{lean/} of the
 repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
-theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
-of a statement. The links keep to one state of the repository,
+theorems and corollaries have the numbers of this paper. The links in the table keep to one state of the repository,
 the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
 axioms. No independent human expert has compared the
 Lean statements with the text. The table has all numbered statements. The last rows are steps that Lean does not check, because its

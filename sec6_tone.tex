@@ -35,7 +35,7 @@ certifies every tuple.
 In the theorem, cases (a) to (d) fix $j_1$, cases (e) to (g) hold for every $j_1$ on a
 class of tuples, and case (h) is a finite range of spins.
 
-\begin{theorem}{The gap at equal weights}{tone}\lean{thm:tone}
+\begin{theorem}{The gap at equal weights}{tone}
 Every nonzero eigenvalue of $8T$ satisfies $q\ge q_*$ in each of the following cases.
 \begin{enumerate}
 \item[(a)] $j_1=\frac12$, with $q_*=6\sqrt2/\pi=2.7009$ \textup{(}\cref{thm:B2}\textup{)}.
@@ -105,7 +105,7 @@ $32,32,80$ of $8T$ become the squared Stark links $\frac83,1,\frac43$: the two l
 $H(3,0)$ for the pair $(1,1)$, and between them the one link of $H(\frac52,\frac12)$ for
 the pair $(\frac12,1)$.
 
-\begin{theorem}{Heron--Stark congruence}{heron-stark}\lean{thm:heron-stark}
+\begin{theorem}{Heron--Stark congruence}{heron-stark}
 For every spin tuple and the pairing $(23|45)$, the entrywise nonnegative matrix $W$ of $T$
 satisfies $W=\frac14SW_0S$, where $W_0=P_RKP_R$ is the compression to the region $R$
 of the Kronecker sum $K=H(n_1,m_1)\otimes1+1\otimes H(n_2,m_2)$ on the rectangle, and
@@ -132,7 +132,7 @@ two-dimensional problem is in two things: the cut $P_R$, which comes from the tr
 inequalities of the recoupling, and the cost of the rescaling $S$. The next two lemmas
 bound that cost.
 
-\begin{lemma}[Scaling with kernels]\label{lem:scalekernel}\lean{lem:scalekernel}
+\begin{lemma}[Scaling with kernels]\label{lem:scalekernel}
 For any real matrix $B$ and positive diagonal $S_E$, $S_O$, every nonzero singular value
 of $S_EBS_O$ is at least $\min S_E\cdot\min S_O$ times the smallest nonzero singular
 value of $B$.
@@ -145,7 +145,7 @@ has the kernel of $M$, so Courant--Fischer on the range compares its nonzero eig
 with those of $M$. Apply this twice.
 \end{proof}
 
-\begin{lemma}[The cost of the rescaling]\label{lem:mu}\lean{lem:mu}
+\begin{lemma}[The cost of the rescaling]\label{lem:mu}
 Suppose that the region has sites of both colours. (Otherwise $T=0$, and there is nothing
 to prove.) Let $\mu=\min_{\rm one\ colour}\vartheta^2\cdot\min_{\rm other\ colour}\vartheta^2$. Then
 $\mu\ge(2s+2)\Phi_s\ge8s(s+1)/\pi$, where $\Phi_s=2s$ for integer $s$ and
@@ -188,7 +188,7 @@ $k$ is closed exactly when no cut site has colour $k$. In \cref{fig:grid}, for e
 both walls and the corner have colour $0$, so the class of the open sites, on the
 middle diagonal, is closed.
 
-\begin{theorem}{Closed regions}{closed}\lean{thm:closed}
+\begin{theorem}{Closed regions}{closed}
 Suppose that the region has sites of both colours, that a colour class $C$ is closed, and
 that either $N_1+N_2$ is odd or one of the two pairs contains a spin $\frac12$. Then every nonzero singular value of the bipartite
 block of $W_0$ is at least $1$, and every nonzero eigenvalue satisfies
@@ -215,7 +215,7 @@ The reason is that the end components of its eigenvectors are Clebsch--Gordan we
 They are largest in the middle of the spectrum and decrease away from it. So a vector
 that vanishes at the end cannot concentrate on the eigenvalue closest to the shift.
 
-\begin{lemma}[One-sided Stark bound]\label{lem:onesided}\lean{lem:onesided}
+\begin{lemma}[One-sided Stark bound]\label{lem:onesided}
 Let $H=H(n,m)$ have even dimension $N$. If $\psi$ vanishes at one end site of the
 chain, then $\|(H\pm1)\psi\|\ge\|\psi\|$.
 \end{lemma}
@@ -230,7 +230,7 @@ When no colour class is closed but a leg carries spin $\frac12$, the block is no
 restriction of $H'\pm1$. It is a shifted window of it: rows $[a+1,b+1]$ against columns
 $[a,b]$. These windows have a uniform bound too.
 
-\begin{theorem}{Shifted Stark windows}{SW}\lean{thm:SW}
+\begin{theorem}{Shifted Stark windows}{SW}
 For every Stark matrix $H(n,m)$ and every window $0\le a\le b\le N-2$, the smallest
 singular value of rows $[a+1,b+1]$ times columns $[a,b]$ of $H-1$ is at least
 $c_*=\sqrt{(15-\sqrt{97})/6}=0.92657$, with equality at $N=3$, $m=0$.
@@ -242,7 +242,7 @@ It proves this inequality by hand for even $N$ and for odd $N\ge151$, and certif
 $5\le N\le149$ in interval arithmetic. A fully analytic constant,
 $\frac2\pi\arcsin\frac34=0.5399$, holds for all windows.
 
-\begin{corollary}[Ladders]\label{cor:ladder}\lean{cor:ladder}
+\begin{corollary}[Ladders]\label{cor:ladder}
 If one of the legs $2$--$5$ has spin $\frac12$, then $q\ge6\sqrt2/\pi$ if $j_1=\frac12$,
 $q\ge4\sqrt2$ if $j_1$ is an integer, and $q\ge2\sqrt\mu\,c_*\ge6.215$ if $j_1\ge\frac32$
 is a half-integer.
@@ -269,7 +269,7 @@ squared weight $c^2=\frac14(n_P^2-l^2)(l^2-m_P^2)$ (\cref{prop:grid} with $s=\fr
 At $(\frac12;\frac12,1;1,1)$, for example, $(m_X,n_X)=(1,5)$ and $(m_D,n_D)=(0,6)$. The
 labels are $l=2,3,4$, of types $D,X,D$, and $c^2=32,32,80$.
 
-\begin{lemma}[Inner and outer pairs]\label{lem:innerouter}\lean{lem:innerouter}
+\begin{lemma}[Inner and outer pairs]\label{lem:innerouter}
 If the chain has an even number $N=n-m$ of sites, its odd-numbered links all belong to
 one pair $O$ with $m_O\le m-1$ and $n_O\ge n+1$, and the other pair owns both $m$ and $n$.
 For an even link at label $L=m+2\tau$ followed by an odd link,
@@ -280,7 +280,7 @@ If $N$ is odd, the odd links belong to the pair owning $n$ and the even links to
 owning $m$.
 \end{lemma}
 
-\begin{theorem}{The spin-\texorpdfstring{$\frac12$}{1/2} slice}{B2}\lean{thm:B2}
+\begin{theorem}{The spin-\texorpdfstring{$\frac12$}{1/2} slice}{B2}
 For $j_1=\frac12$ and all other spins, every nonzero eigenvalue satisfies
 $q\ge6\sqrt2/\pi>2.70$.
 \end{theorem}
@@ -312,7 +312,7 @@ the square of a difference, $A^+(\Phi_\ell-\Phi_{\ell-1})^2$, plus a nonnegative
 With a plaquette of negative product the cross terms would cancel instead. The
 difference form is a weighted Hardy problem, and Hardy's inequality bounds it.
 
-\begin{proposition}{The pencil at \texorpdfstring{$j_1=1$}{j1 = 1}}{pencil1}\lean{prop:pencil1}
+\begin{proposition}{The pencil at \texorpdfstring{$j_1=1$}{j1 = 1}}{pencil1}
 Fix a pairing with pairs $(n_1,m_1)$, $(n_2,m_2)$. Let $\mathrm{lo}=\max(m_1,m_2)$, raised
 to $1$ if both are $0$, and $\mathrm{hi}=\min(n_1,n_2)-1$. Put
 $P_i(e)=\max(0,(n_i^2-e^2)(e^2-m_i^2))$,
@@ -338,7 +338,7 @@ $\sqrt{G(2\ell-1)}z_{\ell-1}=\sqrt{G(2\ell)}z_\ell$, and $(4\ell^2-1)h_i^2=P_i$ 
 pencil. Missing sites and links are exactly the zeros of $P_i$ and of $G(1)$.
 \end{proof}
 
-\begin{theorem}{The slice \texorpdfstring{$j_1=1$}{j1 = 1}}{jone}\lean{thm:jone}
+\begin{theorem}{The slice \texorpdfstring{$j_1=1$}{j1 = 1}}{jone}
 For $j_1=1$ and all other spins every nonzero eigenvalue satisfies $q\ge4.558$.
 \end{theorem}
 
@@ -360,7 +360,7 @@ zigzags are coupled through the links between their diagonals. So the picture is
 a stack of such chains. They are joined by couplings whose Gram matrices are a constant
 multiple of the Gram matrix of the neighbouring chain, up to a diagonal correction.
 
-\begin{proposition}{Zigzag structure}{zigzag}\lean{prop:zigzag}
+\begin{proposition}{Zigzag structure}{zigzag}
 For half-integer $s$ the bipartite block $B$ is block lower-bidiagonal in the zigzag
 index: each diagonal block $D_k$ is a single path alternating between rows and columns,
 with imbalance $\#\mathrm{rows}-\#\mathrm{columns}\in\{-1,0,1\}$, and the off-diagonal
@@ -398,7 +398,7 @@ computed value of $8.87$. The closed-form estimates that make this bound uniform
 for large spins (beyond $n_1=4000$ or $10^5$, depending on the regime). Below that
 the bound is evaluated parameter by parameter, by computer.
 
-\begin{theorem}{The slice \texorpdfstring{$j_1=\frac32$}{j1 = 3/2}}{z32}\lean{thm:z32}
+\begin{theorem}{The slice \texorpdfstring{$j_1=\frac32$}{j1 = 3/2}}{z32}
 For $j_1=\frac32$ and all other spins every nonzero eigenvalue satisfies $q\ge3.7$.
 This is proved \zstatus. Independently of that box, every tuple with $j_1=\frac32$ and
 spins at most $20$ satisfies $q\ge7.18$, by exact $LDL^T$ certificates.
@@ -435,7 +435,7 @@ as in \cref{prop:zigzag}. We apply $\|a+b\|^2\ge(1-\theta)\|a\|^2-(\theta^{-1}-1
 $0<\theta<1$, row diagonal by row diagonal. This reduces positivity of $B^TB-\lambda$ to
 positivity of one tridiagonal matrix for each column diagonal.
 
-\begin{theorem}{The slice \texorpdfstring{$j_1=2$}{j1 = 2}}{jtwo}\lean{thm:jtwo}
+\begin{theorem}{The slice \texorpdfstring{$j_1=2$}{j1 = 2}}{jtwo}
 For $j_1=2$ and all other spins every nonzero eigenvalue satisfies $q\ge4.5579607$.
 \end{theorem}
 

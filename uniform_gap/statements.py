@@ -9,7 +9,7 @@ current papers what is proved in Lean. The numbers and titles are not in it. Thi
 program reads them from the LaTeX sources. It stops if a statement has no entry, if an
 entry has no statement, or if a Lean name of a published library does not exist.
 
-leanlinks.tex has the marks in the margin of a paper and the table at its end. Their links
+leanlinks.tex has the table at the end of a paper. Its links
 lead to the lines of one commit, `commit` in statements.toml. To move them to a later
 state of lean/, change that value, run this program and build the papers again.
 
@@ -136,7 +136,7 @@ def texfile(paper, found, rows, where, commit):
     """leanlinks.tex: a mark for each statement that Lean has, and the table."""
     short = commit[:7]
     stem = paper["file"].removeprefix("Papers/").removesuffix(".lean")
-    marks, checked, skipped = [], [], {}
+    checked, skipped = [], {}
     shown = [k for number, _, labels in found if number.split()[0] in ("Lemma", "Proposition")
              for l in labels if l in rows and rows[l]["status"] in ("proved", "part") for k in rows[l]["lean"]]
     home = {k.split(".")[0] for k in shown}
@@ -156,21 +156,13 @@ def texfile(paper, found, rows, where, commit):
             else:
                 file, line = where[row["lean"][0]]
                 lean = ", ".join(rf"\leanlink{{{where[k][0]}\#L{where[k][1]}}}{{{texname(k.removeprefix(home))}}}" for k in row["lean"])
-            marks.append(rf"\leantarget{{{label}}}{{{file}\#L{line}}}{{{'Lean, part' if part else 'Lean'}}}")
             checked.append(rf"\Cref{{{label}}} & {lean} & {'In part. ' if part else ''}{note} \\")
         else:
             skipped.setdefault(note, []).append(label)
     out = ["% Written by uniform_gap/statements.py from statements.toml. Do not edit.",
-           r"\makeatletter",
            rf"\newcommand{{\leancommit}}{{\href{{https://github.com/johnzfitch/five-valent-volume-gap/tree/{commit}/lean}}{{\texttt{{{short}}}}}}}",
            rf"\newcommand{{\leanlink}}[2]{{\href{{https://github.com/johnzfitch/five-valent-volume-gap/blob/{commit}/lean/#1}}{{#2}}}}",
            rf"\newcommand{{\leanpaper}}{{\leanlink{{{paper['file']}}}{{{texname('lean/' + paper['file'])}}}}}",
-           r"% A mark in the right margin. It is set below the first line of the statement and takes no space.",
-           r"\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss",
-           r"  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}",
-           r"\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}",
-           r"\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}",
-           r"\makeatother", *marks,
            r"\newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%",
            r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}",
            r"\toprule", "Statement & Name in Lean" + (rf" (lemmas and propositions in {texname(home[:-1])})" if home else "") + r" & Remark \\", r"\midrule", r"\endhead", r"\bottomrule", r"\endfoot", *checked]

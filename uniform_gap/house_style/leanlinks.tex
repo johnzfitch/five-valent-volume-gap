@@ -1,31 +1,7 @@
 % Written by uniform_gap/statements.py from statements.toml. Do not edit.
-\makeatletter
 \newcommand{\leancommit}{\href{https://github.com/johnzfitch/five-valent-volume-gap/tree/9c6d9a167928923b48d2086221e667fb50562143/lean}{\texttt{9c6d9a1}}}
 \newcommand{\leanlink}[2]{\href{https://github.com/johnzfitch/five-valent-volume-gap/blob/9c6d9a167928923b48d2086221e667fb50562143/lean/#1}{#2}}
 \newcommand{\leanpaper}{\leanlink{Papers/EqualWeightGap.lean}{\texttt{lean/Papers/EqualWeightGap.\allowbreak lean}}}
-% A mark in the right margin. It is set below the first line of the statement and takes no space.
-\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss
-  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}
-\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}
-\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}
-\makeatother
-\leantarget{thm:gap}{Papers/EqualWeightGap.lean\#L17}{Lean}
-\leantarget{bcor:classification}{Papers/EqualWeightGap.lean\#L38}{Lean}
-\leantarget{lem:grid}{UniformGap/Diagonal.lean\#L204}{Lean}
-\leantarget{lem:comm}{UniformGap/Multiplier.lean\#L43}{Lean}
-\leantarget{lem:chain}{UniformGap/FreeRow.lean\#L225}{Lean, part}
-\leantarget{lem:free}{UniformGap/FreeRow.lean\#L236}{Lean}
-\leantarget{blem:join}{UniformGap/Join.lean\#L146}{Lean, part}
-\leantarget{prop:upper}{UniformGap/Upper.lean\#L36}{Lean}
-\leantarget{lem:nearN}{UniformGap/Corner.lean\#L24}{Lean}
-\leantarget{lem:corner}{UniformGap/Corner.lean\#L31}{Lean, part}
-\leantarget{prop:middle}{UniformGap/Middle.lean\#L27}{Lean, part}
-\leantarget{lem:mid-quadratic}{UniformGap/MiddleQuad.lean\#L230}{Lean, part}
-\leantarget{lem:mid-weight}{UniformGap/MiddleWeight.lean\#L80}{Lean, part}
-\leantarget{lem:mid-addition}{UniformGap/MiddleMargin.lean\#L137}{Lean, part}
-\leantarget{lem:mid-neighbours}{UniformGap/MiddleNeighbours.lean\#L101}{Lean, part}
-\leantarget{prop:outer}{UniformGap/Outer.lean\#L18}{Lean, part}
-\leantarget{lem:out-weight}{UniformGap/OuterWeight.lean\#L46}{Lean, part}
 \newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
 \toprule

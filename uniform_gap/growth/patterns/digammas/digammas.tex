@@ -103,7 +103,7 @@ $h=-J,\dots,J$. Let $P_h$ be its spectral projections. Put
 \end{equation}
 where $\psi=\Gamma'/\Gamma$ is the digamma function.
 
-\begin{theorem}{Order one}{law}\lean{thm:law}
+\begin{theorem}{Order one}{law}
 The state satisfies
 \begin{equation}\label{mass}
  \norm{P_{\pm r}\Psi}^2=\half+O(L^{-1}),\qquad
@@ -125,7 +125,7 @@ estimate keeps the two exponentials apart. It is a different statement, since th
 $s=0$ but is not linear in $s$. In \cref{three} we use it to recover the phase rule for the levels, and all signed
 differences of the outer spins, from measurements on one state.
 
-\begin{theorem}{Order $L^{-2}$: a particle in a box}{box}\lean{thm:box}
+\begin{theorem}{Order $L^{-2}$: a particle in a box}{box}
 Let $h=r$ or $h=-r$, and let $c_h=\frac14\sum_{i\ge0}(q_h+i)^{-3}$. For each fixed $s=1,2,\dots$ the
 $s$-th lowest eigenvalue of $D$ in the sector $H=h$ is
 \begin{equation}\label{boxlevels}
@@ -143,7 +143,7 @@ The function in \eqref{boxprob} is a plane wave on the interval $(0,1)$, and the
 of a free particle in a box. The limiting law of $s^2$ has an infinite mean, so the mean of $D$ differs from
 $\tau_h$ by more than the scale $L^{-2}$.
 
-\begin{theorem}{Order $L^{-1}$: the mean for equal spins}{mean}\lean{thm:mean}
+\begin{theorem}{Order $L^{-1}$: the mean for equal spins}{mean}
 Let $J=1$ and $j_2=j_3=j_4=j_5=B$. For $l\ge1$ put $b_l=\log(l+1)-\half\big(\psi(l)+\psi(l+2)\big)$, and
 \begin{equation}\label{CV}
  C=\sum_{l\ge1}\frac{2l+1}{l(l+1)}\,b_l=1.36807\ldots,\qquad
@@ -978,7 +978,7 @@ and $q_{i,h},\tau_{i,h},a_{i,h}$ for \eqref{functions} with
 $\kappa_i$ in place of $\kappa$. So $D_3=D$. The three $|\kappa_i|$ are exactly the absolute
 differences of pair sums.
 
-\begin{theorem}{All three pairings}{allthree}\lean{thm:allthree}
+\begin{theorem}{All three pairings}{allthree}
 On the same state $\Psi$ the estimates \eqref{Dlaw} and \eqref{Wlaw}
 hold for each $i$ with these substitutions. For every fixed
 ordered product of $W_i(s)$, bounded continuous functions of
@@ -1072,7 +1072,7 @@ $m(p)=\Rs\psi(q+\ii p/2)$. Write $\tau=\psi(q)$ for the least value of $m$, the 
 For $E>\tau$ let $p(E)$ be the unique positive solution of
 $m(p)=E$, see \eqref{r:bottom}. Put $p(E)=0$ for $E\le\tau$.
 
-\begin{theorem}{The number of levels below a fixed energy}{weyl}\lean{thm:weyl}
+\begin{theorem}{The number of levels below a fixed energy}{weyl}
 There is a constant $C$ independent of $M$ such that $D\ge-C$.
 For every fixed $E\in\mathbb R$,
 \begin{equation}\label{d:count}
@@ -1345,7 +1345,7 @@ the cells $[\log(1+l),\log(2+l))$, extended by zero. Write
 All limits of functions below are in $L^2(\mathbb R)$, with
 functions of $0<t<1$ extended by zero.
 
-\begin{theorem}{The first levels}{edge}\lean{thm:edge}
+\begin{theorem}{The first levels}{edge}
 Order the eigenvalues of $D$ from the bottom, counting
 multiplicities. For every fixed $s=1,2,\ldots$,
 \begin{equation}\label{e:level}
@@ -1740,7 +1740,7 @@ $c_{i,h}=\zeta(3,q_{i,h})/4$, and define rescaled operators sector by sector,
            \frac{L^2}{\pi^2 c_{i,h}}(D_i-\tau_{i,h})\big|_{H=h}.
 \end{equation}
 
-\begin{proposition}{The same projections}{same}\lean{prop:same}
+\begin{proposition}{The same projections}{same}
 Let $\Pi_{i,h,s}$ be the projection onto the $s$th level
 from the bottom of $D_i$ in sector $h$, extended by zero.
 For each fixed $s,h$ and all $i,i'\in\{2,3,4\}$,
@@ -1776,7 +1776,7 @@ Let $(r,j)$ be the record of the level. The only parameter of the state that we 
 \end{equation}
 where $p$ is the frequency in \cref{prop:wave}. By \cref{prop:phase} it is also the limit of $8T\,L/(4Mr)$ on a positive level.
 
-\begin{theorem}{The probabilities}{fluct}\lean{thm:fluct}
+\begin{theorem}{The probabilities}{fluct}
 Let $\mathsf h$ take $r,-r$ with probabilities $1/2$ each.
 Independently let $\mathsf s$ have probabilities
 \begin{align}
@@ -2469,18 +2469,22 @@ the counting law, the levels in the box, the probabilities and the corrections t
 down in five short papers with programs of its own, and separate Codex sessions reviewed each paper.
 
 \paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
 The Claude session read the five papers and found no error. It followed the estimates, but did not derive all of them a second
 time. It joined the papers to this one, with one notation, wrote \cref{results,inputs,numbers}, and collected in \cref{inputs} what is assumed.
 It wrote \texttt{digammas.py}, tested the results with it, and searched the literature. The outside references and the sentences that go with them are its
-work, and so are \cref{fig:scales,fig:length}. The program \texttt{jacobi.py} is by Codex. The paper has not yet been read by an
-independent human expert.
+work, and so are \cref{fig:scales,fig:length}. The program \texttt{jacobi.py} is by Codex. The paper has not yet been read by an independent human expert.
+Responsibility for the content, and for any error that remains, is mine.
 
 \paragraph{Proofs in Lean.}
 \Cref{thm:law,thm:box,thm:mean,thm:allthree,thm:edge,thm:fluct} are also proved in Lean~4 with its library Mathlib, and so is a part of \cref{thm:weyl}. \Cref{thm:packet,thm:profiles} are not.
-Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+Anthropic's Claude wrote these proofs in Claude Code sessions that I ran in December 2026. They are in the folder \texttt{lean/} of the
 repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
-theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
-of a statement, and \textsf{part} means that Lean has only a part of it. The links keep to one state of the repository,
+theorems and corollaries have the numbers of this paper. The links in the table keep to one state of the repository,
 the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
 axioms. No independent human expert has compared the
 Lean statements with the text. The table has all numbered statements. The last rows are steps that Lean does not check, because its

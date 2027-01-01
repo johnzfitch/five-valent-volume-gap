@@ -72,7 +72,7 @@ the previous analytic lower bound was $6\sqrt2/\pi$. We prove the
 stronger, level-by-level assertion on this slice.
 
 \Needspace{17\baselineskip}
-\begin{theorem}{The least gap at each largest spin}{sharp}\lean{thm:sharp}
+\begin{theorem}{The least gap at each largest spin}{sharp}
 Fix $J=\half$ and $M=2\max_i j_i\ge2$. Put
 \begin{equation}\label{eq:F}
  (F_M)_{ij}=\frac{\one_{j\le i}}{\sqrt{i(M+1+i)\,j(M+1-j)}},
@@ -120,7 +120,7 @@ All logarithms are natural. Define
 The summands in $S$ are $O(n^{-3})$ on bounded intervals.
 
 \Needspace{14\baselineskip}
-\begin{theorem}{The low spectrum at large spin}{phase}\lean{thm:phase}
+\begin{theorem}{The low spectrum at large spin}{phase}
 Put $p=M+1$ and $\omega_{d,k}=q_{d,k}/(2dp)$. For each fixed $W>0$,
 uniformly over $0<\omega=\omega_{d,k}\le W$ as $M\to\infty$,
 \begin{equation}\label{eq:quant}
@@ -239,7 +239,7 @@ In fact $2x=a+M-b-c-1$. Put $D=K+1$, $h=y+z$. The block has
 one extra row. It would be possible to delete a row at the outset,
 but a useful sign appears if we keep both endpoints for one more step.
 
-\begin{lemma}\label{lem:odd}\lean{lem:odd}
+\begin{lemma}\label{lem:odd}
 For $\xi_i=v_i/\sqrt{i(D-i)}$, $1\le i<D$, with $v_i\ge0$ and
 $v_0=v_D=0$, there are weights $W_j$ such that
 \begin{equation}\label{eq:odd}
@@ -449,7 +449,7 @@ Both coefficients decay exponentially at infinity. Indeed
 $|a(x)|\le 2/i$ on the $i$th interval and $v_i\le 2+\log i$.
 The logarithmic singularity of $b$ at zero is square integrable.
 
-\begin{lemma}\label{lem:approx}\lean{lem:approx}
+\begin{lemma}\label{lem:approx}
 For $(E,f)=(D(x),a(x))$ or $(D(L-x),b(x))$ one has
 \[
  \int_0^{L/2}\bigl(|E-f|+|E^2-f^2|\bigr)\dd x
@@ -522,7 +522,7 @@ Set
 \]
 The next lemma isolates the only approximation in the proof.
 
-\begin{lemma}\label{lem:match}\lean{lem:match}
+\begin{lemma}\label{lem:match}
 The limits exist and are continuous for $\omega\ge0$, vanishing
 at zero. Uniformly on $[0,W]$,
 \[
@@ -593,7 +593,7 @@ follow by integrating the logarithmic norm derivative. The bounded
 derivative then gives the limit with the stated error.
 Since $b(y)=O(t)$, $\delta_R$ is a continuous argument of $C$.
 
-\begin{lemma}\label{lem:moment}\lean{lem:moment}
+\begin{lemma}\label{lem:moment}
 The right phase is
 \[
  \delta_R=2S(r)-S(2r).
@@ -778,7 +778,7 @@ error in \eqref{eq:quant} is smaller than every such power.
 This proves \cref{thm:phase}.\hfill\qedsymbol
 
 \section{How the proof was found, and the use of AI}\label{sec:history}
-The sharp constant is the first conjecture of \cite[Section 11]{Fitch}. Whether
+The sharp constant is the first conjecture of my earlier paper \cite[Section 11]{Fitch}. Whether
 $\pi$ and $2\pi$ are the limits is a question of its Section 7. In late December
 2026 a session of OpenAI's Codex took up both. It found the proofs and first wrote
 them, partly through separate tasks that could not see each other's work. The
@@ -787,6 +787,9 @@ derived the two limits and their first corrections by perturbation of an integra
 operator, and its result agrees with \cref{thm:phase}.
 
 \paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. The proofs were found and first written by the models, as
+described above.
+
 Five further Codex sessions read successive versions of the paper. A session of
 Anthropic's Claude then went through the proofs of \cref{thm:sharp,thm:phase} and
 of \cref{prop:cross} line by line. It compared the chain with the spin operators
@@ -794,15 +797,14 @@ for $M\le4$ and tested \cref{thm:sharp} on all $75\,504$ assignments of outer sp
 with $M\le44$ that have a nonzero eigenvalue. It also recomputed the table in \cref{sec:cross} with $40$
 digits, repeated the four programs, and set the paper in its present form.
 These tests are not part of the proofs. The one computation that a proof uses is
-\texttt{crossing.py}, for the levels $M<50000$ in \cref{prop:cross}. The paper has
-not yet been read by an independent human expert.
+\texttt{crossing.py}, for the levels $M<50000$ in \cref{prop:cross}. The paper has not yet been read by an independent human expert.
+Responsibility for the content, and for any error that remains, is mine.
 
 \paragraph{Proofs in Lean.}
 \Cref{thm:sharp,thm:phase} are also proved in Lean~4 with its library Mathlib.
-Anthropic's Claude wrote these proofs through Claude Code in December 2026, in the folder \texttt{lean/} of the
+Anthropic's Claude wrote these proofs in Claude Code sessions that I ran in December 2026. They are in the folder \texttt{lean/} of the
 repository \href{https://github.com/johnzfitch/five-valent-volume-gap}{\texttt{five-valent-volume-gap}}. In the file \leanpaper{} the
-theorems and corollaries have the numbers of this paper. The word \textsf{Lean} in the margin leads to the Lean version
-of a statement. The links keep to one state of the repository,
+theorems and corollaries have the numbers of this paper. The links in the table keep to one state of the repository,
 the commit \leancommit. In a full build of all files Lean accepted every proof, and the proofs use only Lean's three standard
 axioms. The finite computations run again in Lean's kernel, so the Lean proofs do not depend on \texttt{crossing.py}. No independent human expert has compared the
 Lean statements with the text. The table has all numbered statements.
@@ -815,7 +817,7 @@ Lean statements with the text. The table has all numbered statements.
 The phase formula explains the eventual signs. This appendix locates
 the crossing exactly, using one finite calculation for $d=1$.
 
-\begin{proposition}{The two ratios and their limits}{cross}\lean{prop:cross}
+\begin{proposition}{The two ratios and their limits}{cross}
 For $M\ge2$ the two lowest positive eigenvalues in the respective
 families satisfy
 \[
@@ -876,7 +878,7 @@ On $I_i$, with $y=L-x$, write $D(x)=A(x)+B(x)$, where
 \]
 Both terms are nonnegative. In the following estimates integrals
 without limits run from $0$ to $L$.
-\begin{lemma}\label{lem:finite}\lean{lem:finite}
+\begin{lemma}\label{lem:finite}
 For these parameters,
 \begin{align*}
  &0.115<E_*<0.117,\qquad \omega<0.146,\qquad

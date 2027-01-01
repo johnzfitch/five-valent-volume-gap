@@ -1,22 +1,7 @@
 % Written by uniform_gap/statements.py from statements.toml. Do not edit.
-\makeatletter
 \newcommand{\leancommit}{\href{https://github.com/johnzfitch/five-valent-volume-gap/tree/9c6d9a167928923b48d2086221e667fb50562143/lean}{\texttt{9c6d9a1}}}
 \newcommand{\leanlink}[2]{\href{https://github.com/johnzfitch/five-valent-volume-gap/blob/9c6d9a167928923b48d2086221e667fb50562143/lean/#1}{#2}}
 \newcommand{\leanpaper}{\leanlink{Papers/Sharp.lean}{\texttt{lean/Papers/Sharp.\allowbreak lean}}}
-% A mark in the right margin. It is set below the first line of the statement and takes no space.
-\newcommand{\leanmargin}[2]{\leavevmode\vadjust{\vbox to 0pt{\kern-\dp\strutbox\hbox to \linewidth{\hss
-  \rlap{\kern\dimexpr(\textwidth-\linewidth)/2+9pt\relax\smash{\leanlink{#1}{\sffamily\scriptsize #2}}}}\vss}}\ignorespaces}
-\newcommand{\leantarget}[3]{\@namedef{lean@#1}{\leanmargin{#2}{#3}}}
-\newcommand{\lean}[1]{\@ifundefined{lean@#1}{\PackageError{leanlinks}{No Lean link for #1}{}}{\@nameuse{lean@#1}}}
-\makeatother
-\leantarget{thm:sharp}{Papers/Sharp.lean\#L18}{Lean}
-\leantarget{thm:phase}{Papers/Sharp.lean\#L50}{Lean}
-\leantarget{lem:odd}{SharpHalfGap/OddLemma.lean\#L129}{Lean}
-\leantarget{lem:approx}{SharpHalfGap/Lemmas.lean\#L39}{Lean}
-\leantarget{lem:match}{SharpHalfGap/Lemmas.lean\#L64}{Lean}
-\leantarget{lem:moment}{SharpHalfGap/Lemmas.lean\#L95}{Lean}
-\leantarget{prop:cross}{SharpHalfGap/Phase.lean\#L252}{Lean}
-\leantarget{lem:finite}{SharpHalfGap/LemmaFinite.lean\#L234}{Lean}
 \newcommand{\leantable}{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}%
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
 \toprule
