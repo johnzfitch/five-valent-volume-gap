@@ -1,0 +1,1226 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={The Mirror Image of the Low Levels},pdfauthor={John Zachary Fitch},
+  pdfsubject={Reflecting the four outer spins of a five-valent vertex about their mean: an exact shift of the squared levels at common spin one, a quantisation rule to all orders, and the first correction for every common spin},
+  pdfkeywords={loop quantum gravity, volume operator, Regge symmetry, Jacobi matrix, Bohr--Sommerfeld rule, matched asymptotics, high spin,
+  MSC 2020 81Q10, 22E70, 39A12, 41A60, 47B36}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+\providecommand{\cV}{}\renewcommand{\cV}{\mathcal V}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\cX}{}\renewcommand{\cX}{\mathcal X}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{The Mirror Image of the Low Levels}\\[4pt]
+\essubtitle{The one sign that the leading rule does not see}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Reflect the four outer spins of a five-valent vertex about their mean. The known rule for the low levels of the
+equal-weight volume operator cannot tell the spins from their mirror image, but the operator can. We find the
+difference. For common spin one it is exact at every size: all squared levels move by the same number, a product of three signed
+differences of the spins. After this shift the levels have an expansion in even powers of the inverse spin, and we prove a quantisation
+rule to every order, with rational coefficients that are symmetric in the three differences. For every other common spin we compute
+the first correction. It contains the same product, and its sign is the same for all angular weights. So the product alone decides in
+which direction a level moves.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 22E70, 39A12, 41A60, 47B36.
+\end{quote}
+
+\section{The rule and its mirror image}\label{intro}
+
+Let $\mathbf J_1,\dots,\mathbf J_5$ be angular momenta of spins $j_1,\dots,j_5$ with $\sum_i\mathbf J_i=0$ on the invariant subspace. The
+equal-weight operator is
+\begin{equation}\label{T}
+ T=\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5).
+\end{equation}
+The spins are integers or half-integers with an integral sum. Fix the \emph{common spin} $J=j_1$. Put $A=1+\half(j_2+j_3+j_4+j_5)$ and
+\begin{equation}\label{xyz}
+ x=j_2+j_4-j_3-j_5,\qquad y=j_2+j_5-j_3-j_4,\qquad z=j_2+j_3-j_4-j_5 .
+\end{equation}
+These are the three signed differences of two pair sums. If the outer spins are permuted, $x,y,z$ are permuted and an even number of
+them changes the sign. So the product $xyz$ stays the same. The spectrum of $T$ also stays the same \cite[Proposition 2.1]{Conserved}.
+
+Now reflect the four outer spins about their mean,
+\begin{equation}\label{mirror}
+ j_i^*=\half(j_2+j_3+j_4+j_5)-j_i=A-1-j_i\qquad(i=2,3,4,5).
+\end{equation}
+For integral $J$ these numbers are again integers or half-integers. We assume that they are not negative. The reflection keeps $A$ and reverses the signs of $x,y,z$,
+and so the sign of $xyz$. We call $(j_i^*)$ the \emph{mirror image} of the outer spins.
+
+For large outer spins with fixed differences there is a rule for the low levels \cite[Theorem 1.2]{Low}. It contains the outer spins only through $A$,
+$|x|,|y|,|z|$. So it gives the same list for the spins and for their mirror image. The levels themselves are different, and this paper finds the difference.
+
+\subsection{Common spin one}
+
+Let $J=1$ and let $u_1<u_2<\dotsb$ be the positive levels of $2T/A$.
+
+\begin{theorem}{The shift}{shift}
+Let $J=1$ and suppose that the reflected spins \eqref{mirror} are not negative. The two lists of positive levels have the same length, and
+\begin{equation}\label{trans}
+ (u_j^*)^2=u_j^2+\frac{2xyz}A
+\end{equation}
+for every $j$. In particular, if $xyz<0$, then every nonzero level of $T$ satisfies $T^2>A|xyz|/2$.
+\end{theorem}
+
+The spins need not be large here. The reflection moves the whole list by one number, and $u_j^2+xyz/A$ is the same for both.
+
+For the leading rule let
+\[
+ G(w)=\frac{\Gamma(1+\ii w)}{\Gamma(1-\ii w)},\qquad
+ H_d(w)=\prod_{a=0,1}\frac{\Gamma(d/2+a+\ii w/2)}{\Gamma(d/2+a-\ii w/2)}\quad(d\ge0),
+\]
+with limits at zero, so $H_0(w)=-G(w/2)^2$. Let $\delta\in\{0,1\}$ be the parity of the number of zeros among $x,y,z$. Define a
+continuous function $P$ by
+\begin{equation}\label{phase}
+ \frac{G(w)^2}{H_{|x|}(w)H_{|y|}(w)H_{|z|}(w)}=(-1)^\delta\ee^{2\ii P(w)},\qquad P(0)=0,\qquad
+ \Phi(w)=w\Lambda+P(w),\quad\Lambda=\log A .
+\end{equation}
+Let $p_j$ be the solution of $\Phi(p_j)=\pi(j-\delta/2)$, $j\ge1$. For $J=1$ the leading rule says $u_j=p_j+O(A^{-1/4})$ on bounded intervals. There
+$\Phi'=\Lambda+O(1)$. Write $\epsilon=A^{-2}$, and let $S_1,S_2,S_3$ be the elementary symmetric polynomials of $x^2,y^2,z^2$. So $S_3=(xyz)^2$.
+
+\begin{theorem}{Every order}{all}
+Let $J=1$. Fix the differences of the four outer spins, $W>0$ and an integer $N\ge0$. Uniformly for $0<p_j\le W$ as $A\to\infty$, let $w$ be the solution near $p_j$ of
+\begin{equation}\label{rule}
+ \Phi(w)-\sum_{n=1}^N\epsilon^nF_n(w)=\pi(j-\delta/2).
+\end{equation}
+Then, with $E=w^2$,
+\begin{equation}\label{answer}
+ u_j^2=E-\frac{xyz}A+\sum_{n=1}^N\epsilon^ne_n(E)+O(\epsilon^{N+1}).
+\end{equation}
+The functions $e_n(E)$ and $F_n(w)/w$ are polynomials in $S_1,S_2,S_3$ over the rational functions of $E$. Their only possible finite
+poles are $-1^2,-2^2,\dots,-n^2$. In the first order,
+\begin{align}
+ e_1(E)&=-\frac{(E+2)(E^2+ES_1+S_2)-S_3}{8(1+E)},\label{first}\\
+ \frac{F_1(w)}w&=\frac{e_1'(E)}2+\frac{5E+2+3S_1}{24} .\label{second}
+\end{align}
+Here the prime is the derivative with respect to $E$.
+\end{theorem}
+
+So there is one term that is odd in $1/A$. It is known exactly, and everything after it is even. In particular $u_j^2=p_j^2-xyz/A+O(A^{-2})$. This was an observation in
+\cite[eq.~(12.1)]{Low}. At a fixed index the error of this formula, multiplied by $A^2$, tends to $(S_3-2S_2)/8$. For $p_j$ of order one the phase has to be corrected as well as the square. We do not claim that the series converges.
+The number $N$ and the differences of the spins are fixed.
+
+\subsection{Every common spin}
+
+Now let $J>0$ be any common spin, and let $\cT=4T/A$. The rule of \cite{Low} assigns to each positive level of $\cT$ on a bounded interval a
+record $(r,j)$, with an \emph{angular weight} $r\in\{J,J-1,\dots\}$, $r>0$, and $j=1,2,\dots$. With
+$F_p(s)=\Gamma(s+\ii p)/\Gamma(s-\ii p)$, $m=|j_2-j_3|$ and $n=|j_4-j_5|$ put
+\begin{align}
+ D_p(s)&=F_{p/2}\Big(\frac{1+s+r}2\Big)F_{p/2}\Big(\frac{1+s-r}2\Big),&U_p&=F_p(1+r)F_p(1-r),\notag\\
+ R_0&=-\frac{U_p}{F_p(J+1)D_p(m-n)D_p(m+n)},&R_1&=-\frac{F_p(J+1)D_p(z)}{U_p},\label{refl}
+\end{align}
+and write $R_0/R_1=(-1)^{\delta_r}\ee^{2\ii P_r(p)}$ with $\delta_r\in\{0,1\}$ and $P_r$ continuous, $P_r(0)=0$. The numbers $m\pm n$ are $|x|$ and $|y|$ up to order and signs. The leading rule is
+\begin{equation}\label{leading}
+ p\Lambda+P_r(p)=\pi(j-\delta_r/2),\qquad\cT=2rp+O(A^{-1/4}).
+\end{equation}
+For $J=r=1$ it is the rule $\Phi(p_j)=\pi(j-\delta/2)$ from before. The next theorem has the first correction.
+
+\begin{theorem}{The first correction}{main}
+Fix $J$, the differences of the outer spins, and a bounded interval of $p$. Let $C=J(J+1)$, $C_t=C-r(r+t)$ and, with sums over $t=\pm1$,
+\begin{equation}\label{BF}
+ B_r(w)=\frac{xyz\,w}2\sum_t\frac{t\,C_t}{(r+t)^2+w^2},\qquad
+ F_r(w)=\frac{xyz\,w}2\sum_t\frac{t(r+t)\,C_t}{((r+t)^2+w^2)^2}.
+\end{equation}
+The level $\sigma$ of $\cT$ with the record $(r,j)$ satisfies, uniformly,
+\begin{equation}\label{result}
+ \sigma=2rw+\frac{B_r(w)}A+O(A^{-3/2}\Lambda^{c}),\qquad w\Lambda+P_r(w)+\frac{F_r(w)}A=\pi(j-\delta_r/2),
+\end{equation}
+with the solution $w$ near $p$. The exponent $c$ may depend on $J$ and on the differences.
+\end{theorem}
+
+Only the product $xyz$ enters. It changes the frequency and the phase. If one brings the two fractions together,
+\begin{equation}\label{onesign}
+ B_r(w)=-xyz\,\frac{r\,w\,(2C-r^2+1+w^2)}{((r-1)^2+w^2)((r+1)^2+w^2)} .
+\end{equation}
+The fraction is positive for every $r\le J$ and $w>0$. So the sign of $B_r$ is the opposite of the sign of $xyz$, for every angular weight.
+
+The summand of $F_r$ with $r+t=0$ is zero. So $F_r$ is smooth and $O(w)$ at zero, and $w-p=O(p/(A\Lambda))$. If $xyz\ne0$, then $|B_r(p)|$ is at least a constant times $p$, and $pB_r'(p)/B_r(p)$ is bounded,
+also for $r=1$. It follows that
+\begin{equation}\label{relative}
+ \sigma-2rp=\frac{B_r(p)}A\big(1+O(1/\Lambda)\big).
+\end{equation}
+For integral $J$ compare the level $\sigma$ with the level $\sigma^*$ of the mirror image that has the same record. If $xyz\ne0$ and $A$ is large, then
+\[
+ \sigma^*-\sigma\quad\text{has the sign of}\quad xyz
+\]
+for all levels in the fixed interval. If $xyz=0$, the mirror image is a permutation of the spins, and the lists are equal. For half-integral $J$ the reflected numbers are not spins, but
+\eqref{relative} still says on which side of the prediction the level is.
+
+For $J=r=1$ one has $F_1=0$ and $B_1=-xyz/w$. This is the term $-xyz/A$ in \eqref{answer}. Already for $J=r=\half$ both corrections are needed:
+\[
+ B_{1/2}=-\frac{xyz\,w}{2(\frac14+w^2)},\qquad F_{1/2}=\frac{xyz\,w}{4(\frac14+w^2)^2} .
+\]
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+% left: the four spins and their mirror image, and the two lists of squared levels for J=1
+ \begin{scope}[shift={(0,5.05)}]
+  \draw[esPlotGrid] (4.25*.6,-.72)--(4.25*.6,.98);
+  \draw[esPlotGrey,->] (1.0,.62)--(4.45,.62);
+  \draw[esPlotGrey,->] (1.0,-.35)--(4.45,-.35);
+  \foreach \s in {6,5,4,2}{\fill[esPlotBlue] (\s*.6,.62) circle (2pt);}
+  \foreach \s in {2.5,3.5,4.5,6.5}{\draw[esPlotWine,line width=.9pt,fill=white] (\s*.6,-.35) circle (2pt);}
+  \foreach \a/\b in {6/2.5,5/3.5,4/4.5,2/6.5}{\draw[esPlotGrid,line width=.5pt] (\a*.6,.53)--(\b*.6,-.26);}
+  \foreach \s in {2,4,5,6}{\node[above,esPlotBlue] at (\s*.6,.66) {$\s$};}
+  \node[below,esPlotWine] at (1.5,-.39) {$\frac52$};\node[below,esPlotWine] at (2.1,-.39) {$\frac72$};
+  \node[below,esPlotWine] at (2.7,-.39) {$\frac92$};\node[below,esPlotWine] at (3.9,-.39) {$\frac{13}2$};
+  \node[left,esPlotBlue] at (.95,.62) {spins};
+  \node[left,esPlotWine] at (.95,-.35) {mirror};
+ \end{scope}
+ \begin{scope}[shift={(.55,-.35)},y=.0565cm]
+  \draw[esPlotGrey,->] (-.05,-1.5)--(-.05,68) node[above right,esPlotInk,xshift=-3mm] {$(2T/A)^2$};
+  \foreach \y in {0,20,40,60}{\draw[esPlotGrey] (-.05,\y)--(-.12,\y) node[left,esPlotInk] {$\y$};}
+  \draw[esPlotBlue,line width=1.1pt] (.35,5.7237)--(1.45,5.7237);\draw[esPlotWine,line width=1.1pt,densely dashed] (2.35,2.5658)--(3.45,2.5658);\draw[esPlotGrid] (1.45,5.7237)--(2.35,5.7237);
+  \draw[esPlotInk,->] (2.25,5.7237)--(2.25,2.5658);
+  \draw[esPlotBlue,line width=1.1pt] (.35,13.8789)--(1.45,13.8789);\draw[esPlotWine,line width=1.1pt,densely dashed] (2.35,10.721)--(3.45,10.721);\draw[esPlotGrid] (1.45,13.8789)--(2.35,13.8789);
+  \draw[esPlotInk,->] (2.25,13.8789)--(2.25,10.721);
+  \draw[esPlotBlue,line width=1.1pt] (.35,25.5943)--(1.45,25.5943);\draw[esPlotWine,line width=1.1pt,densely dashed] (2.35,22.4364)--(3.45,22.4364);\draw[esPlotGrid] (1.45,25.5943)--(2.35,25.5943);
+  \draw[esPlotInk,->] (2.25,25.5943)--(2.25,22.4364);
+  \draw[esPlotBlue,line width=1.1pt] (.35,41.3323)--(1.45,41.3323);\draw[esPlotWine,line width=1.1pt,densely dashed] (2.35,38.1744)--(3.45,38.1744);\draw[esPlotGrid] (1.45,41.3323)--(2.35,41.3323);
+  \draw[esPlotInk,->] (2.25,41.3323)--(2.25,38.1744);
+  \draw[esPlotBlue,line width=1.1pt] (.35,61.6371)--(1.45,61.6371);\draw[esPlotWine,line width=1.1pt,densely dashed] (2.35,58.4792)--(3.45,58.4792);\draw[esPlotGrid] (1.45,61.6371)--(2.35,61.6371);
+  \draw[esPlotInk,->] (2.25,61.6371)--(2.25,58.4792);
+  \node[esPlotInk,anchor=west] at (3.5,60) {$\dfrac{2xyz}A$};
+ \end{scope}
+% right: J=2, the scaled distance of a level and its mirror image
+ \begin{scope}[shift={(6.7,-.35)},x=2.75cm,y=.475cm]
+  \foreach \y in {2,4,6,8,10}{\draw[esPlotGrid] (0,\y)--(2.08,\y); \node[left,esPlotInk] at (0,\y) {$\y$};}
+  \node[left,esPlotInk] at (0,0) {$0$};
+  \draw[esPlotGrey,->] (0,0)--(2.18,0) node[right,esPlotInk] {$p$};
+  \draw[esPlotGrey,->] (0,0)--(0,12.1);
+  \node[anchor=west,esPlotInk] at (.06,11.95) {$A(\sigma^*-\sigma)/xyz$};
+  \foreach \x/\t in {.5/\frac12,1/1,1.5/\frac32,2/2}{\draw[esPlotGrey] (\x,0)--(\x,-.18) node[below,esPlotInk] {$\t$};}
+  \begin{scope}\clip (0,0) rectangle (2.06,11.2);
+  \draw[esPlotBlue,line width=.9pt] plot[smooth] coordinates {(0.480,12.1296) (0.520,11.1391) (0.560,10.2865) (0.600,9.5444) (0.640,8.8922) (0.680,8.3142) (0.720,7.7983) (0.760,7.3347) (0.800,6.9159) (0.840,6.5354) (0.880,6.1883) (0.920,5.8703) (0.960,5.5779) (1.000,5.3081) (1.040,5.0585) (1.080,4.8268) (1.120,4.6114) (1.160,4.4105) (1.200,4.2228) (1.240,4.0471) (1.280,3.8824) (1.320,3.7277) (1.360,3.5821) (1.400,3.4450) (1.440,3.3156) (1.480,3.1935) (1.520,3.0780) (1.560,2.9687) (1.600,2.8651) (1.640,2.7669) (1.680,2.6737) (1.720,2.5851) (1.760,2.5009) (1.800,2.4208) (1.840,2.3445) (1.880,2.2719) (1.920,2.2025) (1.960,2.1364) (2.000,2.0733)};
+  \draw[esPlotWine,densely dashed,line width=.9pt] plot[smooth] coordinates {(0.040,0.0882) (0.080,0.1760) (0.120,0.2633) (0.160,0.3497) (0.200,0.4348) (0.240,0.5184) (0.280,0.6001) (0.320,0.6797) (0.360,0.7567) (0.400,0.8309) (0.440,0.9020) (0.480,0.9697) (0.520,1.0339) (0.560,1.0943) (0.600,1.1509) (0.640,1.2035) (0.680,1.2522) (0.720,1.2968) (0.760,1.3375) (0.800,1.3744) (0.840,1.4075) (0.880,1.4369) (0.920,1.4629) (0.960,1.4855) (1.000,1.5050) (1.040,1.5215) (1.080,1.5353) (1.120,1.5464) (1.160,1.5551) (1.200,1.5616) (1.240,1.5661) (1.280,1.5686) (1.320,1.5694) (1.360,1.5687) (1.400,1.5665) (1.440,1.5630) (1.480,1.5583) (1.520,1.5526) (1.560,1.5459) (1.600,1.5384) (1.640,1.5301) (1.680,1.5211) (1.720,1.5116) (1.760,1.5016) (1.800,1.4911) (1.840,1.4802) (1.880,1.4689) (1.920,1.4574) (1.960,1.4457) (2.000,1.4338)};
+  \end{scope}
+  \fill[esPlotInk] (0.6336,8.9966) circle (1.4pt);
+  \fill[esPlotInk] (1.1772,4.3284) circle (1.4pt);
+  \fill[esPlotInk] (1.6686,2.6997) circle (1.4pt);
+  \fill[esPlotInk] (0.3551,0.7474) circle (1.4pt);
+  \fill[esPlotInk] (0.7238,1.3009) circle (1.4pt);
+  \fill[esPlotInk] (1.1091,1.5436) circle (1.4pt);
+  \fill[esPlotInk] (1.5067,1.5546) circle (1.4pt);
+  \fill[esPlotInk] (1.9115,1.4599) circle (1.4pt);
+  \node[esPlotBlue] at (1.02,6.9) {$r=1$};
+  \node[esPlotWine] at (.33,1.75) {$r=2$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:mirror}%
+\schemcap{FIG.\ \theesfig}{Left, the outer spins $6,5,4,2$ and their mirror image. Here $xyz=-15$ and $A=\frac{19}2$. For $J=1$ every squared level (solid) moves by the same number $2xyz/A=-\frac{60}{19}$ to
+a squared level of the mirror image (dashed). Right, $J=2$ and the outer spins $B,B,B+1,B+3$ with $B=800$. The distance between a level $\sigma$ of $4T/A$ and the level $\sigma^*$ of the mirror image with the same record depends on the weight $r$ and on the
+frequency $p$, but never changes its sign. The lines come from \cref{thm:main}. The dots are eigenvalues of the finite matrices.}
+
+
+\paragraph{Why the sign is one sign.}
+Two angular momenta that commute with each other act on the integral from which both ends of the rule were read in \cite{Low}. On a level with the weight $r$ and the
+frequency $w$ their squares are $((r+\ii w)^2-1)/4$ and $((r-\ii w)^2-1)/4$. The perturbation by the signed differences is a difference of two contractions, one with each of them. \Cref{identity}
+computes its effect from commutation rules alone, and the same identity serves both ends. The two neighbouring weights $r+1$ and $r-1$ enter with opposite signs, and the lower one always wins.
+
+\paragraph{Relation to the other papers.}
+The leading rule and its two reflection coefficients are proved in \cite{Low}. We use its Theorem 1.2 to know that no level is missed, and its Theorem 3.1 for the waves at the two ends. The second
+conserved quantity $Q$ of \cite{Conserved} tells levels with different weights apart.
+
+\paragraph{Similar results elsewhere.}
+The reflection $j_i\mapsto s-j_i$ of four spins with half sum $s$ is well known. Regge found that it does not change a $6j$ symbol \cite{Regge1959}, see also \cite[eq.~(34.5.9)]{DLMF}. Aquilanti, Marinelli and
+Marzuoli showed that the volume operator $\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3)$ of a \emph{four}-valent vertex has the same spectrum for the reflected spins \cite[eqs.~(3)--(5)]{AMM2013}. The
+reason is the same as in \cref{finite}: the matrix contains the sums $j_1+j_2$ and $j_3+j_4$ symmetrically, and the reflection exchanges them. For a five-valent vertex the reflection is no longer a symmetry. At
+common spin one it is one up to the constant $2xyz/A$, and at larger common spin it is not even that (\cref{numbers}).
+
+Expansions in even powers are known for operators of high spin in gauge theories. Basso and Korchemsky expand a function of the anomalous dimension at large spin $N$ in integer powers of $1/(N(N+1))$, which the substitution
+$N\mapsto-1-N$ does not change \cite[eqs.~(1.16) and (1.17)]{BK2007}. Here the substitution $j_i\mapsto-1-j_i$ of the four outer spins changes the signs of $A,x,y,z$. Apart from $\log A$, every term of \eqref{answer} is invariant under it, and so is $B_r/A$.
+Quantisation rules to all orders also exist for operators on a line \cite{CdV2005}. There the corrections are integrals over a closed orbit. Here they come from two different equations at the two ends.
+
+\section{A finite Jacobi matrix}\label{finite}
+
+In \cref{finite,lower,upper,joining,firststep} the common spin is $J=1$.
+
+Reorder the outer spins to make $m=|j_2-j_3|$ and $n=|j_4-j_5|$ integral.
+This is possible, since an even number of the outer spins are half-odd.
+If the spins form two equal pairs, put equal spins together.
+Set
+\[
+ a=j_2+j_3+1=A+z/2,\qquad b=j_4+j_5+1=A-z/2,
+ \qquad q=|z|,\quad t=A-q/2 ,
+\]
+using $a,b$ also as lengths. We use the abbreviations
+\[
+ s=(m^2+n^2)/2=(x^2+y^2)/4,\qquad
+ h=(m^2-n^2)^2=x^2y^2,\qquad \rho=q^2/4 .
+\]
+In the coupled grid of \cite[Section 2]{Low} the sources are
+$(l,l)$, $L=\max(1,m,n)\le l\le t-1$.
+The outputs have difference $\pm1$. For a source write
+\[
+ k=l+\half,\qquad X=l(l+1)=k^2-\tfrac14,\qquad
+ \mu_l=2k/X .
+\]
+Use coordinates $\sqrt{\mu_l} f_l$ on the sources. Put
+\[
+ d_r=r-s/r,\qquad c_r=\frac{\sqrt{(r^2-m^2)(r^2-n^2)}}r,
+ \qquad B_r=\frac{\sqrt{(a^2-r^2)(b^2-r^2)}}{A^2}
+                    \quad (L\le r\le t).
+\]
+The Gram matrix of the block of $2T/A$ has action
+\begin{equation}\label{gram}
+ \frac Xk\sum_{r=l,l+1}
+ \left[\left(d_r(1+\epsilon(\rho-r^2))-\frac{xyz}{2Ar}\right) f_l
+                              -c_r B_r f_{2r-1-l}\right].
+\end{equation}
+Set missing samples to zero.
+
+We verify the formula by rows. Put
+\[
+ a_r=\sqrt{(a^2-r^2)(r^2-m^2)}/A,\qquad b_r=\sqrt{(b^2-r^2)(r^2-n^2)}/A .
+\]
+Up to common phases the two outputs on edge $r$ are
+\[
+          (a_r f_r-b_r f_{r-1})/\sqrt r,\qquad
+          (b_r f_r-a_r f_{r-1})/\sqrt r .
+\]
+These follow from the links \cite[eq.~(2.3)]{Low} with $J=1$, multiplied by the source factors. A missing row is zero in this formula.
+
+A spin zero needs a remark, since the links were derived for positive spins. A pair $(0,l)$ is just the spin $l$. Replace it for a moment by
+$(1,l+1)$ and compress to the pair spin $l$. The cross product of the pair has the compression zero, because it is a commutator with the Casimir
+operator of the pair. In the other cross product the pair is only a spectator of spin $l$. So the links of $4T$ are the same. This also covers two such pairs.
+
+The mean of $a_r^2$ and $b_r^2$, divided by $r$, is the diagonal in brackets, since $m^2-n^2=xy$. Their geometric mean, divided by $r$, is $c_rB_r$.
+Dividing the Gram form by the weight gives \eqref{gram}.
+
+The block has no kernel on the sources. Let the list of sources be nonempty. At $r=L$ at least one of the two coefficients $a_r,b_r$ is nonzero, unless $m=n=L\ge1$. In that case
+$a\ne b$ by our order of the spins, and at least one coefficient is nonzero at $r=t$. So a vector in the kernel is zero at this end, and the interior edges carry
+the zero through the whole chain. The squares of the positive levels are therefore exactly the eigenvalues of \eqref{gram}. They are simple, because the interior links are
+not zero. If there are no sources, there is no positive level.
+
+\begin{proof}[Proof of \cref{thm:shift}]
+Since $(X/k)(1/l+1/(l+1))=2$, the signed term is the
+same scalar $-xyz/A$ in every row. Reflection preserves
+$m,n$, interchanges $a,b$ and keeps the ordering convention.
+Thus it preserves the entire remaining matrix and its
+weight. This proves \eqref{trans}.
+\end{proof}
+
+\paragraph{The second conserved quantity.}
+The quantity $Q$ of \cite{Conserved}, an alternating sum of products of the pair dot products, can also be read off. Let
+$2S_a=a^2+m^2-1$ and $2S_b=b^2+n^2-1$. On every eigenvector of $T$ with a nonzero eigenvalue
+\begin{equation}\label{quartic}
+        8Q+4T^2=2S_a S_b-2s(A^2+\rho)-Axyz .
+\end{equation}
+Indeed, on the sources the link \cite[eq.~(4.1)]{Conserved} of $8Q/A^2$, which lowers both pair spins, cancels the off-diagonal part of \eqref{gram} in orthonormal coordinates.
+The diagonal part is $2\epsilon(X-S_a)(X-S_b)$. Together with the diagonal of \eqref{gram} it gives the stated constant, after multiplication by $A^2$. An eigenvector with a nonzero
+eigenvalue is determined by its part on the sources, and $Q$ commutes with $T$ and maps sources to sources. So this calculation suffices. If one exchanges $a$ and $b$ in \eqref{quartic}, one sees that the value
+of $Q$ on the corresponding eigenvector of the mirror image is larger by $Axyz/8$.
+
+\paragraph{Without the square root at the cap.}
+
+Let
+\[
+ P_l^2=\prod_{i=1}^q\frac{(t+i-1/2)^2-k^2}{A^2},
+                     \qquad P_l>0 .
+\]
+The \emph{centred} matrix is \eqref{gram} without the constant $-xyz/A$. Conjugate it by writing $f_l=P_l F_l$.
+On an interior edge,
+\[
+ \frac{P_r^2}{P_{r-1}^2}=
+        \frac{(t-r)(t+q+r)}{(t+r)(t+q-r)} .
+\]
+The new operator on $\ell^2(\mu P^2)$ is exactly
+$D+\epsilon V$, where
+\begin{align}
+ (DF)_l&=\frac Xk\sum_{r=l,l+1}(d_r F_l-c_r F_{2r-1-l}),
+                                                          \label{D}\\
+ V&=-\tfrac12\{X,D\}-\tfrac q2 [D,X]-\rho D
+                               +(4\rho-2)X-4\rho s .\label{V}
+\end{align}
+Braces denote the anticommutator. In fact the forward
+multiplier of $-c_r$ is $1-\epsilon(r+q/2)^2$, the backward
+one $1-\epsilon(r-q/2)^2$. The forward multiplier vanishes
+at $r=t$, so one may extend samples past the cap freely.
+For the diagonal use $D_{ll}=2(X-s)$.
+For fixed differences $P_l^2=O(1)$ throughout and
+$P_l^2=1+o(1)$ when $k=o(A)$.
+
+\section{A finite calculation at the lower end}\label{lower}
+
+Take $D,V$ on $l\ge L$ without an upper cutoff. Put $Z=[D,X]$.
+We solve
+\[
+   (D+\epsilon V)f^-=\cE f^- ,\qquad
+     \cE=E+\sum_{j\ge1}\epsilon^j e_j(E)
+\]
+formally by operators applied to $Df=Ef$. They work on
+the first-row solution and separately on either travelling
+wave at infinity.
+
+\begin{lemma}[The algebra of $D$, $X$ and $Z$]\label{algebra}
+Define spaces of expressions on $Df=Ef$ by
+\[
+ \cV_j=\operatorname{span}\{f,\ X^i f,\ X^{i-1}Zf:
+                                      1\le i\le j\}.
+\]
+Then $D$ preserves $\cV_j$ and $V$ maps it to $\cV_{j+1}$.
+For $j\ge1$ the top two by two block of $D-E$ on the
+formal generators has determinant
+$16j^2(j^2+E)$.
+\end{lemma}
+\begin{proof}
+The following identities hold with coefficients on the left.
+Set $d=2(X-s)$.
+\begin{align}
+ [D,Z]&=-8Z-16X(D+1)+2(D+x^2)(D+y^2),\label{alg1}\\
+ [Z,X]&=2\{X,D\}-8X(X-s),\notag\\
+ Z^2&=4XD^2+4ZD-(8Xd+32X)D\notag\\
+    &\hspace{11mm}-(8X+4d+16)Z+16X(h/4-X-2).\label{alg2}
+\end{align}
+Indeed let $D_\pm(k)$ be the two links and $\Delta_\pm=1\pm2k$.
+Then $Z$ has links $\Delta_\pm D_\pm$ and zero diagonal. Use
+$\Delta_\pm^2=4X+2\Delta_\pm$ and
+\[
+ D_\pm(k)D_\mp(k\pm1)
+  =\frac{X(X+\Delta_\pm)}{k(k\pm1)}
+          \left(r^2-2s+\frac{s^2-h/4}{r^2}\right),
+                       \qquad r=k\pm\half .
+\]
+The return product is zero across the lower boundary,
+including $L=1$ when $X+\Delta_-=0$ there. In the first
+identity the two-step coefficients are twice the products
+of the successive links, the one-step coefficients
+$-2\Delta_\pm^2 D_\pm$. In the last identity these
+multipliers are $4X+4\Delta_\pm$ and zero. The centres on
+the left are sums of the return products weighted by
+$-2\Delta_\pm$ and $-\Delta_\pm^2$, respectively.
+Substitution gives the stated centres on the right.
+The middle identity follows directly from the squared increment.
+
+These rules prove $D\cV_j\subset\cV_j$ and
+$Z\cV_j\subset\cV_{j+1}$ by simultaneous induction.
+For $f,Zf$ use \eqref{alg1} and \eqref{alg2}.
+On $X$ times an earlier expression commute past $X$
+using $[D,X]=Z$ and the middle identity. This proves
+the assertion for $V$ as well.
+
+For the determinant take $E=w^2$, $w>0$ and $\nu=\pm\ii w$.
+On $k^\tau$ the leading multiplier of $D$ is $-\tau^2$ and
+that of $Z$ is $-4(\tau+1)k^2$, by Taylor expansion.
+At infinity there are formal solutions $k^\nu(1+O(k^{-2}))$
+in descending even powers since $-(\nu-2i)^2-E$ is nonzero
+for $i\ge1$. Read the coefficient at $k^{\nu+2j}$ on each
+of these solutions. The two rows $(1,-4(\nu+1))$ are
+independent. Thus the top block has eigenvalues
+$-(\nu+2j)^2-E$, giving the determinant. This also shows
+that the expressions have no formal relations for $w>0$.
+The matrices furnished by the rules have polynomial entries,
+so the determinant identity persists at zero. On an individual
+solution there the generators may become dependent.
+\end{proof}
+
+Set $P^-_0=1$. Given the earlier terms, choose
+\[
+ P^-_j=A_j(X)+B_j(X)Z,\qquad
+ \deg A_j\le j,\quad A_j(0)=0,\quad \deg B_j<j
+\]
+and $e_j$ by
+\begin{equation}\label{loind}
+ (D-E)P^-_j f+VP^-_{j-1} f
+                   -\sum_{i=1}^j e_i P^-_{j-i} f=0 .
+\end{equation}
+Indeed eliminate successive pairs of coefficients from the
+top down using \cref{algebra}. At the end $e_j$ cancels
+the remaining multiple of $f$. The coefficients are real
+rational functions with the indicated pole set and
+polynomial dependence on $s,h,q$. This proves the formal
+identity for $f^-=\sum_j\epsilon^j P^-_j f$.
+The zero constant convention on $A_j$ fixes a normalisation.
+
+\paragraph{The actual lower solution.}
+Let $a_i(\tau),b_i(\tau)$ denote the polynomial coefficients
+obtained by Taylor expansion,
+\begin{align}
+ D k^\tau &\sim k^\tau \sum_{i\ge0} k^{-2i} a_i(\tau),&
+                    a_0(\tau)&=-\tau^2,\label{symbols}\\
+ V k^\tau &\sim k^{\tau+2}\sum_{i\ge0} k^{-2i} b_i(\tau),&
+                    b_0(\tau)&=(\tau+q)(\tau+q+2).\notag
+\end{align}
+For example expand $c_r=r(1-2s/r^2+(s^2-h/4)/r^4)^{1/2}$
+and $(1\pm1/k)^\tau$ in \eqref{D}. The two directions leave
+even powers. The leading multipliers follow from \eqref{V}
+and the first line. On compact $\tau$ sets the expansions
+can be taken to arbitrary fixed order with the next power
+as error, also after a scaled difference on the remainders.
+
+Let $\nu=\ii w$ with $0<w\le W+1$. Denote the formal waves
+for $D$ starting at $k^{\pm\nu}$ by $f_{\pm\nu}$ with
+leading coefficient one. There is a solution satisfying
+the first row, bounded at each fixed site uniformly in $w$,
+with expansion
+\begin{equation}\label{reflection}
+ f\sim R_- f_\nu-f_{-\nu},\qquad
+                  R_-=\frac{G(w)}{H_{|x|}(w)H_{|y|}(w)} .
+\end{equation}
+This holds to every fixed order with error the next
+inverse even power, also after $k$ times a first difference.
+
+To justify it use \cite[Theorem 3.1]{Low} in the grid of \cite[Section 2]{Low}. The angular entries of the two waves
+at difference zero are $1/\sqrt2$ and $-1/\sqrt2$.
+Divide the source by $\sqrt{\mu_l}$ and multiply by two.
+Squaring the limiting block gives $D$, and the initial
+error after the leading powers in \eqref{reflection} is
+$O(k^{-1}\log^2(2k))$. Here $|m\pm n|$ in some order
+are $|x|,|y|$. The product $H_d$ is unchanged by negating
+an integral argument $d$ by gamma recurrence.
+
+Subtract any truncation with residual $O(k^{-2M})$, $M\ge1$.
+For the error $\omega_l$ put $g_l=c_l(\omega_l-\omega_{l-1})$ away from
+the first row. Since $d_r-c_r=O(r^{-3})$, its steps are
+\[
+ \begin{split}
+ g_{l+1}&=g_l+\big(-E k/X+O(k^{-3})\big)\omega_l+
+                                                O(k^{-2M-1}),\\
+ \omega_{l+1}&=\omega_l+g_{l+1}/c_{l+1}.
+ \end{split}
+\]
+Thus $g_l$ has a limit, zero since $\omega_l\to0$ and
+$\sum 1/c_l$ diverges. Initially $g_l=O(l^{-1}\log^2(2l))$
+by summation. The homogeneous step and its inverse differ
+by $O(l^{-2})$ from the corresponding exponential and inverse
+with generator $\left(\begin{smallmatrix}0&1\\-E&0\end{smallmatrix}\right)$
+and time $\log((l+1)/l)$. The backward product from $n$
+to $l$ is bounded by $C(1+\log(n/l))$. Indeed the free
+product has this bound by $|\sin wt|\le w|t|$.
+Expand at the last perturbation in the product ordered
+from $l$ to $n$. After division by $1+\log(n/l)$ each
+earlier normalised bound at $i$ costs at most
+$C(1+\log(i/l))/i^2$. Iteration gives a bounded factor.
+The terminal error therefore vanishes at infinity, and
+variation of constants bounds both $\omega_l,g_l$ by
+\[
+             C\sum_{i\ge l}(1+\log(i/l))i^{-2M-1}
+                                      =O(l^{-2M}).
+\]
+This proves the claim. Applying any fixed number of our
+polynomial operators preserves expansions to arbitrary
+order by starting sufficiently many terms further down.
+
+\section{The regular end and the two obstructions}\label{upper}
+
+Write $u=k/A$ in this section, $\theta=u\partial_u$.
+Taylor expansion of the same operator in the upper scale
+gives $\sum_{i\ge0}\epsilon^i D_i^+$ where
+\begin{equation}\label{upperD}
+ D_i^+=u^{-2i}a_i(\theta)+u^{2-2i}b_i(\theta),\qquad
+ D_0^+=-\theta^2+u^2 b_0(\theta).
+\end{equation}
+Indeed expansion of the samples at $u(1\pm1/k)$ gives
+polynomials in $\theta$, determined on powers by
+\eqref{symbols}. If Euler derivatives through order
+$2M+4$ are $O(u^{-2d})$ up to and a little beyond one,
+the remainder after $i=M$ is $O(u^{-2d}k^{-2M-2})$ for
+$k$ sufficiently large. This follows by Taylor expansion
+through degree $2M+3$ in $1/k$ before multiplication by
+the $O(k^2)$ links, using evenness.
+
+A regular solution of $D_0^+g=Eg$ at $u=1$ is
+\begin{align}
+ g&=R_+ g_\nu-g_{-\nu},\qquad R_+=H_q(w)/G(w),\label{upperR}\\
+ g_\tau &=u^\tau \,{}_2F_1((\tau+q)/2,(\tau+q+2)/2;1+\tau ;u^2)
+                                      \quad(\tau=\pm\nu).\notag
+\end{align}
+Substitution gives the series. For $q>0$ its coefficients
+at large series index $n$ have leading term
+\[
+ C(\tau)n^{q-1},\qquad C(\tau)=
+      \frac{\Gamma(1+\tau)}{\Gamma((\tau+q)/2)\Gamma((\tau+q+2)/2)} .
+\]
+Consequently the leading singularity is
+$C(\tau)\Gamma(q)(1-u^2)^{-q}$ by summing the powers. For
+$q=0$ the terms are $C(\tau)/n+O(n^{-2})$, giving
+$-C(\tau)\log(1-u^2)$. The ratio $C(-\nu)/C(\nu)=R_+$
+cancels this singularity. Indeed after extracting $u^\nu$
+the regular series at one is the same hypergeometric series
+with third argument $1+q$ and variable $1-u^2$. The second
+solution by reduction of order has a nonzero leading
+singularity of the stated type since the first derivative
+coefficient has residue $1+q$ there. Hence $g$ is regular.
+Its multiplying constant is bounded by evaluation at a fixed
+point sufficiently near one. This gives uniform control
+of all fixed Euler derivatives up to and a little beyond one,
+including as $w\to0$. Near zero use the two original series.
+
+\paragraph{One formal equation.}
+For a single exponent $\tau=\pm\nu$ put
+\[
+        \eta=k^{-2},\qquad \xi=u^2,\qquad \eta\xi=\epsilon .
+\]
+Remove the factor $k^\tau$ on the lower side or $u^\tau$ on
+the upper side. On $\eta^a\xi^b$ the common formal operator
+multiplies by
+\begin{equation}\label{formal}
+       \sum_{i\ge0}\eta^i
+            \big(a_i(\tau+2b-2a)+\xi b_i(\tau+2b-2a)\big)
+                     -\cE(\eta\xi) .
+\end{equation}
+The diagonal multiplier is $-(\tau+2b-2a)^2-E$.
+It vanishes exactly at $a=b$ for real $w$. Call the
+sum of these diagonal monomials of a series its
+\emph{central coefficient}, a series in $\epsilon$.
+A solution with given central coefficient is unique,
+by induction on $a+b$. Multiplication by any series
+in $\epsilon$ preserves the equation.
+
+The lower construction supplies a solution with central
+coefficient $L_\tau=1+O(\epsilon)$ by expanding
+$\sum_j\epsilon^jP^-_j f_\tau$ after removing $k^\tau$.
+Indeed the $j$th term has $b=j$ and starts at $a=0$
+or later. Thus for each sign a solution exists with
+central coefficient one and hence with any prescribed
+central coefficient. This fact removes both obstructions
+in the next lemma.
+
+\begin{lemma}[The corrections at the upper end]\label{cap}
+There are operators $P^+_0=1$ and for $j\ge1$
+\begin{equation}\label{normal}
+ P^+_j=R_j(\theta)+\sum_{i=1}^j u^{-2i}
+                               (\alpha_{ji}+\beta_{ji}\theta),
+                         \qquad R_j(0)=0 ,
+\end{equation}
+where $R_j$ is a polynomial. Their coefficients have the
+same parameter and pole bounds as $P^-_j$.
+For any solution of $D_0^+g=Eg$,
+\[
+   \left(\sum_{i\ge0}\epsilon^iD_i^+-\cE\right)
+             \sum_{j\ge0}\epsilon^jP^+_j g=0
+\]
+order by order. In particular all corrections preserve
+regularity at one.
+\end{lemma}
+\begin{proof}
+At order $j$ let $B$ be the residual with $P_j^+$ still
+zero. It is a sum of $u^{-2i}$ times polynomials in
+$\theta$ on $g$ for $0\le i\le j$, by \eqref{upperD}.
+Here and below we use
+\[
+ u^2 b_0(\theta)g=(\theta^2+E)g,\qquad
+                   \theta u^a=u^a(\theta+a).
+\]
+For $i>0$ reduce the polynomial at $u^{-2i}$ modulo
+$\theta^2+E$, moving the multiple to $u^{-2i+2}$ by
+the same relation. Start at $i=j$ and descend.
+To cancel the remainder at each $i$, add the corresponding
+linear term of \eqref{normal}. Its effect under $D_0^+-E$
+at that power is multiplication by $-(\theta-2i)^2-E$
+modulo $\theta^2+E$. The determinant is $16i^2(i^2+E)$.
+Its other contributions have smaller inverse power.
+
+Only a polynomial $B_0(\theta)g$ remains. We claim that
+$B_0(\tau)=0$ for $\tau=\nu,-\nu$ when $w>0$. Apply the current
+approximation to $g_\tau$, removing $u^\tau$. Its $j$th term has
+$a=j$, $b\ge0$. Thus in \eqref{formal} the residual vanishes
+for $a<j$ and also for $a=j,b<j$ since $B_0(\theta)g_\tau$
+starts at $u^\tau$. Compare with the lower formal solution
+scaled to have the same central coefficients through $j$.
+All coefficients in the square $0\le a,b\le j$ agree by
+triangularity. In particular the equation at $(j,j)$
+must hold. This is exactly $B_0(\tau)=0$.
+
+Thus $B_0$ is divisible by $\theta^2+E$, also at $E=0$
+by continuity of polynomial division by a monic polynomial.
+Finally
+\[
+ (D_0^+-E)R_j(\theta)g
+      =(\theta^2+E)\big(R_j(\theta-2)-R_j(\theta)\big)g .
+\]
+A polynomial difference realises any polynomial by
+successive elimination of leading terms, uniquely after
+fixing the constant. This proves the lemma.
+\end{proof}
+
+Let $U_\tau$ be the central coefficient for
+$\sum_j\epsilon^jP_j^+g_\tau$ after removing $u^\tau$.
+It begins with one. Define the real phase terms by formal
+logarithms
+\begin{equation}\label{F}
+             \sum_{j\ge1}\epsilon^j F_j(w)
+                    =-\Is\log(L_\nu/U_\nu).
+\end{equation}
+The entries for $-\nu$ are complex conjugates of those
+for $\nu$. Only $j$ Taylor coefficients beyond the leading
+one of each unperturbed wave are needed for the central
+term of order $j$. Their denominators up to numerical
+factors use $i\pm\nu$, $1\le i\le j$, by the two
+unperturbed equations. Thus $F_j(w)/w$ has the same
+rationality and pole restrictions as $e_j(E)$.
+
+\section{Joining the two ends, and the symmetry}\label{joining}
+
+\begin{proof}[Proof of \cref{thm:all}, except for the first-order formulas]
+Use the constructions through $M=2N+1$, and for now solve
+\eqref{rule} through $M$ as well. The derivative is
+$\Lambda+O(1)$ on $[0,W+1]$ and the left side is zero
+at zero. Thus $w=p_j+O(\epsilon/\Lambda)$,
+$w\gtrsim1/\Lambda$. Put $K=\sqrt A$ and
+$\cE_M=E+\sum_{i=1}^M\epsilon^i e_i$.
+
+Below $2K$, take the truncated lower solution. Its residual
+at $\cE_M$ is $O((\epsilon k^2)^{M+1})$ by
+\eqref{loind} and the full lower expansions. Indeed
+$P^-_j f=O(k^{2j})$ and $V P^-_j f=O(k^{2j+2})$ including
+the fixed lower rows. Above $K$, take the truncated regular
+solution from \cref{cap}. Its residual is $O(k^{-2M-2})$
+by the Taylor bound following \eqref{upperD}, applied to
+$P_j^+g$ through order $M-j$ with $d=j$. The same bound
+holds at the last row by the free extension there.
+
+On $K\le k\le2K$, both $\eta$ and $\xi$ are $O(A^{-1})$.
+On either side retain all monomials of total degree at
+most $M$. This costs $O(A^{-M-1})$ in the samples and
+their scaled first differences. For the lower side
+expand the $j$th term through $\eta^{M-j}\xi^j$, using
+the estimates in \cref{lower}. For the upper
+side use the convergent expansion through
+$\eta^j\xi^{M-j}$ at zero. The same bounds hold on
+one extra row either way. By \eqref{formal} the two
+expansions divided by their respective central coefficients
+are identical for each exponent, to the retained order.
+
+For the positive exponent the multiplier to turn the upper
+solution into the lower one is therefore
+\[
+       A^\nu (R_-/R_+)\exp\big([\log(L_\nu/U_\nu)]_M\big),
+\]
+where brackets truncate through $\epsilon^M$. For the
+negative exponent replace $\nu$ by $-\nu$ and omit
+$R_-/R_+$. The ratio of these multipliers is
+\[
+ (-1)^\delta\exp\left(2\ii\left(\Phi(w)
+                        -\sum_{j=1}^M\epsilon^j F_j(w)\right)\right)=1 .
+\]
+Use this single bounded multiplier. Join by a fixed smooth
+cutoff in $k/K$ on the overlap. Its commutator with the
+operator costs at most a constant times the mismatch plus
+$K$ times its first difference. Indeed the links there are
+$O(K^2)$ with difference $O(K)$ and the cutoff differences
+are $O(1/K),O(1/K^2)$ at first and second orders.
+The pointwise residual throughout is $O(A^{-M-1})$.
+
+In the weight $\mu P^2$ this costs $O(\sqrt\Lambda A^{-M-1})$.
+The norm of the sample is at least $c\sqrt\Lambda$.
+Restrict to $1/8\le\log k/\Lambda\le1/4$ where the wave
+is $R_- k^{\ii w}-k^{-\ii w}+o(1)$ and $P_l=1+o(1)$.
+The sum of its squared modulus weighted by $\mu/(2\Lambda)$
+differs by $o(1)$ from the integral in $\log k/\Lambda$,
+uniformly by bounded $w$. The mean of the exponential with
+frequency $2w\Lambda$ on that fixed interval has modulus
+bounded away from one since $w\Lambda$ is bounded below
+and the mean tends to zero at high frequency.
+
+By self-adjointness a centred eigenvalue is within
+$O(A^{-M-1})$ of $\cE_M$. Undoing the translation
+and taking the positive square root locates $u$ within
+$O(\Lambda/A)$ of $p_j$. By \cite[Theorem 1.2]{Low}
+on a slightly larger interval, this is the $j$th level.
+Indeed there is just one angular weight and the spacings
+of the predictions are of order $1/\Lambda$. Reducing
+the rule to order $N$ changes $w$ by $O(\epsilon^{N+1}/\Lambda)$
+and the predicted square by $O(\epsilon^{N+1})$.
+This proves \eqref{answer}.
+
+It remains to see the full symmetry, since the algorithm
+so far gives polynomials in $s,h,q$. Take triples $x,y,z$
+of distinct positive even integers. They are realised for
+arbitrarily large $A$ by four spins of the same parity
+class. Indeed the spins are $(A-1)/2$ plus one quarter
+of the signed sums of $x,y,z$ with an even number of
+minus signs. All three choices of the last imbalance
+are available by reordering, and the leading phase and
+centred list are identical. Compare two rules through
+order $j$, assuming equality through $j-1$. For any
+positive limiting frequency take roots tending to it by
+the spacing bound. Dividing the difference of the two
+squares by $\epsilon^j$ and passing to the limit gives
+equality of $e_j$ since the phase adjustment costs only
+$O(\epsilon^j/\Lambda)$. Now multiply the divided difference
+by $\Lambda$. The mean value theorem gives equality of
+$2w F_j(w)$ in the limit. The errors are $O(\epsilon\Lambda)$.
+This proves equality by induction. The triples used are
+polynomially dense, by varying one coordinate at a time.
+Thus the coefficient polynomials are symmetric, and even
+in every coordinate since the first two enter squared.
+This proves the claim also for mixed parity.
+\end{proof}
+
+\section{The first step explicitly}\label{firststep}
+
+We give the calculation to make the recursion reproducible
+by hand. From \eqref{alg1}, \eqref{V} and \eqref{loind},
+\[
+ P^-_1=d_*X+b_*Z,\quad
+ b_*=-\frac{E+2-q^2}{16(1+E)},\qquad
+ d_*=\frac{1+q}2+8b_* .
+\]
+The coefficients of $Zf,Xf$ cancel, leaving
+\[
+ e_1=-\rho(E+4s)+2b_*(E+x^2)(E+y^2).
+\]
+Expansion gives \eqref{first}. Write $a=a_1$, $b=b_1$ in
+\eqref{symbols} for this calculation only. Direct expansion
+gives
+\begin{align*}
+ a(\tau)&=-\tau (\tau^3-4\tau^2+2\tau-2)/12+s \tau (\tau-2)+h/4,\\
+ b(\tau)&=-\tfrac{1+q}2 a(\tau+2)-\tfrac{1-q}2 a(\tau)
+            +(\rho-\tfrac14)\tau^2-\rho+\tfrac12-4\rho s .
+\end{align*}
+Let $C(\tau)$ be the linear remainder of
+$(1+\tau)a(\tau)/(4(1+E))$ modulo $\tau^2+E$. Put
+\[
+ f_*=\frac{q-1}{24},\qquad
+ g_*=\frac{3E^2+4Eq^2+12Es+2E-3h+4q^2+24s-4}{48(1+E)} .
+\]
+The upper operator is
+\[
+             P^+_1=u^{-2}C(\theta)+f_*\theta^2+g_*\theta .
+\]
+For verification set
+$D_*(\tau)=(a(\tau)-((\tau-2)^2+E)C(\tau))/(\tau^2+E)$, a polynomial.
+The remaining residual at power zero before adding
+$f_*\theta^2+g_*\theta$ is
+\[
+ D_*(\tau+2)b_0(\tau)+b_0(\tau-2)C(\tau)+b(\tau)-e_1
+          =(\tau^2+E)(4f_*\tau-4f_*+2g_*),
+\]
+which verifies the formula by polynomial difference.
+
+At $\tau=\pm\ii w$ the first tail coefficients of the two
+waves are $C(\tau)=a(\tau)/(4(1-\tau))$ at the lower end and
+$b_0(\tau)/(4(1+\tau))$ at the upper end. Thus
+\begin{align*}
+ [\epsilon]L_\tau &=-d_*/4+b_*(a(\tau+2)-a(\tau))
+                           +(d_*-4b_*(\tau-1))C(\tau),\\
+ [\epsilon]U_\tau &=\frac{b_0(\tau)}{4(1+\tau)} C(\tau+2)+f_*\tau^2+g_*\tau  .
+\end{align*}
+Here $[\epsilon]$ extracts the linear coefficient.
+Taking the odd part of their difference at $\tau=\ii w$ as
+in \eqref{F} gives
+\[
+ \frac{F_1(w)}w=
+ \frac{4E^3+9E^2+6E+4+3E(E+2)S_1+3S_2-3S_3}
+                               {48(1+E)^2} .
+\]
+This is \eqref{second}, completing the proof.
+
+
+\section{Every common spin: the two limits and the perturbation}\label{setup}
+
+From here to \cref{selecting} the common spin $J>0$ is arbitrary. We prove \cref{thm:main}. The letters $m,n,z$ keep their meaning. Some other letters are free again: $s,h,q$ and the operators $D,V,Z$ of the last five sections do
+not occur, and $S$ is now a matrix. Write
+\[
+ \kappa=A^{-1},\qquad a_0=j_2+j_3+1,\qquad b_0=j_4+j_5+1,\qquad \gamma=\half(n^2-m^2)=-\half xy .
+\]
+So $A=(a_0+b_0)/2$, $z=a_0-b_0$, $\epsilon=\kappa^2$ and $xyz=z(m^2-n^2)$. The notation $O_*$ permits a loss that is bounded by a fixed polynomial in $1+1/w$. The polynomial may change from one estimate to the next.
+
+\paragraph{The order of the pairs.}
+We may choose the pairs as in \cite{Low}. Among four outer spins at least two have doubled spins of the same parity. This gives one pair with an integral difference. For
+integral $J$ both pairs can have integral differences, and the pairs can be ordered by the size of the difference. The exchanges of \cite[Proposition 2.1]{Conserved} that lead to this order preserve both conserved
+quantities. They permute $x,y,z$ with an even number of sign changes. To take absolute values in $m,n$ has the same effect, up to order. So $xyz$ does not change, and by \cite[eq.~(3.3)]{Low} the leading phase does not change. If
+one of the differences is zero, $J$ is integral, and the signs do not matter in that formula.
+
+The records are assigned by $\cT$ and by the centred operator
+\[
+ \frac{8Q}{A^2}-\frac{A^2}2+C+\frac{z^2+2m^2+2n^2}4+\frac{xyz}{2A}+O(A^{-2}),
+\]
+as one sees by expanding the product of the two Casimir sums in its definition \cite{Conserved}. So another order of the pairs changes the centre by $O(A^{-2})$ only. The values of this operator at different weights in a narrow group of levels
+differ by a constant. So the assignment of records in \cite[Theorem 1.2]{Low} does not depend on the order.
+
+\paragraph{The grid.}
+Couple the spins $2,3$ to $l=m,\dots,a_0-1$ and the spins $4,5$ to $c=n,\dots,b_0-1$ with $|l-c|\le J\le l+c$. Put $d=l-c$ and $N=(l+c+1)/2$. In the basis of \cite[Section 2]{Low} one has $\cT=-\ii\cK$ with a real skew matrix
+$\cK$. Let $\nu=\ii w$ and $\lambda=2r\nu$. We conjugate the grid by $\sqrt N$ throughout, so squared norms are sums with the weight $1/N$. Put
+\[
+ \zeta=N/A,\qquad f=\sqrt{1-\zeta^2},\qquad S=2J_x,\qquad \sY=[S,J_z] .
+\]
+The lower operator $M_L$ is the conjugate of the lower skew matrix $\cK_0$ of \cite[eq.~(3.1)]{Low}. Let $\cX_l$ and $\cX_c$ be its parts that change $l$ and $c$. The upper operator is $M_U=f^{-1/2}\cK_1f^{1/2}$, acting on functions of
+$\zeta$, where $\cK_1$ is the differential operator of \cite[eq.~(3.2)]{Low}. The first perturbations of these two limits, with the factor $\kappa$ taken out, are
+\begin{equation}\label{VV}
+ V_L=\frac z2(\cX_l-\cX_c),\qquad V_U=\gamma\,\frac f\zeta\,\sY .
+\end{equation}
+The full expansion behind \eqref{VV} is in \cref{estimates}.
+
+Let $u_L,u_U$ be the solutions at $\lambda$ of \cite[Theorem 3.1]{Low} with these conjugations. Their leading waves have the amplitudes $(R_0,1)$ and $(R_1,1)$ on the exponents $\nu,-\nu$ in the variables $N$ and $\zeta$, with the angular
+columns $o_r,o_{-r}$. For the coefficients we use the basis of the columns of $O=\exp(-\ii\pi J_y/2)$. In this basis $S$, $J_z$ and $\sY$ become $2J_z$, $-J_x$ and $J_--J_+$. On the staggered grid we use this basis only for the coefficient
+vectors of asymptotic expansions, evaluated at the value of $N$ that belongs to each component.
+
+\section{An identity for two commuting angular momenta}\label{identity}
+
+Let $\mathbf A_t$, $t=\pm1$, be two commuting triples of operators. Each of them satisfies the commutation rules of an angular momentum, with the same overall sign. Put $\mathbf L=\mathbf A_++\mathbf A_-$ and
+\[
+ M=2(\mathbf A_+^2-\mathbf A_-^2),\qquad \mu_t=r+t\nu,\qquad c_t=(\mu_t^2-1)/4 .
+\]
+
+\begin{lemma}[The vector identity]\label{vector}
+Let $u$ be a vector with $\mathbf A_t^2u=c_tu$ and $\mathbf L^2u=Cu$, so $Mu=\lambda u$. Let $\mathbf Z_t$ transform as a vector for $\mathbf A_t$ and commute with $\mathbf A_{-t}$, and let $\mathbf Z_t\cdot\mathbf A_t=g_t$ be a number. Put $H_t=\mathbf Z_t\cdot\mathbf L$. Then
+\begin{equation}\label{key}
+ (M-\lambda)\,\frac{M-\lambda-4t}{4(1-\mu_t^2)}\,H_tu=-H_tu+g_t\,\frac{C+c_t-c_{-t}}{2c_t}\,u .
+\end{equation}
+For $w>0$ no denominator is zero.
+\end{lemma}
+\begin{proof}
+For a vector $\mathbf Z$ and a single triple $\mathbf A$ with the commutator sign $\tau$ the rules give
+\[
+ [\mathbf A^2,\mathbf Z]=2\mathbf Z+2\ii\tau\,\mathbf Z\times\mathbf A,\qquad
+ [\mathbf A^2,[\mathbf A^2,\mathbf Z]]=2[\mathbf A^2,\mathbf Z]+4\mathbf Z\mathbf A^2-4(\mathbf Z\cdot\mathbf A)\mathbf A .
+\]
+For the second equation use $(\mathbf Z\times\mathbf A)\times\mathbf A=(\mathbf Z\cdot\mathbf A)\mathbf A+\ii\tau\,\mathbf Z\times\mathbf A-\mathbf Z\mathbf A^2$. Now $H_t=g_t+\mathbf Z_t\cdot\mathbf A_{-t}$. Contract the double commutator with $\mathbf A_{-t}$, and use
+$2\mathbf A_t\cdot\mathbf A_{-t}=\mathbf L^2-\mathbf A_t^2-\mathbf A_{-t}^2$. On $H_tu$ the operator $M-\lambda$ acts as $2t(\mathbf A_t^2-c_t)$, and also when it is applied twice. This gives \eqref{key}.
+\end{proof}
+
+\section{The identity at both ends}\label{realise}
+
+Let $\mathbf R_i,\mathbf K_i$ be the vectors of the derivatives $L_j,K_j$ of \cite[Section 3.1]{Low} that act only on the spinor $s_i$, $i=1,2$. Put $\mathbf L_i=\ii\mathbf R_i$ and $\mathbf L=\mathbf L_1+\mathbf L_2$. The triples
+\[
+ \mathbf A_{i,+}=\half(\mathbf L_i+\mathbf K_i),\qquad \mathbf A_{i,-}=\half(\mathbf L_i-\mathbf K_i)
+\]
+differentiate the holomorphic coordinates by $\sigma_jv_i/2$ and the antiholomorphic ones by $-\bar\sigma_j\bar s_i/2$. So the two triples commute, and each has the commutator sign $-1$. On Euler degrees $e,\bar e$ their squares are
+$e(e+2)/4$ and $\bar e(\bar e+2)/4$, by contraction of Pauli matrices. On radial degree $-2$ and phase weight $2m$ both squares are $(m^2-1)/4$.
+
+\paragraph{The lower end.}
+Take $\mathbf A_t=\mathbf A_{1,t}+\mathbf A_{2,t}$ and the charges $m,n$. The invariant integral \cite[eq.~(3.7)]{Low} intertwines both triples with the corresponding derivatives on the third spinor, since it does not change under substitutions
+of determinant one. The degrees there are $-1+\nu+r$ and $-1+\nu-r$. So the integral has precisely the two eigenvalues $c_t$. The same identity holds for all products of the derivatives in the sense of distributions. The lattice calculation of
+\cite[Lemma 3.3]{Low} sends $2\mathbf L\cdot(\mathbf K_1+\mathbf K_2)$ to $M_L$ and $2\mathbf L\cdot(\mathbf K_1-\mathbf K_2)$ to $\cX_l-\cX_c$. The contractions on a single spin are zero, because its two squares are equal. These identities
+include the angular and the lower boundary of the grid. The integral thus gives a simultaneous eigenvector of the two complex squares, and no separate assumption about $Q$ on the infinite grid is needed. With $C_l=l(l+1)$ and $C_c=c(c+1)$ set
+\[
+ \mathbf Z_t=2(\mathbf A_{1,t}-\mathbf A_{2,t}),\qquad H_t^L=C_l-C_c+\frac t2(\cX_l-\cX_c),\qquad g_t^L=\half(m^2-n^2).
+\]
+These are $\mathbf Z_t\cdot\mathbf L$ and $\mathbf Z_t\cdot\mathbf A_t$ in the basis of the grid. In particular $V_L=(z/2)\sum_ttH_t^L$.
+
+\paragraph{The upper end.}
+Take the charges $0,z$, use the integral at $-w$, and \emph{exchange} the two triples, $\mathbf A_t=\mathbf A_{1,-t}+\mathbf A_{2,-t}$. This keeps the same $c_t$. It accounts for the minus sign with which $\cK_1$ appears in
+\cite[Section 3.3]{Low}. The conjugations by a scalar and by $O$ apply to all the identities. Write $[s_1s_2]=s_1^t\mathsf Ev_2$ with $\mathsf E_{12}=1=-\mathsf E_{21}$, $\mathsf E_{11}=\mathsf E_{22}=0$, and put
+\[
+ n_j=-\frac{s_1^t\mathsf E\sigma_jv_2}{[s_1s_2]},\qquad \mathbf Z_-=\mathbf n,\quad \mathbf Z_+=\bar{\mathbf n} .
+\]
+These multiplication operators are smooth where the two directions are different. The commutation rules of a vector follow by differentiating the numerator with $\sigma_i^t\mathsf E=-\mathsf E\sigma_i$, since the bracket is invariant. The
+matrix $\mathbf n\cdot\sigma$ has the eigenvalues $1,-1$ on $s_1,s_2$, by the product rule for Pauli matrices. So the contractions with the holomorphic and the antiholomorphic triple are half the difference of the
+holomorphic degrees and minus half the difference of the antiholomorphic degrees. Both are equal to $g_t^U=-z/2$. On the symmetric section $\mathbf n=(1,\ii f,0)/\zeta$. In the basis of columns
+\[
+ H_t^U=(J_x-t\,\ii f J_y)/\zeta,\qquad V_U=\gamma\sum_ttH_t^U .
+\]
+The sign of the $J_y$ term follows because $t=-1$ belongs to the holomorphic triple. These operations preserve smoothness at the antipodal end and the equivariance of the columns, since the contractions are scalars under rotations. So the endpoint
+argument of \cite[Section 3.3]{Low} gives the same factors $f^{|d-z|}$ times smooth functions of $f^2$ after our conjugation, also for the corrected columns below.
+
+\paragraph{The corrected solutions.}
+Write
+\[
+ \cR_iu_i=\alpha_i\sum_tt\,\frac{M_i-\lambda-4t}{4(1-\mu_t^2)}H_t^iu_i,\qquad \alpha_L=z/2,\quad\alpha_U=\gamma,\quad i=L,U .
+\]
+At both ends $\alpha_ig_t^i=xyz/4$. So \eqref{key} gives
+\begin{equation}\label{solved}
+ (M_i-\lambda)\cR_iu_i+V_iu_i=b\,u_i,\qquad b=\frac{xyz}8\sum_tt\,\frac{C+c_t-c_{-t}}{c_t}=\ii B_r(w) .
+\end{equation}
+For the last equality substitute $c_t-c_{-t}=tr\nu$ and combine the two fractions over $((r+1)^2-\nu^2)((r-1)^2-\nu^2)$.
+
+\section{The expansions near the two ends}\label{estimates}
+
+Write $\eta =1/N$, so $\kappa=\eta \zeta$. On a power $N^\beta$ times a fixed angular vector the conjugated grid acts by $N^\beta$ times a matrix $H(\eta ,\zeta;\beta)$. Its entry at the row $d$ and the neighbour $a=d+e$, $e=\pm1$, divided by $S_{da}$, is the sum over $\rho=\pm1$ of
+\begin{equation}\label{exact}
+\begin{split}
+ &\frac\rho \eta (1+\rho \eta /2)^{\beta-1/2}\sqrt{(1+\rho \eta /4)^2-(J+1/2)^2\eta ^2/4}\\
+ &\qquad\times\sqrt{\frac{(1+\rho ea\eta/2)^2-m_{\rho e}^2\eta ^2}{(1+\rho ea\eta/2)^2-\eta ^2/4}}\;\sqrt{(1+\rho ez\eta \zeta/2)^2-\zeta^2(1+\rho ea\eta/2)^2},
+\end{split}
+\end{equation}
+where $m_1=m$ and $m_{-1}=n$. These are the two links \cite[eq.~(2.3)]{Low}. Near $\eta =\zeta=0$ the apparent pole cancels, and the expansion is analytic. Write $H_{ij}(\beta)$ for the coefficient of $\eta ^i\zeta^j$. In particular
+\begin{equation}\label{table}
+\begin{array}{ll}
+ H_{00}(\beta)=\beta S,&H_{10}=\gamma\sY,\qquad H_{01}=z\sY,\\
+ H(\eta ,0;\beta)=M_L[N^\beta]/N^\beta,&\partial_\zeta H(\eta ,0;\beta)=\eta \,V_L[N^\beta]/N^\beta,\\
+ H(0,\zeta;\beta)=M_U[\zeta^\beta]/\zeta^\beta,&\partial_\eta H(0,\zeta;\beta)=\zeta V_U=\gamma f\sY .
+\end{array}
+\end{equation}
+Here an operator stands for the matrix that acts on the constant input vector. The order zero in $\eta $ is $\beta fS+(\zeta/f)(z\sY-\zeta\sY J_z)$, the conjugated upper expression. In the derivative with respect to $\eta $ every factor
+except the lower square root depends on $\eta $ through $\rho \eta $. So its even terms cancel in the skew sum, and the difference of the two lower quadratic terms is $e\gamma$. The same parity check at $\zeta=0$ gives
+\begin{equation}\label{HH}
+ H_t^L=-2NJ_t+O(N^{-1}),\qquad H_t^U=\zeta^{-1}J_{-t}+O(\zeta)
+\end{equation}
+in the basis of columns on powers, where $J_{+1}=J_+$ and $J_{-1}=J_-$. For the first formula $C_l-C_c=2Nd$ exactly, and $\cX_l-\cX_c$ has the extra factor $\rho e$ in \eqref{exact}.
+
+Let $(a,\beta)=(r,\nu)$ or $(-r,-\nu)$ for one branch, and let $e_a$ be its coordinate vector in the basis of columns. We suppress the leading amplitude. The expansions of $u_L,u_U$ begin with
+\[
+ N^\beta(e_a+\eta l_1+\eta ^2l_2+\cdots),\qquad \zeta^\beta(e_a+\zeta h_1+\zeta^2h_2+\cdots).
+\]
+The equations determine all coefficients of positive order, since $(\beta\pm j)S-\lambda$, $j\ge1$, has an inverse of norm $O_*(1)$. One sees this at each weight $a'$ from $2a'(\beta\pm j)-2a\beta$, also for $a'=0$. In particular
+\begin{equation}\label{firstcoeff}
+ l_1=\gamma\sum_t\frac{t\,J_te_a}{2(t\beta-a-t)},\qquad h_1=z\sum_t\frac{t\,J_te_a}{2(t\beta+a+t)} .
+\end{equation}
+
+\paragraph{The expansions hold to every fixed order: the lower end.}
+Truncate at an order $\ell\ge8$. By \eqref{exact} the residual in conjugated coordinates is $O_*(N^{-\ell-1})$. Each link is $O(N)$, so the source part of the error satisfies the squared equation with a right side $O_*(N^{-\ell})$, which is
+$O_*(N^{-\ell-1/2})$ before the conjugation. We use only the local identities for the flux and the transfer matrices of \cite[eqs.~(8.3)--(8.5)]{Low}, without the upper cutoffs, with $1/A$ replaced by zero, and with $\sigma=2rw$. These identities do not need the
+assumption of that section that the frequency is large. Here are the bounds.
+
+The source error $U_N$ is at first $O_*(N^{-1}\log^2(2N))$, by \cite[eq.~(3.4)]{Low}. In the recurrence for the flux $F_N$ the coefficient $P_N^{-t}$ differs from the identity by $O(N^{-2})$, the potential is $O(N^{-3})$, and the residual contributes
+$O_*(N^{-\ell-1})$. So the flux is bounded and converges. Its limit is zero. Otherwise $U_{N+1}-U_N$ would be a nonzero constant vector times $1/N$ plus $o(1/N)$, and $U_N\to0$ would be impossible. For $N\ge C_0(1+1/\sigma)$ the homogeneous
+propagators and their inverses are bounded uniformly, because their isometric steps have errors $O(N^{-2}+N^{-3}/\sigma)$ with a bounded sum, and each of them is small for large $C_0$. Summation from infinity gives $U_N=O_*(N^{-\ell})$. The equation
+for the outputs, divided by $\lambda$, then gives $O_*(N^{-\ell+1})$. For the smaller rows the same estimates hold with polynomial losses, since the conjugated solution is bounded and $N=O(1+1/w)$. So the expansions hold to every fixed
+order, also after a fixed number of applications of links with polynomial growth, if $\ell$ is large enough.
+
+\paragraph{The upper end.}
+Here the error after truncation at order $\ell$ is $O_*(\zeta^{\ell+1})$, with any fixed number of derivatives $\zeta\partial_\zeta$. Near zero divide the equation by $f$. The remainder $R$ satisfies
+\[
+ (S\zeta\partial_\zeta-\lambda)R=O(\zeta)R+O_*(\zeta^{\ell+1})
+\]
+with smooth matrix coefficients whose derivatives $\zeta\partial_\zeta$ have the same order. At first $R=O_*(\zeta\log(2/\zeta))$ with its derivatives, by \cite[eq.~(3.5)]{Low}. On nonzero weights integrate from zero with the free
+factors $(\zeta/\zeta')^{\lambda/(2a')}$ of modulus one and the measure $\mathrm d\zeta'/\zeta'$. On the weight zero divide by $-\lambda$. This improves a bound $\zeta^j\log(2/\zeta)$ to $O_*(\zeta^{j+1}\log(2/\zeta)+\zeta^{\ell+1})$, until the order of the right side is
+reached. One further step removes the logarithm. The same finite iteration applies to a fixed list of derivatives, because $\zeta\partial_\zeta$ can be commuted with the equation.
+
+\section{The constant term}\label{constant}
+
+By \eqref{solved}, \eqref{table} and uniqueness at the shifted exponent, the leading term of $\cR_Lu_L$ on this branch is $N^{\beta+1}h_1$, and that of $\cR_Uu_U$ is $\zeta^{\beta-1}l_1$. Write their next terms as $N^\beta L_0$ and $\zeta^\beta U_0$. At this order \eqref{solved}
+gives in both cases
+\begin{equation}\label{same}
+ (\beta S-\lambda)L_0=(\beta S-\lambda)U_0=b\,e_a-\gamma\sY h_1-z\sY l_1 .
+\end{equation}
+In these identities the two exponents can be compared separately. For fixed $w>0$ let a sum of constant vectors times $N^{\pm\ii w}$ tend to zero. Then both vectors are zero, as one sees from subsequences with two different limits of the ratio of
+the phases on the lattice of each component. The same holds for $\zeta\downarrow0$. Hence $L_0-U_0=\Delta(a,\beta)e_a$ with a number $\Delta$.
+
+To compute it, put $c'_t=C-a(a+t)$ and $\mu'_t=a+t\beta$, so $(\mu'_t)^2=\mu_t^2$. By \eqref{HH} and \eqref{firstcoeff} the diagonal coefficients at constant order in $H_t^Lu_L$ and $H_t^Uu_U$, without the powers, are
+\[
+ \frac{\gamma t\,c'_{-t}}{t-\mu'_t},\qquad\frac{zt\,c'_t}{2(t+\mu'_t)} .
+\]
+In $M_i-\lambda-4t$ these coefficients are multiplied by $-4t$. The parts of first order of $M_i$, applied to the leading terms of \eqref{HH}, contribute in addition $-2\gamma tc'_t$ and $-ztc'_{-t}$. With the factors in $\cR_i$ this gives
+\[
+\begin{split}
+ (L_0)_a&=-\frac{z\gamma}4\sum_t\frac{2tc'_{-t}/(t-\mu'_t)+c'_t}{1-(\mu'_t)^2},\\
+ (U_0)_a&=-\frac{z\gamma}4\sum_t\frac{2tc'_t/(t+\mu'_t)+c'_{-t}}{1-(\mu'_t)^2} .
+\end{split}
+\]
+Subtract, and reverse $t$ in the terms with $c'_{-t}$. Since $z\gamma=-xyz/2$, the result is
+\[
+ \Delta(a,\beta)=\frac{xyz}8\sum_tc'_t\left(\frac1{(a+t-t\beta)^2}-\frac1{(a+t+t\beta)^2}\right).
+\]
+Thus $\Delta(r,\nu)=\ii F_r(w)$ and $\Delta(-r,-\nu)=-\ii F_r(w)$.
+
+\section{The last rows}\label{lastrows}
+
+The following choice of samples makes an ordinary Taylor error of second order valid on all of $\frac14\le\zeta\le1$, also in the rows with missing neighbours. Let
+\[
+ i=a_0-1-l,\quad j=b_0-1-c,\qquad h_d=|d-z|=|i-j| .
+\]
+On an upper function of the form $[2(1-\zeta)]^{h_d/2}g_d(\zeta)$ with $g_d$ smooth, replace the power by
+\[
+ W_d=(2\kappa)^{h_d/2}\sqrt{\frac{\max(i,j)!}{\min(i,j)!}} .
+\]
+Let $\cS$ be the resulting sampling map, in the original basis of the $d$. For $\zeta\le\frac34$ the ratio of $W_d$ to the replaced factor is $1+O(\kappa^2)$, also after a fixed number of derivatives in $\zeta$ of its smooth interpolation. In fact the $h_d$ factors of the
+quotient of factorials are centred at $A-N$, since $i+j=2(A-N)-1$. This also bounds $W_d$ on the whole cap.
+
+Let $\widetilde\cK=\sqrt N\,\cK/\sqrt N$ be the exact conjugated grid. Componentwise, for uniformly smooth $g$,
+\begin{equation}\label{capexp}
+ \widetilde\cK\cS u=\cS(M_Uu+\kappa V_Uu)+O(\kappa^2)\qquad(\tfrac14\le\zeta\le1).
+\end{equation}
+To check this at the endpoint, divide the output by $W_d$. For the step $i\to i-1$ the radical in the link that goes to zero is $\sqrt{\kappa i}$ times a smooth factor. With the quotient $W_{\mathrm{in}}/W_d$ the radical becomes $1/\sqrt2$ if $i>j$, and $\sqrt2\,\kappa i$ if $i\le j$. For
+$i\to i+1$ the radical is $\sqrt{\kappa(i+1)}$. It becomes $1/\sqrt2$ if $i<j$, and $\sqrt2\,\kappa(i+1)$ if $i\ge j$. The same holds with $i,j$ exchanged. In particular a forbidden outward term has the coefficient zero. After $\kappa^{-1}$ is taken out, all other factors are
+smooth in $\zeta,\kappa$ up to $\zeta=1$, since $\kappa i,\kappa j=1-\zeta+O(\kappa)$ are affine and the other radial factors stay away from their singular values. Extend the samples smoothly beyond $\zeta=1$ and expand the smooth numerator through the second degree in $\kappa$, with a bounded
+third derivative. After division by $\kappa$ this gives the constant and the linear term with a uniform error $O(\kappa^2)$.
+
+For each fixed $\zeta<1$ the leading pole cancels, and the constant and the linear terms are those of \eqref{table}, divided by $[2(1-\zeta)]^{h_d/2}$. Indeed, if every component is replaced by its factorial sample, a smooth input changes by $O_\zeta(\kappa^2)$ with its
+derivatives, and the two opposite links to each neighbour cancel the leading pole on every smooth input. These identities extend to $\zeta=1$ by continuity. The term of $M_U$ that could be singular there occurs for $h_a=h_d-1$. After the power of the input and $1/f$ are taken out, its
+coefficient at one is $-h_a+e(z-a)=0$. This gives the extra factor $1-\zeta$ that is needed, and proves \eqref{capexp}, with a polynomial loss for derivatives that are $O_*$-bounded. We use the same factorial samples below $\zeta=\frac14$. There they change functions by a smooth
+relative factor $1+O(\kappa^2)$.
+
+\section{The joined vector and its residual}\label{quasimode}
+
+In the formulas for one branch below, the amplitudes of $u_L,u_U$ are put back when the branches are added. On the two halves of the grid, with the common part $\sqrt A\le N\le2\sqrt A$, take
+\begin{equation}\label{samples}
+\begin{split}
+ \Psi_L&=u_L+\kappa\cR_Lu_L+\zeta^2\sum_{a=\pm r}c_a^LN^\beta h_2(a,\beta),\\
+ \Psi_U&=\cS\Big(u_U+\kappa\cR_Uu_U+\chi(\zeta)\eta ^2\sum_{a=\pm r}c_a^U\zeta^\beta l_2(a,\beta)\Big),
+\end{split}
+\end{equation}
+where $\beta=a\nu/r$, $c_r^L=R_0$, $c_r^U=R_1$ and $c_{-r}^L=c_{-r}^U=1$. The smooth cutoff $\chi$ is one for $\zeta\le\frac14$ and zero for $\zeta\ge\frac12$. All angular coefficient vectors in \eqref{samples} are returned to the basis of the grid before they are sampled.
+
+The residuals at $\lambda+\kappa b$ are bounded componentwise by
+\begin{equation}\label{residuals}
+ O_*(\zeta^2\eta +\zeta^3)\quad\text{below},\qquad O_*(\eta ^2\zeta+\eta ^3)\quad\text{above}.
+\end{equation}
+
+\emph{Below.} The order zero and the first variation cancel by \eqref{solved}. By \eqref{exact} and \eqref{table} the coefficient of $\zeta^2N^\beta$ at $\eta =0$ that remains is
+\[
+ H_{02}(\beta)e_a+H_{01}(\beta+1)h_1+((\beta+2)S-\lambda)h_2 .
+\]
+It is zero by the upper equation at second order in $\zeta$. The other terms have the size $O_*(\zeta^2(\eta +\zeta))$. In more detail, the Taylor remainder of second order in $\zeta$ on $u_L$ begins with $\zeta^2H_{02}(\beta)e_a$ and has the error
+$O_*(\zeta^2(\eta +\zeta))$. The variation of $\widetilde\cK-M_L$ on $\kappa\cR_Lu_L$ begins with $\zeta^2H_{01}(\beta+1)h_1$, because $\kappa=\eta \zeta$ and $\cR_Lu_L$ begins with $N^{\beta+1}h_1$. The term $\kappa^2b\cR_Lu_L$ costs $O_*(\zeta^2\eta )$. These estimates hold on the finite
+expansions by analyticity. For their remainders, bound the single links of a second-order remainder in $\zeta$ by $O(\zeta^2/\eta )$ and those of a first variation by $O(\zeta/\eta )$, and use the lower expansion through a higher order. The finitely many small rows that \eqref{exact}
+leaves out have the residual $O_*(\kappa^2)$ by direct expansion of the links. This also fits \eqref{residuals}.
+
+\emph{Above, for $\zeta\le\frac14$.} Exchange $\eta $ and $\zeta$ in this argument. The coefficient of $\eta ^2\zeta^\beta$ at $\zeta=0$ is
+\[
+ H_{20}(\beta)e_a+H_{10}(\beta-1)l_1+((\beta-2)S-\lambda)l_2=0
+\]
+by the lower equation. For uniform Taylor errors evaluate a smooth input at $\zeta(1+\rho \eta /2)$ in \eqref{exact}, and keep the factor with $\beta=0$ in the link. After the pole is cancelled, the error of the expansion through $\eta ^2$ is at most $O(\eta ^3)$ times the supremum of the
+function and its first four derivatives $\zeta\partial_\zeta$ on neighbouring radii. For $\kappa\cR_Uu_U$ these are $O_*(\eta )$, because $\cR_Uu_U=O_*(\zeta^{-1})$ with its derivatives. So the expansion through $\eta $ suffices for this term, and
+$\kappa^2b\cR_Uu_U=O_*(\eta ^2\zeta)$. To replace the upper samples by factorial samples in this region costs $O_*(\kappa^2)$ by the same bound.
+
+\emph{Above, for $\zeta\ge\frac14$.} Use \eqref{capexp} and \eqref{solved}. The additional term with the cutoff costs $O_*(\kappa^2)$. This proves \eqref{residuals}. On their ranges both bounds are $O_*(A^{-3/2})$.
+
+On the common part the lower expression on one branch, without its amplitude and its power, is
+\[
+ e_a+\eta l_1+\zeta h_1+\eta ^2l_2+\zeta^2h_2+\kappa L_0+O_*(A^{-3/2}) .
+\]
+The upper one has $U_0$ in place of $L_0$. By \eqref{same} the factor that takes the upper wave to the lower one on this branch is therefore
+\[
+ \frac{c_a^L}{c_a^U}\,A^\beta\exp(\kappa\Delta(a,\beta))
+\]
+to the stated accuracy. The quotient of the two factors is
+\[
+ \frac{R_0}{R_1}\exp\big(2\ii w\Lambda+2\ii\kappa F_r(w)\big)=1
+\]
+by the second equation of \eqref{result}. Use this one common factor, and a smooth cutoff in $N/\sqrt A$, to join the samples. The commutator of the cutoff with $\widetilde\cK$ on the mismatch costs $O_*(A^{-3/2})$, since the links are $O(\sqrt A)$ and the cutoff changes by
+$O(A^{-1/2})$. After the conjugation is undone, the residual has the norm $O_*(A^{-3/2}\sqrt\Lambda)$.
+
+\section{The record of the level}\label{selecting}
+
+It remains to see that the joined vector belongs to the right level. After the conjugation it is uniformly bounded. Indeed the solutions without corrections are bounded by \cite[Theorem 3.1]{Low}, also at the regular endpoint after factorial sampling. The first corrections have the sizes $O_*(\zeta)$ below and
+$O_*(\eta )$ above, by the expansions and by smoothness at the endpoint. On their halves they are uniformly $o(1)$, and so are the added terms of second order.
+
+On every interior part $\delta\le\log N/\Lambda\le1-\delta$ the joined vector agrees to $o(1)$ with the conjugated matched wave of \cite[Theorem 1.2]{Low} at $p$. This follows from the expansions, from $w-p=O(\kappa p/\Lambda)$, from the smoothness of the amplitudes and from
+$\kappa\Delta=o(1)$. Outside this part the squared norm of either vector is at most $O(\delta\Lambda+1)$. Let $\delta\downarrow0$. Then the difference has the norm $o(\sqrt\Lambda)$, while the matched wave has the squared norm $2\Lambda+O(1)$. So the inner product of the normalised joined vector with the unit eigenvector of the record
+tends to one in modulus. Since $w$ is at least a constant times $1/\Lambda$, the losses $O_*$ are powers of $\Lambda$. Pairing the residual with that eigenvector gives \eqref{result}. This argument includes the cases in which levels with different weights come close to each other. So \cref{thm:main} is proved. \hfill$\square$
+
+\medskip
+For $J=r=1$ only $t=-1$ contributes, and $B_1=-xyz/w$, $F_1=0$. So the square of $2T/A$ on that level is $p^2-xyz/A+O(A^{-3/2}\Lambda^c)$, in agreement with \cref{thm:all}.
+
+\section{The numbers}\label{numbers}
+
+No proof uses the following numbers. They come from the programs \texttt{mirror.py} (floating point) and \texttt{orders.py} (exact arithmetic).
+
+\paragraph{The exact shift.}
+For $J=1$ the operator was built from spin matrices, without the formulas of \cref{finite}. In $31$ cases with outer spins up to $\frac52$ the lists for the spins and for their mirror image are equally long. They have $46$ positive levels, and \eqref{trans} holds within
+$2\cdot10^{-14}$. With the links of the grid the same test was done for all $777$ lists of outer spins up to $6$ whose mirror image is not negative. They have $2584$ positive levels, and the largest error is $5.3\cdot10^{-13}$.
+
+The common spin one is special. For the outer spins $6,5,4,2$ and their mirror image in \cref{fig:mirror} the differences of the squares of $2T/A$ are
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+$J=1$ & $-3.1579,\ -3.1579,\ -3.1579,\ -3.1579,\ -3.1579$\\
+$J=2$ & $-0.0811,\ -6.1511,\ -6.3423,\ -4.8012,\ -4.1793,\ -9.6382,\ \dots$\\
+$J=3$ & $+0.1448,\ -3.0891,\ -7.6544,\ -9.8143,\ -8.5805,\ -7.0996,\ \dots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+in increasing order of the levels. For $J=3$ the smallest level even moves in the other direction. These spins are too small for \cref{thm:main}.
+
+\paragraph{Higher orders.}
+The next table has the difference between $u_j^2$ and the right side of \eqref{answer} without the last term, for unequal outer spins. The finite matrices were solved with $60$ digits.
+\begin{center}\small
+\begin{tabular}{crrrrrr}
+\toprule
+$(x,y,z)$ & $A$ & $j$ & only $p_j^2$ & $N=0$ & $N=1$ & $N=2$\\
+\midrule
+$(1,3,2)$ & $257$ & $1$ & $-2.4\cdot10^{-2}$ & $-1.3\cdot10^{-4}$ & $9.6\cdot10^{-11}$ & $-8.1\cdot10^{-16}$\\
+ & $4097$ & $1$ & $-1.5\cdot10^{-3}$ & $-4.8\cdot10^{-7}$ & $4.5\cdot10^{-15}$ & $2.9\cdot10^{-22}$\\
+ & $4097$ & $5$ & $-1.5\cdot10^{-3}$ & $-9.0\cdot10^{-7}$ & $-3.1\cdot10^{-14}$ & $-5.0\cdot10^{-21}$\\
+$(1,3,-2)$ & $4097$ & $1$ & $1.5\cdot10^{-3}$ & $-4.8\cdot10^{-7}$ & $4.5\cdot10^{-15}$ & $2.9\cdot10^{-22}$\\
+$(2,4,6)$ & $257$ & $1$ & $-1.9\cdot10^{-1}$ & $-3.5\cdot10^{-4}$ & $3.9\cdot10^{-7}$ & $-2.5\cdot10^{-11}$\\
+ & $4097$ & $1$ & $-1.2\cdot10^{-2}$ & $2.3\cdot10^{-6}$ & $3.4\cdot10^{-12}$ & $-1.9\cdot10^{-17}$\\
+ & $4097$ & $5$ & $-1.2\cdot10^{-2}$ & $-6.9\cdot10^{-6}$ & $4.8\cdot10^{-13}$ & $6.2\cdot10^{-19}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+After the term $-xyz/A$ the differences for $(1,3,2)$ and $(1,3,-2)$ are the same. The exact coefficients $e_2$ and $F_2$ for three different orders of the numbers $2,4,6$ are equal, as they must be.
+
+For equal outer spins $e_1=-E^2(E+2)/(8(E+1))$ and
+\begin{align*}
+ e_2&=-\frac{E^3(7E^3+11E^2-8E-16)}{512(E+1)^3},\\
+ e_3&=-\frac{E^3(18E^7+147E^6-468E^5-3813E^4-8216E^3-8296E^2-4160E-896)}{4096(E+1)^5(E+9)} .
+\end{align*}
+The poles at $-4$ and $-16$ that \cref{thm:all} permits do not occur here. The paper \cite{Exponent} explains this.
+
+\paragraph{Every common spin.}
+For levels of $4T/A$ up to $3$ and $J=\half,1,\dots,3$, with matrices from $6j$ symbols and $B=32$ and $128$, all levels lie on the side of their leading prediction that the sign of $xyz$ demands. In the next table the number is the largest value of
+$A\,|\sigma-\text{prediction}|$ for the first three levels, for the leading rule, with $B_r$ alone, and with $B_r$ and $F_r$.
+\begin{center}\small
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{$B=512$} & \multicolumn{3}{c}{$B=8192$}\\
+$J$ & outer spins & leading & $B_r$ & both & leading & $B_r$ & both\\
+\midrule
+$\frac12$ & $B,\,B,\,B-\frac12,\,B$ & $0.067$ & $0.011$ & $0.00006$ & $0.068$ & $0.0067$ & $0.00001$\\
+$\frac32$ & $B,\,B+2,\,B+1,\,B-\frac12$ & $4.4$ & $1.9$ & $0.022$ & $5.2$ & $1.2$ & $0.0013$\\
+$2$ & $B,\,B,\,B+1,\,B+3$ & $67$ & $4.4$ & $1.7$ & $107$ & $2.8$ & $0.40$\\
+$3$ & $B,\,B,\,B+1,\,B+3$ & $115$ & $12$ & $4.4$ & $193$ & $7.5$ & $1.2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With both corrections the numbers decrease, as they should. Without the phase correction $F_r$ they decrease only like $1/\Lambda$. In eight mirror pairs with $J=2$ and $3$ every one of the $19$ levels of $4T/A$ up to $3.4$ moves in the direction of the sign of $xyz$.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+The term $-xyz/A$ was first seen in numbers by a session of Anthropic's Claude, while it tested the rule of \cite{Low} for unequal spins. It was printed there as an observation without a proof. A session of OpenAI's Codex then proved it. It found the exact shift, the
+expansion to all orders, and the first correction for every common spin with the identity \eqref{key}. It wrote these results down in two papers, and separate Codex sessions reviewed them.
+
+\paragraph{Use of AI.}
+A Claude session read both papers line by line and found no error. It derived \cref{thm:shift} again, and followed the estimates without deriving all of them a second time. It tested the three theorems with its own programs, part of which use spin matrices and $6j$ symbols and not the links of the
+grid. It joined the two papers to this one with one notation, wrote \cref{intro,numbers} and the two programs (\texttt{orders.py} is a shortened program of the Codex session), and made \cref{fig:mirror}. It searched the literature, and the connection with the Regge symmetry and the other outside
+references are its work. The paper has not yet been read by an independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{AMM2013}
+V.~Aquilanti, D.~Marinelli and A.~Marzuoli, Hamiltonian dynamics of a quantum of space: hidden symmetries and spectrum of the volume operator, and discrete orthogonal polynomials, \emph{J. Phys. A} 46 (2013) 175303;
+doi:\href{https://doi.org/10.1088/1751-8113/46/17/175303}{10.1088/1751-8113/46/17/175303}; numbering as in \href{https://arxiv.org/abs/1301.1949}{arXiv:1301.1949}.
+
+\bibitem{BK2007}
+B.~Basso and G.~P. Korchemsky, Anomalous dimensions of high-spin operators beyond the leading order, \emph{Nucl. Phys. B} 775 (2007) 1--30;
+doi:\href{https://doi.org/10.1016/j.nuclphysb.2007.03.044}{10.1016/j.nuclphysb.2007.03.044}; numbering as in \href{https://arxiv.org/abs/hep-th/0612247}{arXiv:hep-th/0612247}.
+
+\bibitem{CdV2005}
+Y.~Colin de Verdi\`ere, Bohr--Sommerfeld rules to all orders, \emph{Ann. Henri Poincar\'e} 6 (2005) 925--936;
+doi:\href{https://doi.org/10.1007/s00023-005-0230-z}{10.1007/s00023-005-0230-z}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov}.
+
+\bibitem{Low}
+J.~Z. Fitch, Low levels at fixed common spin, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Exponent}
+J.~Z. Fitch, One equation in the exponent, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Regge1959}
+T.~Regge, Simmetry properties of Racah's coefficients, \emph{Nuovo Cimento} 11 (1959) 116--117;
+doi:\href{https://doi.org/10.1007/BF02724914}{10.1007/BF02724914}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,925 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={One Equation in the Exponent},pdfauthor={John Zachary Fitch},
+  pdfsubject={Common spin one and four equal outer spins: one rational difference equation gives the level, the phase and the conserved energy of the five-valent volume operator to every order in the inverse spin},
+  pdfkeywords={loop quantum gravity, volume operator, conserved energy, digamma function, difference equation, moments, Racah polynomials,
+  MSC 2020 81Q10, 33C45, 39A06, 41A60, 47B36}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\Res}{}\renewcommand{\Res}{\operatorname{Res}}
+\providecommand{\bern}{}\renewcommand{\bern}[1]{\mathrm B_{#1}}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\cM}{}\renewcommand{\cM}{\mathcal M}
+\providecommand{\cN}{}\renewcommand{\cN}{\mathcal N}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+\providecommand{\cU}{}\renewcommand{\cU}{\mathcal U}
+\providecommand{\cV}{}\renewcommand{\cV}{\mathcal V}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\psibar}{}\renewcommand{\psibar}{\bar\psi}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{One Equation in the Exponent}\\[4pt]
+\essubtitle{The level, the phase and the energy to every order, at common spin one}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} A five-valent vertex with common spin one and four equal outer spins has two commuting operators with low levels: the equal-weight volume operator and a
+conserved sum of four digamma functions, the energy. We expand both in the inverse spin, to every order. One rational difference equation in a complex exponent
+contains everything. That it has a rational solution fixes the squared level as a function of the momentum. The logarithmic derivative of the solution at exponent one is the
+energy. Its argument at an imaginary exponent is the phase that selects the momentum. Three facts follow. The first two powers of the energy in the momentum
+are never corrected, apart from the mean of two neighbouring digammas at the large spin. The corrections have poles only at the negatives of odd squares,
+and we give the first residue at each of them. At whole exponents the equation is exact at finite spin, and the exponents turn out to be the spins of the neighbouring pairs.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 33C45, 39A06, 41A60, 47B36.
+\end{quote}
+
+\section{Three readings of one equation}\label{intro}
+
+Let $\mathbf J_1,\dots,\mathbf J_5$ be angular momenta with $\sum_i\mathbf J_i=0$ on the invariant subspace. In this paper the first spin is one and the other four are equal,
+$j_1=1$ and $j_2=j_3=j_4=j_5=B>0$. Put
+\[
+ T=\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5),\qquad A=2B+1,\qquad \epsilon=A^{-2},\qquad \Lambda=\log A,
+\]
+and let $u_1<u_2<\dotsb$ be the positive levels of $2T/A$. They are simple. Let $l_{ij}$ be the spin of a pair and $\psi=\Gamma'/\Gamma$. The sum
+\begin{equation}\label{S}
+ \cS=\psi(1+l_{23})+\psi(1+l_{34})+\psi(1+l_{45})+\psi(1+l_{52})
+\end{equation}
+commutes with $T$ \cite[Theorem 1.2]{Conserved}. We call its eigenvalue $\sH$ on the eigenvector of $u_j$ the \emph{energy}. Each of the four terms has the mean $\sH/4$ there. We write
+\[
+ \psibar(t)=\half\big(\psi(t)+\psi(t+1)\big)=\psi(t)+\frac1{2t},\qquad m(w)=\Rs\psi\Big(1+\frac{\ii w}2\Big),
+\]
+$\gamma$ for Euler's constant and $\bern{n}$ for the Bernoulli numbers, $\bern2=\frac16$.
+
+For large $B$ the levels are described by a momentum $w$. It solves
+\begin{equation}\label{phase}
+ w\Lambda+2\arg\Gamma(1+\ii w)-6\arg\Gamma(1+\ii w/2)-\cF(w)=\pi(j-\half),\qquad \cF(w)=\sum_{n\ge1}\epsilon^nF_n(w),
+\end{equation}
+with arguments that are continuous from zero. The level is then $u_j^2=w^2+O(\epsilon)$. All corrections are even in $1/A$ \cite[Theorem 1.2]{Mirror}. Here we show where they come from, and we add the energy.
+
+\subsection{The equation}
+
+Put $E=w^2$. The variable $s$ is a complex number. We will see that it is the exponent of a moment. We look for a series $\cE=E+\sum_{n\ge1}\epsilon^ne_n(E)$ and a series $R_s=1+O(\epsilon)$, whose coefficients are
+rational functions of $s$ and $E$, with
+\begin{align}
+ (1-\epsilon s^2)\,\beta_s+\epsilon(s-1)^2\,\frac{\beta_{s-1}}{1+\beta_{s-1}}&=\frac{\cE}{4s^2},\label{ric}\\
+ 1+\beta_s&=\Big(1+\frac E{4s^2}\Big)\frac{R_{s+1}}{R_s} .\label{ratio}
+\end{align}
+From $R_s$ we form two more series by substitution,
+\begin{align}
+ (1-\epsilon s^2)V_s&=R_s-\epsilon\,\frac{4s^2(s-1)^2}{4(s-1)^2+E}\,V_{s-1},\label{V}\\
+ \cA(s)&=(1-\epsilon s^2)R_sV_s,\qquad \log P_s=-\sum_{n\ge1}\frac{\epsilon^n}n\sum_{i=1}^{s-1}i^{2n} .\label{symbol}
+\end{align}
+The inner sum in \eqref{symbol} means the polynomial in $s$ that has these values. So $P_{s+1}/P_s=1-\epsilon s^2$.
+
+\begin{theorem}{One equation, three readings}{main}
+\begin{enumerate}
+\item At every $E>0$ the equations \eqref{ric} and \eqref{ratio} have a solution with rational coefficients for exactly one series $\cE$. The series $R_s$ is then unique up to a factor that does not depend on $s$.
+\item Choose this factor real, with constant term one. Define the coefficients of $D(E)=\sum_{n\ge1}\epsilon^nD_n(E)$ and of $\cF$ by
+\begin{equation}\label{two}
+ D(E)=\frac14\,\partial_s\log\cA(s)\Big|_{s=1},\qquad \cF(w)=\Is\log\big(P_s\cA(s)\big)\Big|_{s=-\ii w/2} .
+\end{equation}
+Fix $N\ge0$ and a bounded interval for the leading roots of \eqref{phase}. Let $w$ solve \eqref{phase} with $\cF$ truncated after $\epsilon^N$. Then, uniformly on this interval and including the lowest level,
+\begin{align}
+ u_j^2&=E+\sum_{n=1}^N\epsilon^ne_n(E)+O(\epsilon^{N+1}),\label{level}\\
+ \half\sH&=\psibar(A)+m(w)+\sum_{n=1}^N\epsilon^nD_n(E)+O(\epsilon^{N+1}) .\label{energy}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+So the three series need no differential equation and no eigenvector. In the first order one can take
+\[
+ R_s=1+\epsilon\,\frac{c(s-1)+d}{4(s-1)^2+E}+O(\epsilon^2),\qquad c=-\frac{E^3}{8(1+E)},\quad d=-\frac{E^2(3E+4)}{16(1+E)},
+\]
+and \eqref{two} gives
+\begin{equation}\label{firstorder}
+ e_1=-\frac{E^2(E+2)}{8(1+E)},\qquad \frac{F_1}w=\frac{4E^3+9E^2+6E+4}{48(1+E)^2},\qquad D_1=-\frac{E^2}{16(1+E)} .
+\end{equation}
+
+There is a family of integrable chains in which one function $Q(u)$ plays the same role. It solves a second-order difference equation, the energy is a logarithmic derivative of it at special points, and the
+quasimomentum is the logarithm of a quotient of its values \cite[eqs.~(3.3), (3.47) and (3.73)]{DKM2001}. The equation there is the Baxter equation, in a spectral parameter. Here it is a different equation, in an
+exponent. We do not know a direct relation between the two.
+
+\subsection{Small momentum}
+
+\begin{theorem}{What is never corrected}{low}
+As series in $\epsilon$, for $E\to0$,
+\begin{equation}\label{lowseries}
+ \cE=E-\frac\epsilon4E^2+O(E^3),\qquad D=\cK(\epsilon)E^2+O(E^3),\qquad F_n'(0)=\frac{\bern{2n}}{2n}\quad(n\ge1).
+\end{equation}
+With $s_i=i+\delta$ and
+\begin{equation}\label{K}
+ h_i=\frac\epsilon4\,\frac{\prod_{k=1}^{i-1}(-\epsilon s_k^2)}{\prod_{k=1}^i(1-\epsilon s_k^2)}\qquad\text{one has}\qquad
+ \cK(\epsilon)=\frac18\,\partial_\delta\sum_{i\ge1}\frac{h_i}{s_i^2}\bigg|_{\delta=0}=-\frac\epsilon{16}-\frac{\epsilon^2}{128}+\frac{31\epsilon^3}{3456}+O(\epsilon^4).
+\end{equation}
+\end{theorem}
+
+Since $m(w)=-\gamma+\frac14\zeta(3)E-\frac1{16}\zeta(5)E^2+O(E^3)$, the coefficient of $w^2$ in the half-energy is exactly $\zeta(3)/4$, to every order in $1/A$. The constant is $\psibar(A)-\gamma$, and the coefficient of $w^4$ has corrections. Also the
+squared level has the single correction $-\epsilon/4$ at $w^4$.
+
+The same mean $\psibar(A)$ appears in the phase. Since $\psibar(A)\sim\Lambda-\sum_n\frac{\bern{2n}}{2n}\epsilon^n$ \cite[eq.~(5.11.2)]{DLMF}, the last formula in \eqref{lowseries} says that the corrected phase has the slope $\psibar(A)+\gamma$ at $w=0$. This explains why the two
+neighbouring digammas $\psi(A)$ and $\psi(A+1)$ occur together. These are statements about the coefficient functions at zero. There is no level at $w=0$. For a fixed index $j$ one consequence is
+\[
+ \lim_{A\to\infty}A^2(\log A)^4\Big(\half\sH-\psibar(A)-m(w)\Big)=-\frac{\pi^4(j-\frac12)^4}{16} .
+\]
+
+\subsection{Poles}
+
+By \cite[Theorem 1.2]{Mirror} the functions $e_n(E)$ and $F_n(w)/w$ can have poles only at $-1^2,-2^2,\dots,-n^2$. Half of them are missing.
+
+\begin{theorem}{Only the odd squares}{odd}
+Every finite pole of $e_n(E)$, $F_n(w)/w$ and $D_n(E)$, as functions of $E=w^2$, is one of the numbers $-d^2$ with $1\le d\le n$ and $d$ odd. For every odd $d\ge1$ the function $e_d$ has a simple pole at $-d^2$, with
+\begin{equation}\label{residue}
+ \Res_{E=-d^2}e_d(E)=\frac{\prod_{i=0}^{d-1}\big[-16(i-\frac d2)^4(i+1-\frac d2)^2\big]}{2\prod_{i=1}^{d-1}\big[4i(i-d)\big]^2}<0 .
+\end{equation}
+\end{theorem}
+
+For $d=1,3,5$ the residues are $-\frac18$, $-\frac{729}{524288}$ and $-\frac{102515625}{549755813888}$. The momenta of the levels are real, so no level is near a pole.
+
+\subsection{Whole exponents}
+
+The last result has no expansion in it. On an eigenvector let $\sqrt{\mu_l}F_l$, with $\mu_l=(2l+1)/(l(l+1))$, be the amplitude that both pairs $23$ and $45$ have the spin $l$, $1\le l\le A-1$, and put $F_0=0$. For $s=1,2,\dots$ let
+\begin{equation}\label{wholemoments}
+ m_s=\sum_{l=1}^{A-1}\mu_l\,f_s(l)\,F_l,\qquad f_s(l)=\frac{\Gamma(l+1+s)}{\Gamma(l+1-s)}=\prod_{i=0}^{s-1}\big(l(l+1)-i(i+1)\big).
+\end{equation}
+
+\begin{theorem}{The exponent is a spin}{crossed}
+For every $B$ and every positive level $u$ of $2T/A$,
+\begin{equation}\label{momentrec}
+ u^2m_s=4\epsilon s(s+1)m_{s+1}-4s^2\big(1-\epsilon(2s^2+2s+1)\big)m_s-4s^3(s-1)(1-\epsilon s^2)m_{s-1},\qquad m_A=0,
+\end{equation}
+and for $r=1,\dots,A-1$
+\begin{equation}\label{crossing}
+ F_r-F_{r-1}=\pm\frac{u}{A^2-1}\,\sum_{s=1}^{r}\frac{(-1)^{s-1}\,m_s}{(s-1)!\,s!\,\prod_{i=2}^s(A^2-i^2)}\;r\prod_{i=1}^{s-1}(r^2-i^2),
+\end{equation}
+with one sign for the whole eigenvector. The sum over $s$ is, up to a factor that depends on $r$ only, the amplitude that the pairs $34$ and $52$ have the spins $r-1$ and $r$ in one order or the other.
+\end{theorem}
+
+The left side is the amplitude, up to the same factor, that the pairs $23$ and $45$ have the spins $r-1$ and $r$. So \eqref{crossing} is the symmetry of the vertex under a cyclic shift of the four outer spins, written in moments. For $r=1$ it says $(A^2-1)F_1=\pm u\sum_l(2l+1)F_l$.
+In the matrices that we computed the sign for the $j$-th level is $(-1)^{j-1}$.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+% left: where the corrections have poles
+ \begin{scope}[x=.98cm,y=-.56cm,shift={(0,-4.35)}]
+  \foreach \d in {1,3,5}{\fill[esPlotAmber!14] (\d-.5,.45) rectangle (\d+.5,6.55);}
+  \foreach \n in {1,...,6}{\draw[esPlotGrid] (.5,\n+.5)--(6.5,\n+.5); \node[left,esPlotInk] at (.42,\n) {$\n$};}
+  \foreach \d/\t in {1/-1,2/-4,3/-9,4/-16,5/-25,6/-36}{\node[esPlotInk] at (\d,-.05) {$\t$};}
+  \node[esPlotInk,left] at (.42,-.05) {$n$};
+  \node[esPlotInk] at (3.5,-1.05) {possible poles in $E=w^2$};
+  \draw[esPlotGrey] (.5,.45)--(6.5,.45);
+  \foreach \n in {1,...,6}{\foreach \d in {1,...,\n}{\ifodd\d\fill[esPlotWine] (\d,\n) circle (2.6pt);\else\draw[esPlotGrey,line width=.7pt] (\d,\n) circle (2.6pt);\fi}}
+  \foreach \n in {1,3,5}{\draw[esPlotWine,line width=.6pt] (\n,\n) circle (4.6pt);}
+ \end{scope}
+% right: one state read in two pairings
+ \begin{scope}[shift={(7.35,.75)},x=.245cm,y=3.35cm]
+  \draw[esPlotGrey,->] (0,0)--(25.2,0) node[right,esPlotInk] {};
+  \draw[esPlotGrey,->] (0,-.5)--(0,.68);
+  \foreach \v/\t in {.4/0.4,-.4/-0.4}{\draw[esPlotGrid] (0,\v)--(24.4,\v); \node[left,esPlotInk] at (0,\v) {$\t$};}
+  \node[left,esPlotInk] at (0,0) {$0$};
+  \foreach \x in {5,10,15,20}{\draw[esPlotGrey] (\x,0)--(\x,-.018);}
+  \node[below,esPlotInk] at (10,-.02) {$10$};\node[below,esPlotInk] at (20,-.02) {$20$};
+  \draw[esPlotBlue!45,line width=.6pt] plot coordinates {(1,0.5894) (2,0.0814) (3,-0.1668) (4,-0.2649) (5,-0.2867) (6,-0.2707) (7,-0.2365) (8,-0.1946) (9,-0.1502) (10,-0.1065) (11,-0.0648) (12,-0.0258) (13,0.0101) (14,0.0431) (15,0.0731) (16,0.1004) (17,0.1251) (18,0.1475) (19,0.1678) (20,0.1862) (21,0.2029) (22,0.2179) (23,0.2315)};
+  \draw[esPlotWine!45,line width=.6pt] plot coordinates {(1,0.3641) (2,-0.4184) (3,-0.4002) (4,-0.2635) (5,-0.1303) (6,-0.0235) (7,0.0566) (8,0.1143) (9,0.1545) (10,0.1812) (11,0.1976) (12,0.2060) (13,0.2085) (14,0.2062) (15,0.2003) (16,0.1914) (17,0.1803) (18,0.1670) (19,0.1519) (20,0.1350) (21,0.1157) (22,0.0934) (23,0.0651)};
+  \fill[esPlotBlue] (1,0.5894) circle (1.25pt);
+  \fill[esPlotBlue] (2,0.0814) circle (1.25pt);
+  \fill[esPlotBlue] (3,-0.1668) circle (1.25pt);
+  \fill[esPlotBlue] (4,-0.2649) circle (1.25pt);
+  \fill[esPlotBlue] (5,-0.2867) circle (1.25pt);
+  \fill[esPlotBlue] (6,-0.2707) circle (1.25pt);
+  \fill[esPlotBlue] (7,-0.2365) circle (1.25pt);
+  \fill[esPlotBlue] (8,-0.1946) circle (1.25pt);
+  \fill[esPlotBlue] (9,-0.1502) circle (1.25pt);
+  \fill[esPlotBlue] (10,-0.1065) circle (1.25pt);
+  \fill[esPlotBlue] (11,-0.0648) circle (1.25pt);
+  \fill[esPlotBlue] (12,-0.0258) circle (1.25pt);
+  \fill[esPlotBlue] (13,0.0101) circle (1.25pt);
+  \fill[esPlotBlue] (14,0.0431) circle (1.25pt);
+  \fill[esPlotBlue] (15,0.0731) circle (1.25pt);
+  \fill[esPlotBlue] (16,0.1004) circle (1.25pt);
+  \fill[esPlotBlue] (17,0.1251) circle (1.25pt);
+  \fill[esPlotBlue] (18,0.1475) circle (1.25pt);
+  \fill[esPlotBlue] (19,0.1678) circle (1.25pt);
+  \fill[esPlotBlue] (20,0.1862) circle (1.25pt);
+  \fill[esPlotBlue] (21,0.2029) circle (1.25pt);
+  \fill[esPlotBlue] (22,0.2179) circle (1.25pt);
+  \fill[esPlotBlue] (23,0.2315) circle (1.25pt);
+  \fill[esPlotWine] (1,0.3641) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (1,0.3641) circle (2.5pt);
+  \fill[esPlotWine] (2,-0.4184) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (2,-0.4184) circle (2.5pt);
+  \fill[esPlotWine] (3,-0.4002) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (3,-0.4002) circle (2.5pt);
+  \fill[esPlotWine] (4,-0.2635) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (4,-0.2635) circle (2.5pt);
+  \fill[esPlotWine] (5,-0.1303) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (5,-0.1303) circle (2.5pt);
+  \fill[esPlotWine] (6,-0.0235) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (6,-0.0235) circle (2.5pt);
+  \fill[esPlotWine] (7,0.0566) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (7,0.0566) circle (2.5pt);
+  \fill[esPlotWine] (8,0.1143) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (8,0.1143) circle (2.5pt);
+  \fill[esPlotWine] (9,0.1545) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (9,0.1545) circle (2.5pt);
+  \fill[esPlotWine] (10,0.1812) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (10,0.1812) circle (2.5pt);
+  \fill[esPlotWine] (11,0.1976) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (11,0.1976) circle (2.5pt);
+  \fill[esPlotWine] (12,0.2060) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (12,0.2060) circle (2.5pt);
+  \fill[esPlotWine] (13,0.2085) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (13,0.2085) circle (2.5pt);
+  \fill[esPlotWine] (14,0.2062) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (14,0.2062) circle (2.5pt);
+  \fill[esPlotWine] (15,0.2003) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (15,0.2003) circle (2.5pt);
+  \fill[esPlotWine] (16,0.1914) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (16,0.1914) circle (2.5pt);
+  \fill[esPlotWine] (17,0.1803) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (17,0.1803) circle (2.5pt);
+  \fill[esPlotWine] (18,0.1670) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (18,0.1670) circle (2.5pt);
+  \fill[esPlotWine] (19,0.1519) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (19,0.1519) circle (2.5pt);
+  \fill[esPlotWine] (20,0.1350) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (20,0.1350) circle (2.5pt);
+  \fill[esPlotWine] (21,0.1157) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (21,0.1157) circle (2.5pt);
+  \fill[esPlotWine] (22,0.0934) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (22,0.0934) circle (2.5pt);
+  \fill[esPlotWine] (23,0.0651) circle (1.1pt);\draw[esPlotWine,line width=.5pt] (23,0.0651) circle (2.5pt);
+  \node[esPlotBlue,anchor=west] at (1.5,.57) {spins $(l,l)$ of $23,45$};
+  \node[esPlotWine,anchor=west] at (7.0,-.27) {spins $(r{-}1,r)$ of $23,45$,};
+  \node[esPlotWine,anchor=west] at (7.0,-.395) {and of $34,52$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:poles}%
+\schemcap{FIG.\ \theesfig}{Left, the possible poles of the corrections of order $n$. Dots are allowed by \cref{thm:odd}, open circles are excluded. The rings mark the first poles, with the residues \eqref{residue}. Right, the third level for $A=24$. The amplitudes of the
+spins $(l,l)$ give, through their moments with whole exponents, the amplitudes of the pairs $34,52$ (rings). Up to one sign these are also the amplitudes of the pairs $23,45$ (dots in the rings).}
+
+
+\paragraph{How the proofs go.}
+\Cref{known} collects what we use from \cite{Mirror}. \Cref{zero} treats the momentum zero, where the two ends of the spin chain can be compared by their fluxes. \Cref{row} replaces the energy, which is quadratic in the state, by a linear functional. This is the step that makes
+moments useful. \Cref{high,back} compute the moments with high powers, where only one end contributes, and return to the first power by an exact recurrence. This proves \eqref{energy}. \Cref{exponent} changes the test functions and finds \eqref{ric}. \Cref{smallproof,argument,evensquares,oddsquares} prove the
+theorems on small momentum, on the phase and on the poles, and \cref{whole} the theorem on whole exponents. \Cref{whole} can be read alone.
+
+\paragraph{Relation to the other papers.}
+The leading rule is proved in \cite{Low}. The expansion of the squared level and of the phase to all orders, for arbitrary outer spins, is \cite[Theorem 1.2]{Mirror}. We use its construction, with $x=y=z=0$. The energy and its conservation are in \cite{Conserved}. Its leading value
+$2\log A+2\Rs\psi(1+\ii w/2)$ was known there with an error that is a small power of $1/A$.
+
+\paragraph{Similar results elsewhere.}
+Whether a rational function is the difference of a rational function can be read from the sums of its residues along the orbits $s+\mathbb Z$. This criterion is known from symbolic summation \cite[Proposition 2.5]{CS2012}. Here it determines the levels.
+The sums in \eqref{crossing} are Racah polynomials \cite{Wilson1980}, in the notation of \cite[eq.~(18.26.3)]{DLMF}
+\[
+ R_{r-1}\big((l-1)(l+2);1,0,1-A,1+A\big)={}_4F_3\!\left({1-r,\ r+1,\ 1-l,\ l+2\atop 2,\ 2-A,\ 2+A};1\right).
+\]
+Such polynomials are known from the change between two ways to couple angular momenta. What is special here is that their coefficients are the moments of the state.
+
+\section{What we use}\label{known}
+
+\paragraph{The scalar operator.}
+For $1\le l\le A-1$ write
+\[
+ k=l+\half,\qquad X=l(l+1)=k^2-\tfrac14,\qquad \mu_l=\frac{2k}X,\qquad L_r=r(1-\epsilon r^2),\qquad (\nabla F)_r=F_r-F_{r-1} .
+\]
+The states with the spins $(l,l)$ of the pairs $23$ and $45$ are called \emph{sources}. Use the coordinates $\sqrt{\mu_l}F_l$ on them, with $F_0=0$. In these coordinates the square of $2T/A$ is \cite[eq.~(2.1)]{Mirror}
+\begin{equation}\label{rec}
+ (\cD F)_l=-\frac Xk\big(L_{l+1}(\nabla F)_{l+1}-L_l(\nabla F)_l\big),\qquad \cD=\cD_0+\epsilon\cW .
+\end{equation}
+Here $\cD_0$ is the operator at $\epsilon=0$. Since $L_A=0$, no value $F_A$ is needed. The operator is symmetric in the weight $\mu_l$, and its eigenvalues are the numbers $u_j^2$. The other states of an eigenvector, the \emph{outputs}, have the pair spins $(r-1,r)$ and $(r,r-1)$. Up to phases both have
+the amplitude $\sqrt{L_r}(\nabla F)_r$ before normalisation.
+
+\paragraph{Waves at the two ends.}
+Let $\nu=\ii w$ and $E=-\nu^2$. We work with formal series in $\epsilon$ whose coefficients are functions of $l$. At the lower end let $\varphi_\nu=k^\nu(1+O(k^{-2}))$ be the formal solution at infinity of $\cD_0\varphi=E\varphi$, in descending even powers. It need not satisfy the condition at the first row. With
+$Z=[\cD_0,X]$ there are operators
+\begin{equation}\label{lowerops}
+ \cP=1+\sum_{i\ge1}\epsilon^iP_i^-,\qquad P_i^-=p_i(X)+q_i(X)Z,\quad p_i(0)=0,
+\end{equation}
+with polynomials $p_i,q_i$ whose coefficients are rational in $E$, such that $\widehat\varphi_\nu=\cP\varphi_\nu$ satisfies $\cD\widehat\varphi_\nu=\cE\widehat\varphi_\nu$ \cite[Section 3]{Mirror}. This defines the series $\cE=E+\sum\epsilon^ne_n(E)$.
+
+At the upper end let $u=k/A$ and $\theta=u\partial_u$. The leading equation is $-\theta\big((1-u^2)\theta g\big)=Eg$, up to lower orders of $1/A$. It has single waves $\chi_\nu=u^\nu(1+O(u^2))$, and there are operators
+\begin{equation}\label{upperops}
+ \cP^+=1+\sum_{i\ge1}\epsilon^iP_i^+,\qquad P_i^+=\sum_{a=0}^iu^{-2a}R_{ia}(\theta),\quad R_{i0}(0)=0,
+\end{equation}
+with polynomials $R_{ia}$, such that $\widehat\chi_\nu=\cP^+\chi_\nu$ satisfies the same equation \cite[Lemma 4.1]{Mirror}. Both waves are double series in $k^{-2}$ and $u^2$, whose product is $\epsilon$, after the factor $k^\nu$ or $u^\nu$ is removed. Such a solution is determined by the terms on its
+diagonal. If $L_\nu$ and $U_\nu$ are these diagonal series for the two waves, then
+\begin{equation}\label{match}
+ \widehat\chi_\nu=A^{-\nu}\frac{U_\nu}{L_\nu}\,\widehat\varphi_\nu,\qquad \cF(w)=\Is\log\frac{U_\nu}{L_\nu} .
+\end{equation}
+The second formula is the definition of $\cF$ in \cite[eq.~(4.5)]{Mirror}. With these series the level is \eqref{level}, uniformly on bounded intervals \cite[Theorem 1.2]{Mirror}. So for $\cE$ and $\cF$ it remains to show that they satisfy the equations of \cref{thm:main}. For the energy everything has to be
+proved.
+
+\section{The momentum zero}\label{zero}
+
+\begin{proposition}{The constant and linear terms}{zeroprop}
+For every $n\ge1$ one has $e_n(0)=e_n'(0)=0$ and $F_n'(0)=\bern{2n}/(2n)$.
+\end{proposition}
+
+The proof compares the flux $L_r(\nabla F)_r$ at the two ends. All coefficients in \cref{known} are regular at $\nu=0$.
+
+\paragraph{The lower end.}
+On constants $\cD_01=0$, $\cD1=0$ and $Z1=-4X$. At $\nu=0$ the wave $\varphi_\nu$ is one. In the recursion for $\widehat\varphi_0$ each new term $P_i^-1$ is a polynomial in $X$ without a constant term, and the leading term of $\cD_0X^d$ is $-4d^2X^d$. By induction $P_i^-1=0$ and $e_i(0)=0$. So at $E=0$
+the operator $P_i^-$ is a polynomial times $Z+4X$. Write
+\[
+ \varphi_\nu=1+\nu a+\nu^2b+\cdots,\qquad\widehat\varphi_\nu=1+\nu\hat a+\nu^2\hat b+\cdots
+\]
+with functions $a,b,\hat a,\hat b$ of $l$. Then, as expansions at infinity,
+\begin{equation}\label{bare}
+ a_l=\psi(l+1),\qquad r(\nabla b)_r=\psibar(r) .
+\end{equation}
+Indeed the first order in $\nu$ gives a constant flux, and the leading logarithm shows that it is one. In the second order the flux increases by $\mu_l/2$, and $\psibar(l+1)-\psibar(l)=\mu_l/2$. There is no further constant, since $b_l=\half\log^2k+O(k^{-2}(1+\log k)^2)$. The normalisation of the leading
+term fixes the constant in $a$.
+
+By direct substitution
+\[
+ (Z+4X)a=-4X,\qquad(Z+4X)b=-4Xa .
+\]
+For a function $c$ the left operator is $-2X\big((l+1)^2(\nabla c)_{l+1}+l^2(\nabla c)_l\big)/k$, and the two half-step terms of \eqref{bare} cancel. The operators $P_i^-$ depend on $\nu$ only through $E$. So there are series $G,G'$ of polynomials in $X$ without constant terms such that
+\[
+ \hat a=a+G(X),\qquad\hat b=b+G(X)a+G'(X) .
+\]
+In the second formula $G'$ contains the derivatives of the operators with respect to $E$, applied to one.
+
+The flux $L_r(\nabla\hat a)_r$ does not depend on $r$, and it is one, as its polynomial expression shows at $r=0$. The difference of the product $Ga$ about the middle of an edge then gives
+\begin{equation}\label{flux}
+ L_r(\nabla\hat b)_r=\psibar(r)+(1-\epsilon r^2)\Big(\half\big(G(X_r)+G(X_{r-1})\big)+r(\nabla G')_r\Big).
+\end{equation}
+The second term is a polynomial at each order and zero at $r=0$. But the whole left side increases by $\cE'(0)\mu_l/2$ from $r=l$ to $r=l+1$, where the prime is the derivative with respect to $E$. The difference of a polynomial cannot be a nonzero multiple of $\mu_l$. So $\cE'(0)=1$, and the polynomial in \eqref{flux} is zero. This proves
+the statements about $e_n$.
+
+\paragraph{The upper end.}
+For $\nu=\ii w$ take the regular upper solution in the form
+\[
+ \half\big(\ee^{\varrho(\nu)}\widehat\chi_\nu+\ee^{-\varrho(\nu)}\widehat\chi_{-\nu}\big),\qquad
+ \ee^{2\varrho(\nu)}=\frac{\Gamma(1+\nu/2)^2\,\Gamma(1-\nu)}{\Gamma(1-\nu/2)^2\,\Gamma(1+\nu)} .
+\]
+The quotient is $-R_+$ in \cite[eq.~(4.2)]{Mirror}. The function $\varrho$ is odd and $\varrho'(0)=0$. The expression is even in $\nu$ and analytic near zero, coefficient by coefficient, also at $u=1$. Divide it by its value at $\nu=0$. This value is a number, a series that begins with one: by \eqref{match} it is constant in the common expansion, and the
+series in $u$ converge near zero and so determine the functions.
+
+Write the normalised solution as $1+\nu^2c+\cdots$. By \eqref{match} and \eqref{flux} its flux in the common expansion is
+\begin{equation}\label{read}
+ L_r(\nabla c)_r=\psibar(r)-\Lambda+\sum_{n\ge1}\epsilon^nF_n'(0) .
+\end{equation}
+Indeed the coefficient of $\hat a$ in $c$ is the derivative of $-\nu\Lambda+\log(U_\nu/L_\nu)+\varrho(\nu)$ at zero. The other terms are $\hat b$ and a constant.
+
+On the other hand this flux is $\psibar(r)-\psibar(A)$. To see this for series, put $t=r/A$ and take centred differences of $c$ at $t\pm1/(2A)$. The flux $At(1-t^2)\big(c(t+\frac1{2A})-c(t-\frac1{2A})\big)$ is a series in $\epsilon$, regular at $t=1$ and zero there. It increases by $\mu_l/2$, by \eqref{rec} and
+$\cE'(0)=1$. The series for $\psibar(r)-\psibar(A)$ in this scale has the same properties, by the expansion \cite[eq.~(5.11.2)]{DLMF}
+\begin{equation}\label{em}
+ \psibar(A)\sim\Lambda-\sum_{n\ge1}\frac{\bern{2n}}{2n}\,\epsilon^n
+\end{equation}
+and by the recurrence of the digamma function. There is only one such series, since the first nonzero coefficient of a series without increments has derivative zero. The comparison with \eqref{read} proves \cref{prop:zeroprop}. \hfill$\square$
+
+\section{One row for the energy}\label{row}
+
+\begin{proposition}{The energy is linear}{one}
+Let $\cD F=u^2F$ with $F\ne0$. Then, at every size,
+\begin{equation}\label{one}
+ \half\sH=\psibar(1)+\frac{\sum_{l=1}^{A-1}(2l+1)F_l\,\psi(l+1)}{\sum_{l=1}^{A-1}(2l+1)F_l} .
+\end{equation}
+\end{proposition}
+The sums are linear in the state. So the signs of the $F_l$ matter here.
+
+\begin{proof}
+Let $\sY=\half\big((\mathbf J_3+\mathbf J_4)^2+(\mathbf J_5+\mathbf J_2)^2\big)$. The simultaneous exchange of the spins $2,3$ and of $4,5$ has the eigenvalue $(-1)^{l+c}$ on the pair spins $(l,c)$, up to a common sign. So it has opposite signs on sources and outputs. Both $\cS$ and $\sY$ commute with it. Hence the source part of the eigenvector
+alone is an eigenvector of $\cS$ with the eigenvalue $\sH$.
+
+In orthonormal coordinates on the sources the diagonal of $\sY$ and its link from $l$ to $l-1$ are
+\begin{equation}\label{other}
+ \frac{A^2-X}2,\qquad-\frac{A^2-l^2}2\sqrt{\frac{l^2-1}{4l^2-1}} .
+\end{equation}
+For the diagonal, each spin in a pair projects to half of the pair vector, and the product of the two pair vectors is $1-X$. For the link, a block of $\mathbf J_3$ that lowers the pair spin is the negative of the block of $\mathbf J_2$, and the block of $\mathbf J_2\times\mathbf J_3$ is $\ii l$ times that of $\mathbf J_2$, by the commutator
+with the Casimir operator of the pair. The other pair has the same rule. So the link of $\sY$ that lowers both pair spins is $-2$ times that of $\mathbf J_2\cdot\mathbf J_4$, and the link of the second conserved quantity $Q$ is $l^2$ times the latter. Now \eqref{other} follows from \cite[eq.~(4.1)]{Conserved} in the same basis. There are no longer links.
+
+The vector $\xi_l=\sqrt{(2l+1)X}$ satisfies $\sY\xi=\xi$ by \eqref{other}. The two links, divided by $\xi_l$, contribute
+\[
+ -\frac{(A^2-l^2)(l-1)}{2(2l+1)}\qquad\text{and}\qquad-\frac{(A^2-(l+1)^2)(l+2)}{2(2l+1)} .
+\]
+The eigenvalue one means that the pairs $34$ and $52$ have the spins $(0,1)$ or $(1,0)$. So the two digammas of these pairs add up to $2\psibar(1)$ on $\xi$. The other two are $2\psi(l+1)$ on the source $l$. Take the scalar product of the energy equation with $\xi$. Since $\xi_l\sqrt{\mu_l}=2l+1$, this gives \eqref{one}. The denominator is not zero. This follows in the next paragraph.
+\end{proof}
+
+\paragraph{The moments and their transport.}
+Put $y=\epsilon X$ and $\eta_l=\psi(l+1)-\Lambda$. For $d=1,2,\dots$ let
+\begin{equation}\label{mom}
+ M_d=\sum_{l=1}^{A-1}\mu_l\,y^dF_l,\qquad N_d=\sum_{l=1}^{A-1}\mu_l\,y^d\eta_lF_l .
+\end{equation}
+The denominator in \eqref{one} is $M_1/\epsilon$, and $\half\sH=\Lambda+\psibar(1)+N_1/M_1$. Both $\cD y^d$ and $[\cD,\eta]y^d$ are polynomials in $y$ without a constant term, of degree at most $d+1$, and their coefficients are polynomials in $\epsilon$. Indeed $\cD$ is the factor $X/k$ times an odd polynomial in $k$, and
+\begin{equation}\label{bracket}
+ [\cD,\eta]c_l=-\frac Xk\big((1-\epsilon(l+1)^2)c_{l+1}-(1-\epsilon l^2)c_{l-1}\big).
+\end{equation}
+For $c=y^d$ the difference in brackets is odd in $k$ again. Before the scaling the terms without $\epsilon$ have degree at most $d$ in $X$, and the others at most $d+1$. These identities hold at both boundaries, since $y_0=0$ and $L_A=0$. In particular
+\[
+ \cD y^d=-4d^2y^d+4d(d+1)y^{d+1}+\epsilon\sum_{i=1}^dc_{di}(\epsilon)\,y^i .
+\]
+Since $\cD$ is symmetric, the eigenvalue equation tested against $y^d$ gives $M_{d+1}$ from the earlier moments, after division by $4d(d+1)$. If $M_1$ were zero, all $M_d$ would be zero, and so would be $F$, by polynomial interpolation. The test $y^d\eta$ uses the same operator with the extra term \eqref{bracket}. So there are real polynomials $p_d,q_d$ in the eigenvalue and
+$\epsilon$ with
+\begin{equation}\label{travel}
+ M_d=p_dM_1,\qquad N_d=p_dN_1+q_dM_1,\qquad p_d(E,0)=\prod_{i=1}^{d-1}\frac{E+4i^2}{4i(i+1)} .
+\end{equation}
+For fixed $d$ the number $p_d(E,0)$ is bounded below by a positive constant on a bounded interval. So $N_1/M_1=N_d/M_d-q_d/p_d$ can be computed from any fixed high power.
+
+\section{High powers see only the upper end}\label{high}
+
+Let
+\[
+ g(u)=u^\nu\,{}_2F_1(\nu/2,1+\nu/2;1;1-u^2),\qquad u=k/A,
+\]
+be the regular solution of the leading upper equation with $g(1)=1$. It is even in $\nu$. With any fixed number of derivatives $\theta$ it is bounded on $0<u\le1$, uniformly on the interval of frequencies. In \cite[Section 4]{Mirror} the regular combination has bounded coefficients, and the factor between it and $g$ is continuous and not zero. For $w>0$ this follows because the two waves
+are independent, and at $w=0$ the combination is the constant $-2$.
+
+For complex $d$ define
+\begin{align}
+ I(d)&=\frac{\Gamma(d+\nu/2)\Gamma(d-\nu/2)}{\Gamma(d)\Gamma(d+1)},\label{base}\\
+ \cM(d)&=\sum_{a,i\ge0}\epsilon^{a+i}\binom{d-1}a\Big(-\frac14\Big)^a\sum_{b=0}^iR_{ib}\big(-2(d-a-b)\big)\,I(d-a-b),\label{M}\\
+ \cN(d)&=\half\partial_d\cM(d)+\sum_{n\ge1}c_n\,\epsilon^n\cM(d-n),\label{N}
+\end{align}
+with $R_{00}=1$. Here the numbers $c_n$ are defined by $\psi(l+1)\sim\half\log X+\sum_{n\ge1}c_nX^{-n}$. They are rational: expand the digamma at $k+\half$ about $k$, where the odd Bernoulli polynomials at $\half$ are zero, and use $k^2=X+\frac14$. All operations with series in $\epsilon$ are coefficient by coefficient.
+
+\begin{lemma}[High moments]\label{large}
+Fix an order $b$. For every sufficiently large fixed integer $d$ the moments \eqref{mom} of one suitably normalised exact source have the expansions $\cM(d)$ and $\cN(d)$ through $\epsilon^b$, with the error $O(\epsilon^{b+1})$. Here the root $w$ is corrected through at least $2b+5$ orders. The estimates are uniform on the interval.
+\end{lemma}
+\begin{proof}
+\emph{The source.} Start from the joined sample of \cite[Section 5]{Mirror}, with the upper amplitude as above and $2b+5$ orders or more. Its projection to the eigenvector has the error $O(A^{-2b-6}\Lambda^{5/2})$ in $\ell^2(\mu)$. This follows from the pointwise residual, the sum of the weights, and the distance of the squared levels, which is at least a constant times $\Lambda^{-2}$
+by \cite[Theorem 1.2]{Low}. By the Cauchy--Schwarz inequality this is negligible in the moments, also with $\eta$. The projection is not zero, since the norm of the sample is comparable to $\sqrt\Lambda$. For $k\le2\sqrt A$ the sample is bounded and $y^d=O_d(A^{-d})$. So this part can be left out at any order if $d$ is large.
+
+\emph{The summand.} In the rest use the upper expansion. Its $i$-th term with the factor $\epsilon^i$ is $O(k^{-2i})$, with its derivatives $\theta$. Without the wave the summand of $M_d$ is
+\[
+ \mu_ly^d=\frac2A\,u^{2d-1}\Big(1-\frac\epsilon{4u^2}\Big)^{d-1}.
+\]
+For $N_d$ differentiate this with respect to $d$, divide by two, and add the terms with $c_n$ as in \eqref{N}. The Taylor remainders through order $b$, with the factor of the summation, are bounded by
+\[
+ CA^{-1}\epsilon^{b+1}u^{2\Rs d-1-2(b+1)}(1+|\log u|) .
+\]
+This sums to $O(\epsilon^{b+1})$. Each term that is kept may be extended down to the first midpoint $1/(2A)$, since the positive powers make the additional interval negligible. All this works locally for complex $d$ with a large real part, say $\Rs d>4b+12$.
+
+\emph{From the sum to the integral.} Apply the Euler--Maclaurin formula for midpoints on $[0,1]$. All derivatives at zero that are needed are zero, and with $2b+2$ derivatives the remaining integral is $O(\epsilon^{b+1})$. Only even powers occur. In the integrals move each polynomial in $\theta$ to the weight. At the shifted exponent $\tau=d-a-b$ this puts $-2\tau$ into the polynomial. The integral without corrections is
+\begin{equation}\label{mellin}
+ 2\int_0^1u^{2\tau-1}g(u)\dd u=I(\tau) .
+\end{equation}
+Indeed the upper equation gives the quotient $I(\tau+1)/I(\tau)=(4\tau^2+E)/(4\tau(\tau+1))$ for the integrals, and the boundary terms are zero for $\Rs\tau>0$. The quotient of gamma functions has the same property. Both are asymptotic to $1/(\tau+n)$ at $\tau+n$ for $n\to\infty$, since $g(1)=1$. So they are equal.
+
+\emph{The boundary terms.} So far the expansion of $M_d$ is \eqref{M} plus polynomials in $d$ at each order, which come from the integration by parts and from the boundary at $u=1$. Their coefficients are continuous in $w$. We show that they are zero. For this let $d$ be complex with a large real part, and expand \eqref{rec} on $y^d$ at fixed $y$. The neighbouring values are
+$y+\epsilon\pm2\sqrt\epsilon\sqrt{y+\epsilon/4}$. The two terms combine to integer powers, and each coefficient is a sum of shifted powers with polynomial coefficients in $d$. At order zero the result is $-4d^2y^d+4d(d+1)y^{d+1}$. Through order $b$ the terms that are left out cost $O(\epsilon^{b+1}y^{\Rs d-b-1}(1+y))$ away from the
+first rows, and the first rows cost $O_d(\epsilon^{\Rs d})$. For $[\cD,\eta]y^d$ use \eqref{bracket}. Without the factor $y^d$ the brackets are an odd series in $1/\sqrt X$, multiplied by $-X/k$, which is odd as well. The result starts with $-4d+(4d+2)y$.
+
+Test the exact equation against $y^d$ and $y^d\eta$. The moments then satisfy the formal recurrences at the eigenvalue $\cE$: through a fixed order the terms left out cost at most $O(\epsilon^{b+1}(1+\Lambda)^2)$, and the exact eigenvalue can be replaced by its expansion. At order zero choose roots that tend to a prescribed $w>0$, which is possible because the spacing of the roots tends to zero. So the identity of the
+coefficients holds for every $w>0$, by continuity. Subtract it, divide by $\epsilon$, and repeat. In this way the recurrence holds for the coefficients, although the roots are discrete.
+
+Fix $w>0$. By the recurrence of the gamma function all terms of \eqref{M} are $I(d)$ times rational functions. The polynomial part must satisfy the recurrence by itself, since $I(d)$ has infinitely many poles. This holds first in a half-plane and then everywhere. The first polynomial $\Pi$ that is not zero would satisfy
+\[
+ 4d(d+1)\,\Pi(d+1)=(4d^2+E)\,\Pi(d) .
+\]
+This is impossible, since the second highest power would require the degree $-1$. So all boundary polynomials are zero, also at $w=0$ by continuity. Those for $N_d$ are zero as well, because the procedure for this moment is exactly the derivative and the shift of the procedure for $M_d$, with its boundary terms.
+\end{proof}
+
+\section{Back to the first row}\label{back}
+
+Now we prove \eqref{energy} for some rational functions $D_n$. \Cref{exponent} will give them the form \eqref{two}.
+
+\paragraph{The first power.}
+For fixed $w>0$ continue the formal recurrences in $d$ down to positive integers. All shifted quotients of gamma functions and their derivatives are regular there. At $d=1,2,\dots$ the tests on polynomials, and on polynomials times $\eta$, give exactly the recurrences in \eqref{travel}: the formal expansion of each polynomial action ends there without nonpositive powers of $y$, by \eqref{rec} and
+\eqref{bracket}. So for every sufficiently large integer $d$ one has formally
+\begin{equation}\label{cond}
+ \frac{\cN(1)}{\cM(1)}=\frac{\cN(d)}{\cM(d)}-\frac{q_d(\cE,\epsilon)}{p_d(\cE,\epsilon)} .
+\end{equation}
+Take the right side through a prescribed order $b$, and choose $d$ large for that order. Then it is uniformly regular down to $w=0$. Indeed the arguments in $I$ are positive there, $I(d)$ stays bounded below on the compact interval, and so does $p_d$. By \cref{large} and \eqref{travel} this side gives the exact $N_1/M_1$ with the uniform error $O(\epsilon^{b+1})$. The continuation to small $d$ was used for the
+coefficients only. No error of an asymptotic formula at large $d$ is continued.
+
+For $w>0$ the function $I$ is zero at all nonpositive integers, with double zeros at the negative ones. So at $d=1$ all terms with $c_n$ in \eqref{N} are zero. Put $\cR(d)=\cM(d)/I(d)$. Since $\half I'(1)/I(1)=m(w)-\psibar(1)$, we get
+\begin{equation}\label{magic}
+ \half\sH\sim\Lambda+m(w)+\half\,\partial_d\log\cR(d)\Big|_{d=1}
+\end{equation}
+at the corrected root. Each coefficient of the formal logarithm is rational in $d$ and $E$ by \eqref{M}, and at $E=0$ the reading has at most a removable singularity by \eqref{cond}. If the root is truncated after $\epsilon^b$, it changes by $O(\epsilon^{b+1}/\Lambda)$. So the errors stay as stated.
+
+For example, the first upper operator of \cite[Section 6]{Mirror} is
+\[
+ P_1^+=u^{-2}(\alpha+\alpha'\theta)+c\,\theta-\frac{\theta^2+2\theta}{24},\qquad\alpha=\frac{E^2}{16(1+E)},\quad c=\frac{E^2+2E}{16(1+E)} .
+\]
+The value of $\alpha'$ is not needed. Since $I(d-1)/I(d)=4d(d-1)/(4(d-1)^2+E)$, the first correction in \eqref{magic} is $-c-\frac1{12}+\frac{2\alpha}E=-\frac1{12}-\frac{E^2}{16(1+E)}$.
+
+\paragraph{The constant at $E=0$.}
+Use \eqref{cond} at a high power. There $\cE=0$ by \cref{prop:zeroprop}, and the normalised upper solution is one to all orders. For the leading term this follows from the equation. At each later order the perturbation of a constant is zero, since \eqref{rec} gives zero on a constant. The regular solution of the homogeneous equation is then a constant, and its value is zero, because $R_{i0}(0)=0$ in
+\eqref{upperops} and negative powers of $u$ cannot add up to a constant. So through the prescribed order and for large $d$ the coefficients in \cref{large} at $w=0$ are those of
+\begin{equation}\label{star}
+ M_d^*=\epsilon\sum_{l=0}^{A-1}(2l+1)\,y^{d-1},\qquad N_d^*=\epsilon\sum_{l=0}^{A-1}(2l+1)\,y^{d-1}\eta_l .
+\end{equation}
+For $d>1$ the row $l=0$ contributes nothing. The estimates for high powers apply directly to \eqref{star}. No eigenvector at zero is needed.
+
+These two lists satisfy the \emph{exact} relations \eqref{travel} at the eigenvalue zero, down to $d=1$, with $y^0=1$ also at $l=0$. To see this, apply the functional $c\mapsto\epsilon\sum_{l=0}^{A-1}(2l+1)c_l/y$ to $\cD$ on either test, after the factor $y$ is cancelled. The sum telescopes by \eqref{rec}, and $L_A=0$. At the additional row $l=0$ the backward term is zero because $X_{-1}=0$, also in
+\eqref{bracket}, and the forward term cancels the first flux. So the relations include the additional row.
+
+Now $M_1^*=1$, and summation by parts gives
+\[
+ N_1^*=\psi(A)-\Lambda-\frac1{A^2}\sum_{r=1}^{A-1}r=\psibar(A)-\Lambda-\half .
+\]
+So the right side of \eqref{cond} at $w=0$ has exactly this expansion. Since $\psibar(1)=\half-\gamma$, the energy at $E=0$ is $\half\sH\to\psibar(A)-\gamma$, to every order. By \eqref{em} this means that
+\begin{equation}\label{Dn}
+ D_n(E)=\frac{\bern{2n}}{2n}+\half\,[\epsilon^n]\,\partial_d\log\cR(d)\Big|_{d=1}
+\end{equation}
+is zero at $E=0$. This proves \eqref{energy}, with these functions $D_n$, and $D_n(0)=0$.
+
+\section{The equation in the exponent}\label{exponent}
+
+\paragraph{The moment functional.}
+\Cref{high} gives for each test $y^s$ with $\Rs s$ large a moment $\cM(s)$, and this series is then continued in $s$. Its coefficients are finite sums of $I(s-a)$, $a=0,1,\dots$, times polynomials in $s$ that are rational in $E$ and regular at $E=0$. Let $\fm$ be the linear functional on tests with
+\[
+ \fm(\epsilon^iy^{s-a})=\epsilon^i\cM(s-a),\qquad\fm(\cD c)=\cE\,\fm(c) .
+\]
+The second identity is the formal recurrence of \cref{large}. At each order it holds for finite sums of shifted powers, when $\cD c$ is expanded at large $X$ and fixed $y$. A factor $\log y$ in the test is the derivative of its power.
+
+\paragraph{Better tests.}
+In place of powers take
+\begin{equation}\label{tests}
+ f_s(l)=\frac{\Gamma(l+1+s)}{\Gamma(l+1-s)},\qquad g_s(l)=X\,f_{s-1}(l)=X\,\frac{\Gamma(l+s)}{\Gamma(l+2-s)} .
+\end{equation}
+Both begin with $k^{2s}$ at infinity and have expansions in descending even powers, by Stirling's formula about $k$. At whole numbers $s$ these are the functions \eqref{wholemoments}. They are formal tests here, and we do not use them as functions on the finite grid. Write
+\begin{equation}\label{dcoef}
+ d_s=-4s^2\big(1-\epsilon(2s^2-2s+1)\big).
+\end{equation}
+The advantage is that both families satisfy exact three-term relations,
+\begin{align}
+ \cD g_s&=4\epsilon s(s+1)\,g_{s+1}+d_s\,g_s-4s(s-1)^3\big(1-\epsilon(s-1)^2\big)g_{s-1},\label{g}\\
+ \cD f_s&=4\epsilon s(s+1)\,f_{s+1}+d_{-s}\,f_s-4s^3(s-1)(1-\epsilon s^2)\,f_{s-1} .\label{f}
+\end{align}
+For \eqref{g} insert the quotients
+\[
+ \frac{g_s(l+1)}{g_s(l)}=\frac{(l+2)(l+s)}{l(l+2-s)},\quad\frac{g_s(l-1)}{g_s(l)}=\frac{(l-1)(l+1-s)}{(l+1)(l-1+s)},\quad g_{s+1}=(X-s(s-1))\,g_s
+\]
+into \eqref{rec}. For \eqref{f} the quotients are $(l+1+s)/(l+1-s)$ and $(l-s)/(l+s)$, and $f_{s+1}=(X-s(s+1))f_s$.
+
+At $s=1$ one has $g_1=X$ and $\partial_sg_s|_{s=1}=2X\psi(l+1)$. So with
+\begin{equation}\label{transform}
+ \fm(\epsilon^sg_s)=I(s)\,P_s\,R_s
+\end{equation}
+as the definition of $R_s$, the formula $\half\sH=\Lambda+\psibar(1)+\cN(1)/\cM(1)$ from \cref{row,back} becomes
+\[
+ \half\sH\sim\psibar(1)+\Lambda+\half\,\partial_s\log\big(I(s)P_sR_s\big)\Big|_{s=1}.
+\]
+Here $\half I'(1)/I(1)=m(w)-\psibar(1)$. The polynomial $\sum_{i=1}^{s-1}i^{2n}$ has the derivative $\bern{2n}$ at $s=1$. So $\half\partial_s\log P_s|_{s=1}=\psibar(A)-\Lambda$ by \eqref{em}. We have shown that
+\begin{equation}\label{Dhalf}
+ D(E)=\half\,\partial_s\log R_s\Big|_{s=1} .
+\end{equation}
+
+\paragraph{The equation.}
+Apply $\fm$ to \eqref{g} with the factor $\epsilon^s$, and divide by $4s^2\,\fm(\epsilon^sg_s)$. Since $I(s+1)/I(s)=(4s^2+E)/(4s(s+1))$, the definition \eqref{ratio} of $\beta_s$ gives
+\[
+ \frac{\cE}{4s^2}=(1-\epsilon s^2)(1+\beta_s)-1+\epsilon(2s^2-2s+1)-\frac{\epsilon(s-1)^2}{1+\beta_{s-1}} .
+\]
+This is \eqref{ric}. The coefficients of $R_s$ are rational in $s$ and $E$, by the recurrence of the gamma function, and $R_s=1+O(\epsilon)$. So \eqref{ric} and \eqref{ratio} have a rational solution for the series $\cE$ of \cref{known}.
+
+\paragraph{Uniqueness.}
+Write $\Delta c_s=c_{s+1}-c_s$. Suppose that $\cE$ and $\log R_s$, up to constants in $s$, are known through $\epsilon^{n-1}$. By \eqref{ric} the next coefficient of $\Delta\log R_s$ is then known up to $e_n/(4s^2+E)$. Along an orbit $s+\mathbb Z$ the residues of $\Delta c_s$ add up to zero, if $c_s$ is rational. This is the easy half of
+\cite[Proposition 2.5]{CS2012}. For $E>0$ the two simple poles of $1/(4s^2+E)$ belong to different orbits. So no nonzero multiple of this function is a difference, and $e_n$ is determined. Then $\log R_s$ is determined at this order up to a constant, since a rational periodic function is constant. This proves the first part of \cref{thm:main}, and shows that the two series $\cE$ there and in \cref{known} are the same.
+\hfill$\square$
+
+\medskip
+The proof is also an algorithm. In each order $e_n$ follows from the residues of a rational function on the orbit of $\nu/2$, and $R_s$ from a rational summation.
+
+\section{Small momentum}\label{smallproof}
+
+Now we prove \cref{thm:low}. \Cref{prop:zeroprop} and the end of \cref{back} have the values at zero.
+
+\paragraph{At a generic exponent.}
+First expand in $E$ over the field of rational functions of $s$. This is allowed, since the coefficients are regular at $E=0$ for generic $s$. At $E=0$ equation \eqref{ric} gives $\beta_s=0$, order by order in $\epsilon$. Write
+\[
+ \beta_s=Eb_s+E^2c_s+O(E^3),\qquad\cE=E+aE^2+O(E^3).
+\]
+With $t=s-1$ the linear terms give $(1-\epsilon s^2)b_s+\epsilon t^2b_t=1/(4s^2)$. The only solution that is a power series in $\epsilon$ is $b_s=1/(4s^2)$. So the constant and the linear term in $E$ of $\log R_s$ do not depend on $s$. The quadratic terms give
+\begin{equation}\label{co}
+ (1-\epsilon s^2)c_s+\epsilon t^2c_t=\frac a{4s^2}+\frac\epsilon{16t^2} .
+\end{equation}
+By \eqref{ratio} $c_s=\Delta[E^2]\log R_s$. So the left side is $\Delta\big([E^2]\log R_s-\epsilon t^2c_t\big)$, the difference of a rational function. The coefficients of its double poles along an orbit add up to zero, for the same reason as the residues. Hence $a=-\epsilon/4$. This is the first formula in \eqref{lowseries}. Summation of \eqref{co} gives
+\begin{equation}\label{primitive}
+ [E^2]\log R_s=\epsilon t^2c_t-\frac\epsilon{16t^2}+\text{a constant in }s .
+\end{equation}
+The right side can have a pole at $s=1$. The energy needs the derivative in $s$ at $s=1$ \emph{before} the expansion at $E=0$. If one expands first, one misses the coefficient of $w^4$.
+
+\paragraph{At whole exponents.}
+So put $s_i=i+\delta$ for $i\ge1$ and calculate modulo $\delta^2$, at first with $E>0$. The moments and their derivatives are regular at positive integers, by \eqref{M}. At the exponent zero the moment is zero, because every $I(-a)$ is zero. At $s=s_1$ the last term of \eqref{g} is zero also to first order in $\delta$. So in \eqref{ric} the whole term with $\beta_{s-1}$ is zero modulo $\delta^2$: before the
+substitution it contains $(s-1)^2$ and a multiple of $(s-1)^3\,\fm(\epsilon^{s-1}g_{s-1})/\fm(\epsilon^sg_s)$. The equation thus starts at $s_1$ without earlier data. The values and derivatives of $\beta_{s_i}$ that are computed from there are regular at $E=0$, since $1+\beta_{s_i}$ begins with $1+E/(4s_i^2)$. For a given order in $\epsilon$ and all sufficiently large $i$, the values and
+derivatives of $\log R_{s_i}$ are those of the generic expansion, because all arguments of the gamma functions are positive at $E=0$. From there one can descend with \eqref{ratio} and sees the same regularity for every $i$.
+
+Let $b_i^*,c_i^*$ be the coefficients of $E,E^2$ in $\beta_{s_i}$, and $\bar b_i=1/(4s_i^2)$. The linear terms now give $b_i^*=\bar b_i+h_i$ with $h_i$ from \eqref{K}. Indeed $(1-\epsilon s_1^2)h_1=\epsilon/4$, and $(1-\epsilon s_i^2)h_i=-\epsilon s_{i-1}^2h_{i-1}$ for $i>1$. By summation $\sum_{i\ge1}h_i=\epsilon/4$. The coefficient of $E$ in $\Delta\log R$ at
+$s_i$ is $h_i$. Sum up to an integer beyond the order in question, where the generic terms do not depend on $s$. So the coefficients of $1$ and $E$ in $\log R_{s_1}$ do not depend on $\delta$, modulo $\delta^2$. Hence $D(E)=O(E^2)$. The energy has no correction at $w^2$.
+
+Sum the $E^2$ coefficient of \eqref{ric} over $i=1,\dots,n$. With $a=-\epsilon/4$ and the start at $s_1$ this gives
+\begin{equation}\label{add}
+ \sum_{i=1}^nc_i^*=\epsilon s_n^2c_n^*-\frac\epsilon{16s_n^2}+\epsilon\sum_{i=1}^{n-1}s_i^2\big((b_i^*)^2-\bar b_i^2\big).
+\end{equation}
+Here the fraction in \eqref{ric} contributes $c_{i-1}^*-(b_{i-1}^*)^2$ for $i>1$, and $s_i^2\bar b_i^2=1/(16s_i^2)$ cancels the corresponding term of the sum with $a$, except for $i=n$. On the other hand \eqref{ratio} gives
+\[
+ [E^2]\big(\log R_{s_{n+1}}-\log R_{s_1}\big)=\sum_{i=1}^n\Big(c_i^*-\half\big((b_i^*)^2-\bar b_i^2\big)\Big).
+\]
+Through the order $b$ take $n\ge b+2$. Then $n$ and $n+1$ are beyond all shifts in \eqref{M}, and $h_n$ is zero through this order. The first two terms on the right of \eqref{add} are exactly the part of \eqref{primitive} at $s_{n+1}$ that is not constant. So, up to a term that does not depend on $\delta$,
+\[
+ [E^2]\log R_{s_1}=\sum_{i\ge1}\big(\half-\epsilon s_i^2\big)\big(2\bar b_ih_i+h_i^2\big).
+\]
+Two more parts are constant. We know that $\sum h_i$ is. If one squares the recurrence for $h_i$ and sums, one gets $\sum_{i\ge1}(1-2\epsilon s_i^2)h_i^2=(\epsilon/4)^2$. Only $\sum h_i/(4s_i^2)$ remains. Half of its derivative is \eqref{K}. This proves \cref{thm:low}. \hfill$\square$
+
+\section{The phase}\label{argument}
+
+It remains to prove the two formulas \eqref{two}. Fix $w>0$, and let $R_s$ be normalised as in \eqref{transform}.
+
+\paragraph{The second family.}
+Since $f_s=g_s-s(s-1)f_{s-1}$, the series $V_s$ of \eqref{V} satisfies
+\begin{equation}\label{transform2}
+ \fm(\epsilon^sf_s)=I(s)\,P_{s+1}\,V_s .
+\end{equation}
+At $s=1$, $s=0$ and $s=\pm\nu/2$ all coefficients of $R_s$ and $V_s$ are regular. Indeed the quotients $I(s-a)/I(s)$ for positive integers $a$ can have poles only at $s=i\pm\nu/2$, $1\le i\le a$. This applies to $R_s$ by \eqref{M} and then to $V_s$ by \eqref{V}. So at $s=1$ the function $(1-\epsilon s^2)V_s$ agrees with $R_s$ to first order in $s-1$. Hence
+$\partial_s\log\cA(s)|_{s=1}=2\,\partial_s\log R_s|_{s=1}$, and \eqref{Dhalf} is the first formula in \eqref{two}.
+
+Apply $\fm$ to \eqref{f} with the factor $\epsilon^s$. With \eqref{transform2} this gives
+\begin{equation}\label{rev}
+ (\cE-d_{-s})V_s=(4s^2+E)\big(1-\epsilon(s+1)^2\big)V_{s+1}-\frac{16\epsilon s^4(s-1)^2}{4(s-1)^2+E}\,V_{s-1} .
+\end{equation}
+
+\paragraph{The same relation at the lower end.}
+Let $\dagger$ be the formal transpose in the weight $\mu_l$, without complex conjugation. It fixes $X$ and $\cD_0$ and reverses the order of factors. The construction of $\cP$ in \cite[Section 3]{Mirror} gives
+\begin{equation}\label{div}
+ (\cD-\cE)\,\cP=\cB\,(\cD_0-E)
+\end{equation}
+with a series $\cB$ of operators of the same polynomial type. Indeed the commutator identities there are identities of operators. The only other step is to replace $\cD_0$ at the right end by $E$, and each such replacement is divisible by $\cD_0-E$ on the right. The operator $\cD$ is symmetric.
+
+For generic $s$ let $\ell_s$ be the linear functional on the span of $g_{s+i}$, $i\in\mathbb Z$, with $\ell_s(g_s)=1$ and $\ell_s(\cD_0c)=E\,\ell_s(c)$. The tests $g_{s+i}$ are independent because of their leading powers. Their span is stable under $\cD_0$ by \eqref{g}, and under $X$ since $Xg_t=g_{t+1}+t(t-1)g_t$. By \eqref{g} at $\epsilon=0$ the values are fixed by
+\begin{equation}\label{Q}
+ \frac{\ell_s(g_{t+1})}{\ell_s(g_t)}=-\frac{4(t+1)t^3}{4(t+1)^2+E},\qquad t\in s+\mathbb Z .
+\end{equation}
+They are rational in $s,E$ and regular at $s=\pm\nu/2$ for $w>0$. Put
+\[
+ \alpha_s=\ell_s(\cP^\dagger g_s).
+\]
+By \eqref{div} the functional $\ell_s\cP^\dagger$ has the eigenvalue $\cE$ on the tests. Its value on $g_{s+i}$ is $\ell_s(g_{s+i})\,\alpha_{s+i}$. So \eqref{g} gives
+\begin{equation}\label{low}
+ (\cE-d_s)\alpha_s=(4s^2+E)\big(1-\epsilon(s-1)^2\big)\alpha_{s-1}-\frac{16\epsilon s^4(s+1)^2}{4(s+1)^2+E}\,\alpha_{s+1} .
+\end{equation}
+This is \eqref{rev} with $s$ replaced by $-s$. Therefore
+\begin{equation}\label{adj}
+ \alpha_s=C\,V_{-s}
+\end{equation}
+with a real series $C=1+O(\epsilon)$ that does not depend on $s$. Indeed, if the two sides agree through one order, the next difference is a rational function of $s$ with period one, so it is constant. Adjust $C$ at this order and continue. One can read $C$ at $s=\nu/2$ from the quotient. So it is regular at each $E>0$.
+
+\paragraph{A constant term.}
+Put $s_0=-\nu/2$. Let $[k^0]$ denote the constant term of a Laurent series in $k$. On the tests $g_{s_0+i}$
+\begin{equation}\label{CT}
+ \ell_{s_0}(c)=[k^0]\,\frac{k^2}X\,c\,\varphi_\nu .
+\end{equation}
+The value on $g_{s_0}$ is one. On the right side one can move $\cD_0$ from $c$ to $\varphi_\nu$ by formal summation by parts. In fact the right side is half the coefficient of $k^{-1}$ in $\mu_lc\varphi_\nu$. This coefficient does not change if the argument of a Laurent series that is bounded above is shifted by one, as one sees on each integer power. Here the exponents of the two factors add up to integers. So the right side satisfies the
+recurrence \eqref{Q}, which determines all values, also the zeros at the negative shifts. It follows that
+\begin{equation}\label{ct2}
+ \alpha_{s_0}=[k^0]\,\frac{k^2}X\,g_{s_0}\,\widehat\varphi_\nu .
+\end{equation}
+
+\paragraph{The residue at one wave.}
+The solution $g(u)$ of \cref{high} is a sum $c_\nu\chi_\nu+c_{-\nu}\chi_{-\nu}$. By \eqref{mellin} $c_\nu=\Res_{s=s_0}I(s)$, and this is not zero. We claim
+\begin{equation}\label{res}
+ P_{s_0}R_{s_0}=\frac{U_\nu}{L_\nu}\,\alpha_{s_0} .
+\end{equation}
+Take the residue of \eqref{transform} at $s_0$. By the calculation in the proof of \cref{large} the residue can be taken inside the formal expansion of the integral with the weight $\mu_l$. In more detail, replace the sum by integrals in $u$ at each order. The boundary terms at $u=1$ are polynomials in $s$ and have no residue, and neither have those from the integration by parts. At $u=0$ there are no boundary terms, first for large $\Rs s$ and then by
+continuation. Each test is a finite combination of shifted powers at a given order. So these operations are exactly the definition of the moment.
+
+In the measure $2\,\mathrm du/u$ the weight gives the factor $k^2/X$. Only the wave with the exponent $\nu$ contributes at $s_0$, since $\nu\ne0$ is imaginary. A monomial $u^{2s+\nu+2i}$ has the residue one if $i=0$, and zero otherwise. So, after division by $c_\nu$, one has to take the term without $u$ in
+\[
+ \frac{k^2}X\,\epsilon^{s_0}g_{s_0}(l)\,\widehat\chi_\nu .
+\]
+By \eqref{match} and $\epsilon^{s_0}A^{-\nu}=1$ it is $U_\nu/L_\nu$ times the right side of \eqref{ct2}. Since $k=Au$, the constant powers in $k$ and in $u$ agree when the powers of $\epsilon$ are collected, and at each order only finitely many terms contribute. This proves \eqref{res}.
+
+With \eqref{match}, \eqref{res} and \eqref{adj}
+\[
+ \cF(w)=\Is\log\frac{P_{s_0}R_{s_0}}{C\,V_{-s_0}} .
+\]
+Now $-s_0$ is the complex conjugate of $s_0$. The series $C$ and $1-\epsilon s_0^2$ are real with constant term one, and $V_{-s_0}$ is the conjugate of $V_{s_0}$. So dividing by $V_{-s_0}$ has the same effect on the argument as multiplying by $V_{s_0}$. This is the second formula in \eqref{two}. A real factor in $R_s$ that does not depend on $s$ multiplies $V_s$ as well, and it changes neither of the two readings. \Cref{thm:main} is proved. \hfill$\square$
+
+\section{Why the even squares are missing}\label{evensquares}
+
+In this section and the next one $E$ is a complex number. We prove \cref{thm:odd}. Write
+\begin{align*}
+ \cD_0k^{2p}&\sim\sum_{i\ge0}a_i(2p)\,k^{2p-2i},&a_0(2p)&=-4p^2,\\
+ \cW k^{2p}&\sim\sum_{i\ge0}b_i(2p)\,k^{2p+2-2i},&b_0(2p)&=4p(p+1) .
+\end{align*}
+
+\paragraph{Two spaces.}
+Consider formal Laurent series in $k^2$ whose degree is bounded above. If the exponents $p$ are integers, they split into
+\[
+ \cU=\mathbb C[k^2],\qquad\cV=k^{-2}\,\mathbb C[[k^{-2}]] .
+\]
+Both operators preserve both spaces. For polynomials this holds because the difference of the fluxes in \eqref{rec} is odd in $k$, before the division by $k$. For negative powers only the step upwards from $p=-1$ could leave the space, and $b_0(-2)=0$.
+
+Fix an integer $m\ge1$ and let $E_*=-4m^2$. At $\epsilon=0$ the two spaces contain eigenvectors $\phi_+,\phi_-$ with the leading terms $k^{2m}$ and $k^{-2m}$, and only one each with this normalisation. In each space there is a formal eigenpair
+\[
+ \cD\,\Phi_\pm=\lambda_\pm\Phi_\pm,\qquad\Phi_\pm=\phi_\pm+O(\epsilon),\qquad\lambda_\pm=E_*+O(\epsilon).
+\]
+Indeed at order $i$ the degree of the right side in $k^2$ is at most $\pm m+i$, and in $\cV$ at most $-1$. Solve from the top down until the diagonal is zero at $\pm m$. There choose the next coefficient of the eigenvalue to remove the residual, and set the new coefficient of the vector to zero. All other rows in this space have a nonzero diagonal.
+
+The two eigenvalues are equal. Use the pairing $[c,c']=[k^0]\frac{k^2}Xcc'$. Both operators are symmetric for it, by the summation by parts that was used for \eqref{CT}. Since $[\Phi_+,\Phi_-]=1+O(\epsilon)$ is invertible, $\lambda_+=\lambda_-=:\lambda_*$.
+
+Now write both eigenvectors in the variable $u=k/A$ and multiply them by $A^{\mp2m}$. A term $\epsilon^ik^{2p}$ becomes $\epsilon^{i\pm m-p}u^{2p}$. The exponent of $\epsilon$ is not negative, by the bound on the degree. So at each order there is a Laurent series in $u^2$ that is bounded \emph{below}, and these series solve the upper equation at $\lambda_*$. At order zero they begin with $u^{2m}$ and $u^{-2m}$, and they span the
+solutions of the leading upper equation among the series that are bounded below.
+
+It follows that, on either scale, \emph{every} solution through the order $i-1$ at $\lambda_*$ extends to the order $i$, whatever the mixture of the two spaces is. Indeed subtract a combination of the two full solutions so that the order zero agrees. The next difference solves the homogeneous leading equation. Repeat with $\epsilon$ times a combination, and so on. Here it matters that the two eigenvalues are the same.
+
+\paragraph{The lower operators are regular at $E_*$.}
+In \cite{Mirror} let the exponent $\tau$, $E=-\tau^2$, tend to $2m$ or to $-2m$. The waves at $\epsilon=0$ stay regular on these two branches: if a denominator has a zero, it is simple and occurs where the series passes from one resonant exponent to the other, and there the numerator is zero as well, since the leading equation has a solution in the space in which the wave begins. The continued wave may contain a multiple of the other one. This does no harm.
+
+We show by induction that $P_i^-$ and $e_i$ are regular at $E_*$, and that $\cE$ becomes $\lambda_*$. In the elimination at order $i$ the pair of unknowns of degree $a$ multiplies $X^a$ and $X^{a-1}Z$, and the determinant of the block is $16a^2(a^2+E)$ \cite[Lemma 3.1]{Mirror}. So only $a=2m$ is singular. If this block occurs, apply the present residual to the lower wave whose exponent tends to $-2m$. The coefficient of
+$k^{-2m+2a}=k^{2m}$ is the singular row, in the basis given by the two waves. Indeed the change of basis has the rows $(1,-4(\tau+1))$, which are independent at $\tau=\pm2m$, and the diagonal of this row is $-(\tau+2a)^2-E$.
+
+This coefficient is zero. By induction the wave corrected through order $i-1$ extends at $\lambda_*$. Subtract the corrections of order $i$ that were already chosen at degrees above $a$. Then the right side has no terms above $k^{2m}$, and the new eigenvalue coefficient enters only at $k^{-2m}$. The rest of the extension has no terms above $k^{2m}$ either, since the diagonal is not zero there. So the row at $k^{2m}$ must be
+compatible. This cancels the simple pole of the inverse block. All later eliminations are regular, and so is $e_i$. To identify its value use the wave that begins with $k^{2m}$, and project the corrected equation to $\cU$. There the leading eigenvector is a polynomial with leading term $k^{2m}$, and its eigenvalue is determined through the order $i$. So it is $\lambda_*$.
+
+\paragraph{The upper operators and the three series.}
+At the upper end eliminate the terms with $u^{-2a}$ in descending $a$, modulo $\theta^2+E$, as in \cite[Lemma 4.1]{Mirror}. Again only $a=2m$ is singular, now on the evaluation at $\tau=2m$, since the factor is $-(\tau-2a)^2-E$. On the upper wave that begins with $u^{2m}$ the right side has no terms below $u^{-2m}$, and its coefficient there is the value of the linear remainder at $2m$. The extension on the upper scale forces it to
+be zero, by the same argument from the bottom up. So this pole cancels too. The polynomial division and the summation at the power zero are regular. By induction all upper operators are regular at $E_*$.
+
+The diagonal series $L_{\pm\nu},U_{\pm\nu}$ and their logarithms are then regular. For $F_n(w)/w$ one takes the odd part and divides by the exponent, which is not zero here. In the energy only the shifts zero and one of \eqref{M} contribute to the value and the derivative at the exponent one, since $I(0)=I(-1)=\dots=0$ and the zeros at the negative integers are double. The derivative at zero divided by $I(1)$ is $4/E$. So, apart from the
+upper operators, the only possible denominator of $D_n$ is a power of $E$, and \cref{back} has removed it. This proves that no pole lies at $-4m^2$. By \cite[Theorem 1.2]{Mirror} and the same bound for $D_n$, only the odd squares up to $n^2$ remain.
+
+\section{The first residue at an odd square}\label{oddsquares}
+
+Let $d$ be odd, $p_*=-d/2$, and let $p$ be a generic number near $p_*$, with $E=-4p^2$. Expand the corrected lower wave with the exponent $2p$ in the tests $g_{p+i}$. They begin with $k^{2p+2i}$ and descend, so the change of basis is triangular. Let the coefficient at $i=0$ be one. The coefficient at $i>0$ begins at the order $\epsilon^i$ or later. By \eqref{g} the operator $\cD$ acts on the tests with these coefficients:
+\[
+\begin{array}{ll}
+ t\to t:&-4t^2+4\epsilon t^2(2t^2-2t+1),\\
+ t\to t+1:&4\epsilon t(t+1),\\
+ t\to t-1:&-4t(t-1)^3(1-\epsilon(t-1)^2).
+\end{array}
+\]
+The product of the two opposite steps on the edge $(t,t+1)$ is $\epsilon\,\omega(t)+O(\epsilon^2)$ with $\omega(t)=-16t^4(t+1)^2$.
+
+To compute the eigenvalue through the order $d$ one can restrict the indices to $|i|\le d$. Larger indices have coefficients $O(\epsilon^{d+1})$, and a term from below $-d$ needs at least $d+1$ steps upwards to reach zero. Eliminate the nonzero indices at the spectral parameter $\lambda$ near $E$, and count $\lambda-E$ as a term of order one in $\epsilon$. At order zero the part off the diagonal only lowers the index. So it is
+nilpotent, and the expansion of the inverse about the diagonal
+\[
+ \Delta_i=E+4(p+i)^2=4i(2p+i)
+\]
+is a finite calculation at each order. The equation at the index zero then gives $\lambda$ as its diagonal entry plus a sum over paths from zero back to zero whose intermediate indices are not zero. Each visit to an index $i$ costs $1/\Delta_i$. If the path stays at $i$, it has the perturbation of the diagonal minus $\lambda-E$ as a factor, and the steps have the coefficients above. Each path contains a positive power of $\epsilon$. So the earlier
+coefficients of the eigenvalue suffice for the stays.
+
+At $p_*$ only $\Delta_d$ is zero. A path that visits $d$ and returns has at least $d$ steps upwards. So all earlier coefficients are regular, and at the order $d$ the only singular term is the path that goes straight up to $d$ and straight down again, with the leading coefficients. It contributes
+\[
+ \frac{\prod_{i=0}^{d-1}\omega(p+i)}{\Delta_d\,\prod_{i=1}^{d-1}\Delta_i^2} .
+\]
+No factor in the numerator is zero, since $p_*$ is a half-integer. Also $\mathrm d\Delta_d/\mathrm dE=2$ at $p_*$. This gives \eqref{residue} and finishes the proof of \cref{thm:odd}. \hfill$\square$
+
+\medskip
+At an even square the direct path contains a step with the coefficient zero. That longer paths do not bring the pole back is the content of \cref{evensquares}.
+
+\section{Whole exponents and the crossed pairs}\label{whole}
+
+Here nothing is expanded, and $B$ is arbitrary. We prove \cref{thm:crossed}. Let $u$ be one of the $A-1$ positive levels of $2T/A$, so $\cD F=u^2F$ with $F_0=0$. For $s=1,2,\dots$ and $r=0,1,\dots$ let
+\begin{equation}\label{bs}
+ b_s(r)=r\prod_{i=1}^{s-1}(r^2-i^2),\qquad a_s=\prod_{i=2}^s\frac{-1}{i(i-1)(A^2-i^2)}=\frac{(-1)^{s-1}}{(s-1)!\,s!\,\prod_{i=2}^s(A^2-i^2)}\quad(s<A).
+\end{equation}
+
+\paragraph{The moments.}
+For whole $s$ the functions $f_s$ of \eqref{wholemoments} are polynomials in $X$ that are zero at $l=0$. So \eqref{f} holds on the grid, and the symmetry of $\cD$ gives \eqref{momentrec}. On $1\le l\le A-1$ the function $f_A$ is zero. So $m_A=0$, and the numbers $m_1,\dots,m_{A-1}$ satisfy a finite system. By \cref{row} $m_1\ne0$.
+
+\paragraph{The differences.}
+Put $G=\nabla F$. The difference of \eqref{rec} at $l=r$ and $l=r-1$ is $\widehat{\cD}G=u^2G$ with
+\begin{equation}\label{hat}
+ (\widehat{\cD}G)_r=-\frac{r(r+1)}{r+\frac12}\big(L_{r+1}G_{r+1}-L_rG_r\big)+\frac{(r-1)r}{r-\frac12}\big(L_rG_r-L_{r-1}G_{r-1}\big),\qquad1\le r\le A-1 .
+\end{equation}
+On the polynomials \eqref{bs} this operator acts by
+\begin{equation}\label{hatb}
+ \widehat{\cD}\,b_s=4\epsilon(s+1)^2\,b_{s+1}-4s^2\big(1-\epsilon(2s^2+2s+1)\big)b_s-4s^2(s-1)^2(1-\epsilon s^2)\,b_{s-1} .
+\end{equation}
+To check this, divide by $b_s(r)$ and insert
+\[
+ \frac{b_s(r+1)}{b_s(r)}=\frac{r+s}{r+1-s},\qquad\frac{b_s(r-1)}{b_s(r)}=\frac{r-s}{r+s-1},\qquad b_{s+1}=(r^2-s^2)\,b_s .
+\]
+Both sides are then rational functions of $r$ and $s$, and they agree.
+
+\paragraph{The formula up to a factor.}
+Let $H_r=\sum_{s=1}^{A-1}a_sm_sb_s(r)$. In $\widehat{\cD}H$ the coefficient of $b_s$ is, by \eqref{hatb},
+\[
+ 4\epsilon s^2a_{s-1}m_{s-1}-4s^2\big(1-\epsilon(2s^2+2s+1)\big)a_sm_s-4s^2(s+1)^2\big(1-\epsilon(s+1)^2\big)a_{s+1}m_{s+1} .
+\]
+Since $a_s=-\epsilon a_{s-1}/\big(s(s-1)(1-\epsilon s^2)\big)$, this is $a_s$ times the right side of \eqref{momentrec}, that is $u^2a_sm_s$. At the upper end $m_A=0$, and $b_A(r)=0$ for $r\le A-1$. So $\widehat{\cD}H=u^2H$ for $1\le r\le A-1$. Equation \eqref{hat} determines $G_{r+1}$ from $G_r$ and $G_{r-1}$, since $L_{r+1}\ne0$ for $r+1<A$. So its solutions are the multiples of one vector.
+As $H_1=m_1\ne0$, we get $\nabla F=\kappa H$ with a number $\kappa\ne0$. On whole numbers $r$ the sum ends at $s=r$.
+
+\paragraph{The factor.}
+Let $F^{(j)}$, $j=1,\dots,A-1$, be the solutions for all levels, normalised so that $x^{(j)}_l=\sqrt{\mu_l}F^{(j)}_l$ are orthonormal. Summation by parts gives
+\[
+ 2\sum_{r=1}^{A-1}L_r(\nabla F^{(i)})_r(\nabla F^{(j)})_r=\sum_l\mu_l(\cD F^{(i)})_lF^{(j)}_l=u_j^2\,\delta_{ij} .
+\]
+So the vectors $y^{(j)}_r=\sqrt{2L_r}\,(\nabla F^{(j)})_r/u_j$ are an orthonormal basis as well. Put
+\[
+ q_r(l)=\sqrt{\mu_l}\,\sum_{s=1}^{r}a_sb_s(r)f_s(l),\qquad\text{so}\qquad\langle q_r,x^{(j)}\rangle=H^{(j)}_r=\frac{(\nabla F^{(j)})_r}{\kappa_j} .
+\]
+We show that the $q_r$ are orthogonal. Let $\xi_l=\sqrt{(2l+1)X}$ as in \cref{row}, and $\phi_i(l)=\prod_{a=1}^i\big(a(a+1)-X\big)$. By \eqref{other}
+\begin{equation}\label{Yphi}
+ \sY(\xi\phi_i)=(i+1)^2\,\xi\phi_i+i(i+1)\big(A^2-(i+1)^2\big)\,\xi\phi_{i-1} .
+\end{equation}
+Since $\sqrt{\mu_l}f_s=(-1)^{s-1}\xi\phi_{s-1}$ and $a_{s+1}b_{s+1}(r)/(a_sb_s(r))=-(r^2-s^2)/\big(s(s+1)(A^2-(s+1)^2)\big)$, it follows that $\sY q_r=r^2q_r$. The operator $\sY$ is symmetric and the numbers $r^2$ are different. So the $q_r$ are orthogonal. This gives
+\[
+ \sum_{j=1}^{A-1}\frac{u_j^2}{\kappa_j^2}\,y^{(j)}_r\,y^{(j)}_{r'}=2\sqrt{L_rL_{r'}}\,\langle q_r,q_{r'}\rangle=2L_r\norm{q_r}^2\,\delta_{rr'} .
+\]
+The matrix on the left has the eigenvectors $y^{(j)}$. So it commutes with the symmetric form of $\widehat{\cD}$, which has the same eigenvectors. That form is tridiagonal, and its entries next to the diagonal are not zero. A diagonal matrix that commutes with it is a multiple of the identity. Therefore $u_j^2/\kappa_j^2=2L_r\norm{q_r}^2$ for all $j$ and $r$. Take $r=1$. Then $q_1=\xi$,
+$\norm\xi^2=\sum_l(2l+1)l(l+1)=\half A^2(A^2-1)$ and $L_1=(A^2-1)/A^2$. So
+\[
+ \kappa_j=\pm\frac{u_j}{A^2-1} .
+\]
+This is \eqref{crossing}. \hfill$\square$
+
+\paragraph{What the formula means.}
+The eigenvalue $r^2$ of $\sY$ is the mean of $(r-1)r$ and $r(r+1)$. So $q_r$ is the direction in the space of the sources in which the pairs $34$ and $52$ have the spins $r-1$ and $r$. The calculation gives its length, and
+\begin{equation}\label{unit}
+ \Big\langle\frac{q_r}{\norm{q_r}},x^{(j)}\Big\rangle=\pm\,y_r^{(j)} .
+\end{equation}
+On the right is the amplitude of the outputs with the spins $r-1$ and $r$ of the pairs $23$ and $45$. The equality of the two lists, up to one sign, is what the cyclic shift $2\to3\to4\to5\to2$ of four equal spins demands. The shift commutes with $T$, so the eigenvector of a simple level can only get a phase. The proof above does not use the shift. It finds the symmetry again in the recurrence of the moments.
+
+So at a whole exponent $s$ the test $f_s$ is one coefficient in the change from one pairing to the neighbouring one. The equation \eqref{momentrec} for the moments is the equation for the state, read in the other pairing. The functional of \cref{exponent} continues this reading to complex $s$.
+
+\section{The numbers}\label{numbers}
+
+No proof uses the following numbers. They come from the programs \texttt{equation.py} (exact arithmetic) and \texttt{moments.py} (floating point, with up to $70$ digits).
+
+\paragraph{The series.}
+The equations \eqref{ric} and \eqref{ratio} were solved through $\epsilon^5$. Through $\epsilon^3$ the results agree with the construction by operators at the two ends, which is a separate program. After \eqref{firstorder} the next terms are
+\begin{align*}
+ e_2&=-\frac{E^3(7E^3+11E^2-8E-16)}{512(E+1)^3},\qquad D_2=-\frac{E^2(11E^3+21E^2+14E+8)}{1024(E+1)^3},\\
+ \frac{F_2}w&=\frac{501E^6+1184E^5-305E^4-3040E^3-3280E^2-1664E-256}{30720(E+1)^4},\\
+ D_3&=-\frac{E^2(83E^7+782E^6-537E^5-9812E^4-21536E^3-21360E^2-10480E-1984)}{24576(E+1)^5(E+9)} .
+\end{align*}
+The pole of $e_n$ and $D_n$ at $-1$ has the order $2n-1$, and that of $F_n/w$ the order $2n$, for $n\le5$. At $-9$ and $-25$ the orders are one and two as far as we computed.
+
+\paragraph{Against finite matrices.}
+For $B=\frac92,10,20$ all $69$ positive levels and their energies were computed from $6j$ symbols. They agree with the recurrence \eqref{rec} within $10^{-13}$ and with \eqref{one} within $2\cdot10^{-8}$. The next table uses \eqref{rec} and \eqref{one} with $70$ digits. It has the exact value minus the right side of \eqref{level} or \eqref{energy} without the last term.
+\begin{center}\small
+\begin{tabular}{rrlrrrr}
+\toprule
+$A$ & $j$ & & $N=0$ & $N=1$ & $N=2$ & $N=3$\\
+\midrule
+$257$ & $1$ & level & $1.0\cdot10^{-8}$ & $-4.4\cdot10^{-14}$ & $3.4\cdot10^{-19}$ & $-5.4\cdot10^{-24}$\\
+ & & half-energy & $3.8\cdot10^{-9}$ & $-2.1\cdot10^{-14}$ & $2.3\cdot10^{-19}$ & $-5.0\cdot10^{-24}$\\
+ & $5$ & level & $-3.9\cdot10^{-5}$ & $-1.4\cdot10^{-10}$ & $1.3\cdot10^{-15}$ & $1.2\cdot10^{-19}$\\
+ & & half-energy & $-2.8\cdot10^{-6}$ & $-3.7\cdot10^{-11}$ & $-1.5\cdot10^{-16}$ & $9.7\cdot10^{-21}$\\
+$4097$ & $1$ & level & $2.0\cdot10^{-11}$ & $-2.2\cdot10^{-19}$ & $6.3\cdot10^{-27}$ & $-3.9\cdot10^{-34}$\\
+ & & half-energy & $6.6\cdot10^{-12}$ & $-9.1\cdot10^{-20}$ & $3.7\cdot10^{-27}$ & $-3.1\cdot10^{-34}$\\
+ & $5$ & level & $-4.5\cdot10^{-8}$ & $-2.2\cdot10^{-16}$ & $3.1\cdot10^{-23}$ & $1.1\cdot10^{-30}$\\
+ & & half-energy & $-5.1\cdot10^{-9}$ & $-1.4\cdot10^{-16}$ & $4.9\cdot10^{-24}$ & $1.6\cdot10^{-31}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The size of the coefficients.}
+The coefficients of $w^4$ in $D_1,D_2,\dots$ are, by \eqref{K},
+\[
+ -\tfrac1{16},\ -\tfrac1{128},\ \tfrac{31}{3456},\ -\tfrac{113}{6912},\ \tfrac{3139}{72000},\ -\tfrac{27847}{172800},\ \tfrac{117493249}{148176000},\ \dots
+\]
+At $n=10,20,\dots,60$ the quotient of the coefficient $n$ and the one before differs from $-2n(2n-1)/(4\pi^2)$ by less than two per cent. This is the growth of the coefficients $\bern{2n}/(2n)$ in \eqref{em}. So these series very probably diverge for every $\epsilon$, like the one for the digamma function. We have no proof of this.
+
+\paragraph{Whole exponents.}
+Both parts of \cref{thm:crossed} were tested for all positive levels at $A=2,3,4,5,8,13,16,24$, with $60$ digits. The largest error is $2\cdot10^{-44}$. In all these cases the sign in \eqref{crossing} is $(-1)^{j-1}$ for the $j$-th level, if the levels are counted from below. We have not proved this.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+A session of OpenAI's Codex found \cref{thm:main,thm:low,thm:odd} and wrote them down in four papers, one after the other. The first one explained why two neighbouring digammas occur, and proved the expansion of the energy. The second one found the equation in the exponent, the third one the reading of the phase, and the fourth one the missing poles. Separate Codex sessions reviewed each of them.
+
+\paragraph{Use of AI.}
+A session of Anthropic's Claude read the four papers line by line and found no error. It followed the estimates without deriving all of them a second time. It solved the equation in the exponent again with a program of its own, and tested all statements on finite matrices. When it read the equation at whole numbers, it found the symmetry under the change of the
+pairs in numbers. \Cref{thm:crossed} and its proof in \cref{whole} are its work. It joined the papers to this one with one notation, wrote \cref{intro,whole,numbers} and \texttt{moments.py}, and made \cref{fig:poles}. The core of \texttt{equation.py} is a program of the Codex session. It searched the literature, and the outside references are its work. The paper has not yet been read by an
+independent human expert, and it has not been formalised.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{CS2012}
+S.~Chen and M.~F. Singer, Residues and telescopers for bivariate rational functions, \emph{Adv. Appl. Math.} 49 (2012) 111--133;
+doi:\href{https://doi.org/10.1016/j.aam.2012.04.003}{10.1016/j.aam.2012.04.003}; numbering as in \href{https://arxiv.org/abs/1203.4200}{arXiv:1203.4200}.
+
+\bibitem{DKM2001}
+S.~\'E. Derkachov, G.~P. Korchemsky and A.~N. Manashov, Noncompact Heisenberg spin magnets from high-energy QCD: I. Baxter $Q$-operator and separation of variables, \emph{Nucl. Phys. B} 617 (2001) 375--440;
+doi:\href{https://doi.org/10.1016/S0550-3213(01)00457-6}{10.1016/S0550-3213(01)00457-6}; numbering as in \href{https://arxiv.org/abs/hep-th/0107193}{arXiv:hep-th/0107193}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov}.
+
+\bibitem{Low}
+J.~Z. Fitch, Low levels at fixed common spin, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Mirror}
+J.~Z. Fitch, The mirror image of the low levels, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Wilson1980}
+J.~A. Wilson, Some hypergeometric orthogonal polynomials, \emph{SIAM J. Math. Anal.} 11 (1980) 690--701;
+doi:\href{https://doi.org/10.1137/0511064}{10.1137/0511064}.
+
+\end{thebibliography}
+
+\end{document}

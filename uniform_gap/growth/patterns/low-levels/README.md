@@ -14,9 +14,7 @@ T is the equal-weight operator. Fix the common spin J and the differences of the
 
 **How it is related to *Two Reflections at Fixed Common Spin*.** [That paper](../every-common-spin/reflections.pdf) has another proof of Theorem 1.1, found independently. There the error is some negative power of A. This paper gives the power, the simple levels, the eigenvectors and the bounded intervals.
 
-**An observation, not proved.** For J = 1 the main error of the rule is known from numbers. Let x, y, z be the three signed differences of two pair sums. Then (2T/A)² is p² − xyz/A, up to an error of the order A⁻² (Section 12).
-
-**Open.** A proof of this correction, and its form for J > 1.
+**The main error.** Let x, y, z be the three signed differences of two pair sums. For J = 1, (2T/A)² is p² − xyz/A, up to an error of the order A⁻². Section 12 found this from numbers. [*The Mirror Image of the Low Levels*](../mirror/README.md) proves it, with all further orders for J = 1 and the first correction for every J.
 
 ## The program
 

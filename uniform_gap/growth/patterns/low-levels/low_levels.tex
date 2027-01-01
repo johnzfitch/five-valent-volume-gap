@@ -1583,7 +1583,7 @@ The errors of the levels are larger than the distance of the two predictions. At
 \paragraph{The lower reflection coefficient.}
 The product rule \eqref{rule} only tests the quotient $R_0/R_1$. The program also solves the equation $\cK_0v=\ii\sigma v$ on the infinite grid for $N\le160$ and reads $R_0$ from the solution. In ten cases with $J\le2$, some of them with $m$ and $n$ both half-odd, the result agrees with \eqref{refl} within $0.0084$.
 
-\paragraph{An observation about unequal spins.}
+\paragraph{The main error for unequal spins.}
 Let $J=1$ and let
 \[
  x=j_2+j_4-j_3-j_5,\qquad y=j_2+j_5-j_3-j_4,\qquad z=j_2+j_3-j_4-j_5
@@ -1607,15 +1607,16 @@ $B,\,B+2,\,B+1,\,B+5$ & $48$ & $3.1\cdot10^{-1}$ & $1.6\cdot10^{-3}$ & $2.0\cdot
 \bottomrule
 \end{tabular}
 \end{center}
-We have no proof of \eqref{xyz}. For $J=2$ the coefficient of $xyz/A$ depends on $p$. The product $xyz$ appears naturally, since the change $j\mapsto-1-j$ of all four outer spins changes the signs of $A,x,y,z$ and does not change their Casimir numbers $j(j+1)$.
+A later paper proves \eqref{xyz} and the expansion to every order in $1/A$ \cite[Theorem 1.2]{Mirror}. The reflection $j_i\mapsto\frac12(j_2+j_3+j_4+j_5)-j_i$ changes the sign of $xyz$, and for $J=1$ it moves all positive
+levels of $(2T/A)^2$ by exactly $2xyz/A$ \cite[Theorem 1.1]{Mirror}. For $J=2$ the coefficient of $xyz/A$ depends on $p$, and \cite[Theorem 1.3]{Mirror} has the first correction for every $J$. The product $xyz$ appears naturally, since the change $j\mapsto-1-j$ of all four outer spins changes the signs of $A,x,y,z$ and does not change their Casimir numbers $j(j+1)$.
 
 \section{How the results were found, and the use of AI}\label{history}
 A session of Anthropic's Claude had guessed the rule \eqref{rule} from numbers \cite{Numbers}. Two sessions of OpenAI's Codex then proved it independently of each other. One proof is \cite{Two}. The other one is here. That session found the integral \eqref{field} and its two readings, and the count with the test functions of
-\cref{traces}. Later it found the argument of \cref{shape,double,group} for a bounded interval, which it needed for its work on further conserved quantities. It wrote the results down in three short papers. Separate Codex sessions reviewed each of them.
+\cref{traces}. Later it found the argument of \cref{shape,double,group} for a bounded interval. It wrote the results down in three short papers. Separate Codex sessions reviewed each of them.
 
 \paragraph{Use of AI.}
-A Claude session read the three papers line by line and found no error. It derived the algebraic steps again and followed the estimates, but did not derive all of them a second time. It joined the papers to this one, with one notation, wrote \cref{rulesec,matrix,later,numbers} and \texttt{levels.py}, and tested the results with it. The observation
-\eqref{xyz} is its own. It searched the literature, and the outside references and \cref{fig:levels} are its work. The paper has not yet been read by an independent human expert, and it has not been formalised.
+A Claude session read the three papers line by line and found no error. It derived the algebraic steps again and followed the estimates, but did not derive all of them a second time. It joined the papers to this one, with one notation, wrote \cref{rulesec,matrix,later,numbers} and \texttt{levels.py}, and tested the results with it. It saw
+\eqref{xyz} in the numbers, and a later Codex session proved it \cite{Mirror}. It searched the literature, and the outside references and \cref{fig:levels} are its work. No independent human expert has read the paper yet, and it has not been formalised.
 
 \begin{thebibliography}{99}\small
 
@@ -1638,12 +1639,15 @@ J.~Z. Fitch, One phase for the low levels, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{Numbers}
-J.~Z. Fitch, Patterns in the numbers of the five-spin papers, note (December 2026), folder
-\texttt{every-common-spin};\newline
+J.~Z. Fitch, Patterns in the numbers of the five-spin papers, note (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{Conserved}
 J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Mirror}
+J.~Z. Fitch, The mirror image of the low levels, draft (December 2026);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{Hearing}

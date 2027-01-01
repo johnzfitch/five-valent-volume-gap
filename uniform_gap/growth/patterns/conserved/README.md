@@ -19,7 +19,7 @@ T is the equal-weight operator with common spin J and outer spins j₂, j₃, j�
 | Q | the difference r² − p² |
 | the digamma sum, for equal outer spins | 2 log M + 2 Re ψ((1 + r + ip)/2) |
 
-The errors are negative powers of M (Theorems 1.3 and 1.4).
+The errors are negative powers of M (Theorems 1.3 and 1.4). For J = 1 and four equal outer spins, [*One Equation in the Exponent*](../exponent/README.md) has T and the digamma sum to every order.
 
 **An example.** For J = 3/2 and outer spins B, B, B − ½, B + 1, two neighbouring levels of T change their order between B = 178,425 and 178,426. Q tells which is which, since one has r = ½ and the other r = 3/2. These are numbers and not a proof.
 
