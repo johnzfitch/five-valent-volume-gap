@@ -163,7 +163,7 @@ The bound of \cref{thm:infinity} is attained in all nine cases with $n\le3$, as 
 conjecture $D=m+n$ says that a source whose limit is orthogonal to $\sin t,\dots,\sin(m+n)t$ must be zero. A counterexample would have to satisfy
 infinitely many identities, and it would have to change its sign (\cref{moments}). For $(2,2)$ the proof shows more than the conjecture, since it
 limits the number of zeros. One might hope that an obstruction never has more than $n-1$ zeros, and that this explains the orders at infinity. The numbers do not support that. For $n=3$ they show
-obstructions with three zeros (\cref{numbers}). So a general proof needs another idea.
+obstructions with three zeros (\cref{numbers}). So a general proof needs another idea. A later paper \cite{Logs} proves for $(3,3)$, $(4,4)$ and $(5,5)$ that the orders are as conjectured, and that there are obstructions with at least $4$, $6$ and $8$ zeros.
 
 \paragraph{Related work.}
 The operators that appear after a separation of variables have the potentials of P\"oschl and Teller \cite{PoschlTeller1933}, and their ladder operators belong to the
@@ -641,7 +641,7 @@ To count zeros we take the determinants $\det\big(h_i(s_k)\big)$ over all increa
 \end{array}
 \]
 The last columns have the largest value of $|h(s)|$ on each of the four intervals, divided by the largest possible value at the same $s$ for a unit vector of coefficients. They are more than a hundred times larger than the errors of the methods. For $(2,3)$ the program finds no clear example. These numbers
-are not certified, but they leave little hope for a bound by $n-1$ zeros in general.
+are not certified, but they leave little hope for a bound by $n-1$ zeros in general. For $(3,3)$ there is now a proof \cite{Logs}.
 
 \section{How the results were found, and the use of AI}\label{history}
 The question comes from \cite[Section 8]{Boundary}, where a session of Anthropic's Claude had found the list \eqref{list} and the orders in numbers. A session of OpenAI's Codex then proved \cref{thm:onewave,thm:infinity}, \cref{thm:cost} and the
@@ -671,6 +671,10 @@ doi:\href{https://doi.org/10.1016/j.cagd.2012.03.001}{10.1016/j.cagd.2012.03.001
 
 \bibitem{Boundary}
 J.~Z. Fitch, Prescribing the mean up to the boundary, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Logs}
+J.~Z. Fitch, Logarithms at the physical boundary, draft (January 2027);\newline
 \url{https://github.com/johnzfitch/five-valent-volume-gap}.
 
 \bibitem{Masses}

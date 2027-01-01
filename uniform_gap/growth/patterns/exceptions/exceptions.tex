@@ -1,0 +1,925 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={One State Too Many},pdfauthor={John Zachary Fitch},
+  pdfsubject={Five-valent vertices at which all exact equations together, read as operators on three spins, leave one state too many; a description of the true states as images; when the extra state appears},
+  pdfkeywords={loop quantum gravity, volume operator, Baxter equation, zeros of Clebsch-Gordan coefficients, Hahn polynomials, continuous Hahn polynomials, gamma variables, Pell equation, Gorenstein rings,
+  MSC 2020 81R12, 33C45, 81Q10, 82B23, 11D09}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\cO}{}\renewcommand{\cO}{\mathcal O}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\sR}{}\renewcommand{\sR}{\mathsf R}
+\providecommand{\bet}{}\renewcommand{\bet}{\beta}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{One State Too Many}\\[4pt]
+\essubtitle{Where all conditions together leave an extra state, and how to find the true one}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} At a five-valent vertex with equal weights the pairs of eigenvalues of two commuting operators are the solutions of at most six polynomial equations. The same equations can be read as operators on the states of only three of the spins. There they annihilate every true state, but sometimes they also annihilate one more.
+We study when this happens. First we show that the true states are always the sum of the images of at most five operators. These are the same equations with the fourth spin $d$ replaced by $-d-1$. Then we look for the extra state. If $d$ is one less than another outer spin, it appears whenever a Clebsch--Gordan coefficient of two spins vanishes.
+In a larger range one determinant decides. If the next spin is only one step away, this determinant is a moment, namely the mean of $(UV-U'V')^g$ for four independent gamma variables, where $g$ is a difference of two spins. For even $g$ it is positive, and there is no extra state of this kind. For odd $g$ there are infinitely many examples. One family comes from an exchange of variables, and two more from Pell's equation $x^2-13y^2=36$.
+For a Clebsch--Gordan zero and for a zero of the moment we know the algebra of the two operators at the level completely. It has the dimension five.
+
+\smallskip\noindent\textsc{MSC 2020.} 81R12 (primary); 33C45, 81Q10, 82B23, 11D09.
+\end{quote}
+
+\section{The extra state}\label{intro}
+
+Let $J$ be the common spin of a vertex with five legs, and $a,b,c,d$ the outer spins. They may be integers or half-integers. Two spins are \emph{of the same kind} if their difference is an integer. Let $T$ be the equal-weight volume operator and $Q$ the second conserved operator of \cite{Conserved}. They commute, and a \emph{level} is a pair of eigenvalues of $T$ and $Q$ with a common eigenstate. Each level has only one
+state. Write $C_l=l(l+1)$.
+
+\paragraph{Five spins inside three.}
+We continue \cite{Last}, and we recall what we need from there. Let $V[m]$ be the space of all states of the three spins $a,b,c$ with the magnetic weight $m=d-J$, and $F_\pm$ the total raising and lowering operators. The states of the vertex are the subspace
+\begin{equation}\label{W}
+ W=\{f\in V[m]:F_-^{2d+1}f=0\}
+\end{equation}
+\cite[Theorem 1.2]{Last}. On $V[m]$ there is a polynomial
+\begin{equation}\label{tau}
+ t_d(s)=2s^4+\kappa s^2+\widehat X\,s+\widehat Y,\qquad\kappa=C_J-C_a-C_b-C_c-C_d,
+\end{equation}
+with two commuting operators $\widehat X,\widehat Y$. On $W$ they are $-2\ii T$ and $2Q$. On the larger space $V[m]$ they may have nilpotent parts. So a level is a point $(X,Y)=(-2\ii\theta,2\rho)$, and from now on we use $X,Y$ for its two numbers.
+
+\paragraph{The conditions.}
+Let $N=a+b+c+d-J$, and for polynomials $p(s)$ let
+\begin{equation}\label{baxter}
+ \cD p(s)=\cP_+(s)\,p(s-1)+\cP_-(s)\,p(s+1)-\tau(s)\,p(s),\qquad\cP_\pm(s)=(s\pm a)(s\pm b)(s\pm c)(s\pm d),
+\end{equation}
+with $\tau(s)=2s^4+\kappa s^2+Xs+Y$. One finds
+\begin{equation}\label{lead}
+ \cD s^r=(N-r)(N+2J+1-r)\,s^{r+2}+\text{lower powers}.
+\end{equation}
+So every polynomial $p$ of degree at most $N+1$ can be reduced by multiples of $\cD s^{N-1},\dots,\cD1$ to a linear polynomial $[p]$. The two \emph{end conditions} are $[\cD s^N]=0$. For a spin $l$ let
+\begin{equation}\label{string}
+ Z_l(s,u)=\prod_{k=-l}^l(s-u-k),\qquad\Delta_l(u)=\det\big([sZ_l],[Z_l]\big),\qquad Z_l(s)=Z_l(s,0).
+\end{equation}
+Sort the outer spins into two lists, one for each kind, in increasing order. If $l$ stands at the place $i$ of its list and $2l+1\le N$, then its \emph{length condition} is $[u^{i-1}]\Delta_l(u)=0$. The common solutions $(X,Y)$ of all these conditions are exactly the levels, and each solution is simple \cite[Theorem 1.1]{Last}.
+
+Insert the operators $\widehat X,\widehat Y$ into the conditions. The results are at most six operators on $V[m]$, and all of them annihilate $W$. Their common kernel is the sum of all joint eigenspaces of $\widehat X,\widehat Y$ at the levels \cite[eq.~(6.1)]{Last}. So the kernel is $W$ if and only if $V[m]$ contains only one joint eigenstate for each level. We call a level an
+\emph{exception} if there is more than one. There are exceptions. In \cite[Theorem 1.6]{Last} we found infinitely many with $a=1$ and $d=0$. The smallest one with five proper legs is
+\begin{equation}\label{first}
+ (a,b,c)=(2,3,3),\quad d=1,\quad J=2,\qquad T=0,\quad Q=36 .
+\end{equation}
+Here $V[m]$ has the dimension $28$, the vertex has $13$ states, and the conditions leave $14$. In this paper we explain such cases.
+
+\subsection{The true states are an image}
+
+At an exception two different states have the same eigenvalues for $\widehat X$ and $\widehat Y$. Every polynomial $p(\widehat X,\widehat Y)$ multiplies both of them by the same number. So no further equation of this kind can remove the wrong state. But such an operator can still \emph{produce} the true state.
+
+Replace $d$ by $-d-1$ and keep $a,b,c$ and $J$. Then $\kappa$ and $\tau$ do not change, because $C_{-d-1}=C_d$, and $N$ becomes $N-2d-1$. The \emph{reflected conditions} are the two end conditions and the length conditions of the three spins $a,b,c$ for these parameters. Here the places are counted in the lists of $a,b,c$ alone. So these are at most five polynomials $f_1,\dots,f_r$ in $X,Y$. If
+$N<2d+1$, we put $r=1$ and $f_1=1$.
+
+\begin{theorem}{The true states are an image}{image}
+For all spins, in every order,
+\begin{equation}\label{image}
+ W=\sum_i\operatorname{im}f_i(\widehat X,\widehat Y).
+\end{equation}
+\end{theorem}
+
+So $W$ is described by the two operators alone, without the spin $d$ itself and without raising or lowering. In the example \eqref{first} the two eigenstates at the level are annihilated by all conditions, and the reflected conditions produce only the true one.
+
+\subsection{Two spins and a zero}
+
+Let $d=a-1$. Then two outer spins are neighbours, and the level of the exception depends only on the other two. Put $G=C_b+C_c-C_J$. The operator
+\begin{equation}\label{T}
+ \cT p(s)=(s+b)(s+c)\,p(s-1)+(s-b)(s-c)\,p(s+1)-(2s^2-G)\,p(s)
+\end{equation}
+belongs to the two spins $b,c$ with the total spin $J$. Let $|b-c|\le J\le b+c$ and $n=b+c-J$. There is exactly one monic polynomial $\pi_n$ of degree $n$ with $\cT\pi_n=0$. It is a multiple of a Hahn polynomial. If $s$ is of the same kind as $b$ and $c$, then $\pi_n(s)=0$ for $|s|\le\min(b,c)$ means that
+\begin{equation}\label{cg}
+ \br{b,s\,;\,c,-s\mid J,0}=0 ,
+\end{equation}
+where the left side is a Clebsch--Gordan coefficient.
+
+\begin{theorem}{Two spins and a zero}{two}
+Let $a\ge1$ and $d=a-1$, let $b,c$ be any spins, and $|b-c|\le J\le b+c$ such that $n=b+c-J$ is an integer. If $\pi_n(a)=0$, then
+\begin{equation}\label{zerolevel}
+ T=0,\qquad 2Q=a^2\,(C_b+C_c-C_J)
+\end{equation}
+is a level and an exception. With $x=\widehat X$ and $y=\widehat Y-a^2G$ the algebra of the two operators on the generalised eigenspace is
+\begin{equation}\label{five}
+ \mathbb C[x,y]\big/\big(y^2+k\,x^2,\;(x,y)^3\big),\qquad k=a^2\;\frac{\displaystyle\sum_{r<n,\;n-r\text{ odd}}\frac{\pi_r(a)^2}{h_r\,\lambda_r}}{\displaystyle\sum_{r<n,\;n-r\text{ even}}\frac{\pi_r(a)^2}{h_r\,\lambda_r}}>0 .
+\end{equation}
+Here $\pi_r$, $h_r$ and $\lambda_r$ are the monic Hahn polynomials, their norms and eigenvalues, given in \cref{twosec}. The eigenspace has the dimension five and is generated by one state $v$. It contains exactly two independent eigenstates, $x^2v$ and $xyv$. The true state is $xyv$.
+
+If $\pi_n(a)\ne0$, then there is no exception with the numbers \eqref{zerolevel}.
+\end{theorem}
+
+Three special cases are simple. For $n=2$ one has $\pi_2=s^2-bc/(2b+2c-1)$, and $\pi_2(a)=0$ means
+\begin{equation}\label{hyper}
+ (b-2a^2)(c-2a^2)=a^2(4a^2-1).
+\end{equation}
+For $a=c-1$ one gets $\pi_n(a)=0$ if and only if $C_a+C_J=C_b$. This contains \eqref{first}, where $6+6=12$. And for $a=1$, $d=0$ the condition is that $n\ge2$ is even and $C_b+C_c=C_J$. So \cref{thm:two} contains \cite[Theorem 1.6]{Last}. In general no sum of this kind is needed. By \eqref{hyper} the spins $(a,\,4a^2+a,\,4a^2-a)$ with $d=a-1$ and $J=8a^2-2$ give an exception
+for each $a\ge\tfrac32$, and there none of the five numbers $C_l$ is the sum of two others.
+
+\subsection{Three intervals}
+
+For the other theorems we assume that
+\begin{equation}\label{range}
+ d<a<c\ \text{ are of the same kind, and}\quad b\ge c-\half .
+\end{equation}
+The spin $b$ may be of either kind. For each level there is exactly one monic polynomial $q$ of degree $N$ with $\cD q=0$. Consider the numbers $-c,-c+1,\dots,c$. They contain three intervals that matter,
+\[
+ [-d,d],\qquad I=\{d+1,\dots,a\},\qquad H=\{a+1,\dots,c\}.
+\]
+Let $M$ be the matrix of $\cD$ on functions on $I$, where all terms with a neighbour outside $I$ are dropped. This is a tridiagonal matrix of the size $g=a-d$.
+
+\begin{theorem}{Three intervals}{three}
+Assume \eqref{range}, and take a level at which $q$ does not vanish on all of $-c,\dots,c$. It is an exception if and only if
+\begin{equation}\label{criterion}
+ q\text{ vanishes on }-a,-a+1,\dots,a\qquad\text{and}\qquad\det M=0 .
+\end{equation}
+In this case $T=0$, and there are exactly two joint eigenstates. Put $x=\widehat X$, and let $y$ be $\widehat Y$ minus its eigenvalue. There are integers $\mu,\nu\ge2$ and a power series $\varphi$ of order $\mu$ such that the algebra of the operators on the generalised eigenspace is
+\begin{equation}\label{normal}
+ \mathbb C[[x,y]]\big/\big(x^2-\varphi(y),\;x\,y^\nu,\;y^{\mu+\nu-1}\big).
+\end{equation}
+It has the dimension $\mu+2\nu-1$. The two eigenstates are $y^{\mu+\nu-2}v$ and $x\,y^{\nu-1}v$, and the second one is the true state.
+\end{theorem}
+
+For $g=1$ the matrix $M$ is the number $-\tau(a)$. If $T=0$, it is zero if and only if $2Q=a^2G$. Then $q=Z_d\,\pi_n$ with $\pi_n(a)=0$, and we are in the case of \cref{thm:two}. The simplest example with $g>1$ is $(a,b,c)=(5,6,6)$, $d=2$, $J=4$, $Q=504$, see \cref{fig:intervals}. We know no example with $\mu>2$ or $\nu>2$. \Cref{prop:five} has a test for $\mu=\nu=2$.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=.83cm]
+ \fill[esPlotBlue!14] (-2.4,-.42) rectangle (2.4,.42);
+ \fill[esPlotWine!16] (2.6,-.42) rectangle (5.4,.42); \fill[esPlotWine!16] (-5.4,-.42) rectangle (-2.6,.42);
+ \fill[esPlotAmber!26] (5.6,-.42) rectangle (6.4,.42); \fill[esPlotAmber!26] (-6.4,-.42) rectangle (-5.6,.42);
+ \draw[esPlotGrey] (-7.2,0)--(7.2,0);
+ \foreach \j in {-5,...,5}{\draw[esPlotInk,fill=white,line width=.9pt] (\j,0) circle (3.1pt);}
+ \foreach \j in {-6,6}{\fill[esPlotInk] (\j,0) circle (3.1pt);}
+ \foreach \j in {-6,...,6}{\node[esPlotInk,below] at (\j,-.5) {$\j$};}
+ \node[esPlotInk] at (0,.75) {$[-d,d]$}; \node[esPlotInk] at (4,.75) {$I$}; \node[esPlotInk] at (6,.75) {$H$};
+ \node[esPlotInk] at (-4,.75) {$-I$}; \node[esPlotInk] at (-6,.75) {$-H$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:intervals}%
+\schemcap{FIG.\ \theesfig}{The intervals for $(a,b,c)=(5,6,6)$, $d=2$, $J=4$. At the level $T=0$, $Q=504$ the polynomial $q$ vanishes at the open points and not at the full ones. The matrix $M$ on $I=\{3,4,5\}$ has the rows $(-270,-108,0)$, $(900,80,-28)$ and $(0,2420,242)$, up to a change of basis, and its determinant is zero. So this level is an exception.}
+
+\subsection{An odd moment}
+
+Now let $c=a+1$, so the last interval $H$ is one point. Then $\det M$ has an unexpected form. Let $U,V,U',V'$ be independent gamma variables. Such a variable with the shape $u>0$ has the density $x^{u-1}\ee^{-x}/\Gamma(u)$ on $(0,\infty)$. Take the shapes
+\begin{equation}\label{shapes}
+ u=b+d-J+1,\qquad v=b-c+1,\qquad u'=J+1,\qquad v'=J-b+d+1
+\end{equation}
+and put
+\begin{equation}\label{D}
+ D_g(u,v;u',v')=\EE\,(UV-U'V')^g=\sum_{i=0}^g(-1)^i\binom gi(u)_{g-i}(v)_{g-i}(u')_i(v')_i .
+\end{equation}
+
+\begin{theorem}{An odd moment}{moment}
+Assume \eqref{range}, $c=a+1$, and put $g=a-d$. At an exception where $q$ does not vanish on all of $-c,\dots,c$ one has
+\begin{equation}\label{candidate}
+ b-d\le J\le b+d,\qquad T=0,\qquad2Q=c^2\,(C_b+C_d-C_J).
+\end{equation}
+Conversely, let $J-b+d$ be an integer and $b-d\le J\le b+d$. Then \eqref{candidate} is an exception if and only if
+\begin{equation}\label{momentzero}
+ D_g(u,v;u',v')=0 .
+\end{equation}
+\begin{enumerate}
+\item If $g$ is even, there is no exception of this kind.
+\item If $g$ is odd, there is at most one $J$ with such an exception for given $b,d$ and $g$.
+\item At every exception of this kind the algebra is $\mathbb C[x,y]/(y^2+kx^2,(x,y)^3)$ with a real number $k$, $0<|k|<c^2$. The true state is $xyv$.
+\end{enumerate}
+\end{theorem}
+
+The first part is clear from \eqref{momentzero}, because an even power has a positive mean. For $g=1$ the condition is $uv=u'v'$, and this is $C_a+C_J=C_b$ again. The numbers $D_g$ are known in another form. They are the values at zero of the continuous Hahn polynomials. In the notation of \cite[Section 9.4]{KLS2010}
+\begin{equation}\label{hahn}
+ D_g(u,v;u',v')=(-\ii)^g\,g!\;p_g(0;\,v',u',u,v).
+\end{equation}
+These polynomials, and functions that generalise them, occur as Clebsch--Gordan coefficients of $\mathfrak{su}(1,1)$ \cite{KVdJ1998,GKR2005}. So in both theorems an extra state appears if a coupling coefficient vanishes, for two ordinary spins in \cref{thm:two} and for the other real form of the algebra here.
+
+\subsection{Infinitely many}
+
+Given the four shapes and $g$, one gets the spins back from
+\begin{equation}\label{back}
+ d=\frac{u+v'}2-1,\qquad J=u'-1,\qquad b=J+\frac{u-v'}2,\qquad a=d+g,\qquad c=a+1,
+\end{equation}
+and \eqref{shapes} requires $g=u'-v'-v$. If $u=u'$ and $v=v'$, then $UV$ and $U'V'$ have the same distribution, and all odd moments vanish. This is the first family.
+
+\begin{theorem}{Three families}{families}
+\begin{enumerate}
+\item For every odd $g\ge1$ and every integer $r\ge0$ there is an exception with
+\begin{equation}\label{exchange}
+ d=\tfrac12(g+1+3r),\qquad a=d+g,\qquad c=a+1,\qquad b=c+r,\qquad J=g+1+2r .
+\end{equation}
+\item For $g=2\ell+1$ and all $u,v$
+\begin{gather}
+ D_g(u,v;u+3,v-1)=\frac{g!}{\ell!}\,(v)_\ell\,(u+3)_{\ell-1}\,(u+v+\ell+1)_{\ell-1}\;\Phi_g(u,v),\label{closed}\\
+ \begin{aligned}
+ \Phi_g={}&u^3-2u^2v-3uv^2+5u^2-(2g-1)\,uv-(2g+4)\,v^2\\
+ &+(2g+4)\,u-(g-3)(g+2)\,v+(g-1)(g+2).
+ \end{aligned}\notag
+\end{gather}
+\item Let $x,y$ be positive integers with
+\begin{equation}\label{pell}
+ x^2-13\,y^2=36 .
+\end{equation}
+If $x\equiv7\pmod{13}$, put $v=\frac{x+6}{13}$, $u=\frac{5v-6+y}2$, $(u',v')=(u+3,v-1)$. If $x\equiv6\pmod{13}$, put $v'=\frac{x+20}{13}$, $u'=\frac{5v'-8+y}2$, $(u,v)=(u'+3,v'-1)$. Let $g=u'-v'-v$. If these are integers, $v,v'\ge1$ and $g$ is odd and positive, then \eqref{back} is an exception. Both cases occur for infinitely many $g$.
+\end{enumerate}
+\end{theorem}
+
+In \eqref{closed} $(z)_{-1}$ stands for $1/(z-1)$. The smallest solutions in part 3 with $g\ge3$ are $(x,y)=(33,9)$ with $g=7$ and $(202,56)$ with $g=37$ for the first case, and $(357,99)$ with $g=61$ for the second. They give the vertices $(a,b,c;\,d;\,J)$
+\begin{equation}\label{pellex}
+ (\tfrac{23}2,\tfrac{29}2,\tfrac{25}2;\,\tfrac92;\,11),\qquad(76,92,77;\,39;\,67),\qquad(135,163,136;\,74;\,117)
+\end{equation}
+In these examples the two products do not have the same distribution, and not even the same mean. \Cref{fig:zeros} shows all zeros with $g\ge3$ and $b\le165$. Outside the three families there are only six, and they all have $g=3$.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=.17cm,y=.053cm]
+ \draw[esPlotGrey] (-2,0) rectangle (66,112);
+ \foreach \t in {0,10,...,60}{\draw[esPlotGrey] (\t,0)--(\t,-1.8); \node[esPlotInk,below] at (\t,-2.2) {$\t$};}
+ \foreach \t in {0,20,...,100}{\draw[esPlotGrey] (-2,\t)--(-2.5,\t); \node[esPlotInk,left] at (-2.7,\t) {$\t$};}
+ \node[esPlotInk] at (32,-15) {$b-c$}; \node[esPlotInk,rotate=90] at (-8,56) {$g=a-d$};
+ \foreach \g in {3,5,...,109}{\pgfmathtruncatemacro{\m}{min(63,floor((327-3*\g)/5))}
+   \foreach \r in {0,...,\m}{\fill[esPlotBlue!45] (\r,\g) circle (.75pt);}}
+ \foreach \r/\g in {2/7,15/37,27/61}{\fill[esPlotWine] (\r,\g) circle (2.6pt);}
+ \foreach \r/\g in {3/3,0/3,-.5/3,13/3,1/3,5/3}{\draw[esPlotInk,line width=.9pt] (\r,\g) circle (2.4pt);}
+ \node[esPlotInk,right] at (43,101) {\eqref{exchange}}; \fill[esPlotBlue!45] (42,101) circle (1pt);
+ \node[esPlotInk,right] at (43,92) {Pell's equation \eqref{pell}}; \fill[esPlotWine] (42,92) circle (2.6pt);
+ \node[esPlotInk,right] at (43,83) {the other zeros}; \draw[esPlotInk,line width=.9pt] (42,83) circle (2.4pt);
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:zeros}%
+\schemcap{FIG.\ \theesfig}{All exceptions of \cref{thm:moment} with $g\ge3$ and $b\le165$. The small points are the family \eqref{exchange}, one for each pair $(b-c,g)$. Three zeros come from Pell's equation. Six more, all with $g=3$, belong to no family that we know.}
+
+\paragraph{How the proofs go.}
+The image formula follows from two theorems in \cite{Last}. One state generates $V[m]$, and the quotient $V[m]/W$ is the same problem with $-d-1$ in the place of $d$ (\cref{spinsec}). The main tool for the rest is a lemma about one more length condition. It compares the algebras before and after, again by a reflection $l\mapsto-l-1$.
+For $d=a-1$ the reflection makes two factors of $\cP_\pm$ equal, and the problem loses two spins (\cref{twosec}). In general we cut the numbers $-c,\dots,c$ into intervals on which the reflected operators are closed. Positive weights on $H$ show that $T=0$, and that only one dimension is lost at the spin $a$. The rest is the algebra of two equations in two unknowns (\cref{threesec}). For $c=a+1$ we
+reflect $a$ instead of $d$. This is why again only two spins remain, now $b$ and $d$. The determinant then satisfies the recurrence of the moments (\cref{momentsec}). For the last part of \cref{thm:moment} one has to control sums with alternating signs. They turn out to be integrals of an even power (\cref{fivesec}). The closed form \eqref{closed} comes from a product of two power series
+(\cref{familysec}).
+
+\paragraph{Relation to the other papers.}
+This paper continues \cite{Last}, which has the conditions, the larger space $V[m]$ and the first exceptions. It answers two questions of that paper. It says what replaces the last condition if the spins are in any order, and it has a rule for many of the exceptions. The aligned state $v_m$ below was introduced in \cite{Direction}. The paper gives nothing new on the size of the volume gap.
+
+\paragraph{Similar results elsewhere.}
+That a Bethe algebra acts on a space of states like the algebra of functions on a scheme of solutions is a theme of Mukhin, Tarasov and Varchenko for the Gaudin model \cite{MTV2009}. There it follows that joint eigenspaces are lines. Zeros of Clebsch--Gordan coefficients have been collected and classified for a long time, see the survey part of \cite{Pain2020}. Brudno and Louck
+describe all those of the weight one by a Diophantine equation \cite{BrudnoLouck1985}, and Louck and Stein connect the weight two with Pell's equation \cite{LouckStein1987}. Our equation \eqref{pell} belongs to zeros of arbitrarily high degree. Raynal saw in a large search that most zeros of high degree are close to a symmetric case, and he introduced the order of a zero to
+describe this \cite{RVRR1993,Pain2020}. The zeros in \eqref{closed} are of this type, since they are near the exchange $(u,v)=(u',v')$.
+
+\paragraph{What is known, and what is new here.}
+Known are the Hahn and the continuous Hahn polynomials, the theorem that the sum and the quotient of two gamma variables are independent, and Bailey's formula for a product of two series. New to our knowledge are \cref{thm:image,thm:two,thm:three,thm:moment,thm:families}. A search of the literature did not find them. The search was not exhaustive.
+
+\section{One more spin}\label{spinsec}
+
+\subsection{Algebras with marked spins}
+
+Let $l_1,\dots,l_4$ be real numbers and $J\ge0$ such that $N=l_1+\dots+l_4-J$ is an integer, $N\ge0$. We use \eqref{baxter} with these four numbers in the place of $a,b,c,d$. Since $J\ge0$, the factors in \eqref{lead} are not zero for $r<N$, and $[p]$ is defined. Let $V_n$ be the space of polynomials in $s$ of degree at most $n$. Some of the
+$l_i$ that are spins may be \emph{marked}. For a list $S$ of marked spins let $A_S$ be the quotient of $\mathbb C[X,Y]$ by the two end conditions and by the length conditions of the spins in $S$, where the places are counted in $S$ only. A spin with $2l+1>N$ has no condition.
+
+If $(X,Y)$ satisfies the end conditions, then there is exactly one monic polynomial $q$ of degree $N$ with $\cD q=0$. Indeed, $[\cD s^N]=0$ gives its existence. The difference of two such polynomials has a degree less than $N$, and by \eqref{lead} it is zero. We call $q$ the \emph{solution} at this point. By a \emph{local algebra} at a point we mean the
+localisation of $A_S$ there. The end conditions have only finitely many solutions, and the local algebras are
+finite-dimensional. To see this, give $s,X,Y$ the degrees $1,1,2$. Then the leading parts of the two end conditions say that $\cD_0p=s^4p''-2(\textstyle\sum l_i)\,s^3p'+\mu_0s^2p-(Xs+Y)\,p$ with a certain number $\mu_0$ annihilates a monic polynomial $p$ of degree $N$. If $s^j$ is the lowest power in $p$, then the first three terms contain only powers from $s^{j+2}$ on. So $X=Y=0$ is
+the only common zero of the leading parts.
+
+\begin{lemma}[One more spin]\label{add}
+Let $l$ be one of the numbers $l_i$, a spin that is not marked, with $2l+1\le N$. Suppose that no marked spin of its kind is larger than $l$. Let $i$ be the place of $l$ in the list $S\cup\{l\}$, and let $\delta=[u^{i-1}]\Delta_l(u)$ be its condition. Replace $l$ by $-l-1$ and keep $J$, the other numbers and the list $S$. This gives another algebra $A'_S=\mathbb C[X,Y]/I'$
+with $N'=N-2l-1$.
+\begin{enumerate}
+\item In $A_S$ one has $I'\delta=0$. So the ideal $(\delta)\subset A_S$ is a quotient of $A'_S$.
+\item At a point where the solution $q$ is not divisible by $Z_l$, the local algebras of $A_S$ and $A_{S\cup\{l\}}$ are equal.
+\item At each point the local dimensions satisfy $\dim A_S-\dim A_{S\cup\{l\}}\le\dim A'_S$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $\omega(p,q)=\det([p],[q])$ over the ring $A_S$. This is an alternating form on $V_{N+1}$, and it vanishes if one argument is in $\cD V_N$. By \cite[Lemma 2.4]{Last}
+\begin{equation}\label{jets}
+ \omega(Z_{l'}f,\,Z_{l'}g)\equiv0\pmod{u^{i_{l'}}}\qquad(l'\in S,\;2l'+1\le N)
+\end{equation}
+for all polynomials $f,g$ of degree at most $N-2l'$, where $i_{l'}$ is the number of spins in $S$ of the same kind that are not larger than $l'$. The lemma is stated there for four outer spins. Its proof uses only that the factors in \eqref{lead} are not zero for $r<N$ and that $\cP_\pm$ contain the factors of the marked spins. So it holds here as well.
+
+Let $e$ be the number of copies of $l$ in $S\cup\{l\}$, and $i_0=i-e$ the number of smaller spins of its kind in $S$. The string $Z_l(s,u)$ contains the strings of these smaller spins. So by \eqref{jets} the values $\omega(Z_lf,Z_lg)$ are divisible by $u^{i-1}$. If $e=1$, this is \eqref{jets} for the largest smaller spin, and if $e>1$, for $l$ itself. Hence
+\[
+ \omega'(f,g)=[u^{i-1}]\,\omega(Z_lf,Z_lg)
+\]
+is an alternating form on $V_{N'+1}$, and $\omega'(s,1)=\delta$. Let $\cD'$ be the operator for the new numbers. We claim that
+\begin{equation}\label{kill}
+ \omega'(\cD'f,g)=0\qquad\text{for }f\in V_{N'},\;g\in V_{N'+1}.
+\end{equation}
+Divide $\cD(Z_lf)$ by $Z_l$. Since $Z_l(s-1,u)/Z_l(s,u)=(s-u-l-1)/(s-u+l)$ and $Z_l(s+1,u)/Z_l(s,u)=(s-u+l+1)/(s-u-l)$, we get
+\[
+ \cD(Z_lf)=Z_l\,G_f+\mu_+\,\frac{Z_l}{s-u+l}+\mu_-\,\frac{Z_l}{s-u-l}
+\]
+with a polynomial $G_f$ in $s,u$ and numbers $\mu_\pm$ that contain the factors $\cP_+(u-l)$ and $\cP_-(u+l)$. Both are divisible by $u^e$. At $u=0$ the two quotients turn $s+l$ into $s-l-1$ in $\cP_+$, and $s-l$ into $s+l+1$ in $\cP_-$, and the remainders vanish. So $G_f=\cD'f$ there. The two polynomials $Z_l/(s-u\pm l)$ still contain the strings of
+the smaller spins. So their values under $\omega(\,\cdot\,,Z_lg)$ are divisible by $u^{i_0}$, and together with $u^e$ this is $u^i$. Also $\omega(Z_l(G_f-\cD'f),Z_lg)$ is divisible by $u\cdot u^{i-1}$. Since $\omega(\cD(Z_lf),Z_lg)=0$, \eqref{kill} follows.
+
+Let $[\,\cdot\,]'$ be the reduction with $\cD'$. By \eqref{kill} we can use it in both arguments, and $\omega'(f,g)=\delta\,\det([f]',[g]')$. With $f=\cD's^{N'}$ and $g=s$ or $g=1$ we see that $\delta$ is annihilated by the two end conditions of $A'_S$. For a marked spin $l'$ with $2l'+1\le N'$ apply \eqref{jets} to the multiples $Z_l(s,u)\,s$ and $Z_l(s,u)$ of $1$, with another variable
+$w$ in the string $Z_{l'}(s,w)$. It follows that $\omega'(sZ_{l'}(s,w),Z_{l'}(s,w))$ is divisible by $w^{i_{l'}}$. So $\delta$ is also annihilated by the length condition of $l'$. This proves the first part.
+
+If $\cD'q'=0$ for a monic $q'$ of degree $N'$, then $\cD(Z_lq')=Z_l\cD'q'=0$, by the formula above at $u=0$. So at each point of $A'_S$ the solution is $q=Z_lq'$. If $Z_l$ does not divide $q$, then $I'$ contains a unit of the local algebra, and $\delta=0$ there. This is the second part, and the third part is clear.
+\end{proof}
+
+In the examples that we computed there is equality in the third part. We do not need this.
+
+\begin{lemma}[The first spin of its kind]\label{firstspin}
+Let $l$ be one of the numbers $l_i$, a spin with $2l+1\le N$. Let $M_l$ be the tridiagonal matrix of $\cD$ on the values at $-l,-l+1,\dots,l$. Then $\Delta_l(0)=c_l\det M_l$ with a number $c_l\ne0$.
+\end{lemma}
+\begin{proof}
+The matrix is well defined, since $\cP_+(-l)=\cP_-(l)=0$. Consider the linear map
+\[
+ V_{N-1}\oplus\mathbb C^2\to V_{N+1},\qquad(f,h_1,h_0)\mapsto\cD f+(h_1s+h_0)\,Z_l
+\]
+in fixed bases, with coefficients in $\mathbb C[X,Y]$. By \eqref{lead} its determinant is a nonzero number times $\det([sZ_l],[Z_l])=\Delta_l(0)$. On the other hand, split both spaces into the polynomials of degree at most $2l$, which are given by their values at the $2l+1$ points, and the multiples of $Z_l$. The map is then block triangular. The block on the values is $M_l$. In the other
+block divide by $Z_l$. Its columns are $s$, $1$ and $\cD(Z_ls^r)/Z_l$ for $0\le r\le N-2l-2$. The last ones have the degree $r+2$ and leading coefficients that are nonzero numbers. So this block has a constant determinant, and it is not zero.
+\end{proof}
+
+\subsection{The true states}
+
+Let $A_+=A_{\{a,b,c\}}$ for the numbers $a,b,c,d$, and $A_-=A_{\{a,b,c\}}$ for $a,b,c,-d-1$, with the same $J$. If $N<2d+1$, put $A_-=0$. So $A_-$ is the quotient by the reflected conditions.
+
+\begin{proof}[Proof of \cref{thm:image}]
+Let $v=v_m=F_+^N\Omega_-/N!$, where $\Omega_-$ is the state of the three spins in which all point down. By \cite[Theorem 1.3]{Last} with $h=d$ the map $p\mapsto p(\widehat X,\widehat Y)\,v_m$ is an isomorphism $A_+\to V[m]$. By \cite[Theorem 1.2]{Last} the operator $F_-^{2d+1}$ maps $V[m]$ onto $V[m']$ with $m'=-d-J-1$. Its kernel is $W$, and it carries $t_d(s)$ into $t_{-d-1}(s)$. If $N<2d+1$, then
+$V[m']=0$ and $W=V[m]$, as claimed. Otherwise use \cite[Theorem 1.3]{Last} again, now with $h=-d-1$. This number is allowed there, since $h-m'=J\ge0$. So $p\mapsto p(t_{-d-1})\,v_{m'}$ is an isomorphism $A_-\to V[m']$. Finally $F_-v_m=(2a+2b+2c-N+1)\,v_{m-1}$, and this factor is positive as long as the weight occurs. So $F_-^{2d+1}v_m$ is a nonzero multiple of $v_{m'}$.
+
+Hence $p(\widehat X,\widehat Y)v_m$ belongs to $W$ if and only if $p$ is zero in $A_-$, that is, if $p$ belongs to the ideal $(f_1,\dots,f_r)$. So
+\[
+ W=\sum_i\mathbb C[\widehat X,\widehat Y]\,f_i(\widehat X,\widehat Y)\,v_m=\sum_if_i(\widehat X,\widehat Y)\,V[m].\qedhere
+\]
+\end{proof}
+
+We keep two consequences. There is a surjective map $A_+\to A_-$, its kernel is $W$, and $W$ contains each level once. So at every point the local dimensions satisfy
+\begin{equation}\label{count}
+ \dim A_+=\dim A_-+\begin{cases}1&\text{if the point is a level,}\\0&\text{if not.}\end{cases}
+\end{equation}
+And the joint eigenstates at a point are the elements of the local algebra of $A_+$ that are annihilated by its maximal ideal. These elements form the \emph{socle} of the algebra. So a level is an exception if and only if the socle of the local algebra of $A_+$ has at least the dimension two.
+
+For later use we note the parity. The reflection $s\mapsto-s$ carries $\cD$ into the same operator with $-X$ in the place of $X$. So it preserves the end conditions, and it changes $\Delta_l(u)$ into $\Delta_l(-u)$ \cite[Section 5]{Last}. If $X=0$ and $Y$ is real, then the solution $q$ is real and is either even or odd.
+
+\section{Two spins and a zero}\label{twosec}
+
+In this section $d=a-1\ge0$ and $|b-c|\le J\le b+c$, and we prove \cref{thm:two}.
+
+\subsection{The reflected problem}
+
+If $d$ becomes $-d-1=-a$, then $\cP_\pm(s)=(s^2-a^2)(s\pm b)(s\pm c)$. We have $C_a+C_d=2a^2$, so $\kappa=-G-2a^2$ and
+\[
+ \tau(s)=(s^2-a^2)(2s^2-G)+Xs+y,\qquad y=Y-a^2G .
+\]
+Hence the operator of the reflected problem is
+\begin{equation}\label{reduced}
+ \cD'p=(s^2-a^2)\,\cT p-(Xs+y)\,p,
+\end{equation}
+and its $N'$ is $N-2a+1=n$. At the point $X=y=0$ only the operator $\cT$ of two spins remains.
+
+\emph{Hahn polynomials.} The operator $\cT$ preserves the parity, and $\cT s^r=\lambda_rs^r+\text{lower powers}$ with $\lambda_r=C_{b+c-r}-C_J$. These numbers are positive for $r<n$, and $\lambda_n=0$. For $r\le n$ let $\pi_r$ be the monic polynomial of degree $r$ with $\cT\pi_r=\lambda_r\pi_r$. It is a multiple of the Hahn polynomial $Q_r(s+b;-b-c-1,-b-c-1,2b)$ \cite[Section 9.5]{KLS2010}, and
+\begin{equation}\label{rec}
+ s\,\pi_r=\pi_{r+1}+\gamma_r\,\pi_{r-1},\qquad\gamma_r=\frac{r\,(2b-r+1)(2c-r+1)(2b+2c-r+2)}{4\,(2b+2c-2r+1)(2b+2c-2r+3)} .
+\end{equation}
+Since $J\ge|b-c|$, we have $n\le2\min(b,c)$, and so $\gamma_r>0$ for $1\le r\le n$. Put $h_r=\gamma_1\cdots\gamma_r$.
+
+\emph{The coupling coefficient.} Let $b\le c$. Take positive numbers $w_j$ on $-b,-b+1,\dots,b$ with $w_{j+1}(j+1+b)(j+1+c)=w_j(j-b)(j-c)$. Then the matrix of $\cT$ on these points, conjugated with $\sqrt{w_j}$, is the matrix of $(\vb+\vc)^2-C_J$ on the states with the magnetic numbers $j$ and $-j$. So $\sqrt{w_j}\,\pi_n(j)$ is a multiple of $\br{b,j;c,-j\mid J,0}$. Moreover $\pi_0,\dots,\pi_n$ are orthogonal for the weights
+$w_j$. So all zeros of $\pi_n$ are real and lie strictly between $-b$ and $b$. In particular
+\begin{equation}\label{inside}
+ \pi_n(a)=0\quad\Longrightarrow\quad a<\min(b,c).
+\end{equation}
+
+\emph{Neighbours.} Let $\pi_n(a)=0$. Then $\pi_n(a\pm1)\ne0$. Otherwise the equation $\cT\pi_n=0$ would give $\pi_n=0$ at $a,a-1,a-2,\dots$ until a factor $(s+b)(s+c)$ vanishes. If $a$ is of the kind of $b$ or $c$, this does not happen before $-\min(b,c)$, and otherwise it never happens. In both cases there would be a zero at or below $-\min(b,c)$, and by the last paragraph there is none.
+
+\emph{Two numbers.} Let $\pi_n(a)=0$. By parity $\pi_n=(s^2-a^2)\,\eta$ with a polynomial $\eta$ of degree $n-2$. On $V_{n-1}$ the operator $\cT$ is invertible. Put
+\begin{equation}\label{alphabeta}
+ \alpha=(\cT^{-1}s\eta)(a),\qquad\beta=(\cT^{-1}\eta)(a).
+\end{equation}
+The formula of Christoffel and Darboux at the point $a$ is
+\[
+ \sum_{r<n}\frac{\pi_r(a)\,\pi_r(s)}{h_r}=\frac{\pi_{n-1}(a)}{h_{n-1}}\cdot\frac{\pi_n(s)}{s-a}=\frac{\pi_{n-1}(a)}{h_{n-1}}\,(s+a)\,\eta(s).
+\]
+Here $\pi_{n-1}(a)\ne0$, since otherwise \eqref{rec} would give $\pi_0(a)=0$. Separate the parts of both parities, apply $\cT^{-1}$ and evaluate at $a$. With $c_0=h_{n-1}/\pi_{n-1}(a)$
+\begin{equation}\label{signs}
+ \alpha=c_0\sum_{\substack{r<n\\n-r\text{ odd}}}\frac{\pi_r(a)^2}{h_r\lambda_r},\qquad a\,\beta=c_0\sum_{\substack{r<n\\n-r\text{ even}}}\frac{\pi_r(a)^2}{h_r\lambda_r} .
+\end{equation}
+No term is negative. In the first sum the term $r=n-1$ is positive. In the second sum one of the terms with $r=0$ and $r=1$ occurs, and it is positive, because $\pi_0(a)=1$ and $\pi_1(a)=a$. So $\alpha$ and $\beta$ are not zero and have the same sign, and $k=a\alpha/\beta$ is the number in \eqref{five}.
+
+\subsection{Four dimensions}
+
+Let $\cO=\mathbb C[[X,y]]$ and $\fm=(X,y)$. We compute the local algebra of $A_-$ at the point $X=y=0$.
+
+\emph{The end conditions.} Let $p\in V_{n+1}$ and $p=\cD'f+[p]$ with $f\in V_{n-1}$. By \eqref{reduced}
+\begin{equation}\label{ev}
+ [p](\pm a)=p(\pm a)+(y\pm aX)\,f(\pm a).
+\end{equation}
+In the end conditions $[\cD's^n]=0$ we may replace $s^n$ by $\pi_n$. First let $\pi_n(a)\ne0$. Then $p=\cD'\pi_n$ has the values $-(y\pm aX)\pi_n(\pm a)$ at $\pm a$, and $f$ is zero at the point. So the two conditions say that $y\pm aX$ times a unit is zero. Hence $X=y=0$, and the local algebra of $A_-$ has at most the dimension one. By \eqref{count} that of $A_+$ has at most the dimension two. Such
+an algebra has a socle of dimension one or is zero. So there is no exception with the numbers \eqref{zerolevel}. This is the last statement of \cref{thm:two}.
+
+Now let $\pi_n(a)=0$. Then $p=\cD'\pi_n=-(Xs+y)(s^2-a^2)\eta$ vanishes at $\pm a$. So by \eqref{ev} $[p]\in\fm^2$, and to first order $\cT f=-(Xs+y)\,\eta$. This gives $f(a)\equiv-(\alpha X+\beta y)$ and $f(-a)\equiv\pm(\alpha X-\beta y)$ modulo $\fm^2$. By \eqref{ev} the two end conditions are, up to a sign and modulo $\fm^3$,
+\[
+ (y+aX)(\beta y+\alpha X),\qquad(y-aX)(\beta y-\alpha X).
+\]
+Let $I'$ be the ideal that they generate. Since $\alpha+a\beta\ne0$, it contains elements of the form
+\begin{equation}\label{quadrics}
+ q_1=y^2+kX^2+\cdots,\qquad q_2=Xy+\cdots .
+\end{equation}
+Since $k\ne0$, the lowest terms of $Xq_1,yq_1,Xq_2,yq_2$ span all cubic forms. So $\fm^3=\fm I'+\fm^4$, and $\fm^3=\fm I'$ by Nakayama's lemma. Hence $\cO/I'$ has the dimension $1+2+1=4$.
+
+\emph{The length conditions.} We have $2b+1>n$ and $2c+1>n$, so $b$ and $c$ have no conditions. By \eqref{inside} $a$ is smaller than $b$ and $c$, so it is at the first place. The solution at our point is $\pi_n$. It is not divisible by $Z_a$, because $\pi_n(a-1)\ne0$. By \cref{add}, part 2, the condition of $a$ does not change the local algebra. So the local algebra of $A_-$ is $\cO/I'$.
+
+\subsection{The fifth dimension}
+
+Let $\cB=\mathbb C[X,y]/(y^2+kX^2,\fm^3)$. This algebra has the basis $1,X,y,X^2,Xy$. We show that all conditions of $A_+$ hold in $\cB$.
+
+\emph{The end conditions.} By the first part of the proof of \cref{add}, with $d$ in the place of $l$, $\cD(Z_dP)=Z_d\,\cD'P$ for all polynomials $P$. Over $\cB$ let $P=\pi_n-f$, with the $f$ from above, so that $\cD'P=[\cD'\pi_n]=:\varrho$ is linear in $s$. By \eqref{ev} its values are $\varrho(a)=-(y+aX)(\beta y+\alpha X)=-(\alpha+a\beta)\,Xy$, since $\beta y^2+a\alpha X^2=\beta(y^2+kX^2)=0$, and $\varrho(-a)$ is this number
+up to the sign $-(-1)^n$. So $\varrho(s)$ is $Xy$ times a number times $s^e$, where $e\in\{0,1\}$ has the parity of $n-1$. We have to show that $[Z_d\,\varrho]=0$ in $\cB$. Since $Xy\,\fm=0$, we can do this at the point $X=y=0$. There we need
+\begin{equation}\label{interpolate}
+ Z_d\,s^e\in\cD V_{N-1}.
+\end{equation}
+At this point the solution is $q=Z_d\pi_n$. It vanishes at $-a,-a+1,\dots,a$. Let $f_0$ be the polynomial of degree at most $2d$ with the values $f_0(j)=q'(j)$ for $j=-d,\dots,d$. Differentiate $\cD q=0$ and put $s=j$. All terms with a derivative of $\cP_\pm$ or $\tau$ contain $q(j-1)$, $q(j+1)$ or $q(j)$, and these are zero. So $\cD f_0$ vanishes at all $j=-d,\dots,d$. Here we used that
+$\cP_+(-d)=\cP_-(d)=0$. Therefore $\cD f_0=Z_dg_0$ with a polynomial $g_0$ of degree at most one. Its value at $a$ is not zero, because $\tau(a)=\cP_-(a)=0$ and $Z_d(a)\,g_0(a)=\cP_+(a)f_0(d)=\cP_+(a)\,Z_d'(d)\,\pi_n(a-1)\ne0$. Finally $q$ has the parity of $N=2d+1+n$, so $f_0$ and $\cD f_0$ have that of $N-1$, and $g_0$ has that of $n-1$. So $g_0$ is a multiple of $s^e$. This proves \eqref{interpolate}.
+
+\emph{The length conditions.} At our point $q(a+1)=Z_d(a+1)\pi_n(a+1)\ne0$. Let $l$ be $b$ or $c$. If $l$ is of the same kind as $a$, then $l\ge a+1$, and $Z_l$ does not divide $q$. If $l$ is of the other kind, then $Z_l$ could only divide $\pi_n$, but $2l+1>n$. So by \cref{add} only the condition of $a$ matters, and $a$ is at the first place. By \cref{firstspin} the condition is $\det M_a=0$. Since $\cP_+(-d)=\cP_-(d)=0$ and
+$\tau(\pm a)=y\pm aX$, the matrix $M_a$ is block triangular, and
+\[
+ \det M_a=(y+aX)(y-aX)\,\det M_d .
+\]
+At the point $X=y=0$ the matrix $M_d$ annihilates the values of $f_0$, and $f_0(d)\ne0$. So $\det M_d\in\fm$ and $\det M_a\in\fm^3$. Hence the condition holds in $\cB$.
+
+\begin{proof}[Proof of \cref{thm:two}]
+So $\cB$ is a quotient of the local algebra of $A_+$, and the latter has at least the dimension five. But $\cO/I'$ has the dimension four. By \eqref{count} the point is a level, and the local algebra of $A_+$ has the dimension five. So it is $\cB$. Its socle is spanned by $X^2$ and $Xy$, since no element with a constant or linear part is annihilated by $X$. By \cref{thm:image} the true state is the image of the
+reflected conditions. They are the two coefficients of $\varrho$. In $\cB$ one of them is zero and the other one a nonzero multiple of $Xy$, since $\varrho(a)=-(\alpha+a\beta)Xy\ne0$. So the true state is $Xyv$. The generator $v$ is the part of $v_m$ in the generalised eigenspace.
+\end{proof}
+
+Let $b\le c$. If $b$ is of the same kind as $a$, then $a(a+1)\le k\le ab$. To see this, sum $w_j\,\big(\pi_n\,\cT f-f\,\cT\pi_n\big)(j)$ only over $j=a+1,\dots,b$. What remains is a multiple of $f(a)$ that does not depend on $f$. With $f=\cT^{-1}\eta$ and $f=\cT^{-1}s\eta$ one finds that $k/a=\alpha/\beta$ is a mean of
+the numbers $a+1,\dots,b$ with the positive weights $w_j\pi_n(j)^2/(j^2-a^2)$. If $b$ is of the other kind, the bounds can fail. For $(a,b,c)=(\frac32,2,\frac{17}2)$, $d=\frac12$, $J=\frac{15}2$ one has $k=\frac{1131}{323}<a(a+1)$.
+
+\section{Three intervals}\label{threesec}
+
+Now we assume \eqref{range}, and we consider a level. Let $q$ be its solution, and suppose that $q$ does not vanish on all of $-c,\dots,c$. We write \emph{local} for the local algebra at this point.
+
+\subsection{\texorpdfstring{If $q$ does not vanish on the grid of $a$}{If q does not vanish on the grid of a}}
+
+Suppose that $Z_a$ does not divide $q$. Then $Z_c$ does not divide it either. If $b$ is of the same kind as $c$, then $b\ge c$, and the same holds for $Z_b$. Start with the spin $b$ marked if it is of the other kind, and with nothing marked otherwise. Call this algebra $A$. By \cref{add} marking $a$, $c$ and $b$ in increasing order does not change the local algebra, so locally $A=A_+$. If we mark $d$
+before the others, we get $A/(\delta)$ with one element $\delta$, and the others again change nothing. So $A/(\delta)$ is the local algebra of all conditions. This is $\mathbb C$, since each level is a simple solution. Hence the maximal ideal of the local algebra of $A_+$ is generated by $\delta$. Then the algebra is $\mathbb C[t]/(t^\ell)$ for some $\ell$, its socle has the dimension one, and there is no
+exception.
+
+From now on $Z_a$ divides $q$. We have
+\begin{equation}\label{next}
+ q(a+1)\ne0 .
+\end{equation}
+Otherwise $q=0$ at $a$ and $a+1$, and $\cD q=0$ gives zeros at $a+2,\dots,c$, because $\cP_-(j)\ne0$ for $a<j<c$. At a level $X$ is imaginary and $Y$ is real. So $q(-s)=(-1)^N\,\overline{q(\bar s)}$ by uniqueness, and $q$ would vanish on all of $-c,\dots,c$.
+
+\subsection{\texorpdfstring{The outer interval: $T=0$}{The outer interval: T = 0}}
+
+On $H=\{a+1,\dots,c\}$ take numbers $w_j$ with $w_{j+1}\cP_+(j+1)=w_j\cP_-(j)$. For $a<j<c$ we have $\cP_-(j)=(j-a)(j-b)(j-c)(j-d)>0$, since $j\le c-1<b$. So all $w_j$ can be chosen positive. Multiply $\cD q(j)=0$ by $w_j\overline{q(j)}$ and sum over $H$. At the lower end $q(a)=0$, and at the upper end $\cP_-(c)=0$. The neighbours combine to real numbers. So
+$\sum_jw_j\tau(j)|q(j)|^2$ is real, and its imaginary part is $\Is X\cdot\sum_jj\,w_j|q(j)|^2=0$. By \eqref{next} the sum is positive. Hence $X=0$, and $T=0$. So $q$ is real, and it has the parity of $N$.
+
+\emph{Only $a$ and $d$ matter.} By \eqref{next} $Z_c$ does not divide $q$, and neither does $Z_b$ if $b$ is of the same kind. If $b$ is of the other kind, then $Z_aZ_b$ would divide $q$, but $N\le a+b+c+d<(2a+1)+(2b+1)$ by \eqref{range}. So by \cref{add} the local algebra of $A_+$ is $A_{\{a\}}$, and that of all conditions is $A_{\{d,a\}}=\mathbb C$. Let
+\[
+ A=A_\varnothing
+\]
+be the local algebra of the two end conditions alone. In $A$ the conditions of $a$ and $d$ at the first place are $\delta_a=c_a\det M_a$ and $\delta_d=c_d\det M_d$ by \cref{firstspin}.
+
+\begin{lemma}[The outer interval]\label{outer}
+Replace $a$ by $-a-1$ and mark nothing. Then the local algebra at our point is $\mathbb C$.
+\end{lemma}
+\begin{proof}
+Our point belongs to this algebra, since $q=Z_ar$ and $\cD''r=0$, where $\cD''$ is the new operator. It has the coefficients $\cP''_\pm(s)=(s\mp(a+1))(s\pm b)(s\pm c)(s\pm d)$. Now $\cP''_+(a+1)=0$ and $\cP''_-(c)=0$, so the values on $H$ are closed under $\cD''$, and by reflection also those on $-H$. As before there are positive numbers $w_j$ on $H$ with $w_{j+1}\cP''_+(j+1)=w_j\cP''_-(j)$.
+Consider a deformation of the first order $(\dot x,\dot y)$ of the point for which the end conditions hold. Then the solution changes by $\dot r$ of degree less than that of $r$, and $\cD''\dot r=(\dot xs+\dot y)\,r$. Multiply by $w_jr(j)$ and sum over $H$. The left side gives zero, since $\cD''r=0$ and the matrix is symmetric for these weights. So
+$\dot x\sum jw_jr(j)^2+\dot y\sum w_jr(j)^2=0$. On $-H$ we get the same with $-\dot x$. Both sums are positive, because $r(a+1)\ne0$. Hence $\dot x=\dot y=0$. So the maximal ideal is equal to its square, and it is zero.
+\end{proof}
+
+\subsection{The inner interval}
+
+At a level the condition of $d$ holds, so $\det M_d=0$ at our point. The products $\cP_-(j)\cP_+(j+1)$ with $-d\le j<d$ are positive by \eqref{range}. So at $X=0$ the matrix $M_d$ is similar to a real symmetric tridiagonal matrix whose entries next to the diagonal are not zero. Its eigenvalue zero is simple. Since $Y$ enters as a multiple of the identity,
+\begin{equation}\label{ddelta}
+ \delta_d=y\cdot\text{unit}+(\text{a power series in }x^2\text{ without constant term})
+\end{equation}
+in the power series ring $\cO=\mathbb C[[x,y]]$. Here we used the symmetry $x\mapsto-x$, which comes from $j\mapsto-j$.
+
+\begin{lemma}\label{pd}
+Let $q=Z_dp$. Then $p(d)\ne0$.
+\end{lemma}
+\begin{proof}
+Let $r=q/Z_a$ and $\cD''$ be as in \cref{outer}. The quotient $Z_a/Z_d$ does not vanish at $d$. So if $p(d)=0$, then $r(d)=0$. Since $\cP''_-(d)=0$ and $\cP''_+(j)\ne0$ for $-d<j\le d$, the equation $\cD''r=0$ gives $r=0$ on $-d,\dots,d$, and $r=Z_dr'$. Let $\cD'''$ be the operator where both $a$ and $d$ are replaced, so $\cD''(Z_df)=Z_d\cD'''f$. By \cref{outer} the map $(\dot x,\dot y)\mapsto[(\dot xs+\dot y)\,r]''$ is injective, so it is bijective onto the
+linear polynomials, where $[\,\cdot\,]''$ is the reduction with $\cD''$. But $(\dot xs+\dot y)\,r'$ is $\cD'''f$ plus a linear polynomial $\varrho$, and so $[(\dot xs+\dot y)\,r]''=[Z_d\,\varrho]''$. Hence $[sZ_d]''$ and $[Z_d]''$ are independent. By \cref{firstspin} the matrix of $\cD''$ on $-d,\dots,d$ is then invertible. But its determinant is $\det M_d=0$. Indeed, the diagonal is the same, and so are the
+products of opposite entries next to the diagonal, $(j-a)(j+1+a)$ and $(j+a+1)(j+1-a-1)$. This is a contradiction.
+\end{proof}
+
+\subsection{The middle interval}
+
+The matrix $M_a$ on $-a,\dots,a$ is block triangular for the intervals $[-d,d]$, $I$ and $-I$, because $\cP_+(-d)=\cP_-(d)=0$. So
+\begin{equation}\label{blocks}
+ \det M_a(x,y)=\det M_d(x,y)\,\det M(x,y)\,\det M(-x,y).
+\end{equation}
+Here $M(x,y)$ is the matrix of $\cD$ on $I$ near our point.
+
+\emph{If $\det M\ne0$.} Then $\delta_a$ is a unit times $\delta_d$, and it has the linear term $y$ by \eqref{ddelta}. So the maximal ideal of the local algebra of $A_+=A/(\delta_a)$ is generated by $x$, the socle has the dimension one, and there is no exception. This proves one direction of \cref{thm:three}.
+
+Let $\det M=0$ from now on. Let $\cD_-$ be the operator with $-d-1$ in the place of $d$, and let $n=N-2d-1$ be the degree of $p$. The values on $I$ and on $-I$ are closed under $\cD_-$, because the factor $s-d-1$ of its $\cP_+$ vanishes at $d+1$. Let $M_-$ be its matrix on $I$. It has the same diagonal as $M$ and the same products of opposite entries. So $\det M_-=0$.
+
+\begin{lemma}[No linear terms]\label{linear}
+The reflected end conditions belong to $(x,y)^2$. So do the end conditions of $A$.
+\end{lemma}
+\begin{proof}
+There are vectors $\ell\ne0$ with $\ell M_-=0$. Take the functional $f\mapsto\sum_{j\in I}\ell_jf(j)$ and the same one with $f(-j)$. Both annihilate $\cD_-f$ for all polynomials $f$. The polynomial $p$ vanishes at the $2g$ points of $I$ and $-I$, so $n\ge2g$, and the two functionals are independent on $V_{n+1}$. Since $\cD_-V_{n-1}$ has the codimension two there, they separate the linear polynomials. To first order the solution changes by some $\dot p$, and
+the end conditions are the coefficients of a linear polynomial $\varrho$ with $\cD_-\dot p=(\dot xs+\dot y)\,p+\varrho$. Both functionals annihilate $\cD_-\dot p$, and they annihilate the multiple of $p$, because $p$ vanishes on $I$ and $-I$. So $\varrho=0$. For the second statement use $\cD(Z_dP)=Z_d\cD_-P$. It shows that the end conditions of $A$ are contained in the ideal of the reflected ones.
+\end{proof}
+
+\begin{lemma}[At most two]\label{attwo}
+The algebra $A/(\delta_d)$ has the dimension two.
+\end{lemma}
+\begin{proof}
+Apply \cref{add}, part 3, to $S=\{d\}$ and $l=a$. Here $A'_S$ is a quotient of the algebra in \cref{outer}. So its dimension is at most one, and that of $A_{\{d\}}=A/(\delta_d)$ is at most one more than that of $A_{\{d,a\}}=\mathbb C$. On the other hand the linear parts of the end conditions are zero, and $\delta_d$ is only one equation. So the maximal ideal of $A/(\delta_d)$ is not zero.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:three}]
+\emph{The algebra $A$.} By the symmetry $s\mapsto-s$ we can choose the two end conditions as $E_0,E_1$ with $E_0$ even and $E_1$ odd in $x$. Solve $\delta_d=0$ for $y$. By \eqref{ddelta} $y$ becomes a power series in $x^2$ without constant term. Then $E_1$ has only terms from $x^3$ on. By \cref{attwo} $E_0$ must have a term $x^2$. So in $E_0$ the coefficient of $x^2$ is not zero, and we can write $E_0=0$ as $x^2=\varphi(y)$, where $\varphi$ starts with $y^2$ or later. Using this,
+$E_1=x\,\psi(y)$ with $\psi(0)=0$. Neither $\varphi$ nor $\psi$ is zero, because $A$ has a finite dimension. Let $\mu\ge2$ and $\nu\ge1$ be their orders. So
+\begin{equation}\label{Aform}
+ A=\mathbb C[[x,y]]/\big(x^2-\varphi(y),\,x\,y^\nu\big)
+\end{equation}
+with the basis $1,y,\dots,y^{\mu+\nu-1},x,xy,\dots,xy^{\nu-1}$. Its socle is the line of $y^{\mu+\nu-1}$. For instance $x\cdot xy^{\nu-1}$ is a multiple of $y^{\mu+\nu-1}$ and not zero. In $A$ the element $\delta_d$ is $y$ times a unit.
+
+\emph{The reflected algebra.} Let $A'$ be the local algebra of the two reflected end conditions. This is the local algebra of $A_-$. Indeed, $p(d)\ne0$ by \cref{pd}, so $Z_a$ does not divide $p$, and the strings of $b$ and $c$ do not divide it since they do not divide $q$. By \cref{add}, part 1, with $S=\varnothing$ and $l=d$ we have $A'=A/I'$ with an ideal $I'$ that is annihilated by $y$. The elements of $A$ with this property are spanned by
+$y^{\mu+\nu-1}$ and $xy^{\nu-1}$. So $\dim A'\ge\dim A-2$.
+
+\emph{The condition of $a$.} By \cref{add}, part 1, with $S=\varnothing$ and $l=a$, and by \cref{outer}, $\delta_a$ is annihilated by the maximal ideal. So it is a multiple of $y^{\mu+\nu-1}$. Suppose that $\delta_a=0$ in $A$. Then $A_+=A$ locally, and by \eqref{count} $\dim A'=\dim A-1$. So $I'$ is the socle of $A$. But the algebra $A'=A/I'$ is given by two equations in two variables and has a finite dimension. By a
+theorem of Macaulay such an algebra has a socle of dimension one, see \cite{Bass1963}. This is a contradiction, since $y^{\mu+\nu-2}$ and $xy^{\nu-1}$ are both annihilated by $x$ and $y$ modulo $y^{\mu+\nu-1}$. Hence $\delta_a\ne0$, and the local algebra of $A_+=A/(\delta_a)$ is \eqref{normal}. By \eqref{count} now $\dim A'=\dim A-2$. So $I'$ is spanned by both elements, and the kernel of $A_+\to A_-$ is the line of $xy^{\nu-1}$. By \cref{thm:image} this is the
+true state.
+
+\emph{Two eigenstates.} The reflected end conditions generate $(x^2-\varphi(y),\,xy^{\nu-1})$. If $\nu=1$, this would contain $x$, against \cref{linear}. So $\nu\ge2$. Now one sees from \eqref{normal} that the socle of $A_+$ is spanned by $y^{\mu+\nu-2}$ and $xy^{\nu-1}$. So the level is an exception.
+\end{proof}
+
+We also need a way to start without a level.
+
+\begin{proposition}{A test}{test}
+Assume \eqref{range}. Let $X=0$, let $Y$ be real, and let $q$ be a monic polynomial of degree $N$ with $\cD q=0$ that is divisible by $Z_a$. Suppose that $q(a+1)\ne0$, $p(d)\ne0$ with $p=q/Z_d$, and $\det M=0$. Then $(0,Y)$ is a level and an exception.
+\end{proposition}
+\begin{proof}
+It is enough to show that all conditions hold. As above, only those of $d$ and $a$ matter. The polynomial $r=q/Z_a$ solves $\cD''r=0$, and $r(d)\ne0$. So the matrix of $\cD''$ on $-d,\dots,d$ is singular. Its determinant is $\det M_d$. So $\delta_d=0$ at our point. The spin $a$ is at the second place, and its condition is $[u]\Delta_a(u)=0$. At $X=0$ the function $\Delta_a(u)$ is even in $u$. So this condition holds, too.
+\end{proof}
+
+\subsection{When the dimension is five}
+
+Let the level be an exception, and take real vectors $f,\ell\ne0$ on $I$ with $M_-f=0$ and $\ell M_-=0$. They are unique up to factors, because the entries next to the diagonal are not zero. Take positive weights $w_j$ on $H$ for the operator $\cD_-$, as before. Put
+\begin{equation}\label{sigmas}
+ \sigma_0=\sum_{j\in I}\ell_jf_j,\qquad\sigma_1=\sum_{j\in I}j\,\ell_jf_j,\qquad\beta_H=\frac{\sum_{j\in H}j\,w_j\,p(j)^2}{\sum_{j\in H}w_j\,p(j)^2}\in[a+1,c].
+\end{equation}
+
+\begin{proposition}{The shortest case}{five}
+We have $\sigma_1\ne0$. In \eqref{normal} $\mu=2$ if and only if $\sigma_0\ne0$, and $\nu=2$ if and only if $\sigma_1+\beta_H\sigma_0\ne0$. If both hold, the algebra is $\mathbb C[x,y]/(y^2+kx^2,(x,y)^3)$ with $k=\beta_H\,\sigma_1/\sigma_0$, and the true state is $xyv$.
+\end{proposition}
+\begin{proof}
+By \cref{linear} the reflected solution is $P=p+yP_0+xP_1$ to first order with $\cD_-P_0=p$ and $\cD_-P_1=s\,p$, where $\cD_-$ is taken at the point. Since $p=0$ on $I$, both $P_0$ and $P_1$ are multiples of $f$ there. Let $f_a=1$. As in \cref{twosec}, sum $w_j(p\,\cD_-P_i-P_i\,\cD_-p)(j)$ over $H$. The neighbours cancel except at the lower end, where $p(a)=0$, and we get
+\[
+ \sum_{j\in H}j^i\,w_j\,p(j)^2=w_{a+1}\,\cP^-_+(a+1)\,p(a+1)\,P_i(a)\qquad(i=0,1),
+\]
+where $\cP^-_+$ belongs to $\cD_-$. So $P_0(a)\ne0$ and $P_1(a)=\beta_HP_0(a)$. The reflected end conditions are the coefficients of the linear polynomial $\varrho=\cD_-(x,y)P$. Apply the functional $\ell$ on $I$. It annihilates $\cD_-P$ for the operator at the point. What remains is
+\[
+ \sum_{j\in I}\ell_j\varrho(j)=-\sum_{j\in I}\ell_j\,(xj+y)\,P(j)\equiv-P_0(a)\,(y+\beta_Hx)(\sigma_1x+\sigma_0y)\pmod{(x,y)^3}.
+\]
+The functional on $-I$ gives the same with $-x$, up to a sign. Together the two functionals determine $\varrho$. So the quadratic parts of the reflected conditions are spanned by $\sigma_0y^2+\beta_H\sigma_1x^2$ and $(\sigma_1+\beta_H\sigma_0)\,xy$. Compare this with the ideal $(x^2-\varphi(y),\,xy^{\nu-1})$.
+\end{proof}
+
+\section{An odd moment}\label{momentsec}
+
+Now $c=a+1$ and $g=a-d$. Let $G=C_b+C_d-C_J$.
+
+\subsection{Two other spins remain}
+
+Take an exception where $q$ does not vanish on all of $-c,\dots,c$. By \cref{thm:three} $X=0$, $q$ is divisible by $Z_a$, and $q(c)\ne0$. In $\cD q(c)=0$ the two neighbours do not contribute, since $q(a)=0$ and $\cP_-(c)=0$. So $\tau(c)=0$. With $C_a+C_c=2c^2$ this means
+\[
+ \tau(s)=(s^2-c^2)(2s^2-G),\qquad Y=c^2G .
+\]
+This is the last part of \eqref{candidate}. Now replace $a$ by $-a-1=-c$. Then $\cP_\pm$ becomes $(s^2-c^2)(s\pm b)(s\pm d)$. With $q=Z_ar$ we get, after division by $s^2-c^2$,
+\begin{equation}\label{Tbd}
+ (s+b)(s+d)\,r(s-1)+(s-b)(s-d)\,r(s+1)-(2s^2-G)\,r(s)=0 .
+\end{equation}
+This is the operator \eqref{T} of two spins, now of $b$ and $d$. We call it $\cT$ again. By \cref{pd} $r(d)\ne0$. On the values at $-d,\dots,d$ the operator $\cT$ is triangular in the basis $1,s,\dots,s^{2d}$, with the eigenvalues $C_{b+d-j}-C_J$, $0\le j\le2d$. One of them must be zero. So $J=b+d-j$, and this is the first part of \eqref{candidate}.
+
+Conversely, let $J-b+d$ be an integer and $b-d\le J\le b+d$. Then there is a monic polynomial $r$ of the degree $b+d-J\le2d$ with $\cT r=0$. As in \cref{twosec} it is orthogonal to all polynomials of lower degree for positive weights on $-d,\dots,d$. So all its zeros lie strictly between $-d$ and $d$. Put $q=Z_ar$. Then $q(c)\ne0$ and $r(d)\ne0$, and $X=0$, $Y=c^2G$ satisfy the hypotheses of \cref{prop:test}, except possibly $\det M=0$. So the point is an
+exception if and only if $\det M=0$. In one direction this is \cref{prop:test}, and in the other one \cref{thm:three}.
+
+Finally $\det M$ does not change if $a$ is replaced by $-a-1$, for the same reason as in \cref{pd}. Then each row has the factor $j^2-c^2\ne0$. So
+\begin{equation}\label{detT}
+ \det M=0\quad\Longleftrightarrow\quad D_g^{\cT}=0,
+\end{equation}
+where $D^{\cT}_k$ is the determinant of $\cT$ on the values at $d+1,\dots,d+k$, without the neighbours outside.
+
+\subsection{The recurrence of the moments}
+
+Expand along the last row. With $D_0^{\cT}=1$ and $D_{-1}^{\cT}=0$
+\begin{equation}\label{Drec}
+ D_k^{\cT}=\big(G-2(d+k)^2\big)D_{k-1}^{\cT}+(k-1)(b-d-k+1)(b+d+k)(2d+k)\,D_{k-2}^{\cT}.
+\end{equation}
+
+\begin{lemma}[Moments]\label{moments}
+For $0\le k\le g$ one has $D_k^{\cT}=D_k(u,v+g-k;u',v')$ with the shapes \eqref{shapes}.
+\end{lemma}
+\begin{proof}
+Put $m_0=v+g-1=b-d-1$. In \eqref{D} we have $(v+g-k)_{k-i}=m_0^{\underline k}/m_0^{\underline i}$, where $z^{\underline i}=z(z-1)\cdots(z-i+1)$. These numbers are not zero for $k\le g$, because $v>0$. So
+\[
+ \frac{D_k(u,v+g-k;u',v')}{k!\;m_0^{\underline k}}=[w^k]\,F(w),\qquad F(w)=(1-w)^{-u}\,\sum_{i=0}^g\frac{(u')_i(v')_i}{(-m_0)_i\,i!}\,w^i .
+\]
+Let $\theta=w\frac{\dd}{\dd w}$. The sum $P$ on the right satisfies $\theta(\theta-m_0-1)P=w(\theta+u')(\theta+v')P$ up to the order $w^g$. Insert $P=(1-w)^uF$, where $\theta$ becomes $\theta-uw/(1-w)$, and multiply by $1-w$. With \eqref{shapes} one finds
+\[
+ \theta(\theta-m_0-1)F+w\big(G-2(\theta+d+1)^2\big)F+w^2(\theta+2d+2)(\theta+b+d+2)F=0
+\]
+up to the same order. The coefficient of $w^k$, multiplied by $(k-1)!\,m_0^{\underline{k-1}}$, is the recurrence \eqref{Drec} for the numbers $k!\,m_0^{\underline k}\,[w^k]F$. They start with $1$, and the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:moment}, parts 1 and 2]
+For $k=g$ the lemma and \eqref{detT} give \eqref{momentzero}. The variable $UV-U'V'$ has a continuous distribution. So its even moments are positive. Now let $g$ be odd, and replace $J$ by $J+1$. Then $u$ decreases by one, $u'$ and $v'$ increase by one, and $v$ is fixed. The sum of independent gamma variables with the shapes $u_1$ and $u_2$ is one with the shape $u_1+u_2$. So we can realise the new variables on the same space as the old ones, such that $U$ becomes smaller and $U',V'$
+become larger. Then $(UV-U'V')^g$ becomes smaller everywhere, and so does its mean. Hence there is at most one zero.
+\end{proof}
+
+Equation \eqref{hahn} is a transformation of the finite sum \eqref{D}. This sum is $(u)_g(v)_g$ times a hypergeometric series ${}_3F_2(-g,u',v';1-g-u,1-g-v;1)$, and the definition of $p_g$ contains another one. The two are related by one of the transformations that go back to Thomae. We do not use \eqref{hahn}.
+
+\section{Always five dimensions}\label{fivesec}
+
+We prove part 3 of \cref{thm:moment}. Let $D_g=0$, so $g$ is odd. Write $D_k=D_k^{\cT}$ and $j_i=d+i$ for $1\le i\le g$.
+
+\emph{The weights.} By \eqref{Drec} $\cT$ on $I$ is, after conjugation with a diagonal matrix, the matrix with the diagonal $G-2j_i^2$, the entries $-\rho_i$ above and $\rho_i$ below it, where
+\[
+ \rho_i^2=i\,(v+g-i)(u+v'+i-1)(u+u'+i-1)>0\qquad(1\le i<g).
+\]
+Here $u+v'=2d+2$ and $u+u'=b+d+2$. The vector $f$ with $f_1=1$ and $f_{k+1}=D_k/(\rho_1\cdots\rho_k)$ is annihilated by it, and $((-1)^{i-1}f_i)_i$ is annihilated from the left. The matrix $M_-$ of \cref{prop:five} is similar to this matrix by a diagonal one, after its $i$th row is multiplied by $j_i^2-c^2$. Indeed, a tridiagonal matrix with nonzero entries next to the diagonal is determined up to diagonal similarity by its diagonal and the
+products of opposite entries. The products of corresponding entries of left and right null vectors do not change under diagonal similarity. So up to a common factor the numbers $\ell_jf_j$ in \eqref{sigmas} are
+\begin{equation}\label{weights}
+ \frac{(-1)^{i-1}f_i^2}{c^2-j_i^2}\quad(1\le i\le g),\qquad f_{k+1}^2=\frac{D_k^2}{k!\;(v+g-1)^{\underline k}\,(u+v')_k\,(u+u')_k} .
+\end{equation}
+Their signs alternate, so the sign of $\sigma_0$ is not clear.
+
+\begin{lemma}[An even power]\label{even}
+There are real random variables $P,Q,B$, independent of each other, with $B\in(0,1)$ and
+\begin{equation}\label{power}
+ \Psi(z):=\sum_{k=0}^{g-1}(-1)^kf_{k+1}^2\,z^k=\EE\Big(1-\frac{z\,PQ}B\Big)^{g-1}\qquad(z\in\R).
+\end{equation}
+In particular $\Psi(z)>0$ for all real $z$.
+\end{lemma}
+\begin{proof}
+Let $U,V,U',V'$ be independent gamma variables with the shapes $u,v+g,u',v'$. Since $V^{-k}$ times the density for the shape $v+g$ is the density for $v+g-k$, divided by $(v+g-1)^{\underline k}$, \cref{moments} gives
+\[
+ \EE\Big(U-\frac{U'V'}V\Big)^k=\frac{D_k}{(v+g-1)^{\underline k}}\qquad(0\le k<g).
+\]
+The sum $U+V'$ has the shape $u+v'$ and is independent of the quotient $U/(U+V')$ \cite{Lukacs1955}. So it is independent of
+\[
+ P=\frac{U-U'V'/V}{U+V'}=\frac U{U+V'}-\frac{V'}{U+V'}\cdot\frac{U'}V ,
+\]
+and $\EE P^k=D_k/\big((v+g-1)^{\underline k}(u+v')_k\big)$. Let $Q$ be the same with $U'$ and $V'$ exchanged, built from an independent copy of the four variables. Then $\EE Q^k=D_k/\big((v+g-1)^{\underline k}(u+u')_k\big)$. Finally let $B$ have the density proportional to $x^{g-1}(1-x)^{v-1}$ on $(0,1)$. Then $\EE B^{-k}=(v+g-1)^{\underline k}/(g-1)^{\underline k}$ for $k\le g-1$. Since
+$\binom{g-1}k/(g-1)^{\underline k}=1/k!$, the product of the three means with $\binom{g-1}k$ is $f_{k+1}^2$. This is \eqref{power}. The exponent $g-1$ is even, and the base is not zero almost everywhere.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:moment}, part 3]
+Here $H=\{c\}$ and $\beta_H=c$. With $j_{k+1}=d+1+k$ and $c=d+g+1$ we have $c-j_{k+1}=g-k$ and $c+j_{k+1}=c+d+1+k$. So for the numbers \eqref{weights}
+\begin{align*}
+ c\,\sigma_0+\sigma_1&=\sum_{k<g}\frac{(-1)^kf_{k+1}^2}{g-k}=\int_0^1t^{g-1}\,\Psi(1/t)\dd t>0,\\
+ c\,\sigma_0-\sigma_1&=\sum_{k<g}\frac{(-1)^kf_{k+1}^2}{c+d+1+k}=\int_0^1t^{c+d}\,\Psi(t)\dd t>0 .
+\end{align*}
+Hence $\sigma_0>0$ and $|\sigma_1|<c\,\sigma_0$. By \cref{prop:five} $\sigma_1\ne0$, and $\mu=\nu=2$. The number $k=c\,\sigma_1/\sigma_0$ satisfies $0<|k|<c^2$.
+\end{proof}
+
+For $(5,6,6)$, $d=2$, $J=4$ one gets $\Psi(z)=1-\frac59z+\frac{35}{99}z^2$. The two integrals are $\frac9{22}$ and $\frac{191}{2178}$, and $k=\frac{12600}{541}$.
+
+\section{Three families}\label{familysec}
+
+\begin{proof}[Proof of \cref{thm:families}]
+\emph{Part 1.} For \eqref{exchange} the shapes \eqref{shapes} are $u=u'=J+1$ and $v=v'=r+1$. So $UV-U'V'$ and its negative have the same distribution, and the odd moments vanish. The hypotheses \eqref{range} and \eqref{candidate} are clear.
+
+\emph{Part 2.} For formal power series \eqref{D} says that
+\begin{equation}\label{product}
+ \frac{D_g(u,v;u',v')}{g!}=[w^g]\;{}_2F_0(u,v;w)\;{}_2F_0(u',v';-w),\qquad{}_2F_0(u,v;w)=\sum_k\frac{(u)_k(v)_k}{k!}\,w^k .
+\end{equation}
+Let $(u',v')=(u+3,v-1)$, and put $\al=u$, $\bet=v-1$, $F(w)={}_2F_0(\al,\bet;w)$ and $\theta=w\frac{\dd}{\dd w}$. Then $\theta F=w(\theta+\al)(\theta+\bet)F$, and the two factors are
+\[
+ {}_2F_0(u,v;w)=\frac1\bet(\theta+\bet)F(w),\qquad{}_2F_0(u',v';-w)=\frac1{(\al)_3}(\theta+\al)(\theta+\al+1)(\theta+\al+2)F(-w).
+\]
+Here we assume $\bet\ne0$. The case $\bet=0$ follows by continuity. With the differential equation we can write both as combinations of $F$ and $\theta F$ with coefficients in $\mathbb C[w^{-1}]$. So we need the coefficients of four products. Let
+\[
+\begin{gathered}
+ S=F(w)F(-w),\qquad R_2=\theta F(w)\cdot\theta F(-w),\\
+ R_1=\theta F(w)\cdot F(-w)-F(w)\cdot\theta F(-w).
+\end{gathered}
+\]
+The differential equation gives
+\begin{equation}\label{SR}
+ (\theta+\al+\bet)R_1=\frac{\theta S}w,\qquad2R_2=\theta^2S-\frac{R_1}w+(\al+\bet)\theta S+2\al\bet S,\qquad(\theta+2\al+2\bet)R_2=-\al\bet\,\theta S .
+\end{equation}
+Here $S$ and $R_2$ are even and $R_1$ is odd. If we eliminate $R_1$ and $R_2$, we get a recurrence with two terms, and hence Bailey's formula \cite{Bailey1928}
+\begin{equation}\label{bailey}
+ [w^{2\ell}]\,S=\frac{(\al)_\ell\,(\bet)_\ell\,(\al+\bet+\ell)_\ell}{\ell!} .
+\end{equation}
+So for odd $g=2\ell+1$ the coefficient in \eqref{product} is \eqref{bailey} times a rational function of $\al,\bet,\ell$. It can be computed in finitely many steps, and this is \eqref{closed}. We did this step with a computer algebra system, for general $\ell$.
+
+\emph{Part 3.} Let $x\equiv7\pmod{13}$. Then $x=13v-6$, and \eqref{pell} says $y^2=13v^2-12v$. This is the discriminant of the quadratic equation $u^2-5uv+3v^2+6u-12v+9=0$ for $u$, and $u=\frac12(5v-6+y)$ is a solution. Here $g=u'-v'-v=u-2v+4$. If one inserts this in $\Phi_g$, the cubic polynomial splits,
+\begin{equation}\label{split}
+ \Phi_{u-2v+4}(u,v)=(u+2)\,(u^2-5uv+3v^2+6u-12v+9).
+\end{equation}
+So $\Phi_g=0$, and by \eqref{closed} $D_g=0$. Let $x\equiv6\pmod{13}$. Then $x=13v'-20$, and $y^2=13v'^2-40v'+28$. For odd $g$ we have $D_g(u'+3,v'-1;u',v')=-D_g(u',v';u'+3,v'-1)$. Now $g=u'-2v'+1$, and
+\begin{equation}\label{split2}
+ \Phi_{u'-2v'+1}(u',v')=u'\,(u'^2-5u'v'+3v'^2+8u'-10v'+9).
+\end{equation}
+Again the chosen $u'$ is a zero. In both cases all shapes are positive, $b-c=v-1\ge0$, and \eqref{candidate} holds. So \cref{thm:moment} applies.
+
+It remains to show that there are infinitely many solutions with odd $g$. The number $\epsilon=649+180\sqrt{13}$ has the norm $649^2-13\cdot180^2=1$. Multiply $x+y\sqrt{13}$ by $\epsilon^2$. Since $649\equiv-1\pmod{13}$, the residue of $x$ modulo $13$ does not change. Since $\epsilon\equiv1+4\sqrt{13}$ and $\epsilon^2\equiv1$ modulo $8$, the residues of $x$ and $y$ modulo $8$ do not change. So the residue of $v$ or $v'$ modulo $8$ does not change either. In the first
+case $2g=v+2+y$, and in the second case $2g=v'-6+y$. So the residue of $g$ modulo $4$ is the same, and $g$ stays odd. We start with $(33,9)$, where $v=3$ and $g=7$, and with $(357,99)$, where $v'=29$ and $g=61$.
+\end{proof}
+
+\section{The numbers}\label{numbers}
+
+The proofs use one computation, the symbolic step for \eqref{closed}. Everything else in this section is a test. The program \texttt{exceptions.py} builds the matrices from spin matrices and computes modulo the prime $134217689$. Polynomials, moments and the numbers $k$ are computed with exact fractions.
+
+\paragraph{All exceptions with small spins.}
+Codex searched all vertices with outer spins up to $\frac{13}2$ for which $W$ is neither zero nor all of $V[m]$. These are $44204$ cases, with every choice of $d$ among the spins and without the hypothesis \eqref{range}. We ran its program again and got the same output. There are exactly $13$ exceptions. Our own program confirms for them the dimensions, the two eigenstates, the number $k$ and the true state $xyv$.
+\begin{center}\small
+\begin{tabular}{lcccccccc}
+\toprule
+$a,b,c$&$d$&$J$&$g$&$2Q$&$k$&$\dim V[m]$&conditions&states\\
+\midrule
+$1,5,3$&$0$&$6$&$1$&$0$&$15/7$&$9$&$4$&$3$\\
+$1,\frac72,4$&$0$&$\frac{11}2$&$1$&$0$&$28/13$&$9$&$4$&$3$\\[2pt]
+$\frac32,\frac72,\frac52$&$\half$&$3$&$1$&$225/8$&$15/4$&$18$&$9$&$8$\\[2pt]
+$\frac32,\frac{11}2,\frac92$&$\half$&$5$&$1$&$549/8$&$147/32$&$26$&$9$&$8$\\[2pt]
+$2,3,3$&$1$&$2$&$1$&$72$&$6$&$28$&$14$&$13$\\
+$2,6,4$&$1$&$4$&$1$&$168$&$7$&$39$&$15$&$14$\\
+$2,\frac{11}2,5$&$1$&$\frac{15}2$&$1$&$8$&$2076/323$&$25$&$16$&$15$\\[2pt]
+$3,\frac72,4$&$2$&$\frac32$&$1$&$288$&$12$&$47$&$20$&$19$\\[2pt]
+$3,6,4$&$2$&$5$&$1$&$288$&$12$&$53$&$33$&$32$\\
+$\frac72,\frac{11}2,\frac92$&$\frac52$&$4$&$1$&$3969/8$&$63/4$&$69$&$42$&$41$\\[2pt]
+$4,\frac{11}2,5$&$3$&$\frac72$&$1$&$800$&$20$&$83$&$48$&$47$\\[2pt]
+$5,6,6$&$2$&$4$&$3$&$1008$&$12600/541$&$109$&$44$&$43$\\
+$5,6,6$&$4$&$3$&$1$&$1800$&$30$&$112$&$58$&$57$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The column \emph{conditions} has the dimension of the common kernel of all conditions. All $13$ satisfy \eqref{range}. In eight of them $c=a+1$. The other five have $d=a-1$ and belong to \cref{thm:two}.
+
+\paragraph{The image.}
+\Cref{thm:image} was tested in $2925$ spaces. In $1368$ of them $W$ is smaller than $V[m]$. There the images of the reflected conditions span $W$, and one random combination of them was always enough.
+
+\paragraph{One more spin.}
+For $26$ choices of four numbers, some of them negative or fractions, the algebras of \cref{add} were computed with Gr\"obner bases. The products $I'\delta$ vanish, and in part 3 there is always equality.
+
+\paragraph{Two spins.}
+\Cref{thm:two} was tested for $20$ zeros $\pi_n(a)=0$. In $8$ of them the other two spins do not satisfy \eqref{range}, for instance $(\frac32,2,\frac{17}2)$, $d=\half$, $J=\frac{15}2$. In $446$ cases without a zero the local dimension is at most two.
+
+\paragraph{Moments.}
+For $b\le8$ the determinant, the moment \eqref{D} and the Hahn polynomial \eqref{hahn} were compared in $1344$ cases. For $b\le60$ there are $425$ zeros. The identity \eqref{power} was checked in the cases with $g\le15$, coefficient by coefficient. In all $425$ cases
+\begin{equation}\label{sharper}
+ d+1\le\frac{\sigma_1}{\sigma_0}\le a .
+\end{equation}
+This would be clear if all weights \eqref{weights} were positive. We can only prove $|\sigma_1/\sigma_0|<c$.
+
+\paragraph{Zeros with $g\ge3$.}
+For $b\le165$ there are $1759$ of them, and $1750$ are in the family \eqref{exchange}. The others are these.
+\begin{center}\small
+\begin{tabular}{rcccl}
+\toprule
+$g$&$a,b,c$&$d$&$J$&shapes $(u,v;u',v')$\\
+\midrule
+$7$&$\frac{23}2,\frac{29}2,\frac{25}2$&$\frac92$&$11$&$(9,3;12,2)$, \cref{thm:families}\\[2pt]
+$37$&$76,92,77$&$39$&$67$&$(65,16;68,15)$, \cref{thm:families}\\
+$61$&$135,163,136$&$74$&$117$&$(121,28;118,29)$, \cref{thm:families}\\[2pt]
+$3$&$\frac{47}2,\frac{55}2,\frac{49}2$&$\frac{41}2$&$15$&$(34,4;16,9)$\\[2pt]
+$3$&$27,28,28$&$24$&$9$&$(44,1;10,6)$\\
+$3$&$29,\frac{59}2,30$&$26$&$\frac{15}2$&$(49,\half;\frac{17}2,5)$\\[2pt]
+$3$&$73,87,74$&$70$&$48$&$(110,14;49,32)$\\
+$3$&$\frac{173}2,\frac{177}2,\frac{175}2$&$\frac{167}2$&$21$&$(152,2;22,17)$\\[2pt]
+$3$&$120,126,121$&$117$&$40$&$(204,6;41,32)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Further solutions of \eqref{pell} give $g=113,691,1217$. We checked $D_g=0$ for these exactly.
+
+\paragraph{Open.}
+We do not know whether $\mu$ or $\nu$ can be larger than two in \cref{thm:three}, and whether there is an exception with $g>1$ and $c>a+1$. We have no result for levels at which $q$ vanishes on all of $-c,\dots,c$, and none for $b<c-\half$ and $g>1$. There is an exception of the last kind, even with $g=2$. Codex found it after its five papers were finished, and we checked it. It has the outer spins $\frac{17}2,8,\frac{19}2$ and $d=\frac{13}2$, and $J=\frac32$. The conditions leave $56$ states, and $55$ are true. Is \eqref{sharper} always true? For $g=3$ the zeros are the points of a cubic surface. Are there zeros with $g\ge5$ outside the three families of \cref{thm:families}?
+
+\section{How the results were found, and the use of AI}\label{history}
+
+While I was preparing \cite{Last}, I passed the exception \eqref{first} on to a session of OpenAI's Codex that works on my own computer. Codex had asked before whether all conditions together always cut out the true states. It answered with a series of five papers. They contain \cref{thm:image}, \cref{thm:two} for $b\ge c$ and $c-a$, $b-a$ positive integers, \cref{thm:three}, \cref{thm:moment} and the first part of \cref{thm:families}. Codex also made the search for small
+spins and found the first four of the irregular zeros. Separate Codex sessions reviewed each paper. At the end Codex left open \eqref{sharper}, longer intervals $H$, and levels at which $q$ vanishes on all of $-c,\dots,c$.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the five papers line by line and found no error in them. It joined them to this one, with the notation of \cite{Last}, and it changed several proofs. \Cref{thm:image} is now a short consequence of two theorems of \cite{Last}. \Cref{add} replaces a longer calculation with raising operators, and the proof of \cref{thm:three} uses the theorem of Macaulay. Claude proved \cref{thm:two} for all spins $b,c$, with the
+method of \cite[Section 6]{Last}. It noticed the connection with the continuous Hahn polynomials and with products of hypergeometric series. From there it found that the irregular zeros with $g=7$, $37$ and $61$ belong to Pell's equation, and it proved parts 2 and 3 of \cref{thm:families}. It wrote the program and made the figures. It searched the literature, and the outside references are its work. Then a separate Claude session checked \cref{spinsec,twosec,threesec,momentsec,fivesec,familysec} without knowing the program, and it tested the theorems with programs of its own. It found no gap in the proofs. One wrong remark in \cref{intro} and a few sentences were corrected.
+The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Bailey1928}
+W.~N. Bailey, Products of generalized hypergeometric series, \emph{Proc. London Math. Soc.} (2) 28 (1928) 242--254;
+doi:\href{https://doi.org/10.1112/plms/s2-28.1.242}{10.1112/plms/s2-28.1.242}.
+
+\bibitem{Bass1963}
+H.~Bass, On the ubiquity of Gorenstein rings, \emph{Math. Z.} 82 (1963) 8--28;
+doi:\href{https://doi.org/10.1007/BF01112819}{10.1007/BF01112819}.
+
+\bibitem{BrudnoLouck1985}
+S.~Brudno and J.~D. Louck, Nontrivial zeros of weight $1$ $3j$ and $6j$ coefficients: Relation to Diophantine equations of equal sums of like powers, \emph{J. Math. Phys.} 26 (1985) 2092--2095;
+doi:\href{https://doi.org/10.1063/1.526832}{10.1063/1.526832}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Direction}
+J.~Z. Fitch, What one direction remembers, draft (January 2027);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Last}
+J.~Z. Fitch, The last condition, draft (January 2027);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{GKR2005}
+W.~Groenevelt, E.~Koelink and H.~Rosengren, Continuous Hahn functions as Clebsch--Gordan coefficients, in: \emph{Theory and Applications of Special Functions}, Developments in Mathematics 13, Springer 2005, 221--284;
+doi:\href{https://doi.org/10.1007/0-387-24233-3_11}{10.1007/0-387-24233-3\_11}.
+
+\bibitem{KLS2010}
+R.~Koekoek, P.~A. Lesky and R.~F. Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their $q$-Analogues}, Springer 2010;
+doi:\href{https://doi.org/10.1007/978-3-642-05014-5}{10.1007/978-3-642-05014-5}.
+
+\bibitem{KVdJ1998}
+H.~T. Koelink and J.~Van der Jeugt, Convolutions for orthogonal polynomials from Lie and quantum algebra representations, \emph{SIAM J. Math. Anal.} 29 (1998) 794--822;
+doi:\href{https://doi.org/10.1137/S003614109630673X}{10.1137/S003614109630673X}.
+
+\bibitem{LouckStein1987}
+J.~D. Louck and P.~R. Stein, Weight-$2$ zeros of $3j$ coefficients and the Pell equation, \emph{J. Math. Phys.} 28 (1987) 2812--2823;
+doi:\href{https://doi.org/10.1063/1.527731}{10.1063/1.527731}.
+
+\bibitem{Lukacs1955}
+E.~Lukacs, A characterization of the gamma distribution, \emph{Ann. Math. Statist.} 26 (1955) 319--324;
+doi:\href{https://doi.org/10.1214/aoms/1177728549}{10.1214/aoms/1177728549}.
+
+\bibitem{MTV2009}
+E.~Mukhin, V.~Tarasov and A.~Varchenko, Schubert calculus and representations of the general linear group, \emph{J. Amer. Math. Soc.} 22 (2009) 909--940;
+doi:\href{https://doi.org/10.1090/S0894-0347-09-00640-7}{10.1090/S0894-0347-09-00640-7}.
+
+\bibitem{Pain2020}
+J.-C. Pain, Some properties of Wigner $3j$ coefficients: non-trivial zeros and connections to hypergeometric functions, \emph{Eur. Phys. J. A} 56 (2020) 296;
+doi:\href{https://doi.org/10.1140/epja/s10050-020-00303-9}{10.1140/epja/s10050-020-00303-9}.
+
+\bibitem{RVRR1993}
+J.~Raynal, J.~Van der Jeugt, K.~Srinivasa Rao and V.~Rajeswari, On the zeros of $3j$ coefficients: polynomial degree versus recurrence order, \emph{J. Phys. A: Math. Gen.} 26 (1993) 2607--2623;
+doi:\href{https://doi.org/10.1088/0305-4470/26/11/011}{10.1088/0305-4470/26/11/011}.
+
+\end{thebibliography}
+
+\end{document}

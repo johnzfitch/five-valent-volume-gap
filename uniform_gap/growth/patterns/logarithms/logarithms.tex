@@ -1,0 +1,640 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Logarithms at the Physical Boundary},pdfauthor={John Zachary Fitch},
+  pdfsubject={The directions that no angular mean of a zero mode can contain, for two equal differences of the outer spins: logarithms at one end, exact orders at the other, and more zeros than one expects},
+  pdfkeywords={loop quantum gravity, volume operator, Volterra equation of the third kind, logarithmic expansion, monodromy, Clausen's formula, ball arithmetic, Wronskian,
+  MSC 2020 45D05, 34M35, 33C20, 65G20, 81Q10}}
+
+\providecommand{\R}{}\renewcommand{\R}{\mathcal R}
+\providecommand{\N}{}\renewcommand{\N}{\mathcal N}
+\providecommand{\J}{}\renewcommand{\J}{\mathcal J}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[2]{\langle #1,#2\rangle}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\CT}{}\renewcommand{\CT}{\operatorname{CT}}
+\providecommand{\FP}{}\renewcommand{\FP}{\operatorname{FP}}
+\providecommand{\hg}{}\renewcommand{\hg}{{}_2F_1}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\cL}{}\renewcommand{\cL}{L}
+\providecommand{\lm}{}\renewcommand{\lm}{\varpi}
+
+\begin{document}
+
+\begin{center}
+\estitle{Logarithms at the Physical Boundary}\\[4pt]
+\essubtitle{More zeros than expected, and still the right orders at infinity}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} On the left end of the five-spin half-strip the angular mean of a zero mode can be any function, except for $n$ missing directions. We study these directions if the two differences of the outer spins are equal, $m=n$. Earlier numbers suggested that they can have more zeros than one expects from a space of
+dimension $n$. We prove this. For $n=3,4,5$ there are missing directions with at least $4$, $6$ and $8$ zeros. Nevertheless their orders at infinity are exactly $2,4,\dots,2n$, as conjectured. Both facts are certified with ball arithmetic and explicit error bounds. For every $n$ we describe the behaviour at the physical boundary. Only one direction is analytic there. The
+others have logarithms, and a turn around the boundary acts on the whole space as a single Jordan block. This is so because a certain hypergeometric series is a square. For $n=3$ and $n=4$ we also prove that a Wronskian determinant is positive on the whole interval. For $n\le9$ it follows a simple law in numbers. If the law holds in general, it gives the orders at infinity for all
+equal pairs.
+
+\smallskip\noindent\textsc{MSC 2020.} 45D05 (primary); 34M35, 33C20, 65G20, 81Q10.
+\end{quote}
+
+\section{The missing directions between the two ends}\label{intro}
+
+Let the common spin of a five-valent vertex be integral and grow like the square root of the four outer spins. The equal-weight volume operator then tends to a differential operator on a half-strip with the coordinates $s>0$ and $0<t<\pi$. This paper continues \cite{Orders}. There, and in \cite{Boundary}, one finds the operator and the following question. Which functions of $s$ are the mean over the
+angle $t$ of a zero mode? All functions in $L^2(0,\infty)$ are, except for finitely many directions. If $m\le n$ are the differences within the two pairs of outer spins, then the functions that occur form a closed subspace of codimension $n$ \cite[Theorem 1.1]{Boundary}. Its orthogonal complement $\N$ is the space of the \emph{missing directions}, which are called obstructions in \cite{Orders}.
+
+In this paper the two differences are equal, $m=n\ge1$. We use the variable
+\begin{equation}\label{x}
+ x=\tanh s,\qquad0<x<1 .
+\end{equation}
+The physical boundary is at $x=0$ and infinity at $x=1$. Three facts are known. At the physical boundary each $h\ne0$ in $\N$ is $\alpha x^{2i}(1+o(1))$ with $\alpha\ne0$ and $0\le i<n$, and each $i$ occurs. At infinity $h$ is analytic in $z^2=\ee^{-2s}$. And $\N$ has $n$ different orders $d_1<\dots<d_n=D$ of vanishing in $z$ there, with $d_j\ge2j$ \cite[Theorems 1.1 and 1.3, Proposition 7.1]{Orders}. The conjecture is
+that $d_j=2j$, so $D=2n$. This was proved for $n=1$ and $n=2$. The number $D$ decides how expensive it is to prescribe the mean on a long interval \cite[Theorem 1.4]{Orders}.
+
+For $n\le2$ more is true. A real $h\ne0$ in $\N$ has at most $n-1$ zeros in $(0,\infty)$. If this were so for all $n$, it would explain the orders at infinity. But for $n=3$ floating point calculations found three zeros \cite[Section 11]{Orders}.
+
+\subsection{Logarithms}
+
+Put
+\begin{equation}\label{nu}
+ \nu=n-\half,\qquad\lambda=\nu(\nu+1)=n^2-\tfrac14 .
+\end{equation}
+The behaviour at $x=0$ is governed by two functions,
+\begin{equation}\label{M01}
+ M_0(l)=\frac{\Gamma(b)^2}{2\,\Gamma(b-\nu)\,\Gamma(b+\nu+1)}\Big|_{b=\frac{l+1}2},\qquad M_1(l)=\frac{\lambda}{2b(b+1)}\;{}_3F_2\Big({1-\nu,\,\nu+2,\,\tfrac32\atop2,\;b+2};1\Big)\Big|_{b=\frac{l+2}2}.
+\end{equation}
+The zeros of $M_0$ on $l\ge0$ are $0,2,\dots,2n-2$, and they are simple.
+
+\begin{theorem}{Logarithms at the physical boundary}{logs}
+Let $m=n\ge1$.
+\begin{enumerate}
+\item For small $x$ every $h\in\N$ is a finite sum of terms $(\log x)^k\,\phi_k(x)$ with convergent power series $\phi_k$.
+\item If $h$ has the leading power $x^{2i}$, then the highest power of $\log x$ in $h$ is exactly $(\log x)^{n-1-i}$.
+\item If $h=x^{2i}(1+o(1))$ and $i<n-1$, then the coefficient of $x^{2i+2}\log x$ in $h$ is
+\begin{equation}\label{beta}
+ \beta_i=\frac{M_1(2i)\,M_1(2i+1)}{M_0(2i+1)\,M_0'(2i+2)}<0 .
+\end{equation}
+\item Analytic continuation once around $x=0$ maps $\N$ to itself. This map is a single Jordan block of size $n$ with the eigenvalue one.
+\end{enumerate}
+\end{theorem}
+
+So up to a factor there is only one missing direction that is analytic at the physical boundary. It is the one that vanishes there to the highest order, $x^{2n-2}$. For $n=2$ one has $\beta_0=-26.66786\dots$, and for $n=3$ the two numbers are $-52.559\dots$ and $-702.53\dots$.
+
+The expansion also contains odd powers of $x$. If $h=1+c_1x+\cdots$, then
+\begin{equation}\label{c1}
+ c_1=-\frac{M_1(0)}{M_0(1)}=(-1)^n\;\frac{\lambda^2}4\;\frac{\Gamma(\frac\nu2)^2}{\Gamma(\frac{\nu+3}2)^2} .
+\end{equation}
+By Stirling's formula $|c_1|-2n$ tends to zero for large $n$. For $n=1$ the coefficient is a classical number. The only missing direction is $h=1-\frac{\lm^2}\pi\,x+\cdots$ with the lemniscate constant $\lm=\Gamma(\frac14)^2/(2\sqrt{2\pi})=2.62205\dots$.
+
+\subsection{Zeros and orders}
+
+\begin{theorem}{Three certified cases}{cases}
+For $(m,n)=(3,3)$, $(4,4)$ and $(5,5)$ the orders at infinity are exactly $2,4,\dots,2n$. In particular $D=2n$. In each case there is a real $h\in\N$ with at least $2n-2$ different zeros in $(0,\infty)$.
+\end{theorem}
+
+So for $n=3$ there is a direction with four zeros, and not only three. For $n\ge3$ the number of zeros does not explain the orders, and the two questions are separate. \Cref{fig:zeros} shows one example for each $n$. We do not know the largest possible number of zeros.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,y=.3cm]
+ \begin{scope}[shift={(0,-0.0)}]
+  \draw[esPlotGrid] (0,-4.2) rectangle (12.880,4.2);
+  \draw[esPlotGrey] (0,0)--(12.880,0);
+  \draw[esPlotGrey] (0,-3.602)--(-.08,-3.602); \node[esPlotInk,left] at (-.1,-3.602) {$-100$};
+  \draw[esPlotGrey] (0,-1.602)--(-.08,-1.602); \node[esPlotInk,left] at (-.1,-1.602) {$-1$};
+  \draw[esPlotGrey] (0,0)--(-.08,0); \node[esPlotInk,left] at (-.1,0) {$0$};
+  \draw[esPlotGrey] (0,1.602)--(-.08,1.602); \node[esPlotInk,left] at (-.1,1.602) {$1$};
+  \draw[esPlotGrey] (0,3.602)--(-.08,3.602); \node[esPlotInk,left] at (-.1,3.602) {$100$};
+  \draw[esPlotGrey] (1.610,-4.2)--(1.610,-4.45);
+  \draw[esPlotGrey] (2.277,-4.2)--(2.277,-4.45);
+  \draw[esPlotGrey] (3.220,-4.2)--(3.220,-4.45);
+  \draw[esPlotGrey] (5.091,-4.2)--(5.091,-4.45);
+  \draw[esPlotGrey] (7.200,-4.2)--(7.200,-4.45);
+  \draw[esPlotGrey] (10.182,-4.2)--(10.182,-4.45);
+  \draw[esPlotGrey] (12.471,-4.2)--(12.471,-4.45);
+  \draw[esPlotWine,line width=1pt] plot coordinates {(0.322,1.594) (0.527,1.559) (0.671,1.489) (0.790,1.363) (0.893,1.125) (0.986,0.406) (1.070,-0.979) (1.148,-1.310) (1.222,-1.470) (1.291,-1.551) (1.356,-1.571) (1.419,-1.522) (1.479,-1.353) (1.536,-0.610) (1.592,1.377) (1.645,1.787) (1.697,2.039) (1.748,2.227) (1.797,2.379) (1.844,2.508) (1.891,2.620) (1.936,2.719) (1.980,2.808) (2.024,2.888) (2.066,2.961) (2.108,3.028) (2.149,3.090) (2.189,3.147) (2.228,3.200) (2.267,3.249) (2.304,3.294) (2.342,3.337) (2.378,3.376) (2.415,3.413) (2.450,3.448) (2.486,3.480) (2.520,3.510) (2.555,3.539) (2.588,3.565) (2.622,3.590) (2.654,3.613) (2.687,3.634) (2.719,3.654) (2.751,3.672) (2.782,3.689) (2.814,3.705) (2.844,3.720) (2.875,3.733) (2.904,3.746) (2.934,3.757) (2.963,3.767) (2.993,3.776) (3.021,3.784) (3.050,3.791) (3.078,3.797) (3.107,3.802) (3.134,3.806) (3.162,3.809) (3.189,3.811) (3.217,3.812) (3.243,3.813) (3.269,3.812) (3.296,3.811) (3.322,3.809) (3.349,3.805) (3.374,3.801) (3.400,3.796) (3.425,3.790) (3.451,3.783) (3.475,3.775) (3.501,3.765) (3.525,3.755) (3.550,3.744) (3.574,3.731) (3.599,3.717) (3.622,3.702) (3.646,3.685) (3.670,3.667) (3.694,3.647) (3.717,3.625) (3.741,3.601) (3.763,3.575) (3.787,3.546) (3.809,3.514) (3.832,3.479) (3.855,3.440) (3.877,3.395) (3.899,3.345) (3.922,3.287) (3.944,3.218) (4.055,2.196) (4.163,-3.143) (4.269,-3.468) (4.371,-3.648) (4.472,-3.769) (4.571,-3.857) (4.667,-3.925) (4.761,-3.977) (4.853,-4.018) (4.944,-4.049) (5.034,-4.074) (5.121,-4.092) (5.207,-4.105) (5.292,-4.113) (5.375,-4.118) (5.458,-4.120) (5.538,-4.118) (5.618,-4.114) (5.697,-4.107) (5.774,-4.098) (5.851,-4.088) (5.926,-4.075) (6.001,-4.061) (6.075,-4.046) (6.147,-4.029) (6.220,-4.011) (6.290,-3.992) (6.361,-3.971) (6.430,-3.950) (6.499,-3.928) (6.567,-3.905) (6.635,-3.882) (6.701,-3.857) (6.767,-3.832) (6.833,-3.806) (6.898,-3.780) (6.962,-3.753) (7.025,-3.726) (7.088,-3.698) (7.151,-3.669) (7.214,-3.640) (7.275,-3.611) (7.336,-3.581) (7.395,-3.551) (7.455,-3.520) (7.514,-3.489) (7.575,-3.458) (7.633,-3.426) (7.691,-3.394) (7.748,-3.361) (7.805,-3.328) (7.861,-3.295) (7.917,-3.261) (7.975,-3.226) (8.031,-3.192) (8.085,-3.157) (8.140,-3.121) (8.193,-3.085) (8.247,-3.049) (8.303,-3.012) (8.356,-2.975) (8.409,-2.937) (8.461,-2.898) (8.513,-2.859) (8.565,-2.819) (8.619,-2.779) (8.670,-2.738) (8.721,-2.696) (8.771,-2.653) (8.821,-2.609) (8.871,-2.564) (8.923,-2.518) (8.973,-2.470) (9.022,-2.421) (9.070,-2.371) (9.119,-2.318) (9.167,-2.264) (9.215,-2.206) (9.265,-2.146) (9.313,-2.083) (9.360,-2.015) (9.407,-1.942) (9.454,-1.862) (9.500,-1.774) (9.549,-1.674) (9.595,-1.557) (9.641,-1.414) (9.687,-1.225) (9.732,-0.929) (9.777,-0.177) (9.825,0.788) (9.870,1.086) (9.914,1.247) (9.958,1.354) (10.003,1.431) (10.047,1.489) (10.090,1.535) (10.136,1.572) (10.180,1.602) (10.223,1.626) (10.266,1.646) (10.309,1.663) (10.351,1.676) (10.396,1.687) (10.439,1.695) (10.481,1.701) (10.523,1.706) (10.565,1.710) (10.606,1.712) (10.650,1.713) (10.691,1.712) (10.733,1.711) (10.774,1.709) (10.814,1.706) (10.855,1.703) (10.898,1.699) (10.938,1.694) (10.979,1.688) (11.019,1.683) (11.059,1.676) (11.098,1.669) (11.138,1.662) (11.180,1.655) (11.219,1.647) (11.258,1.638) (11.297,1.630) (11.336,1.621) (11.375,1.612) (11.416,1.602) (11.455,1.592) (11.493,1.582) (11.531,1.572) (11.569,1.562) (11.607,1.551) (11.648,1.541) (11.685,1.530) (11.723,1.519) (11.760,1.507) (11.798,1.496) (11.835,1.484) (11.875,1.473) (11.912,1.461) (11.949,1.449) (11.985,1.437) (12.022,1.425) (12.059,1.412) (12.095,1.400) (12.134,1.388) (12.170,1.375) (12.206,1.362) (12.242,1.350) (12.278,1.337) (12.314,1.324) (12.352,1.311) (12.387,1.298) (12.423,1.285) (12.458,1.272) (12.494,1.259) (12.529,1.245) (12.566,1.232) (12.601,1.219) (12.636,1.205) (12.671,1.192) (12.706,1.178) (12.740,1.165) (12.777,1.151) (12.811,1.138) (12.845,1.124) (12.880,1.110)};
+  \draw[esPlotInk,fill=white,line width=.7pt] (1.003,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (1.546,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (4.066,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (9.784,0) circle (1.7pt);
+  \node[esPlotInk,right] at (12.980,0) {$n=3$};
+ \end{scope}
+ \begin{scope}[shift={(0,-10.2)}]
+  \draw[esPlotGrid] (0,-4.2) rectangle (12.880,4.2);
+  \draw[esPlotGrey] (0,0)--(12.880,0);
+  \draw[esPlotGrey] (0,-3.602)--(-.08,-3.602); \node[esPlotInk,left] at (-.1,-3.602) {$-100$};
+  \draw[esPlotGrey] (0,-1.602)--(-.08,-1.602); \node[esPlotInk,left] at (-.1,-1.602) {$-1$};
+  \draw[esPlotGrey] (0,0)--(-.08,0); \node[esPlotInk,left] at (-.1,0) {$0$};
+  \draw[esPlotGrey] (0,1.602)--(-.08,1.602); \node[esPlotInk,left] at (-.1,1.602) {$1$};
+  \draw[esPlotGrey] (0,3.602)--(-.08,3.602); \node[esPlotInk,left] at (-.1,3.602) {$100$};
+  \draw[esPlotGrey] (1.610,-4.2)--(1.610,-4.45);
+  \draw[esPlotGrey] (2.277,-4.2)--(2.277,-4.45);
+  \draw[esPlotGrey] (3.220,-4.2)--(3.220,-4.45);
+  \draw[esPlotGrey] (5.091,-4.2)--(5.091,-4.45);
+  \draw[esPlotGrey] (7.200,-4.2)--(7.200,-4.45);
+  \draw[esPlotGrey] (10.182,-4.2)--(10.182,-4.45);
+  \draw[esPlotGrey] (12.471,-4.2)--(12.471,-4.45);
+  \draw[esPlotBlue,line width=1pt] plot coordinates {(0.322,1.606) (0.527,1.600) (0.671,1.581) (0.790,1.551) (0.893,1.511) (0.986,1.460) (1.070,1.395) (1.148,1.314) (1.222,1.208) (1.291,1.062) (1.356,0.836) (1.419,0.371) (1.479,-0.497) (1.536,-0.880) (1.592,-1.077) (1.645,-1.204) (1.697,-1.293) (1.748,-1.357) (1.797,-1.401) (1.844,-1.431) (1.891,-1.446) (1.936,-1.448) (1.980,-1.437) (2.024,-1.412) (2.066,-1.372) (2.108,-1.315) (2.149,-1.235) (2.189,-1.127) (2.228,-0.975) (2.267,-0.750) (2.304,-0.363) (2.342,0.228) (2.378,0.540) (2.415,0.635) (2.450,0.576) (2.486,0.239) (2.520,-0.546) (2.555,-1.001) (2.588,-1.283) (2.622,-1.493) (2.654,-1.663) (2.687,-1.806) (2.719,-1.929) (2.751,-2.038) (2.782,-2.135) (2.814,-2.223) (2.844,-2.303) (2.875,-2.375) (2.904,-2.442) (2.934,-2.503) (2.963,-2.559) (2.993,-2.611) (3.021,-2.658) (3.050,-2.703) (3.078,-2.743) (3.107,-2.781) (3.134,-2.815) (3.162,-2.847) (3.189,-2.876) (3.217,-2.903) (3.243,-2.927) (3.269,-2.949) (3.296,-2.968) (3.322,-2.985) (3.349,-3.000) (3.374,-3.013) (3.400,-3.024) (3.425,-3.033) (3.451,-3.039) (3.475,-3.043) (3.501,-3.046) (3.525,-3.046) (3.550,-3.043) (3.574,-3.039) (3.599,-3.032) (3.622,-3.022) (3.646,-3.009) (3.670,-2.993) (3.694,-2.974) (3.717,-2.951) (3.741,-2.923) (3.763,-2.891) (3.787,-2.852) (3.809,-2.806) (3.832,-2.750) (3.855,-2.681) (3.877,-2.594) (3.899,-2.478) (3.922,-2.311) (3.944,-2.021) (4.055,2.658) (4.163,3.026) (4.269,3.220) (4.371,3.344) (4.472,3.426) (4.571,3.479) (4.667,3.508) (4.761,3.517) (4.853,3.508) (4.944,3.480) (5.034,3.434) (5.121,3.366) (5.207,3.269) (5.292,3.129) (5.375,2.906) (5.458,2.410) (5.538,-2.453) (5.618,-2.905) (5.697,-3.111) (5.774,-3.240) (5.851,-3.331) (5.926,-3.397) (6.001,-3.447) (6.075,-3.484) (6.147,-3.511) (6.220,-3.532) (6.290,-3.545) (6.361,-3.554) (6.430,-3.557) (6.499,-3.557) (6.567,-3.553) (6.635,-3.546) (6.701,-3.536) (6.767,-3.524) (6.833,-3.510) (6.898,-3.493) (6.962,-3.474) (7.025,-3.454) (7.088,-3.432) (7.151,-3.408) (7.214,-3.383) (7.275,-3.356) (7.336,-3.328) (7.395,-3.299) (7.455,-3.269) (7.514,-3.237) (7.575,-3.204) (7.633,-3.170) (7.691,-3.134) (7.748,-3.098) (7.805,-3.060) (7.861,-3.021) (7.917,-2.980) (7.975,-2.938) (8.031,-2.895) (8.085,-2.850) (8.140,-2.803) (8.193,-2.754) (8.247,-2.703) (8.303,-2.650) (8.356,-2.593) (8.409,-2.534) (8.461,-2.471) (8.513,-2.403) (8.565,-2.329) (8.619,-2.249) (8.670,-2.159) (8.721,-2.056) (8.771,-1.935) (8.821,-1.784) (8.871,-1.577) (8.923,-1.228) (8.973,0.394) (9.022,1.283) (9.070,1.538) (9.119,1.684) (9.167,1.783) (9.215,1.855) (9.265,1.911) (9.313,1.954) (9.360,1.989) (9.407,2.018) (9.454,2.041) (9.500,2.060) (9.549,2.075) (9.595,2.087) (9.641,2.097) (9.687,2.105) (9.732,2.111) (9.777,2.115) (9.825,2.118) (9.870,2.119) (9.914,2.120) (9.958,2.119) (10.003,2.117) (10.047,2.115) (10.090,2.112) (10.136,2.108) (10.180,2.103) (10.223,2.098) (10.266,2.092) (10.309,2.086) (10.351,2.079) (10.396,2.072) (10.439,2.064) (10.481,2.056) (10.523,2.048) (10.565,2.039) (10.606,2.030) (10.650,2.021) (10.691,2.012) (10.733,2.002) (10.774,1.992) (10.814,1.982) (10.855,1.971) (10.898,1.960) (10.938,1.950) (10.979,1.939) (11.019,1.927) (11.059,1.916) (11.098,1.905) (11.138,1.893) (11.180,1.881) (11.219,1.869) (11.258,1.857) (11.297,1.845) (11.336,1.833) (11.375,1.820) (11.416,1.808) (11.455,1.795) (11.493,1.783) (11.531,1.770) (11.569,1.757) (11.607,1.744) (11.648,1.731) (11.685,1.718) (11.723,1.705) (11.760,1.692) (11.798,1.678) (11.835,1.665) (11.875,1.652) (11.912,1.638) (11.949,1.625) (11.985,1.611) (12.022,1.598) (12.059,1.584) (12.095,1.570) (12.134,1.557) (12.170,1.543) (12.206,1.529) (12.242,1.515) (12.278,1.501) (12.314,1.487) (12.352,1.473) (12.387,1.459) (12.423,1.445) (12.458,1.431) (12.494,1.417) (12.529,1.403) (12.566,1.389) (12.601,1.375) (12.636,1.361) (12.671,1.346) (12.706,1.332) (12.740,1.318) (12.777,1.304) (12.811,1.289) (12.845,1.275) (12.880,1.261)};
+  \draw[esPlotInk,fill=white,line width=.7pt] (1.444,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (2.328,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (2.497,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (3.966,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (5.496,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (8.966,0) circle (1.7pt);
+  \node[esPlotInk,right] at (12.980,0) {$n=4$};
+ \end{scope}
+ \begin{scope}[shift={(0,-20.4)}]
+  \draw[esPlotGrid] (0,-4.2) rectangle (12.880,4.2);
+  \draw[esPlotGrey] (0,0)--(12.880,0);
+  \draw[esPlotGrey] (0,-3.602)--(-.08,-3.602); \node[esPlotInk,left] at (-.1,-3.602) {$-100$};
+  \draw[esPlotGrey] (0,-1.602)--(-.08,-1.602); \node[esPlotInk,left] at (-.1,-1.602) {$-1$};
+  \draw[esPlotGrey] (0,0)--(-.08,0); \node[esPlotInk,left] at (-.1,0) {$0$};
+  \draw[esPlotGrey] (0,1.602)--(-.08,1.602); \node[esPlotInk,left] at (-.1,1.602) {$1$};
+  \draw[esPlotGrey] (0,3.602)--(-.08,3.602); \node[esPlotInk,left] at (-.1,3.602) {$100$};
+  \draw[esPlotGrey] (1.610,-4.2)--(1.610,-4.45);
+  \node[esPlotInk,below] at (1.610,-4.5) {$0.05$};
+  \draw[esPlotGrey] (2.277,-4.2)--(2.277,-4.45);
+  \node[esPlotInk,below] at (2.277,-4.5) {$0.1$};
+  \draw[esPlotGrey] (3.220,-4.2)--(3.220,-4.45);
+  \node[esPlotInk,below] at (3.220,-4.5) {$0.2$};
+  \draw[esPlotGrey] (5.091,-4.2)--(5.091,-4.45);
+  \node[esPlotInk,below] at (5.091,-4.5) {$0.5$};
+  \draw[esPlotGrey] (7.200,-4.2)--(7.200,-4.45);
+  \node[esPlotInk,below] at (7.200,-4.5) {$1$};
+  \draw[esPlotGrey] (10.182,-4.2)--(10.182,-4.45);
+  \node[esPlotInk,below] at (10.182,-4.5) {$2$};
+  \draw[esPlotGrey] (12.471,-4.2)--(12.471,-4.45);
+  \node[esPlotInk,below] at (12.471,-4.5) {$3$};
+  \draw[esPlotAmber,line width=1pt] plot coordinates {(0.322,1.595) (0.527,1.586) (0.671,1.578) (0.790,1.568) (0.893,1.556) (0.986,1.539) (1.070,1.517) (1.148,1.489) (1.222,1.455) (1.291,1.415) (1.356,1.367) (1.419,1.311) (1.479,1.246) (1.536,1.168) (1.592,1.075) (1.645,0.960) (1.697,0.812) (1.748,0.606) (1.797,0.282) (1.844,-0.173) (1.891,-0.500) (1.936,-0.688) (1.980,-0.808) (2.024,-0.891) (2.066,-0.950) (2.108,-0.991) (2.149,-1.019) (2.189,-1.035) (2.228,-1.040) (2.267,-1.035) (2.304,-1.019) (2.342,-0.991) (2.378,-0.950) (2.415,-0.891) (2.450,-0.810) (2.486,-0.696) (2.520,-0.529) (2.555,-0.263) (2.588,0.121) (2.622,0.446) (2.654,0.651) (2.687,0.788) (2.719,0.885) (2.751,0.955) (2.782,1.004) (2.814,1.037) (2.844,1.055) (2.875,1.060) (2.904,1.051) (2.934,1.027) (2.963,0.988) (2.993,0.929) (3.021,0.846) (3.050,0.729) (3.078,0.559) (3.107,0.300) (3.134,-0.063) (3.162,-0.367) (3.189,-0.544) (3.217,-0.639) (3.243,-0.673) (3.269,-0.647) (3.296,-0.537) (3.322,-0.250) (3.349,0.336) (3.374,0.769) (3.400,1.039) (3.425,1.237) (3.451,1.395) (3.475,1.527) (3.501,1.641) (3.525,1.742) (3.550,1.831) (3.574,1.911) (3.599,1.983) (3.622,2.049) (3.646,2.109) (3.670,2.164) (3.694,2.213) (3.717,2.259) (3.741,2.301) (3.763,2.338) (3.787,2.373) (3.809,2.404) (3.832,2.432) (3.855,2.457) (3.877,2.479) (3.899,2.498) (3.922,2.514) (3.944,2.528) (4.055,2.555) (4.163,2.500) (4.269,2.316) (4.371,1.625) (4.472,-2.192) (4.571,-2.554) (4.667,-2.728) (4.761,-2.821) (4.853,-2.859) (4.944,-2.850) (5.034,-2.791) (5.121,-2.664) (5.207,-2.403) (5.292,-1.013) (5.375,2.395) (5.458,2.703) (5.538,2.871) (5.618,2.978) (5.697,3.049) (5.774,3.095) (5.851,3.120) (5.926,3.130) (6.001,3.125) (6.075,3.107) (6.147,3.077) (6.220,3.033) (6.290,2.974) (6.361,2.899) (6.430,2.802) (6.499,2.673) (6.567,2.490) (6.635,2.181) (6.701,0.378) (6.767,-2.139) (6.833,-2.424) (6.898,-2.581) (6.962,-2.684) (7.025,-2.757) (7.088,-2.811) (7.151,-2.851) (7.214,-2.881) (7.275,-2.902) (7.336,-2.918) (7.395,-2.927) (7.455,-2.933) (7.514,-2.934) (7.575,-2.932) (7.633,-2.927) (7.691,-2.920) (7.748,-2.910) (7.805,-2.898) (7.861,-2.884) (7.917,-2.869) (7.975,-2.852) (8.031,-2.834) (8.085,-2.814) (8.140,-2.793) (8.193,-2.771) (8.247,-2.748) (8.303,-2.724) (8.356,-2.699) (8.409,-2.673) (8.461,-2.647) (8.513,-2.620) (8.565,-2.592) (8.619,-2.563) (8.670,-2.533) (8.721,-2.503) (8.771,-2.473) (8.821,-2.442) (8.871,-2.410) (8.923,-2.377) (8.973,-2.344) (9.022,-2.311) (9.070,-2.277) (9.119,-2.242) (9.167,-2.206) (9.215,-2.170) (9.265,-2.134) (9.313,-2.097) (9.360,-2.059) (9.407,-2.020) (9.454,-1.981) (9.500,-1.940) (9.549,-1.899) (9.595,-1.857) (9.641,-1.814) (9.687,-1.770) (9.732,-1.725) (9.777,-1.679) (9.825,-1.631) (9.870,-1.581) (9.914,-1.530) (9.958,-1.477) (10.003,-1.421) (10.047,-1.363) (10.090,-1.301) (10.136,-1.236) (10.180,-1.165) (10.223,-1.090) (10.266,-1.007) (10.309,-0.914) (10.351,-0.809) (10.396,-0.687) (10.439,-0.539) (10.481,-0.355) (10.523,-0.129) (10.565,0.107) (10.606,0.300) (10.650,0.439) (10.691,0.541) (10.733,0.617) (10.774,0.677) (10.814,0.724) (10.855,0.761) (10.898,0.792) (10.938,0.817) (10.979,0.838) (11.019,0.855) (11.059,0.869) (11.098,0.880) (11.138,0.889) (11.180,0.896) (11.219,0.901) (11.258,0.905) (11.297,0.908) (11.336,0.909) (11.375,0.909) (11.416,0.908) (11.455,0.907) (11.493,0.904) (11.531,0.901) (11.569,0.897) (11.607,0.893) (11.648,0.888) (11.685,0.882) (11.723,0.876) (11.760,0.870) (11.798,0.863) (11.835,0.856) (11.875,0.848) (11.912,0.840) (11.949,0.832) (11.985,0.823) (12.022,0.815) (12.059,0.806) (12.095,0.797) (12.134,0.787) (12.170,0.778) (12.206,0.768) (12.242,0.758) (12.278,0.748) (12.314,0.738) (12.352,0.727) (12.387,0.717) (12.423,0.706) (12.458,0.696) (12.494,0.685) (12.529,0.674) (12.566,0.663) (12.601,0.652) (12.636,0.641) (12.671,0.630) (12.706,0.619) (12.740,0.608) (12.777,0.597) (12.811,0.586) (12.845,0.575) (12.880,0.564)};
+  \draw[esPlotInk,fill=white,line width=.7pt] (1.826,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (2.578,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (3.129,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (3.335,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (4.394,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (5.295,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (6.702,0) circle (1.7pt);
+  \draw[esPlotInk,fill=white,line width=.7pt] (10.546,0) circle (1.7pt);
+  \node[esPlotInk,right] at (12.980,0) {$n=5$};
+ \end{scope}
+ \node[esPlotInk] at (6.440,-26.8) {$s$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:zeros}%
+\schemcap{FIG.\ \theesfig}{A missing direction with at least $4$, $6$ and $8$ zeros for $n=3,4,5$, as a function of $s$. All are normalised to $h(0)=1$. The vertical scale is logarithmic for large values and linear near zero. The horizontal scale is $\sqrt s$, so that the first zeros can be seen.}
+
+\subsection{A determinant}
+
+Let $h_0,\dots,h_{n-1}$ be the basis of $\N$ for which the terms without logarithm satisfy $h_i/(1-x^2)=x^{2i}+\cdots$, with no term $x^{2k}$ for $k<n$, $k\ne i$. Put $f_i=h_i/(1-x^2)$ and
+\begin{equation}\label{wronskian}
+ \cW_n(x)=\det\Big(\frac{x^j}{j!}\,f_i^{(j)}(x)\Big)_{0\le i,j<n}.
+\end{equation}
+By \cref{thm:logs} the logarithms cancel in this determinant, because the continuation around $x=0$ has the determinant one. For small $x$ it is $2^{n(n-1)/2}x^{n(n-1)}(1+\cdots)$. All orders at infinity are as conjectured if and only if $\cW_n(1)\ne0$.
+
+\begin{theorem}{A positive determinant}{positive}
+For $n\le4$ we have $\cW_n(x)>0$ for all $0<x\le1$. So for these $n$ no $h\ne0$ in $\N$ has a zero of the order $n$ or higher at any point of $(0,\infty)$.
+\end{theorem}
+
+For $n\le2$ this is contained in \cite[Theorem 1.2]{Orders}. By \cref{thm:cases} there is a direction with four zeros for $n=3$ and one with six zeros for $n=4$. These zeros can never come together at one point of $(0,\infty)$, whatever path one takes in $\N$.
+
+\paragraph{A law for the determinant.}
+Put
+\begin{equation}\label{C}
+ \cW_n(x)=2^{n(n-1)/2}\;\frac{x^{n(n-1)}}{(1+x)^{2n^2}}\;C_n(x) .
+\end{equation}
+Then $C_n(0)=1$. At $x=1$ the other factors are $2^{-126}\approx10^{-38}$ for $n=9$. But in numbers $C_n(x)$ stays between one half and one for all $n\le9$ and $0<x\le1$. It decreases slowly with $n$ and with $x$ (\cref{numbers}). So we expect that
+\begin{equation}\label{conj}
+ C_n(x)>0\qquad\text{for all }n\ge1,\;0<x\le1 .
+\end{equation}
+This would prove $D=2n$ for all equal pairs. At $x=1$ the factor $(1+x)^{-2n^2}$ is $4^{-n^2}$. The same factor belongs to the determinant of Hilbert's matrix $(1/(i+j-1))$, which is a determinant of moments \cite{Hilbert1894}. There the next factors are $(2\pi)^n$ and $n^{-1/4}$ \cite{DIK2011}, and the numbers $C_n(1)$ seem to decrease like the last one. So perhaps $\cW_n$ is a determinant of moments, too. Then it would be
+clear that it is positive. We have no proof.
+
+\paragraph{How the proofs go.}
+For equal differences the problem on the strip is one linear integral equation for $f=h/(1-x^2)$ \cite[Section 7]{Orders}. We write it on the interval $0<x\le1$ and show that it has exactly $n$ bounded solutions (\cref{interval}). A power $x^l$ is mapped to $M_0(l)x^l+M_1(l)x^{l+1}+\cdots$. At the zeros of $M_0$ one can start a solution. The next zero is two steps higher. There a logarithm is necessary if a certain number is not zero, and this number is \eqref{beta}. It is not zero
+because the series $M_1$ is the mean of a square, by Clausen's formula (\cref{square}). The theorems with $n\le5$ use the expansion on the whole interval. In the variable $x/(1+x)$ it converges well up to $x=1$, and we bound the error by a contraction (\cref{error,certificates,determinant}).
+
+\paragraph{Similar results elsewhere.}
+The integral equation is a Volterra equation of the third kind, which means that its leading coefficient vanishes at one end. Such equations can have solution spaces of a positive dimension \cite{AYB2015}. At $x=0$ the operator is what Vainikko calls a cordial operator. Powers are its eigenfunctions, and its theory is that of a function like our $M_0$ \cite{Vainikko2009}. Logarithms at a resonance are familiar from the method of Frobenius for differential equations. Here
+there seems to be no differential equation of a small order behind the solutions. Ball arithmetic with rigorous error bounds is provided by the library Arb \cite{Johansson2017}.
+
+\paragraph{What is known, and what is new here.}
+Known are the integral equation, the leading powers at $x=0$, the lower bounds at infinity and the cases $n\le2$ \cite{Orders}. New to our knowledge are \cref{thm:logs,thm:cases,thm:positive} and the law \eqref{C}. The paper gives nothing new on the volume gap, and it says nothing on different $m$ and $n$.
+
+\section{The equation on a finite interval}\label{interval}
+
+\subsection{The change of variables}
+
+Let $p(q)=\hg(-\nu,\nu+1;1;q)=\sum_ka_kq^k$, and let $W=\tan^2\vartheta$ with $\vartheta$ uniform on $(0,\pi/2)$. Let $h\in\N$. By \cite[Proposition 7.1]{Orders} the function $g(R)=\frac{c(s)}{2R\sqrt{1+R}}$ with $R=1/\sinh^2s$ and $c=h/(2\sqrt\pi)$ satisfies
+\[
+ \int_R^\infty g(U)\;\EE\,p\Big(\frac{U-R}{U+1+W}\Big)\dd U=0\qquad(R>0).
+\]
+Here $R=x^{-2}-1$, and so $4\sqrt\pi\,g(R)=x^3f(x)$ with $f(x)=h(s)/(1-x^2)$. Insert $U=w^{-2}-1$ and then $w=xt$. The equation becomes
+\begin{equation}\label{T}
+ \cT f(x)=\int_0^1f(xt)\;\EE\,p\Big(\frac{1-t^2}{1+x^2t^2W}\Big)\dd t=0\qquad(0<x<1).
+\end{equation}
+The function $f$ is continuous and bounded on $(0,1]$. Near $x=0$ this follows from the leading powers. Near $x=1$ we have $1-x=2z^2/(1+z^2)$, and $h$ is analytic in $z^2$ and vanishes at $z=0$ \cite[Proposition 7.1]{Orders}. So $f$ is even analytic at $x=1$. If $h$ has the order $d$ in $z$, then $f$ has the order $\frac d2-1$ at $x=1$.
+
+Next we differentiate. Put
+\begin{equation}\label{H}
+ \cK f(x)=\int_0^1f(xt)\,\kappa(x,t)\dd t,\qquad\kappa(x,t)=2\lambda\,\EE\,\frac{H(q)}{1+x^2W},\qquad q=\frac{1-t^2}{1+x^2t^2W},
+\end{equation}
+where $H(q)=-(1-q)\,p'(q)/\lambda=\hg(-\nu,\nu+1;2;q)$. Then
+\begin{equation}\label{K}
+ (x\,\cT f)'=f-\cK f .
+\end{equation}
+For $0\le q<1$ we have $|H|\le1$. Indeed, the equation $q(1-q)H''+2(1-q)H'+\lambda H=0$ gives $\big(H^2+\frac{q(1-q)}\lambda H'^2\big)'=\frac{2q-3}\lambda H'^2\le0$, and the expression is one for $q=0$. So $|\kappa|\le2\lambda$. Since $|p(q)|\le1+C|\log(1-q)|$ and $1-q\ge t^2$, the function $x\,\cT f$ tends to zero for $x\to0$ if $f$ is bounded. Hence for bounded continuous functions the equations $\cT f=0$ and $f=\cK f$ are equivalent.
+
+\subsection{\texorpdfstring{There are exactly $n$ solutions}{There are exactly n solutions}}
+
+\begin{lemma}[Dimension]\label{dimension}
+The space of bounded continuous solutions of \eqref{T} on $(0,1]$ has the dimension $n$. It consists of the functions $h/(1-x^2)$ with $h\in\N$.
+\end{lemma}
+\begin{proof}
+The space $\N$ has the dimension $n$. So we have to show that there are at most $n$ independent solutions. Fix $0<\delta<1$. For $0<\varepsilon\le1$ let $X_\varepsilon$ be the space of continuous functions on $(0,\varepsilon]$ with the norm $\sup x^\delta|f(x)|<\infty$.
+
+\emph{The model.} Let $\cK_0$ be the operator with the kernel $\kappa_0(t)=\kappa(0,t)=2\lambda H(1-t^2)$. It maps $x^l$ to $\hat\kappa(l)\,x^l$ with $\hat\kappa(l)=\int_0^1t^l\kappa_0(t)\dd t$. By \eqref{K} for $x\to0$ we have $1-\hat\kappa(l)=(l+1)\,M_0(l)$ with
+\[
+ M_0(l)=\int_0^1t^l\,p(1-t^2)\dd t .
+\]
+This is the function in \eqref{M01}, see \cref{actions} below. Its zeros with $\operatorname{Re}l\ge-\delta$ are $0,2,\dots,2n-2$. Let $l_0$ be one of them and $\kappa_1(t)=t^{-l_0-1}\int_0^tr^{l_0}\kappa_0(r)\dd r$. This is a bounded function, and
+\[
+ \int_0^1t^l\kappa_1(t)\dd t=\int_0^1r^{l_0}\kappa_0(r)\,\frac{1-r^{l-l_0}}{l-l_0}\dd r=\frac{1-\hat\kappa(l)}{l-l_0},
+\]
+since $\hat\kappa(l_0)=1$. So $(l+1)(1-\hat\kappa(l))/(l-l_0)=1-\hat\kappa(l)+(l_0+1)\,\hat\kappa_1(l)$ is again one minus the transform of a bounded function. After $n$ steps
+\[
+ 1-\hat\kappa(l)=\big(1-\hat\omega(l)\big)\prod_{i<n}\frac{l-2i}{l+1}
+\]
+with a bounded function $\omega$. The same product formula holds for the operators, because the transform determines the kernel. Since the zeros of $M_0$ are simple, $1-\hat\omega$ has no zero with $\operatorname{Re}l\ge-\delta$. So the operator $f\mapsto f-\int_0^1f(xt)\,\omega(t)\dd t$ is invertible on $X_\varepsilon$. To see this, put $x=\varepsilon\ee^{-\tau}$, $t=\ee^{-\sigma}$, $F(\tau)=x^\delta f(x)$ and $k(\sigma)=\ee^{(\delta-1)\sigma}\omega(\ee^{-\sigma})$.
+The operator becomes $F(\tau)\mapsto F(\tau)-\int_0^\infty F(\tau+\sigma)\,k(\sigma)\dd\sigma$. By the theorem of Paley and Wiener for the half-line \cite[Chapter 2, Theorem 4.1]{GLS1990} $k$ has an integrable resolvent. Integrals of this form multiply like the convolutions of their kernels, so the resolvent gives the inverse. The factor $\frac{l-2i}{l+1}$ belongs to the operator
+$f\mapsto f-\frac{2i+1}x\int_0^xf$. With $u=\int_0^xf$ the equation $f-\frac{2i+1}x\int_0^xf=g$ is $u'-\frac{2i+1}xu=g$. Its solutions are $u=x^{2i+1}\big(c-\int_x^\varepsilon g(w)w^{-2i-1}\dd w\big)$. They give $f=u'\in X_\varepsilon$ with one free constant. So this operator is onto, and its kernel has the dimension one. Hence $1-\cK_0$ is onto on $X_\varepsilon$, and its kernel has the dimension $n$. The map $f(x)\mapsto f(\varepsilon x)$ identifies $X_\varepsilon$ with $X_1$, up to a constant factor in the norm, and it commutes with $\cK_0$. So $1-\cK_0$ has a right inverse whose norm does not depend on $\varepsilon$.
+
+\emph{Small $x$.} We have $\frac1{1+x^2W}\to1$ and $q\to1-t^2$ for $x\to0$. The derivative of $H$ has only a logarithmic singularity at $q=1$, so $H$ is H\"older continuous with the exponent $\half$. Since $|q-(1-t^2)|\le x^2W/(1+x^2W)$, we get
+\[
+ |\kappa(x,t)-\kappa_0(t)|\le C\;\EE\Big(\frac{x^2W}{1+x^2W}\Big)^{1/2},
+\]
+and this tends to zero. So the norm of $\cK-\cK_0$ on $X_\varepsilon$ tends to zero with $\varepsilon$. If it is small enough, then $1-\cK$ is onto, too, and its kernel also has the dimension $n$.
+
+\emph{All $x$.} A solution on $(0,1]$ is determined by its values on $(0,\varepsilon]$, because $f=\cK f$ is an ordinary Volterra equation for $x\ge\varepsilon$.
+\end{proof}
+
+\section{A square and a chain of logarithms}\label{square}
+
+\subsection{The action on powers}\label{actions}
+
+For $0<x<1$ and $l\ge0$ one has $\cT x^l=x^l\sum_{j\ge0}M_j(l)\,x^j$ with \eqref{M01} and
+\begin{equation}\label{Mj}
+ M_j(l)=\frac{(-1)^j}j\sum_{k\ge1}k\,a_k\,\frac{(j/2)_k}{k!}\,\mathrm B(b,k+1),\qquad b=\frac{l+j+1}2\qquad(j\ge1).
+\end{equation}
+Here $\mathrm B$ is the beta function. To see this, let $J_k(v)=\EE(1+v^2W)^{-k}$. For $0\le r<1$
+\[
+ \sum_{k\ge1}J_k(v)\,r^{k-1}=\EE\frac1{1-r+v^2W}=\frac1{\sqrt{1-r}\,(\sqrt{1-r}+v)} .
+\]
+So the coefficient of $v^j$ in $J_k$ is $(-1)^j(1+\frac j2)_{k-1}/(k-1)!$. All these have the sign $(-1)^j$. Hence the sum of the absolute values of all terms is at most $J_k(v)+J_k(-v)$, where $J_k(-v)$ stands for the series at $-v$, and by the same formula
+\begin{equation}\label{Jbound}
+ J_k(v)+J_k(-v)=2\,(1-v^2)^{-k}\qquad(0\le v<1).
+\end{equation}
+Since $k\,a_k$ is bounded, one can integrate $\sum_ka_k(1-t^2)^kJ_k(xt)\,t^l$ term by term for $x<1$. With $\int_0^1t^{l+j}(1-t^2)^k\dd t=\half\mathrm B(b,k+1)$ this is \eqref{Mj}. For $j=0$ one gets $\frac1{2b}\hg(-\nu,\nu+1;b+1;1)$, and the formula of Gauss gives \eqref{M01}. For $j=2$ it gives
+\begin{equation}\label{M2}
+ M_2(l)=-\frac{\lambda\;\Gamma(b)\,\Gamma(b-1)}{2\,\Gamma(b+1+\nu)\,\Gamma(b-\nu)},\qquad b=\frac{l+3}2 .
+\end{equation}
+For $j=1$ shift the summation index by one. This gives \eqref{M01}.
+
+\begin{lemma}[Two signs]\label{signs}
+$M_1(l)>0$ for all $l\ge0$, and $M_2(2i)=0$ for $0\le i<n-1$.
+\end{lemma}
+\begin{proof}
+For $l=2i$ we have $b-\nu=i+2-n\le0$ in \eqref{M2}, and $1/\Gamma$ vanishes there. For $M_1$ let
+\[
+ G(u)=\hg\Big(\frac{1-\nu}2,\frac{\nu+2}2;2;u\Big).
+\]
+By Clausen's formula \cite{Clausen1828} $G(u)^2={}_3F_2\big(1-\nu,\nu+2,\frac32;2,3;u\big)$. For $l=0$ we have $b=1$, and $M_1(0)=\frac\lambda4G(1)^2$. For $l>0$ let $B$ be a random variable on $(0,1)$ with the density proportional to $u^2(1-u)^{b-2}$. Then $\EE B^k=(3)_k/(b+2)_k$, and so
+\begin{equation}\label{squares}
+ M_1(l)=\frac\lambda{2b(b+1)}\;\EE\,G(B)^2 .
+\end{equation}
+Finally $G(1)=\sqrt\pi\big/\big(\Gamma(\frac{3+\nu}2)\,\Gamma(1-\frac\nu2)\big)$ is not zero, since $\frac\nu2$ is not an integer.
+\end{proof}
+
+Equation \eqref{c1} follows from $M_1(0)=\frac\lambda4G(1)^2$, $M_0(1)=\big(2\,\Gamma(1-\nu)\Gamma(\nu+2)\big)^{-1}=(-1)^{n-1}/(2\pi\lambda)$ and $\Gamma(1-\frac\nu2)\,\Gamma(\frac\nu2)=\pi/\sin\frac{\pi\nu}2$, where $\sin^2\frac{\pi\nu}2=\half$.
+
+\subsection{Solutions with logarithms}
+
+Write $\cL=\log x$ and $\partial=\frac{\dd}{\dd\cL}$. If we differentiate $\cT x^l=\sum_jM_j(l)x^{l+j}$ with respect to $l$, we see that for every polynomial $P$
+\[
+ \cT\big[x^lP(\cL)\big]=\sum_{j\ge0}x^{l+j}\,M_j(l+\partial)\,P(\cL).
+\]
+So a formal series $\sum_{l\ge0}x^lF_l(\cL)$ with polynomials $F_l$ is a solution if and only if
+\begin{equation}\label{rec}
+ M_0(l+\partial)\,F_l=-\sum_{j=1}^lM_j(l-j+\partial)\,F_{l-j}\qquad(l\ge0).
+\end{equation}
+If $M_0(l)\ne0$, then $M_0(l+\partial)$ is invertible on polynomials. At the simple zeros $l=0,2,\dots,2n-2$ it is $\partial$ times an invertible operator. Then there is a solution with a degree that is at most one higher, and its constant term is free. So for $0\le i<n$ there is exactly one solution $f_i$ with
+\begin{equation}\label{basis}
+ F_{2k}(0)=\begin{cases}1&k=i\\0&k\ne i\end{cases}\qquad(0\le k<n).
+\end{equation}
+It starts with $x^{2i}$.
+
+\begin{proof}[Proof of \cref{thm:logs}]
+\emph{Convergence.} We use $f=\cK f$. For $|x|\le\half$ the kernel has the analytic continuation
+\[
+ \kappa(x,t)=-2\,t^2\sum_{k\ge1}k\,a_k\,(1-t^2)^{k-1}J_k(xt),
+\]
+and by \eqref{Jbound} it is bounded there by a constant $C'$. Consider functions $\sum_{j<n}\phi_j(x)\,\cL^j/j!$, where $\cL$ is treated as a variable of its own that is replaced by $\cL+\log t$ under the integral. Let all $\phi_j$ be divisible by $x^{d_0}$, with the norm $\sum_j\sup_{|x|\le1/2}|x^{-d_0}\phi_j|$. On these functions $\cK$ has at most the norm
+\[
+ C'\int_0^1t^{d_0}\sum_{j<n}\frac{|\log t|^j}{j!}\dd t=C'\sum_{j<n}(d_0+1)^{-j-1}.
+\]
+This is less than $\half$ for large $d_0$. Cut the formal series $f_i$ off before $x^{d_0}$. By \eqref{K} the result solves $f=\cK f$ up to terms from $x^{d_0}$ on, and a contraction corrects it. There are no zeros of $M_0$ beyond $2n-2$, so the corrected function has the same coefficients as $f_i$. Hence the series converge for $|x|<\half$. By the Volterra equation $f_i$ continues to $0<x\le1$. These are $n$ independent bounded
+solutions. By \cref{dimension} they span the space of all $h/(1-x^2)$ with $h\in\N$. This proves part 1. The factor $1-x^2$ changes nothing in the other parts.
+
+\emph{The first logarithm.} Let $i<n-1$. Then $F_{2i}=1$ and $F_{2i+1}=-M_1(2i)/M_0(2i+1)$. At $l=2i+2$ the right side of \eqref{rec} is
+\[
+ \frac{M_1(2i)\,M_1(2i+1)}{M_0(2i+1)}-M_2(2i),
+\]
+and $M_2(2i)=0$ by \cref{signs}. On the left side $M_0(2i+2+\partial)=M_0'(2i+2)\,\partial+\cdots$. So $F_{2i+2}=\beta_i\,\cL+\text{const}$ with \eqref{beta}. By \eqref{M01} $M_0(2i+1)$ has the sign of $1/\Gamma(i+\frac32-n)$, which is $(-1)^{n-i-1}$, and $M_0'(2i+2)$ the sign $(-1)^{n-i-2}$. With \cref{signs} $\beta_i<0$. If $h$ has the leading term $x^{2i}$, it is $f_i$ plus a combination of the $f_k$ with
+$k>i$, up to the factor. These start with $x^{2i+2}$ or later and have no logarithm there. This is part 3.
+
+\emph{The chain.} The operator $\partial$ commutes with $\cT$ in \eqref{rec}. So $\partial f_i$ is a solution. It starts with $\beta_ix^{2i+2}$, and $\partial f_{n-1}=0$, since no solution starts later than $x^{2n-2}$. So $\partial$ is a nilpotent triangular matrix in the basis $f_0,\dots,f_{n-1}$, and the entries $\beta_0,\dots,\beta_{n-2}$ next to the diagonal are not zero. This is one Jordan block. If $f$ starts with $x^{2i}$, then
+$\partial^{n-1-i}f\ne0$ and $\partial^{n-i}f=0$. This is part 2. Continuation around $x=0$ replaces $\cL$ by $\cL+2\pi\ii$. So it is the map $\exp(2\pi\ii\,\partial)$, and this is part 4.
+\end{proof}
+
+\section{An error bound on the whole interval}\label{error}
+
+The expansion at $x=0$ alone does not show that one can use it at $x=1$. We change the variable to
+\begin{equation}\label{y}
+ y=\frac x{1+x},\qquad0<y\le\half\quad\text{for }0<x\le1,
+\end{equation}
+and keep $\cL=\log x$. We compute \eqref{rec} up to the degree $N$, rewrite the powers of $x$ in powers of $y$, and cut off at the degree $N$ again. This gives for each $i$ an approximation
+\[
+ F_i=\sum_{k=0}^N\sum_{j<n}E^{(i)}_{kj}\,y^k\,\frac{\cL^j}{j!},\qquad\text{with the error }e_i=f_i-F_i .
+\]
+Let $\Lambda$ be a bound for $k\,|a_k|$ for all $k\ge1$, with $1\le\Lambda\le C/9$ for the constant $C$ below. It is enough to test $k\le n$, since $(k+1)a_{k+1}/(k\,a_k)=1-\lambda/(k(k+1))$. Put
+\begin{equation}\label{constants}
+ M=\sum_{i,k,j}\big|E^{(i)}_{kj}\big|\Big(\frac23\Big)^k,\qquad C=1000\,\big(100(n+1)^2\big)^n,\qquad\epsilon=100\,C\,M\,(n+1)^2(N+2)\,(0.76)^N .
+\end{equation}
+
+\begin{lemma}[Error]\label{bounds}
+Let $N\ge8n^2$. Then for each $i$
+\begin{equation}\label{errorbound}
+ |e_i(x)|\le2\,\epsilon\,(2y)^N\quad(0<x\le1),\qquad\big|[u^j]\,e_i(1+u)\big|\le500\,\Lambda\,\epsilon\,(512\Lambda)^j\quad(j\ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We leave out the index $i$.
+
+\emph{The kernel for complex $x$.} The kernel $\EE\,p(q)$ of \eqref{T} has an analytic continuation to $|y|\le\frac23$, and there
+\begin{equation}\label{kernelbound}
+ |\EE\,p(q)|\le C\,(1+|\log t|).
+\end{equation}
+For $|x|\le0.99$ we use \eqref{Jbound}. The series is at most $1+2\Lambda\sum_k\frac1kr^k$ with $1-r=(1-0.99^2)t^2/(1-0.99^2t^2)$, and this is at most $1+2\Lambda(4+2|\log t|)$. For $|x|\ge0.99$ the condition $|y|\le\frac23$ gives $\cos(\arg x)>\frac1{10}$. Then $|q|\le10$. Multiply the numerator of $1-uq$, which is $1-u(1-t^2)+x^2t^2W$, by $\ee^{-\ii\arg x}$ and
+take the real part. This gives $|1-uq|\ge\frac1{10}(1-u+ut^2)$ for $0\le u\le1$. Now
+\begin{equation}\label{betaform}
+ p(q)=\frac1\pi\int_0^1\sum_{i=0}^n\binom ni\frac{(-\nu)_i}{(1/2)_i}\,(uq)^i(1-uq)^{\nu-i}\,\frac{\dd u}{\sqrt{u(1-u)}} .
+\end{equation}
+Indeed, $(\nu+1)_k/(\frac12)_k=(\frac12+k)_n/(\frac12)_n=\sum_i\binom ni\,k(k-1)\cdots(k-i+1)/(\frac12)_i$. The integrand in \eqref{betaform} is at most $\sqrt{10}\,(11+20n)^n(1-u+ut^2)^{-1/2}$, and the integral of the last factor is at most $10(1+|\log t|)$. The two bounds together give \eqref{kernelbound}.
+
+\emph{The residual.} Write $\cT F=\sum_{j<n}B_j(y)\,\cL^j/j!$. Since $y(xt)=yt/(1-y+yt)$, we have $|y(xt)|\le|y|$ for $|y|\le\frac23$. With $\int_0^1(1+|\log t|)\,|\log t|^j/j!\dd t=j+2$ it follows that $|B_j|\le CM(n+1)$ there. By construction $B_j$ has no powers of $y$ up to $y^N$. For $r=(x\,\cT F)'$ the coefficients of $\cL^j/j!$ are $B_j+y(1-y)B_j'+B_{j+1}$. Let
+$|y|\le0.505$ and $u_0=\frac32|y|<0.76$. By Cauchy's estimate each of them is at most
+\[
+ CM(n+1)\sum_{k>N}(2+2k)\,u_0^k\le60\,CM(n+1)(N+2)\,u_0^{N+1}.
+\]
+For $0<x\le1$ we have $|\cL|^j/j!\le1/x$ and $u_0/x\le\frac32$. So $|r(x)|\le\epsilon\,(2y)^N$. For $|x-1|\le1/(512\Lambda)$ we have $|y|\le0.505$ and $|\cL|<1$, and $|r|\le\epsilon$.
+
+\emph{Real $x$.} By \eqref{K} $(1-\cK)e=-r$. The function $e$ is $O((2y)^N)$, because $F$ has the right coefficients up to the degree $N$. Since $y(xt)/y(x)\le2t/(1+t)\le\sqrt t$ and $|\kappa|\le2\lambda$, the norm of $\cK$ on functions with the weight $(2y)^N$ is at most $4\lambda/(N+2)<\half$. This proves the first bound.
+
+\emph{Derivatives at $x=1$.} Let $P(x,w)=\EE\,p(q)$ with $q=(1-w^2/x^2)/(1+w^2W)$, so that $x\cT f=\int_0^xf(w)P(x,w)\dd w$ and $\cK f=-\int_0^xf(w)\,\partial_xP(x,w)\dd w$. We claim that $|\partial_xP|\le100\Lambda$ for $|x-1|\le\eta=1/(512\Lambda)$ and $0<w\le1$, and also for $|w-1|\le\eta$. Let $q_0$ be the value of $q$ for $x=1$ and the same $w$. Then
+$(q-q_0)/(1-q_0)=(1-x^{-2})/(1+W)$. Its modulus is less than $\frac14$ and its derivative is less than three. Since $|p^{(j)}(q_0)|/j!\le\frac\Lambda j(1-q_0)^{-j}$ by comparison with $-\Lambda\log(1-q)$, the claim follows for real $w$. If both $x$ and $w$ are near one, then $|q|<\frac14$ and $|\partial_xq|<4$, and the claim is clear. So we can continue $e$ to the disc $|x-1|\le\eta$ as the solution of
+\[
+ e(x)=-r(x)-\int_0^1\partial_xP(x,w)\,e(w)\dd w-\int_1^x\partial_xP(x,w)\,e(w)\dd w .
+\]
+The last operator has the norm $100\Lambda\eta<\half$. Hence $|e|\le2(\epsilon+200\Lambda\epsilon)<500\Lambda\epsilon$ on the disc, and Cauchy's estimate gives the second bound.
+\end{proof}
+
+\section{Three certificates}\label{certificates}
+
+The program \texttt{jets.py} computes the numbers $M_j(l)$ with their derivatives in $l$, the recursion \eqref{rec} and the constants \eqref{constants} in ball arithmetic. Every number is a ball that contains the exact value. We describe the steps that are not obvious.
+
+\paragraph{The coefficients.}
+Let $S_a(b)=\sum_{k\ge1}k\,a_k\frac{(a)_k}{k!}\mathrm B(b,k+1)$, so $M_j(l)=\frac{(-1)^j}jS_{j/2}(b)$. Comparing terms one finds
+\begin{equation}\label{contiguous}
+ a\,S_{a+1}(b+1)=b\,S_a(b)+(a-b-1)\,S_a(b+1).
+\end{equation}
+So everything follows from $S_1$, which is \eqref{M2}, and $S_{1/2}$. For the latter put $d_k=a_k\frac{(1/2)_k}{k!}\mathrm B(b,k+1)$ and $\sigma=\sum d_k$, $\tau=\sum k\,d_k$. The ratio $d_{k+1}/d_k$ gives
+\[
+ \sum_kk^2d_k=\frac{(\half-\lambda)\,\tau-\half\lambda\,\sigma}{b-\frac32},\qquad\sigma(b-1)=\frac{b\,\sigma+\tau}{b-1},\qquad\tau(b-1)=\frac{b\,\tau+\sum_kk^2d_k}{b-1},
+\]
+where $\sigma(b-1),\tau(b-1)$ are the sums for $b-1$. So one can go down in $b$. One starts at $b=\mathsf B+\frac\varepsilon2$ and $b=\mathsf B+\frac{1+\varepsilon}2$ with $\mathsf B=2N+5$, where $\varepsilon$ is the variable of the derivatives. There the sums are cut off at $k=K=24\mathsf B$, and for $|\varepsilon|\le\half$ the rest is at most
+$\Lambda\,K!\,(\mathsf B-3)!\big/(\mathsf B+K-2)!$. At the simple zeros of $M_0$ the program uses the exact zero and divides by the derivative.
+
+\begin{proof}[Proof of \cref{thm:cases}]
+\emph{Orders at infinity.} The program computes the Taylor coefficients of the $F_i$ at $x=1$, adds the second bound of \cref{bounds} to the radius of each, and takes the determinant. This gives
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+$n$&$N$&$\Lambda$&$\epsilon$ at most&$\cW_n(1)$ lies in\\
+\midrule
+$3$&$435$&$31$&$1.84\cdot10^{-26}$&$(2.28604,\,2.28605)\cdot10^{-5}$\\
+$4$&$700$&$177$&$5.13\cdot10^{-44}$&$(1.05785,\,1.05787)\cdot10^{-8}$\\
+$5$&$1050$&$936$&$3.32\cdot10^{-67}$&$(6.16693,\,6.16695)\cdot10^{-13}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the determinant is not zero. Then the orders of the functions $f=h/(1-x^2)$ at $x=1$ are $0,1,\dots,n-1$. As noted in \cref{interval}, the orders of $h$ in $z$ are $2,4,\dots,2n$.
+
+\emph{Zeros.} Take $f=\sum_i\alpha_if_i$ with the integers
+\begin{align*}
+ n=3:\quad&(1,\;-2183,\;8381173),\\
+ n=4:\quad&(100000,\;-327280597,\;10004745900000,\;-409560906000000000),\\
+ n=5:\quad&(10000000000000,\;-11262861460973897,\;2075687499312833200000,\\
+ &\quad-2472085245305008400000000000,\;1609509229444014700000000000000000).
+\end{align*}
+The program evaluates $f/\alpha_0$ with the first bound of \cref{bounds} at the points
+\begin{align*}
+ n=3:\quad&100\,x=1,\,3,\,21,\,59,\,99,\\
+ n=4:\quad&100\,x=1,\,7,\,11,\,24,\,41,\,71,\,99,\\
+ n=5:\quad&100\,x=1,\,10,\,16,\,20,\,31,\,43,\,60,\,83,\,99 .
+\end{align*}
+The signs alternate. For $n=3$, for instance, the values lie in $(0.70,0.71)$, $(-0.81,-0.80)$, $(168,169)$, $(-456,-455)$ and $(41,42)$. So there are at least $4$, $6$ and $8$ zeros.
+\end{proof}
+
+How the integers were found plays no role in the proof. They have many digits because the functions $f_i$ nearly cancel each other. For $n=5$ rounding them to six digits destroys the signs.
+
+\section{The determinant on the whole interval}\label{determinant}
+
+\begin{proof}[Proof of \cref{thm:positive}]
+For $n=1$ the function $f_0$ has no zero, and for $n=2$ no $h\ne0$ has a zero of the order two in $(0,\infty)$ or an order above four at infinity \cite[Theorem 1.2]{Orders}. So $\cW_n(x)\ne0$ for $0<x\le1$, and it is positive for small $x$. Let $n=3$ or $n=4$.
+
+\emph{A polynomial.} Let $\theta=x\frac{\dd}{\dd x}$. In \eqref{wronskian} we may replace $x^jf^{(j)}$ by $\theta^jf$, because this is a triangular change of columns with ones on the diagonal. Do this for the approximations $F_i$. In the variables $y$ and $\cL$ we have $\theta=y(1-y)\partial_y+\partial_{\cL}$. The relation $\partial_{\cL}F_i=\sum_k\mathsf B_{ik}F_k$ with a constant nilpotent triangular matrix $\mathsf B$ holds exactly for the
+approximations, since the change to $y$ and the cut commute with $\partial_{\cL}$. So a shift of $\cL$ multiplies the matrix by $\exp(\mathsf B\,c)$ from the left, which has the determinant one. Hence we can put $\cL=0$ after the derivatives are taken, and the determinant is a polynomial in $y$. It is divisible by $y^{\mathsf h}$ with $\mathsf h=n(n-1)$. Let $Q(y)$ be the quotient.
+
+\emph{The error.} Let $M_i$ be the part of $M$ that belongs to $F_i$, and $\epsilon'=\epsilon/M$. In the proof of \cref{bounds} replace the disc around $1$ by the disc of radius $x/(512\Lambda)$ around a point $0<x\le1$, and split the integral at $x$. All estimates keep their form, since $\partial_xP$ is now at most $100\Lambda/x$ and the length of the path contains a factor $x$. This gives
+\[
+ \Big|\frac{x^j}{j!}\,e_i^{(j)}(x)\Big|\le500\,\Lambda\,\epsilon'M_i\,(512\Lambda)^j\,(2y)^N,\qquad\Big|\frac{x^j}{j!}\,F_i^{(j)}(x)\Big|\le\frac{2M_i\,32^j}x .
+\]
+The second bound is Cauchy's estimate in the disc of radius $x/32$. Expand the determinant by columns. Since $2y\le\sqrt x$ and $N-\mathsf h\ge2n$, one factor $(2y)^N$ pays for the division by $y^{\mathsf h}$, which costs $2^{\mathsf h}$, and for all factors $1/x$. So
+\begin{equation}\label{Estar}
+ \Big|\frac{\cW_n(x)}{y^{\mathsf h}}-Q(y)\Big|\le\epsilon_*=n!\;2^{\mathsf h}\prod_iM_i\;\sum_{\varnothing\ne S\subseteq\{0,\dots,n-1\}}\;\prod_{j\in S}500\Lambda\,\epsilon'(512\Lambda)^j\prod_{j\notin S}2\cdot32^j .
+\end{equation}
+
+\emph{The sign.} Let $D_0$ be the degree of $Q$. The program \texttt{wronskian.py} shows that all coefficients of the polynomial
+\[
+ (1+u)^{D_0}\Big[Q\Big(\frac u{2+2u}\Big)-\epsilon_*\Big]
+\]
+in $u$ are positive. For $u\ge0$ the argument $\frac u{2+2u}$ runs through $[0,\half)$, and the highest coefficient belongs to $y=\half$. So $\cW_n(x)>0$ for $0<x\le1$.
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+$n$&$N$&$D_0$&$\epsilon_*$ at most&coefficients that are not positive\\
+\midrule
+$3$&$555$&$1662$&$1.73\cdot10^{-15}$&none\\
+$4$&$990$&$3954$&$3.97\cdot10^{-17}$&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $h\in\N$ had a zero of the order $n$ or higher at some $x_0\in(0,1)$, then the combination of the rows of \eqref{wronskian} that belongs to $h$ would vanish at $x_0$.
+\end{proof}
+
+\section{Beyond the boundary}\label{beyond}
+
+\begin{proposition}{Continuation}{continuation}
+In the expansions $f_i=\sum_j\phi_{ij}(x)\,\cL^j/j!$ all $\phi_{ij}$ extend to analytic functions in the plane without the half-line $(-\infty,-1]$. So their power series in $y$ converge for $|y|<1$. Each solution $f$ is integrable on $(0,\infty)$, and
+\begin{equation}\label{sumrule}
+ \lim_{x\to\infty}x^2f(x)=\frac{2\,(-1)^{n-1}}\pi\int_0^\infty f(w)\dd w .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $|\arg x|<\frac\pi2$ write the mean over $W$ as an integral over $\omega=\sqrt W$ with the density $\frac2{\pi(1+\omega^2)}$, and turn the path to the ray $\arg\omega=-\half\arg x$. The poles at $\pm\ii$ are not crossed. The integral over the new ray gives the continuation to $|\arg x|\le\pi-\alpha$ for every $\alpha>0$. On this ray $|\arg(x\omega)|<\frac\pi2$ with a margin that depends only on $\alpha$. So $|1+x^2t^2\omega^2|$ is at least a constant times $1+|xt\omega|^2$, and $|1-uq|$ at least a constant times $1-u+ut^2$.
+The kernel is $-2t^2\,\EE\,\frac{p'(q)}{1+x^2t^2W}$. By \eqref{betaform} $|p'(q)|$ is at most a constant times $t^{-2}$, and the factor $t^2$ cancels this. So $\kappa(x,t)$ has an analytic continuation in $x$ that is bounded for $0<t<1$, locally uniformly in the plane without $(-\infty,-1]$. Near the interval $(-1,0]$ use \eqref{Jbound}. Now repeat the contraction in the proof of \cref{thm:logs} on bounded star-shaped domains that contain $0$.
+This gives the continuation of the $\phi_{ij}$. The disc $|y|<1$ corresponds to $\operatorname{Re}x>-\half$.
+
+For $x>0$ we have $|H|\le1$ and $\EE\frac1{1+x^2W}=\frac1{1+x}$. So $|f(x)|\le\frac{2\lambda}{x(1+x)}\int_0^x|f|$, and Gronwall's lemma shows that $f$ is integrable and $O(x^{-2})$. With $w=xt$ and $\omega=x\sqrt W$
+\[
+ x^2f(x)=\frac{4\lambda}\pi\int_0^xf(w)\int_0^\infty\frac{H(q)\dd\omega}{(1+\omega^2)(1+\omega^2/x^2)}\dd w,\qquad q=\frac{1-w^2/x^2}{1+w^2\omega^2/x^2}.
+\]
+For $x\to\infty$ the inner integral tends to $\frac\pi2H(1)$, and $H(1)=\big(\Gamma(2+\nu)\Gamma(1-\nu)\big)^{-1}=\frac{\sin\pi\nu}{\pi\lambda}$. This gives \eqref{sumrule}.
+\end{proof}
+
+So the integral equation makes sense for all $x>0$, although only $x<1$ belongs to the strip. The physical interval is $0<y\le\half$, well inside the disc $|y|<1$. This explains why the variable $y$ works so well.
+
+\section{The numbers}\label{numbers}
+
+\paragraph{The certificates.}
+\Cref{thm:cases,thm:positive} depend on the programs \texttt{jets.py} and \texttt{wronskian.py}. They were written by Codex and need the library \texttt{python-flint}. We ran all five certificates again, and the output was the same. The largest one takes a few minutes and several gigabytes. The remaining numbers of this section are not certified. They come from \texttt{logarithms.py}.
+
+\paragraph{An independent test.}
+The program \texttt{logarithms.py} evaluates the integral \eqref{T} by quadrature, with elliptic integrals for $p$ and without \eqref{rec} or \eqref{contiguous}. On powers it agrees with \eqref{Mj} up to $2\cdot10^{-14}$ for $n\le5$. For the solutions from \texttt{jets.py} with $n\le4$ the integral \eqref{T} vanishes at four points up to $3\cdot10^{-13}$ of the integral of the absolute value.
+
+\paragraph{The logarithms.}
+Here are the first coefficient \eqref{c1} and the numbers \eqref{beta}.
+\begin{center}\small
+\begin{tabular}{crllll}
+\toprule
+$n$&$c_1\;\;$&$\beta_0$&$\beta_1$&$\beta_2$&$\beta_3$\\
+\midrule
+$1$&$-2.188440$&&&&\\
+$2$&$4.112519$&$-26.66786$&&&\\
+$3$&$-6.078999$&$-52.55948$&$-702.5347$&&\\
+$4$&$8.060538$&$-188.1684$&$-6472.302$&$-14443.65$&\\
+$5$&$-10.048957$&$-275.5465$&$-36413.03$&$-310339.6$&$-270773.0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The determinant.}
+The next table has the numbers $C_n(x)$ of \eqref{C}.
+\begin{center}\small
+\begin{tabular}{c|ccccccccc}
+\toprule
+$x$&$n=1$&$2$&$3$&$4$&$5$&$6$&$7$&$8$&$9$\\
+\midrule
+$0.1$&$0.9822$&$0.9652$&$0.9512$&$0.9394$&$0.9291$&$0.9199$&$0.9116$&$0.9039$&$0.8968$\\
+$0.25$&$0.9591$&$0.9229$&$0.8943$&$0.8711$&$0.8514$&$0.8344$&$0.8193$&$0.8058$&$0.7935$\\
+$0.5$&$0.9273$&$0.8707$&$0.8275$&$0.7945$&$0.7673$&$0.7446$&$0.7249$&$0.7078$&$0.6926$\\
+$0.75$&$0.9017$&$0.8333$&$0.7819$&$0.7446$&$0.7142$&$0.6896$&$0.6685$&$0.6504$&$0.6345$\\
+$1$&$0.8803$&$0.8055$&$0.7491$&$0.7099$&$0.6781$&$0.6528$&$0.6313$&$0.6132$&$0.5972$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n\le5$ and $x=1$ the sign is certified. The local exponent $-\log(C_{n+1}/C_{n-1})\big/\log\frac{n+1}{n-1}$ at $x=1$ is
+\[
+ 0.147,\;0.182,\;0.195,\;0.207,\;0.212,\;0.218,\;0.221\qquad(n=2,\dots,8),
+\]
+so it seems to approach $\frac14$. For smaller $x$ it grows more slowly.
+
+\paragraph{The sum rule.}
+For $n=1$ we solved $f=\cK f$ numerically up to $x=\ee^{12}$. There $x^2f(x)=0.54461$, and the right side of \eqref{sumrule} is $0.54456$.
+
+\paragraph{Open.}
+Is \eqref{conj} true? Is $\cW_n$ a determinant of moments of a positive measure, and is there a formula for $C_n(1)$? How many zeros can a missing direction have? For the pairs with $m<n$ there is no scalar equation of this kind, and the orders at infinity are known only for $(0,1)$.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+The questions come from \cite[Section 11]{Orders}, where a session of Anthropic's Claude had found obstructions with three zeros in floating point. I asked a session of OpenAI's Codex that runs in the cloud to go on from there. It found the change to a finite interval, the chain of logarithms with Clausen's formula, the error bounds and the certificates, and it proved \cref{thm:logs,thm:cases,thm:positive} and \cref{prop:continuation}. It wrote the results down in one note. At the end it asked
+whether the determinant is positive for every $n$.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+The Claude session read the note line by line and derived the steps again. It found no error. It repeated the certificates and tested the solutions with a program of its own. It replaced the proof that the integral equation has no other solutions by \cref{dimension}, and it added \eqref{c1}. Then it computed the determinants up to $n=9$ and found the law \eqref{C}. It wrote \texttt{logarithms.py}, \cref{numbers} and the introduction, made the figure, searched the literature
+and added the outside references. Then a separate Claude session checked the proofs, above all that of \cref{dimension}, also with programs of its own. It found no error. Some steps are now written out more fully, and a few sentences were corrected. The paper has not yet been read by an independent human expert, and it has not been formalised.
+Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{AYB2015}
+S.~S. Allaei, Z.-W. Yang and H.~Brunner, Existence, uniqueness and regularity of solutions to a class of third-kind Volterra integral equations, \emph{J. Integral Equations Appl.} 27 (2015) 325--342;
+doi:\href{https://doi.org/10.1216/JIE-2015-27-3-325}{10.1216/JIE-2015-27-3-325}.
+
+\bibitem{Clausen1828}
+T.~Clausen, Ueber die F\"alle, wenn die Reihe von der Form $y=1+\frac\alpha1\cdot\frac\beta\gamma x+\cdots$ ein Quadrat von der Form $z=1+\frac{\alpha'}1\cdot\frac{\beta'}{\gamma'}\cdot\frac{\delta'}{\epsilon'}x+\cdots$ hat, \emph{J. Reine Angew. Math.} 3 (1828) 89--91;
+doi:\href{https://doi.org/10.1515/crll.1828.3.89}{10.1515/crll.1828.3.89}.
+
+\bibitem{DIK2011}
+P.~Deift, A.~Its and I.~Krasovsky, Asymptotics of Toeplitz, Hankel, and Toeplitz+Hankel determinants with Fisher--Hartwig singularities, \emph{Ann. of Math.} 174 (2011) 1243--1299;
+doi:\href{https://doi.org/10.4007/annals.2011.174.2.12}{10.4007/annals.2011.174.2.12}.
+
+\bibitem{Boundary}
+J.~Z. Fitch, Prescribing the mean up to the boundary, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Orders}
+J.~Z. Fitch, Which frequencies can the mean see?, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{GLS1990}
+G.~Gripenberg, S.-O. Londen and O.~Staffans, \emph{Volterra Integral and Functional Equations}, Cambridge University Press 1990;
+doi:\href{https://doi.org/10.1017/CBO9780511662805}{10.1017/CBO9780511662805}.
+
+\bibitem{Hilbert1894}
+D.~Hilbert, Ein Beitrag zur Theorie des Legendre'schen Polynoms, \emph{Acta Math.} 18 (1894) 155--159;
+doi:\href{https://doi.org/10.1007/BF02418278}{10.1007/BF02418278}.
+
+\bibitem{Johansson2017}
+F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017) 1281--1292;
+doi:\href{https://doi.org/10.1109/TC.2017.2690633}{10.1109/TC.2017.2690633}.
+
+\bibitem{Vainikko2009}
+G.~Vainikko, Cordial Volterra integral equations 1, \emph{Numer. Funct. Anal. Optim.} 30 (2009) 1145--1172;
+doi:\href{https://doi.org/10.1080/01630560903393188}{10.1080/01630560903393188}.
+
+\end{thebibliography}
+
+\end{document}

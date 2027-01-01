@@ -1,0 +1,68 @@
+Lemma 2.1: one more spin. Rings by Groebner bases modulo the prime 32003
+   26 rings: the reflected conditions annihilate the new condition, and the dimensions add up
+Theorem 1.1: the images of the reflected conditions span the true states in 2925 spaces; in 1368 of them W is smaller than V[m], and there one random combination of the conditions was enough in 1368
+Theorem 1.2: d = a - 1
+   zeros p(a) = 0: 20 cases, all with dimension 5 and two eigenstates, k as in (1.11), XY gives the state; 8 of them do not satisfy (1.13)
+      1, 7/2, 4; 0; 11/2  k = 28/13
+      1, 3, 5; 0; 6  k = 15/7
+      1, 5/2, 8; 0; 17/2  k = 40/19
+      1, 13/2, 8; 0; 21/2  k = 23816/8855
+      1, 19/2, 12; 0; 31/2  k = 65739468/21621875
+      3/2, 5/2, 7/2; 1/2; 3  k = 15/4
+      3/2, 9/2, 11/2; 1/2; 5  k = 147/32
+      3/2, 2, 17/2; 1/2; 15/2  k = 1131/323
+      3/2, 6, 17/2; 1/2; 15/2  k = 642971307/124859203
+      3/2, 5, 33/2; 1/2; 29/2  k = 293530537746/60242590625
+      2, 3, 3; 1; 2  k = 6
+      2, 4, 6; 1; 4  k = 7
+      3/2, 2, 17/2; 1/2; 15/2  k = 1131/323
+      3/2, 6, 17/2; 1/2; 15/2  k = 642971307/124859203
+      2, 7/2, 13; 1; 27/2  k = 5620/899
+   p(a) not zero: 446 cases, dimension at most 2 and at most one eigenstate at this pair
+   n = 2: 1605 solutions of (1.12), with k = a^2 (2b+2c-1)/(b+c-1)
+Theorem 1.3: three intervals
+    1, 5, 3; 0; 6  Y = 0  k = 15/7  dimensions 9 4 3
+    1, 7/2, 4; 0; 11/2  Y = 0  k = 28/13  dimensions 9 4 3
+    3/2, 7/2, 5/2; 1/2; 3  Y = 225/8  k = 15/4  dimensions 18 9 8
+    3/2, 11/2, 9/2; 1/2; 5  Y = 549/8  k = 147/32  dimensions 26 9 8
+    2, 3, 3; 1; 2  Y = 72  k = 6  dimensions 28 14 13
+    2, 6, 4; 1; 4  Y = 168  k = 7  dimensions 39 15 14
+    2, 11/2, 5; 1; 15/2  Y = 8  k = 2076/323  dimensions 25 16 15
+    3, 7/2, 4; 2; 3/2  Y = 288  k = 12  dimensions 47 20 19
+    3, 6, 4; 2; 5  Y = 288  k = 12  dimensions 53 33 32
+    7/2, 11/2, 9/2; 5/2; 4  Y = 3969/8  k = 63/4  dimensions 69 42 41
+    4, 11/2, 5; 3; 7/2  Y = 800  k = 20  dimensions 83 48 47
+    5, 6, 6; 2; 4  Y = 1008  k = 12600/541  dimensions 109 44 43
+    5, 6, 6; 4; 3  Y = 1800  k = 30  dimensions 112 58 57
+   outside the hypotheses, with g = 2: 17/2, 8, 19/2; 13/2; 3/2  Y = 42237/4  k = 67  dimensions 225 56 55
+   all cases with outer spins up to 3, d up to 2 and two larger spins of the same kind as d: 538, exceptions 1
+Theorem 1.4: c = a + 1
+   the determinant, the moment and the Hahn polynomial agree in 1344 cases
+   b up to 60: 425 zeros, all with odd g; 240 of them have equal pairs of shapes, as in (1.22); d+1 <= sigma_1/sigma_0 <= a in 425
+   the others: 181 with g = 1, and with g > 1
+      7 : 23/2, 29/2, 25/2; 9/2; 11  shapes 9 3 2 12
+      3 : 47/2, 55/2, 49/2; 41/2; 15  shapes 34 4 9 16
+      3 : 27, 28, 28; 24; 9  shapes 44 1 6 10
+      3 : 29, 59/2, 30; 26; 15/2  shapes 49 1/2 5 17/2
+Theorem 1.5: near the exchange
+   the closed form holds for all odd g, as an identity of rational functions in u, v, g
+   family 1
+      g = 7 shapes 9 3 2 12   23/2, 29/2, 25/2; 9/2; 11 
+      g = 37 shapes 65 16 15 68   76, 92, 77; 39; 67 
+      g = 113 shapes 207 49 48 210   479/2, 577/2, 481/2; 253/2; 209 
+      g = 691 shapes 1287 300 299 1290   1483, 1783, 1484; 792; 1289 
+      g = 13301 shapes 24849 5776 5775 24852   28612, 34388, 28613; 15311; 24851 (not computed)
+      g = 506521 shapes 946439 219961 219960 946442   2179439/2, 2619361/2, 2179441/2; 1166397/2; 946441 (not computed)
+   family 2
+      g = 61 shapes 121 28 29 118   135, 163, 136; 74; 117 
+      g = 1217 shapes 2281 530 531 2278   2622, 3152, 2623; 1405; 2277 
+   b up to 165 and g > 1: 1759 zeros, 9 without equal pairs of shapes:
+      g = 7 shapes 9 3 2 12  in a family
+      g = 3 shapes 34 4 9 16 
+      g = 3 shapes 44 1 6 10 
+      g = 3 shapes 49 1/2 5 17/2 
+      g = 3 shapes 110 14 32 49 
+      g = 3 shapes 152 2 17 22 
+      g = 37 shapes 65 16 15 68  in a family
+      g = 3 shapes 204 6 32 41 
+      g = 61 shapes 121 28 29 118  in a family

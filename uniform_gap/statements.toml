@@ -13,7 +13,7 @@
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
-This table covers the twenty-one current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-three current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -2096,4 +2096,106 @@ status = "open"
 
 [[paper.statement]]
 label = "explicit"
+status = "open"
+
+
+[[paper]]
+key = "exceptions"
+title = "One State Too Many"
+source = "growth/patterns/exceptions/exceptions.tex"
+guide = "growth/patterns/exceptions/README.md"
+
+[[paper.statement]]
+label = "thm:image"
+status = "open"
+
+[[paper.statement]]
+label = "thm:two"
+status = "open"
+
+[[paper.statement]]
+label = "thm:three"
+status = "open"
+
+[[paper.statement]]
+label = "thm:moment"
+status = "open"
+
+[[paper.statement]]
+label = "thm:families"
+status = "open"
+
+[[paper.statement]]
+label = "add"
+status = "open"
+
+[[paper.statement]]
+label = "firstspin"
+status = "open"
+
+[[paper.statement]]
+label = "outer"
+status = "open"
+
+[[paper.statement]]
+label = "pd"
+status = "open"
+
+[[paper.statement]]
+label = "linear"
+status = "open"
+
+[[paper.statement]]
+label = "attwo"
+status = "open"
+
+[[paper.statement]]
+label = "prop:test"
+status = "open"
+
+[[paper.statement]]
+label = "prop:five"
+status = "open"
+
+[[paper.statement]]
+label = "moments"
+status = "open"
+
+[[paper.statement]]
+label = "even"
+status = "open"
+
+
+[[paper]]
+key = "logarithms"
+title = "Logarithms at the Physical Boundary"
+source = "growth/patterns/logarithms/logarithms.tex"
+guide = "growth/patterns/logarithms/README.md"
+
+[[paper.statement]]
+label = "thm:logs"
+status = "open"
+
+[[paper.statement]]
+label = "thm:cases"
+status = "open"
+
+[[paper.statement]]
+label = "thm:positive"
+status = "open"
+
+[[paper.statement]]
+label = "dimension"
+status = "open"
+
+[[paper.statement]]
+label = "signs"
+status = "open"
+
+[[paper.statement]]
+label = "bounds"
+status = "open"
+
+[[paper.statement]]
+label = "prop:continuation"
 status = "open"

@@ -1,6 +1,6 @@
 # Fixed patterns of the outer spins
 
-Thirteen of the current papers are here, each in its own folder with its programs. Most of them keep the differences of the four outer spins fixed, or ask what one end of the strip does. The two papers *What One Direction Remembers* and *The Last Condition* are about finite spins.
+Fifteen of the current papers are here, each in its own folder with its programs. Most of them keep the differences of the four outer spins fixed, or ask what one end of the strip does. The three papers *What One Direction Remembers*, *The Last Condition* and *One State Too Many* are about finite spins.
 
 - [*Two Reflections at Fixed Common Spin*](every-common-spin/README.md)
 - [*Low Levels at Fixed Common Spin*](low-levels/README.md)
@@ -10,11 +10,13 @@ Thirteen of the current papers are here, each in its own folder with its program
 - [*Moving One Spin Around the Other Three*](moving/README.md)
 - [*What One Direction Remembers*](direction/README.md)
 - [*The Last Condition*](condition/README.md)
+- [*One State Too Many*](exceptions/README.md)
 - [*The Three Pairings on One State*](three-pairings/README.md)
 - [*The Other Conserved Quantity*](conserved/README.md)
 - [*What the Three Pairings Measure*](digammas/README.md)
 - [*Prescribing the Mean up to the Boundary*](boundary/README.md)
 - [*Which Frequencies Can the Mean See?*](boundary-orders/README.md)
+- [*Logarithms at the Physical Boundary*](logarithms/README.md)
 
 Two more folders, [`phase`](phase/README.md) and [`waves`](waves/README.md), have programs for *One Phase for the Low Levels*, *Hearing the Spins* and *Waves at the Ends*. The note [`conjecture.md`](conjecture.md) tells how the phase was first found from numbers.
 

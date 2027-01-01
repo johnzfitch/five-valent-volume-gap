@@ -18,9 +18,9 @@ It continues [*Prescribing the Mean up to the Boundary*](../boundary/boundary.pd
 
 **Equal differences.** For m = n the problem on the strip becomes one integral equation for one function. For (2, 2) a comparison function with an exact rational certificate settles it. The same method shows that a missing direction has at most one zero there.
 
-**What does not work in general.** One might hope that a missing direction never has more than n − 1 zeros, and that this gives the orders. The numbers say no. For n = 3 there are missing directions with three zeros (Section 11). This is numerical and not proved.
+**What does not work in general.** One might hope that a missing direction never has more than n − 1 zeros, and that this gives the orders. The numbers say no. For n = 3 there are missing directions with three zeros (Section 11). This is numerical here. [*Logarithms at the Physical Boundary*](../logarithms/README.md) proves that there are four zeros for (3, 3).
 
-**Open.** Whether the largest order at infinity is always m + n. By Theorem 1.1 it is m + n or at least m + n + 2. Section 10 has identities that a counterexample would have to satisfy.
+**Open.** Whether the largest order at infinity is always m + n. By Theorem 1.1 it is m + n or at least m + n + 2. For (3, 3), (4, 4) and (5, 5) it is m + n, by [*Logarithms at the Physical Boundary*](../logarithms/README.md). Section 10 has identities that a counterexample would have to satisfy.
 
 ## The programs
 

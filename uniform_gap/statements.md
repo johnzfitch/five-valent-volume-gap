@@ -1,6 +1,6 @@
 # Every statement, and what is proved in Lean
 
-This table covers the twenty-one current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-three current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -36,7 +36,9 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*Moving One Spin Around the Other Three*](#moving-one-spin-around-the-other-three) | 26 |  |  |  | 26 |  |
 | [*What One Direction Remembers*](#what-one-direction-remembers) | 8 |  |  |  | 8 |  |
 | [*The Last Condition*](#the-last-condition) | 13 |  |  |  | 13 |  |
-| **Together** | 320 | 165 | 19 | 39 | 97 | |
+| [*One State Too Many*](#one-state-too-many) | 15 |  |  |  | 15 |  |
+| [*Logarithms at the Physical Boundary*](#logarithms-at-the-physical-boundary) | 7 |  |  |  | 7 |  |
+| **Together** | 342 | 165 | 19 | 39 | 119 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -557,3 +559,39 @@ Claims without a number:
 | Proposition 4.1: Properties | not in Lean |  |  |
 | Corollary 5.1: The kernel of $T$ | not in Lean |  |  |
 | Corollary 5.2: An exact level | not in Lean |  |  |
+
+## One State Too Many
+
+[PDF](growth/patterns/exceptions/exceptions.pdf), [guide](growth/patterns/exceptions/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: The true states are an image | not in Lean |  |  |
+| Theorem 1.2: Two spins and a zero | not in Lean |  |  |
+| Theorem 1.3: Three intervals | not in Lean |  |  |
+| Theorem 1.4: An odd moment | not in Lean |  |  |
+| Theorem 1.5: Three families | not in Lean |  |  |
+| Lemma 2.1: One more spin | not in Lean |  |  |
+| Lemma 2.2: The first spin of its kind | not in Lean |  |  |
+| Lemma 4.1: The outer interval | not in Lean |  |  |
+| Lemma 4.2 | not in Lean |  |  |
+| Lemma 4.3: No linear terms | not in Lean |  |  |
+| Lemma 4.4: At most two | not in Lean |  |  |
+| Proposition 4.5: A test | not in Lean |  |  |
+| Proposition 4.6: The shortest case | not in Lean |  |  |
+| Lemma 5.1: Moments | not in Lean |  |  |
+| Lemma 6.1: An even power | not in Lean |  |  |
+
+## Logarithms at the Physical Boundary
+
+[PDF](growth/patterns/logarithms/logarithms.pdf), [guide](growth/patterns/logarithms/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Logarithms at the physical boundary | not in Lean |  |  |
+| Theorem 1.2: Three certified cases | not in Lean |  |  |
+| Theorem 1.3: A positive determinant | not in Lean |  |  |
+| Lemma 2.1: Dimension | not in Lean |  |  |
+| Lemma 3.1: Two signs | not in Lean |  |  |
+| Lemma 4.1: Error | not in Lean |  |  |
+| Proposition 7.1: Continuation | not in Lean |  |  |
