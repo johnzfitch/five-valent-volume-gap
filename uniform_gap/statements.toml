@@ -7,6 +7,7 @@
 #         "bypassed"  the Lean proofs of the theorems go another way, and nobody has checked this statement in Lean
 #         "open"      no Lean proof
 # lean:   full names, with the library first
+# file:   the Lean file that states the theorems of the paper under its own numbers
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
@@ -17,12 +18,14 @@ This table covers the seventeen current papers. For every theorem, proposition, 
 - **Another way**: the Lean proof of the main theorems does not use this step, so the step itself is not checked.
 - **Not in Lean**: no formal proof.
 
-Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/COVERAGE.md) use. [`lean/FINDINGS.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too. The files in [`lean/Papers/`](https://github.com/johnzfitch/five-valent-volume-gap/tree/main/lean/Papers) state the theorems and corollaries of each paper with its present numbers.
+Five of the papers were put together from eighteen drafts, and the Lean proofs were written for the [drafts](archive/README.md). For these papers the last column has the number in the draft, which the Lean files and [`lean/COVERAGE.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/COVERAGE.md) use. [`lean/FINDINGS.md`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FINDINGS.md) lists the passages that the Lean proofs do not follow. [`concordance.md`](concordance.md) has the old and new numbers of sections and equations too.
+
+Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github.com/johnzfitch/five-valent-volume-gap/tree/main/lean/Papers). It states the theorems and corollaries under the numbers of the paper, and each one is closed by the theorem named here.
 
 `statements.py` writes this page from [`statements.toml`](statements.toml) and the papers.
 """
 waiting = """
-Names without a link belong to libraries that are written and not public yet. So nobody else can check these entries now. A full build of all libraries together and the check of the axioms have to run before they are published:
+Names without a link belong to libraries that are not public yet:
 """
 
 [libraries] # true once the library is in lean/
@@ -77,6 +80,7 @@ transform = "All the Waves of One End"
 key = "volume-gap"
 title = "The Volume Gap at Five-Valent Vertices"
 source = "../lqg_volume_gap.tex"
+file = "Papers/LqgVolumeGap.lean"
 guide = "https://github.com/johnzfitch/five-valent-volume-gap/blob/main/README.md"
 
 [[paper.statement]]
@@ -426,6 +430,7 @@ lean = ["VolumeGap.AppH.lemma_H4"]
 key = "uniform-gap"
 title = "A Uniform Volume Gap at Equal Weights"
 source = "house_style/equal_weight_gap.tex"
+file = "Papers/EqualWeightGap.lean"
 guide = "house_style/README.md"
 
 [[paper.statement]]
@@ -535,6 +540,7 @@ lean = ["UniformGap.lower_test"]
 key = "sharp-gap"
 title = "The Sharp Five-Valent Gap at Common Spin One Half"
 source = "sharp/sharp.tex"
+file = "Papers/Sharp.lean"
 guide = "sharp/README.md"
 
 [[paper.statement]]
@@ -585,6 +591,7 @@ lean = ["SharpHalfGap.lemma_finite", "SharpHalfGap.finite_integrable", "SharpHal
 key = "common-spin"
 title = "Growth with the Common Spin"
 source = "common_spin/common_spin.tex"
+file = "Papers/CommonSpin.lean"
 guide = "common_spin/README.md"
 drafts = true
 
@@ -802,6 +809,7 @@ lean = ["ThreeSpin.tower_vanishes", "ThreeSpin.tower_first", "ThreeSpin.tower_we
 key = "square-root-law"
 title = "The Square-Root Law"
 source = "square_root_law/square_root_law.tex"
+file = "Papers/SquareRootLaw.lean"
 guide = "square_root_law/README.md"
 drafts = true
 
@@ -955,7 +963,7 @@ was = [["patterns", "Theorem 6.1"]]
 [[paper.statement]]
 label = "thm:strip:normconv"
 status = "proved"
-lean = ["FixedDifferences.inverse_convergence"]
+lean = ["FixedDifferences.inverse_convergence", "HalfStrip.family_norm_convergence"]
 note = "For all the patterns that it names."
 was = [["strip", "Theorem 8.1"]]
 
@@ -968,7 +976,7 @@ was = [["strip", "Corollary 8.2"]]
 [[paper.statement]]
 label = "thm:growth:test"
 status = "proved"
-lean = ["HalfStrip.family_test"]
+lean = ["HalfStrip.family_test", "SquareRootGrowth.family_trial"]
 note = "With the existence of the limit for every c > 0."
 was = [["growth", "Theorem 1.2"]]
 
@@ -997,6 +1005,7 @@ note = "With another trial function."
 key = "one-phase"
 title = "One Phase for the Low Levels"
 source = "one_phase/one_phase.tex"
+file = "Papers/OnePhase.lean"
 guide = "one_phase/README.md"
 drafts = true
 
@@ -1010,7 +1019,7 @@ was = [["phase", "Theorem 1.1"]]
 [[paper.statement]]
 label = "thm:three:otherth"
 status = "proved"
-lean = ["ThreeHarmonic.second_term_cubic"]
+lean = ["ThreeHarmonic.second_term_cubic", "ThreeHarmonic.second_term"]
 note = "With the error O(1/L³)."
 was = [["three", "Theorem 7.1"], ["three", "Theorem 1.1"]]
 
@@ -1175,6 +1184,7 @@ lean = ["HarmonicGap.gaps_increasing", "HarmonicGap.negative_ratio", "ThreeHarmo
 key = "two-reflections"
 title = "Two Reflections at Fixed Common Spin"
 source = "growth/patterns/every-common-spin/reflections.tex"
+file = "Papers/Reflections.lean"
 guide = "growth/patterns/every-common-spin/README.md"
 
 [[paper.statement]]
@@ -1225,6 +1235,7 @@ note = "The last name is the case in which the formula fails. The paper now leav
 key = "hearing"
 title = "Hearing the Spins"
 source = "hearing/hearing.tex"
+file = "Papers/Hearing.lean"
 guide = "hearing/README.md"
 drafts = true
 
@@ -1304,6 +1315,7 @@ lean = ["HearingSpins.upper_gap_wins"]
 key = "waves"
 title = "Waves at the Ends"
 source = "waves/waves.tex"
+file = "Papers/Waves.lean"
 guide = "waves/README.md"
 drafts = true
 
@@ -1362,6 +1374,7 @@ was = [["transform", "Theorem 8.1"]]
 key = "three-pairings"
 title = "The Three Pairings on One State"
 source = "growth/patterns/three-pairings/pairings.tex"
+file = "Papers/Pairings.lean"
 guide = "growth/patterns/three-pairings/README.md"
 
 [[paper.statement]]
@@ -1396,6 +1409,7 @@ note = "The second part is proved for continuous functions, not for indicators o
 key = "boundary"
 title = "Prescribing the Mean up to the Boundary"
 source = "growth/patterns/boundary/boundary.tex"
+file = "Papers/Boundary.lean"
 guide = "growth/patterns/boundary/README.md"
 
 [[paper.statement]]
@@ -1429,6 +1443,7 @@ note = "The Lean proof of Theorem 1.2 does not state it."
 key = "conserved"
 title = "The Other Conserved Quantity"
 source = "growth/patterns/conserved/conserved.tex"
+file = "Papers/Conserved.lean"
 guide = "growth/patterns/conserved/README.md"
 
 [[paper.statement]]
@@ -1478,6 +1493,7 @@ lean = ["ConservedQuantity.mean_correction", "ConservedQuantity.share_one", "Con
 key = "measure"
 title = "What the Three Pairings Measure"
 source = "growth/patterns/digammas/digammas.tex"
+file = "Papers/Digammas.lean"
 guide = "growth/patterns/digammas/README.md"
 
 [[paper.statement]]

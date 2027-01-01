@@ -4,7 +4,7 @@ A note of 31 December 2026. A session of Anthropic's Claude found what is in it 
 
 - *Two Reflections at Fixed Common Spin*, 15 pages: [`reflections.pdf`](reflections.pdf), source [`reflections.tex`](reflections.tex)
 
-No independent expert has read the draft. Its theorem is proved in Lean 4. These files are not public yet, and [the table](../../../statements.md#two-reflections-at-fixed-common-spin) says what they cover. The search for the least gaps below is still only a search.
+No independent expert has read the draft. Its theorem is proved in Lean 4. [The table](../../../statements.md#two-reflections-at-fixed-common-spin) has the name of each Lean theorem. The search for the least gaps below is still only a search.
 
 T is the equal-weight operator, J the common spin, and q the least positive eigenvalue of 8T. The four outer spins are written in order, and B is the second smallest.
 

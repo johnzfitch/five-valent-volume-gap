@@ -1,6 +1,6 @@
 # The other conserved quantity
 
-A draft of 31 December 2026. No independent expert has read it. All four theorems are proved in Lean 4. These files are not public yet, and [the table](../../../statements.md#the-other-conserved-quantity) says what they cover.
+A draft of 31 December 2026. No independent expert has read it. All four theorems are proved in Lean 4. [The table](../../../statements.md#the-other-conserved-quantity) has the name of each Lean theorem.
 
 - *The Other Conserved Quantity*, 12 pages: [`conserved.pdf`](conserved.pdf), source [`conserved.tex`](conserved.tex)
 

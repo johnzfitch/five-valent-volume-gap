@@ -159,15 +159,17 @@ def main():
             ns, status, note = cells(c, p["title"])
             claims.append(f"| {c['place']}: {c['text']} | {status} | {ns} | {note} |" + (" |" if old else ""))
         total += count
-        libs = [l for l in libraries if any(n.startswith(l + ".") for r in p["statement"] + p.get("claim", []) for n in r.get("lean", []))]
-        state = "none" if not libs else "public" if all(libraries[l] for l in libs) else "not public yet" if not any(libraries[l] for l in libs) else "partly public"
+        file = p.get("file")
+        if file and not (LEAN / file).is_file():
+            bad.append(f"{p['title']}: no file lean/{file}")
+        link = f"[`{file}`]({WEB}{file})" if file else ""
         anchor = re.sub(r"[^a-z0-9 -]", "", p["title"].lower()).replace(" ", "-")
-        summary.append(f"| [*{p['title']}*](#{anchor}) | {len(found)} | " + " | ".join(str(count[s] or "") for s in STATUS) + f" | {state} |")
+        summary.append(f"| [*{p['title']}*](#{anchor}) | {len(found)} | " + " | ".join(str(count[s] or "") for s in STATUS) + f" | {link} |")
         head = "| Statement | State | Lean | Note |" + (" In the draft |" if old else "")
         rule = "|---|---|---|---|" + ("---|" if old else "")
         pdf = p["source"].removesuffix(".tex") + ".pdf"
         guide = f", [guide]({p['guide']})" if p.get("guide") else ""
-        tables += [f"## {p['title']}", "", f"[PDF]({pdf}){guide}", "", head, rule, *lines, ""]
+        tables += [f"## {p['title']}", "", f"[PDF]({pdf}){guide}" + (f", Lean: {link}" if file else ""), "", head, rule, *lines, ""]
         if claims:
             tables += ["Claims without a number:", "", head, rule, *claims, ""]
     summary.append(f"| **Together** | {sum(total.values())} | " + " | ".join(str(total[s]) for s in STATUS) + " | |")
@@ -178,7 +180,7 @@ def main():
     if waiting:
         intro += "\n\n" + data["waiting"].strip() + " " + ", ".join(f"`{l}`" for l in waiting) + "."
     out = "\n".join(["# Every statement, and what is proved in Lean", "", intro, "",
-                     "| Paper | Statements | " + " | ".join(s[0].upper() + s[1:] for s in STATUS.values()) + " | Lean files |",
+                     "| Paper | Statements | " + " | ".join(s[0].upper() + s[1:] for s in STATUS.values()) + " | Lean file |",
                      "|---|---|---|---|---|---|---|", *summary, "", *tables]).rstrip() + "\n"
     target = HERE / "statements.md"
     if "--check" in sys.argv:

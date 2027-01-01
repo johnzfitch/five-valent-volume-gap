@@ -1,6 +1,6 @@
 # One Phase for the Low Levels
 
-Draft of 31 December 2026, 48 pages: [`one_phase.pdf`](one_phase.pdf), source [`one_phase.tex`](one_phase.tex). No independent expert has read it. All its theorems are proved in Lean 4, and Corollary 1.2 with a weaker error. These files are not public yet, and [the table](../statements.md#one-phase-for-the-low-levels) says what they cover.
+Draft of 31 December 2026, 48 pages: [`one_phase.pdf`](one_phase.pdf), source [`one_phase.tex`](one_phase.tex). No independent expert has read it. All its theorems and corollaries are proved in Lean 4. [The table](../statements.md#one-phase-for-the-low-levels) has the name of each Lean theorem.
 
 It replaces seven drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 

@@ -1,6 +1,6 @@
 # The Square-Root Law
 
-Draft of 31 December 2026, 48 pages: [`square_root_law.pdf`](square_root_law.pdf), source [`square_root_law.tex`](square_root_law.tex). No independent expert has read it. All its theorems and Corollary 1.3 are proved in Lean 4. Only the files for Theorem 1.1 are public now, and [the table](../statements.md#the-square-root-law) says what they cover.
+Draft of 31 December 2026, 48 pages: [`square_root_law.pdf`](square_root_law.pdf), source [`square_root_law.tex`](square_root_law.tex). No independent expert has read it. All its theorems and corollaries are proved in Lean 4. [The table](../statements.md#the-square-root-law) has the name of each Lean theorem.
 
 It replaces four drafts, which are in the [archive](../archive/README.md). [Old and new numbers](../concordance.md) says where each statement went.
 
