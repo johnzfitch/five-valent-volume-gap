@@ -17,10 +17,9 @@ The common spin is 1 and the four outer spins are equal to B. T is the equal-wei
 
 **Not proved.** The coefficients grow so fast that the series very probably diverge. This comes from numbers only.
 
-**Open.**
+**Continued.** [*What the Exponent Measures*](../measure/README.md) says what the equation means at other complex s, where no spin has that value, and has it for unequal outer spins. For every common spin it has a system of equations for both conserved operators.
 
-- The same equation for unequal outer spins, and for common spin larger than 1.
-- What the equation means at other complex s, where no spin has that value.
+**Open.** The expansion for common spin larger than 1.
 
 The expansion of the level and of the phase, on which this paper rests, is in [*The Mirror Image of the Low Levels*](../mirror/README.md).
 

@@ -13,7 +13,7 @@
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
-This table covers the seventeen current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the nineteen current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -1841,3 +1841,165 @@ status = "open"
 [[paper.statement]]
 label = "large"
 status = "open"
+
+[[paper]]
+key = "measure"
+title = "What the Exponent Measures"
+source = "growth/patterns/measure/measure.tex"
+guide = "growth/patterns/measure/README.md"
+
+[[paper.statement]]
+label = "thm:readings"
+status = "open"
+
+[[paper.statement]]
+label = "thm:five"
+status = "open"
+
+[[paper.statement]]
+label = "thm:reflections"
+status = "open"
+
+[[paper.statement]]
+label = "thm:turn"
+status = "open"
+
+[[paper.statement]]
+label = "thm:pair"
+status = "open"
+
+[[paper.statement]]
+label = "thm:law"
+status = "open"
+
+[[paper.statement]]
+label = "move"
+status = "open"
+
+[[paper.statement]]
+label = "prop:needed"
+status = "open"
+
+[[paper.statement]]
+label = "three"
+status = "open"
+
+[[paper.statement]]
+label = "zeros"
+status = "open"
+
+[[paper.statement]]
+label = "tailslemma"
+status = "open"
+
+
+[[paper]]
+key = "moving"
+title = "Moving One Spin Around the Other Three"
+source = "growth/patterns/moving/moving.tex"
+guide = "growth/patterns/moving/README.md"
+
+[[paper.statement]]
+label = "thm:one"
+status = "open"
+
+[[paper.statement]]
+label = "thm:all"
+status = "open"
+
+[[paper.statement]]
+label = "thm:overlap"
+status = "open"
+
+[[paper.statement]]
+label = "thm:weights"
+status = "open"
+
+[[paper.statement]]
+label = "thm:lost"
+status = "open"
+
+[[paper.statement]]
+label = "cor:window"
+status = "open"
+
+[[paper.statement]]
+label = "span"
+status = "open"
+
+[[paper.statement]]
+label = "prop:simple"
+status = "open"
+
+[[paper.statement]]
+label = "large"
+status = "open"
+
+[[paper.statement]]
+label = "lift"
+status = "open"
+
+[[paper.statement]]
+label = "orient"
+status = "open"
+
+[[paper.statement]]
+label = "triangle"
+status = "open"
+
+[[paper.statement]]
+label = "prop:recoupling"
+status = "open"
+
+[[paper.statement]]
+label = "thm:splits"
+status = "open"
+
+[[paper.statement]]
+label = "small"
+status = "open"
+
+[[paper.statement]]
+label = "largedet"
+status = "open"
+
+[[paper.statement]]
+label = "transpose"
+status = "open"
+
+[[paper.statement]]
+label = "endpoint"
+status = "open"
+
+[[paper.statement]]
+label = "thm:general"
+status = "open"
+
+[[paper.statement]]
+label = "switch"
+status = "open"
+
+[[paper.statement]]
+label = "closure"
+status = "open"
+
+[[paper.statement]]
+label = "reduce"
+status = "open"
+
+[[paper.statement]]
+label = "top"
+status = "open"
+
+[[paper.statement]]
+label = "infinity"
+status = "open"
+
+[[paper.statement]]
+label = "prop:limit"
+status = "open"
+
+[[paper.statement]]
+label = "F0G0"
+status = "open"
+

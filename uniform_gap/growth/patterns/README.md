@@ -1,11 +1,13 @@
 # Fixed patterns of the outer spins
 
-Nine of the current papers are here, each in its own folder with its programs. All of them keep the differences of the four outer spins fixed, or ask what one end of the strip does.
+Eleven of the current papers are here, each in its own folder with its programs. All of them keep the differences of the four outer spins fixed, or ask what one end of the strip does.
 
 - [*Two Reflections at Fixed Common Spin*](every-common-spin/README.md)
 - [*Low Levels at Fixed Common Spin*](low-levels/README.md)
 - [*The Mirror Image of the Low Levels*](mirror/README.md)
 - [*One Equation in the Exponent*](exponent/README.md)
+- [*What the Exponent Measures*](measure/README.md)
+- [*Moving One Spin Around the Other Three*](moving/README.md)
 - [*The Three Pairings on One State*](three-pairings/README.md)
 - [*The Other Conserved Quantity*](conserved/README.md)
 - [*What the Three Pairings Measure*](digammas/README.md)

@@ -1,0 +1,1358 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Moving One Spin Around the Other Three},pdfauthor={John Zachary Fitch},
+  pdfsubject={The phase of a state of the five-valent volume operator when one outer spin is moved around the other three: an exact formula at common spin one, a determinant of size J at every integral common spin, and its meaning as an inner product},
+  pdfkeywords={loop quantum gravity, volume operator, exchange operator, transfer matrix, Baxter equation, Racah coefficients, spin chain, Jacobi polynomials,
+  MSC 2020 81Q10, 81R12, 82B23, 39A06, 33C45}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{Moving One Spin Around the Other Three}\\[4pt]
+\essubtitle{An exact phase, a small determinant, and two vectors that meet}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Put four of the five spins of a vertex on a ring and move one of them around the other three. This move commutes with the volume operator and with a second conserved operator. So it has a phase on every common eigenstate. We compute it. At common spin one the
+phase is a product of three explicit unit numbers, one for each way to pair the four spins. At every integral common spin $J$ the phase for moving two spins is the quotient of a determinant and its complex conjugate. The determinant has the size
+$J$, whatever the other spins are, and it contains the state only through its two eigenvalues. Then we show what it is. Split the common spin into $2J$ spinors and let half of them pass one pair of the four spins, or another pair.
+The determinant is the inner product of the two vectors that result. So it vanishes only where two nonzero vectors are at right angles. If the sums of the Casimir numbers of the two pairs are different, there are at most $J(J-1)/2$ such states. For large spins with fixed differences they
+all lie in the kernel, or they are rare and sit near frequencies that we can name.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 81R12, 82B23, 39A06, 33C45.
+\end{quote}
+
+\section{A walk around the ring}\label{intro}
+
+Let $\vJ_1,\dots,\vJ_5$ be angular momenta with $\sum_i\vJ_i=0$ on the invariant subspace. We write $J=j_1$ for the \emph{common spin}, $\va,\vb,\vc,\vd$ for the other four vectors $\vJ_2,\dots,\vJ_5$, and $a,b,c,d$ for their spins, the \emph{outer spins}. All
+spins are integers or half-integers, and zero is allowed. Put $C_l=l(l+1)$ and $S=a+b+c+d$. The equal-weight volume operator $T$ and the second conserved operator $Q$ of \cite{Conserved} are
+\begin{equation}\label{TQ}
+\begin{aligned}
+ T&=\vJ_1\cdot(\va\times\vb+\vc\times\vd)=-(\va\times\vb)\cdot(\vc+\vd)-(\va+\vb)\cdot(\vc\times\vd),\\
+ Q&=(\va\cdot\vb)(\vc\cdot\vd)-(\va\cdot\vc)(\vb\cdot\vd)+(\va\cdot\vd)(\vb\cdot\vc),\qquad[T,Q]=0 .
+\end{aligned}
+\end{equation}
+The four outer spins stand on a ring in the order $a,b,c,d$. Let $l_{ij}$ be the spin of the pair $i,j$, and $E_{ij}=(-1)^{i+j-l_{ij}}$. By \cite[Proposition 2.1]{Conserved} the operator $E_{ij}$ exchanges two neighbours of the ring. It carries $T$ and $Q$ for one order of the spins into $T$ and $Q$ for
+the other order. So
+\begin{equation}\label{W}
+ W_a=E_{ad}\,E_{ac}\,E_{ab}
+\end{equation}
+moves the spin $a$ past $b$, then past $c$, then past $d$. Afterwards the order is $b,c,d,a$, and this is the same ring. Hence $W_a$ commutes with $T$ and with $Q$. The moves $W_b,W_c,W_d$ are defined by a cyclic shift of the letters. For four equal outer spins all four are the quarter turn of
+\cite[Theorem 1.4]{Measure}.
+
+Together $T$ and $Q$ have a simple spectrum (\cref{prop:simple}). Every common eigenspace of $T$ and $Q$ is a line, and we call it a \emph{joint line}. So on each joint line the four moves are four numbers $\omega_a,\omega_b,\omega_c,\omega_d$ of modulus one. This paper computes them from the eigenvalues $\theta$ of
+$T$ and $\rho$ of $Q$.
+
+\subsection{Common spin one}
+
+Let $J=1$ and let $S$ be integral. As in \cite{Measure} put $A=1+\half S$ and
+\begin{equation}\label{xyz}
+ x=a+c-b-d,\qquad y=a+d-b-c,\qquad z=a+b-c-d .
+\end{equation}
+The three differences of Casimir sums are
+\begin{equation}\label{chi}
+\begin{aligned}
+ \chi_x&=\half(C_a+C_c-C_b-C_d)=\half Ax+\tfrac14yz,\\
+ \chi_y&=\half(C_a+C_d-C_b-C_c)=\half Ay+\tfrac14xz,\\
+ \chi_z&=\half(C_a+C_b-C_c-C_d)=\half Az+\tfrac14xy .
+\end{aligned}
+\end{equation}
+Let $\nu=A-\half(|x|+|y|+|z|)$, and let $\eta=1$ if at least two of $x,y,z$ are zero, and $\eta=0$ otherwise.
+
+\begin{theorem}{Common spin one}{one}
+If $\nu\le0$, then $T=0$. Otherwise $T$ has $\nu-\eta$ positive eigenvalues $\theta_1<\theta_2<\dotsb$, and they are simple. On the line of $\theta=\theta_j$, with $k=j+\eta$,
+\begin{equation}\label{answer}
+ \omega_a=(-1)^{k+\nu+2a}\prod_{\xi=x,y,z}\frac{\chi_\xi+\ii\theta}{\sqrt{\chi_\xi^2+\theta^2}} .
+\end{equation}
+For $\omega_b,\omega_c,\omega_d$ shift the letters. On the line of $-\theta_j$ the numbers are the complex conjugates.
+\end{theorem}
+
+Each factor is the direction of the point $\chi_\xi+\ii\theta$. So the phase is, up to sign, a sum of three angles in right triangles with the same height $\theta$ (\cref{fig:angles}). A shift of the letters permutes the three numbers $\chi_\xi$ and changes two signs. Therefore
+\begin{equation}\label{pairone}
+ \omega_a\,\omega_b=(-1)^{2a+2b}\,\frac{\chi_z+\ii\theta}{\chi_z-\ii\theta} .
+\end{equation}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+% left: the walk
+ \begin{scope}[shift={(0,.95)}]
+  \foreach \a/\n in {135/a,45/b,-45/c,-135/d}{\node[circle,draw=esPlotInk,inner sep=1.6pt,minimum size=15pt] (\n) at (\a:1.02) {$\n$};}
+  \draw[esPlotGrid,line width=.9pt] (a)--(b)--(c)--(d)--(a);
+  \draw[esPlotWine,->,line width=1.1pt] (128:1.42) arc[start angle=128,end angle=-208,radius=1.42];
+  \node[esPlotWine] at (0,1.72) {$E_{ab}$};
+  \node[esPlotWine,anchor=west] at (1.48,0) {$E_{ac}$};
+  \node[esPlotWine] at (0,-1.75) {$E_{ad}$};
+  \node[esPlotInk] at (0,0) {$T,\,Q$};
+ \end{scope}
+% middle: three directions with the same height
+ \begin{scope}[shift={(3.95,-.1)},x=.47cm,y=.47cm]
+  \draw[esPlotGrey,->] (0,0)--(10.6,0);
+  \draw[esPlotGrey,->] (0,0)--(0,5.3);
+  \draw[esPlotGrid] (0,4.1432)--(10.2,4.1432);
+  \node[left,esPlotInk] at (0,4.1432) {$\theta$};
+  \draw[esPlotBlue,line width=1.1pt] (0,0)--(9.5,4.1432);
+  \draw[esPlotWine,line width=1.1pt] (0,0)--(6.75,4.1432);
+  \draw[esPlotAmber,line width=1.1pt] (0,0)--(4.5,4.1432);
+  \foreach \x/\c/\n in {9.5/esPlotBlue/x,6.75/esPlotWine/y,4.5/esPlotAmber/z}{\fill[\c] (\x,4.1432) circle (2pt); \node[above,\c] at (\x,4.25) {$\chi_\n$}; \draw[esPlotGrid,densely dotted] (\x,4.1)--(\x,0);}
+  \node[below,esPlotInk] at (9.5,0) {$9.5$};\node[below,esPlotInk] at (6.75,0) {$6.75$};\node[below,esPlotInk] at (4.5,0) {$4.5$};
+  \draw[esPlotBlue] (2.6,0) arc[start angle=0,end angle=23.56,radius=2.6];
+  \draw[esPlotWine] (2.1,0) arc[start angle=0,end angle=31.54,radius=2.1];
+  \draw[esPlotAmber] (1.6,0) arc[start angle=0,end angle=42.64,radius=1.6];
+ \end{scope}
+% right: the sum
+ \begin{scope}[shift={(11.1,.95)}]
+  \draw[esPlotGrid] (0,0) circle (1.35);
+  \draw[esPlotGrey,->] (-1.5,0)--(1.65,0); \draw[esPlotGrey,->] (0,-1.5)--(0,1.65);
+  \fill[esPlotBlue!22] (0,0)--(0:1.0) arc[start angle=0,end angle=23.56,radius=1.0]--cycle;
+  \fill[esPlotWine!22] (0,0)--(23.56:1.0) arc[start angle=23.56,end angle=55.10,radius=1.0]--cycle;
+  \fill[esPlotAmber!30] (0,0)--(55.10:1.0) arc[start angle=55.10,end angle=97.74,radius=1.0]--cycle;
+  \draw[esPlotInk,->,line width=1.1pt] (0,0)--(97.74:1.35);
+  \node[esPlotInk,above left] at (97.74:1.35) {$\omega_a$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:angles}%
+\schemcap{FIG.\ \theesfig}{Left, the spin $a$ walks around the ring. Middle and right, \cref{thm:one} for the outer spins $(a,b,c,d)=(4,\frac32,\frac52,2)$ at $J=1$. The lowest positive eigenvalue of $T$ is $\theta=4.1432$. The three angles $23.6^\circ$, $31.5^\circ$ and $42.6^\circ$ add up to $97.7^\circ$, and here the sign in
+\eqref{answer} is plus.}
+
+\subsection{Every integral common spin}
+
+Now let $J\ge1$ be an integer. Put $P_{ab}(v)=(v-C_a)(v-C_b)$ and $P_{cd}(v)=(v-C_c)(v-C_d)$. For two numbers $u,\rho$ let
+\begin{align}
+ \tau(s)&=2s^4+(C_J-C_a-C_b-C_c-C_d)\,s^2-2us+2\rho,\notag\\
+ (\cD f)(s)&=P_{ab}(s(s-1))\,f(s-1)+P_{cd}(s(s+1))\,f(s+1)-\tau(s)\,f(s),\label{D}\\
+ H_J(u,\rho)&=2^{-J}\det\big([s^i]\,\cD s^j\big)_{1\le i\le J,\ 0\le j\le J-1},\label{HJ}
+\end{align}
+where $[s^i]$ means the coefficient of $s^i$. This is a polynomial of degree $J$ in $u$ with the leading coefficient one. For example
+\begin{align*}
+ H_1&=u+\chi_z,\\
+ H_2&=(u+\chi_z)(u+2\chi_z)-2\rho+C_aC_b+C_cC_d-(C_a+C_b+C_c+C_d).
+\end{align*}
+
+\begin{theorem}{Every integral common spin}{all}
+For every integral $J\ge1$ and all outer spins
+\begin{equation}\label{goal}
+ W_aW_b\,H_J(-\ii T,Q)=(-1)^{2a+2b}\,H_J(\ii T,Q).
+\end{equation}
+\end{theorem}
+
+On a joint line the two determinants are complex conjugates of each other. So if $H_J(\ii\theta,\rho)$ is not zero, then
+\begin{equation}\label{phase}
+ \omega_a\,\omega_b=(-1)^{2a+2b}\,\frac{H_J(\ii\theta,\rho)}{\overline{H_J(\ii\theta,\rho)}} .
+\end{equation}
+For $J=1$ this is \eqref{pairone}. The size of the determinant is $J$, however large the outer spins are. If the letters are shifted, one gets $\omega_b\omega_c$, and $\omega_c\omega_d$ is the inverse of $\omega_a\omega_b$. The kernel of $T$ is included: if $H_J(0,\rho)\ne0$, then $\omega_a\omega_b$ is only a sign.
+
+\subsection{Two vectors that meet}
+
+Why should a determinant know the phase? We look at the ring in the order $a,c,b,d$ and call the operators \eqref{TQ} for this order $T',Q'$. Then $T'=E_{bc}TE_{bc}$ and $Q'=E_{bc}QE_{bc}$. Put
+\[
+ \vX=\va+\vc,\qquad\bar{\vX}=\vb+\vd,\qquad\vY=\vc+\vb,\qquad\bar{\vY}=\va+\vd .
+\]
+We think of the common spin $J$ as the symmetric tensors in $2J$ spinors, with the isometric inclusion $I\colon V_J\to(\mathbb C^2)^{\otimes2J}$. Let $\bs_i$ be the Pauli matrices on the spinor $i$, and
+\begin{equation}\label{G}
+ \sG_X=(1+\bs_1\cdot\vX)(2+\bs_2\cdot\vX)\cdots(J+\bs_J\cdot\vX)\,I ,
+\end{equation}
+and $\sG_Y$ in the same way with $\vY$. The first $J$ spinors are \emph{active}, the other $J$ are \emph{passive}. Both maps go from the invariants of the five spins to the invariants of the four outer spins and two groups of $J$ spinors.
+
+\begin{theorem}{Two groups of spinors}{overlap}
+Let $J\ge1$ be an integer. Then
+\begin{equation}\label{overlap}
+ H_J(\ii T',Q')=(-1)^J\,\frac{(2J)!}{2^J\,J!}\;\sG_Y^*\,\sG_X .
+\end{equation}
+Let $\Pi$ exchange the two groups of spinors. Then
+\begin{equation}\label{swap}
+ \Pi\,\sG_X=(-1)^J\,\sG_X\,Z_X,\qquad\Pi\,\sG_Y=(-1)^J\,\sG_Y\,Z_Y .
+\end{equation}
+Here $Z_X=(-1)^{p-q}$ on the states in which $\vX,\bar{\vX}$ have the spins $p,q$, and $Z_Y=(-1)^{p-q}$ on the states in which $\bar{\vY},\vY$ have the spins $p,q$.
+\end{theorem}
+
+So $\sG_X$ and $\sG_Y$ put the same invariant into one larger space in two ways, and the determinant compares them. \Cref{thm:all} follows in one line. Since $\Pi^2=1$, the last theorem gives $Z_Y\,\sG_Y^*\sG_X\,Z_X=\sG_Y^*\sG_X$. This is \eqref{goal} in the other order of the ring: up to signs $Z_X$ is
+$E_{ac}E_{bd}$ and $Z_Y$ is $E_{ad}E_{bc}$. We write this out in \cref{middle}.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+\foreach \X/\bx/\tit/\col in {0/0/{$\mathsf G_X$}/esPlotBlue,6.9/1.15/{$\mathsf G_Y$}/esPlotWine}{
+ \begin{scope}[shift={(\X,0)}]
+  \node[esPlotInk] at (-.55,2.25) {\tit};
+  % the band of the pair
+  \fill[\col!18,rounded corners=9pt] (\bx-.38,-.38) rectangle (\bx+1.53,.38);
+  \draw[\col,rounded corners=9pt,line width=.8pt] (\bx-.38,-.38) rectangle (\bx+1.53,.38);
+  % active strands pass the band
+  \foreach \i in {-1,0,1}{\draw[\col,line width=1pt] (1.725+.06*\i,2.35) .. controls (1.72+.06*\i,1.45) and (\bx+.575+.13*\i,1.35) .. (\bx+.575+.13*\i,.38) -- (\bx+.575+.13*\i,-1.15);}
+  % passive strands
+  \foreach \i in {0,1,2}{\draw[esPlotGrey,line width=1pt] (1.91+.06*\i,2.35) .. controls (1.95+.06*\i,1.5) and (4.05+.13*\i,1.6) .. (4.05+.13*\i,.3) -- (4.05+.13*\i,-1.15);}
+  \foreach \x/\n in {0/a,1.15/c,2.3/b,3.45/d}{\node[circle,draw=esPlotInk,fill=white,inner sep=1.2pt,minimum size=14pt] at (\x,0) {$\n$};}
+  \node[esPlotInk,above] at (1.87,2.33) {common spin $J$};
+  \node[\col,below] at (\bx+.575,-1.15) {$J$ active};
+  \node[esPlotGrey,below] at (4.18,-1.15) {$J$ passive};
+ \end{scope}}
+ \node[esPlotInk] at (5.45,.0) {$\langle\;\cdot\;,\;\cdot\;\rangle$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:groups}%
+\schemcap{FIG.\ \theesfig}{\Cref{thm:overlap} for $J=3$. The common spin is split into six spinors. Three of them pass the pair $a,c$ (left) or the pair $c,b$ (right). Both results lie in the same space, and their inner product is the determinant. If the two groups of spinors are exchanged, each picture changes only by a sign.}
+
+\subsection{What a zero means}
+
+If $H_J(\ii\theta,\rho)=0$, then \eqref{phase} says nothing. We call such a joint line \emph{lost}. By \eqref{overlap} the two vectors are then at right angles. The next theorem says that neither of them is zero. Let the two groups of spinors, each of the spin $J/2$, have the total spin $e$, $0\le e\le J$, and let $P_e$
+be the projection onto this part. We call $e$ a \emph{channel}.
+
+\begin{theorem}{The weight of a channel}{weights}
+Let $v$ be a unit vector on which $\vX,\bar{\vX}$ have the spins $p,q$. Put $\delta=p-q$ and $t=p+q+1$. Then $P_e\sG_Xv\ne0$ exactly for $e=|\delta|,|\delta|+2,|\delta|+4,\ldots\le J$. For $|\delta|\le e\le J$
+\begin{gather}
+ \norm{P_e\,\sG_X\,v}^2=F_e(p,q)^2\prod_{s=e+1}^J\frac{s\,(s^2-\delta^2)(t^2-s^2)}{2(2s-1)(s-e)(s+e+1)},\label{weight}\\
+ F_e(p,q)=\frac{e!}{(2e)!}\prod_{i=1-e,\,3-e,\dots,\,e-1}(i-\delta)(t+i).\label{Fe}
+\end{gather}
+The same holds for $\sG_Y$ and the spins of $\bar{\vY},\vY$. In particular $\sG_X$ and $\sG_Y$ are injective.
+\end{theorem}
+
+A lost line has not lost its phase. Let $\psi$ be a unit vector on a joint line of $T',Q'$, and let
+\begin{equation}\label{me}
+ m_e=\br{\sG_Y\psi,\,P_e\,\sG_X\psi}\qquad(e=0,1,\dots,J).
+\end{equation}
+Their sum is $H_J(\ii\theta,\rho)$ up to the factor in \eqref{overlap}. We shall see in \cref{channels} that every single channel has the right phase,
+\begin{equation}\label{each}
+ m_e=(-1)^{2a+2b}\,\omega_a\,\omega_b\;\overline{m_e}\qquad\text{for all }e .
+\end{equation}
+So the numbers $m_e$ lie on one line through zero in the complex plane. They can cancel in the sum, but any one of them that is not zero gives the phase. This happens for the outer spins $(a,b,c,d)=(\half,3,\frac32,2)$ at $J=3$. On the two lines with $4\theta^2=201$ and $4\rho=-27$ one finds
+\begin{equation}\label{example}
+ m_0=-m_2=\tfrac{117}5-\tfrac{1404}{335}\,\ii\theta,\qquad m_1=-m_3=\tfrac{603}{100}-\tfrac{27}{25}\,\ii\theta,\qquad\omega_a\,\omega_b=\tfrac1{175}(41+24\,\ii\theta).
+\end{equation}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+\foreach \X/\tit in {0/{a lost line, $\theta=7.0887$},7.0/{not lost, $\theta=6.8941$}}{
+ \begin{scope}[shift={(\X,0)},x=.066cm,y=.066cm]
+  \draw[esPlotGrey,->] (-36,0)--(38,0) node[right,esPlotInk] {$\operatorname{Re}$};
+  \draw[esPlotGrey,->] (0,-35)--(0,38) node[right,esPlotInk] {$\operatorname{Im}$};
+  \foreach \v in {-30,-15,15,30}{\draw[esPlotGrey] (\v,-.8)--(\v,.8); \draw[esPlotGrey] (-.8,\v)--(.8,\v);}
+  \node[esPlotInk] at (0,48) {\tit};
+  \node[below,esPlotInk] at (30,-1) {$30$};
+ \end{scope}}
+ \begin{scope}[x=.066cm,y=.066cm]
+  \draw[esPlotWine!55] (-26.5,33.65)--(26.5,-33.65);
+  \foreach \x/\y/\n/\p in {23.4/-29.709/m_0/right,6.03/-7.656/m_1/right,-23.4/29.709/m_2/left,-6.03/7.656/m_3/left}{\fill[esPlotWine] (\x,\y) circle (2.3pt); \node[\p,esPlotWine,xshift=(\x>0?2pt:-2pt)] at (\x,\y) {$\n$};}
+  \node[esPlotInk,anchor=west] at (11,20) {sum $=0$};
+ \end{scope}
+ \begin{scope}[shift={(7.0,0)},x=.066cm,y=.066cm]
+  \draw[esPlotBlue!55] (-15.5,-32.9)--(16.3,34.55);
+  \foreach \x/\y in {-.284/-.602,7.527/15.951,13.906/29.47,6.095/12.917}{\fill[esPlotBlue] (\x,\y) circle (2.3pt);}
+  \node[esPlotBlue,anchor=west] at (1.2,-4.6) {$m_0$};
+  \node[esPlotBlue,anchor=east] at (-1.2,19.5) {$m_1$};
+  \draw[esPlotBlue,line width=.4pt] (-1.8,19.1)--(5.9,16.5);
+  \node[esPlotBlue,anchor=west] at (15.2,28.3) {$m_2$};
+  \node[esPlotBlue,anchor=west] at (7.6,11.0) {$m_3$};
+  \node[esPlotInk,anchor=west] at (11,-20) {sum $\ne0$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:channels}%
+\schemcap{FIG.\ \theesfig}{The four channels \eqref{me} on two joint lines for the outer spins $(a,b,c,d)=(\half,3,\frac32,2)$ at $J=3$. In both cases the four numbers lie on one line through zero, and its direction gives the phase of moving two spins. On the left they cancel in pairs. The determinant is then zero, but each channel still
+shows the direction.}
+
+How many lines are lost? For fixed differences of the outer spins, \cite[Theorem 1.2]{Low} describes the joint lines at large spins. In a bounded interval of $4T/A$ every positive level has an angular weight $r\in\{1,\dots,J\}$ and a frequency $p>0$, with $4\theta/A\approx2rp$.
+
+\begin{theorem}{Lost lines}{lost}
+Let $J\ge1$ be an integer.
+\begin{enumerate}
+\item If $\chi_z\ne0$, then at most $J(J-1)/2$ joint lines are lost. Here both signs of $\theta$ and the kernel of $T$ are counted.
+\item Fix $J$ and the differences of the outer spins, with $z\ne0$. If the outer spins are large enough, then no line with $\theta\ne0$ is lost.
+\item Fix $J$ and the differences, with $z=0$ and $xy\ne0$. The number of lost lines with $\theta\ne0$, added up over all outer spins with $A\le X$, is $O(1+\log X)$ for $X\ge1$. If $A$ is large, then on such a line with $\theta>0$
+\begin{equation}\label{target}
+ \frac{4\theta}A=2r\sqrt{r^2-1}+O(A^{-2})\qquad\text{with some }r\in\{J-1,J-3,\dots\},\ r\ge2 .
+\end{equation}
+\item Let $\{a,b\}=\{c,d\}$. Then $\omega_a\omega_b=\pm1$ on every line. Every line with $\omega_a\omega_b=-(-1)^{2a+2b+J}$ is lost, and on it all channels $m_e$ are zero.
+\end{enumerate}
+\end{theorem}
+
+For $J=1$ no line is lost if $\chi_z\ne0$. For $J=2$ and $J=3$ the bound is sharp. For the outer spins $(\half,0,1,\half)$ at $J=2$ there is only one line, and it is lost. For $(\half,3,\frac32,2)$ at $J=3$ three lines are lost, the two in \eqref{example} and one in the kernel of $T$. We do not know whether the
+bound is sharp for larger $J$, nor whether the lost lines in the third part ever come back for infinitely many spins with the same differences.
+
+Where no line is lost, one can read the phase at large spins.
+
+\begin{corollary}[The phase at large spins]\label{cor:window}
+Fix $J$, the differences of the outer spins and $E>0$. Let $r$ and $p$ be the angular weight and the frequency that \textup{\cite[Theorem 1.2]{Low}} assigns to a level $0<4\theta/A\le E$. If $z\ne0$ or $J-r$ is even, then for large $A$
+\begin{equation}\label{window}
+ \omega_a\,\omega_b=(-1)^{2a+2b}\prod_{i=0}^{r-1}\frac{z+1-r+2i+\ii p}{z+1-r+2i-\ii p}+O\big(A^{-1/10}\log A\big).
+\end{equation}
+\end{corollary}
+
+The common spin $J$ has disappeared from this formula. Only $z,r$ and $p$ are left.
+
+\paragraph{How the proofs go.}
+For \cref{thm:one} we apply the vector $\va+\vb$ to an invariant of the four outer spins alone. Then $T$ changes the pairing and adds one number. Three changes of the pairing bring us back, and each gives one factor of \eqref{answer}. The sign comes from two facts on tridiagonal matrices (\cref{one}). For the other
+theorems we give every outer spin its own \emph{shift}, a complex number, and we split the $2J$ spinors into $k$ active and $l$ passive ones. The eigenvalues then belong to a difference equation with two polynomial solutions (\cref{ring}). The determinant is one coefficient of the larger solution at infinity. It is also the determinant of
+a translation in the ring of polynomials modulo this solution. Its transpose exchanges the two pairs, and what is left over is the walk of two spins (\cref{translation,ends}). With this rule we prove \cref{thm:overlap} by induction on $k$. Here the number $2J$ becomes a variable, and one value is used at which there is one spinor too few
+(\cref{groups}). \Cref{channels} takes one spinor out of each group, and \cref{lost} looks at large spins.
+
+\paragraph{Relation to the other papers.}
+This paper continues \cite{Measure}. The quarter turn there is the case of four equal spins in \cref{thm:one}, and we get a new proof of it. The matrix with two reflections in \cite[Theorem 1.5]{Measure} is now identified as a change of the pairing (\cref{prop:recoupling}). From \cite{Conserved} we use the exchange of neighbours, and from
+\cite{Low,Mirror} the levels at large spins.
+
+\paragraph{Similar results elsewhere.}
+The matrix that changes the pairing of four spins was computed by Racah \cite{Racah1942}. That a particle can be carried around a ring by exchanging it with one neighbour after the other, and that the result commutes with the energy, is the idea of Yang \cite{Yang1967}. For a ring of equal spins the eigenvalue of the shift by one place is a
+quotient of two values of the polynomial solution \cite{Faddeev1996}. \Cref{endpoint} is the version for unequal spins. The second solution of the same difference equation, of larger degree, was studied by Pronko and Stroganov \cite{PS1999}, and the discrete Wronskian of the two solutions is common in this field \cite{KLWZ1997}. Derkachov and Manashov showed
+that a general transfer matrix is a product of Baxter operators \cite{DM2009}. In \eqref{endsplit} a determinant also becomes a product of two operators, but these belong to two different pairings of four spins. The simplicity of the joint spectrum is known for rings of spins one half \cite{MTV2009} and for general shifts \cite{MG2021}. We give a short proof for four
+arbitrary spins without shifts, because we need the polynomial solutions anyway.
+
+\paragraph{What is known, and what is new here.}
+The transfer matrix, its exchange relations and the difference equation are standard. New to our knowledge are \cref{thm:one,thm:all,thm:overlap,thm:weights,thm:lost} and \cref{thm:splits,thm:general}, on which they rest. A search of the literature did not find them. The search was not exhaustive.
+
+\section{The ring with shifts}\label{ring}
+
+In this section four spins stand on a ring in some order. We write $j_i$ for the spin at the site $i$ and $\vJ_i$ for its operator. Each site gets a complex number $\xi_i$, its \emph{shift}. In the end the shifts are zero. In between they remove all coincidences.
+
+\subsection{The matrix of the ring}
+
+Let $L_i(s)=s+\bs\cdot\vJ_i$ with the Pauli matrices on an auxiliary spinor. Put
+\begin{equation}\label{M}
+ \sM(s)=\prod_iL_i(s-\xi_i)=\begin{pmatrix}\sA(s)&\sB(s)\\\sC(s)&\sD(s)\end{pmatrix},\qquad\tau(s)=\tr\sM(s)=\sA(s)+\sD(s),
+\end{equation}
+with the factors in the order of the ring. Let $\sP$ exchange two auxiliary spinors $1,2$, and let $\sM_1,\sM_2$ be the matrices \eqref{M} on them. For one site the relation
+\begin{equation}\label{RTT}
+ (s-t+\sP)\,\sM_1(s)\,\sM_2(t)=\sM_2(t)\,\sM_1(s)\,(s-t+\sP)
+\end{equation}
+is proved in \cite[Section 2]{Conserved}. A common shift of $s$ and $t$ does not change it, and factors at different sites commute. So it holds for the whole ring. It follows that the coefficients of $\tau$ commute with each other, that the operators $\sB(s)$ commute, and that
+\begin{equation}\label{AB}
+\begin{aligned}
+ \sA(s)\sB(w)&=\Big(1-\frac1{s-w}\Big)\sB(w)\sA(s)+\frac1{s-w}\,\sB(s)\sA(w),\\
+ \sD(s)\sB(w)&=\Big(1+\frac1{s-w}\Big)\sB(w)\sD(s)-\frac1{s-w}\,\sB(s)\sD(w).
+\end{aligned}
+\end{equation}
+For zero shifts \cite[Theorem 1.1]{Conserved} gives
+\begin{equation}\label{tauTQ}
+ \tau(s)=2s^4+\Big(C_J-\sum_iC_{j_i}\Big)s^2-2\ii T\,s+2Q .
+\end{equation}
+This is the polynomial $\tau$ of \eqref{D} at $u=\ii\theta$.
+
+Put $\al_i=\xi_i+j_i$ and $\beta_i=\xi_i-j_i$. We call the numbers $\beta_i,\beta_i+1,\dots,\al_i$ the \emph{string} of the site $i$. Let
+\begin{equation}\label{UD}
+ U(s)=\prod_i(s-\beta_i),\qquad D(s)=\prod_i(s-\al_i).
+\end{equation}
+Let $\Omega$ be the product of the highest vectors of the four spins. Then $\sA(s)\Omega=U(s)\Omega$, $\sD(s)\Omega=D(s)\Omega$ and $\sC(s)\Omega=0$. The operator $\sB(s)$ lowers the weight by one. Its coefficient of $s^3$ is the lowering operator of the total spin.
+
+\paragraph{Exchange of neighbours.}
+For two sites $i,j$ with the pair spin $l$ let
+\begin{equation}\label{R}
+ R_{ij}(t)=\prod_{h=l+1}^{j_i+j_j}\frac{t-h}{t+h},\qquad R_{ij}(0)=E_{ij},\qquad R_{ij}(t)R_{ij}(-t)=1 .
+\end{equation}
+This is the operator of \cite[Proposition 2.1]{Conserved} for an imaginary argument, divided by its value at the largest pair spin. So
+\begin{equation}\label{swapsites}
+ R_{ij}(\xi_i-\xi_j)\;L_j(s-\xi_j)L_i(s-\xi_i)=L_i(s-\xi_i)L_j(s-\xi_j)\;R_{ij}(\xi_i-\xi_j).
+\end{equation}
+It turns the order $j,i$ into $i,j$. The proof there also shows that a rotation invariant operator with the property \eqref{swapsites} is unique up to a factor, because the ratio of its values at $l-1$ and $l$ must be $(t-l)/(t+l)$. We shall omit the argument $\xi_i-\xi_j$ if it is clear.
+
+\subsection{The lowering operators give all states}
+
+\begin{lemma}[Spanning]\label{span}
+Let no $\al_i$ be one of the numbers $\beta_h,\beta_h+1,\dots,\al_h-1$ when the site $h$ stands before $i$. Then the vectors $\sB(w_1)\cdots\sB(w_m)\Omega$ span the space of weight $S-m$, for every $m\ge0$. For zero shifts this is true for every order of the sites.
+\end{lemma}
+\begin{proof}
+We use induction on the number of sites. For one site $\sB$ is the lowering operator. Let $1$ be the first site, and mark by a prime what belongs to the other sites. Then
+\[
+ \sB(s)=(s-\xi_1+J_1^z)\,\sB'(s)+J_1^-\,\sD'(s).
+\]
+Apply $\sB(\beta_1),\sB(\beta_1+1),\dots,\sB(\beta_1+k-1)$ to $\Omega$, where $k\le2j_1$. After $i$ steps the first site has the weight $j_1-i$, and then the first term vanishes at $s=\beta_1+i$. The second term gives the factor $\prod_{h\ne1}(\beta_1+i-\al_h)\ne0$. So we get a nonzero multiple of
+$(J_1^-)^k\Omega_1\otimes\Omega'$. Now apply $m-k$ more operators $\sB(v)$ with generic $v$. Up to vectors in which the first site is lowered further, the result is a nonzero multiple of $(J_1^-)^k\Omega_1\otimes\prod\sB'(v)\,\Omega'$. By the induction hypothesis these span. Go down from the largest possible $k$ to $k=0$. This proves
+the claim.
+
+For zero shifts the condition holds if the spins do not decrease along the order. The operators $E_{ij}$ change the order, preserve the weight and fix $\Omega$. So the claim holds for every order.
+\end{proof}
+
+\paragraph{Two consequences.}
+Moving the four spins one after the other brings the ordered product \eqref{M} at zero shifts back to itself. So $W_dW_cW_bW_a$ commutes with $\sB(s)$, and it fixes $\Omega$. By \cref{span} it is the identity,
+\begin{equation}\label{four}
+ \omega_a\,\omega_b\,\omega_c\,\omega_d=1 .
+\end{equation}
+In the same way one proves the relation of three exchanges,
+\begin{equation}\label{YBE}
+ R_{ij}R_{ih}R_{jh}=R_{jh}R_{ih}R_{ij} .
+\end{equation}
+Both sides turn the order $h,j,i$ into $i,j,h$, and both fix the product of the highest vectors. For generic shifts they agree by \cref{span}, and then everywhere, since they are rational. This is the Yang--Baxter equation \cite{KRS1981}.
+
+\subsection{The small solution}
+
+Let $f_\pm(s)=f(s\pm1)$, and let $V_n$ be the space of polynomials of degree at most $n$. We look at the multiplicity space of the total spin $J$, that is, at the highest vectors of the weight $J$. Let
+\begin{equation}\label{NM}
+ N=S-J,\qquad M=S+J+1 .
+\end{equation}
+For an eigenvalue $t(s)$ of $\tau(s)$ on a common eigenvector put
+\begin{equation}\label{B}
+ \cB f=U\,f_-+D\,f_+-t\,f .
+\end{equation}
+The first three coefficients of $t$ are $2$, $-2\sum\xi_i$ and $2\sum_{i<h}\xi_i\xi_h+C_J-\sum C_{j_i}$. If one expands, the two highest powers cancel, and
+\begin{equation}\label{lead}
+ \cB s^i=(N-i)(M-i)\,s^{i+2}+\text{lower powers}.
+\end{equation}
+
+\begin{proposition}{A simple joint spectrum}{simple}
+Let the shifts be zero or as in \cref{span}. In the multiplicity space of the spin $J$ every common eigenspace of the coefficients of $\tau$ is a line. For each common eigenvalue $t$ there is exactly one monic polynomial $q$ of degree $N$ with $\cB q=0$.
+\end{proposition}
+\begin{proof}
+Let $\ell$ be a linear functional on the space of weight $J$ that vanishes on the image of the lowering operator. These functionals are the dual of the multiplicity space. Let $\ell\tau(s)=t(s)\ell$ and $\ell\ne0$. Consider
+\[
+ \cF(w_1,\dots,w_N)=\ell\,\sB(w_1)\cdots\sB(w_N)\,\Omega .
+\]
+It is symmetric, because the operators $\sB$ commute. It has degree at most two in each variable, because the coefficient of $w^3$ is the lowering operator.
+
+\emph{Two variables instead of $N$.} Let $V(s)=\prod_i(s-w_i)$. The products of two elementary symmetric polynomials are a basis of the symmetric polynomials of degree at most two in each variable. So there is a unique linear functional $\varphi$ on the symmetric polynomials in $x,y$ of degree at most $N$ in each of them with
+$\cF=\varphi\big(V(x)V(y)\big)$. We define an alternating form on $V_{N+1}$ by
+\begin{equation}\label{form}
+ \varpi(f,g)=\varphi\Big(\frac{f(x)g(y)-g(x)f(y)}{x-y}\Big),\qquad\text{so that}\quad\cF=\varpi(sV,V).
+\end{equation}
+
+\emph{The equation.} Move $\tau(s)$ through the product with \eqref{AB}. The first terms in \eqref{AB} give $V_\mp(s)/V(s)$. The others replace one $w_j$ by $s$. With $R=\cB V$, $V_j(x)=V(x)(x-s)/(x-w_j)$ and $V(w_j\pm1)=\pm V'(w_j)\prod_{i\ne j}\big(1\pm\frac1{w_j-w_i}\big)$ one gets
+\[
+ \frac{R(s)}{V(s)}\,\varphi\big(V(x)V(y)\big)-\sum_j\frac{R(w_j)}{(s-w_j)\,V'(w_j)}\,\varphi\big(V_j(x)V_j(y)\big)=0 .
+\]
+The argument of $\varphi$ on the left is
+\[
+ \frac{(s-y)\,R(x)V(y)-(s-x)\,V(x)R(y)}{x-y}.
+\]
+Indeed both are polynomials in $x$ of degree at most $N$, because $R\in V_{N+1}$ by \eqref{lead}, and they agree at $x=s,w_1,\dots,w_N$. So for all $s$ the equation says that
+\begin{equation}\label{pencil}
+ \varpi(\cB V,V)=0,\qquad\varpi(\cB V,sV)=0 .
+\end{equation}
+This holds for monic $V$ with generic roots, and so for all $V\in V_N$.
+
+\emph{The radical.} By \eqref{pencil} the two forms $H(f,g)=\varpi(\cB f,g)$ and $K(f,g)=\varpi(\cB f,sg)$ on $V_N$ are alternating. For $f,g\in V_{N-1}$
+\[
+ H(sf,g)=-H(g,sf)=-K(g,f)=K(f,g)=H(f,sg).
+\]
+So $H(s^i,s^j)$ depends only on $i+j$. It is symmetric and alternating, hence zero. Then $K(f,g)=H(f,sg)=0$ for $g\in V_{N-1}$, and $K$ is alternating, so $K=0$. Since $V_N+sV_N=V_{N+1}$, all polynomials $\cB f$ with $f\in V_N$ are in the radical of $\varpi$.
+
+By \cref{span} $\cF\ne0$, so $\varpi\ne0$. An alternating form that is not zero has rank at least two. By \eqref{lead} the polynomials $\cB1,\cB s,\dots,\cB s^{N-1}$ are independent, and they span a space of codimension two in $V_{N+1}$. So this space is the radical. It contains $\cB s^N$, and there is exactly one monic $q$ of degree
+$N$ with $\cB q=0$. The form $\varpi$ on the quotient of dimension two is determined by $t$ up to a factor. So are $\cF$ and $\ell$. Hence the common eigenspaces in the dual space are lines, and the same is true in the space itself.
+\end{proof}
+
+At zero shifts $T$ and $Q$ are Hermitian. So the multiplicity space has an orthonormal basis of joint lines.
+
+\subsection{The large solution}
+
+By \eqref{lead} a polynomial solution has the degree $N$ or $M$. We also need one of degree $M$. At special shifts it can have zeros on the strings. We avoid this by moving the sites apart.
+
+\begin{lemma}[The large solution]\label{large}
+Let the sites be $a,c,b,d$ in this order, and let $r$ be a real number. In the plane $\xi_a+\xi_b-\xi_c-\xi_d=r$ of shifts there is a nonempty open set with the following properties. The multiplicity space has a basis of common eigenvectors of $\tau$ with different eigenvalues. For each eigenvalue $t$ there is a monic polynomial $P$ of degree
+$M$ with $\cB P=0$ that has no common zero with $U$, $D$, $P_+$ and $P_-$.
+\end{lemma}
+\begin{proof}
+\emph{Two groups far apart.} Take $\xi_c=x$, $\xi_a=x+y$, $\xi_d=0$, $\xi_b=r-y$ with a fixed $y$ that is not real, and let $x\to\infty$ along the positive real numbers. The polynomials $x^{-2}\tau(s+x)$ and $x^{-2}\tau(s)$ tend to the traces for the two groups $a,c$ and $b,d$ alone, which are
+\[
+ 2s(s-y)+(\va+\vc)^2-C_a-C_c,\qquad2s(s-r+y)+(\vb+\vd)^2-C_b-C_d .
+\]
+In the multiplicity space the spins $p_1$ of $\va+\vc$ and $p_2$ of $\vb+\vd$ distinguish all basis vectors. So for large $x$ some fixed combination of the coefficients of $\tau$ has a simple spectrum, and all coefficients are diagonal in its eigenbasis. The condition of \cref{span} also holds for large $x$. Let $q$ be the polynomials of
+\cref{prop:simple}.
+
+\emph{The small solution has no zero on a string.} Let $q$ vanish at one of the numbers $\al_i,\beta_i$ for a sequence $x\to\infty$. We pass to a subsequence with the same $i$ and with one limit vector $(p_1,p_2)$, where $|p_1-p_2|\le J\le p_1+p_2$. Divide $q(s+x)$ and $q(s)$ by the norm of their coefficients and pass to limits $q_1,q_2\ne0$.
+They solve the difference equations for the two groups alone. For a group of two sites $i,h$ with the pair spin $p$, the equation that corresponds to \eqref{lead} allows the degrees $j_i+j_h-p$ and $j_i+j_h+p+1$ only. The zeros of $q$ near $x$ and the zeros near $0$ are different zeros, so $\deg q_1+\deg q_2\le N$. If both degrees are the smaller
+ones, then there remain
+\[
+ N-(S-p_1-p_2)=p_1+p_2-J\le2\min(p_1,p_2)
+\]
+zeros. This is less than $2p_1+1$ and $2p_2+1$. So both degrees are the smaller ones, and $\deg q_1$ and $\deg q_2$ are at most $2\min(j_i,j_h)$ for the two spins of the group.
+
+Inside a group the strings differ by a number that is not real. Let a limit vanish at the lower end $\beta_i$ of a string. At $s=\beta_i$ the equation has no term with $q_-$, and $D(\beta_i)\ne0$ if $j_i>0$. So the limit vanishes at $\beta_i+1$. In this way it vanishes on the whole string. From the upper end one goes down in the same way. But the string has
+$2j_i+1$ points, more than the degree. This is a contradiction. Hence for large $x$ no $q$ has a zero at an $\al_i$ or a $\beta_i$.
+
+Then $q$ and $q_+$ have no common zero either. For if $q(s)=q(s+1)=0$, the equation gives $q(s+2)=0$ and so on, until one reaches some $\al_i$, or for ever. All these conditions remain true in an open set of shifts.
+
+\emph{The large solution.} Let
+\[
+ w(s)=(2J+1)\prod_i\prod_{h=-j_i}^{j_i-1}(s-\xi_i-h),\qquad\text{so that}\quad D\,w=U\,w_- .
+\]
+We look for $P$ with $P_+q-Pq_+=w$. Since $q$ and $q_+$ have no common zero, there is a polynomial $g$ of degree less than $N$ with $g\,q_+\equiv-w$ modulo $q$. By $\cB q=0$ and $Dw=Uw_-$, and since $q$ and $U$ have no common zero, one also has $g\,q_-\equiv w_-$ modulo $q$. So $w-g_+q+g\,q_+$ is divisible by $q$ and by $q_+$. The quotient by $q\,q_+$ is a polynomial of degree $2S-2N=2J$ with the
+leading coefficient $2J+1$. It can be written as $c_+-c$ with a monic polynomial $c$ of degree $2J+1$. Then $P=g+c\,q$ is monic of degree $M$, and $P_+q-Pq_+=w$. Finally
+\[
+ q\,\cB P=U(P_-q-Pq_-)+D(P_+q-Pq_+)=-Uw_-+Dw=0 .
+\]
+We may add to $P$ any multiple of $q$. For all but finitely many multiples $P$ does not vanish at the numbers $\al_i,\beta_i$, because $q$ does not. If $P(s)=P(s+1)=0$, then $w(s)=0$. This leaves finitely many $s$, and at each of them $q(s)$ and $q(s+1)$ are not both zero. So again only finitely many multiples are forbidden.
+\end{proof}
+
+\section{Common spin one}\label{one}
+
+We prove \cref{thm:one}. In this section $J=1$.
+
+\subsection{Applying a pair to a singlet}
+
+Let $\cI$ be the space of invariants of the \emph{four} outer spins alone. On it
+\[
+ X=(\va+\vb)^2=(\vc+\vd)^2,\qquad Y=(\vb+\vc)^2=(\va+\vd)^2,\qquad Z=(\va+\vc)^2=(\vb+\vd)^2
+\]
+with $X+Y+Z=\sum_iC_i$. The pair spin $l$ of $X=C_l$ runs in unit steps from $m_X=\max(|a-b|,|c-d|)=\half(|x|+|y|)$ to $\min(a+b,c+d)$. So $\dim\cI=\max(\nu,0)$. In the same way $m_Y=\half(|x|+|z|)$ and $m_Z=\half(|y|+|z|)$. In a basis of eigenvectors of one of these operators the other two are tridiagonal, and their links between $l-1$ and $l$ have
+the squares
+\begin{equation}\label{racah}
+ \frac{\Delta(a,b;l)\,\Delta(c,d;l)}{4l^2(4l^2-1)}>0,\qquad\Delta(i,j;l)=\big((i+j+1)^2-l^2\big)\big(l^2-(i-j)^2\big),
+\end{equation}
+for $X$, see \cite[Section 2]{First}. So no link is zero. In the basis of $X$ the links of $Y$ and $Z$ are opposite numbers, since $Y+Z$ is diagonal.
+
+Let $\vL=\va+\vb$ and $\vR=\vb+\vc$. For $f\in\cI$ the three vectors $L_if$ transform like a vector. So $f\mapsto\vL f$ is a map from $\cI$ into the states with $J=1$. As inner product of two such triples we take the sum of the three inner products. Then
+\begin{equation}\label{LR}
+ \vL^*\vL=X,\qquad\vR^*\vR=Y,\qquad\vL^*\vR=-\chi_x .
+\end{equation}
+For the last one expand $(\va+\vb)\cdot(\vb+\vc)$ and use $(\va+\vb+\vc)^2=C_d$. The map $\vL X^{-1/2}$, defined where $X>0$, is an isometry onto the states in which the pairs $a,b$ and $c,d$ have the same spin $l\ge1$. These are the sources of \cite{Low}.
+
+\begin{lemma}[A change of the pairing]\label{lift}
+On $\cI$
+\begin{equation}\label{first}
+ T\vL=\ii\,(\vR X+\chi_x\vL),\qquad T\vR=-\ii\,(\vL Y+\chi_x\vR),\qquad T^2\vL=\vL\,(YX-\chi_x^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On states without the spin $\vJ_1$ one has $T=-\vJ\cdot(\mathbf p+\mathbf k)$ with $\vJ=\va+\vb+\vc+\vd$, $\mathbf p=\va\times\vb$ and $\mathbf k=\vc\times\vd$. Here $\vJ$ may stand on the right, and $[J_j,L_i]=\ii\sum_k\varepsilon_{jik}L_k$, while $\vJ f=0$. So $T\vL f=\ii\,(\mathbf p+\mathbf k)\times\vL f$. Expand the double cross product and use
+$\va\cdot\vL=\half(X+C_a-C_b)$ and $\vb\cdot\vL=\half(X+C_b-C_a)$. This gives
+\[
+ \mathbf p\times\vL=\vb\,(\va\cdot\vL)-\va\,(\vb\cdot\vL)=\half(\vb-\va)X+\half(C_a-C_b)\vL .
+\]
+In the second term replace $\vL f$ by $-(\vc+\vd)f$. In the same way $\mathbf k\times\vL f=\half(\vc-\vd)Xf+\half(C_c-C_d)\vL f$. Since $Xf$ is invariant, $(\vb+\vc-\va-\vd)Xf=2\vR Xf$. This proves the first formula. A cyclic shift of the letters turns $\vL$ into $\vR$, $\vR$ into $\vc+\vd=-\vL$, $X$ into $Y$ and $\chi_x$ into $-\chi_x$. It does not change $T$. This is
+the second formula. The third one follows from the first two.
+\end{proof}
+
+Put $\widehat\vL=\vL X^{-1/2}$ and $\widehat\vR=\vR\,Y^{-1/2}$, with inverse roots where the operators are positive, and
+\begin{equation}\label{MXY}
+ \sM_{XY}=X^{1/2}\,Y\,X^{1/2}-\chi_x^2 .
+\end{equation}
+Then $T^2\,\widehat\vL=\widehat\vL\,\sM_{XY}$. If $X$ has the eigenvalue zero, then $x=y=0$ and $\chi_x=0$, and $\sM_{XY}$ is zero on this vector. The first formula in \eqref{first} now reads
+\begin{equation}\label{change}
+ \widehat\vR\,\big(Y^{1/2}X^{1/2}\big)f=(-\ii T-\chi_x)\,\widehat\vL f .
+\end{equation}
+
+\paragraph{The number of levels.}
+For $\nu\le0$ there are no sources, and $T$ leads from sources to other states and back. So $T=0$. Let $\nu\ge1$. Every positive level $\theta$ has an eigenvector with a nonzero part on the sources. So $\theta^2$ is an eigenvalue of $\sM_{XY}$, and the other eigenvalues of this matrix of size $\nu$ are zero. If $x$ or $y$ is not zero, then \cite[Theorem 1.5]{Measure} says that all
+eigenvalues are simple, and that zero occurs exactly if $\eta=1$. If $x=y=0$, then $\eta=1$ and $\sM_{XY}=X^{1/2}YX^{1/2}$. Let $\sM_{XY}f=0$. Then $X^{1/2}f$ is in the kernel of $Y$. So it is a multiple of the lowest eigenvector of $Y$, and it is orthogonal to the lowest eigenvector of $X$. These two vectors are not orthogonal to each other, because $Y$ has no zero link. Hence
+$X^{1/2}f=0$, and zero is a simple eigenvalue. On the other vectors $\sM_{XY}$ is tridiagonal without zero links, so the positive eigenvalues are simple too. This proves the first part of \cref{thm:one}, and we see that $\theta_j^2$ is the eigenvalue number $k=j+\eta$ of $\sM_{XY}$.
+
+\subsection{Two facts about signs}
+
+Let $F$ and $G$ be two symmetric matrices of size $\nu$ without negative eigenvalues. In an eigenbasis of each of them let the other one be tridiagonal without zero links. Let $u_F,u_G$ be the lowest eigenvectors. They are not orthogonal. Let $f$ be an eigenvector of $F^{1/2}GF^{1/2}$ with a positive eigenvalue. We call $f$ \emph{oriented} for $(F,G)$ if
+\begin{equation}\label{oriented}
+ \br{u_F,\,G\,F^{1/2}f}>0 .
+\end{equation}
+If $F>0$, this only means $\br{u_F,f}>0$, because $F^{1/2}\cdot GF^{1/2}f$ is a positive multiple of $f$.
+
+\begin{lemma}[The sign of an eigenvector]\label{orient}
+Let $f$ be the eigenvector number $k$ of $F^{1/2}GF^{1/2}$, in increasing order, with a positive eigenvalue, and oriented for $(F,G)$. Then $\pm G^{1/2}F^{1/2}f$ is an eigenvector of $G^{1/2}FG^{1/2}$ and oriented for $(G,F)$, where $\pm$ is the sign of $(-1)^{k-1}\br{u_F,u_G}$.
+\end{lemma}
+\begin{proof}
+Let $\phi=F^{1/2}f$. Then $FG\phi=\lambda\phi$ with $\lambda>0$, and $g=G^{1/2}\phi$ satisfies $\br{u_G,FG^{1/2}g}=\lambda\br{u_G,\phi}$. So we have to show that
+\[
+ \sigma=\br{u_F,G\phi}\,\br{u_G,\phi}\,\br{u_F,u_G}
+\]
+has the sign $(-1)^{k-1}$. First, $\sigma\ne0$. Indeed, if $G>0$, then $g$ is an eigenvector of a tridiagonal matrix without zero links, and its first coordinate $\br{u_G,g}$ is a multiple of $\br{u_G,\phi}$. If $G$ has the eigenvalue zero, the same argument on the other coordinates shows that the second coordinate of $g$ is not zero, and $\br{u_G,FG^{1/2}g}$ is
+this coordinate times a link of $F$ and a positive number. The factor $\br{u_F,G\phi}$ is treated in the same way.
+
+Let first $F>0$. Replace $G$ by $G+t$ with $t\ge0$. Eigenvalues stay simple and positive, and $\sigma$ never vanishes, so its sign does not depend on $t$. Let $t\to\infty$. Then $f$ is an eigenvector of $F+t^{-1}F^{1/2}GF^{1/2}$ and tends to the basis vector $\pm e_k$ of the eigenbasis of $F$. Choose this basis such that the links of $G$ are
+negative. From the first rows of the equation one sees that the coordinates $f_1,f_2,\dots,f_k$ have alternating signs for large $t$. We take $f_1>0$, so that $\br{u_F,(G+t)\phi}>0$, and $f\to(-1)^{k-1}e_k$. In this basis all coordinates of $u_G$ have the sign of $\br{u_F,u_G}$. So $\br{u_G,\phi}$ has the sign of $(-1)^{k-1}\br{u_F,u_G}$, as claimed.
+
+If $F$ has the eigenvalue zero, take $F+\varepsilon$ and let $\varepsilon\to0$. The eigenvector with the positive eigenvalue converges, and $\sigma$ has a limit that is not zero.
+\end{proof}
+
+\begin{lemma}[Three lowest states]\label{triangle}
+Let $u_X,u_Y,u_Z$ be the lowest eigenvectors of $X,Y,Z$ on $\cI$. Then $\br{u_X,u_Y}\br{u_Y,u_Z}\br{u_Z,u_X}$ has the sign $(-1)^{\nu-1}$.
+\end{lemma}
+\begin{proof}
+Since $Z$ is a constant minus $X+Y$, the vector $u_Z$ is the highest eigenvector of $X+Y$. Let $u_t$ be the highest eigenvector of $X+tY$ for $t>0$. In the eigenbasis of $X$ and in that of $Y$ this matrix is tridiagonal without zero links. So $\br{u_X,u_t}$ and $\br{u_Y,u_t}$ are never zero, and the sign of $\br{u_X,u_Y}\br{u_Y,u_t}\br{u_t,u_X}$ does not depend on $t$. Let
+$t\to\infty$, and use the eigenbasis of $Y$ with negative links of $X$. There all coordinates of $u_X$ have one sign, and we take it positive. The coordinates of $u_t$ alternate, and we take the first one positive. The vector $u_t$ tends to the last basis vector with the sign $(-1)^{\nu-1}$. So $\br{u_t,u_X}$ has this sign, and the other two factors are positive.
+\end{proof}
+
+\subsection{Three changes of the pairing}
+
+\begin{proof}[End of the proof of \cref{thm:one}]
+Let $f$ be the eigenvector number $k$ of $\sM_{XY}$, with the eigenvalue $\theta^2>0$. Then $(1+T/\theta)\widehat\vL f$ is an eigenvector of $T$ with the eigenvalue $\theta$. On it we compute $W_a=E_{ad}E_{ac}E_{ab}$.
+
+Apply $1+T/\theta$ to \eqref{change}. Since $(1+T/\theta)\,T=\theta\,(1+T/\theta)$ here,
+\begin{equation}\label{step}
+ (1+T/\theta)\,\widehat\vL f=\frac1{-\chi_x-\ii\theta}\,(1+T/\theta)\,\widehat\vR\,\big(Y^{1/2}X^{1/2}\big)f .
+\end{equation}
+The exchange $E_{ab}$ commutes with $\va+\vb$, and it carries $T$ into $T$ for the order $b,a,c,d$. In this order the first pair is again $a,b$, and the next pair is $a,c$. So we can use \eqref{step} for the new order, with $Z$ in place of $Y$. Then we exchange $a$ with $c$, and so on. The numbers $-\chi_x$ for the three orders are
+\[
+\begin{array}{c|c|c|c}
+ \text{exchange}&\text{new order}&\text{change of the pair}&-\chi_x\text{ for this order}\\\hline
+ E_{ab}&b,a,c,d&ab\to ac&\chi_y\\
+ E_{ac}&c,a,d,b&ac\to ad&\chi_z\\
+ E_{ad}&d,a,b,c&ad\to ab&\chi_x
+\end{array}
+\]
+After the third step we are back at $(1+T/\theta)\widehat\vL$, now applied to $\cR f$ with
+\[
+ \cR=X^{1/2}Y^{1/2}\,E_{ad}\;Y^{1/2}Z^{1/2}\,E_{ac}\;Z^{1/2}X^{1/2}\,E_{ab} .
+\]
+Here the exchanges act on $\cI$. So $\cR f=\kappa f$ with a real number $\kappa$, and
+\[
+ \omega_a=\frac\kappa{(\chi_x-\ii\theta)(\chi_y-\ii\theta)(\chi_z-\ii\theta)} .
+\]
+Since $|\omega_a|=1$, only the sign of $\kappa$ is missing.
+
+On $\cI$ let $e_X=(-1)^{l-m_X}$, and define $e_Y,e_Z$ in the same way. They are $+1$ on $u_X,u_Y,u_Z$. The product of $E_{ab}e_X$, $E_{ac}e_Z$ and $E_{ad}e_Y$ is $-1$ to the power $3a+b+c+d-(|x|+|y|+|z|)=2a+2\nu-2$. So it is $(-1)^{2a}$.
+
+Let $f$ be oriented for $(X,Y)$. By what we said about $E_{ab}$, the vector $e_Xf$ is the eigenvector number $k$ of $X^{1/2}ZX^{1/2}$. It is oriented for $(X,Z)$. If $X>0$, this is clear, because $e_Xu_X=u_X$. If $X$ has the eigenvalue zero, then \eqref{oriented} is a condition on the link of $Y$ times the second coordinate of $f$. If one replaces $Y$ by $Z$ and $f$ by $e_Xf$, both
+change their sign. Now use \cref{orient} three times, for $(X,Z)$, $(Z,Y)$ and $(Y,X)$, with $e_Z$ and $e_Y$ in between. By \cref{triangle} the three signs multiply to $(-1)^{3(k-1)}(-1)^{\nu-1}=(-1)^{k+\nu}$. At the end the vector is again oriented for $(X,Y)$. So $\kappa$ has the sign $(-1)^{k+\nu+2a}$, and \eqref{answer} is proved.
+
+In a real basis of coupled states $T$ is imaginary and the exchanges are real. So the line of $-\theta$ has the complex conjugate numbers.
+\end{proof}
+
+\subsection{The two reflections are a change of the pairing}
+
+Let $x\ne0$ and put $\alpha=\half|x|$, $r=\half|y|$, $h=\half|z|$. In \cite[Theorem 1.5]{Measure} a matrix $L_{hr}$ was built from two reflections in the plane of an exponent. It leads from the sources for the pairs $ab$, $cd$ to the sources for the pairs $bc$, $da$. Its entries are finite sums of hypergeometric type.
+
+\begin{proposition}{The reflections are a change of the pairing}{recoupling}
+Let $C_l$ and $C_p$ be the eigenvalues of $X$ and $Y$ on $\cI$. Let $\mathsf U_{pl}$ be the matrix of inner products of their eigenvectors, with signs such that the links of $Y$ and of $X$ are negative and $\br{u_Y,u_X}>0$. Then
+\begin{equation}\label{recoupling}
+ L_{hr}=\big(\sqrt{C_p}\;\mathsf U_{pl}\,\sqrt{C_l}\big)_{p,l} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The right side is $Y^{1/2}X^{1/2}$, written in the two bases. Since $\chi_x^2=A^2\alpha^2+\frac14Axyz+r^2h^2$, the matrix $X^{1/2}YX^{1/2}$ is the matrix $H_{rh}$ of \cite[Theorem 1.5]{Measure}, and $Y^{1/2}XY^{1/2}$ is $H_{hr}$. By that theorem $L_{hr}$ carries the eigenvector number $j$ of $H_{rh}$ into $(-1)^{j-1}\sqrt{\lambda_j}$ times the eigenvector number $j$ of $H_{hr}$, if
+both are unit vectors with positive first coordinates. By \cref{orient} the same is true for $Y^{1/2}X^{1/2}$.
+\end{proof}
+
+So up to the two square roots the finite sums in \cite{Measure} are Racah's coefficients for four spins.
+
+\section{A determinant and its transpose}\label{translation}
+
+From here to the end of \cref{groups} the ring has the order $a,c,b,d$. So the two pairs $\{a,b\}$ and $\{c,d\}$ in \eqref{D} stand opposite to each other. We now allow half-odd $J$ as well, and we split the number $2J$.
+
+\subsection{All splits}
+
+Let $k,l\ge0$ be integers with $k+l=2J$, and let $r=J-k$. Take shifts with
+\begin{equation}\label{split}
+ \xi_a+\xi_b-\xi_c-\xi_d=r=J-k,\qquad u=\xi_a-\xi_c,\qquad v=\xi_a-\xi_d .
+\end{equation}
+For equal parts $k=l=J$ the shifts may be zero. Write $U_{ab}(s)=(s-\beta_a)(s-\beta_b)$ and $D_{ab}(s)=(s-\al_a)(s-\al_b)$, and in the same way $U_{cd},D_{cd}$. So $U=U_{ab}U_{cd}$ and $D=D_{ab}D_{cd}$. We define two operators and two determinants,
+\begin{equation}\label{Hab}
+\begin{aligned}
+ \cD_{ab}f&=U_{ab}\,D_{ab,-}\,f_-+D_{cd}\,U_{cd,+}\,f_+-\tau f,&H_{ab}&=2^{-k}\det\big([s^i]\cD_{ab}s^j\big)_{1\le i\le k,\,0\le j<k},\\
+ \cD_{cd}f&=U_{cd}\,D_{cd,-}\,f_-+D_{ab}\,U_{ab,+}\,f_+-\tau f,&H_{cd}&=2^{-l}\det\big([s^i]\cD_{cd}s^j\big)_{1\le i\le l,\,0\le j<l}.
+\end{aligned}
+\end{equation}
+A determinant of size zero is one. At zero shifts $U_{ab}D_{ab,-}=P_{ab}(s(s-1))$ and $D_{cd}U_{cd,+}=P_{cd}(s(s+1))$, so then $H_{ab}=H_J(\ii T',Q')$.
+
+Finally let $p,q$ be the spins of $\vX,\bar{\vX}$, or those of $\bar{\vY},\vY$, and put
+\begin{equation}\label{Br}
+ B_r(t;p,q)=\frac{\Gamma(t+q-r+1)\,\Gamma(t-q-r)}{\Gamma(t-p)\,\Gamma(t+p+1)} .
+\end{equation}
+Since $p+q+J$ is an integer, this is a rational function of $t$. Let $B_X(t)$ and $B_Y(t)$ be the operators with these values.
+
+\begin{theorem}{All splits}{splits}
+For every integral or half-odd $J$, every split $k+l=2J$ and all shifts with \eqref{split}
+\begin{equation}\label{splits}
+ H_{ab}=(-1)^l\,2^{l-k}\,\frac{k!}{l!}\;B_Y(v)\,B_X(u)\,H_{cd} .
+\end{equation}
+\end{theorem}
+
+Both sides are rational in $u$ and $v$, and the left side is a polynomial. If a factor on the right has a pole, the product is meant. At the end $k=0$ the left side is one, and we get a determinant of size $2J$ that is a product of two diagonal operators in two different pairings,
+\begin{equation}\label{endsplit}
+ H_{cd}=(-1)^{2J}\,\frac{(2J)!}{2^{2J}}\;B_X(u)^{-1}\,B_Y(v)^{-1}\qquad(k=0).
+\end{equation}
+
+\subsection{The middle}\label{middle}
+
+\begin{proof}[Proof of \cref{thm:all} from \cref{thm:splits}]
+Let $k=l=J$ be an integer and let $u,v\to0$. Then $B_0(t;p,q)\to(-1)^{p-q}$, and $B_X(0)=Z_X$, $B_Y(0)=Z_Y$ in the notation of \cref{thm:overlap}. Replace $s$ by $-s$ in \eqref{Hab}. This turns $\cD_{cd}$ into $\cD_{ab}$ with $-T'$ in place of $T'$ in $\tau$, and the signs of the rows and columns multiply to $(-1)^J$. So
+$H_{cd}=(-1)^JH_J(-\ii T',Q')$, and \eqref{splits} becomes
+\begin{equation}\label{mid}
+ H_J(\ii T',Q')=Z_Y\,Z_X\,H_J(-\ii T',Q').
+\end{equation}
+Now we go back to the order $a,b,c,d$. By \eqref{W} $W_aW_b=E_{ad}E_{ac}E_{bd}E_{bc}$. Hence
+\[
+ E_{bc}\,W_aW_b\,E_{bc}=(E_{ad}E_{bc})(E_{ac}E_{bd}).
+\]
+Let $p,q$ be the spins of $\va+\vc$ and $\vb+\vd$. There $E_{ac}E_{bd}=(-1)^{S-p-q}=(-1)^{S+2(b+d)}\,Z_X$. In the same way $E_{ad}E_{bc}=(-1)^{S+2(b+c)}\,Z_Y$. So
+\begin{equation}\label{ZZ}
+ E_{bc}\,W_aW_b\,E_{bc}=(-1)^{2a+2b}\,Z_Y\,Z_X .
+\end{equation}
+Conjugate \eqref{mid} by $E_{bc}$. The result is \eqref{goal}.
+\end{proof}
+
+\subsection{One coefficient at infinity}
+
+For a Laurent series in $1/s$ let $\res f=[s^{-1}]f$. This is the residue at infinity without a sign. It does not change if $s$ is replaced by $s+1$. Put
+\begin{equation}\label{mn}
+ m=S+r,\qquad n=S-r,\qquad\text{so that}\quad M=m+1+k=n+1+l .
+\end{equation}
+These are integers, and $m,n\ge0$. There is a unique series
+\begin{equation}\label{g}
+ g=s^{-m-2}\Big(1+\frac{g_1}s+\cdots\Big)\qquad\text{with}\quad\frac{g_+}g=\frac{D_{ab}}{U_{cd,+}} .
+\end{equation}
+Indeed both sides begin with $1-(m+2)/s$, and $g_h$ enters the coefficient of $s^{-h-1}$ with the factor $-h$. Then $\cD_{ab}(gf)=g\,\cB f$ with the operator \eqref{B}. So \eqref{lead} gives
+\begin{equation}\label{leadab}
+ \cD_{ab}s^j=(j+1-k)(j+l+2)\,s^{j+2}+\text{lower powers}.
+\end{equation}
+
+\begin{lemma}[The small determinant]\label{small}
+There are unique numbers $f_1,\dots,f_k$ such that $\cD_{ab}$ maps $f=s^{k-1}+f_1s^{k-2}+\dots+f_ks^{-1}$ to a series without positive powers. They are polynomials in the coefficients of $\cD_{ab}$, and
+\begin{equation}\label{smallf}
+ H_{ab}=2^{-k}\,\frac{k!\,(2J)!}{l!}\;f_k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{leadab} the coefficient $f_h$ is determined by the coefficient of $s^{k+1-h}$ with the factor $-h(2J+1-h)\ne0$. This proves the first part. For the second part replace the last column of the determinant, the one of $s^{k-1}$, by the column of the polynomial part of $f$. The determinant stays the same. The new column is $-f_k$ times that of $\cD_{ab}s^{-1}$.
+Only its entry in the row of $s^1$ is not zero, and this entry is $k(l+1)f_k$. What remains is a triangular matrix with the diagonal entries $(j+1-k)(j+l+2)$, $0\le j\le k-2$. Their product and the sign of the position give \eqref{smallf}.
+\end{proof}
+
+Let now $P$ be the large solution of \cref{large} on one joint line. Then $\cD_{ab}(gP)=0$, and $gP=s^{k-1}(1+\cdots)$. So $f_k=\res(gP)$.
+
+\subsection{The same coefficient in a large determinant}
+
+On $V_{M-1}$, the representatives of the polynomials modulo $P$, consider
+\begin{equation}\label{Lab}
+ \cL_{ab}f=\big(D_{ab}\,f_+-U_{cd}\,f\big)\bmod P .
+\end{equation}
+Without the reduction modulo $P$ the coefficient of $s^{j+1}$ in $D_{ab}(s^j)_+-U_{cd}s^j$ is $j-m$, and there is no higher power. So this map takes $V_m$ into itself. Let $\Delta_{ab}$ be its determinant there. In the basis $(s-\al_a)(s-\al_a+1)\cdots(s-\al_a+j-1)$ it is triangular, and its diagonal entries are the values of
+$-U_{cd}$ at $\al_a-j$. Hence
+\begin{equation}\label{Delta}
+ \Delta_{ab}=(-1)^{m+1}\prod_{j=0}^m(\al_a-\beta_c-j)(\al_a-\beta_d-j).
+\end{equation}
+For $\cL_{cd}$ and $\Delta_{cd}$ exchange $\{a,b\}$ with $\{c,d\}$ and $m$ with $n$.
+
+\begin{lemma}[The large determinant]\label{largedet}
+$\det\cL_{ab}=(-1)^k\,k!\;\Delta_{ab}\,\res(gP)$.
+\end{lemma}
+\begin{proof}
+Write the coefficients of $D_{ab}(s^j)_+-U_{cd}s^j$, $0\le j\le M-1$, and as a last column those of $P$, into a square matrix with the rows $s^0,\dots,s^M$. Its determinant is $\det\cL_{ab}$, because $P$ is monic. The first $m+1$ columns lie in $V_m$. The next $k$ columns have their highest entries $1,2,\dots,k$ in the rows $m+2,\dots,M$. Only the row
+$m+1$ has no such entry. Replace this row by the functional $f\mapsto\res(gf)$. By \eqref{g} this adds to it multiples of higher rows. By the quotient in \eqref{g}
+\[
+ g\,(D_{ab}f_+-U_{cd}f)=(g\,U_{cd}f)_+-g\,U_{cd}f ,
+\]
+and the residue of such a difference is zero. So the new row has one entry, $\res(gP)$, in the last column. Expanding along this row gives the claim.
+\end{proof}
+
+\subsection{The transpose}
+
+\begin{lemma}[The transpose exchanges the pairs]\label{transpose}
+Let $P$ have no common zero with $U,D,P_+,P_-$. Then
+\begin{equation}\label{trans}
+ \det\cL_{ab}=(-1)^M\,\frac{P(\beta_c)\,P(\beta_d)}{P(\al_c)\,P(\al_d)}\;\det\cL_{cd} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $V_{M-1}$ let $[h]$ be the multiplication by $h$ modulo $P$, and let $T_\pm f=f_\pm$. Here one translates the representative of degree less than $M$. So $T_+T_-=1$ and $\det T_+=1$. The bilinear form $(f,g)=\res(fg/P)$ is not degenerate, and the operators $[h]$ are symmetric for it. We claim that the transpose $T_+'$ of $T_+$ satisfies
+\begin{equation}\label{adj}
+ [P_-]\,T_+'=-T_-\,[P_+] .
+\end{equation}
+Let $f,g\in V_{M-1}$, $F=fP_-/P$ and $G=gP_+/P$, and let $F_0,G_0$ be their polynomial parts. Then $[P_-]f=P\,(F-F_0)$ and $[P_+]g=P\,(G-G_0)$. The products $F_+G=f_+g$ and $FG_-=fg_-$ are polynomials. So
+\[
+ (T_+[P_-]f,g)+(f,T_-[P_+]g)=-\res(F_{0,+}G)-\res(F\,G_{0,-})=-\res(F_{0,+}G+F_+G_0).
+\]
+This is zero, because $(F_+-F_{0,+})(G-G_0)$ is $O(s^{-2})$ and $F_{0,+}G_0$ is a polynomial. This proves \eqref{adj}.
+
+By $\cB P=0$ one has $[P_+][P_-]^{-1}=-[U][D]^{-1}$. The transpose of $\cL_{ab}=[D_{ab}]T_+-[U_{cd}]$ is $T_+'[D_{ab}]-[U_{cd}]$. Conjugate it by $[P_-]$ and insert \eqref{adj},
+\[
+ \det\cL_{ab}=\det\big(T_-[U/D_{cd}]-[U_{cd}]\big)=\det\big(T_-[U_{ab}]-[D_{cd}]\big)\,\det[U_{cd}/D_{cd}] .
+\]
+Multiply the first matrix by $T_+$ from the left and conjugate it by $[D_{cd}]$. It becomes $[U_{ab}]-[D_{cd}]T_+=-\cL_{cd}$. For the last factor use that $s$ acts on the polynomials modulo $P$ with the characteristic polynomial $P$.
+\end{proof}
+
+From \cref{small,largedet,transpose} we get on every joint line, for the shifts of \cref{large} with $\Delta_{ab}\ne0$,
+\begin{equation}\label{assemble}
+ H_{ab}=(-1)^{M+k-l}\,2^{l-k}\,\frac{k!}{l!}\;\frac{\Delta_{cd}}{\Delta_{ab}}\;\frac{P(\beta_c)\,P(\beta_d)}{P(\al_c)\,P(\al_d)}\;H_{cd} .
+\end{equation}
+
+\newpage
+\section{The ends of the strings}\label{ends}
+
+\subsection{The walk of one spin}
+
+For a site $i$ let $\Phi_i=R_{ih_1}R_{ih_2}R_{ih_3}$, where $h_1,h_2,h_3$ are the sites that follow $i$ on the ring, in this order, and the arguments are $\xi_i-\xi_h$. By \eqref{swapsites} this operator moves $i$ around the ring, backwards. So it commutes with $\tau$.
+
+\begin{lemma}[The ends of a string]\label{endpoint}
+Let $P$ be a solution of $\cB P=0$ on a joint line that does not vanish at the numbers $\al_i,\beta_i$, and let $U$ not vanish at $\beta_i+1,\dots,\al_i$. Then $\Phi_i$ has on this line the eigenvalue $P(\beta_i)/P(\al_i)$.
+\end{lemma}
+\begin{proof}
+\emph{A tridiagonal determinant.} Take the equation $U\,P_-+D\,P_+=\tau P$ at the $2j_i$ points $\beta_i+1,\dots,\al_i$. In the last one $D(\al_i)=0$. Eliminate from the last row upwards. This gives
+\begin{equation}\label{tri}
+ \frac{P(\beta_i)}{P(\al_i)}=\frac{\mathsf t_{2j_i}(\beta_i+1)}{\prod_sU(s)},
+\end{equation}
+with the product over these points, where
+\begin{equation}\label{fusion}
+ \mathsf t_0=1,\qquad\mathsf t_1=\tau,\qquad\mathsf t_n(s)=\tau(s)\,\mathsf t_{n-1}(s+1)-D(s)U(s+1)\,\mathsf t_{n-2}(s+2).
+\end{equation}
+
+\emph{It is a trace.} Let $\sM_1,\sM_2,\dots$ be the matrices \eqref{M} on different auxiliary spinors. For $t=s+1$ the relation \eqref{RTT} says that $\sM_1(s)\sM_2(s+1)$ maps the symmetric tensors of two spinors into themselves. On the quotient, which is one-dimensional, one site contributes the scalar
+\[
+ \big\langle(s+\bs_1\cdot\vJ_i)(s+1+\bs_2\cdot\vJ_i)\big\rangle=s(s+1)-C_{j_i}=(s-j_i)(s+1+j_i),
+\]
+the expectation in the antisymmetric state. So $\sM_1(s)\sM_2(s+1)$ acts there by $D(s)U(s+1)$. Hence $\sM_1(s)\sM_2(s+1)\cdots\sM_n(s+n-1)$ preserves the symmetric tensors of $n$ spinors. Let $\mathsf t_n(s)$ be its trace there. Inside one spinor times the symmetric tensors of the other $n-1$, the quotient by the symmetric tensors of all $n$ is the
+space of symmetric tensors of $n-2$, and the first two factors act on it by $D(s)U(s+1)$. This gives \eqref{fusion}.
+
+\emph{One site.} Put $n=2j_i$, and read the product of these $n$ matrices site by site. At the site $h$ it is $L_1(v+1-j_i)\,L_2(v+2-j_i)\cdots L_n(v+j_i)$ with $v=\xi_i-\xi_h$ and $L_m(s)=s+\bs_m\cdot\vJ_h$. The symmetric tensors of $n$ spinors are a spin $j_i$. We claim that on them
+\begin{equation}\label{local}
+ L_1(v+1-j_i)\cdots L_n(v+j_i)=\prod_{m=1}^n(v+m-j_i+j_h)\;R_{0h}(v),
+\end{equation}
+where $0$ is a site with the spin $j_i$. For the largest pair spin this is clear on the highest vector. For the rest we use the uniqueness after \eqref{swapsites}. Take one more spinor $0'$ as a probe. For two spinors $\bs_{0'}\cdot\bs_m=2\sP-1$, and \eqref{RTT} is a relation between three factors $L$,
+\[
+ L_m(s)\cdot\big[L_{0'h}(w)\,L_{0'm}(w-s+\half)\big]=\big[L_{0'm}(w-s+\half)\,L_{0'h}(w)\big]\cdot L_m(s),\qquad L_{0'm}(s)=s+\half\,\bs_{0'}\cdot\bs_m .
+\]
+Apply it $n$ times. So the left side of \eqref{local} carries $L_{0'h}(w)\,\mathsf m(w)$ into $\mathsf m(w)\,L_{0'h}(w)$, where $\mathsf m(w)$ is the product of the factors $L_{0'm}$ in the order $m=n,\dots,1$. On the symmetric tensors $\mathsf m(w)$ is a multiple of $w-v+\bs_{0'}\cdot\vJ_0$. To see this, let it be $x_0+y_0\,\bs_{0'}\cdot\vJ_0$ and compare the two
+diagonal entries on the highest vector of $0$. The probe meets each spinor only once, so a probe that has been turned does not turn back. With $s_m=v+m-j_i$ the quotient of the two entries is
+\[
+ \frac{x_0-j_iy_0}{x_0+j_iy_0}=\prod_{m=1}^n\frac{w-s_m}{w-s_m+1}=\frac{w-v-j_i}{w-v+j_i} .
+\]
+So the left side of \eqref{local} has the property \eqref{swapsites}, and it is a multiple of $R_{0h}(v)$.
+
+\emph{The trace.} The scalar factors in \eqref{local}, for all $h$, are exactly the denominator in \eqref{tri}. So $P(\beta_i)/P(\al_i)$ is the eigenvalue of $\tr_0\prod_hR_{0h}(\xi_i-\xi_h)$, with the sites $h$ in the order of the ring. We may begin with $h=i$. Since $R_{0i}(0)=E_{0i}$ exchanges two equal spins, the trace
+over $0$ puts $i$ in the place of $0$. What remains is $\Phi_i$.
+\end{proof}
+
+At zero shifts and in the order $a,b,c,d$ the operator $\Phi_a$ is $E_{ab}E_{ac}E_{ad}=W_a^{-1}$. The last step of the proof shows more. Let the spins $a$ and $c$ be equal. Then the trace $\tr_0\prod_hR_{0h}(0)$ over a site $0$ with this spin is $W_a^{-1}$ if one begins at $a$, and $W_c^{-1}$ if one begins at $c$. So
+\emph{equal spins have equal phases}, $\omega_a=\omega_c$ on every joint line.
+
+\subsection{The walk of two spins}
+
+\begin{proof}[Proof of \cref{thm:splits}]
+Take the shifts of \cref{large}. By \cref{endpoint} the quotient of values of $P$ in \eqref{assemble} is the eigenvalue of $\Phi_d\Phi_c$. With \eqref{YBE} and $R_{dc}R_{cd}=1$
+\[
+ \Phi_d\Phi_c=R_{da}\,R_{dc}R_{db}R_{cb}\,R_{cd}R_{ca}=R_{da}\,R_{cb}R_{db}R_{dc}\,R_{cd}R_{ca}=(R_{da}R_{cb})(R_{db}R_{ca}).
+\]
+The first bracket depends on the pairs $a,d$ and $b,c$, the second one on $a,c$ and $b,d$. The arguments are $-v$, $v-r$, $u-r$ and $-u$.
+
+Now insert the shifts into \eqref{Delta}. Each product runs through consecutive numbers, and
+\[
+ \frac{\Delta_{cd}}{\Delta_{ab}}=(-1)^{m+1}\,B_r(u;a+c,b+d)\;B_r(v;a+d,b+c).
+\]
+For example, the factors with $u$ are $\prod_{i=-a-c}^{b+d-r}(u+i)$ above and $\prod_{i=-b-d-r}^{a+c}(u+i)$ below. By \eqref{R} the exchanges $R_{ca}(-u)$ and $R_{db}(u-r)$ cancel all factors above the actual pair spins $p,q$,
+\[
+ B_r(u;a+c,b+d)\prod_{h=p+1}^{a+c}\frac{u+h}{u-h}\prod_{h=q+1}^{b+d}\frac{u-r-h}{u-r+h}=B_r(u;p,q).
+\]
+So the factors with $u$ make $B_X(u)$, and in the same way those with $v$ make $B_Y(v)$. The sign is $(-1)^{M+k-l+m+1}=(-1)^l$, since $M=m+1+k$. This proves \eqref{splits} on a basis of joint lines and for an open set of $u,v$. Both sides are rational in $u,v$, so it holds always.
+\end{proof}
+
+With \cref{middle} the proof of \cref{thm:all} is complete.
+
+\section{Two groups of spinors}\label{groups}
+
+\subsection{The theorem for all splits}
+
+We keep the ring $a,c,b,d$, and $k+l=2J$ with integral or half-odd $J$. Let $\vK$ be the operator of the common spin, so that $\vX+\bar{\vX}+\vK=0$ and $\vY+\bar{\vY}+\vK=0$ on the invariants of the five spins. With the first $k$ spinors put
+\begin{equation}\label{Gk}
+ L_{i,X}(s)=s+\bs_i\cdot\vX,\qquad\sG_{X,k}(u)=L_{1,X}(u+1)\,L_{2,X}(u+2)\cdots L_{k,X}(u+k)\,I ,
+\end{equation}
+and in the same way for $\vY,\bar{\vX},\bar{\vY}$. So $\sG_X=\sG_{X,J}(0)$. For the formulas we use the variables
+\begin{equation}\label{centres}
+ (\xi_a,\xi_c,\xi_b,\xi_d)=(0,\,-u,\,w-u,\,w-r),\qquad r=J-k,\qquad v=r-w .
+\end{equation}
+These are all shifts with \eqref{split}, up to a common translation. Such a translation does not change $H_{ab}$, by \cref{small}, because the first coefficient with a negative power does not change. By $\sharp$ we mean the adjoint of the matrix coefficients while $u,w$ are kept. For real $u,w$ it is the adjoint.
+
+\begin{theorem}{The overlap for every split}{general}
+For every split $k+l=2J$ and all $u,w$
+\begin{equation}\label{general}
+ H_{ab}=(-1)^k\,\frac{(2J)!}{2^k\,l!}\;\sG_{Y,k}(w)^\sharp\,\sG_{X,k}(u).
+\end{equation}
+\end{theorem}
+
+For $k=l=J$ and $u=w=0$ this is \eqref{overlap}. By \eqref{smallf} it says that the coefficient of $s^{-1}$ in the growing solution is $\frac{(-1)^k}{k!}\,\sG_{Y,k}(w)^\sharp\sG_{X,k}(u)$.
+
+\subsection{Three rules}
+
+For two neighbouring spinors \eqref{RTT} gives $(\sP-1)L_{i,X}(s)L_{i+1,X}(s+1)=L_{i+1,X}(s+1)L_{i,X}(s)(\sP-1)$. Since $I$ has symmetric values, the values of $\sG_{X,k}(u)$ are symmetric in the first $k$ spinors and in the last $l$ spinors. Let $\widehat\sG_{X,l}$ be the map \eqref{Gk} for $l$ factors on the \emph{last} $l$ spinors.
+
+\begin{lemma}[Change of the active group]\label{switch}
+On invariants
+\begin{equation}\label{switchxy}
+ \sG_{X,k}(u)=(-1)^l\,\widehat\sG_{X,l}(-u)\,B_X(u),\qquad\sG_{Y,k}(w)=(-1)^k\,\widehat\sG_{Y,l}(-w)\,B_Y(v).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put the last $l$ spinors first, with the arguments $u+1-l,\dots,u$, and then the first $k$ with $u+1,\dots,u+k$. The product of all $2J$ factors on $I$ is the product \eqref{local} for the spin $J$ at the argument $u-r$ and the spin $p$ of $\vX$. By closure the spin of $\vX+\vK$ is that of $\bar{\vX}$, which is $q$. So the product has the value
+\[
+ \prod_{i=1-l}^k(u+i+p)\prod_{h=q+1}^{p+J}\frac{u-r-h}{u-r+h}.
+\]
+Now remove the left block. From $(\bs\cdot\vX)^2=C_p-\bs\cdot\vX$ one gets $L_{i,X}(s)L_{i,X}(1-s)=C_p-s(s-1)=-(s+p)(s-p-1)$. The inverse factors stand in the opposite order and have the arguments $1-u,\dots,l-u$. By the symmetry inside the group they make $\widehat\sG_{X,l}(-u)$. The scalar that remains is
+\[
+ (-1)^l\;\frac{\prod_{i=1-l}^k(u+i+p)\prod_{h=q+1}^{p+J}\frac{u-r-h}{u-r+h}}{\prod_{i=p+1-l}^p(u+i)\prod_{i=-p-l}^{-p-1}(u+i)}=(-1)^l\,B_r(u;p,q),
+\]
+as one sees by writing the products as quotients of gamma functions, with $r+J=l$. For $Y$ the active pair $\vY$ has the spin $q$, so we get $(-1)^lB_r(w;q,p)$. By the reflection formula of the gamma function $B_r(r-v;q,p)=(-1)^{k-l}B_r(v;p,q)$.
+\end{proof}
+
+\begin{lemma}[Closure]\label{closure}
+On invariants $\sG_{\bar X,h}(s)=(-1)^h\,\sG_{X,h}(J-h-s)$ for $0\le h\le2J$, and the same for $Y$.
+\end{lemma}
+\begin{proof}
+On symmetric tensors of $2J$ spinors $\bs_i\cdot\vK=J+1$. So $L_{i,\bar X}(s+i)I=-L_{i,X}(J+1-s-i)I$ on invariants. Start with the factor on the right, $i=h$. The operators $\bar{\vX}$ in the next factor commute with the replaced one, so they again meet the invariant. In the end all factors are replaced, and their order is reversed. The arguments are
+$J-h-s+1,\dots,J-s$ from the left to the right. A permutation inside the group gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{swap}]
+For $k=l=J$ and $u=w=0$ one has $B_0(0;p,q)=(-1)^{p-q}$. The exchange $\Pi$ carries the first group into the last one, so $\Pi\sG_X=\widehat\sG_X$, and \eqref{switchxy} says $\sG_X=(-1)^J\,\Pi\,\sG_XZ_X$. The same holds for $Y$.
+\end{proof}
+
+\begin{lemma}[From $k$ to $l$]\label{reduce}
+Suppose that \eqref{general} holds for the split in which $k$ and $l$ are exchanged, for every choice and order of the four outer spins. Then it holds for $k,l$.
+\end{lemma}
+\begin{proof}
+Rename the sites with their shifts, $(a',c',b',d')=(c,a,d,b)$, and let $(k',l')=(l,k)$. Then $r'=-r$, $u'=-u$, $w'=-v$, $\vX'=\vX$ and $\vY'=\bar{\vY}$. Let $H'$ be the determinant $H_{ab}$ for the new names. It has the size $l$, and it is $H_{cd}$ with the ring in the order $c,a,d,b$. The operator $B_X(u)$ is a multiple of $R_{db}(u-r)R_{ca}(-u)$, and by
+\eqref{swapsites} these two exchanges turn the order $a,c,b,d$ into $c,a,d,b$. So $B_X(u)H_{cd}=H'B_X(u)$, and \cref{thm:splits} reads
+\[
+ H_{ab}=(-1)^l\,2^{l-k}\,\frac{k!}{l!}\;B_Y(v)\,H'\,B_X(u).
+\]
+Let $O=\sG_{Y,k}(w)^\sharp\sG_{X,k}(u)$, and let $O'$ be the same expression for the new names. By \cref{switch}, where the move of the group cancels between the two factors, and by \cref{closure} with $J-l+v=-w$,
+\[
+ O=(-1)^{k+l}\,B_Y(v)\,\sG_{Y,l}(-w)^\sharp\,\sG_{X,l}(-u)\,B_X(u)=(-1)^k\,B_Y(v)\,O'\,B_X(u).
+\]
+By assumption $H'=(-1)^l\frac{(2J)!}{2^l\,k!}\,O'$. Insert this into the first formula and use the second one. The result is \eqref{general}.
+\end{proof}
+
+\subsection{The number of spinors as a variable}
+
+\begin{proof}[Proof of \cref{thm:general}]
+We use induction on $k$. For $k=0$ both sides are one. Let $k>0$, and let the theorem be true for fewer than $k$ active spinors. By \cref{reduce} it is true for $k$ active and $l=0,1,\dots,k-1$ passive spinors. So it is true for the $k$ values $2J=k,k+1,\dots,2k-1$. We now treat $2J$ as a variable.
+
+\emph{The fourth spin disappears.} Keep $a,c,b,u,w,k$ fixed. On invariants $\vd=-(\vJ'+\vK)$ with $\vJ'=\va+\vc+\vb$. In $\tau$ the vector $\vd$ stands on the right, so there we may replace it. In $H_{ab}$ the other quantity that depends on $d$ or $J$ is $D_dU_{d,+}=(s-\xi_d)(s-\xi_d+1)-C_d$. With $\zeta=s-w-k$ we have $s-\xi_d=\zeta+J$ and
+\[
+ D_dU_{d,+}=\zeta(\zeta+1)+2J\zeta-\vJ'^2-2\,\vJ'\cdot\vK .
+\]
+The square of $J$ has canceled. So every entry of the determinant becomes affine in $J$ and $\vK$, and it no longer contains $d$. It acts on $V_a\otimes V_c\otimes V_b\otimes V_J$, and the parts of this space with the total spin $d$ belong to the invariants for the different $d$.
+
+\emph{A polynomial in $2J$.} Let $\mathsf x,\mathsf y$ be two spinors with $\mathsf y^*\mathsf x\ne0$. An operator $O$ on this space is tested by $(\mathsf y^*\mathsf x)^{-2J}\br{\mathsf y^{\otimes2J},\,O\,\mathsf x^{\otimes2J}}$, which is an operator on the first three spins. For $O=H_{ab}$ the test is a polynomial in $2J$ of degree at most $k$. Indeed $\vK=\half\sum_i\bs_i$. Expand a product of $h$
+components of $\vK$ and collect the terms according to which of the $h$ spinors coincide. For a pattern with $n\le h$ different ones there are $2J(2J-1)\cdots(2J-n+1)$ choices, and each of them gives the same value. On the right side of \eqref{general} the passive spinors give $(\mathsf y^*\mathsf x)^l$. So its test is a constant times
+\[
+ \frac{(2J)!}{l!}=2J(2J-1)\cdots(2J-k+1).
+\]
+This also has the degree $k$, and it vanishes at $2J=k-1$.
+
+\emph{One spinor too few.} We show that the left side vanishes at $2J=k-1$, too. Here we use the determinant \eqref{Hab} of size $k$ with the shifts \eqref{centres}, although there is no split. Formally $l=-1$. \Cref{large} holds for every real $r$. So for generic shifts each joint line has a large solution $P$. The series \eqref{g} exists as before, since $S+r$ is an integer. We get
+$\cD_{ab}(gP)=0$ with $gP=s^{k-1}(1+\cdots)$. For $l=-1$ the rule \eqref{leadab} is
+\[
+ \cD_{ab}s^j=(j+1-k)(j+1)\,s^{j+2}+\text{lower powers}.
+\]
+So even $s^{-1}$ is mapped to a series without positive powers. Hence the polynomial part of $gP$, which has the degree $k-1$, is mapped to a constant. This means that the columns of the determinant are dependent. So it vanishes on all joint lines for generic shifts, and then always.
+
+\emph{End.} Two polynomials of degree at most $k$ agree at the $k+1$ points $2J=k-1,k,\dots,2k-1$. So they are equal. Since $\mathsf x,\mathsf y$ are arbitrary and the powers $\mathsf x^{\otimes2J}$ span the symmetric tensors, \eqref{general} holds for $k$ and every $J$ with $2J\ge k$.
+\end{proof}
+
+\section{The channels}\label{channels}
+
+We return to zero shifts, an integer $J$ and $k=l=J$. The ring has the order $a,c,b,d$.
+
+\subsection{Each channel has the phase}
+
+The exchange $\Pi$ commutes with every projection $P_e$. By \eqref{swap}
+\begin{equation}\label{color}
+ \sM_e=\sG_Y^*\,P_e\,\sG_X\qquad\text{satisfies}\qquad Z_Y\,\sM_e\,Z_X=\sM_e .
+\end{equation}
+In real coupled bases $T'$ is imaginary, $Q'$ is real, and $\sM_e$ is real, because in $\bs\cdot\vX$ the imaginary Pauli matrix stands next to the imaginary spin component. The signs $Z_X$ and $Z_Y$ reverse the ring, up to cyclic order, so they change the sign of $T'$ and preserve $Q'$.
+
+\begin{proof}[Proof of \eqref{each}]
+Let $\psi$ be a unit vector on a joint line of $T',Q'$ with the eigenvalues $\theta,\rho$. The vectors $Z_X\psi$, $Z_Y\psi$ and $\overline\psi$ all have the eigenvalues $-\theta,\rho$. By \cref{prop:simple} $Z_X\psi=\mu\overline\psi$ and $Z_Y\psi=\mu'\overline\psi$ with $|\mu|=|\mu'|=1$. So $Z_YZ_X\psi=\mu\overline{\mu'}\,\psi$, and by \eqref{ZZ}
+$\mu\overline{\mu'}=(-1)^{2a+2b}\omega_a\omega_b$. Now $m_e=\br{\psi,\sM_e\psi}=\br{Z_Y\psi,\sM_eZ_X\psi}=\mu\overline{\mu'}\,\br{\overline\psi,\sM_e\overline\psi}=\mu\overline{\mu'}\;\overline{m_e}$.
+\end{proof}
+
+\subsection{The component that stays symmetric}
+
+Let $v$ be as in \cref{thm:weights}. The vectors $I^*\sG_Xv$ and $v$ have the same pair spins and the same total spin. So $I^*\sG_Xv$ is a multiple of $v$.
+
+\begin{lemma}[The largest channel]\label{top}
+$I^*\sG_X\,v=F_J(p,q)\,v$.
+\end{lemma}
+\begin{proof}
+The number depends only on $p,q,J$. So we may take the outer spins $(a,c,b,d)=(p,0,0,q)$. Then $\vY=0$ and $\sG_Y=J!\,I$. By \eqref{overlap} the determinant is $H_J=(-1)^J\frac{(2J)!}{2^J}I^*\sG_X$. Here $T'=Q'=0$, and the operator \eqref{D} is
+\[
+ \cD f=s(s-1)\big(s(s-1)-C_p\big)f_-+s(s+1)\big(s(s+1)-C_q\big)f_+-\big(2s^4+(C_J-C_p-C_q)s^2\big)f .
+\]
+So $I^*\sG_X$ is a polynomial in $C_p$ and $C_q$. The coefficient of $C_q$ in $\cD s^j$ is $s^{j+2}-s(s+1)^{j+1}$, which has the degree $j+1$ and the leading coefficient $-(j+1)$. Hence the degree of $I^*\sG_X$ in $C_q$ is $J$, and its leading coefficient is $J!/(2J)!$.
+
+Fix $p\ge J$. Since $I$ has symmetric values, $I^*\Pi=I^*$. So \eqref{swap} says that the number is zero if $p-q-J$ is odd. These are the $J$ values $q=p+i$ with $i=1-J,3-J,\dots,J-1$, and
+\[
+ C_q-C_{p+i}=(q-p-i)(q+p+i+1)=(-\delta-i)(t+i).
+\]
+The product over all $i$ does not change if $i$ is replaced by $-i$ in the first factor. This gives \eqref{Fe} for infinitely many $p$. Both sides are polynomials in $C_p$ and $C_q$, so the formula holds for all $p$.
+\end{proof}
+
+\subsection{Removing one pair of spinors}
+
+\begin{proof}[Proof of \cref{thm:weights}]
+Let $J\ge1$. Contract the spinor $J$ with one fixed passive spinor, by the unit bra of the antisymmetric state. Call this map $A$. Since $A\,I=0$, and since $A$ commutes with the first $J-1$ factors of \eqref{G},
+\begin{equation}\label{ladder}
+ A\,\sG_X^{(J)}=\sG_X^{(J-1)}\,D,\qquad D=A\,(\bs_J\cdot\vX)\,I .
+\end{equation}
+Here the upper index is the common spin, and $D$ maps the invariants with the common spin $J$ to those with the common spin $J-1$. It preserves $p$ and $q$. We compute two norms.
+
+\emph{The map $A$.} The projection onto the antisymmetric state of two spinors $i,h$ is $\frac14(1-\bs_i\cdot\bs_h)$. Between vectors that are symmetric in each group we may take the mean over all $J^2$ pairs. The sum of $\frac14\bs_i\cdot\bs_h$ is $\half(C_e-2C_{J/2})$ in the channel $e$. So there
+\begin{equation}\label{normA}
+ A^*A=\frac14-\frac{C_e-2C_{J/2}}{2J^2}=\frac{C_J-C_e}{2J^2} .
+\end{equation}
+
+\emph{The map $D$.} Let $V=\bs_J\cdot\vX$. Between symmetric tensors $\bs_J$ may be replaced by $\vK/J$, and $2\vX\cdot\vK=C_q-C_p-C_J$ on $v$ by closure. So $I^*VIv=\lambda v$ with $\lambda=(C_q-C_p-C_J)/(2J)$. Since $V^2=C_p-V$, the part of $VIv$ that is orthogonal to the symmetric tensors has the squared norm $C_p-\lambda-\lambda^2$. In it all
+spinors except one are symmetric, and its total spin is $J-1$. The map $A$ is zero on symmetric tensors. On this part we take the mean over the $2J-1$ partners and find that $A$ multiplies the squared norm by
+\[
+ \frac14-\frac{C_{J-1}-C_{1/2}-C_{J-1/2}}{2(2J-1)}=\frac J{2J-1} .
+\]
+With $2J(p-\lambda)=(J+\delta)(t+J)$ and $2J(p+1+\lambda)=(J-\delta)(t-J)$ this gives
+\begin{equation}\label{normD}
+ \norm{Dv}^2=\frac J{2J-1}\,(p-\lambda)(p+1+\lambda)=\frac{(J^2-\delta^2)(t^2-J^2)}{4J(2J-1)} .
+\end{equation}
+
+\emph{End.} A channel $e<|\delta|$ cannot be coupled with $p,q$ to an invariant. Let $|\delta|\le e<J$. The map $A$ does not change the total spin $e$ of the two groups. Apply \eqref{ladder} to $v$ and divide \eqref{normD} by \eqref{normA},
+\[
+ \norm{P_e\sG_X^{(J)}v}^2=\frac{J\,(J^2-\delta^2)(t^2-J^2)}{2(2J-1)(J-e)(J+e+1)}\;\norm{P_e\sG_X^{(J-1)}v'}^2
+\]
+with a unit vector $v'$ with the same $p,q$. Go on to the common spin $e$, where \cref{top} gives $F_e(p,q)^2$. This is \eqref{weight}. All factors with $s>e$ are positive, because $|\delta|\le e<s\le J<t$. And $F_e$ vanishes exactly if $\delta$ is one of the numbers $1-e,3-e,\dots,e-1$. For $|\delta|\le e$ this means that $\delta-e$ is odd.
+
+Vectors with different pair spins go to orthogonal vectors, and each $v$ has a positive weight at $e=|\delta|$. So $\sG_X$ is injective. The same proof holds for $\sG_Y$, and the formula is symmetric in $p$ and $q$.
+\end{proof}
+
+\subsection{Equal pairs}
+
+\begin{proof}[Proof of the fourth part of \cref{thm:lost}]
+Let first $a=c$ and $b=d$. Let $\Sigma$ exchange the contents of $a,c$ and of $b,d$. Then $\Sigma=\pm Z_X$, $\Sigma\vX\Sigma=\vX$ and $\Sigma\vY\Sigma=\bar{\vY}$. The sign $Z_Y$ does not change if its two pairs are exchanged. So $Z_X$ and $Z_Y$ commute, $Z_YZ_X$ has the eigenvalues $\pm1$, and $\omega_a\omega_b=\pm1$. By \cref{closure} $\sG_{\bar Y}=(-1)^J\sG_Y$.
+Hence $Z_X\sM_eZ_X=(-1)^J\sM_e$, and with \eqref{color} $\sM_e=(-1)^JZ_YZ_X\sM_e$. On a line on which $Z_YZ_X=-(-1)^J$ this gives $m_e=-m_e=0$ for every $e$, and then $H_J=0$. The case $a=d$, $b=c$ is the same with $X$ and $Y$ exchanged.
+\end{proof}
+
+\section{Lost lines}\label{lost}
+
+We prove the other parts of \cref{thm:lost} and \cref{cor:window}. Now the ring has the order $a,b,c,d$ again.
+
+\subsection{Scaled variables}
+
+Put $h=1/A$, $m=a-b$ and $n=c-d$. So $x=m+n$, $y=m-n$ and $xy=m^2-n^2$. On a joint line let
+\begin{equation}\label{UV}
+ U=\frac{2\ii\theta}A,\qquad V=\frac8{A^2}\Big(\rho-\frac{(C_a+C_b)(C_c+C_d)}4\Big)+C_J+m^2+n^2-1 ,
+\end{equation}
+so $U$ is imaginary and $V$ is real. These are the variables of \cite{Conserved}: $4\theta/A=-2\ii U$ is the eigenvalue of $\cT$, and $V$ is that of $\cQ$. Put $s=Av/2$ in \eqref{D}. The scaled determinant
+\begin{equation}\label{Hh}
+ \widehat H_h(U,V)=\Big(\frac2A\Big)^J\,H_J(\ii\theta,\rho)
+\end{equation}
+is the determinant of the matrix with the entries $\half[v^i]\big(\frac4{A^2}\cD\big)v^{j-1}$, $1\le i,j\le J$. From \eqref{D} one reads off this matrix. In the column $j$ it has
+\begin{equation}\label{sub}
+ -\half\big(C_J-j(j+1)\big)\ \text{in the row }j+1,\qquad U+j\delta\ \text{on the diagonal},\quad\delta=2h\chi_z .
+\end{equation}
+Directly above the diagonal it has $-\half V$ plus a number, and further up only numbers, without $U$ and $V$. All other entries are zero.
+
+Write $\widehat H_h=F+\delta\,G$, where $F$ contains the powers of $U$ with the parity of $J$, and $\delta G$ the others. The coefficients are real and $U$ is imaginary. So on a joint line one of $F$, $\delta G$ is real and the other one is imaginary. If $\delta\ne0$, a line is lost if and only if $F=G=0$.
+
+\subsection{A bound that does not see the outer spins}
+
+Give $U$ the weight one and $V$ the weight two. An entry in the row $i$ and the column $j$ has at most the weight $1+j-i$. So $\widehat H_h$ has at most the weight $J$. The part of the weight $J$ is $\det\mathsf K$ with the tridiagonal matrix $\mathsf K$ that has $U$ on the diagonal, $-\half V$ above it and the numbers \eqref{sub} below it. One loses exactly the weight one only by taking one
+number $j\delta$ on the diagonal. So the highest parts of $F$ and $G$ are
+\begin{equation}\label{highest}
+ \det\mathsf K\qquad\text{and}\qquad\partial_w\det(\mathsf K+w\,\mathsf N)\big|_{w=0},\qquad\mathsf N=\diag(1,2,\dots,J),
+\end{equation}
+of the weights $J$ and $J-1$.
+
+\begin{lemma}[No common zero at infinity]\label{infinity}
+The two polynomials \eqref{highest} have no common zero except $U=V=0$.
+\end{lemma}
+\begin{proof}
+If $V=0$, then $\det\mathsf K=U^J$. Let $V\ne0$. A diagonal change of the basis turns $\mathsf K$ into $U-\sqrt V\,\mathsf S$ with a real symmetric tridiagonal matrix $\mathsf S$ that has zeros on the diagonal and no zero link. It does not change $\mathsf N$. The eigenvalues of $\mathsf S$ are simple. If $\det\mathsf K=0$, then $U=\sqrt V\sigma$ for one eigenvalue $\sigma$ of $\mathsf S$, and the
+derivative is the product of the other eigenvalues of $\mathsf K$, which are not zero, times $\br{e,\mathsf Ne}$ for a real unit eigenvector $e$ of $\mathsf S$. This is positive.
+\end{proof}
+
+\begin{proof}[Proof of the first part of \cref{thm:lost}]
+By \cref{infinity} the two highest parts form a regular sequence in $\mathbb C[U,V]$. So the quotient of $\mathbb C[U,V]$ by the ideal of $F$ and $G$ has the same dimension as for the highest parts. It is the value at $t=1$ of
+\[
+ \frac{(1-t^J)(1-t^{J-1})}{(1-t)(1-t^2)},\qquad\text{that is,}\qquad\frac{J(J-1)}2 .
+\]
+This is at least the number of common zeros of $F$ and $G$. Different joint lines have different pairs $(U,V)$ by \cref{prop:simple}.
+\end{proof}
+
+\subsection{The limit of large spins}
+
+Now fix $J$ and the differences of the outer spins. We have $a+b+1=A+\half z$ and $c+d+1=A-\half z$, so that $4C_a=(A+\half z+m)^2-1$, and so on. If one inserts this into $\frac4{A^2}\cD$, the terms of the orders $h^{-2}$ and $h^{-1}$ cancel. All entries are polynomials in $h,U,V$, and at $h=0$ one gets the matrix of
+\begin{equation}\label{D0}
+ \cD_0=(v^2-1)^2\partial_v^2+2(v^2-1)(2v+z)\,\partial_v+(2-C_J)v^2+2(z+U)v+z^2+C_J-1-V .
+\end{equation}
+
+\begin{proposition}{The limit of the determinant}{limit}
+For $r\in\{1,\dots,J\}$ and every $t$
+\begin{equation}\label{limit}
+ \widehat H_0(rt,\,r^2+t^2)=\frac{(2J)!}{2^J\,r!}\;\mu_{J-r}\prod_{i=0}^{r-1}(z+t+1-r+2i).
+\end{equation}
+Here $\mu_{-1}=0$, $\mu_0=1$, and with $\kappa=i+r$
+\begin{equation}\label{mu}
+ (\kappa+1)\,\mu_{i+1}=z\,\mu_i+\kappa\,\beta_i\,\mu_{i-1},\qquad\beta_i=\frac{(\kappa^2-r^2)(\kappa^2-t^2)}{\kappa^2(4\kappa^2-1)} .
+\end{equation}
+If $t$ is imaginary, then $\mu_i$ is real, and it is zero only if $z=0$ and $i$ is odd.
+\end{proposition}
+\begin{proof}
+The operator $\cD_0$ has the same leading action $\big((j+1)(j+2)-C_J\big)v^{j+2}$ on $v^j$ as $\cD$. So \cref{small} holds for it: $\widehat H_0$ is $(2J)!/2^J$ times the coefficient of $v^{-1}$ in the solution $f=v^{J-1}(1+\cdots)$ of $\cD_0f=0$.
+
+Let $U=rt$ and $V=r^2+t^2$, and let
+\[
+ \varrho(v)=(v-1)^{(r-1-t-z)/2}\,(v+1)^{(r-1+t+z)/2}=v^{r-1}(1+\cdots),\qquad(v^2-1)\frac{\varrho'}\varrho=(r-1)v-t-z .
+\]
+If one conjugates $\cD_0$ with $\varrho$ and divides by $v^2-1$, one gets
+\[
+ (v^2-1)\partial_v^2+2\big((r+1)v-t\big)\partial_v-(J-r)(J+r+1).
+\]
+This is Jacobi's equation. So $f=\varrho\,p_{J-r}$, where $p_i$ is the monic Jacobi polynomial of degree $i$ with the parameters $r-t$ and $r+t$.
+
+Let $\ell(g)=[v^{-1}](\varrho\,g)$. To find $\ell(1)$ expand in powers of $v+1$, which does not change the residue. This gives $\binom{(r-1-t-z)/2}r(-2)^r=\frac1{r!}\prod_{i=0}^{r-1}(z+t+1-r+2i)$. The residue of a derivative is zero. So
+\begin{equation}\label{Y}
+ \ell(\cY g)=z\,\ell(g)\qquad\text{for}\quad\cY=(v^2-1)\partial_v+(r+1)v-t .
+\end{equation}
+For real $|t|<r$ the operator $\cY$ is antisymmetric in the inner product with the weight $(1-v)^{r-t}(1+v)^{r+t}$ on $(-1,1)$, as one sees by integrating by parts. It raises the degree by one. So
+\begin{equation}\label{Yp}
+ \cY p_i=(\kappa+1)\,p_{i+1}-\kappa\,\beta_i\,p_{i-1},
+\end{equation}
+where $\beta_i$ is the quotient of the squared norms of $p_i$ and $p_{i-1}$. This is the number in \eqref{mu} \cite[\S18.9(i)]{DLMF}. The identity \eqref{Yp} is rational in $t$, so it holds for all $t$. Apply $\ell$. The result is $\ell(p_i)=\mu_i\,\ell(1)$, and \eqref{limit} is proved.
+
+For imaginary $t$ all $\beta_i$ with $i>0$ are positive. So $\mu_i$ is a polynomial in $z$ with the parity of $i$, and all its coefficients of this parity are positive.
+\end{proof}
+
+\paragraph{Lost lines stay in a bounded region.}
+All coefficients of $F$ and $G$ are bounded as $h\to0$. For $G$ and $z\ne0$ this is clear, since $\delta\to z$. For $z=0$ and $xy\ne0$ we prove it in \eqref{symm} below. The highest parts \eqref{highest} do not depend on $h$. So by \cref{infinity} there is a constant that bounds $|U|$ and $|V|$ on all lost lines, for all large $A$. Hence a lost line with
+$\theta>0$ lies in a bounded interval of $4\theta/A$, and \cite[Theorem 1.2]{Low} applies to it. It gives an angular weight $r\in\{1,\dots,J\}$ and a frequency $p$ with
+\begin{equation}\label{match}
+ U=\ii\,rp+O(h^{1/4}),\qquad V=r^2-p^2+O(h^{1/10}),\qquad\frac c{\log A}\le p\le c' .
+\end{equation}
+
+\begin{proof}[Proof of \cref{cor:window} and of the second part of \cref{thm:lost}]
+Put $t=\ii p$. By \eqref{match} $\widehat H_h(U,V)=\widehat H_0(rt,r^2+t^2)+O(h^{1/10})$. Let $z\ne0$ or let $J-r$ be even. In \eqref{limit} $\mu_{J-r}$ is real and bounded away from zero. Each factor of the product has at least the modulus $p$, and at most one of the numbers $z+1-r+2i$ is zero. So the modulus of \eqref{limit} is at least a constant times $p$, and this is at least a
+constant over $\log A$. Hence $\widehat H_h\ne0$ for large $A$. The phase \eqref{phase} is then the quotient of the products, with an error $O(h^{1/10}\log A)$. Negative levels follow by complex conjugation.
+\end{proof}
+
+\subsection{Equal pair sums}
+
+Let now $z=0$ and $xy\ne0$. Then $\chi_z=\frac14xy$ and $\delta=\half h\,xy$. Look at the formulas for the scaled operator as functions of $h$, which may also be negative. Since $4h^2C_a=(1+mh)^2-h^2$ and $4h^2C_b=(1-mh)^2-h^2$, the substitution $h\to-h$ has the same effect as $v\to-v$, $U\to-U$. So
+\begin{equation}\label{symm}
+ \widehat H_{-h}(U,V)=(-1)^J\,\widehat H_h(-U,V).
+\end{equation}
+Hence $F$ and $G$ are even in $h$. In particular $G$ has a limit, $F=F_0+O(h^2)$ and $G=G_0+O(h^2)$.
+
+\begin{lemma}[The first two terms]\label{F0G0}
+Let $r$ run through the positive numbers among $J-1,J-3,\dots$ Then
+\begin{equation}\label{F0}
+ F_0(U,V)=U^{\epsilon}\prod_r\big(U^2+r^2(r^2-V)\big),\qquad\epsilon\in\{0,1\},\ \epsilon\equiv J\bmod2 .
+\end{equation}
+For each such $r$
+\begin{equation}\label{G0}
+ G_0(rt,\,r^2+t^2)=-\frac{(2J)!}{2^J}\;\frac{(J+1)(2J+1)\,(r^2+t^2-1)}{\big((r-1)^2-t^2\big)\big((r+1)^2-t^2\big)}\;\ell_{J-r+1},
+\end{equation}
+where $\ell_{J-r+1}$ is the number
+\[
+ \frac1{r!}\prod_{i=0}^{r-1}(t+1-r+2i)\prod_{\kappa=r+1,r+3,\dots,J}\frac{(\kappa^2-r^2)(\kappa^2-t^2)}{\kappa\,(4\kappa^2-1)(\kappa+1)} .
+\]
+For $t=\ii p$ with $p>0$ the only zero of \eqref{G0} is at $p=\sqrt{r^2-1}$, for $r\ge2$, and it is simple. As $p\to0$, \eqref{G0} is at least a constant times $p$ in modulus.
+\end{lemma}
+\begin{proof}
+At $h=0$ we have $\delta=0$ and $F_0=\widehat H_0$. For $z=0$ and odd $J-r$ the right side of \eqref{limit} is zero for all $t$. So $F_0$ vanishes on the curve $U=rt$, $V=r^2+t^2$, and it is divisible by the irreducible polynomial $U^2+r^2(r^2-V)$. Since $F_0$ is monic in $U$ of degree $J$ and has the parity of $J$, \eqref{F0} follows.
+
+\emph{The first change is a commutator.} From the formulas for the Casimir numbers
+\[
+ P_{ab}(x')-P_{cd}(x')=-\chi_z\big(2x'+\half(A^2+1)-\tfrac14(m^2+n^2)\big)\qquad(z=0).
+\]
+The mean of $P_{ab}$ and $P_{cd}$ gives terms that are even in $h$. The difference gives the term of first order, and for $z=0$
+\begin{equation}\label{comm}
+ \tfrac4{A^2}\cD=\cD_0+2\delta\big((v^2+1)\partial_v+v\big)+O(h^2)=\cD_0+\delta\,[\gamma,\cD_0]+O(h^2),\qquad\gamma=\frac v{v^2-1} .
+\end{equation}
+For the last equality use $(v^2-1)^2\gamma'=-(v^2+1)$. So if $f$ solves $\cD_0f=0$, then $(1+\delta\gamma)f$ solves the new equation up to $O(h^2)$. Since $\gamma=O(1/v)$, it has the same leading term. By \cref{small} the determinant is $(2J)!/2^J$ times the coefficient of $v^{-1}$. On the curve $F_0=0$, and so with $f=\varrho\,p_{J-r}$
+\begin{equation}\label{G0l}
+ G_0(rt,r^2+t^2)=\frac{(2J)!}{2^J}\,\ell(\gamma\,p_{J-r})=\frac{(2J)!}{2^J}\cdot\half\sum_{\sigma=\pm1}I_{J-r}^\sigma,\qquad I_i^\sigma=\ell\Big(\frac{p_i}{v-\sigma}\Big).
+\end{equation}
+
+\emph{Two fractions.} Let $\ell_i=\ell(p_i)$. For $z=0$ the recursion \eqref{mu} gives $\ell_i=0$ for odd $i$ and the product formula for $\ell_{J-r+1}$. Let $a_i=rt/(\kappa(\kappa+1))$ with $\kappa=i+r$. The polynomials satisfy $vp_i=p_{i+1}+a_ip_i+\beta_ip_{i-1}$ \cite[\S18.9(i)]{DLMF}. Divide by $v-\sigma$ and apply $\ell$. Then apply $\ell$ to $\cY$ of $p_i/(v-\sigma)$,
+which gives zero by \eqref{Y}. With $(v^2-1)/(v-\sigma)^2=1+2\sigma/(v-\sigma)$ one gets
+\begin{align}
+ I_{i+1}&=\ell_i+(\sigma-a_i)I_i-\beta_iI_{i-1},\notag\\
+ 0&=\kappa\,\ell_i+\Big((\kappa-1)\sigma-\frac{rt}\kappa\Big)I_i-(2\kappa+1)\beta_iI_{i-1}.\label{elim}
+\end{align}
+Let $i=J-r$, so $\kappa=J$ and $\ell_i=0$. Take $\beta_iI_{i-1}$ from the second equation, insert it into the first one, and insert the result for $I_{i+1}$ into the second equation for $i+1$. All terms with $I_{J-r}$ combine, and
+\[
+ 0=(J+1)\,\ell_{J-r+1}+\frac{(r-\sigma t)^2-1}{2J+1}\,I_{J-r}^\sigma .
+\]
+The mean over $\sigma=\pm1$ is \eqref{G0}.
+
+For $t=\ii p$ the denominator in \eqref{G0} is positive if $p>0$, and $\ell_{J-r+1}$ is not zero. It contains at most one factor $t$. For $r=1$ the numerator $r^2+t^2-1=t^2$ cancels the first factor of the denominator. This gives the last claims.
+\end{proof}
+
+\begin{proof}[Proof of the third part of \cref{thm:lost}]
+\emph{Where the lost lines are.} Let a line with $\theta>0$ be lost and let $A$ be large. Then \eqref{match} holds, and $J-r$ is odd by the proof of \cref{cor:window}. From $G=0$ we get $G_0(rt,r^2+t^2)=O(h^{1/10})$ with $t=\ii p$. Since $p\ge c/\log A$, \cref{F0G0} leaves only the case that $r\ge2$ and that $p$ is close to $p_r=\sqrt{r^2-1}$. At the point $U=\ii rp_r$, $V=1$ exactly one factor of
+\eqref{F0} is zero, because the numbers $r^2(r^2-1)$ are different. So $F_0=0$ is a smooth curve there, and $G_0$ has a simple zero on it. By the inverse function theorem the point of the lost line, where $F=G=0$, has the distance $O(h^2)$ from it. This is \eqref{target}.
+
+\emph{How many there are.} Since $xyz=0$, the two corrections in \cite[Theorem 1.3]{Mirror} are zero. So $4\theta/A=2rp+O(A^{-3/2}(\log A)^c)$, where now $p$ is exactly the solution of the rule
+\[
+ p\log A+P_r(p)=\pi\big(j-\half\delta_r\big)\qquad(j=1,2,\dots).
+\]
+Together with \eqref{target} $p-p_r=O(A^{-3/2}(\log A)^c)$. So $p_r\log A$ differs from $\pi(j-\half\delta_r)-P_r(p_r)$ by $O(A^{-3/2}(\log A)^{c+1})$, and for given $r,j$ the number $A$ is determined up to $o(1)$. If the differences are fixed, the possible values of $A$ have the distance one. So for each pair $r,j$ there is at most one large $A$. For $A\le X$ only $O(1+\log X)$ numbers $j$
+are possible. This proves the claim. The complex conjugate lines double the number.
+\end{proof}
+
+So for given differences the sizes $A$ at which lines with a given $r$ can be lost are close to a geometric sequence with the quotient $\exp(\pi/\sqrt{r^2-1})$.
+
+\subsection{Common spin three}
+
+For $J=3$ and $z=0$ only $r=2$ is possible, and one can write down everything. Let $q_1=m^2+n^2$ and $q_2=(m^2-n^2)^2\ne0$. Then
+\begin{align*}
+ F&=U\Big(U^2-4V+16+\tfrac14h^2(15q_2-56q_1+160)\Big),\\
+ G&=6U^2-9V+81+\tfrac34h^2(5q_2-52q_1+200).
+\end{align*}
+So a joint line with $\theta\ne0$ is lost if and only if
+\begin{equation}\label{three}
+ U^2=-12+\tfrac14h^2(5q_2+8q_1-64),\qquad V=1+\tfrac14h^2(5q_2-12q_1+24).
+\end{equation}
+This fixes $\theta^2$ and $\rho$, but most spins have no such joint line. For $(a,b,c,d)=(\half,3,\frac32,2)$ one has $A=\frac92$, $q_1=\frac{13}2$, $q_2=36$, and \eqref{three} gives $4\theta^2=201$ and $4\rho=-27$. Both lines exist. Among all outer spins up to $12$ with equal pair sums and different pairs we found only one more example, up to the order. It is $(0,\frac72,\frac32,2)$ with
+$4\theta^2=54$ and $\rho=0$.
+
+\section{The numbers}\label{numbers}
+
+No proof uses the following numbers. They come from the program \texttt{moving.py}. It builds all operators from spin matrices, and not from the formulas of this paper.
+
+\paragraph{Common spin one.}
+\Cref{thm:one} was compared with the moves for $300$ random sets of outer spins up to $4$. They have $561$ positive levels. The largest error is $7\cdot10^{-15}$. \Cref{prop:recoupling} was tested for $150$ sets with outer spins up to $5$, with relative errors below $5\cdot10^{-11}$.
+
+\paragraph{The determinant.}
+For each $J=1,\dots,9$ we took $150$ random sets of outer spins up to $4$, together $13{,}516$ joint lines. The relative error in \eqref{goal} is below $10^{-12}$. The largest numbers of lost lines with $\chi_z\ne0$ in these samples are
+\begin{center}\small
+\begin{tabular}{lccccccccc}
+\toprule
+$J$&$1$&$2$&$3$&$4$&$5$&$6$&$7$&$8$&$9$\\
+\midrule
+most lost lines in the sample&$0$&$1$&$3$&$3$&$2$&$3$&$3$&$3$&$3$\\
+the bound $J(J-1)/2$&$0$&$1$&$3$&$6$&$10$&$15$&$21$&$28$&$36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{The spinors.}
+For \cref{thm:general} the program stores an index for each of the $2J$ spinors. It compares both sides for $540$ matrices with $2J\le6$, for all splits and with shifts, $240$ of them with half-odd $J$. They have $1322$ joint lines. The largest relative error is $10^{-11}$. In the same way \cref{thm:splits} was tested on $540$ other matrices, with a determinant on each side. There the largest relative error is $10^{-9}$. The weights \eqref{weight} were computed for $J\le4$ and $p,q\le\frac72$. Of the $192$ channels exactly the $119$ with the right
+parity are positive, and the numbers agree up to rounding. On the two lines \eqref{example} the four channels agree with the exact numbers, and each of them gives the phase with an error of $5\cdot10^{-15}$.
+
+\paragraph{Equal pairs.}
+For four spins $\frac32$ at $J=2$ there are eight joint lines with $\theta\ne0$. Four of them are lost, and there all three channels are zero. In $180$ random cases with $\{a,b\}=\{c,d\}$ and $J\le3$ all $813$ lines with the wrong sign are lost. Codex computed $729$ cases in exact arithmetic. There every lost line with $\theta\ne0$ had the wrong sign. We do not know a proof that this is always so.
+
+\paragraph{Large spins.}
+The identities \eqref{limit}, \eqref{F0} and \eqref{G0} were checked as identities of polynomials for all $J\le6$. For moderate spins \eqref{window} is already close. For $J=3$ and the outer spins $(\frac{11}2,6,\frac{11}2,5)$ the lowest positive level has $r=1$, $p=0.659$. The exact phase is $-0.403-0.915\,\ii$, and \eqref{window} gives $-0.394-0.919\,\ii$.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+After the first papers on the exponent I asked Codex to go on with whatever it found most interesting. It wrote a series of eight papers. Four of them became \cite{Measure}. The other four contain \cref{thm:one}, the determinant of size $J$ and the results on lost lines. At that point \cref{thm:all} was a conjecture. Codex had tested it in exact arithmetic, and for $J\le3$ it had a proof
+with the help of a computer. A session of Claude tested it up to $J=9$.
+
+I sent Codex on without a direction. It asked why the coefficient at infinity should know the two pairs. The answer was the transpose in \cref{translation}, and with it \cref{thm:all,thm:splits} were proved for every $J$. Then it found the spinors behind the coefficient, \cref{thm:overlap,thm:general}, and the weights of the channels, \cref{thm:weights}. The proof uses two earlier notes of Codex that had not been
+published, on the polynomial solutions and on the walk of one spin. They are written out here, in \cref{ring,ends}. Separate Codex sessions reviewed each paper, and one of them removed a false sentence.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the seven papers and the two notes line by line and found no error in them. It tested all theorems with a program of its own, which is the program of this paper. It joined the papers to this one with one notation. On the way it changed some proofs. The sign in \cref{thm:one} now comes from \cref{orient,triangle}, where Codex had deformed the spins to real numbers and used the quarter turn of \cite{Measure}.
+The count of common zeros in \cref{lost} is now the usual one for polynomials with weights. Codex had proved the phase at large spins separately, in another note, and here it follows from \cref{thm:all}. Claude also noticed that the bound in \cref{thm:lost} is reached for $J=2$ and $J=3$. It wrote \cref{intro,numbers} and made the figures. It searched the literature, and the outside references are its work. The paper has not yet been read by an independent
+human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{DM2009}
+S.~\'E. Derkachov and A.~N. Manashov, Factorization of $\mathcal R$-matrix and Baxter $\mathcal Q$-operators for generic $sl(N)$ spin chains, \emph{J. Phys. A: Math. Theor.} 42 (2009) 075204;
+doi:\href{https://doi.org/10.1088/1751-8113/42/7/075204}{10.1088/1751-8113/42/7/075204}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov}.
+
+\bibitem{Faddeev1996}
+L.~D. Faddeev, How algebraic Bethe ansatz works for integrable model, in \emph{Sym\'etries quantiques} (Les Houches, 1995), North-Holland, 1998, 149--219; \href{https://arxiv.org/abs/hep-th/9605187}{arXiv:hep-th/9605187}.
+
+\bibitem{First}
+J.~Z. Fitch, The volume gap at five-valent vertices, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Low}
+J.~Z. Fitch, Low levels at fixed common spin, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Mirror}
+J.~Z. Fitch, The mirror image of the low levels, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Measure}
+J.~Z. Fitch, What the exponent measures, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{KLWZ1997}
+I.~Krichever, O.~Lipan, P.~Wiegmann and A.~Zabrodin, Quantum integrable models and discrete classical Hirota equations, \emph{Commun. Math. Phys.} 188 (1997) 267--304;
+doi:\href{https://doi.org/10.1007/s002200050165}{10.1007/s002200050165}.
+
+\bibitem{KRS1981}
+P.~P. Kulish, N.~Yu. Reshetikhin and E.~K. Sklyanin, Yang--Baxter equation and representation theory: I, \emph{Lett. Math. Phys.} 5 (1981) 393--403;
+doi:\href{https://doi.org/10.1007/BF02285311}{10.1007/BF02285311}.
+
+\bibitem{MG2021}
+I.~Mashanova-Golikova, Simplicity of spectra for Bethe subalgebras in $\mathrm Y(\mathfrak{gl}_2)$, \emph{Arnold Math. J.} 7 (2021) 313--339;
+doi:\href{https://doi.org/10.1007/s40598-020-00171-7}{10.1007/s40598-020-00171-7}.
+
+\bibitem{MTV2009}
+E.~Mukhin, V.~Tarasov and A.~Varchenko, Bethe algebra of homogeneous XXX Heisenberg model has simple spectrum, \emph{Commun. Math. Phys.} 288 (2009) 1--42;
+doi:\href{https://doi.org/10.1007/s00220-009-0733-4}{10.1007/s00220-009-0733-4}.
+
+\bibitem{PS1999}
+G.~P. Pronko and Yu.~G. Stroganov, Bethe equations `on the wrong side of the equator', \emph{J. Phys. A: Math. Gen.} 32 (1999) 2333--2340;
+doi:\href{https://doi.org/10.1088/0305-4470/32/12/007}{10.1088/0305-4470/32/12/007}.
+
+\bibitem{Racah1942}
+G.~Racah, Theory of complex spectra. II, \emph{Phys. Rev.} 62 (1942) 438--462;
+doi:\href{https://doi.org/10.1103/PhysRev.62.438}{10.1103/PhysRev.62.438}.
+
+\bibitem{Yang1967}
+C.~N. Yang, Some exact results for the many-body problem in one dimension with repulsive delta-function interaction, \emph{Phys. Rev. Lett.} 19 (1967) 1312--1315;
+doi:\href{https://doi.org/10.1103/PhysRevLett.19.1312}{10.1103/PhysRevLett.19.1312}.
+
+\end{thebibliography}
+
+\end{document}

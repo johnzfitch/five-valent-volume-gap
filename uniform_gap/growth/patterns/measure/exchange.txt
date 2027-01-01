@@ -1,0 +1,9 @@
+Plancherel identity, 20 random lists: largest error 8.7e-15
+recurrence for five spins: 150 sets with integral J, 210 with half-odd J, largest relative error 1.3e-13, blocks by degree {0: 758, 1: 2662, 2: 2284, 3: 368}
+  B=2: first and last of the four coefficients for T 0.175, 0.0662 and for Q 0.415, 0.0245
+  B=3: first and last of the four coefficients for T 0.155, 0.0193 and for Q 0.523, 0.0121
+  B=4: first and last of the four coefficients for T 0.146, 0.00808 and for Q 0.638, 0.0132
+two reflections: the square is T^2 in all 78 basis vectors for A = 2 to 13, exactly
+quarter turn: i, -i, i, ... on all positive levels for outer spins 1/2 to 6
+unequal spins: 300 parameter sets, relative errors of adjoint, product and alternating signs: 4.9e-11, 2.5e-11, 1.9e-11
+the shifted square against spin matrices, 150 sets of spins: largest relative error 2.1e-14

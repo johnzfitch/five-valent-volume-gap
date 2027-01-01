@@ -1,0 +1,25 @@
+Theorem 1.1: 300 sets of spins (42 without a positive level), 561 levels, largest error 6.9e-15
+Proposition 3.4, the reflections as changes of the pairing: 150 sets of spins, largest relative error 4.4e-11
+the overlap formula for every split: 540 matrices (240 with half-odd J), 1322 joint lines, largest relative error 9.6e-12
+Theorem 4.1 for every split with shifts: 540 matrices, largest relative error 1.1e-09
+the weights: 192 channels, 119 of them positive, exactly those of the right parity; largest relative error 2.1e-15
+  a,b,c,d = 1/2,3,3/2,2, J=3, 4T^2=201, 4Q=-27.000000: the four channels agree with (1.18) within 6e-14, their sum is 1e-14, each gives the phase within 5e-15
+  a,b,c,d = 1/2,3,3/2,2, J=3, 4T^2=201, 4Q=-27.000000: the four channels agree with (1.18) within 3e-14, their sum is 2e-14, each gives the phase within 1e-15
+  four spins 3/2, J=2: 4 of the 8 lines with T not zero are lost, and there every channel vanishes
+identical pairs: the double move is the exchange of the pairs, error 2.0e-14; all 813 lines with the other sign are missed
+the phase identity with the determinant, outer spins up to 4:
+  J=1: 150 sets, 1182 joint lines, largest relative error 6.7e-13; lines missed with unequal Casimir sums: at most 0, the bound is 0 (smallest nonzero |H| 3e-02)
+  J=2: 150 sets, 1608 joint lines, largest relative error 8.2e-14; lines missed with unequal Casimir sums: at most 1, the bound is 1 (smallest nonzero |H| 5e-04)
+  J=3: 150 sets, 2124 joint lines, largest relative error 2.0e-13; lines missed with unequal Casimir sums: at most 3, the bound is 3 (smallest nonzero |H| 3e-05)
+  J=4: 150 sets, 2174 joint lines, largest relative error 1.9e-13; lines missed with unequal Casimir sums: at most 3, the bound is 6 (smallest nonzero |H| 1e-04)
+  J=5: 150 sets, 1866 joint lines, largest relative error 5.0e-13; lines missed with unequal Casimir sums: at most 2, the bound is 10 (smallest nonzero |H| 5e-05)
+  J=6: 150 sets, 1620 joint lines, largest relative error 5.7e-14; lines missed with unequal Casimir sums: at most 3, the bound is 15 (smallest nonzero |H| 5e-05)
+  J=7: 150 sets, 1273 joint lines, largest relative error 3.5e-13; lines missed with unequal Casimir sums: at most 3, the bound is 21 (smallest nonzero |H| 4e-06)
+  J=8: 150 sets, 862 joint lines, largest relative error 2.2e-13; lines missed with unequal Casimir sums: at most 3, the bound is 28 (smallest nonzero |H| 2e-05)
+  J=9: 150 sets, 807 joint lines, largest relative error 8.3e-14; lines missed with unequal Casimir sums: at most 3, the bound is 36 (smallest nonzero |H| 1e-06)
+exact polynomial identities up to J=6: 21 cases of the limit formula, the factors of F_0, and 9 cases of the formula for G_0
+  J=1, spins [5.5, 6.0, 6.0, 4.5], z=1: r=1 p=0.978: 0.104-0.995i, leading -0.022-1.000i; r=1 p=1.889: 0.629-0.777i, leading 0.562-0.827i; r=1 p=2.851: 0.816-0.579i, leading 0.781-0.625i; r=1 p=3.862: 0.894-0.447i, leading 0.874-0.485i
+  J=2, spins [6.0, 6.0, 6.0, 5.0], z=1: r=2 p=0.442: -0.888-0.460i, leading -0.907-0.421i; r=1 p=1.022: -0.184+0.983i, leading -0.022+1.000i; r=1 p=2.034: -0.668+0.744i, leading -0.611+0.792i; r=2 p=1.336: -0.322-0.947i, leading -0.383-0.924i
+  J=3, spins [5.5, 6.0, 5.5, 5.0], z=1: r=1 p=0.659: -0.403-0.915i, leading -0.394-0.919i; r=3 p=0.493: -0.948-0.320i, leading -0.947-0.320i; r=1 p=1.972: 0.587-0.809i, leading 0.591-0.807i; r=2 p=1.109: 0.534+0.846i, leading 0.530+0.848i
+  J=2, spins [7.0, 7.0, 7.0, 5.0], z=2: r=2 p=0.736: -0.002+1.000i, leading -0.179+0.984i; r=1 p=1.901: -0.210+0.978i, leading 0.051+0.999i; r=2 p=1.464: -0.988+0.151i, leading -0.958+0.287i; r=1 p=3.051: -0.522+0.853i, leading -0.399+0.917i
+J=3, equal pair sums, different pairs, spins up to 12: 759 candidates for T, 3 of them are levels of T: [([3.0, 0.5, 2.0, 1.5], 'lost: 2'), ([3.5, 0.0, 2.0, 1.5], 'lost: 2'), ([4.5, 0.0, 4.0, 0.5], 'lost: 0')]

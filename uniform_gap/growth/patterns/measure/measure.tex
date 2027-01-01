@@ -1,0 +1,929 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={What the Exponent Measures},pdfauthor={John Zachary Fitch},
+  pdfsubject={The complex power that tests the states of the five-valent volume operator is an exchange of two spins; two reflections, a quarter turn, an adjoint pair, and a rule for the poles},
+  pdfkeywords={loop quantum gravity, volume operator, exchange operator, Mellin transform, Jacobi polynomials, reflection operators, resonance, Racah coefficients,
+  MSC 2020 81Q10, 33C45, 39A06, 44A15, 47B36}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{What the Exponent Measures}\\[4pt]
+\essubtitle{An exchange of two spins behind the complex power that tests a five-valent vertex}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} An earlier paper tested the states of the five-valent volume operator with a power whose exponent is a complex number. It was a tool there. We show what it measures. The test gives the
+amplitude to find one value in one pairing of the spins after two spins of another pairing have been exchanged. On the imaginary axis the exchange is unitary, at the whole numbers the tests are polynomials,
+and on the line $\Rs s=-\half$ the test is a Fourier transform that loses nothing. This holds for any five spins, and both commuting operators of the vertex then join four neighbouring exponents. At common spin one the
+operator becomes very simple in this variable. For four equal outer spins it acts by two reflections, and a quarter turn of the vertex has the eigenvalues $\ii,-\ii,\ii,\dots$ along the positive levels. For unequal outer spins it is a
+product of two maps that are adjoint to each other. In the expansion for large spins we then find a rule for the poles. Three differences of the spins put zeros on a list of exponents. No zero gives a pole at the expected order, one zero
+delays it to twice this order, and two zeros remove it for ever.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 33C45, 39A06, 44A15, 47B36.
+\end{quote}
+
+\section{A test and its three readings}\label{intro}
+
+Let $\mathbf J_1,\dots,\mathbf J_5$ be angular momenta with $\sum_i\mathbf J_i=0$ on the invariant subspace. We write $J=j_1$ for the \emph{common spin}, $\va,\vb,\vc,\vd$ for the other four vectors $\mathbf J_2,\dots,\mathbf J_5$, and $a,b,c,d$ for their
+spins, the \emph{outer spins}. All spins are integers or half-integers, and zero is allowed. Put $C_l=l(l+1)$. The equal-weight volume operator and the second conserved operator of \cite{Conserved} are
+\begin{equation}\label{TQ}
+ T=\mathbf J_1\cdot(\va\times\vb+\vc\times\vd),\qquad Q=(\va\cdot\vb)(\vc\cdot\vd)-(\va\cdot\vc)(\vb\cdot\vd)+(\va\cdot\vd)(\vb\cdot\vc),\qquad[T,Q]=0 .
+\end{equation}
+Let $l$ be the spin of the pair $\va,\vb$, so $X=(\va+\vb)^2=C_l$. The test of \cite{Exponent} is
+\begin{equation}\label{test}
+ f_s(C_l)=\frac{\Gamma(1+l+s)}{\Gamma(1+l-s)},\qquad f_{s+1}(X)=(X-C_s)\,f_s(X),
+\end{equation}
+with a complex exponent $s$. For large $l$ it is close to $l^{2s}$. In \cite{Exponent} one difference equation in $s$ gave the level, the phase and the energy of the low states at common spin one, to every order in the inverse spin. The question was what
+the equation means when $s$ is not a whole number, where no spin has this value. Here is the answer.
+
+\begin{theorem}{Three readings}{readings}
+\begin{enumerate}
+\item For real $t$ the operator $(-1)^{l-|a-b|}f_{-\ii t}(X)$ is the unitary operator of \cite[Proposition 2.1]{Conserved} that exchanges the neighbours $\va,\vb$ whose arguments differ by $t$. In particular $\partial_sf_s(X)|_{s=0}=2\,\psi(1+l)$ with $\psi=\Gamma'/\Gamma$.
+\item For $k=0,1,2,\dots$ the test $f_k$ is the polynomial $\prod_{i=0}^{k-1}(X-C_i)$. On a list of $n$ spins the tests $f_0,\dots,f_{n-1}$ are a basis of all functions.
+\item Let $l$ run in unit steps through a finite list and let $z_l$ be complex numbers. Then
+\begin{equation}\label{planch}
+ \int_{-\infty}^\infty\Big|\sum_lz_l\,f_{-1/2+\ii\tau}(C_l)\Big|^2\,\frac{\dd\tau}{2\pi}=\sum_l\frac{|z_l|^2}{2l+1} .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+So on the imaginary axis $f_s$ is an exchange without its sign, and half a unit to the left it is a Fourier transform. From the values on either line, or at enough whole numbers, one can recover the state.
+
+\subsection{Any five spins}
+
+To see a state one has to look at it from another pairing. Couple $\vb,\vc$ to the spin $p$, then add $\va$ to get $g$, and then $\vd$ to get $J$. Let $u_{gp}$ be the corresponding orthonormal basis, with any fixed real Clebsch--Gordan coefficients. The
+spin $p$ runs from $P_g=\max(|b-c|,|a-g|)$ to $R_g=\min(b+c,a+g)$, and we keep the $g$ for which this list is not empty. On the states with a fixed $g$ the spin $l$ runs through the list
+\[
+ I_g=[m_g,M_g]=\big[\max(|a-b|,|c-g|),\ \min(a+b,c+g)\big],\qquad n_g=M_g-m_g+1=R_g-P_g+1 .
+\]
+For a vector $v$ consider its amplitudes at the lowest spin $p=P_g$, after the test,
+\begin{equation}\label{amp}
+ M_g(s;v)=\br{u_{gP_g},\,f_s(X)\,v} .
+\end{equation}
+
+\begin{theorem}{Four neighbouring exponents}{five}
+Let the five spins be arbitrary.
+\begin{enumerate}
+\item There are polynomials $p_g$ of degree at most $n_g-1$ with
+\begin{equation}\label{poly}
+ M_g(s;v)=\frac{\Gamma(1+m_g+s)}{\Gamma(1+M_g-s)}\,p_g(s),
+\end{equation}
+and $v\mapsto(p_g)_g$ is an isomorphism from the space of invariants onto all lists of such polynomials. There are at most $2\min(d,J)+1$ polynomials in a list.
+\item For $O=T$ and for $O=Q$ there are polynomials $c^O_{gh,j}(s)$ such that, as an identity of meromorphic functions of $s$,
+\begin{equation}\label{four}
+ M_g(s;Ov)=\sum_{|h-g|\le1}\ \sum_{j=0}^{D_{gh}}c^O_{gh,j}(s)\,M_h(s-1+j;v),\qquad D_{gh}=\min(n_h-1,\,2+P_g-P_h)\le3.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+So both conserved operators become matrices of size at most $2J+1$ that act on four neighbouring exponents. The size of the matrix does not grow with the outer spins. The number four cannot be replaced by three in general (\cref{prop:needed}).
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+% left: the plane of s
+ \begin{scope}[x=1.02cm,y=.92cm]
+  \draw[esPlotGrey,->] (-1.35,0)--(4.75,0) node[below,esPlotInk] {$\Rs s$};
+  \draw[esPlotBlue,line width=1.3pt] (0,-2.05)--(0,2.55);
+  \draw[esPlotWine,line width=1.3pt,densely dashed] (-.5,-2.05)--(-.5,2.55);
+  \node[esPlotBlue,anchor=west,align=left] at (.08,2.3) {exchange of two spins};
+  \node[esPlotWine,anchor=east,align=right] at (-.58,1.95) {Fourier\\transform};
+  \foreach \x in {0,1,2,3,4}{\fill[esPlotAmber] (\x,0) circle (2.6pt); \node[below,esPlotInk] at (\x+.17,-.06) {$\x$};}
+  \node[below,esPlotInk] at (-.95,-.02) {$-\half$};
+  \node[esPlotAmber,anchor=west] at (1.55,-.82) {polynomial tests};
+  \foreach \x/\t in {.7/s-1,1.7/s,2.7/s+1,3.7/s+2}{\fill[esPlotForest] (\x,1.15) circle (2.1pt); \node[above,esPlotForest] at (\x,1.2) {$\t$};}
+  \draw[esPlotForest,line width=.6pt] (.7,1.15)--(3.7,1.15);
+  \node[esPlotForest,anchor=west] at (.62,.62) {the operators join four exponents};
+ \end{scope}
+% right: the quarter turn
+ \begin{scope}[shift={(7.1,-1.7)},y=1.15cm]
+  \draw[esPlotGrey,->] (0,-.2)--(0,3.75) node[above right,esPlotInk,xshift=-2mm] {$T$};
+  \foreach \y/\t in {.62/\ii,1.43/-\ii,2.27/\ii,3.10/-\ii}{\draw[esPlotWine,line width=1.1pt] (0,\y)--(1.1,\y); \node[right,esPlotInk] at (1.14,\y) {$\t$};}
+  \node[esPlotInk,anchor=west] at (1.02,3.72) {turn};
+  \begin{scope}[shift={(3.55,1.55)}]
+   \foreach \a/\n in {135/a,45/b,-45/c,-135/d}{\node[circle,draw=esPlotInk,inner sep=1.6pt,minimum size=14pt] (\n) at (\a:1.05) {$\n$};}
+   \draw[esPlotBlue,->,line width=.9pt] (a) to[bend left=22] (b);
+   \draw[esPlotBlue,->,line width=.9pt] (b) to[bend left=22] (c);
+   \draw[esPlotBlue,->,line width=.9pt] (c) to[bend left=22] (d);
+   \draw[esPlotBlue,->,line width=.9pt] (d) to[bend left=22] (a);
+   \node[esPlotInk] at (0,0) {$J=1$};
+  \end{scope}
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:plane}%
+\schemcap{FIG.\ \theesfig}{Left, the plane of the exponent. On the solid line the test exchanges two spins, on the dashed line it is a Fourier transform, and at the whole numbers it is a polynomial (\cref{thm:readings}). The
+operators $T$ and $Q$ join four neighbouring exponents (\cref{thm:five}). Right, four equal outer spins. A quarter turn commutes with $T$, and its eigenvalues on the positive levels alternate (\cref{thm:turn}).}
+
+\subsection{Common spin one and four equal outer spins}
+
+Now let $J=1$ and $a=b=c=d=B>0$, and put $A=2B+1$. The states with equal pair spins $(l,l)$ of the pairs $\va,\vb$ and $\vc,\vd$ are the \emph{sources}, with $1\le l\le A-1$. We use the signed basis of \cite[Section 2]{Low}, in which the coupled vector is multiplied by $(-1)^l$, and write
+a vector $v$ in the span of the sources with amplitudes $\sqrt{\mu_l}\,F_l$, $\mu_l=(2l+1)/C_l$. An eigenvector of $T$ with a nonzero eigenvalue is determined by its part on the sources, and $T^2$ maps sources to sources. Let $\theta_1<\theta_2<\dotsb$ be the positive levels of $T$. They are simple.
+
+With $(z)_k=z(z+1)\cdots(z+k-1)$ we assign to $v$ the polynomial
+\begin{equation}\label{p}
+ p(s)=\sum_{l=1}^{A-1}(2l+1)\,F_l\,(1+s)_{l-1}\,(l+2-s)_{A-1-l} .
+\end{equation}
+It is the test of \cite{Exponent} without its gamma functions, $\sum_l\mu_lF_l\,C_lf_{s-1}(C_l)=\frac{\Gamma(1+s)}{\Gamma(A+1-s)}\,p(s)$.
+
+\begin{theorem}{Two reflections}{reflections}
+The map $v\mapsto p$ is an isomorphism from the span of the sources onto the polynomials of degree at most $A-2$. In this picture $T^2$ is the square of the operator
+\begin{equation}\label{C}
+ (Cp)(s)=s(A-s)\,p(-s)+(1-s)^2\,p(1-s) .
+\end{equation}
+The operator $C$ is self-adjoint for the norm of the spins, and its eigenvalue on the part of the level $\theta_j$ on the sources is $(-1)^{j-1}\theta_j$.
+
+There is a second picture. Let $P_l$ be the shifted Legendre polynomials on $[0,1]$ with $P_l(0)=1$, and $y(x)=\int_0^x\sum_l(2l+1)F_lP_l(u)\dd u$. Then
+\begin{align}
+ &p(s)=(1-s)_A\int_0^1x^{-1-s}\,y(x)\dd x,\qquad\norm v^2=\int_0^1\frac{|y(x)|^2}{x(1-x)}\dd x,\label{y}\\
+ &(Cy)(x)=x(1-x)\int_0^1K(xu)\,y(u)\dd u,\qquad K(v)=A(A^2-1)\;{}_2F_1(2-A,\,A+2;\,1;\,v) .\label{kernel}
+\end{align}
+\end{theorem}
+
+So the cubic operator $T$, up to signs that alternate along its levels, is two mirrors in the plane of the exponent. One is at $0$ and the other one is at $\half$. Together they move $s$ by one, and this is why $T^2$ joins neighbouring exponents.
+
+The signs have a meaning of their own. Let $W$ be the quarter turn that moves the content of $\va$ to $\vb$, of $\vb$ to $\vc$, of $\vc$ to $\vd$ and of $\vd$ to $\va$. It commutes with $T$.
+
+\begin{theorem}{The quarter turn}{turn}
+On the positive level $\theta_j$ the eigenvalue of $W$ is exactly $\ii\,(-1)^{j-1}$, for every $B$ and every $j$. On the level $-\theta_j$ it is $-\ii\,(-1)^{j-1}$.
+\end{theorem}
+
+On the span of the sources one has $C=-\ii\,WT$.
+
+\subsection{Common spin one and unequal outer spins}
+
+Let $J=1$, let the sum of the outer spins be integral, and put
+\begin{equation}\label{xyz}
+ A=1+\half(a+b+c+d),\qquad x=a+c-b-d,\quad y=a+d-b-c,\quad z=a+b-c-d .
+\end{equation}
+Let $\alpha,r,h$ be the three numbers $\half|x|,\half|y|,\half|z|$ in any order with $\alpha>0$. The case in which all three are zero is \cref{thm:reflections}. Put $N=A-\alpha-r-h$ and assume $N\ge1$. Take a pairing of the outer spins whose pair sums differ by $2h$. It has
+exactly $N$ sources, with the pair spins $l=r+\alpha,\ r+\alpha+1,\dots$ Choose the signs of the basis so that the links of $T^2$ on the sources are negative, and let
+\begin{equation}\label{H}
+ H_{rh}=T^2\big|_{\text{sources}}+\tfrac14Axyz+A^2\alpha^2+r^2h^2 .
+\end{equation}
+The eigenvalues of $T^2$ on the sources are the squares of the positive levels of $T$, each once. If $r=h=0$, there is also the eigenvalue $0$. If $r$ and $h$ are exchanged, \eqref{H} describes the sources in another pairing, whose pair sums differ by $2r$. Explicit formulas for the following map
+are in \cref{pair}.
+
+\begin{theorem}{An adjoint pair}{pair}
+There is an explicit real matrix $L_{rh}$ of size $N$, from the sources of the one pairing to those of the other, with
+\begin{equation}\label{product}
+ L_{rh}^{*}=L_{hr},\qquad L_{rh}\,L_{hr}=H_{rh} .
+\end{equation}
+It comes from two reflections, like $C$. The matrices $H_{rh}$ and $H_{hr}$ have the same eigenvalues $0<\lambda_1<\dots<\lambda_N$, all simple. If $v_j^{rh}$ and $v_j^{hr}$ are their real unit eigenvectors with positive first coordinates, then
+\begin{equation}\label{signs}
+ L_{rh}\,v_j^{hr}=(-1)^{j-1}\sqrt{\lambda_j}\;v_j^{rh} .
+\end{equation}
+\end{theorem}
+
+The constant in \eqref{H} is $(A\alpha\pm rh)^2$, with the sign of $xyz$. So the squared levels of $T$ are the squares of singular values of one matrix minus one square.
+
+\subsection{When a pole comes back}
+
+For large outer spins with fixed $x,y,z$ the levels at $J=1$ have an expansion to every order in $\epsilon=A^{-2}$ \cite[Theorem 1.2]{Mirror}. The squared level $(2T/A)^2$ is $E-xyz/A+\sum_n\epsilon^ne_n(E)$ with $E=w^2$, and the momentum $w$ is fixed by a phase with the
+corrections $F_n(w)$. The functions $e_n(E)$ and $F_n(w)/w$ are rational in $E$, and their finite poles are among $-1^2,-2^2,\dots,-n^2$. For equal outer spins the even squares are missing \cite[Theorem 1.3]{Exponent}. The general rule needs only counting.
+
+In the rest of this introduction, and in \cref{list,phase}, the letter $d$ is a positive integer and not a spin. For a number $q\in\{|x|,|y|,|z|\}$ put
+\begin{equation}\label{zeta}
+ \zeta_d(q)=\begin{cases}1&\text{if }q=d,\\ 2&\text{if }q<d\text{ and }d-q\text{ is even},\\0&\text{otherwise},\end{cases}\qquad m=\zeta_d(|x|)+\zeta_d(|y|)+\zeta_d(|z|).
+\end{equation}
+
+\begin{theorem}{When a pole comes back}{law}
+\begin{enumerate}
+\item If $m\ge2$, then no $e_n(E)$ and no $F_n(w)/w$ has a pole at $E=-d^2$. If $m=0$ let $N=d$, and if $m=1$ let $N=2d$. In these two cases the multiplicity of the pole at $-d^2$ is at most $\max(0,2\lfloor n/N\rfloor-1)$ for $e_n$ and at most $2\lfloor n/N\rfloor$ for $F_n/w$. Both bounds are attained when
+$n$ is a multiple of $N$. In particular the first pole occurs at the order $N$.
+\item Let $m\le1$, and let $\alpha,r,h$ be $\half|x|,\half|y|,\half|z|$ in any order. Put
+\begin{gather}
+ \cW(s)=-16\,(s+h)(s+h+1)(s-r)(s-r+1)(s^2-\alpha^2),\notag\\
+ U=\frac{[\delta^m]\prod_{i=0}^{d-1}\cW(i-\frac d2+\delta)}{\prod_{i=1}^{d-1}\big(4i(i-d)\big)^2},\qquad\kappa=\begin{cases}4U&(m=0),\\U^2/(16d^2)&(m=1).\end{cases}\label{kappa}
+\end{gather}
+Then $U\ne0$, and with $E_*=E+d^2\to0$ and $k=1,2,\dots$
+\begin{align}
+ e_{kN}(E)&=\binom{1/2}k\Big(\frac\kappa4\Big)^{k}E_*^{1-2k}+O(E_*^{2-2k}),\label{elead}\\
+ \frac{F_{kN}(w)}w&=-\frac{2-m}{2d}\Big([v^k]\log\frac{1+\sqrt{1+v}}2\Big)\Big(\frac\kappa4\Big)^{k}E_*^{-2k}+O(E_*^{1-2k}).\label{Flead}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+Here $[\delta^m]$ means the coefficient of $\delta^m$. For $k=1$ the leading coefficients are $\kappa/8$ and $-(2-m)\kappa/(32d)$. Take for example $(x,y,z)=(1,3,2)$. At $-1$ there is one zero, so the first pole is at the order two and not one. Here $\kappa=36$, and the leading coefficients are
+$\frac92$ for $e_2$ and $-\frac98$ for $F_2/w$. At $-4$ one has to wait until the order four. At $-9$ and at every larger square there are two zeros or more. So for these spins only two poles ever occur, at $-1$ and $-4$. In general, if both parities occur among $|x|,|y|,|z|$, the number of different poles is finite, because every $d$ larger than all
+three numbers has the parity of at least one of them.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+\foreach \X/\tit in {0/{$(0,0,0)$},1/{$(1,3,2)$},2/{$(2,4,6)$}}{
+ \begin{scope}[shift={(\X*4.55,0)},x=.5cm,y=-.5cm]
+  \node[esPlotInk] at (4,-1.15) {$(|x|,|y|,|z|)=\,$\tit};
+  \foreach \d in {1,...,7}{\node[esPlotInk] at (\d,-.1) {$\d$};}
+  \node[esPlotInk,left] at (.5,-.1) {$n\backslash d$};
+  \foreach \n in {1,...,8}{\draw[esPlotGrid] (.5,\n+.5)--(7.5,\n+.5); \node[left,esPlotInk] at (.45,\n) {$\n$};}
+  \draw[esPlotGrey] (.5,.45)--(7.5,.45); \path (.5,8.75);
+ \end{scope}}
+% small dots: a pole is possible; large dots: the bound is attained; ring: first pole
+\begin{scope}[x=.5cm,y=-.5cm]
+ \foreach \d in {1,3,5,7}{\foreach \n in {\d,...,8}{\fill[esPlotWine!45] (\d,\n) circle (1.1pt);}}
+ \foreach \d/\n in {1/1,1/2,1/3,1/4,1/5,1/6,1/7,1/8,3/3,3/6,5/5,7/7}{\fill[esPlotWine] (\d,\n) circle (2.3pt);}
+ \foreach \d/\n in {1/1,3/3,5/5,7/7}{\draw[esPlotWine,line width=.6pt] (\d,\n) circle (4.2pt);}
+\end{scope}
+\begin{scope}[shift={(4.55,0)},x=.5cm,y=-.5cm]
+ \foreach \n in {2,...,8}{\fill[esPlotBlue!45] (1,\n) circle (1.1pt);}
+ \foreach \n in {4,...,8}{\fill[esPlotBlue!45] (2,\n) circle (1.1pt);}
+ \foreach \d/\n in {1/2,1/4,1/6,1/8,2/4,2/8}{\fill[esPlotBlue] (\d,\n) circle (2.3pt);}
+ \foreach \d/\n in {1/2,2/4}{\draw[esPlotBlue,line width=.6pt] (\d,\n) circle (4.2pt);}
+\end{scope}
+\begin{scope}[shift={(9.1,0)},x=.5cm,y=-.5cm]
+ \foreach \d in {1,3,5,7}{\foreach \n in {\d,...,8}{\fill[esPlotWine!45] (\d,\n) circle (1.1pt);}}
+ \foreach \n in {4,...,8}{\fill[esPlotBlue!45] (2,\n) circle (1.1pt);}
+ \foreach \d/\n in {1/1,1/2,1/3,1/4,1/5,1/6,1/7,1/8,3/3,3/6,5/5,7/7}{\fill[esPlotWine] (\d,\n) circle (2.3pt);}
+ \foreach \d/\n in {1/1,3/3,5/5,7/7}{\draw[esPlotWine,line width=.6pt] (\d,\n) circle (4.2pt);}
+ \foreach \d/\n in {2/4,2/8}{\fill[esPlotBlue] (\d,\n) circle (2.3pt);}
+ \draw[esPlotBlue,line width=.6pt] (2,4) circle (4.2pt);
+\end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:law}%
+\schemcap{FIG.\ \theesfig}{The poles at $E=-d^2$ of the corrections of the order $n$ (rows, from $1$ to $8$), by \cref{thm:law}. A ring marks the first pole. A large dot is an order at which the multiplicity is known exactly, a small dot an order at which a pole is allowed. Columns without dots have no pole at any
+order. In the first and last picture the odd squares begin at the order $d$. One zero (blue) delays the first pole to the order $2d$.}
+
+\paragraph{How the proofs go.}
+\Cref{one} proves \cref{thm:readings} with Jacobi polynomials. \Cref{any} moves the exchange through $T$ and $Q$, which proves \cref{thm:five}, and shows that the fourth exponent is needed. \Cref{equal} treats equal outer spins. \Cref{unequal} has the two reflections for unequal spins. That the two maps are adjoint
+follows from a single column, and the column is a classical finite sum. \Cref{list,phase} prove \cref{thm:law}. Near $E=-d^2$ two exponents on a list compete, and everything else can be eliminated. The level is then a root of a quadratic equation whose discriminant is an even function, and this evenness is the reason for the doubled order.
+
+\paragraph{Relation to the other papers.}
+This paper answers two questions that were open at the end of \cite{Exponent}, the meaning of a general exponent and the equation for unequal outer spins. \Cref{thm:law} contains the statement on the missing even squares in \cite[Theorem 1.3]{Exponent} for the level and the phase. For the energy there we have no new result. The change of
+the pairs in \cite[Theorem 1.4]{Exponent} supplies the signs in \cref{thm:reflections}.
+
+\paragraph{Similar results elsewhere.}
+The Mellin or Fourier transform of a general Jacobi polynomial is a product of gamma functions and a continuous Hahn polynomial \cite{Koelink1996}. In \cref{thm:readings} one parameter of the Jacobi polynomials is zero, and only gamma functions remain. Operators of first order that combine a shift with a reflection, like \eqref{C}, and that preserve
+the degree of polynomials were studied by Tsujimoto, Vinet and Zhedanov \cite{TVZ2012}. Their eigenfunctions are the Bannai--Ito polynomials, with one polynomial of each degree. Here all eigenpolynomials have the same degree, $A-2$.
+
+Poles that come back with a higher multiplicity are known from Mathieu's equation. The expansion of its eigenvalue $\lambda_\nu(q)$ begins with \cite[eq.~(28.15.1)]{DLMF}
+\[
+ \nu^2+\frac{q^2}{2(\nu^2-1)}+\frac{5\nu^2+7}{32(\nu^2-1)^3(\nu^2-4)}\,q^4+\dots
+\]
+At $\nu^2=d^2$ the first pole is at $q^{2d}$, and at twice this order its multiplicity is three. This is the pattern of $m=0$. For Ince's equation, a relative with more parameters, zeros of a polynomial at whole numbers make the gaps of one parity disappear, with finitely many exceptions \cite{Volkmer2003}. This resembles the case
+$m\ge2$. In gauge theory the anomalous dimension of some operators has poles at negative even spins, and the leading ones add up to a square root \cite[eqs.~(3.9) and (3.10)]{KLRSV2007}. At odd spins the equation there is a different one.
+
+\paragraph{What is known, and what is new here.}
+The first two parts of \cref{thm:readings} are elementary, and the third one is a special case of a known transform. Exchange operators of this kind are standard for spin chains \cite{KRS1981,Faddeev1996}. New to our knowledge are the statements on the vertex, \cref{thm:five,thm:reflections,thm:turn,thm:pair,thm:law}. A search of the literature did not find them. The
+search was not exhaustive.
+
+\section{One pair of spins}\label{one}
+
+\begin{proof}[Proof of \cref{thm:readings}]
+By \cite[eq.~(2.1)]{Conserved} the exchange is $(-1)^{l-|a-b|}\,\Gamma(1+l-\ii t)/\Gamma(1+l+\ii t)$. This is the first claim, and the derivative at $s=0$ follows from \eqref{test}. The second part is the recursion in \eqref{test} with $f_0=1$.
+
+For the third part let $l=m,m+1,\dots,M$ be the list, and for $n=l-m$ put
+\[
+ U_l(x)=\frac{x^{-m}}{n!}\,\frac{\dd^n}{\dd x^n}\Big(x^{n+2m}(1-x)^n\Big)\qquad(0<x<1).
+\]
+This is $x^m$ times a polynomial of degree $n$, a shifted Jacobi polynomial. Let $\Rs s<m$. If one integrates $n$ times by parts, the boundary terms vanish and
+\begin{equation}\label{mellin}
+ \int_0^1x^{-1-s}\,U_l(x)\dd x=\frac{(1+m+s)_n}{n!}\int_0^1x^{m-s-1}(1-x)^n\dd x=\frac{\Gamma(m-s)}{\Gamma(1+m+s)}\,f_s(C_l).
+\end{equation}
+The same integration by parts against $x^{-m}U_j$ with $j\le l$, a polynomial of degree $j-m$, gives zero for $j<l$. For $j=l$ its leading coefficient is $(-1)^n\binom{2l}n$, and one gets
+\begin{equation}\label{orth}
+ \int_0^1U_l\,U_j\dd x=\frac{\delta_{lj}}{2l+1}.
+\end{equation}
+Now let $U=\sum_lz_lU_l$ and $s=-\half+\ii\tau$. The factor in front of $f_s$ in \eqref{mellin} is $\Gamma(m+\half-\ii\tau)/\Gamma(m+\half+\ii\tau)$ and has modulus one. With $x=\ee^{-t}$ the left side of \eqref{mellin} for $U$ is $\int_0^\infty\ee^{\ii\tau t}\,\ee^{-t/2}U(\ee^{-t})\dd t$. So Plancherel's theorem
+gives
+\[
+ \int_{-\infty}^\infty\Big|\sum_lz_lf_s(C_l)\Big|^2\frac{\dd\tau}{2\pi}=\int_0^\infty\ee^{-t}\,|U(\ee^{-t})|^2\dd t=\int_0^1|U|^2\dd x=\sum_l\frac{|z_l|^2}{2l+1}.\qedhere
+\]
+\end{proof}
+
+\section{Any five spins}\label{any}
+
+Put $Y=(\vb+\vc)^2$, $G=(\va+\vb+\vc)^2$ and $Z=(\vc+\vd)^2$. On invariants $\mathbf J_1=-(\va+\vb+\vc+\vd)$, and as in \cite[Section 2]{Conserved}
+\begin{equation}\label{expand}
+ T=-(\va\times\vb)\cdot(\vc+\vd)-(\va+\vb)\cdot(\vc\times\vd),\qquad Q=(\va\cdot\vb)(\vc\cdot\vd)-(\va\times\vb)\cdot(\vc\times\vd).
+\end{equation}
+We often use the rule $[2\,\mathbf u\cdot\mathbf v,2\,\mathbf v\cdot\mathbf w]=-4\ii\,\mathbf u\cdot(\mathbf v\times\mathbf w)$ for three commuting angular momenta.
+
+\subsection{The state can be recovered}
+
+On the states with a fixed $g$ the operator $X$ is tridiagonal in $p$, because $\vb$ is a vector operator on the pair $\vb,\vc$. The link between $p-1$ and $p$ satisfies
+\begin{equation}\label{racah}
+ |X_{p-1,p}|^2=\frac{\Delta(b,c;p)\,\Delta(a,g;p)}{4p^2(4p^2-1)},\qquad\Delta(i,j;p)=\big((i+j+1)^2-p^2\big)\big(p^2-(i-j)^2\big).
+\end{equation}
+Indeed $[X,Y]=-4\ii\,\va\cdot(\vb\times\vc)$, and the links of the triple product are known \cite[Section 2]{First}. They are positive on the whole list, so no link of $X$ is zero.
+
+\begin{proof}[Proof of \cref{thm:five}, first part]
+Write $\beta_g=\br{u_{gP_g},\,\cdot\;}$ for the observing row. From $\beta_g$ the tridiagonal matrix $X$ produces all other rows: there are polynomials $\pi_{gp}$ of degree $p-P_g$ with
+\begin{equation}\label{pi}
+ \br{u_{gp},\,\cdot\;}=\beta_g\,\pi_{gp}(X).
+\end{equation}
+Let $v_l$ be the component of $v$ in the subspace of the spins $g,l$, which is one-dimensional. Then $M_g(s;v)=\sum_{l\in I_g}f_s(C_l)\,\beta_gv_l$, and
+\[
+ \frac{\Gamma(1+M_g-s)}{\Gamma(1+m_g+s)}\,f_s(C_l)=(1+m_g+s)_{l-m_g}\,(1+l-s)_{M_g-l}
+\]
+is a polynomial of degree $M_g-m_g=n_g-1$. This is \eqref{poly}. Let all $p_g$ be zero. Then $\beta_gf_k(X)v=0$ for $0\le k\le n_g-1$. At these whole numbers the quotient of gamma functions in \eqref{poly} is finite and not zero, because $M_g-k\ge m_g\ge0$. By \cref{thm:readings} the tests $f_0,\dots,f_{n_g-1}$ span the polynomials
+of degree $n_g-1$, and by \eqref{pi} all coordinates of $v$ are zero. So the map is injective. Both spaces have the dimension $\sum_gn_g$. Finally $|d-J|\le g\le d+J$ leaves at most $2\min(d,J)+1$ values of $g$.
+\end{proof}
+
+\subsection{Moving the exchange through a charge}
+
+Let $O_0$ be the part of an operator $O$ that does not change $l$. Since $[X,\va]=2\ii\,\va\times\vb$, the cross product $\va\times\vb$ changes $l$ by exactly one wherever it is not zero. The other terms in \eqref{expand} commute with $X$. So
+\begin{equation}\label{diag}
+ T_0=-(\va+\vb)\cdot(\vc\times\vd)=\frac{[G,Z]}{4\ii},\qquad Q_0=\tfrac14(X-C_a-C_b)(Z-C_c-C_d).
+\end{equation}
+
+\begin{lemma}[Moving the test]\label{move}
+Let $O$ change $l$ by at most one. Then
+\begin{equation}\label{moveeq}
+ f_s(X)\,O=K_O(s)\,f_{s-1}(X),\qquad K_O(s)=(1-s)\,OX+s\,XO+s(s-1)(O-2O_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Compare the blocks from $l$ to $l'$. For $l'=l$ the factor of $O$ on the right is $C_l-s(s-1)=C_l-C_{s-1}$, and $f_s=(X-C_{s-1})f_{s-1}$. For $l'=l\pm1$ let $\delta=\half(C_{l'}-C_l)$, which is $l+1$ or $-l$. In both cases $C_l=\delta(\delta-1)$ and $f_s(C_{l'})/f_s(C_l)=(\delta+s)/(\delta-s)$.
+Hence
+\[
+ \frac{f_s(C_{l'})}{f_{s-1}(C_l)}=\frac{\delta+s}{\delta-s}\,\big(C_l-C_{s-1}\big)=(\delta+s)(\delta+s-1)=(1-s)C_l+sC_{l'}+s(s-1).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:five}, second part]
+We count steps. By the cyclic symmetry of \eqref{expand}
+\[
+ -T=(\va+\vd)\cdot(\vb\times\vc)+\va\cdot\big((\vb+\vc)\times\vd\big),\qquad Q=(\vb\cdot\vc)(\vd\cdot\va)-(\vb\times\vc)\cdot(\vd\times\va).
+\]
+Each term contains at most one vector of the pair $\vb,\vc$, and $\vd$ is contracted with a vector on $\va,\vb,\vc$. So $T$ and $Q$ change $p$ and $g$ by at most one. The same holds for $Z$ and for $T_0$. The operator $X$ changes $p$ by at most one and preserves $g$, and $Q_0$ is a product with $X$. Therefore $K_O(s)$ changes $g$ by at most
+one and $p$ by at most two.
+
+Let $(K_O(s))_{gP_g,hp}$ be its entries in the row $u_{gP_g}$. By \eqref{pi}
+\begin{equation}\label{kgh}
+ \beta_g\,K_O(s)=\sum_h\beta_h\,k_{gh}(s,X),\qquad k_{gh}(s,x)=\sum_p(K_O(s))_{gP_g,hp}\,\pi_{hp}(x).
+\end{equation}
+Only $p\le P_g+2$ occurs, so the degree of $k_{gh}$ in $x$ is at most $D_{gh}$. Here $D_{gh}\le3$, because $|P_g-P_h|\le1$ for $|g-h|\le1$. Divide successively by $x-C_{s-1}$, $x-C_s$, $x-C_{s+1}$. This gives polynomials $c^O_{gh,j}(s)$ with
+\[
+ k_{gh}(s,x)=\sum_{j=0}^{D_{gh}}c^O_{gh,j}(s)\prod_{i=0}^{j-1}(x-C_{s-1+i}),\qquad f_{s-1}(X)\prod_{i=0}^{j-1}(X-C_{s-1+i})=f_{s-1+j}(X).
+\]
+Now $M_g(s;Ov)=\beta_gf_s(X)Ov=\beta_gK_O(s)f_{s-1}(X)v$ is \eqref{four}.
+\end{proof}
+
+By the first part it is enough to know \eqref{four} at $s=0,1,\dots,n_g-1$. At $s=0$ the function $f_{-1}$ has a pole if $l=0$ occurs. There the limit of the whole sum is meant.
+
+\begin{proposition}{The fourth exponent is needed}{needed}
+Let $J=1$ and $a=b=c=d=B$ with an integer $B\ge2$. For $O=T$ and for $O=Q$, and $g=B-1$, $h=B$, neither the exponent $s-1$ nor the exponent $s+2$ can be left out in \eqref{four}.
+\end{proposition}
+\begin{proof}
+Here $P_g=1$, $P_h=0$, $I_g=[1,2B-1]$, $I_h=[0,2B]$ and $n_h\ge5$. First consider the part of $\beta_gZ$ with the spin $h$. It is $\beta_hq(X)$ with a polynomial $q$ of degree at most two. The operator $Z$ commutes with $X$, and the spins $l=0$ and $l=2B$ do not occur in $I_g$. So $q(x)=\gamma\,x(x-C_{2B})$. At the other spins of $I_h$
+the block of $Z$ from $h$ to $g$ is a link of the form \eqref{racah}, for the spins $l,c,d,J$, and it is not zero. Hence $\gamma\ne0$.
+
+\emph{The exponent $s+2$.} It is enough to show that $k_{gh}(s,x)$ has a term $x^3$, since on the list $I_h$ with at least five spins a polynomial of degree three is not equal to one of degree two. For $Q$ the coefficient of $s^2x^3$ is $-\half\gamma$, by the term $-2Q_0$ in \eqref{moveeq} and \eqref{diag}. For $T$ use that the part of $T$ that changes $p$ is
+$([X,Y]+[Y,Z])/(4\ii)$ and that $X$ preserves $g$. So the entry of $T$ from $(h,p+1)$ to $(g,p)$ is $(C_p-C_{p+1})/(4\ii)=\half\ii\,(p+1)$ times that of $Z$. At $s=0$ we have $K_T=TX$, and the coefficient of $x^3$ comes from the steps $p=1,2,3$ alone. So it is $\half\ii\cdot2=\ii$ times that of $ZX$, which is $\gamma\ne0$.
+
+\emph{The exponent $s-1$.} If it could be left out, $k_{gh}(s,x)$ would be divisible by $x-C_{s-1}$. We insert $x=C_{s-1}=s(s-1)$ and look at the highest power of $s$. For $Q$ it is $-\half\gamma s^8$, from $s^2x^3$. The terms of \eqref{moveeq} that are linear in $s$ give at most $s^7$. For $T$ the operator $T-2T_0$ has degree at most two in $x$ and gives at most $s^6$.
+The terms linear in $s$ have the cubic part of $XT-TX$. In $XT$ the steps of $T$ start at $p=2$ instead of $p=1$, so this part is $\half\ii\,(3-2)\gamma$. It gives $\half\ii\,\gamma s^7$, and nothing else gives $s^7$. So the value at $x=C_{s-1}$ is not zero.
+\end{proof}
+
+Another choice of the observing rows might make the system shorter. We did not study this.
+
+\section{Four equal outer spins}\label{equal}
+
+In this section $J=1$ and the outer spins are $B$, with $A=2B+1$.
+
+\subsection{The two pictures}
+
+Let $v$ have the amplitudes $\sqrt{\mu_l}F_l$ on the sources, and let $M(s)=\sum_l\mu_lF_l\,C_lf_{s-1}(C_l)$. Since $\mu_lC_l=2l+1$ and $f_{s-1}(C_l)=\Gamma(l+s)/\Gamma(l+2-s)$, this is $\Gamma(1+s)/\Gamma(A+1-s)$ times \eqref{p}.
+
+For $m=0$ the functions $U_l$ in \eqref{mellin} are the shifted Legendre polynomials $P_l$. They satisfy $(x(1-x)P_l')'=-C_lP_l$. So the vector with $F_j=\delta_{jl}$ has the function
+\[
+ y_l=(2l+1)\int_0^xP_l\dd u=-\mu_l\,x(1-x)\,P_l'(x),\qquad\int_0^1\frac{y_ly_j}{x(1-x)}\dd x=\mu_l\mu_j\int_0^1x(1-x)P_l'P_j'\dd x=\mu_l\,\delta_{lj}.
+\]
+This proves the formula for the norm in \eqref{y}. The functions $y$ are exactly the polynomials $x(1-x)q(x)$ with $\deg q\le A-2$. Take $s-1$ for $s$ in \eqref{mellin} and integrate by parts once. For $\Rs s<1$
+\[
+ M(s)=\frac{\Gamma(s)}{\Gamma(1-s)}\int_0^1x^{-s}\,y'(x)\dd x=\frac{\Gamma(1+s)}{\Gamma(1-s)}\int_0^1x^{-1-s}\,y(x)\dd x ,
+\]
+and this is the first formula in \eqref{y}. Write $y=\sum_{k=1}^Ay_{(k)}x^k$. Then the integral in \eqref{y} is $\sum_ky_{(k)}/(k-s)$, and
+\begin{equation}\label{values}
+ p(k)=(-1)^{k-1}(k-1)!\,(A-k)!\;y_{(k)}\qquad(1\le k\le A).
+\end{equation}
+So $p$ determines $y$ and $v$. The degree of $p$ is at most $A-2$, and the space of these polynomials has the dimension $A-1$, which is the number of sources. This proves the isomorphism in \cref{thm:reflections}.
+
+\subsection{The square}
+
+For the test $g_s=C_lf_{s-1}(C_l)$ the exact relation \cite[eq.~(7.3)]{Exponent} holds on the sources. Pair it with $F$ and multiply by $A^2/4$. With $M=\Gamma(1+s)/\Gamma(A+1-s)\,p$ one finds that $T^2$ acts on the polynomials by
+\begin{equation}\label{square}
+ (T^2p)(s)=s(s+1)^2(A-s)\,p(s+1)-s^2(A^2-2s^2+2s-1)\,p(s)-(s-1)^3(A+s-1)\,p(s-1).
+\end{equation}
+On the other hand \eqref{C} gives
+\[
+ (Cp)(-s)=-s(A+s)p(s)+(1+s)^2p(1+s),\qquad(Cp)(1-s)=(1-s)(A-1+s)p(s-1)+s^2p(s).
+\]
+Insert both into $(C^2p)(s)=s(A-s)(Cp)(-s)+(1-s)^2(Cp)(1-s)$. The result is \eqref{square}. So $C^2=T^2$.
+
+The operator $C$ maps the space of polynomials to itself. Indeed on $s^k$ the two terms of degree $k+2$ cancel, and the coefficient of $s^{k+1}$ is $(-1)^k(A-2-k)$, which vanishes for $k=A-2$.
+
+\paragraph{The kernel.}
+Let $m_k=\int_0^1u^{k-1}y(u)\dd u$. By \eqref{y} $p(-k)=(1+k)_A\,m_k$ and $p(1-k)=(k)_A\,m_{k-1}$. So \eqref{C} at $s=k$ and \eqref{values} give the coefficient of $x^k$ in $Cy$,
+\[
+ \frac{(-1)^{k-1}(A+k-1)!}{(k-1)!^2\,(A-k)!}\Big((A^2-k^2)\,m_k+(k-1)^2\,m_{k-1}\Big)=t_k-t_{k-1},\qquad t_k=\frac{(-1)^{k-1}(A+k)!}{(k-1)!^2\,(A-k-1)!}\,m_k ,
+\]
+with $t_0=t_A=0$. Hence $Cy=x(1-x)\sum_{k=1}^{A-1}t_kx^{k-1}$, and this is \eqref{kernel}. The kernel $K(xu)$ is real and symmetric in $x,u$. In the norm \eqref{y} this means that $C$ is self-adjoint.
+
+\paragraph{The signs.}
+The levels of $T^2$ on the sources are simple. So an eigenvector belongs to one eigenvalue $c_j=\pm\theta_j$ of $C$. Take $s=1$ in $Cp=c_jp$. Only $l=1$ contributes to $p(-1)$, and $p(-1)=\half(A+1)!\,F_1$. So $(A-1)p(-1)=c_jp(1)$ becomes
+\begin{equation}\label{contact}
+ \half A(A^2-1)\,F_1=c_j\,M(1),\qquad M(1)=\sum_{l=1}^{A-1}(2l+1)F_l .
+\end{equation}
+By \cite[Theorem 1.4]{Exponent} with $r=1$ the left side is $(-1)^{j-1}\theta_jM(1)$. Here $F_1\ne0$, because $T^2$ is tridiagonal on the sources without zero links. So $c_j=(-1)^{j-1}\theta_j$, and \cref{thm:reflections} is proved.
+
+\paragraph{The energy.}
+Let $\sH$ be the sum of the four digammas of neighbouring pairs, the energy of \cite{Exponent}. By \cite[Proposition 4.1]{Exponent} $\sH=\psi(1)+\psi(2)+M'(1)/M(1)$. Since $M=\Gamma(1+s)/\Gamma(A+1-s)\,p$,
+\begin{equation}\label{energy}
+ \sH=\psi(1)+2\psi(2)+\psi(A)+\frac{p'(1)}{p(1)} .
+\end{equation}
+So one polynomial contains both. Its value at $1$ gives the signed level through \eqref{contact}, and its slope there gives the energy.
+
+\subsection{The quarter turn}
+
+\begin{proof}[Proof of \cref{thm:turn}]
+Let $\Pi$ exchange $\va$ with $\vb$ and $\vc$ with $\vd$. On the pair spins $(l,l')$ it is $(-1)^{l+l'}$. At $J=1$ the states have $l'=l$ or $l'=l\pm1$, so $\Pi=1$ exactly on the sources. The square $W^2$ exchanges the two pairs. On a source $(l,l)$ it is the sign $(-1)^{2l-1}=-1$ of the coupling to spin one. Permutations
+give $W^{-1}\Pi W=W^2\Pi$.
+
+Let $v$ be the part on the sources of an eigenvector of the level $\theta>0$. Then the eigenvector is $v+Tv/\theta$, and $W$ has an eigenvalue $\omega$ on it. From $\Pi Wv=W\,W^2\Pi v=-Wv$ we see that $Wv$ has no part on the sources, and $WTv=TWv$ lies on the sources. Hence
+\begin{equation}\label{omega}
+ Wv=\frac\omega\theta\,Tv,\qquad\omega^2=-1 .
+\end{equation}
+
+Let $u_1,u_2$ be the signed basis vectors with the pair spins $(0,1)$ and $(1,0)$, and $u=(u_1+u_2)/\sqrt2$. With the signs $(-1)^l$ one has $W^2u_1=-u_2$ and $W^2u_2=-u_1$, so $W^2u=-u$. As before $\Pi W^{-1}u=W^{-1}W^2\Pi u=W^{-1}u$, and $W^{-1}u$ lies on the sources. In it the pairs $\vd,\va$ and $\vb,\vc$ have the spins
+$(0,1)$ or $(1,0)$. So it is an eigenvector of $\sY=\half\big((\vb+\vc)^2+(\vd+\va)^2\big)$ with the eigenvalue one. On the sources $\sY$ is tridiagonal without zero links, so this eigenvector is unique up to a factor. By the proof of \cite[Proposition 4.1]{Exponent} it has the coordinates $\xi_l=\sqrt{(2l+1)C_l}$. Its norm is $\norm\xi=A\sqrt{(A^2-1)/2}$. So $W^{-1}u=\pm\xi/\norm\xi$.
+
+\emph{The sign.} We show that it is plus. It is enough that $\br{u,We_1}>0$ for the source $e_1$ with $l=1$. Take the states with $J_z=1$ and write a state of two spins $B$ as a matrix. Let $\eta=(-1)^{2B}$ and $\sigma^2=B(B+1)/3$. The states with the pair spin $0$, with the pair spin $1$ and weight $0$, and with the pair spin $1$ and weight $1$ are
+\[
+ S_{m,m'}=\frac{(-1)^{B-m}}{\sqrt A}\,\delta_{m',-m},\qquad Z_1=\frac{J_zS}\sigma,\qquad L_1=-\frac{J_+S}{\sqrt2\,\sigma} .
+\]
+With the sign $(-1)^l$ the source is $e_1=(Z_1\otimes L_1-L_1\otimes Z_1)/\sqrt2$, and $u_1=S\otimes L_1$. The turn contracts the four matrices around the ring, and
+\[
+ \br{u_1,We_1}=\tfrac1{\sqrt2}\tr\big(SZ_1L_1L_1-SL_1L_1Z_1\big).
+\]
+From $S^2=\eta/A$, $SJ_z=-J_zS$ and $SJ_+=-J_-S$ one gets $SZ_1=-Z_1S=-\eta J_z/(A\sigma)$ and $L_1L_1=-\eta J_+J_-/(2A\sigma^2)$. Since $\tr(J_zJ_+J_-)=\tr J_z^2=A\sigma^2$, the overlap is $1/(\sqrt2\,A\sigma)>0$. The overlap with $u_2=-W^2u_1$ is the same, because $W^2e_1=-e_1$.
+
+\emph{The eigenvalue.} Now compare the two ways to compute $\br{u,Wv}$. Since $\xi_l\sqrt{\mu_l}=2l+1$, it is $\br{\xi,v}/\norm\xi=M(1)/\norm\xi$. By \eqref{omega} it is also $(\omega/\theta)\br{u,Tv}$. Both links of $T$ from $e_1$ to $u_1,u_2$ are $-\ii\sqrt{(A^2-1)/6}$ \cite[eq.~(2.3)]{Low}, and $\mu_1=\frac32$, so
+$\br{u,Tv}=-\ii\sqrt{(A^2-1)/2}\,F_1$. Together
+\[
+ M(1)=-\frac{\ii\,\omega}{\theta}\cdot\half A(A^2-1)\,F_1=-\frac{\ii\,\omega\,c_j}\theta\,M(1)
+\]
+by \eqref{contact}. With $c_j=(-1)^{j-1}\theta$ this gives $\omega=\ii\,(-1)^{j-1}$. For the level $-\theta$ the eigenvector is $v-Tv/\theta$, and \eqref{omega} changes its sign. Finally $-\ii\,WTv=-\ii\,\omega\theta\,v=c_jv$.
+\end{proof}
+
+\section{Unequal outer spins}\label{unequal}
+
+We now prove \cref{thm:pair}. The number $J$ is one, and $\alpha>0$.
+
+\subsection{The matrix}\label{pair}
+
+Write
+\[
+ m=r+\alpha,\quad n=r-\alpha,\quad t=A-h,\quad q=2h,\quad\rho=\half(m^2+n^2),\quad N=t-m,\quad k=l+\half,\quad\mu_l=\frac{2k}{C_l}.
+\]
+The sources are $l=m,m+1,\dots,t-1$. In the pairing with the pair sums $t-1$ and $t+q-1$, the two differences inside the pairs are $m$ and $|n|$. By \cite[eq.~(2.1)]{Mirror} the matrix of $T^2$ on the sources, in coordinates $\sqrt{\mu_l}f_l$, gives for \eqref{H}
+\begin{align}
+ H_{rh}&=\frac{A^2}4\,\cD+A^2\alpha^2+r^2h^2,\notag\\
+ (\cD f)_l&=\frac{C_l}k\sum_{j=l,l+1}\Big[\Big(j-\frac\rho j\Big)\big(1+\epsilon(h^2-j^2)\big)f_l-M_jf_{2j-1-l}\Big],\label{gram}\\
+ M_j&=\frac\epsilon j\sqrt{(j^2-m^2)(j^2-n^2)(t^2-j^2)((t+q)^2-j^2)} .\notag
+\end{align}
+Values $f_l$ outside the list are zero. In \cite{Mirror} the numbers $m,n$ are integers. The derivation there computes the two rows of $T$ at each edge and does not use this. If $m=\half$, the first edge is $j=\half$, and there $j^2-m^2=j^2-n^2=0$. So \eqref{gram} holds for half-odd $m,n$ as well.
+
+From here on $\alpha>0$ and $r,h\ge0$ are arbitrary real numbers, $N$ is a positive integer, and $A=N+\alpha+r+h$. The matrix $H_{rh}$ is defined by \eqref{gram}. It is symmetric in the orthonormal coordinates $v_l=\sqrt{\mu_l}f_l$, tridiagonal, and its links are negative. In this generality we can later move the parameters.
+
+\paragraph{The polynomials and the two reflections.}
+Let $R_m=1$ and, with positive roots,
+\begin{equation}\label{R}
+ \frac{R_l^2}{R_{l-1}^2}=\frac{(l+m)(l+n)(t-l)(t+q+l)}{(l-m)(l-n)(t+l)(t+q-l)}\qquad(m<l<t).
+\end{equation}
+Put $K=N-1$ and $S_i=\sqrt{(2l+1)C_l}\,R_l$ for $l=m+i$, $0\le i\le K$. To a vector $v$ with the coordinates $v_0,\dots,v_K$ we assign the polynomial
+\begin{equation}\label{P}
+ (\cP_{rh}v)(u)=\sum_{i=0}^KS_i\,v_i\,D_i(u),\qquad D_i(u)=(u+m)_i\,(m+i+2-u)_{K-i} .
+\end{equation}
+The two reflections are now at $-\half(r+h)$ and $\half(1-r-h)$,
+\begin{equation}\label{CC}
+ (\cC_{rh}p)(u)=(u+m)(t-u)\,p(-r-h-u)+u(u-1)\,p(1-r-h-u).
+\end{equation}
+Exchanging $r$ and $h$ everywhere gives the corresponding objects for $hr$. Finally let
+\begin{equation}\label{L}
+ L_{rh}=\sqrt{\frac{b_{rh}}{b_{hr}}}\;\cP_{rh}^{-1}\,\cC_{rh}\,\cP_{hr},\qquad b_{rh}=(2m+1)\,(1+2r)_K\,(2m+2)_K .
+\end{equation}
+This is well defined. At $u=-m-j$ only the terms $i\le j$ of \eqref{P} are not zero, so $\cP_{rh}$ is an isomorphism onto the polynomials of degree at most $K$. And $\cC_{rh}$ maps this space to itself, since on $u^j$ the terms of degree $j+2$ cancel and the coefficient of $u^{j+1}$ is $(-1)^j(K-j)$.
+
+\subsection{The product}
+
+\paragraph{The equation in the exponent.}
+Let $\Phi_l^2$ be the part of \eqref{R} with $t$ and $\Psi_l^2$ the part with $m$ and $n$,
+\[
+ \frac{\Phi_l^2}{\Phi_{l-1}^2}=\frac{(t-l)(t+q+l)}{(t+l)(t+q-l)},\qquad\frac{\Psi_l^2}{\Psi_{l-1}^2}=\frac{(l+m)(l+n)}{(l-m)(l-n)},\qquad R_l=\Phi_l\Psi_l .
+\]
+With $f_l=\Phi_lF_l$ the operator $\cD$ becomes $D+\epsilon V$ as in \cite[eqs.~(2.3) and (2.4)]{Mirror},
+\begin{align}
+ (DF)_l&=2(C_l-\rho)F_l-\frac{C_l}k\sum_{j=l,l+1}\frac{\sqrt{(j^2-m^2)(j^2-n^2)}}j\,F_{2j-1-l},\notag\\
+ V&=-(\half+h)\,DX-(\half-h)\,XD-h^2D+(4h^2-2)X-4h^2\rho .\label{DV}
+\end{align}
+The link that leaves the list at $l=t-1$ is zero in $D+\epsilon V$, so one may use the formulas on a longer list. For a complex number $s$ let $u=s-r$ and
+\begin{equation}\label{G}
+ \begin{gathered}
+ G_s(l)=\Psi_l\,C_l\,\frac{\Gamma(l+u)}{\Gamma(l+2-u)},\qquad\chi_s=u(u-1),\\
+ a_s=-4u(u-1)\big((s-1)^2-\alpha^2\big),\qquad b_s=4(s+h)(s+h+1).
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}[Three exponents]\label{three}
+For every $s$ one has $XG_s=G_{s+1}+\chi_sG_s$, $DG_s=-4s^2G_s+a_sG_{s-1}$ and
+\begin{align}
+ (D+\epsilon V)G_s&=\epsilon\,b_s\,G_{s+1}+d_s\,G_s+a_s\big(1-\epsilon(u-1+h)^2\big)G_{s-1},\label{tri}\\
+ d_s&=-4s^2+\epsilon\Big[(4s^2+4h^2-2)\chi_s+4h^2(s^2-\rho)-(\half+h)a_{s+1}-(\half-h)a_s\Big].\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+The first relation is $C_l-u(u-1)=(l+u)(l+1-u)$. In the second one divide by $G_s(l)$. The roots cancel against the ratios of $\Psi$, and with $G_{s-1}/G_s=1/((l+u-1)(l+2-u))$ the claim is
+\begin{multline*}
+ 2(C_l-\rho)-\frac1k\bigg[\frac{(l-m)(l-n)(l-1)(l+1-u)}{l+u-1}+\frac{(l+1+m)(l+1+n)(l+2)(l+u)}{l+2-u}\bigg]\\
+ =-4s^2+\frac{a_s}{(l+u-1)(l+2-u)} .
+\end{multline*}
+Both sides are rational functions, and they agree. At $l=m$ the first term in the bracket is zero, so the first row needs no change. Now \eqref{tri} follows if one applies the first two relations to \eqref{DV}.
+\end{proof}
+
+\paragraph{From the test to the polynomial.}
+The operator $D+\epsilon V$ is symmetric with the weight $\mu_l\Phi_l^2$. Since $S_iv_i=\mu_l\Phi_l^2F_l\cdot\Psi_lC_l$ for $v_i=\sqrt{\mu_l}\,\Phi_lF_l$,
+\begin{equation}\label{pairing}
+ \sum_l\mu_l\Phi_l^2\,F_l\,G_s(l)=\frac{\Gamma(m+u)}{\Gamma(t+1-u)}\,(\cP_{rh}v)(u).
+\end{equation}
+So \eqref{tri} tells how $H_{rh}$ acts on the polynomial $p=\cP_{rh}v$. Divide by the quotient of gamma functions. With $\sigma=r+h$ the coefficients of $p(u+1)$, $p(u)$ and $p(u-1)$ are
+\begin{align*}
+ &(u+m)(t-u)(u+\sigma)(u+\sigma+1),\\
+ &-(u+m)(u+n)(t-u)(t+q+u)+u(u-1)(u+\sigma-1)(u+\sigma),\\
+ &-u(u-1)(u-1+n)(t+q+u-1).
+\end{align*}
+For the first one use $s+h=u+\sigma$. For the last one use $(s-1)^2-\alpha^2=(u-1+m)(u-1+n)$ and $A^2-(u-1+h)^2=(t+1-u)(t+q+u-1)$. The middle one is $\frac14A^2d_s+A^2\alpha^2+r^2h^2$, which factors as stated. On the other hand, \eqref{CC} gives for the product of two reflections
+\begin{align*}
+ (\cC_{hr}p)(-\sigma-u)&=-(u+n)(t+q+u)\,p(u)+(u+\sigma)(u+\sigma+1)\,p(u+1),\\
+ (\cC_{hr}p)(1-\sigma-u)&=-(u-1+n)(t+q+u-1)\,p(u-1)+(u+\sigma-1)(u+\sigma)\,p(u).
+\end{align*}
+If one inserts this into $\cC_{rh}$, the same three coefficients appear. Hence $\cP_{rh}H_{rh}=\cC_{rh}\cC_{hr}\cP_{rh}$, and
+\begin{equation}\label{prod}
+ L_{rh}L_{hr}=H_{rh},\qquad L_{hr}L_{rh}=H_{hr} .
+\end{equation}
+
+\subsection{One column determines the adjoint}
+
+Let $e_0$ be the first unit vector. We compare the first column of $L_{rh}$ with the first row of $L_{hr}$.
+
+\paragraph{The column.}
+We need the sum $\Sigma(u)=\sum_{i=0}^K(2l+1)R_l^2\,D_i(1-n)\,D_i(u)$ with $l=m+i$. From \eqref{R} and \eqref{P} the quotient of its term $i$ and its term $0$ is
+\[
+ \frac{\mathsf a+2i}{\mathsf a}\;\frac{(\mathsf a)_i\,(-K)_i\,(\mathsf c)_i\,(\mathsf d)_i}{i!\,(1+\mathsf a+K)_i\,(1+\mathsf a-\mathsf c)_i\,(1+\mathsf a-\mathsf d)_i},\qquad\mathsf a=2m+1,\quad\mathsf c=1+m+t+q,\quad\mathsf d=m+u .
+\]
+This is the very well poised sum of Rogers and Dougall \cite[eq.~(16.4.9)]{DLMF}, which ends at $i=K$. Its value is
+\[
+ \frac{(1+\mathsf a)_K\,(1+\mathsf a-\mathsf c-\mathsf d)_K}{(1+\mathsf a-\mathsf c)_K\,(1+\mathsf a-\mathsf d)_K} .
+\]
+No denominator is zero, because $1+\mathsf a-\mathsf c=-K-q$ and $q\ge0$. The term $i=0$ is $(2m+1)(1+2r)_K(m+2-u)_K$, and so
+\begin{equation}\label{Sigma}
+ \Sigma(u)=\frac{b_{rh}}{(1+q)_K}\,(1+m+q+u)_K .
+\end{equation}
+By the first relation of \cref{three} $C_lD_i(u)=u(u-1)D_i(u)+(u+m)(t-u)D_i(u+1)$. Denote the objects for $hr$ by a prime, so $m'=h+\alpha$, $n'=h-\alpha$ and $D_0'(u)=(m'+2-u)_K$. Then \eqref{Sigma} gives
+\begin{equation}\label{column}
+ \sum_{i=0}^KS_i^2\,D_i(1-n)\,D_i(u)=u(u-1)\,\Sigma(u)+(u+m)(t-u)\,\Sigma(u+1)=\frac{b_{rh}}{(1+q)_K}\,(\cC_{rh}D_0')(u),
+\end{equation}
+because $D_0'(1-r-h-u)=(1+m+q+u)_K$. Since $\cP_{hr}e_0=S_0'D_0'$, we have found the first column of $B_{rh}=\cP_{rh}^{-1}\cC_{rh}\cP_{hr}$,
+\[
+ (B_{rh})_{i0}=\frac{S_0'\,(1+q)_K}{b_{rh}}\,S_i\,D_i(1-n).
+\]
+
+\paragraph{The row.}
+Evaluate $\cC_{hr}\cP_{rh}e_i$ at $u=-m'$. There $D_j'(-m')=0$ for $j>0$ and $D_0'(-m')=(2m'+2)_K$. In $\cC_{hr}$ the first term vanishes, and the second one is $C_{m'}$ times the value at $1-r-h+m'=1-n$. So
+\begin{equation}\label{rowL}
+ (B_{hr})_{0i}=\frac{C_{m'}}{S_0'\,(2m'+2)_K}\,S_i\,D_i(1-n).
+\end{equation}
+The quotient of the two is $S_0'^2(1+q)_K(2m'+2)_K/(b_{rh}C_{m'})=b_{hr}/b_{rh}$, since $S_0'^2=(2m'+1)C_{m'}$ and $q=2h$. With the factors in \eqref{L} this says $L_{rh}e_0=L_{hr}^{*}e_0$.
+
+\paragraph{The other columns.}
+By \eqref{prod} $H_{rh}L_{rh}=L_{rh}H_{hr}$. Taking the adjoint of $L_{hr}H_{rh}=H_{hr}L_{hr}$ gives $H_{rh}L_{hr}^{*}=L_{hr}^{*}H_{hr}$. So both $L_{rh}$ and $L_{hr}^{*}$ carry $H_{hr}$ into $H_{rh}$, and they agree on $e_0$. The vectors $H_{hr}^ie_0$ span the whole space, because $H_{hr}$ is tridiagonal without zero links. Hence $L_{rh}=L_{hr}^{*}$, which proves \eqref{product}.
+
+\subsection{The signs}
+
+\begin{proof}[End of the proof of \cref{thm:pair}]
+By \eqref{product} the matrices $H_{rh},H_{hr}$ have the same eigenvalues $\lambda_1<\dots<\lambda_N$, and $\lambda_1\ge0$. They are simple because the matrices are tridiagonal without zero links. For the same reason the first coordinate of an eigenvector is never zero.
+
+Since the links are negative, the lowest eigenvector can be chosen with positive coordinates. The first row of $L_{rh}$ is positive, by \eqref{rowL} with $r,h$ exchanged. So the first coordinate of $L_{rh}v_1^{hr}$ is positive. This shows $\lambda_1>0$ and the sign in \eqref{signs} for $j=1$. For general $j$ the vector $L_{rh}v_j^{hr}$ is $\pm\sqrt{\lambda_j}\,v_j^{rh}$. Everything depends continuously on
+$\alpha>0$, $r\ge0$, $h\ge0$, and this region is connected. So the sign depends only on $j$ and $N$.
+
+To find it let $N\ge2$, $r=h=0$ and $\alpha\to0$. Then $L_{00}$ is symmetric and similar to $\cC_{00}$, which acts on a fixed space of polynomials with coefficients that are continuous in $\alpha$, also at $\alpha=0$. There $A=N$, and
+\[
+ (\cC_{00}p)(u)=u(N-u)\,p(-u)+u(u-1)\,p(1-u)
+\]
+is divisible by $u$. On polynomials of the form $u\,p(u)$ it acts by $\cC_{00}(up)=-u\,(Cp)$, with the operator $C$ of \eqref{C} for $A=N$. By \cref{thm:reflections} the eigenvalues of $\cC_{00}$ at $\alpha=0$ are $0$ and $-\theta_1,+\theta_2,-\theta_3,\dots$, where $\theta_i$ are the levels for equal outer spins $\half(N-1)$.
+For small $\alpha>0$ the eigenvalue near $0$ belongs to $j=1$, and the others belong to $j=2,3,\dots$ in the order of their size. So their signs are $-,+,-,\dots$, which is $(-1)^{j-1}$.
+\end{proof}
+
+It remains to see what the eigenvalues of $T^2$ on the sources are. The operator $T$ maps sources to the other states and back, so the nonzero eigenvalues are the squares of the positive levels. A vector in the kernel has to satisfy a recursion of first order along the sources. By \cite[Section 2]{Mirror} there is none, unless both differences inside the pairs and both pair sums are equal. This is
+the case $r=h=0$, and then the constant sequence $f_l=1$ is in the kernel.
+
+\section{Two exponents compete}\label{list}
+
+In this section and the next one $J=1$, the numbers $x,y,z$ are fixed, and all series are formal series in $\epsilon=A^{-2}$. The coefficients $e_n,F_n$ do not change if $x,y,z$ are permuted or change their signs \cite[Theorem 1.2]{Mirror}. So we may use \cref{three} with any assignment of $\alpha,r,h$, also with $\alpha=0$.
+
+\subsection{The list of exponents}
+
+In the lower part of the chain of sources the states are expanded in descending powers of $k^2$. After division by a constant the test $G_s$ in \eqref{G} has such an expansion, and it begins with $k^{2s}$. Indeed each quotient of gamma functions in it has the form $\Gamma(k+\half+\beta)/\Gamma(k+\half-\beta)$,
+and by Stirling's formula this is $k^{2\beta}$ times a series in $k^{-2}$. So powers $k^{2s}$ and tests $G_s$ can be exchanged, and the change is triangular. At a fixed distance down its coefficients are polynomials in $s$.
+
+Let $p$ be a complex number and $E=-4p^2$. Consider the exponents $s=p+i$, $i\in\mathbb Z$. By \eqref{tri} the operator moves one step up with the factor $\epsilon b_s$, one step down with $a_s(1-\epsilon(\cdots)^2)$, and stays with $d_s=-4s^2+O(\epsilon)$. The product for one step up and back is
+\begin{equation}\label{W}
+ b_s\,a_{s+1}=-16\,(s+h)(s+h+1)(s-r)(s-r+1)(s^2-\alpha^2)=\cW(s).
+\end{equation}
+
+\begin{lemma}[Counting zeros]\label{zeros}
+Let $d\ge1$ and $p=-\frac d2+\delta$. Then $\prod_{i=0}^{d-1}\cW(p+i)$ vanishes at $\delta=0$ exactly to the order $m$ of \eqref{zeta}. In particular $U\ne0$ in \eqref{kappa}.
+\end{lemma}
+\begin{proof}
+At $\delta=0$ the exponents are $s=-\frac d2,\dots,\frac d2-1$. The factor $s+h$ has a zero there if $h\le\frac d2$, and $s+h+1$ if $h\le\frac d2-1$, in both cases only if $2h-d$ is even. So the first two factors contribute $\zeta_d(2h)$ zeros. The next two contribute $\zeta_d(2r)$ in the same way, and $(s-\alpha)(s+\alpha)$ contributes $\zeta_d(2\alpha)$. Here $\alpha=0$ gives a double zero, if
+$d$ is even.
+\end{proof}
+
+\paragraph{The wave.}
+We look for a series $\lambda=E+O(\epsilon)$ and coefficients $c_i$ with $c_0=1$ and $c_i=O(\epsilon^{\max(i,0)})$ such that $\sum_ic_iG_{p+i}$ is an eigenvector of \eqref{tri} with the eigenvalue $\lambda$. At the order zero start with $i=0$ and go down. At the order $n$ start with $i=n$ and go down, and at $i=0$ fix the next coefficient of $\lambda$. One
+divides by
+\begin{equation}\label{Delta}
+ \Delta_i=E+4(p+i)^2=4i(2p+i)\qquad(i\ne0),
+\end{equation}
+so for generic $p$ there is exactly one solution. The corrected lower wave of \cite[Section 3]{Mirror} with the leading power $k^{2p}$ is such a solution, up to a factor. Therefore
+\begin{equation}\label{lambda}
+ \lambda=\cE(E)=E+\sum_{n\ge1}\epsilon^ne_n(E),\qquad E=-4p^2 .
+\end{equation}
+
+Poles arise where $\Delta_i$ vanishes. At $p=-\frac d2+\delta$ we have $\Delta_d=8d\delta$, and the other $\Delta_i$ are not zero at $\delta=0$. So the two exponents $p$ and $p+d$ compete.
+
+\subsection{Elimination}
+
+Keep the two sites $i=0$ and $i=d$ and eliminate all others. Put $v=\lambda+d^2$. At $v=\delta=\epsilon=0$ the unperturbed denominators at the other sites are $4i(i-d)\ne0$. Every step up costs a factor $\epsilon$, and so does every correction on the diagonal. So at each order in $\epsilon$ only finitely many paths through the other sites contribute, and the elimination gives
+formal power series in $v,\delta,\epsilon$. The eigenvalue equation becomes the vanishing of the determinant of
+\[
+ \begin{pmatrix}\lambda-A_0&-C_-\\-C_+&\lambda-A_d\end{pmatrix},\qquad A_0|_{\epsilon=0}=-4p^2,\quad A_d|_{\epsilon=0}=-4(p+d)^2 .
+\]
+Every path from $0$ to $d$ crosses each of the $d$ edges upwards at least once, and every path back crosses each edge downwards. The shortest paths do this once. By \eqref{W} and \cref{zeros}
+\begin{equation}\label{CC2}
+ C_+C_-=\epsilon^d\,\delta^m\,V_*(v,\delta,\epsilon),\qquad V_*(0,0,0)=U .
+\end{equation}
+Let $\nu_0$ and $\nu_d$ be the formal roots of $\lambda-A_0$ and $\lambda-A_d$. They are series in $\delta$ and $\epsilon$, and we write $\nu_0(\delta),\nu_d(\delta)$. Each diagonal entry is $\lambda$ minus its root, times a unit that is one at $\epsilon=0$. So the equation is $(\lambda-\nu_0)(\lambda-\nu_d)=\epsilon^d\delta^m\,V$ with $V(0,0,0)=U$. By the Weierstrass preparation theorem for formal series it is
+equivalent to a quadratic equation with the solutions
+\begin{equation}\label{quad}
+ \lambda=\mathsf M\pm\half\sqrt{\mathsf D},\qquad\mathsf M=\half(\nu_0+\nu_d)+O(\epsilon^d\delta^m),\qquad\mathsf D=(\nu_0-\nu_d)^2+\epsilon^d\delta^m\,\mathsf R,\quad\mathsf R(0,0)=4U .
+\end{equation}
+Here $O(\epsilon^d\delta^m)$ means a multiple of $\epsilon^d\delta^m$. At $\epsilon=0$
+\begin{equation}\label{base}
+ \nu_0=-d^2+4d\delta-4\delta^2,\qquad\nu_d=-d^2-4d\delta-4\delta^2,\qquad\nu_0-\nu_d=8d\delta=:\Delta .
+\end{equation}
+
+\paragraph{The discriminant is even.}
+Expand the two solutions in $\epsilon$ over the Laurent series in $\delta$. They are the two values $\cE(-4p^2)$ and $\cE(-4(p+d)^2)$, because the construction of the wave can also start at the site $d$. If $\delta$ changes its sign, then $p=-\frac d2+\delta$ and $-(p+d)$ change places. So the two solutions are exchanged, and $\mathsf M$ and $\mathsf D$ are even in $\delta$. This has three
+consequences. Look at the coefficient of $\delta^1$ in \eqref{quad}, which has to be zero, and use that $\partial_\delta(\nu_0-\nu_d)$ begins with $8d$.
+\begin{itemize}
+\item If $m\ge2$, then $2(\nu_0-\nu_d)\,\partial_\delta(\nu_0-\nu_d)=0$ at $\delta=0$. So $\nu_0(0)=\nu_d(0)$ to every order.
+\item If $m=1$, then
+\begin{equation}\label{split}
+ \nu_0(0)-\nu_d(0)=-\frac U{4d}\,\epsilon^d+O(\epsilon^{d+1}).
+\end{equation}
+\item If $m=0$, then $\nu_0(0)-\nu_d(0)=O(\epsilon^d)$.
+\end{itemize}
+In the second case the coupling vanishes at the crossing, but the two diagonal values are different there. Their difference enters the discriminant with its square. Together
+\begin{equation}\label{disc}
+ \mathsf D=\mathsf D_2(\epsilon)+\Delta^2\,\mathsf D_1(\delta,\epsilon),\qquad\mathsf D_1(\delta,0)=1,\qquad\mathsf D_2=\begin{cases}\kappa\,\epsilon^N+O(\epsilon^{N+1})&(m\le1),\\0&(m\ge2),\end{cases}
+\end{equation}
+with the numbers $N$ and $\kappa$ of \cref{thm:law}. This is the reason for the doubled order.
+
+\begin{proof}[Proof of \cref{thm:law} for the level]
+We have $\lambda=\mathsf M+\half\sqrt{\mathsf D}$ with the branch $\sqrt{\mathsf D}=\Delta$ at $\epsilon=0$. For $m\ge2$ it is a regular series in $\delta$ at every order of $\epsilon$. Since $E+d^2=4d\delta-4\delta^2$ is a local coordinate, $\cE$ has no pole at $-d^2$. For $m\le1$ expand
+\[
+ \half\sqrt{\mathsf D}=\half\Delta\sqrt{\mathsf D_1}\,\sum_{k\ge0}\binom{1/2}k\Big(\frac{\mathsf D_2}{\Delta^2\mathsf D_1}\Big)^k .
+\]
+The term $k$ has at least the order $kN$ in $\epsilon$ and at most $2k-1$ inverse powers of $\delta$. So at the order $n$ the multiplicity is at most $2\lfloor n/N\rfloor-1$. At $n=kN$ the highest pole comes from $\half\binom{1/2}k\kappa^k\Delta^{1-2k}$ alone. With $\Delta=2E_*+O(E_*^2)$ this is \eqref{elead}.
+\end{proof}
+
+\section{The phase on the same list}\label{phase}
+
+Now we turn to $F_n$. In \cite[eq.~(4.5)]{Mirror} the phase is defined with two waves of the same leading power $k^{2p}$. One starts at the lower end of the chain and the other one at the upper end. Both are solutions of the same formal equation, so they are proportional. Let $\mathsf L(p)$ and $\mathsf U(p)$ be their central coefficients, that is, the coefficients of $k^{2p}$ as series in
+$\epsilon$. With $p=\ii w/2$ and $Z(p)=\log(\mathsf L(p)/\mathsf U(p))$
+\begin{equation}\label{phaseinput}
+ \cF(w)=\sum_{n\ge1}\epsilon^nF_n(w)=-\Is Z(p),\qquad\frac{\cF(w)}w=-\frac{Z(p)-Z(-p)}{4p},
+\end{equation}
+because for real $w$ the values at $p$ and $-p$ are complex conjugates.
+
+\subsection{The two ends of the list}
+
+Take the solution $c_i$ of \cref{list} and compare it with products of steps. For $n>0$ let
+\begin{equation}\label{tails}
+ T_+(p,n)=c_n\Big/\prod_{j=1}^n\frac{\epsilon\,b_{p+j-1}}{\Delta_j},\qquad T_-(p,n)=c_{-n}\Big/\prod_{j=1}^n\frac{a_{p-j+1}}{\Delta_{-j}} .
+\end{equation}
+Both are series that begin with one.
+
+\begin{lemma}[Reading the phase at the ends]\label{tailslemma}
+There are series $R_+(s,E),R_-(s,E)$ that begin with one and have coefficients that are rational in $s$ and $E$, such that at every fixed order and for all sufficiently large $n$
+\begin{equation}\label{tailid}
+ Z(p)=\log T_+(p,n)-\log T_-(p,n)+\log R_-(p-n,E)-\log R_+(p+n,E).
+\end{equation}
+The part of $Z(p)-Z(-p)$ that comes from $R_\pm$ is regular at $E=-d^2$ if $m\ge2$. Otherwise its pole at the order $n'$ has at most the multiplicity $\max(0,2\lfloor n'/N\rfloor-1)$.
+\end{lemma}
+\begin{proof}
+\emph{The lower wave.} At $\epsilon=0$ the lower wave has the coefficient $\prod_ja_{p-j+1}/\Delta_{-j}$ at $G_{p-n}$. The corrections apply polynomials in $X$ and $D$, with coefficients that are rational in $E$ \cite[Section 3]{Mirror}. By \cref{three} both operators move the exponent by at most one. So at a fixed order, and far enough down, the corrected coefficient at $G_{p-n}$ is the uncorrected one times a
+sum of ratios of neighbouring uncorrected coefficients. Each such ratio is a rational function of $s=p-n$ and $E$. This defines $R_-(s,E)$.
+
+\emph{The upper wave.} In the variable $k/A$ the uncorrected upper wave is $\sum_ng_n(k/A)^{2p+2n}$. By the leading equation \cite[eq.~(4.1)]{Mirror} the number $g_n$ is the product of the quotients $b_{p+j-1}/\Delta_j$ for $j=1,\dots,n$. In powers of $k$ this is $A^{-2p}\sum_n\epsilon^ng_nk^{2p+2n}$. The corrections of \cite[Lemma 4.1]{Mirror} and the change from powers to the tests $G_s$ again use finitely many neighbours at each order. So the
+coefficient at $G_{p+n}$ is $A^{-2p}\epsilon^ng_n\,R_+(p+n,E)$.
+
+Both waves are multiples of $\sum c_iG_{p+i}$. The factors are $R_-/T_-$ for the lower one and $A^{-2p}R_+/T_+$ for the upper one. The coefficients of $k^{2p}$ in the two waves are $\mathsf L(p)$ and $A^{-2p}\mathsf U(p)$, and they have the same quotient. The powers of $A$ cancel, and this is \eqref{tailid}.
+
+\emph{The poles of $R_\pm$.} The quotient $R_+(s+1,E)/R_+(s,E)$ with $s=p+n$ is $T_+(p,n+1)/T_+(p,n)$. We call it $Q_+(s)$. Row $n+1$ of the eigenvalue equation gives
+\begin{equation}\label{cf}
+ Q_+(s)=\frac{E+4(s+1)^2}{\lambda-d_{s+1}-\epsilon\,b_{s+1}a_{s+2}\big(1-\epsilon(\cdots)^2\big)\,Q_+(s+1)\big/\big(E+4(s+2)^2\big)} ,
+\end{equation}
+and there is a similar formula at the other end. Regard $s$ and $E$ as independent variables. Then in \eqref{cf} only $\lambda=\cE(E)$ can have a pole at $E=-d^2$. By \cref{list} its coefficient at the order $n'$ has at most the multiplicity $\max(0,2\lfloor n'/N\rfloor-1)$, or no pole if $m\ge2$. This bound survives products of series, because $\lfloor x\rfloor+\lfloor y\rfloor\le\lfloor x+y\rfloor$.
+It also survives inverses and logarithms of series that begin with one. So $\log Q_+$ satisfies the bound.
+
+Now expand $\log R_+(s,E)$ at $E=-d^2$. A coefficient that is more singular than the bound does not change under $s\mapsto s+1$. It is rational in $s$, so it is a constant. The constant is the same in $Z(p)$ and in $Z(-p)$, because $E$ is the same, and it cancels in the difference. What remains satisfies the bound. If $n$ is large enough, putting $s=\pm p+n$ creates no new pole at $\delta=0$. The same
+argument holds for $R_-$.
+\end{proof}
+
+\subsection{Crossing the second site}
+
+Let $p=-\frac d2+\delta$. On the way down from $p$ no $\Delta_{-j}=-4j(2p-j)$ vanishes at $\delta=0$, and on the way up from $-p$ no $\Delta_j$ does. So $\log T_-(p,n)$ and $\log T_+(-p,n)$ satisfy the bounds of \cref{tailslemma}.
+
+The way up from $p$ passes the second site. By elimination $c_d=C_+/(\lambda-A_d)$. The $d$ factors of the steps up divide $C_+$, and $\Delta_d=\Delta$. Since $\lambda-A_d$ is $\lambda-\nu_d(\delta)$ times a unit,
+\begin{equation}\label{cross}
+ T_+(p,n)=\frac\Delta{\lambda-\nu_d(\delta)}\;\mathsf V_+,\qquad T_-(-p,n)=\frac\Delta{\lambda-\nu_0(-\delta)}\;\mathsf V_-\qquad(n>d),
+\end{equation}
+where $\log\mathsf V_\pm$ satisfy the same bounds. For the second formula note that $-p=\frac d2-\delta$ is the upper one of two sites for the parameter $-\delta$, and that now the lower site is passed. The value $\lambda=\cE(E)$ is the same. Together, up to terms within the bounds,
+\begin{equation}\label{sing}
+ Z(p)-Z(-p)=-\log\frac{(\lambda-\nu_d(\delta))(\lambda-\nu_0(-\delta))}{\Delta^2} .
+\end{equation}
+Put $\mathsf P=2\mathsf M-\nu_d(\delta)-\nu_0(-\delta)$ and $\mathsf Q=\nu_0(-\delta)-\nu_d(\delta)$. With $\lambda=\mathsf M+\half\sqrt{\mathsf D}$ the argument of the logarithm is
+\begin{equation}\label{comp}
+ \frac14\bigg[\bigg(\frac{\sqrt{\mathsf D}}\Delta+\frac{\mathsf P}\Delta\bigg)^{2}-\frac{\mathsf Q^2}{\Delta^2}\bigg] .
+\end{equation}
+At $\epsilon=0$ we have $\mathsf P=\Delta$ and $\mathsf Q=0$ by \eqref{base}. Next we need $\mathsf P$ and $\mathsf Q$ near $\delta=0$. By \eqref{quad} $\mathsf P(0)=2\mathsf M(0)-\nu_0(0)-\nu_d(0)$ is zero for $m\ge1$ and $O(\epsilon^d)$ for $m=0$. And $\mathsf Q(0)=\nu_0(0)-\nu_d(0)$, while the coefficient of $\delta$ in $\mathsf Q$ is $-\partial_\delta(\nu_0+\nu_d)$ at zero. As $\mathsf M$ is even, this is zero for
+$m\ge2$ and $O(\epsilon^d)$ for $m\le1$.
+
+\begin{proof}[Proof of \cref{thm:law} for the phase]
+Let $m\ge2$. Then $\mathsf P(0)=0$, and $\mathsf Q$ is divisible by $\delta^2$. So all terms in \eqref{comp} are regular, and the whole expression begins with one at $\epsilon=0$. Its logarithm is regular, and by \eqref{phaseinput} and \cref{tailslemma} $\cF/w$ has no pole at $-d^2$.
+
+Let $m\le1$. We claim that at the order $n$ each term in \eqref{comp} has at most $2\lfloor n/N\rfloor$ inverse powers of $\delta$. For $\sqrt{\mathsf D}/\Delta$ this is \eqref{disc}. In $\mathsf P/\Delta$ there is at most a simple pole, and only for $m=0$ and $n\ge d=N$. In $\mathsf Q^2/\Delta^2$ the poles start at the order $\epsilon^{2d}$. So the bound holds, and it also holds for the logarithm. This proves the first
+part of the theorem.
+
+For the leading terms keep at the order $kN$ only the coefficient of $\Delta^{-2k}$ and write it as $\kappa^k$ times the coefficient of $v^k$ in a power series in a new variable $v$. This respects sums and products, because a product reaches the bound at $kN$ only if every factor reaches its own bound at a multiple of $N$. Under this rule
+\[
+ \frac{\sqrt{\mathsf D}}\Delta\mapsto\sqrt{1+v},\qquad\frac{\mathsf P}\Delta\mapsto1,\qquad\frac{\mathsf Q^2}{\Delta^2}\mapsto\begin{cases}0&(m=0),\\v&(m=1).\end{cases}
+\]
+For the last entry use that the double pole of $\mathsf Q^2/\Delta^2$ has the coefficient $(\nu_0(0)-\nu_d(0))^2$. By \eqref{split} this is $\kappa\epsilon^{2d}$ for $m=1$, and $2d=N$. For $m=0$ it is $O(\epsilon^{2d})$ as well, but there $2d=2N$ allows four inverse powers. So \eqref{comp} becomes
+\[
+ \tfrac14\big(1+\sqrt{1+v}\big)^2\quad(m=0),\qquad\tfrac14\Big(\big(1+\sqrt{1+v}\big)^2-v\Big)=\half\big(1+\sqrt{1+v}\big)\quad(m=1),
+\]
+which is the power $2-m$ of $\half(1+\sqrt{1+v})$. The terms within the bounds of \cref{tailslemma} have at most $2k-1$ inverse powers at the order $kN$ and do not matter. With \eqref{sing}, \eqref{phaseinput} and $-1/(4p)=1/(2d)+O(\delta)$ the leading term of $F_{kN}/w$ is
+\[
+ -\frac{2-m}{2d}\Big([v^k]\log\half\big(1+\sqrt{1+v}\big)\Big)\,\kappa^k\,\Delta^{-2k},
+\]
+and $\Delta=2E_*+O(E_*^2)$ gives \eqref{Flead}. The coefficient is not zero for any $k\ge1$, since $v\,\partial_v\log\half(1+\sqrt{1+v})=\half\big(1-(1+v)^{-1/2}\big)$.
+\end{proof}
+
+\section{The numbers}\label{numbers}
+
+No proof uses the following numbers. They come from the programs \texttt{exchange.py} and \texttt{poles.py}. The first one builds the operators from spin matrices, with \texttt{spins.py}, and not from the formulas of this paper.
+
+\paragraph{One pair and five spins.}
+The identity \eqref{planch} was tested for $20$ random lists by numerical integration. The largest error is $9\cdot10^{-15}$. For \eqref{moveeq} and \eqref{four} we took $360$ random sets of five spins, $150$ with integral and $210$ with half-odd $J$, with outer spins up to $\frac72$ and $J$ up to $\frac72$. The largest relative error is $1.3\cdot10^{-13}$. Blocks with four
+exponents occur $368$ times. For $B=2,3,4$ the first and the last of the four coefficients in \cref{prop:needed} are not zero, for $T$ and for $Q$.
+
+\paragraph{Equal outer spins.}
+For $A=2,\dots,13$ the relation $C^2=T^2$ was checked in exact arithmetic on all $78$ basis vectors. For the outer spins $\half,1,\dots,6$ the quarter turn was built as a permutation. Its eigenvalues on the positive levels are $\ii,-\ii,\ii,\dots$ in all cases, up to rounding.
+
+\paragraph{Unequal outer spins.}
+For $300$ sets of real parameters $\alpha,r,h$ with $N\le6$ the three statements of \cref{thm:pair} hold with relative errors below $5\cdot10^{-11}$. For $150$ sets of outer spins up to $4$ the eigenvalues of \eqref{H} agree with the levels of $T$ from spin matrices. The largest relative error is $2\cdot10^{-14}$.
+
+\paragraph{The poles.}
+The equation of \cref{list} was solved with exact Laurent series in $\delta$ through the order six, for all $|x|,|y|,|z|\le5$ and $d\le6$. Each triple was used in three orders. There are $105$ cases with $m=0$, $47$ with $m=1$ and $184$ with $m\ge2$. In all of them the multiplicities are those of \cref{thm:law}, and the leading coefficients are those of \eqref{elead}. A second test used the construction of
+\cite{Mirror} at the two ends, which does not know the list of exponents. The leading coefficients there are, for the level and for $F_n/w$:
+\begin{center}\small
+\begin{tabular}{crrcrr}
+\toprule
+$(|x|,|y|,|z|)$ & $E$ & order & $m$ & level & phase\\
+\midrule
+$(0,0,0)$ & $-1$ & $1$ & $0$ & $-\frac18$ & $\frac1{16}$\\
+ & $-9$ & $3$ & $0$ & $-\frac{729}{524288}$ & $\frac{243}{1048576}$\\
+$(1,3,2)$ & $-1$ & $2$ & $1$ & $\frac92$ & $-\frac98$\\
+ & $-1$ & $4$ & $1$ & $-\frac{81}8$ & $\frac{243}{64}$\\
+ & $-4$ & $4$ & $1$ & $\frac{18225}{32768}$ & $-\frac{18225}{262144}$\\
+$(2,4,6)$ & $-1$ & $1$ & $0$ & $\frac{1575}8$ & $-\frac{1575}{16}$\\
+$(1,1,4)$ & $-4$ & $2$ & $0$ & $\frac{27}8$ & $-\frac{27}{32}$\\
+$(3,3,1)$ & $-1$ & $2$ & $1$ & $32$ & $-8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+They agree with \eqref{elead} and \eqref{Flead} exactly.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+Codex had found the equation in the exponent for equal outer spins, and it was written up in \cite{Exponent}. I asked the same session to go on with whatever it found most interesting. It asked what the exponent means on a state. It found \cref{thm:readings,thm:five,thm:reflections,thm:turn,thm:pair,thm:law} and wrote them down in four papers of a series of eight. The other four are about the phases
+of the vertex and are the subject of \cite{Phases}. Separate Codex sessions reviewed each of them.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the four papers line by line and found no error in them. It tested all theorems with programs of its own, which are the programs of this paper. It joined the four papers to this one with one notation. On the way it replaced three steps. The square in \cref{thm:reflections} and the signs there now follow from \cite{Exponent}, where Codex had used a second differential equation and a
+deformation argument, and the finite sum in \cref{unequal} is now cited from \cite{DLMF} instead of proved. It wrote \cref{intro,numbers} and made the figures. It searched the literature, and the outside references are its work. The paper has not yet been read by an independent human expert, and it has not been formalised.
+Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov}.
+
+\bibitem{Faddeev1996}
+L.~D. Faddeev, How algebraic Bethe ansatz works for integrable model, in \emph{Sym\'etries quantiques} (Les Houches, 1995), North-Holland, 1998, 149--219; \href{https://arxiv.org/abs/hep-th/9605187}{arXiv:hep-th/9605187}.
+
+\bibitem{First}
+J.~Z. Fitch, The volume gap at five-valent vertices, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Low}
+J.~Z. Fitch, Low levels at fixed common spin, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Mirror}
+J.~Z. Fitch, The mirror image of the low levels, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Exponent}
+J.~Z. Fitch, One equation in the exponent, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Phases}
+J.~Z. Fitch, Moving one spin around the other three, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Koelink1996}
+H.~T. Koelink, On Jacobi and continuous Hahn polynomials, \emph{Proc. Amer. Math. Soc.} 124 (1996) 887--898;
+doi:\href{https://doi.org/10.1090/S0002-9939-96-03190-5}{10.1090/S0002-9939-96-03190-5}.
+
+\bibitem{KLRSV2007}
+A.~V. Kotikov, L.~N. Lipatov, A.~Rej, M.~Staudacher and V.~N. Velizhanin, Dressing and wrapping, \emph{J. Stat. Mech.} (2007) P10003;
+doi:\href{https://doi.org/10.1088/1742-5468/2007/10/P10003}{10.1088/1742-5468/2007/10/P10003}; numbering as in \href{https://arxiv.org/abs/0704.3586}{arXiv:0704.3586}.
+
+\bibitem{KRS1981}
+P.~P. Kulish, N.~Yu. Reshetikhin and E.~K. Sklyanin, Yang--Baxter equation and representation theory: I, \emph{Lett. Math. Phys.} 5 (1981) 393--403;
+doi:\href{https://doi.org/10.1007/BF02285311}{10.1007/BF02285311}.
+
+\bibitem{TVZ2012}
+S.~Tsujimoto, L.~Vinet and A.~Zhedanov, Dunkl shift operators and Bannai--Ito polynomials, \emph{Adv. Math.} 229 (2012) 2123--2158;
+doi:\href{https://doi.org/10.1016/j.aim.2011.12.020}{10.1016/j.aim.2011.12.020}.
+
+\bibitem{Volkmer2003}
+H.~Volkmer, Coexistence of periodic solutions of Ince's equation, \emph{Analysis} 23 (2003) 97--105;
+doi:\href{https://doi.org/10.1524/anly.2003.23.1.97}{10.1524/anly.2003.23.1.97}.
+
+\end{thebibliography}
+
+\end{document}

@@ -27,9 +27,10 @@ The errors are negative powers of M (Theorems 1.3 and 1.4). For J = 1 and four e
 
 The part on low levels uses [*What the Three Pairings Measure*](../digammas/digammas.pdf) and the results on which that paper rests. The finite part stands alone.
 
+**Since answered.** Every joint eigenvalue of T and Q has exactly one polynomial solution of the Baxter equation, and the joint eigenspaces are lines. This is Proposition 2.2 of [*Moving One Spin Around the Other Three*](../moving/README.md).
+
 **Open.**
 
-- Whether every joint eigenvector of T and Q comes from a polynomial solution of the Baxter equation. In five small cases it does.
 - What replaces the digamma sum when the outer spins are not equal.
 
 ## The programs

@@ -1,0 +1,8 @@
+squared level through order 6, |x|,|y|,|z| up to 5, d up to 6, each in three orders:
+  the law holds in all cases: 105 with no zero, 47 with one, 184 with at least two
+level and phase, (x,y,z) = (0,0,0), through order 3: E=-1 at order 1: -1/8 and 1/16; E=-1 at order 2: -1/128 and 3/512; E=-1 at order 3: -1/1024 and 5/6144; E=-9 at order 3: -729/524288 and 243/1048576
+level and phase, (x,y,z) = (1,3,2), through order 4: E=-1 at order 2: 9/2 and -9/8; E=-1 at order 4: -81/8 and 243/64; E=-4 at order 4: 18225/32768 and -18225/262144
+level and phase, (x,y,z) = (2,4,6), through order 3: E=-1 at order 1: 1575/8 and -1575/16; E=-1 at order 2: -2480625/128 and 7441875/512; E=-1 at order 3: 3906984375/1024 and -6511640625/2048; E=-9 at order 3: -2344190625/524288 and 781396875/1048576
+level and phase, (x,y,z) = (1,1,4), through order 3: E=-4 at order 2: 27/8 and -27/32
+level and phase, (x,y,z) = (3,5,6), through order 3: E=-1 at order 1: 840 and -420; E=-1 at order 2: -352800 and 264600; E=-1 at order 3: 296352000 and -246960000; E=-4 at order 2: 212625/4 and -212625/16
+level and phase, (x,y,z) = (3,3,1), through order 3: E=-1 at order 2: 32 and -8; E=-4 at order 2: -6075/512 and 6075/2048

@@ -1,6 +1,6 @@
 # Every statement, and what is proved in Lean
 
-This table covers the seventeen current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the nineteen current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -32,7 +32,9 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*Which Frequencies Can the Mean See?*](#which-frequencies-can-the-mean-see) | 10 |  |  |  | 10 |  |
 | [*The Mirror Image of the Low Levels*](#the-mirror-image-of-the-low-levels) | 6 |  |  |  | 6 |  |
 | [*One Equation in the Exponent*](#one-equation-in-the-exponent) | 7 |  |  |  | 7 |  |
-| **Together** | 262 | 162 | 22 | 39 | 39 | |
+| [*What the Exponent Measures*](#what-the-exponent-measures) | 11 |  |  |  | 11 |  |
+| [*Moving One Spin Around the Other Three*](#moving-one-spin-around-the-other-three) | 26 |  |  |  | 26 |  |
+| **Together** | 299 | 162 | 22 | 39 | 76 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -467,3 +469,54 @@ Claims without a number:
 | Proposition 3.1: The constant and linear terms | not in Lean |  |  |
 | Proposition 4.1: The energy is linear | not in Lean |  |  |
 | Lemma 5.1: High moments | not in Lean |  |  |
+
+## What the Exponent Measures
+
+[PDF](growth/patterns/measure/measure.pdf), [guide](growth/patterns/measure/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Three readings | not in Lean |  |  |
+| Theorem 1.2: Four neighbouring exponents | not in Lean |  |  |
+| Theorem 1.3: Two reflections | not in Lean |  |  |
+| Theorem 1.4: The quarter turn | not in Lean |  |  |
+| Theorem 1.5: An adjoint pair | not in Lean |  |  |
+| Theorem 1.6: When a pole comes back | not in Lean |  |  |
+| Lemma 3.1: Moving the test | not in Lean |  |  |
+| Proposition 3.2: The fourth exponent is needed | not in Lean |  |  |
+| Lemma 5.1: Three exponents | not in Lean |  |  |
+| Lemma 6.1: Counting zeros | not in Lean |  |  |
+| Lemma 7.1: Reading the phase at the ends | not in Lean |  |  |
+
+## Moving One Spin Around the Other Three
+
+[PDF](growth/patterns/moving/moving.pdf), [guide](growth/patterns/moving/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Common spin one | not in Lean |  |  |
+| Theorem 1.2: Every integral common spin | not in Lean |  |  |
+| Theorem 1.3: Two groups of spinors | not in Lean |  |  |
+| Theorem 1.4: The weight of a channel | not in Lean |  |  |
+| Theorem 1.5: Lost lines | not in Lean |  |  |
+| Corollary 1.6: The phase at large spins | not in Lean |  |  |
+| Lemma 2.1: Spanning | not in Lean |  |  |
+| Proposition 2.2: A simple joint spectrum | not in Lean |  |  |
+| Lemma 2.3: The large solution | not in Lean |  |  |
+| Lemma 3.1: A change of the pairing | not in Lean |  |  |
+| Lemma 3.2: The sign of an eigenvector | not in Lean |  |  |
+| Lemma 3.3: Three lowest states | not in Lean |  |  |
+| Proposition 3.4: The reflections are a change of the pairing | not in Lean |  |  |
+| Theorem 4.1: All splits | not in Lean |  |  |
+| Lemma 4.2: The small determinant | not in Lean |  |  |
+| Lemma 4.3: The large determinant | not in Lean |  |  |
+| Lemma 4.4: The transpose exchanges the pairs | not in Lean |  |  |
+| Lemma 5.1: The ends of a string | not in Lean |  |  |
+| Theorem 6.1: The overlap for every split | not in Lean |  |  |
+| Lemma 6.2: Change of the active group | not in Lean |  |  |
+| Lemma 6.3: Closure | not in Lean |  |  |
+| Lemma 6.4: From $k$ to $l$ | not in Lean |  |  |
+| Lemma 7.1: The largest channel | not in Lean |  |  |
+| Lemma 8.1: No common zero at infinity | not in Lean |  |  |
+| Proposition 8.2: The limit of the determinant | not in Lean |  |  |
+| Lemma 8.3: The first two terms | not in Lean |  |  |
