@@ -221,11 +221,6 @@ def omega (m i : ℕ) : ℝ := ((m : ℝ) + i) * (m + i + 1)
 ```
 
 ```lean
--- VolumeGap/AppHDefs.lean
-def comp (ψ : Site n → ℝ) (p : SixSite) : ℝ := if h : SixValid n p then ψ ⟨p, h⟩ else 0
-```
-
-```lean
 -- LowerDegrees/Freeze.lean
 noncomputable def frzZ (ν : ℤ → ℚ) (b m a r k j : ℕ) : ℝ := 2 * betaV ν b m a k (r + 1 - j) - 1
 ```
@@ -346,22 +341,6 @@ noncomputable def stepE (b m a r k i : ℕ) : ℝ :=
 ```
 
 ```lean
--- VolumeGap/SpinSmall.lean
-abbrev Site : Type := gridSite (a 0) (a 1) (a 2) (a 3) (a 4)
-```
-
-```lean
--- VolumeGap/SixBasis.lean
-abbrev SixSite : Type := Bool × ℕ × Bool
-```
-
-```lean
--- VolumeGap/SixBasis.lean
-def SixValid (n : ℕ) (p : SixSite) : Prop :=
-  p.2.1 ≤ n ∧ (p.1 = false → (p.2.2 = false → 1 ≤ p.2.1) ∧ (p.2.2 = true → p.2.1 < n))
-```
-
-```lean
 -- LowerDegrees/Profile.lean
 noncomputable def betaV (ν : ℤ → ℚ) (b m a k j : ℕ) : ℝ :=
   ratioOP (nodes a) (restWeightV ν b m k) j (b + 2 * k)
@@ -406,12 +385,6 @@ noncomputable def diskTheta (m i n : ℕ) : ℝ :=
   (∑ k ∈ range (n + 1), (-1) ^ k * (m.choose k : ℝ) *
     (if n - k ≤ i then diskC m i * diskD m (n - k) * diskD m (i - (n - k)) else 0)) /
       (2 ^ m * √(diskM m * omega m i))
-```
-
-```lean
--- ThreeSpin/ShellsCode.lean
-def links (xs W : List Nat) (n : Nat) : List (Nat × Nat) :=
-  chain xs W n (ones xs) (List.map Int.ofNat xs) 1 (nrm W (ones xs))
 ```
 
 ```lean
@@ -495,27 +468,6 @@ noncomputable def diskM (m : ℕ) : ℝ := 1 / 2 * ∫ y in (-1 : ℝ)..1, (1 - 
 ```
 
 ```lean
--- ThreeSpin/ShellsCode.lean
-def chain (xs W : List Nat) (n : Nat) : List Int → List Int → Nat → Nat → List (Nat × Nat) :=
-  Nat.rec (fun _ _ _ _ => []) (fun _ ih p q e H0 =>
-    fN (nrm W q) fun H => fN (Nat.mul (Nat.mul e e) H0) fun G => fN (Nat.gcd H G) fun g =>
-    fN (Nat.div H g) fun wn => fN (Nat.div G g) fun wd => fN (Nat.gcd wd e) fun gg =>
-    fN (Nat.div wd gg) fun e' => fN (Nat.mul wn (Nat.div e gg)) fun f =>
-    fL (stepL e' f xs q p) fun s => List.cons (wn, wd) (ih q s e' H)) n
-```
-
-```lean
--- ThreeSpin/ShellsCode.lean
-def ones (xs : List Nat) : List Int := List.map (fun _ => Int.ofNat 1) xs
-```
-
-```lean
--- ThreeSpin/ShellsCode.lean
-def nrm (ws : List Nat) : List Int → Nat :=
-  List.rec (fun _ => 0) (fun w _ ih qs => List.casesOn qs 0 fun q qs => Nat.add (Nat.mul w (sq q)) (ih qs)) ws
-```
-
-```lean
 -- ThreeSpin/Defs.lean
 def normOP (N : Finset ℤ) (W : ℤ → ℚ) (i : ℕ) : ℚ := ∑ y ∈ N, W y * monicOP N W i y ^ 2
 ```
@@ -560,42 +512,4 @@ noncomputable def frzH (k : ℕ) : ℝ := 2 * k - 1
 ```lean
 -- LowerDegrees/Freeze.lean
 noncomputable def frzS (b k : ℕ) : ℝ := (b : ℝ) / 2 + k
-```
-
-```lean
--- VolumeGap/EqualWeightsBoxCode.lean
-def fN {α : Type} (n : ℕ) (k : ℕ → α) : α := Nat.rec (k 0) (fun m _ => k (Nat.succ m)) n
-```
-
-```lean
--- SharpSlope/ExtFirst.lean
-noncomputable def fL (τ : ℝ) (i : ℕ) : ℝ :=
-  3 / 20 / ((i + 1) * (√(i + 2) + √(i + 1))) + τ / 2 * fb τ i
-```
-
-```lean
--- ThreeSpin/ShellsCode.lean
-def stepL (e f : Nat) (xs : List Nat) : List Int → List Int → List Int :=
-  List.rec (fun _ _ => []) (fun x _ ih qs ps => List.casesOn qs [] fun q qs => List.casesOn ps [] fun p ps =>
-    List.cons (comb2 (Nat.mul e x) f q p) (ih qs ps)) xs
-```
-
-```lean
--- ThreeSpin/ShellsCode.lean
-def sq (q : Int) : Nat := Int.rec (fun n => Nat.mul n n) (fun n => Nat.mul (Nat.succ n) (Nat.succ n)) q
-```
-
-```lean
--- SharpSlope/ExtFirst.lean
-noncomputable def fb (τ : ℝ) (i : ℕ) : ℝ := 2 * (i + 1) / ((2 * i + 1) * (2 * i + 3)) +
-    (i + 1) * τ ^ 4 * (3 / 2 - 1 / (2 * (2 * i + 1) * (2 * i + 3))) + (i + 2) * τ ^ 4
-```
-
-```lean
--- ThreeSpin/ShellsCode.lean
-def comb2 (e f : Nat) (q p : Int) : Int :=
-  Int.rec (fun q => Int.rec (fun p => Int.subNatNat (Nat.mul e q) (Nat.mul f p))
-      (fun p => Int.ofNat (Nat.add (Nat.mul e q) (Nat.mul f (Nat.succ p)))) p)
-    (fun q => Int.rec (fun p => Int.negOfNat (Nat.add (Nat.mul e (Nat.succ q)) (Nat.mul f p)))
-      (fun p => Int.subNatNat (Nat.mul f (Nat.succ p)) (Nat.mul e (Nat.succ q))) p) q
 ```

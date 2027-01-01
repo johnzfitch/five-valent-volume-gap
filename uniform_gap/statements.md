@@ -11,23 +11,21 @@ Five of the papers were put together from eighteen drafts, and the Lean proofs w
 
 `statements.py` writes this page from [`statements.toml`](statements.toml) and the papers.
 
-Names without a link belong to libraries that are written and not public yet. So nobody else can check these entries now. A full build of all libraries together and the check of the axioms have to run before they are published: `HalfStrip`, `AngularModes`, `HarmonicGap`, `FixedDifferences`, `FreeEnd`, `ThreeHarmonic`, `PhaseRule`, `Separation`, `LevelCrossing`, `HearingSpins`, `SixCoefficients`, `ZeroWaves`, `WaveTransform`, `TwoReflections`, `ThreePairings`, `PrescribedMean`, `ConservedQuantity`, `PairingMeasurements`.
-
 | Paper | Statements | Proved | In part | Another way | Not in Lean | Lean files |
 |---|---|---|---|---|---|---|
 | [*The Volume Gap at Five-Valent Vertices*](#the-volume-gap-at-five-valent-vertices) | 65 | 62 | 2 | 1 |  | public |
 | [*A Uniform Volume Gap at Equal Weights*](#a-uniform-volume-gap-at-equal-weights) | 17 | 7 | 10 |  |  | public |
 | [*The Sharp Five-Valent Gap at Common Spin One Half*](#the-sharp-five-valent-gap-at-common-spin-one-half) | 8 | 8 |  |  |  | public |
 | [*Growth with the Common Spin*](#growth-with-the-common-spin) | 24 | 22 | 1 | 1 |  | public |
-| [*The Square-Root Law*](#the-square-root-law) | 27 | 11 | 4 | 12 |  | partly public |
-| [*One Phase for the Low Levels*](#one-phase-for-the-low-levels) | 22 | 15 | 4 | 3 |  | not public yet |
-| [*Two Reflections at Fixed Common Spin*](#two-reflections-at-fixed-common-spin) | 4 | 3 | 1 |  |  | not public yet |
-| [*Hearing the Spins*](#hearing-the-spins) | 7 | 7 |  |  |  | not public yet |
-| [*Waves at the Ends*](#waves-at-the-ends) | 8 | 6 |  | 2 |  | not public yet |
-| [*The Three Pairings on One State*](#the-three-pairings-on-one-state) | 5 | 2 | 2 | 1 |  | not public yet |
-| [*Prescribing the Mean up to the Boundary*](#prescribing-the-mean-up-to-the-boundary) | 5 | 2 |  | 3 |  | not public yet |
-| [*The Other Conserved Quantity*](#the-other-conserved-quantity) | 8 | 7 |  | 1 |  | not public yet |
-| [*What the Three Pairings Measure*](#what-the-three-pairings-measure) | 25 | 7 | 1 | 15 | 2 | not public yet |
+| [*The Square-Root Law*](#the-square-root-law) | 27 | 11 | 4 | 12 |  | public |
+| [*One Phase for the Low Levels*](#one-phase-for-the-low-levels) | 22 | 15 | 4 | 3 |  | public |
+| [*Two Reflections at Fixed Common Spin*](#two-reflections-at-fixed-common-spin) | 4 | 3 | 1 |  |  | public |
+| [*Hearing the Spins*](#hearing-the-spins) | 7 | 7 |  |  |  | public |
+| [*Waves at the Ends*](#waves-at-the-ends) | 8 | 6 |  | 2 |  | public |
+| [*The Three Pairings on One State*](#the-three-pairings-on-one-state) | 5 | 2 | 2 | 1 |  | public |
+| [*Prescribing the Mean up to the Boundary*](#prescribing-the-mean-up-to-the-boundary) | 5 | 2 |  | 3 |  | public |
+| [*The Other Conserved Quantity*](#the-other-conserved-quantity) | 8 | 7 |  | 1 |  | public |
+| [*What the Three Pairings Measure*](#what-the-three-pairings-measure) | 25 | 7 | 1 | 15 | 2 | public |
 | [*Low Levels at Fixed Common Spin*](#low-levels-at-fixed-common-spin) | 14 |  |  |  | 14 | none |
 | [*Which Frequencies Can the Mean See?*](#which-frequencies-can-the-mean-see) | 10 |  |  |  | 10 | none |
 | [*The Mirror Image of the Low Levels*](#the-mirror-image-of-the-low-levels) | 6 |  |  |  | 6 | none |
@@ -203,8 +201,8 @@ Claims without a number:
 | Statement | State | Lean | Note | In the draft |
 |---|---|---|---|---|
 | Theorem 1.1: Growth for spins of bounded diameter | proved | [`diameter_any_order`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/Main.lean), [`diameter_ne_zero`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/DiamWindow.lean), [`diameter_levels`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/Main.lean), [`diameter_gap`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/Main.lean), [`diameter_count`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/Main.lean) | For the outer spins in any order. | *The Crossover for Four Spins of Bounded Diameter*, Theorem 1.1 |
-| Theorem 1.2: The limits of all low levels | proved | `FixedDifferences.strip_operator`, `FixedDifferences.levels_limit`, `FixedDifferences.levels_uniform`, `FixedDifferences.sigma_continuous`, `FixedDifferences.pairing_independent` | With multiplicities. | *Four Outer Spins at Fixed Differences*, Theorem 1.1 |
-| Corollary 1.3 | proved | `HalfStrip.family_operator`, `HalfStrip.family_levels_limit`, `HalfStrip.family_levels_uniform`, `HalfStrip.familySigma_continuous`, `HalfStrip.family_number` | The number 3.09 has its own rational certificate, which the kernel checks. | *The Spectrum on the Half-Strip*, Theorem 1.1 |
+| Theorem 1.2: The limits of all low levels | proved | [`strip_operator`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FixedDifferences/Main.lean), [`levels_limit`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FixedDifferences/Main.lean), [`levels_uniform`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FixedDifferences/Main.lean), [`sigma_continuous`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FixedDifferences/Main.lean), [`pairing_independent`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FixedDifferences/Main.lean) | With multiplicities. | *Four Outer Spins at Fixed Differences*, Theorem 1.1 |
+| Corollary 1.3 | proved | [`family_operator`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean), [`family_levels_limit`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean), [`family_levels_uniform`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean), [`familySigma_continuous`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean), [`family_number`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean) | The number 3.09 has its own rational certificate, which the kernel checks. | *The Spectrum on the Half-Strip*, Theorem 1.1 |
 | Lemma 3.1 | another way |  | Lean has an exact column identity in place of the Fourier transport. | *Square-Root Growth on the Half-Step Family*, Lemma 4.1 |
 | Lemma 4.1 | another way |  | Lean has an exact column identity in place of the Fourier transport. | *Square-Root Growth on the Half-Step Family*, Lemma 5.1 |
 | Proposition 5.1: The strip at the free wall | another way |  | Lean has an exact column identity in place of the Fourier transport. | *Square-Root Growth on the Half-Step Family*, Proposition 6.1 |
@@ -213,22 +211,22 @@ Claims without a number:
 | Lemma 8.1 | another way |  | Lean has a ladder between the bottom labels (firstCorner). | *The Crossover for Four Spins of Bounded Diameter*, Lemma 2.1 |
 | Lemma 11.1 | proved | [`Diam.Wave.wave`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/DiamBaseWave.lean) | The row bound is stated for the integral formula of the kernel. | *The Crossover for Four Spins of Bounded Diameter*, Lemma 5.1 |
 | Lemma 11.2 | proved | [`Diam.baseBand`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/DiamBaseMain.lean) |  | *The Crossover for Four Spins of Bounded Diameter*, Lemma 5.2 |
-| Lemma 13.1 | proved | `HalfStrip.sampling`, `HalfStrip.compactness` | In terms of the pairs in `InDomain`. | *Four Outer Spins at Fixed Differences*, Lemma 2.1 |
+| Lemma 13.1 | proved | [`sampling`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Sampling.lean), [`compactness`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Compact.lean) | In terms of the pairs in `InDomain`. | *Four Outer Spins at Fixed Differences*, Lemma 2.1 |
 | Lemma 14.1 | another way |  | New in the joined paper. HalfStrip/FamilyTest.lean has the same for a C² function. |  |
-| Lemma 14.2 | proved | `HalfStrip.half_local`, `HalfStrip.half_density` |  | *The Spectrum on the Half-Strip*, Lemma 3.1 |
-| Proposition 14.3: Smooth functions suffice at infinity | proved | `HalfStrip.tail_free` | For every shift, by another argument. | *The Spectrum on the Half-Strip*, Proposition 3.2 |
+| Lemma 14.2 | proved | [`half_local`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Local.lean), [`half_density`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Density.lean) |  | *The Spectrum on the Half-Strip*, Lemma 3.1 |
+| Proposition 14.3: Smooth functions suffice at infinity | proved | [`tail_free`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/FreeTailMain.lean) | For every shift, by another argument. | *The Spectrum on the Half-Strip*, Proposition 3.2 |
 | Lemma 15.1 | another way |  | It serves the proof of Proposition 14.3, and Lean proves that in another way. | *The Spectrum on the Half-Strip*, Lemma 4.1 |
 | Lemma 16.1 | another way |  | It serves the proof of Proposition 14.3, and Lean proves that in another way. | *The Spectrum on the Half-Strip*, Lemma 5.1 |
 | Lemma 17.1 | another way |  | It serves the proof of Proposition 14.3, and Lean proves that in another way. | *The Spectrum on the Half-Strip*, Lemma 6.1 |
 | Lemma 18.1 | another way |  | It serves the proof of Proposition 14.3, and Lean proves that in another way. | *The Spectrum on the Half-Strip*, Lemma 7.1 |
-| Lemma 19.1 | in part | `HalfStrip.corner_closed` | Only the consequence that the proof uses, for every m: the pair can be cut off at the corner. | *Four Outer Spins at Fixed Differences*, Lemma 3.1 |
-| Lemma 20.1 | another way | `HalfStrip.corner_free` | Lean cuts off at the free corner without the formula with Legendre polynomials. | *Four Outer Spins at Fixed Differences*, Lemma 4.1 |
-| Proposition 21.1: Smooth functions suffice for even shifts | in part | `HalfStrip.tail_closed`, `HalfStrip.tail_free` | For a closed and for a free wall and every shift. The bound on the rotation is not stated. | *Four Outer Spins at Fixed Differences*, Proposition 5.1 |
-| Theorem 22.1: Norm convergence with the kernel | proved | `FixedDifferences.norm_convergence` | With the dimension of the kernel. | *Four Outer Spins at Fixed Differences*, Theorem 6.1 |
-| Corollary 22.2 | in part | `HalfStrip.family_norm_convergence` | Lean has the case m = 0. The other patterns should follow from Theorem 22.1 and the count of zero modes. | *The Spectrum on the Half-Strip*, Theorem 8.1 |
-| Corollary 22.3 | proved | `HalfStrip.family_minimum` |  | *The Spectrum on the Half-Strip*, Corollary 8.2 |
+| Lemma 19.1 | in part | [`corner_closed`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Corner.lean) | Only the consequence that the proof uses, for every m: the pair can be cut off at the corner. | *Four Outer Spins at Fixed Differences*, Lemma 3.1 |
+| Lemma 20.1 | another way | [`corner_free`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/FreeCorner.lean) | Lean cuts off at the free corner without the formula with Legendre polynomials. | *Four Outer Spins at Fixed Differences*, Lemma 4.1 |
+| Proposition 21.1: Smooth functions suffice for even shifts | in part | [`tail_closed`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Tail.lean), [`tail_free`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/FreeTailMain.lean) | For a closed and for a free wall and every shift. The bound on the rotation is not stated. | *Four Outer Spins at Fixed Differences*, Proposition 5.1 |
+| Theorem 22.1: Norm convergence with the kernel | proved | [`norm_convergence`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FixedDifferences/Main.lean) | With the dimension of the kernel. | *Four Outer Spins at Fixed Differences*, Theorem 6.1 |
+| Corollary 22.2 | in part | [`family_norm_convergence`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean) | Lean has the case m = 0. The other patterns should follow from Theorem 22.1 and the count of zero modes. | *The Spectrum on the Half-Strip*, Theorem 8.1 |
+| Corollary 22.3 | proved | [`family_minimum`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Minimum.lean) |  | *The Spectrum on the Half-Strip*, Corollary 8.2 |
 | Corollary 23.1 | in part | [`family_trial`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SquareRootGrowth/Main.lean) | Lean has the upper limit. That the limit exists is part of Theorem 1.2. | *Square-Root Growth on the Half-Step Family*, Theorem 1.2 |
-| Proposition 23.2: Convergent upper bounds | proved | `HalfStrip.polySigma_converges`, `HalfStrip.polyTrial_rational`, `HalfStrip.pieceSigma_converges`, `HalfStrip.pieceTrial_rational` | For polynomials and for rational breakpoints. | *The Spectrum on the Half-Strip*, Proposition 9.1 |
+| Proposition 23.2: Convergent upper bounds | proved | [`polySigma_converges`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean), [`polyTrial_rational`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Main.lean), [`pieceSigma_converges`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Trials.lean), [`pieceTrial_rational`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HalfStrip/Trials.lean) | For polynomials and for rational breakpoints. | *The Spectrum on the Half-Strip*, Proposition 9.1 |
 
 Claims without a number:
 
@@ -243,37 +241,37 @@ Claims without a number:
 
 | Statement | State | Lean | Note | In the draft |
 |---|---|---|---|---|
-| Theorem 1.1: The phase rule | proved | `PhaseRule.phase_rule`, `PhaseRule.approx_unique`, `PhaseRule.labelled`, `PhaseRule.levels_simple`, `PhaseRule.linear_test`, `PhaseRule.connection`, `Separation.every_wave_separates` | The levels with their errors, their simplicity for large L, and the ordinary equation behind every eigenfunction. | *One Equation for the Five-Spin Strip*, Theorem 1.1 |
-| Corollary 1.2: All patterns with half-odd common spin | in part | `ThreeHarmonic.second_term` | Lean has the error o(1/L²). The error O(1/L³) should follow from `effective_length`. | *Three Harmonic Numbers*, Theorem 7.1; *Three Harmonic Numbers*, Theorem 1.1 |
-| Theorem 1.3: The whole positive spectrum | proved | `Separation.every_wave_separates`, `Separation.products_independent`, `Separation.global_branches` | By another argument, at every fixed length. The branches come from a count. | *Completeness of Separation*, Theorem 1.1 |
-| Theorem 1.4: The two lowest levels cross | proved | `LevelCrossing.lowest_levels_cross` | The crossing is certified in the kernel to 14 digits. | *A Crossing at the Bottom of the Strip*, Theorem 1.1 |
-| Theorem 2.1: The low levels at the logarithmic end | proved | `FreeEnd.low_levels`, `FreeEnd.nullity` | With multiplicities, and the nullity for every c > 0. | *Which End Is Free?*, Theorem 1.1 |
-| Corollary 2.2 | proved | `AngularModes.low_spectrum`, `AngularModes.modeLevel_zero` | With multiplicities. | *Which Angular Modes Reach the Far End?*, Theorem 1.1 |
-| Lemma 3.1 | in part | `FreeEnd.left_exists`, `FreeEnd.left_unique`, `FreeEnd.left_estimate` | With integrated traces in place of the norm of the closed graph. | *Which End Is Free?*, Lemma 2.1 |
-| Lemma 4.1 | proved | `FreeEnd.right_exists` |  | *Which Angular Modes Reach the Far End?*, Lemma 2.1 |
-| Lemma 4.2 | in part | `FreeEnd.right_exists`, `FreeEnd.right_dual` | The solutions exist as in the text. A dual solution replaces the first claim. | *Which End Is Free?*, Lemma 3.1 |
+| Theorem 1.1: The phase rule | proved | [`phase_rule`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`approx_unique`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`labelled`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`levels_simple`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`linear_test`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean), [`connection`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean), [`every_wave_separates`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Separation/Main.lean) | The levels with their errors, their simplicity for large L, and the ordinary equation behind every eigenfunction. | *One Equation for the Five-Spin Strip*, Theorem 1.1 |
+| Corollary 1.2: All patterns with half-odd common spin | in part | [`second_term`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) | Lean has the error o(1/L²). The error O(1/L³) should follow from `effective_length`. | *Three Harmonic Numbers*, Theorem 7.1; *Three Harmonic Numbers*, Theorem 1.1 |
+| Theorem 1.3: The whole positive spectrum | proved | [`every_wave_separates`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Separation/Main.lean), [`products_independent`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Separation/Main.lean), [`global_branches`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/Separation/Branches.lean) | By another argument, at every fixed length. The branches come from a count. | *Completeness of Separation*, Theorem 1.1 |
+| Theorem 1.4: The two lowest levels cross | proved | [`lowest_levels_cross`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/LevelCrossing/Main.lean) | The crossing is certified in the kernel to 14 digits. | *A Crossing at the Bottom of the Strip*, Theorem 1.1 |
+| Theorem 2.1: The low levels at the logarithmic end | proved | [`low_levels`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Main.lean), [`nullity`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Main.lean) | With multiplicities, and the nullity for every c > 0. | *Which End Is Free?*, Theorem 1.1 |
+| Corollary 2.2 | proved | [`low_spectrum`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/AngularModes/Main.lean), [`modeLevel_zero`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/AngularModes/Main.lean) | With multiplicities. | *Which Angular Modes Reach the Far End?*, Theorem 1.1 |
+| Lemma 3.1 | in part | [`left_exists`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Parts.lean), [`left_unique`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Parts.lean), [`left_estimate`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Parts.lean) | With integrated traces in place of the norm of the closed graph. | *Which End Is Free?*, Lemma 2.1 |
+| Lemma 4.1 | proved | [`right_exists`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Parts.lean) |  | *Which Angular Modes Reach the Far End?*, Lemma 2.1 |
+| Lemma 4.2 | in part | [`right_exists`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Parts.lean), [`right_dual`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/FreeEnd/Parts.lean) | The solutions exist as in the text. A dual solution replaces the first claim. | *Which End Is Free?*, Lemma 3.1 |
 | Lemma 7.1 | another way |  | Lean defines the growing coefficient by a limit. | *One Equation for the Five-Spin Strip*, Lemma 2.1 |
-| Proposition 7.2: A linear test | proved | `PhaseRule.linear_test` |  | *One Equation for the Five-Spin Strip*, Proposition 2.2 |
-| Lemma 8.1 | proved | `PhaseRule.linear_test` | Lean proves it together with Proposition 7.2. | *One Equation for the Five-Spin Strip*, Lemma 3.1 |
-| Lemma 9.1 | proved | `PhaseRule.connection` | With the error as a factor. | *One Equation for the Five-Spin Strip*, Lemma 4.1 |
-| Corollary 11.1 | proved | `ThreeHarmonic.winner`, `ThreeHarmonic.winner_grids` | On the strip and on large grids. | *Three Harmonic Numbers*, Corollary 1.2 |
-| Corollary 11.2 | proved | `HarmonicGap.harmonic_difference` | From the phase rule. | *Harmonic Numbers in the Five-Spin Gap*, Theorem 1.1 |
-| Corollary 11.3: Fixed diameter | proved | `ThreeHarmonic.fixed_diameter` | With one bound for c for all patterns of the diameter. | *Three Harmonic Numbers*, Corollary 1.3 |
-| Corollary 11.4: Reflection | proved | `ThreeHarmonic.reflection` |  | *Three Harmonic Numbers*, Corollary 7.2 |
-| Corollary 11.5 | proved | `PhaseRule.integral_lengths`, `PhaseRule.integral_winner`, `PhaseRule.integral_diameter`, `PhaseRule.integral_diameter_one` |  | *One Equation for the Five-Spin Strip*, Corollary 6.1 |
+| Proposition 7.2: A linear test | proved | [`linear_test`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean) |  | *One Equation for the Five-Spin Strip*, Proposition 2.2 |
+| Lemma 8.1 | proved | [`linear_test`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean) | Lean proves it together with Proposition 7.2. | *One Equation for the Five-Spin Strip*, Lemma 3.1 |
+| Lemma 9.1 | proved | [`connection`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean) | With the error as a factor. | *One Equation for the Five-Spin Strip*, Lemma 4.1 |
+| Corollary 11.1 | proved | [`winner`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean), [`winner_grids`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) | On the strip and on large grids. | *Three Harmonic Numbers*, Corollary 1.2 |
+| Corollary 11.2 | proved | [`harmonic_difference`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HarmonicGap/Main.lean) | From the phase rule. | *Harmonic Numbers in the Five-Spin Gap*, Theorem 1.1 |
+| Corollary 11.3: Fixed diameter | proved | [`fixed_diameter`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) | With one bound for c for all patterns of the diameter. | *Three Harmonic Numbers*, Corollary 1.3 |
+| Corollary 11.4: Reflection | proved | [`reflection`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) |  | *Three Harmonic Numbers*, Corollary 7.2 |
+| Corollary 11.5 | proved | [`integral_lengths`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`integral_winner`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`integral_diameter`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`integral_diameter_one`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean) |  | *One Equation for the Five-Spin Strip*, Corollary 6.1 |
 | Proposition 12.1: Where the mass lies | another way |  | The Lean proof of Theorem 1.3 does not need it. | *Completeness of Separation*, Proposition 2.1 |
 | Lemma 14.1 | another way |  | The Lean proof of Theorem 1.3 does not need it. | *Completeness of Separation*, Lemma 4.1 |
-| Lemma 17.1 | in part | `LevelCrossing.Third.third_level` | Only in the short interval that contains the crossing, which is enough for Theorem 1.4. | *A Crossing at the Bottom of the Strip*, Lemma 2.1 |
-| Lemma 18.1 | proved | `PhaseRule.linear_test`, `LevelCrossing.Loc.singular_g` |  | *A Crossing at the Bottom of the Strip*, Lemma 3.1 |
+| Lemma 17.1 | in part | [`Third.third_level`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/LevelCrossing/Third.lean) | Only in the short interval that contains the crossing, which is enough for Theorem 1.4. | *A Crossing at the Bottom of the Strip*, Lemma 2.1 |
+| Lemma 18.1 | proved | [`linear_test`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Equation.lean), [`Loc.singular_g`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/LevelCrossing/Limit.lean) |  | *A Crossing at the Bottom of the Strip*, Lemma 3.1 |
 
 Claims without a number:
 
 | Statement | State | Lean | Note | In the draft |
 |---|---|---|---|---|
-| Section 2.1: The first four limits for three shifts of the half-step family, and the iterated limit. | proved | `AngularModes.first_four`, `AngularModes.iterated_limit` |  | |
-| Section 11.1: The effective length. | proved | `PhaseRule.effective_length`, `HarmonicGap.effective_length` |  | |
-| Section 11: The slopes of the phase, with examples. | proved | `PhaseRule.slope_half`, `PhaseRule.slope_one`, `PhaseRule.slope_example`, `PhaseRule.diffCost_values` |  | |
-| Section 11.1: The order of the shifts, the quotient for negative shifts, and the table of small costs. | proved | `HarmonicGap.gaps_increasing`, `HarmonicGap.negative_ratio`, `ThreeHarmonic.cost_le_two`, `ThreeHarmonic.shape_of_shifts` |  | |
+| Section 2.1: The first four limits for three shifts of the half-step family, and the iterated limit. | proved | [`first_four`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/AngularModes/Main.lean), [`iterated_limit`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/AngularModes/Main.lean) |  | |
+| Section 11.1: The effective length. | proved | [`effective_length`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Main.lean), [`effective_length`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HarmonicGap/Main.lean) |  | |
+| Section 11: The slopes of the phase, with examples. | proved | [`slope_half`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`slope_one`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`slope_example`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean), [`diffCost_values`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PhaseRule/Integral.lean) |  | |
+| Section 11.1: The order of the shifts, the quotient for negative shifts, and the table of small costs. | proved | [`gaps_increasing`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HarmonicGap/Main.lean), [`negative_ratio`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HarmonicGap/Main.lean), [`cost_le_two`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean), [`shape_of_shifts`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreeHarmonic/Main.lean) |  | |
 
 ## Two Reflections at Fixed Common Spin
 
@@ -281,18 +279,18 @@ Claims without a number:
 
 | Statement | State | Lean | Note |
 |---|---|---|---|
-| Theorem 1.1: One phase for a fixed common spin | proved | `TwoReflections.fixed_spin_rule`, `TwoReflections.prediction_unique` | For every pattern of the four outer spins. |
-| Lemma 2.1 | proved | `TwoReflections.Left.left_solution`, `TwoReflections.Left.left_solution_strong` | By an algebraic proof on the grid, with an explicit error. |
-| Lemma 3.1 | proved | `TwoReflections.Right.right_solution`, `TwoReflections.Right.right_solution_both` |  |
-| Lemma 4.1 | in part | `TwoReflections.Glue.fixed_quasi_mode` | In the form that some level is close to the prediction of each record. |
+| Theorem 1.1: One phase for a fixed common spin | proved | [`fixed_spin_rule`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/Main.lean), [`prediction_unique`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/Main.lean) | For every pattern of the four outer spins. |
+| Lemma 2.1 | proved | [`Left.left_solution`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/Left.lean), [`Left.left_solution_strong`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/LeftSolution.lean) | By an algebraic proof on the grid, with an explicit error. |
+| Lemma 3.1 | proved | [`Right.right_solution`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/Right.lean), [`Right.right_solution_both`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/RightBoth.lean) |  |
+| Lemma 4.1 | in part | [`Glue.fixed_quasi_mode`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/Glue.lean) | In the form that some level is close to the prediction of each record. |
 
 Claims without a number:
 
 | Statement | State | Lean | Note |
 |---|---|---|---|
-| Section 4: The two reflections glued together, and no other small levels. | proved | `TwoReflections.Glue.glue_identity`, `TwoReflections.Glue.fixed_low_levels`, `TwoReflections.Glue.nullity_fixed` | By compactness. |
-| used in later papers: Every fixed level is simple for large spins, and its eigenvector is close to an explicit wave. | proved | `TwoReflections.Count.fixed_levels_simple`, `TwoReflections.Count.fixed_wave_explicit`, `TwoReflections.Count.cluster_wave` |  |
-| Appendix A: The two columns. | proved | `TwoReflections.least_level_plus`, `TwoReflections.least_level_minus`, `TwoReflections.least_level_exception` | The last name is the case in which the formula fails. The paper now leaves it out. |
+| Section 4: The two reflections glued together, and no other small levels. | proved | [`Glue.glue_identity`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/Glue.lean), [`Glue.fixed_low_levels`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/Glue.lean), [`Glue.nullity_fixed`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/Glue.lean) | By compactness. |
+| used in later papers: Every fixed level is simple for large spins, and its eigenvector is close to an explicit wave. | proved | [`Count.fixed_levels_simple`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/CountMain.lean), [`Count.fixed_wave_explicit`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/CountWave.lean), [`Count.cluster_wave`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/CountCluster.lean) |  |
+| Appendix A: The two columns. | proved | [`least_level_plus`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/TwoColumns.lean), [`least_level_minus`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/TwoColumns.lean), [`least_level_exception`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/TwoReflections/TwoColumns.lean) | The last name is the case in which the formula fails. The paper now leaves it out. |
 
 ## Hearing the Spins
 
@@ -300,22 +298,22 @@ Claims without a number:
 
 | Statement | State | Lean | Note | In the draft |
 |---|---|---|---|---|
-| Theorem 1.1: One level determines the spins | proved | `HearingSpins.strictly_ordered`, `HearingSpins.one_level_determines` | For any two levels of any two patterns. | *Hearing the Four Outer Spins*, Theorem 1.1 |
-| Theorem 1.2: Six coefficients determine the spins | proved | `SixCoefficients.expansion_exists`, `SixCoefficients.six_coefficients` | For the expansion in the level. The remark on the expansion in 1/L is not stated. | *Six Coefficients of One Level*, Theorem 1.2 |
-| Theorem 2.1: The first two corrections | proved | `SixCoefficients.two_corrections`, `SixCoefficients.phase_expansion`, `SixCoefficients.coeffD_zero`, `SixCoefficients.secondCorr_form`, `SixCoefficients.secondCorr_irrational`, `SixCoefficients.zeta_three_irrational`, `SixCoefficients.frequency_of_secondCorr` | This contains the irrationality of ζ(3). | *Six Coefficients of One Level*, Theorem 1.1 |
-| Lemma 4.1 | proved | `SixCoefficients.multiset_eq_of_polygamma_sums`, `SixCoefficients.diffs_of_coeffs` |  | *Six Coefficients of One Level*, Lemma 4.1 |
-| Theorem 6.1: The exact length derivative | proved | `HearingSpins.length_derivative` | From an exact ratio at two lengths. | *Hearing the Four Outer Spins*, Theorem 3.1 |
-| Proposition 7.1: The same period trace for all pairings | proved | `HearingSpins.energy_first_order`, `HearingSpins.trace_perm` | By an integral transform over one period. | *Hearing the Four Outer Spins*, Proposition 4.1 |
-| Theorem 8.1: The first exponentially small term | proved | `HearingSpins.first_exponential_term`, `HearingSpins.bracket_neg` |  | *Hearing the Four Outer Spins*, Theorem 5.1 |
+| Theorem 1.1: One level determines the spins | proved | [`strictly_ordered`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Main.lean), [`one_level_determines`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Main.lean) | For any two levels of any two patterns. | *Hearing the Four Outer Spins*, Theorem 1.1 |
+| Theorem 1.2: Six coefficients determine the spins | proved | [`expansion_exists`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Main.lean), [`six_coefficients`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Main.lean) | For the expansion in the level. The remark on the expansion in 1/L is not stated. | *Six Coefficients of One Level*, Theorem 1.2 |
+| Theorem 2.1: The first two corrections | proved | [`two_corrections`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Main.lean), [`phase_expansion`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Corrections.lean), [`coeffD_zero`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Corrections.lean), [`secondCorr_form`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Corrections.lean), [`secondCorr_irrational`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Corrections.lean), [`zeta_three_irrational`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/ZetaThree.lean), [`frequency_of_secondCorr`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Corrections.lean) | This contains the irrationality of ζ(3). | *Six Coefficients of One Level*, Theorem 1.1 |
+| Lemma 4.1 | proved | [`multiset_eq_of_polygamma_sums`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Moments.lean), [`diffs_of_coeffs`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Corrections.lean) |  | *Six Coefficients of One Level*, Lemma 4.1 |
+| Theorem 6.1: The exact length derivative | proved | [`length_derivative`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Period.lean) | From an exact ratio at two lengths. | *Hearing the Four Outer Spins*, Theorem 3.1 |
+| Proposition 7.1: The same period trace for all pairings | proved | [`energy_first_order`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Period.lean), [`trace_perm`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Exchange.lean) | By an integral transform over one period. | *Hearing the Four Outer Spins*, Proposition 4.1 |
+| Theorem 8.1: The first exponentially small term | proved | [`first_exponential_term`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Main.lean), [`bracket_neg`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Main.lean) |  | *Hearing the Four Outer Spins*, Theorem 5.1 |
 
 Claims without a number:
 
 | Statement | State | Lean | Note | In the draft |
 |---|---|---|---|---|
-| Section 3: The tie of the levels 86 and 87. | proved | `SixCoefficients.tie` |  | |
-| Section 5: The product τ for sorted spins. | proved | `HearingSpins.tau_sorted`, `HearingSpins.shape_of_tau`, `HearingSpins.shape_of_diffs` |  | |
-| Section 9: The phase determines the frequency and the differences. | proved | `HearingSpins.phase_determines` |  | |
-| Section 1: For reflected patterns the larger upper gap has the smaller levels. | proved | `HearingSpins.upper_gap_wins` |  | |
+| Section 3: The tie of the levels 86 and 87. | proved | [`tie`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/SixCoefficients/Corrections.lean) |  | |
+| Section 5: The product τ for sorted spins. | proved | [`tau_sorted`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Phases.lean), [`shape_of_tau`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Phases.lean), [`shape_of_diffs`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Phases.lean) |  | |
+| Section 9: The phase determines the frequency and the differences. | proved | [`phase_determines`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Phases.lean) |  | |
+| Section 1: For reflected patterns the larger upper gap has the smaller levels. | proved | [`upper_gap_wins`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/HearingSpins/Main.lean) |  | |
 
 ## Waves at the Ends
 
@@ -323,14 +321,14 @@ Claims without a number:
 
 | Statement | State | Lean | Note | In the draft |
 |---|---|---|---|---|
-| Theorem 1.1: Overlaps at two energies | proved | `ZeroWaves.exists_waves`, `ZeroWaves.overlaps` | For both ends and integral or half-odd common spin. | *Which Wave at Zero?*, Theorem 1.1 |
-| Theorem 1.2: The wave at zero | proved | `ZeroWaves.wave_at_zero` |  | *Which Wave at Zero?*, Theorem 1.2 |
-| Theorem 1.3: The standing waves resolve the nonzero spectrum | proved | `WaveTransform.standing_waves_resolve` |  | *All the Waves of One End*, Theorem 1.1 |
-| Theorem 1.4: The mean of a zero mode can be prescribed | proved | `PrescribedMean.no_zeroModes`, `PrescribedMean.left_interior`, `PrescribedMean.right_interior`, `WaveTransform.interior_defect` | Without the wave transform. | *All the Waves of One End*, Theorem 1.2 |
-| Theorem 6.1: The angular products are rational | proved | `ZeroWaves.exists_source`, `ZeroWaves.IsSource.equation`, `ZeroWaves.angular_rational` |  | *Which Wave at Zero?*, Theorem 6.1 |
+| Theorem 1.1: Overlaps at two energies | proved | [`exists_waves`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ZeroWaves/Main.lean), [`overlaps`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ZeroWaves/Main.lean) | For both ends and integral or half-odd common spin. | *Which Wave at Zero?*, Theorem 1.1 |
+| Theorem 1.2: The wave at zero | proved | [`wave_at_zero`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ZeroWaves/Main.lean) |  | *Which Wave at Zero?*, Theorem 1.2 |
+| Theorem 1.3: The standing waves resolve the nonzero spectrum | proved | [`standing_waves_resolve`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/WaveTransform/Main.lean) |  | *All the Waves of One End*, Theorem 1.1 |
+| Theorem 1.4: The mean of a zero mode can be prescribed | proved | [`no_zeroModes`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`left_interior`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`right_interior`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`interior_defect`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/WaveTransform/Main.lean) | Without the wave transform. | *All the Waves of One End*, Theorem 1.2 |
+| Theorem 6.1: The angular products are rational | proved | [`exists_source`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ZeroWaves/Rational.lean), [`IsSource.equation`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ZeroWaves/Rational.lean), [`angular_rational`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ZeroWaves/Rational.lean) |  | *Which Wave at Zero?*, Theorem 6.1 |
 | Lemma 9.1 | another way |  | The Lean proof of Theorem 1.3 follows the free motion of a packet. | *All the Waves of One End*, Lemma 3.1 |
 | Lemma 10.1 | another way |  | The Lean proof of Theorem 1.3 follows the free motion of a packet. | *All the Waves of One End*, Lemma 4.1 |
-| Theorem 14.1: The whole remaining cylinder | proved | `WaveTransform.remaining_cylinder` |  | *All the Waves of One End*, Theorem 8.1 |
+| Theorem 14.1: The whole remaining cylinder | proved | [`remaining_cylinder`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/WaveTransform/Main.lean) |  | *All the Waves of One End*, Theorem 8.1 |
 
 ## The Three Pairings on One State
 
@@ -338,11 +336,11 @@ Claims without a number:
 
 | Statement | State | Lean | Note |
 |---|---|---|---|
-| Theorem 1.1: One variable for three pairings | proved | `ThreePairings.one_variable` |  |
-| Lemma 2.1: Simple levels | in part | `ThreePairings.levels_simple` | The lower bound L⁻⁴ for the differences of the predictions is not stated. |
+| Theorem 1.1: One variable for three pairings | proved | [`one_variable`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreePairings/Main.lean) |  |
+| Lemma 2.1: Simple levels | in part | [`levels_simple`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreePairings/Main.lean) | The lower bound L⁻⁴ for the differences of the predictions is not stated. |
 | Lemma 2.2: The wave | another way |  | The Lean proofs use the wave in one order of the outer spins. |
-| Lemma 3.1: Two overlapping pairs | proved | `ThreePairings.overlap_le` |  |
-| Corollary 5.1 | in part | `ThreePairings.off_diagonal`, `ThreePairings.uniform_low` | The second part is proved for continuous functions, not for indicators of intervals. |
+| Lemma 3.1: Two overlapping pairs | proved | [`overlap_le`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreePairings/Overlap.lean) |  |
+| Corollary 5.1 | in part | [`off_diagonal`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreePairings/Main.lean), [`uniform_low`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ThreePairings/Main.lean) | The second part is proved for continuous functions, not for indicators of intervals. |
 
 ## Prescribing the Mean up to the Boundary
 
@@ -350,8 +348,8 @@ Claims without a number:
 
 | Statement | State | Lean | Note |
 |---|---|---|---|
-| Theorem 1.1: Left end | proved | `PrescribedMean.left_injective`, `PrescribedMean.left_codimension`, `PrescribedMean.left_obstruction`, `PrescribedMean.left_bounded`, `PrescribedMean.left_short`, `PrescribedMean.left_long`, `PrescribedMean.left_zero` |  |
-| Theorem 1.2: Right end | proved | `PrescribedMean.right_dense`, `PrescribedMean.right_impossible`, `PrescribedMean.right_cost`, `PrescribedMean.right_not_onto` | Without the wave transform. |
+| Theorem 1.1: Left end | proved | [`left_injective`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`left_codimension`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`left_obstruction`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`left_bounded`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`left_short`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`left_long`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`left_zero`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean) |  |
+| Theorem 1.2: Right end | proved | [`right_dense`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`right_impossible`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`right_cost`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean), [`right_not_onto`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PrescribedMean/Main.lean) | Without the wave transform. |
 | Lemma 2.1 | another way |  | Lean has an index argument. |
 | Lemma 3.1 | another way |  | Lean has an index argument. |
 | Lemma 6.1 | another way |  | The Lean proof of Theorem 1.2 does not state it. |
@@ -362,14 +360,14 @@ Claims without a number:
 
 | Statement | State | Lean | Note |
 |---|---|---|---|
-| Theorem 1.1: Two coefficients of one polynomial | proved | `ConservedQuantity.transfer_commute`, `ConservedQuantity.transfer_eq`, `ConservedQuantity.opQ_opT_comm` |  |
-| Theorem 1.2: Four equal outer spins | proved | `ConservedQuantity.digammaSum_commute`, `ConservedQuantity.digammaSum_comm_opT_opQ`, `ConservedQuantity.pairSpin_spec` |  |
-| Theorem 1.3: Reading the weight and the frequency | proved | `ConservedQuantity.reading` | The operator is tested against one packet in the middle of the grid. |
-| Theorem 1.4: The value of the digamma sum | proved | `ConservedQuantity.digamma_value`, `ConservedQuantity.half_sum` | With the state itself as the test vector. |
-| Proposition 2.1: Exchange of two sites | proved | `ConservedQuantity.exchange` |  |
-| Proposition 4.1: The links of $Q$ | proved | `ConservedQuantity.links_of_Q` |  |
+| Theorem 1.1: Two coefficients of one polynomial | proved | [`transfer_commute`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Main.lean), [`transfer_eq`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Main.lean), [`opQ_opT_comm`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Main.lean) |  |
+| Theorem 1.2: Four equal outer spins | proved | [`digammaSum_commute`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Main.lean), [`digammaSum_comm_opT_opQ`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Main.lean), [`pairSpin_spec`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Main.lean) |  |
+| Theorem 1.3: Reading the weight and the frequency | proved | [`reading`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Reading.lean) | The operator is tested against one packet in the middle of the grid. |
+| Theorem 1.4: The value of the digamma sum | proved | [`digamma_value`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Digamma.lean), [`half_sum`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/DigammaState.lean) | With the state itself as the test vector. |
+| Proposition 2.1: Exchange of two sites | proved | [`exchange`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Main.lean) |  |
+| Proposition 4.1: The links of $Q$ | proved | [`links_of_Q`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Main.lean) |  |
 | Lemma 5.1: The quartic operator in the middle | another way |  | Lean has an estimate for one packet. |
-| Corollary 6.1: First correction to the mean | proved | `ConservedQuantity.mean_correction`, `ConservedQuantity.share_one`, `ConservedQuantity.mean_constant` |  |
+| Corollary 6.1: First correction to the mean | proved | [`mean_correction`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Mean.lean), [`share_one`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Mean.lean), [`mean_constant`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/ConservedQuantity/Mean.lean) |  |
 
 ## What the Three Pairings Measure
 
@@ -377,9 +375,9 @@ Claims without a number:
 
 | Statement | State | Lean | Note |
 |---|---|---|---|
-| Theorem 1.1: Order one | proved | `PairingMeasurements.order_one`, `PairingMeasurements.exists_record` | Uniformly for s in compact intervals. |
-| Theorem 1.2: Order $L^{-2}$: a particle in a box | proved | `PairingMeasurements.box_levels`, `PairingMeasurements.box_probability`, `PairingMeasurements.box_total`, `PairingMeasurements.boxProb_eq` |  |
-| Theorem 1.3: Order $L^{-1}$: the mean for equal spins | proved | `PairingMeasurements.const_values`, `PairingMeasurements.conditional_mean`, `PairingMeasurements.unconditional_mean` | For every level. The proof does not use Theorem 9.1. |
+| Theorem 1.1: Order one | proved | [`order_one`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean), [`exists_record`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean) | Uniformly for s in compact intervals. |
+| Theorem 1.2: Order $L^{-2}$: a particle in a box | proved | [`box_levels`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean), [`box_probability`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean), [`box_total`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean), [`boxProb_eq`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Joint.lean) |  |
+| Theorem 1.3: Order $L^{-1}$: the mean for equal spins | proved | [`const_values`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean), [`conditional_mean`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean), [`unconditional_mean`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean) | For every level. The proof does not use Theorem 9.1. |
 | Proposition 2.1: The phase rule | another way |  | Quoted from *Low Levels at Fixed Common Spin*. The Lean proofs use the theorems of *Two Reflections at Fixed Common Spin*. |
 | Proposition 2.2: The low waves | another way |  | Quoted from *Low Levels at Fixed Common Spin*. The Lean proofs use the theorems of *Two Reflections at Fixed Common Spin*. |
 | Theorem 3.1: Recoupling as a multiplier | another way |  | Lean has exact identities for the eigenvectors in one sector. |
@@ -389,17 +387,17 @@ Claims without a number:
 | Corollary 3.5: Long waves | another way |  | Lean has exact identities for the eigenvectors in one sector. |
 | Lemma 4.1: Change of coupling | another way |  | Lean has exact identities for the eigenvectors in one sector. |
 | Lemma 4.2: The wave without its ends | another way |  | Lean has exact identities for the eigenvectors in one sector. |
-| Theorem 5.1: All three pairings | proved | `PairingMeasurements.ordered_products` |  |
-| Theorem 6.1: The number of levels below a fixed energy | in part | `PairingMeasurements.levels_below` | The number of levels and the lower bound for D are proved. The trace with a function f(X/L) is not formalised. |
+| Theorem 5.1: All three pairings | proved | [`ordered_products`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/OrderedMain.lean) |  |
+| Theorem 6.1: The number of levels below a fixed energy | in part | [`levels_below`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Main.lean) | The number of levels and the lower bound for D are proved. The trace with a function f(X/L) is not formalised. |
 | Lemma 6.2: Two moving cuts | another way |  | The Lean proofs of the levels go another way. |
 | Lemma 6.3: Resolution | another way |  | The Lean proofs of the levels go another way. |
-| Theorem 7.1: The first levels | proved | `PairingMeasurements.first_levels`, `PairingMeasurements.StateSite.first_vectors`, `PairingMeasurements.same_levels` | For the three operators, with the eigenvectors. |
+| Theorem 7.1: The first levels | proved | [`first_levels`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Joint.lean), [`StateSite.first_vectors`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/StateBox.lean), [`same_levels`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Joint.lean) | For the three operators, with the eigenvectors. |
 | Lemma 7.2: Comparison at the short end | another way |  | The Lean proofs of the levels go another way. |
 | Lemma 7.3: A positive solution at the threshold | another way |  | The Lean proofs of the levels go another way. |
 | Lemma 7.4: Small spins carry little mass | another way |  | The Lean proofs of the levels go another way. |
 | Proposition 7.5: The ends | another way |  | The Lean proofs of the levels go another way. |
-| Proposition 8.1: The same projections | proved | `PairingMeasurements.same_levels`, `PairingMeasurements.same_projections`, `PairingMeasurements.same_functions` | In operator norm. |
-| Theorem 8.2: The probabilities | proved | `PairingMeasurements.joint_law`, `PairingMeasurements.joint_modes` | For ordered products. |
+| Proposition 8.1: The same projections | proved | [`same_levels`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Joint.lean), [`same_projections`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Modes.lean), [`same_functions`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Modes.lean) | In operator norm. |
+| Theorem 8.2: The probabilities | proved | [`joint_law`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Joint.lean), [`joint_modes`](https://github.com/johnzfitch/five-valent-volume-gap/blob/main/lean/PairingMeasurements/Modes.lean) | For ordered products. |
 | Theorem 9.1: Two profiles for the correction | not in Lean |  | Only the case of Theorem 1.3 is proved. |
 | Lemma 9.2: Energy of a profile | not in Lean |  | It serves the proof of Theorem 9.1. |
 

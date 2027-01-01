@@ -275,6 +275,11 @@ def gridSite (S a₂ a₃ a₄ a₅ : ℕ) : Finset (ℤ × ℤ) :=
 ```
 
 ```lean
+-- UniformGap/Defs.lean
+noncomputable def Dsq (p : ℤ × ℤ) : ℝ := c.fU (eu p) * c.gD (ed p)
+```
+
+```lean
 -- VolumeGap/Grid.lean
 def linkKernel (x y : ℤ × ℤ → ℝ) (p q : ℤ × ℤ) : ℝ :=
   if q.1 = p.1 + 2 ∧ q.2 = p.2 then x q
@@ -286,12 +291,53 @@ def linkKernel (x y : ℤ × ℤ → ℝ) (p q : ℤ × ℤ) : ℝ :=
 
 ```lean
 -- UniformGap/Defs.lean
+noncomputable def linkX (p : ℤ × ℤ) : ℝ := √(linkSq c.a c.m (el p))
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def linkY (p : ℤ × ℤ) : ℝ := √(linkSq c.b c.n (ek p))
+```
+
+```lean
+-- UniformGap/Defs.lean
+def SrcSigns (α β : ℝ → ℝ) : Prop := Odd c.S → β (c.J + 1) = 0 ∧ ∀ u, c.J ≤ u → 0 ≤ α u
+```
+
+```lean
+-- UniformGap/Defs.lean
 noncomputable def eu (p : ℤ × ℤ) : ℝ := el p + ek p
 ```
 
 ```lean
 -- UniformGap/Defs.lean
+noncomputable def fU (u : ℝ) : ℝ := 2 * gam ((u - c.J) / 2) * gam ((u + c.J + 1) / 2)
+```
+
+```lean
+-- UniformGap/Defs.lean
 noncomputable def ed (p : ℤ × ℤ) : ℝ := el p - ek p
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def Z (v : ℤ × ℤ → ℝ) (p : ℤ × ℤ) : ℝ := linkOp c.linkX c.linkY v p
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def W (α β : ℝ → ℝ) (p : ℤ × ℤ) : ℝ :=
+  linkSq c.a c.m (el p) * (α (eu p - 1) + β (ed p - 1))
+    - linkSq c.a c.m (el p + 1) * (α (eu p + 1) + β (ed p + 1))
+    + linkSq c.b c.n (ek p) * (β (ed p + 1) - α (eu p - 1))
+    + linkSq c.b c.n (ek p + 1) * (α (eu p + 1) - β (ed p - 1))
+```
+
+```lean
+-- UniformGap/Defs.lean
+def TgtSigns (α β : ℝ → ℝ) : Prop :=
+  α (c.J - 1) = 0 ∧ β (-c.J - 1) = 0 ∧ (∀ u, c.J - 1 ≤ u → α u ≤ 0) ∧
+    ∀ d, -c.J - 1 ≤ d → d ≤ c.J → β d ≤ 0
 ```
 
 ```lean
@@ -323,11 +369,6 @@ structure Pairing : Prop where
 
 ```lean
 -- UniformGap/Defs.lean
-noncomputable def Z (v : ℤ × ℤ → ℝ) (p : ℤ × ℤ) : ℝ := linkOp c.linkX c.linkY v p
-```
-
-```lean
--- UniformGap/Defs.lean
 noncomputable def B : ℝ := c.a - c.m
 ```
 
@@ -348,22 +389,12 @@ noncomputable def m : ℝ := |(c.a₂ : ℝ) - c.a₃| / 2
 
 ```lean
 -- UniformGap/Defs.lean
-def SrcSigns (α β : ℝ → ℝ) : Prop := Odd c.S → β (c.J + 1) = 0 ∧ ∀ u, c.J ≤ u → 0 ≤ α u
-```
-
-```lean
--- UniformGap/Defs.lean
 noncomputable def alphaP (u : ℝ) : ℝ := c.alpha₀ u + c.shift
 ```
 
 ```lean
 -- UniformGap/Defs.lean
 noncomputable def betaP (d : ℝ) : ℝ := c.beta₀ d + c.shift
-```
-
-```lean
--- UniformGap/Defs.lean
-noncomputable def fU (u : ℝ) : ℝ := 2 * gam ((u - c.J) / 2) * gam ((u + c.J + 1) / 2)
 ```
 
 ```lean
@@ -414,13 +445,58 @@ def LowerTest (C : ℝ) : Prop :=
 
 ```lean
 -- UniformGap/Defs.lean
+noncomputable def low : Finset (ℤ × ℤ) :=
+  open Classical in c.tgt.filter fun p => ez p ≤ c.P ∧ ed p ≤ c.J - 1
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def A : ℝ := c.P + 1 / 2
+```
+
+```lean
+-- UniformGap/Defs.lean
 noncomputable def ex (p : ℤ × ℤ) : ℝ := el p + 1
 ```
 
 ```lean
--- VolumeGap/EqualWeightsBoxCode.lean
-def corner (kk0 kk1 W0 W1 H R2 l X : ℤ) : Bool :=
-  fI (X - R2) fun y => nnB (lmZ (l * kk0) (l * kk1) H + 2 * lmZ W0 W1 y)
+-- UniformGap/Defs.lean
+noncomputable def Q : ℝ := root c.b c.n
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def h : ℝ := c.J + 1 / 2
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def N₀ (i : ℤ × ℤ) : ℝ := c.nbrCost c.W₀ i
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def del (p : ℤ × ℤ) : ℝ := c.P - ez p
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def U (p : ℤ × ℤ) : ℝ := min c.h (ew p)
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def V (p : ℤ × ℤ) : ℝ := (c.Q - ew p) ^ 2 / ew p * (1 + c.Q ^ 2 / ew p ^ 2)
+```
+
+```lean
+-- UniformGap/Defs.lean
+def CornerHyp (α β : ℝ → ℝ) (b : ℤ × ℤ → ℝ) : Prop :=
+  c.TgtSigns α β ∧ ∀ i ∈ c.low, CoeffBound α β i (b i) ∧ 6 / 10 ^ 7 * c.B ≤ c.W α β i ∧
+    b i ≤ 5 * ex i ∧
+    b i ^ 2 * c.N i / (c.K ^ 2 * c.W α β i) ≤ 10 ^ 10 * (1 + c.chi + min c.A c.Q / c.B) ∧
+    (ex i ≤ c.A / 2 → c.B / 10 ^ 4 ≤ c.W α β i) ∧
+    (ex i ≤ c.A / 8 → c.A ^ 4 / (512 * ex i ^ 3) ≤ c.W α β i)
 ```
 
 ```lean
@@ -431,9 +507,25 @@ def CoeffBound (α β : ℝ → ℝ) (i : ℤ × ℤ) (b : ℝ) : Prop :=
 ```
 
 ```lean
--- UniformGap/UpperReal.lean
-def margin (M z w P Q Vz Vw : ℝ) : ℝ :=
-  M + (2 * (w ^ 2 - Q ^ 2) - w * Vw) - (2 * (z ^ 2 - P ^ 2) - z * Vz)
+-- UniformGap/Middle.lean
+noncomputable def Spins.midT (i : ℤ × ℤ) : ℝ :=
+  open Classical in
+  c.A - |c.Q - c.h| + (ex i - (if c.h ≤ c.Q then 1 else -1) * (ew i - c.h)) + c.del i
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def M : ℝ := c.Del - 2 * c.P ^ 2 + 2 * c.Q ^ 2
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def N (i : ℤ × ℤ) : ℝ := c.nbrCost c.WP i
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def chi : ℝ := min (c.A ^ (1 / 3 : ℝ)) (c.A / c.m)
 ```
 
 ```lean
@@ -443,11 +535,6 @@ noncomputable def midF (A c t : ℝ) : ℝ :=
   if 0 ≤ t ∧ t ≤ 2 * A then
     t - 2 * c / (A + c) ^ 2 * t ^ 2 + (if 100 ≤ A ∧ A - c ≤ A / 20 then 1 / 10 ^ 6 * midPhi A (A + c) t else 0)
   else 0
-```
-
-```lean
--- VolumeGap/FourValent.lean
-noncomputable def weight : ℕ → ℝ := scaleWeight fun i => s.f i / s.f 1
 ```
 
 ```lean
@@ -502,18 +589,20 @@ noncomputable def ew (p : ℤ × ℤ) : ℝ := ek p + 1 / 2
 ```
 
 ```lean
--- SquareRootGrowth/GrowthMesh.lean
-noncomputable def et (K R s : ℕ) : ℝ := 4 * VV K (K * R + s) / (K * R : ℝ) ^ 2
+-- UniformGap/Defs.lean
+noncomputable def X (p : ℤ × ℤ) : ℝ := 2 * (linkSq c.a c.m (el p + 1) - linkSq c.a c.m (el p))
 ```
 
 ```lean
 -- UniformGap/Defs.lean
-noncomputable def X₂ (p : ℤ × ℤ) : ℝ := c.X p - 4 * c.del p
+noncomputable def Y (p : ℤ × ℤ) : ℝ := 2 * (linkSq c.b c.n (ek p + 1) - linkSq c.b c.n (ek p))
 ```
 
 ```lean
 -- UniformGap/Defs.lean
-noncomputable def Y₂ (p : ℤ × ℤ) : ℝ := c.Y p - 4 * (c.Q - ew p)
+noncomputable def DD (p : ℤ × ℤ) : ℝ :=
+  2 * (linkSq c.a c.m (el p) + linkSq c.a c.m (el p + 1)
+    - linkSq c.b c.n (ek p) - linkSq c.b c.n (ek p + 1))
 ```
 
 ```lean
@@ -550,7 +639,42 @@ def edgeTriple : Fin 10 → Fin 5 × Fin 5 × Fin 5 :=
 
 ```lean
 -- UniformGap/Defs.lean
+noncomputable def gD (d : ℝ) : ℝ := 2 * gam ((c.J + d) / 2) * gam ((c.J - d) / 2)
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def linkSq (a m l : ℝ) : ℝ := (a ^ 2 - l ^ 2) * (l ^ 2 - m ^ 2) / (4 * l ^ 2 - 1)
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def a : ℝ := ((c.a₂ : ℝ) + c.a₃) / 2 + 1
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def b : ℝ := ((c.a₄ : ℝ) + c.a₅) / 2 + 1
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def n : ℝ := |(c.a₄ : ℝ) - c.a₅| / 2
+```
+
+```lean
+-- UniformGap/Defs.lean
 noncomputable def ek (p : ℤ × ℤ) : ℝ := (p.2 : ℝ) / 2
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def J : ℝ := (c.S : ℝ) / 2
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def gam (t : ℝ) : ℝ := Real.Gamma (t + 1) / Real.Gamma (t + 1 / 2)
 ```
 
 ```lean
@@ -567,7 +691,22 @@ def gridColour (S : ℕ) (p : ℤ × ℤ) : Bool := decide ((p.1 + p.2 - S) / 2 
 
 ```lean
 -- UniformGap/Defs.lean
-noncomputable def gam (t : ℝ) : ℝ := Real.Gamma (t + 1) / Real.Gamma (t + 1 / 2)
+noncomputable def alpha₀ (u : ℝ) : ℝ := max 0 (c.bentLine (u + 1))
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def shift : ℝ := open Classical in if c.ShiftCond then c.B / c.Q else 0
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def beta₀ (d : ℝ) : ℝ := c.H - d
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def H : ℝ := c.J + 1
 ```
 
 ```lean
@@ -577,20 +716,20 @@ noncomputable def root (a m : ℝ) : ℝ :=
 ```
 
 ```lean
--- VolumeGap/EqualWeightsBoxCode.lean
-def fI {α : Type} (z : ℤ) (k : ℤ → α) : α :=
-  Int.rec (fun n => fN n fun n => k (Int.ofNat n)) (fun n => fN n fun n => k (Int.negSucc n)) z
+-- UniformGap/Defs.lean
+noncomputable def nbrCost (w : ℤ × ℤ → ℝ) (i : ℤ × ℤ) : ℝ :=
+  let t : ℤ × ℤ → ℝ := fun j => if j ∈ c.src then max 0 (-w j) else 0
+  max (max (t (i.1 + 2, i.2)) (t (i.1 - 2, i.2))) (max (t (i.1, i.2 + 2)) (t (i.1, i.2 - 2)))
 ```
 
 ```lean
--- VolumeGap/EqualWeightsBoxCode.lean
-def nnB (z : ℤ) : Bool := Int.rec (fun _ => true) (fun _ => false) z
+-- UniformGap/Defs.lean
+noncomputable def W₀ (p : ℤ × ℤ) : ℝ := c.W c.alpha₀ c.beta₀ p
 ```
 
 ```lean
--- VolumeGap/EqualWeightsBoxCore.lean
-noncomputable def lmZ (a0 a1 x : ℤ) : ℤ :=
-  Int.rec (fun n => a0 * Int.ofNat n) (fun n => a1 * Int.negSucc n) x
+-- UniformGap/Defs.lean
+noncomputable def Del : ℝ := c.a ^ 2 + c.m ^ 2 - c.b ^ 2 - c.n ^ 2
 ```
 
 ```lean
@@ -599,36 +738,8 @@ noncomputable def midPhi (A R t : ℝ) : ℝ := clamp ((t / A - 151 / 100) / (28
 ```
 
 ```lean
--- VolumeGap/FourValent.lean
-noncomputable def scaleWeight (w : ℕ → ℝ) : ℕ → ℝ
-  | 0 => 1
-  | i + 1 => w (i + 1) / scaleWeight w i
-```
-
-```lean
 -- UniformGap/MiddleMargin.lean
 noncomputable def clamp (y : ℝ) : ℝ := max 0 (min 1 y)
-```
-
-```lean
--- VolumeGap/SmallRangePoint.lean
-noncomputable def c0 (S u v i c x : ℕ) : ℝ :=
-  √(hR u v (x + 2)) * √(hR u v (x + 4)) * (√(fN S (i + 1)) * √(fN S (i + 2)) * (√(gN S (c + 1)) * √(gN S (c + 2))))
-```
-
-```lean
--- SharpHalfGap/LemmaAngle.lean
-def cA (W : ℝ) : ℝ := 20 * (1 + W) ^ 3
-```
-
-```lean
--- VolumeGap/SmallRangeApprox.lean
-noncomputable def hR (a b x : ℕ) : ℝ := (((a : ℝ) + b + 2) ^ 2 - x ^ 2) * ((x : ℝ) ^ 2 - (a - b) ^ 2) / (x ^ 2 - 1)
-```
-
-```lean
--- SquareRootGrowth/GrowthWeights.lean
-noncomputable def VV (K i : ℕ) : ℝ := K + 2 * i + 1 / 2
 ```
 
 ```lean
@@ -654,13 +765,16 @@ noncomputable def gridD (S a₄ a₅ : ℕ) (p : ℤ × ℤ) : ℝ :=
 ```
 
 ```lean
--- VolumeGap/EqualWeightsBoxCode.lean
-def fN {α : Type} (n : ℕ) (k : ℕ → α) : α := Nat.rec (k 0) (fun m _ => k (Nat.succ m)) n
+-- UniformGap/Defs.lean
+noncomputable def bentLine (s : ℝ) : ℝ :=
+  open Classical in
+  if c.P + 2 * c.H < c.Q ∧ c.bend ≤ s then c.line c.bend + (1 - c.bendR) * (s - c.bend)
+  else c.line s
 ```
 
 ```lean
--- VolumeGap/SmallRangeCode.lean
-def gN (S c : Nat) : Nat := Nat.mul c (Nat.add c (Nat.succ S))
+-- UniformGap/Defs.lean
+def ShiftCond : Prop := c.a = c.b ∧ c.P + 2 * c.H < c.Q ∧ c.h * c.Q ≤ c.B / 128
 ```
 
 ```lean
@@ -683,4 +797,34 @@ noncomputable def gridF (s x : ℝ) : ℝ := (s + 1 / 2) ^ 2 - x ^ 2
 ```lean
 -- VolumeGap/Grid.lean
 def gridG (s u : ℝ) : ℝ := (u + s + 1) * (u - s)
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def bend : ℝ := c.J + 1 + 2 * (round ((2 * c.Sig - c.J - 1) / 2) : ℤ)
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def line (s : ℝ) : ℝ := c.tau * s + c.H - (1 + c.tau) * c.P + (1 - c.tau) * c.Q
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def bendR : ℝ := 1 / 16 * (SignType.sign c.Del : ℝ)
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def Sig : ℝ := c.P + c.Q
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def tau : ℝ := open Classical in if c.D₀ < 0 then 1 / 2 else 15 / 16
+```
+
+```lean
+-- UniformGap/Defs.lean
+noncomputable def D₀ : ℝ := c.H + c.Q - c.P
 ```

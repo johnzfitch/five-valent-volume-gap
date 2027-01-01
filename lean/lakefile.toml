@@ -1,6 +1,9 @@
 name = "five-valent-volume-gap-lean"
 version = "1.0.0"
-defaultTargets = ["VolumeGap", "SharpHalfGap", "UniformGap", "ThreeSpin", "SharpSlope", "LowerDegrees", "SquareRootGrowth"]
+defaultTargets = ["VolumeGap", "SharpHalfGap", "UniformGap", "ThreeSpin", "SharpSlope", "LowerDegrees", "SquareRootGrowth",
+  "SixCoefficients", "TwoReflections", "ThreePairings", "ConservedQuantity", "PairingMeasurements", "HalfStrip",
+  "FixedDifferences", "ZeroWaves", "HarmonicGap", "AngularModes", "FreeEnd", "PhaseRule", "Separation", "ThreeHarmonic",
+  "PrescribedMean", "WaveTransform", "HearingSpins", "LevelCrossing"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -34,3 +37,57 @@ name = "LowerDegrees"
 
 [[lean_lib]]
 name = "SquareRootGrowth"
+
+[[lean_lib]]
+name = "SixCoefficients"
+
+[[lean_lib]]
+name = "TwoReflections"
+
+[[lean_lib]]
+name = "ThreePairings"
+
+[[lean_lib]]
+name = "ConservedQuantity"
+
+[[lean_lib]]
+name = "PairingMeasurements"
+
+[[lean_lib]]
+name = "HalfStrip"
+
+[[lean_lib]]
+name = "FixedDifferences"
+
+[[lean_lib]]
+name = "ZeroWaves"
+
+[[lean_lib]]
+name = "HarmonicGap"
+
+[[lean_lib]]
+name = "AngularModes"
+
+[[lean_lib]]
+name = "FreeEnd"
+
+[[lean_lib]]
+name = "PhaseRule"
+
+[[lean_lib]]
+name = "ThreeHarmonic"
+
+[[lean_lib]]
+name = "PrescribedMean"
+
+[[lean_lib]]
+name = "WaveTransform"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "HearingSpins"
+
+[[lean_lib]]
+name = "LevelCrossing"

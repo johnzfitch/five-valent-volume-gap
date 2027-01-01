@@ -16,12 +16,33 @@ import ThreeSpin
 import SharpSlope
 import LowerDegrees
 import SquareRootGrowth
+import SixCoefficients
+import TwoReflections
+import ThreePairings
+import ConservedQuantity
+import PairingMeasurements
+import HalfStrip
+import FixedDifferences
+import ZeroWaves
+import HarmonicGap
+import AngularModes
+import FreeEnd
+import PhaseRule
+import Separation
+import ThreeHarmonic
+import PrescribedMean
+import WaveTransform
+import HearingSpins
+import LevelCrossing
 
 open Lean Elab Command
 
 /-- The libraries of this project. -/
 def libraries : List Name :=
-  [`VolumeGap, `SharpHalfGap, `UniformGap, `ThreeSpin, `SharpSlope, `LowerDegrees, `SquareRootGrowth]
+  [`VolumeGap, `SharpHalfGap, `UniformGap, `ThreeSpin, `SharpSlope, `LowerDegrees, `SquareRootGrowth,
+    `SixCoefficients, `TwoReflections, `ThreePairings, `ConservedQuantity, `PairingMeasurements, `HalfStrip, `FixedDifferences,
+    `ZeroWaves, `HarmonicGap, `AngularModes, `FreeEnd, `PhaseRule, `Separation, `ThreeHarmonic,
+    `PrescribedMean, `HearingSpins, `LevelCrossing, `WaveTransform]
 
 def allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 

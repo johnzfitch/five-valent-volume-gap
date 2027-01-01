@@ -10,8 +10,8 @@ No main theorem is false.
 - **Sections 1 and 2** describe the text **before** the correction: commit `614ec3b` of the branch `uniform-gap`, which is not on GitHub. On GitHub, `469989f` has the
   same text of all the files that these two sections cite.
 - **Sections 3 to 5** use the text that is published now: `main` at `066ec5f`, also merged into `uniform-gap`. This includes `growth.tex` and `diameter.tex`, whose lines
-  in `614ec3b` are different. The drafts are `uniform_gap/chirality/chirality.tex`, `uniform_gap/slope/slope.tex`, `uniform_gap/layers/layers.tex`,
-  `uniform_gap/growth/growth.tex`, `uniform_gap/growth/diameter.tex` and `uniform_gap/sharp/sharp.tex`.
+  in `614ec3b` are different. The drafts are `chirality.tex`, `slope.tex`, `layers.tex`, `growth.tex` and `diameter.tex`, all five now in
+  `uniform_gap/archive/` with the same lines, and `uniform_gap/sharp/sharp.tex`.
 
 **The texts that were formalized** are in `614ec3b`, except for two that are in no commit: *Sharp Slope* (`uniform_gap/chirality/completion/slope.tex`, SHA-256 `8a42790a…`)
 and *Lower Degrees* (`uniform_gap/chirality/layers/layers.tex`, SHA-256 `d1290f5c…`). The published versions of these two have the same numbered statements, apart from
@@ -96,3 +96,46 @@ None of these needs a correction. They were not part of the nineteen places.
   why the Lean proof eliminates in the whole Gram matrix.
 - **`uniform_gap/sharp/sharp.tex` 314**: the argument for `‖F_M‖ < ‖F_{M-1}‖` is stated for `M ≥ 3` and also works for `M = 2`.
 - **Lemma H.3 of paper 1** is stated for odd `n ≥ 3` now. The case `n = 1`, where the determinant is not `√((n+5)/(2n+2))`, is `AppH.lemma_H3_one`.
+
+## 6. The eighteen drafts published on 31 December 2026
+
+Papers 8 to 25 of `PLAN.md`. The line numbers belong to commit `d31697e` of `main`. The files in `uniform_gap/archive/` are the same as
+there; the others, in `uniform_gap/growth/patterns/`, have changed since. The nineteen places above do not include this list.
+
+**False as printed, in an edge case**
+
+- **`growth/patterns/every-common-spin/reflections.tex` 901-902**, Appendix A: "For the outer spins `½, 1, 1, J-½` it holds with `d = 2J+1`" fails for `J = 1`. The formula gives `q² = 0`
+  there, and the least positive level has `q² = 224`. It holds for `J ≥ 3/2`. The paper is corrected since. Lean: `least_level_minus`, `least_level_exception`.
+
+**Shorter arguments.** They are proved in Lean, and the passages they replace were **not checked as written**.
+
+- **`archive/harmonic.tex`**, Sections 3 to 5: the profile, its uniqueness, its decay and the difference of the masses follow from a first-order system with an explicit flux. The
+  Laplace transform and the Hille-Hardy formula are not needed. Lean: `HarmonicGap/Profile*.lean`.
+- **`archive/modes.tex`**, Lemma 2.1, and **`archive/ends.tex`**, Section 3, the solutions at the right end: one integral over `(-t, t)` gives them for both parities of `λ`. The
+  papers use half integrals for odd `λ` and an integral over a chord of the disk for even `λ`. The formulas are in `FreeEnd/ENDS.md`. Lean: `FreeEnd/RightWave*.lean`.
+- **`archive/phase.tex`**, Sections 4 and 5: the coefficients of the Gauss and Kummer series need no analytic continuation and no Wronskian, and the asymptotics of the phase
+  need no reflection `x → 1 - x`. Lean: `PhaseRule/Series*.lean`, `PhaseRule/Phase*.lean`.
+- **`archive/complete.tex`**, Theorem 1.1, the part "the products span each level": the self-adjoint operator on the strip commutes with a second one, and a common
+  eigenvector on the finite singular space is a product. This gives the statement at every fixed length, without the continuation in the length (Sections 2 to 6). For the
+  global branches the bound for `L σ(L)` follows from a count, without the estimate for the masses (Proposition 2.1): each low pair has an integer label, two branches with the same
+  label never meet, and each label has arbitrarily many low levels. Lean: `every_wave_separates`, `global_branches`.
+- **`archive/crossing.tex`**, Lemma 2.1: Theorem 1.1 needs the bound for the third level only in the short interval that contains `L*`, not for all `L ≥ 11`. Lean:
+  `Third.third_level`, `lowest_levels_cross`.
+- **`archive/inverse.tex`**, Section 4 (the same period trace for all pairings): an integral transform over one period maps the solutions for one pairing to those for
+  another. It replaces the formal series and holds for all real `ρ` and complex `E`. The first order of a branch follows from a Wronskian and one identity for `cosh w`. Lean:
+  `trace_perm`, `energy_first_order`.
+- **`growth/patterns/boundary/boundary.tex`**, the cost at the left end for `Y → 0`: the lower bound comes from a cut-off explicit solution of the corner equation. Lean: `left_short`.
+- **`archive/transform.tex`**, Theorem 1.1: the completeness of the waves follows from exact movers, the free motion of a packet in one channel, with a Duhamel integral on `y > n`. It needs no
+  complex energies, no evolution with bounds for all channels at once (Sections 2 to 4) and no estimate at the physical end (Section 5). Theorem 1.2 needs no wave transform. In Theorem 8.1 the distance
+  to the zero modes is compared with explicit vectors at zero energy. Lean: `standing_waves_resolve`, `interior_defect`, `remaining_cylinder`; the proofs are in `WaveTransform/TRANSFORM.md`.
+- **`growth/patterns/every-common-spin/reflections.tex`**, Lemma 2.1: the reflection at the low end has an algebraic proof on the grid, with two commuting operators, two ladders and the first moments
+  of a solution. The integrals over the plane are not needed. That there are no other small levels follows by compactness. Lean: `left_solution`, `fixed_low_levels`.
+- **`growth/patterns/conserved/conserved.tex`**, Theorem 1.3: the eigenvalue is read from one packet in the middle of the grid, and the exchange operators of Proposition 2.1 carry it to every order
+  of the outer spins. Lean: `reading`, `order_map`. Theorem 1.4: the middle part of the state is the test vector, and an exact identity for the sum of two digamma functions in one sector
+  replaces the packet and the multiplier theorem. Lean: `digamma_value`, `half_sum`.
+- **`growth/patterns/three-pairings/pairings.tex`**, Theorem 1.1: the wave is used in one side pairing only. That `X₂₃ + X₃₄` tends to `1` follows from a bound for
+  `log (1 + l₂₃) + log (1 + l₃₄) - L` on the state, which is the first order of Theorem 1.1 of `digammas.tex`. Lean: `Wave.d_zero`, `Wave.sum_of_order`, `one_variable`.
+- **`growth/patterns/digammas/digammas.tex`**, Theorems 1.1 and 5.1: the state is compared with exact waves in each sector, for which the sum of two digamma functions is an exact multiplier; the
+  exchange operators carry the result to all three pairings. The limit theorem for packets (Theorem 3.1) is not needed. Theorems 1.2 and 7.1: the levels come from an exact solution at the
+  threshold and a sum of squares, without compactness. Theorem 1.3: for four equal spins the state itself is an eigenvector of the sum of the digamma functions, so the two profiles of
+  Theorem 9.1 are not needed. Lean: `order_one`, `first_levels`, `conditional_mean`, `unconditional_mean`; notes in `PairingMeasurements/MULTIPLIER.md` and `PairingMeasurements/STATE.md`.

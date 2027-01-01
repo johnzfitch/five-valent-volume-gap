@@ -94,7 +94,16 @@ Status: proved, no hypothesis; (a) with the better constant `4.5579607`
 -- VolumeGap/EqualWeights.lean
 theorem equal_weight_gap {S : ℕ} {a : Fin 4 → ℕ} (hS : 1 ≤ S)
     (ha : ∀ i, 1 ≤ a i) :
-    let q
+    let q := GapAtLeast (gridMatrix 2 2 S (a 0) (a 1) (a 2) (a 3))
+    (S = 1 → q 4.5579607) ∧ (S = 2 → q 4.558) ∧ (S = 3 → q 3.7) ∧ (S = 4 → q 4.5579607) ∧
+    (∀ (σ : Equiv.Perm (Fin 4)) (κ : Bool),
+      ColourClosed S (a (σ 0)) (a (σ 1)) (a (σ 2)) (a (σ 3)) κ →
+      ((min (a (σ 0)) (a (σ 1)) + min (a (σ 2)) (a (σ 3))) % 2 = 1 ∨ min (a (σ 0)) (a (σ 1)) = 1 ∨
+        min (a (σ 2)) (a (σ 3)) = 1) →
+      q (4 * √(2 * ((S : ℝ) / 2) * ((S : ℝ) / 2 + 1) / Real.pi)) ∧
+        ∀ φ ω : ℤ → ℝ, HeronFactors S φ ω → q (2 * √(heronMu φ ω S (a (σ 0)) (a (σ 1)) (a (σ 2)) (a (σ 3))))) ∧
+    ((∃ i, a i = 1) → 2 ≤ S → q (4 * √2)) ∧
+    (∀ i, (∀ k, k ≠ i → a k ≤ 6) → q 4.5579607 ∧ q (8 * slopeNu * ((S : ℝ) / 2) - 1370))
 ```
 
 ```lean
@@ -837,7 +846,11 @@ theorem ladder_defect {S a₂ a₃ a₄ a₅ : ℕ} {p q : gridSite S a₂ a₃ 
       (∑ r : gridSite S a₂ a₃ a₄ a₅, if (r : ℤ × ℤ).1 - (r : ℤ × ℤ).2 = (p : ℤ × ℤ).1 - (p : ℤ × ℤ).2 - 2
         then nuMatrix S a₂ a₃ a₄ a₅ r p * nuMatrix S a₂ a₃ a₄ a₅ r q else 0) =
     if p = q then
-      let b : ℝ
+      let b : ℝ := (p : ℤ × ℤ).1 / 2
+      let c : ℝ := (p : ℤ × ℤ).2 / 2
+      1 / 4 * (gridG (S / 2) (b + c + 1) * (pairLinkSq a₂ a₃ (b + 1) - pairLinkSq a₄ a₅ (c + 1)) -
+        gridG (S / 2) (b + c) * (pairLinkSq a₂ a₃ b - pairLinkSq a₄ a₅ c))
+    else 0
 ```
 
 ## Theorem 11.2 (the su(2) ladder without defect)
@@ -1140,20 +1153,42 @@ Status: proved for all bidiagonal chains with nonzero matched links; Lemma E.5 n
 ```lean
 -- VolumeGap/AppE.lean
 theorem lemma_E5 {n : ℕ} {q p : ℕ → ℝ} (hq : ∀ b < n, 0 < q b) :
-    let D
+    let D := crChain n q p
+    D⁻¹ * D = 1 ∧
+    (∀ c k : Fin n, c ≤ k → |D⁻¹ c k| = (q c)⁻¹ * ∏ t ∈ Ico (c : ℕ) k, √(p t ^ 2 / q (t + 1) ^ 2)) ∧
+    (∀ c k : Fin n, k < c → D⁻¹ c k = 0) ∧
+    ((∀ t, t + 1 < n → p t ^ 2 / q (t + 1) ^ 2 ≤ 1) →
+      1 / lamMin (Dᵀ * D) ≤ ∑ c ∈ range n, ((n : ℝ) - c) / q c ^ 2 ∧
+      ∀ c : Fin n, ∑ k, D⁻¹ c k ^ 2 ≤ ((n : ℝ) - (c : ℕ)) / q c ^ 2) ∧
+    ∀ ℓ : ℕ → ℝ, (∀ c < n, 0 < ℓ c ∧ ℓ c ≤ q c ^ 2) →
+      (∀ c k : Fin n, c ≤ k → D⁻¹ c k ^ 2 ≤ (ℓ c)⁻¹ * ∏ t ∈ Ico (c : ℕ) k, (p t ^ 2 / ℓ (t + 1))) ∧
+      (∀ Φ : ℕ → ℝ, (0 < n → Φ 0 = 1 / ℓ 0) → (∀ k, k + 1 < n → Φ (k + 1) = (p k ^ 2 * Φ k + 1) / ℓ (k + 1)) →
+        (∀ k < n, Φ k = ∑ c ∈ range (k + 1), (ℓ c)⁻¹ * ∏ t ∈ Ico c k, (p t ^ 2 / ℓ (t + 1))) ∧
+        (∀ k : Fin n, ∑ c, D⁻¹ c k ^ 2 ≤ Φ k) ∧ 1 / lamMin (Dᵀ * D) ≤ ∑ k ∈ range n, Φ k) ∧
+      (∀ R : ℕ → ℝ, R n = 0 → (∀ c < n, R c = (1 + p c ^ 2 * R (c + 1)) / ℓ c) →
+        (∀ c < n, R c = ∑ k ∈ Ico c n, (ℓ c)⁻¹ * ∏ t ∈ Ico c k, (p t ^ 2 / ℓ (t + 1))) ∧
+        ∀ c : Fin n, ∑ k, D⁻¹ c k ^ 2 ≤ R c)
 ```
 
 ```lean
 -- VolumeGap/AppE.lean
 theorem lemma_E6 {n : ℕ} {q p : ℕ → ℝ} (hp : ∀ i < n, 0 < p i) (hq : ∀ t, 1 ≤ t → t < n → 0 < q t) :
-    let D
+    let D := rcChain n q p
+    D⁻¹ * D = 1 ∧
+    (∀ j i : Fin n, i ≤ j → |D⁻¹ j i| = (p i)⁻¹ * ∏ t ∈ Ico ((i : ℕ) + 1) (j + 1), q t / p t) ∧
+    (∀ j i : Fin n, j < i → D⁻¹ j i = 0) ∧
+    ((∀ t, 1 ≤ t → t < n → 1 ≤ p t ^ 2 / q t ^ 2) →
+      1 / lamMin (Dᵀ * D) ≤ ∑ i ∈ range n, ((n : ℝ) - i) / p i ^ 2 ∧
+      ∀ j : Fin n, ∑ i, D⁻¹ j i ^ 2 ≤ ∑ i ∈ range (j + 1), 1 / p i ^ 2)
 ```
 
 ```lean
 -- VolumeGap/AppE.lean
 theorem lemma_E7 {m : ℕ} {q p : ℕ → ℝ} (hp : ∀ i < m, 0 < p i) (hq : ∀ i, 1 ≤ i → i ≤ m → 0 < q i)
     (hr : ∀ s t, 1 ≤ s → s < t → t < m → p t ^ 2 / q t ^ 2 ≤ p s ^ 2 / q s ^ 2) :
-    let D
+    let D := tallChain m q p
+    Function.Injective D.mulVec ∧
+      1 / lamMin (Dᵀ * D) ≤ ∑ i ∈ range m, ((m : ℝ) - i) / p i ^ 2 + ∑ i ∈ Ico 1 (m + 1), (i : ℝ) / q i ^ 2
 ```
 
 ## Lemma E.8
@@ -1573,23 +1608,6 @@ def IsInvEigenvalue {n : ℕ} (a : Fin n → ℕ) (A : Matrix (SpinIndex a) (Spi
 ```
 
 ```lean
--- VolumeGap/HeronStark.lean
-structure HeronFactors (S : ℕ) (φ ω : ℤ → ℝ) : Prop where
-  phi_pos : ∀ δ : ℤ, -(S : ℤ) ≤ δ → δ ≤ S → 0 < φ δ
-  phi_mul : ∀ δ : ℤ, -(S : ℤ) ≤ δ → δ + 2 ≤ S →
-    φ δ * φ (δ + 2) = gridF (S / 2) ((δ : ℝ) / 2 + 1 / 2)
-  omega_pos : ∀ υ : ℤ, (S : ℤ) ≤ υ → 0 < ω υ
-  omega_mul : ∀ υ : ℤ, (S : ℤ) + 2 ≤ υ → ω (υ - 2) * ω υ = gridG (S / 2) ((υ : ℝ) / 2)
-```
-
-```lean
--- VolumeGap/HeronStarkSharp.lean
-def ClosedCase (S a₂ a₃ a₄ a₅ : ℕ) : Prop :=
-  (∃ κ, ColourClosed S a₂ a₃ a₄ a₅ κ) ∧
-    ((min a₂ a₃ + min a₄ a₅) % 2 = 1 ∨ min a₂ a₃ = 1 ∨ min a₄ a₅ = 1)
-```
-
-```lean
 -- VolumeGap/Basic.lean
 def GapAtLeast (M : Matrix ι ι ℝ) (g : ℝ) : Prop :=
   ∀ μ : ℝ, HasEigenvalue (toLin' M) μ → μ ≠ 0 → g ≤ |μ|
@@ -1603,9 +1621,40 @@ noncomputable def gridMatrix (α β : ℝ) (S a₂ a₃ a₄ a₅ : ℕ) :
 ```
 
 ```lean
+-- VolumeGap/HeronStark.lean
+def ColourClosed (S a₂ a₃ a₄ a₅ : ℕ) (κ : Bool) : Prop :=
+  ∀ p ∈ gridSite S a₂ a₃ a₄ a₅, gridColour S p = κ →
+    ∀ q ∈ pairRect a₂ a₃ a₄ a₅,
+      (q = (p.1 + 2, p.2) ∨ q = (p.1 - 2, p.2) ∨ q = (p.1, p.2 + 2) ∨ q = (p.1, p.2 - 2)) →
+        q ∈ gridSite S a₂ a₃ a₄ a₅
+```
+
+```lean
+-- VolumeGap/HeronStark.lean
+structure HeronFactors (S : ℕ) (φ ω : ℤ → ℝ) : Prop where
+  phi_pos : ∀ δ : ℤ, -(S : ℤ) ≤ δ → δ ≤ S → 0 < φ δ
+  phi_mul : ∀ δ : ℤ, -(S : ℤ) ≤ δ → δ + 2 ≤ S →
+    φ δ * φ (δ + 2) = gridF (S / 2) ((δ : ℝ) / 2 + 1 / 2)
+  omega_pos : ∀ υ : ℤ, (S : ℤ) ≤ υ → 0 < ω υ
+  omega_mul : ∀ υ : ℤ, (S : ℤ) + 2 ≤ υ → ω (υ - 2) * ω υ = gridG (S / 2) ((υ : ℝ) / 2)
+```
+
+```lean
 -- VolumeGap/HeronStarkSharp.lean
 noncomputable def heronMu (φ ω : ℤ → ℝ) (S a₂ a₃ a₄ a₅ : ℕ) : ℝ :=
   heronMin φ ω S a₂ a₃ a₄ a₅ true * heronMin φ ω S a₂ a₃ a₄ a₅ false
+```
+
+```lean
+-- VolumeGap/SharpSlopeFamily.lean
+noncomputable def slopeNu : ℝ := √((5 - 3 * √2) / 2)
+```
+
+```lean
+-- VolumeGap/HeronStarkSharp.lean
+def ClosedCase (S a₂ a₃ a₄ a₅ : ℕ) : Prop :=
+  (∃ κ, ColourClosed S a₂ a₃ a₄ a₅ κ) ∧
+    ((min a₂ a₃ + min a₄ a₅) % 2 = 1 ∨ min a₂ a₃ = 1 ∨ min a₄ a₅ = 1)
 ```
 
 ```lean
@@ -1641,7 +1690,32 @@ noncomputable def fourSq (j₁ j₂ j₃ j₄ k : ℝ) : ℝ :=
 
 ```lean
 -- VolumeGap/FourValent.lean
+noncomputable def j₁ : ℝ := s.a₁ / 2
+```
+
+```lean
+-- VolumeGap/FourValent.lean
+noncomputable def j₂ : ℝ := s.a₂ / 2
+```
+
+```lean
+-- VolumeGap/FourValent.lean
+noncomputable def j₃ : ℝ := s.a₃ / 2
+```
+
+```lean
+-- VolumeGap/FourValent.lean
+noncomputable def j₄ : ℝ := s.a₄ / 2
+```
+
+```lean
+-- VolumeGap/FourValent.lean
 noncomputable def starkSq (n m L : ℝ) : ℝ := (n ^ 2 - L ^ 2) * (L ^ 2 - m ^ 2) / (4 * L ^ 2 - 1)
+```
+
+```lean
+-- VolumeGap/FourValent.lean
+noncomputable def mg : ℝ := (max (s.a₂ - s.a₁) (s.a₄ - s.a₃) : ℕ) / 2
 ```
 
 ```lean
@@ -1650,9 +1724,19 @@ def mult (ml A k : ℝ) : ℝ := (k ^ 2 - ml ^ 2) * (A ^ 2 - k ^ 2)
 ```
 
 ```lean
+-- VolumeGap/FourValent.lean
+noncomputable def ml : ℝ := (min (s.a₂ - s.a₁) (s.a₄ - s.a₃) : ℕ) / 2
+```
+
+```lean
 -- VolumeGap/Basic.lean
 def jacobi (n : ℕ) (c : ℕ → ℝ) : Matrix (Fin n) (Fin n) ℝ := fun i j =>
   if (j : ℕ) = i + 1 then c j else if (i : ℕ) = j + 1 then c i else 0
+```
+
+```lean
+-- VolumeGap/FourValent.lean
+noncomputable def f (i : ℕ) : ℝ := mult s.ml (s.j₃ + s.j₄ + 1) (s.mg + i)
 ```
 
 ```lean
@@ -1748,15 +1832,6 @@ noncomputable def starkGrid (S a₂ a₃ a₄ a₅ : ℕ) :
 ```lean
 -- VolumeGap/HeronStark.lean
 noncomputable def heronPhi (S : ℕ) : ℝ := if Even S then (S : ℝ) else S / wallis ((S - 1) / 2)
-```
-
-```lean
--- VolumeGap/HeronStark.lean
-def ColourClosed (S a₂ a₃ a₄ a₅ : ℕ) (κ : Bool) : Prop :=
-  ∀ p ∈ gridSite S a₂ a₃ a₄ a₅, gridColour S p = κ →
-    ∀ q ∈ pairRect a₂ a₃ a₄ a₅,
-      (q = (p.1 + 2, p.2) ∨ q = (p.1 - 2, p.2) ∨ q = (p.1, p.2 + 2) ∨ q = (p.1, p.2 - 2)) →
-        q ∈ gridSite S a₂ a₃ a₄ a₅
 ```
 
 ```lean
@@ -1903,11 +1978,6 @@ noncomputable def slopeRoot (σ s : ℝ) : ℝ :=
 ```
 
 ```lean
--- VolumeGap/SharpSlopeFamily.lean
-noncomputable def slopeNu : ℝ := √((5 - 3 * √2) / 2)
-```
-
-```lean
 -- ThreeSpin/PencilForm.lean
 noncomputable def wSpace (M : ℤ) : Submodule ℂ (EuclideanSpace ℂ (SpinIndex a)) :=
   LinearMap.ker (toEuclideanLin (gTot a 2) - ((M : ℂ) / 2) • LinearMap.id)
@@ -1966,6 +2036,17 @@ noncomputable def nuMatrix (S a₂ a₃ a₄ a₅ : ℕ) :
     Matrix (gridSite S a₂ a₃ a₄ a₅) (gridSite S a₂ a₃ a₄ a₅) ℝ := fun p q =>
   linkKernel (fun r => nuLink S a₂ a₃ (r.1 / 2) ((r.1 + r.2) / 2))
     (fun r => nuLink S a₄ a₅ (r.2 / 2) ((r.1 + r.2) / 2)) p q
+```
+
+```lean
+-- VolumeGap/Grid.lean
+def gridG (s u : ℝ) : ℝ := (u + s + 1) * (u - s)
+```
+
+```lean
+-- VolumeGap/Grid.lean
+noncomputable def pairLinkSq (a b : ℕ) (L : ℝ) : ℝ :=
+  ((((a : ℝ) + b) / 2 + 1) ^ 2 - L ^ 2) * (L ^ 2 - (((a : ℝ) - b) / 2) ^ 2) / (4 * L ^ 2 - 1)
 ```
 
 ```lean
@@ -2218,6 +2299,24 @@ noncomputable def zigLambda (a₂ a₃ a₄ a₅ : ℕ) (c : gridDiag 3 a₂ a�
 ```
 
 ```lean
+-- VolumeGap/AppEChains.lean
+def crChain (n : ℕ) (q p : ℕ → ℝ) : Matrix (Fin n) (Fin n) ℝ := fun b c =>
+  if (c : ℕ) = b then q b else if (c : ℕ) = b + 1 then p b else 0
+```
+
+```lean
+-- VolumeGap/AppEChains.lean
+def rcChain (n : ℕ) (q p : ℕ → ℝ) : Matrix (Fin n) (Fin n) ℝ := fun i j =>
+  if (j : ℕ) = i then p i else if (i : ℕ) = j + 1 then q i else 0
+```
+
+```lean
+-- VolumeGap/AppEChains.lean
+def tallChain (m : ℕ) (q p : ℕ → ℝ) : Matrix (Fin (m + 1)) (Fin m) ℝ := fun i j =>
+  if (j : ℕ) = i then p i else if (i : ℕ) = j + 1 then q i else 0
+```
+
+```lean
 -- VolumeGap/AppFOwn.lean
 def colourSites (S a₂ a₃ a₄ a₅ : ℕ) (ε : ℤ) : Finset (ℤ × ℤ) :=
   {p ∈ gridSite S a₂ a₃ a₄ a₅ | (p.1 - p.2 + S) / 2 % 2 = ε}
@@ -2460,12 +2559,6 @@ def stableSite (a₂ a₃ a₄ : ℕ) (D : ℤ) : Finset (ℤ × ℤ) :=
 ```
 
 ```lean
--- VolumeGap/Grid.lean
-noncomputable def pairLinkSq (a b : ℕ) (L : ℝ) : ℝ :=
-  ((((a : ℝ) + b) / 2 + 1) ^ 2 - L ^ 2) * (L ^ 2 - (((a : ℝ) - b) / 2) ^ 2) / (4 * L ^ 2 - 1)
-```
-
-```lean
 -- VolumeGap/RemainingStable.lean
 def stableK (j₄ M₀ b γ : ℝ) : ℝ := (j₄ + 1 - M₀ - γ) * (γ + M₀ + j₄) * (b - γ + 1) * (b + γ)
 ```
@@ -2608,6 +2701,11 @@ noncomputable def ladK : Matrix (Site n) (Site n) ℝ := ladX n s - ladY n s
 
 ```lean
 -- VolumeGap/AppHDefs.lean
+noncomputable def smin (M : Matrix ι ι ℝ) : ℝ := (toEuclideanLin M).singularValues (Fintype.card ι - 1)
+```
+
+```lean
+-- VolumeGap/AppHDefs.lean
 noncomputable def NN (i : ℕ) : Matrix (Fin 2) (Fin 2) ℝ := M2 n s (i + 1) * M1 n s i
 ```
 
@@ -2645,13 +2743,15 @@ def nonzeroModuli (M : Matrix ι ι ℝ) : Set ℝ :=
 
 ```lean
 -- VolumeGap/Grid.lean
-def gridG (s u : ℝ) : ℝ := (u + s + 1) * (u - s)
+noncomputable def gridEntry (α β : ℝ) (S a₂ a₃ a₄ a₅ : ℕ) : ℤ × ℤ → ℤ × ℤ → ℝ :=
+  linkKernel (fun p => |α| * gridX S a₂ a₃ p) (fun p => |β| * gridD S a₄ a₅ p)
 ```
 
 ```lean
--- VolumeGap/Grid.lean
-noncomputable def gridEntry (α β : ℝ) (S a₂ a₃ a₄ a₅ : ℕ) : ℤ × ℤ → ℤ × ℤ → ℝ :=
-  linkKernel (fun p => |α| * gridX S a₂ a₃ p) (fun p => |β| * gridD S a₄ a₅ p)
+-- VolumeGap/HeronStark.lean
+def pairRect (a₂ a₃ a₄ a₅ : ℕ) : Set (ℤ × ℤ) :=
+  {p | |(a₂ : ℤ) - a₃| ≤ p.1 ∧ p.1 ≤ a₂ + a₃ ∧ (p.1 - a₂ - a₃) % 2 = 0 ∧
+    |(a₄ : ℤ) - a₅| ≤ p.2 ∧ p.2 ≤ a₄ + a₅ ∧ (p.2 - a₄ - a₅) % 2 = 0}
 ```
 
 ```lean
@@ -2702,13 +2802,6 @@ def linkKernel (x y : ℤ × ℤ → ℝ) (p q : ℤ × ℤ) : ℝ :=
 -- VolumeGap/HeronStark.lean
 noncomputable def wallis (K : ℕ) : ℝ :=
   ∏ l ∈ range K, 4 * ((l : ℝ) + 1) ^ 2 / (4 * ((l : ℝ) + 1) ^ 2 - 1)
-```
-
-```lean
--- VolumeGap/HeronStark.lean
-def pairRect (a₂ a₃ a₄ a₅ : ℕ) : Set (ℤ × ℤ) :=
-  {p | |(a₂ : ℤ) - a₃| ≤ p.1 ∧ p.1 ≤ a₂ + a₃ ∧ (p.1 - a₂ - a₃) % 2 = 0 ∧
-    |(a₄ : ℤ) - a₅| ≤ p.2 ∧ p.2 ≤ a₄ + a₅ ∧ (p.2 - a₄ - a₅) % 2 = 0}
 ```
 
 ```lean
@@ -2772,18 +2865,6 @@ def ZigType.rowFirst : ZigType → Bool
 -- VolumeGap/AppERegimes.lean
 def ZigType.rowLast : ZigType → Bool
   | .CR => true | .RC => false | .RR => true | .CC => false
-```
-
-```lean
--- ThreeSpin/PencilFormGauge.lean
-noncomputable def RR (σ : ℂ) (p : ℤ × ℤ) : ℂ := rP σ ((p.1 + p.2) / 2).toNat * rQ σ ((p.1 - p.2) / 2).toNat
-```
-
-```lean
--- SquareRootGrowth/TrialDensity.lean
-noncomputable def CC (M Γ X : ℝ) : ℝ :=
-  2 * Real.pi ^ 2 * M + (2 * (M * (Γ ^ 2 * X ^ 4 * Real.pi ^ 2 + 16 * Real.pi ^ 2)) +
-    2 * (M * ((Γ + Γ ^ 2 * X ^ 2) * (X ^ 2 * Real.pi ^ 2))))
 ```
 
 ```lean
@@ -2866,11 +2947,6 @@ noncomputable def lk (a i : ℕ) : ℂ := ((√((i : ℝ) * ((a : ℝ) + 1 - i))
 ```lean
 -- VolumeGap/SpinLadder.lean
 def jMinus (J : Fin 3 → Matrix ι ι ℂ) : Matrix ι ι ℂ := J 0 - Complex.I • J 1
-```
-
-```lean
--- VolumeGap/FourValent.lean
-noncomputable def link (i : ℕ) : ℝ := √(fourSq s.j₁ s.j₂ s.j₃ s.j₄ (s.mg + i))
 ```
 
 ```lean
@@ -2967,20 +3043,6 @@ def signVal (e : SignVec) (t : Fin 10) : ℤ := if e t then 1 else -1
 ```
 
 ```lean
--- ThreeSpin/PencilFormGauge.lean
-noncomputable def rP (σ : ℂ) : ℕ → ℂ
-  | 0 => σ
-  | u + 1 => (u + 1 : ℕ) / tP σ u
-```
-
-```lean
--- ThreeSpin/PencilFormGauge.lean
-noncomputable def rQ (σ : ℂ) : ℕ → ℂ
-  | 0 => 1
-  | v + 1 => (v + 1 : ℕ) * ((v + 1 : ℕ) + σ + 1) / tQ σ v
-```
-
-```lean
 -- VolumeGap/AppFLinks.lean
 def lamK (c : ℝ) : ℝ := c * (2 * c ^ 2 + 6 * c + 5)
 ```
@@ -3032,19 +3094,6 @@ noncomputable def b1 (i : ℕ) : ℝ :=
 ```lean
 -- VolumeGap/AppHDefs.lean
 noncomputable def c1 (i : ℕ) : ℝ := a1 n s i / uB n s false (i + 1)
-```
-
-```lean
--- VolumeGap/EqualWeightsTailDefs.lean
-def tP (n2 m2 L : ℝ) : ℝ := (n2 - L ^ 2) * (L ^ 2 - m2)
-```
-
-```lean
--- ThreeSpin/PencilFormGauge.lean
-noncomputable def tQ (σ : ℂ) : ℕ → ℂ
-  | 0 => 1
-  | 1 => 1
-  | v + 2 => tQ σ v / ((v + 1 : ℕ) * ((v + 1 : ℕ) + σ + 1))
 ```
 
 ```lean

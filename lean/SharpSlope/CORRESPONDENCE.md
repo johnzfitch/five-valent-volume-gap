@@ -98,7 +98,7 @@ theorem smallTriples : SmallTriples
 
 ## Proposition 8.1
 
-Status: proved; the limits of lines 1114 to 1146 (`uniform_gap/slope/slope.tex`) are replaced by an exact model
+Status: proved; the limits of lines 1114 to 1146 (`uniform_gap/archive/slope.tex`) are replaced by an exact model
 
 ```lean
 -- SharpSlope/Tail.lean
@@ -443,6 +443,11 @@ noncomputable def laterScalars (n x z : ℝ) : LaterScalars :=
 ```
 
 ```lean
+-- SharpSlope/Defs.lean
+noncomputable def coef (j : ℕ) : ℝ := (taylor c.v₀ c.N).coeff j
+```
+
+```lean
 -- ThreeSpin/Defs.lean
 def RowTest (a b m : ℕ) : Prop :=
   ∀ y ∈ nodes a, (rayR b m y + 1 / 4) / (2 * m + 1) < 16 / 25
@@ -551,6 +556,12 @@ structure LaterScalars where
 ```
 
 ```lean
+-- SharpSlope/Defs.lean
+noncomputable def N : ℝ[X] :=
+  c.R * c.D + 4 * X * C (c.F * c.J₀) + C c.W * (X ^ 2 * (1 + C c.x * X)) * c.I
+```
+
+```lean
 -- ThreeSpin/Defs.lean
 def rayR (b m : ℕ) (y : ℤ) : ℚ :=
   ∑ x ∈ (nodes b).erase y, rayW b m x / (((x : ℚ) - y) ^ 2 * rayW b m y)
@@ -577,6 +588,24 @@ noncomputable def gridF (s x : ℝ) : ℝ := (s + 1 / 2) ^ 2 - x ^ 2
 ```lean
 -- VolumeGap/Grid.lean
 def gridG (s u : ℝ) : ℝ := (u + s + 1) * (u - s)
+```
+
+```lean
+-- SharpSlope/Defs.lean
+noncomputable def R : ℝ[X] :=
+  C c.C₀ * (X * (C c.Q * (X - C c.n) - 2) - C ((1 - c.α) * c.g) *
+    (1 + C (c.n * c.Q / 2) * (1 + C (2 * c.x) * X - C (c.α * c.x * c.g)))) - C c.G
+```
+
+```lean
+-- SharpSlope/Defs.lean
+noncomputable def D : ℝ[X] := (1 + C c.x * X) ^ 2 * C c.J₀ +
+  (1 - C c.x * X) * (X - C (c.n * c.d)) * C c.F + C c.W * (1 + C c.x * X) * X * (X - C (c.n * c.d))
+```
+
+```lean
+-- SharpSlope/Defs.lean
+noncomputable def I : ℝ[X] := (X - C (c.n * c.d)) * C c.F + (1 - C c.x * X) * C c.J₀
 ```
 
 ```lean

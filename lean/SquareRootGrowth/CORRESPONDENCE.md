@@ -233,22 +233,8 @@ def MixedMoments (q D : ℕ) (Γ : ℝ) : Prop :=
 ```
 
 ```lean
--- SquareRootGrowth/DiamCore.lean
-def ker (c : Spins) : Submodule ℝ (ℕ → ℕ → ℝ) where
-  carrier := {v | OnNds c v ∧ ∀ p ∈ cls c, czZ c v p.1 p.2 = 0}
-  zero_mem' := ⟨fun _ _ _ => rfl, fun _ _ => czZ_zero _ _ _⟩
-  add_mem' := by
-    rintro v w ⟨h1, h2⟩ ⟨h3, h4⟩
-    refine ⟨fun i l h => by simp only [Pi.add_apply, h1 i l h, h3 i l h, add_zero], fun p hp => ?_⟩
-    have := czZ_lin c v w 1 p.1 p.2
-    rw [one_smul] at this
-    rw [this, h2 p hp, h4 p hp]; ring
-  smul_mem' := by
-    rintro x v ⟨h1, h2⟩
-    refine ⟨fun i l h => by simp only [Pi.smul_apply, h1 i l h, smul_zero], fun p hp => ?_⟩
-    have := czZ_lin c 0 v x p.1 p.2
-    rw [zero_add] at this
-    rw [this, h2 p hp, czZ_zero]; ring
+-- SquareRootGrowth/DiamBaseKer.lean
+noncomputable def ker (M : ℕ) (t z y : ℤ) : ℝ := (∫ θ in (0 : ℝ)..Real.pi, ph M z θ * ph M y θ * ch t θ) / kM M
 ```
 
 ```lean
@@ -324,8 +310,8 @@ def OnNds (c : Spins) (w : ℕ → ℕ → ℝ) : Prop := ∀ i l, (i, l) ∉ nd
 ```
 
 ```lean
--- SquareRootGrowth/GrowthMesh.lean
-noncomputable def et (K R s : ℕ) : ℝ := 4 * VV K (K * R + s) / (K * R : ℝ) ^ 2
+-- SquareRootGrowth/DiamFaces.lean
+noncomputable def et (c : Spins) (w : ℕ → ℕ → ℝ) : ℝ := √(forceD c w) / c.b
 ```
 
 ```lean
@@ -348,35 +334,24 @@ noncomputable def massD (c : Spins) (w : ℕ → ℕ → ℝ) : ℝ := ∑ p ∈
 ```
 
 ```lean
--- SquareRootGrowth/DiamGrid.lean
-def cls (c : Spins) : Finset (ℕ × ℕ) := (box c).filter fun p => cst c.S p ∈ c.tgt
+-- SquareRootGrowth/DiamBaseOrth.lean
+noncomputable def ph (M : ℕ) (z : ℤ) (θ : ℝ) : ℝ :=
+  if z < 0 then 0 else √(Real.sin θ) ^ (M + 1) * uf M (Real.cos θ) z.toNat
 ```
 
 ```lean
--- SquareRootGrowth/DiamGrid.lean
-noncomputable def czZ (c : Spins) (w : ℕ → ℕ → ℝ) (i l : ℕ) : ℝ :=
-  xk c ((i : ℝ) + l + 1) * w (i + 1) (l + 1) + xk c ((i : ℝ) + l) * w i l
-    - yl c (ll c.S i l) * w i (l + 1) - yl c (ll c.S i l + 1) * w (i + 1) l
-```
-
-```lean
--- VolumeGap/SmallRangeRun.lean
-def PL.at : PL → ℕ → Option (ℕ × ℕ)
-  | .nil, _ => none
-  | .no _, 0 => none
-  | .no l, k + 1 => l.at k
-  | .yes p t _, 0 => some (p, t)
-  | .yes _ _ l, k + 1 => l.at k
-```
-
-```lean
--- SquareRootGrowth/DiamBaseWave.lean
-noncomputable def bM (M : ℕ) : ℝ := cM M * Real.pi + kM M
+-- SquareRootGrowth/DiamBaseKer.lean
+noncomputable def ch (t : ℤ) (θ : ℝ) : ℝ := (Chebyshev.U ℝ t).eval (Real.cos θ)
 ```
 
 ```lean
 -- SquareRootGrowth/DiamBaseOrth.lean
 noncomputable def kM (M : ℕ) : ℝ := ∫ θ in (0 : ℝ)..Real.pi, Real.sin θ ^ (M + 1)
+```
+
+```lean
+-- SquareRootGrowth/DiamBaseWave.lean
+noncomputable def bM (M : ℕ) : ℝ := cM M * Real.pi + kM M
 ```
 
 ```lean
@@ -449,8 +424,8 @@ def nds (c : Spins) : Finset (ℕ × ℕ) := (box c).filter fun p => nst c.S p �
 ```
 
 ```lean
--- SquareRootGrowth/GrowthWeights.lean
-noncomputable def VV (K i : ℕ) : ℝ := K + 2 * i + 1 / 2
+-- SquareRootGrowth/DiamGrid.lean
+noncomputable def forceD (c : Spins) (w : ℕ → ℕ → ℝ) : ℝ := ∑ p ∈ cls c, Do c.S p.1 p.2 * czZ c w p.1 p.2 ^ 2
 ```
 
 ```lean
@@ -464,8 +439,91 @@ noncomputable def Ds (S i l : ℕ) : ℝ := dd (2 * i - 1) (S + 1 - 2 * l) (2 * 
 ```
 
 ```lean
--- SquareRootGrowth/CertCell.lean
-def box (s₁ s₂ : ℝ) : Set (ℝ × ℝ) := Ioo s₁ s₂ ×ˢ Ioo 0 Real.pi
+-- SquareRootGrowth/DiamBaseSup.lean
+noncomputable def uf (M : ℕ) (x : ℝ) (n : ℕ) : ℝ := √(wd M n) * Q M x n
+```
+
+```lean
+-- SquareRootGrowth/DiamBaseSup.lean
+noncomputable def cM (M : ℕ) : ℝ :=
+  2 * 4 ^ (M + 1) * (((M : ℝ) + 4) ^ 2 + 2) * Real.exp (4 * (M + 3) * ((M : ℝ) ^ 2 + 1))
+```
+
+```lean
+-- VolumeGap/Grid.lean
+noncomputable def pairLinkSq (a b : ℕ) (L : ℝ) : ℝ :=
+  ((((a : ℝ) + b) / 2 + 1) ^ 2 - L ^ 2) * (L ^ 2 - (((a : ℝ) - b) / 2) ^ 2) / (4 * L ^ 2 - 1)
+```
+
+```lean
+-- VolumeGap/Grid.lean
+noncomputable def gridF (s x : ℝ) : ℝ := (s + 1 / 2) ^ 2 - x ^ 2
+```
+
+```lean
+-- VolumeGap/Grid.lean
+def gridG (s u : ℝ) : ℝ := (u + s + 1) * (u - s)
+```
+
+```lean
+-- VolumeGap/SignOrbitsCheck.lean
+def pos (n I K L : ℕ) : Bool := n.testBit (entry I K L / 2) != (entry I K L % 2 == 1)
+```
+
+```lean
+-- SquareRootGrowth/DiamGrid.lean
+def box (c : Spins) : Finset (ℕ × ℕ) :=
+  range (c.S + c.a₂ + c.a₃ + c.a₄ + c.a₅ + 2) ×ˢ range (c.S + c.a₂ + c.a₃ + c.a₄ + c.a₅ + 2)
+```
+
+```lean
+-- SquareRootGrowth/DiamGrid.lean
+def nst (S : ℕ) (p : ℕ × ℕ) : ℤ × ℤ := (S + 2 * p.1 - 2 * p.2, 2 * p.1 + 2 * p.2 - 2)
+```
+
+```lean
+-- UniformGap/Defs.lean
+def src : Finset (ℤ × ℤ) := c.sites.filter fun p => gridColour c.S p = false
+```
+
+```lean
+-- SquareRootGrowth/DiamGrid.lean
+def cls (c : Spins) : Finset (ℕ × ℕ) := (box c).filter fun p => cst c.S p ∈ c.tgt
+```
+
+```lean
+-- SquareRootGrowth/DiamGrid.lean
+noncomputable def Do (S i l : ℕ) : ℝ := dd (2 * i) (S - 2 * l) (2 * l)
+```
+
+```lean
+-- SquareRootGrowth/DiamGrid.lean
+noncomputable def czZ (c : Spins) (w : ℕ → ℕ → ℝ) (i l : ℕ) : ℝ :=
+  xk c ((i : ℝ) + l + 1) * w (i + 1) (l + 1) + xk c ((i : ℝ) + l) * w i l
+    - yl c (ll c.S i l) * w i (l + 1) - yl c (ll c.S i l + 1) * w (i + 1) l
+```
+
+```lean
+-- UniformGap/DiagonalSites.lean
+noncomputable def dd (r s t : ℕ) : ℝ :=
+  4 * (gam (r / 2) * gam ((r + s + t + 1 : ℕ) / 2) * (gam (s / 2) * gam (t / 2)))
+```
+
+```lean
+-- SquareRootGrowth/DiamBaseChain.lean
+noncomputable def wd (M : ℕ) : ℕ → ℝ
+  | 0 => 1
+  | n + 1 => wd M n * (fp M n / fq M (n + 1))
+```
+
+```lean
+-- VolumeGap/SignOrbitsCheck.lean
+def entry (I K L : ℕ) : ℕ := (chiTable >>> (5 * (25 * I + 5 * K + L))) &&& 31
+```
+
+```lean
+-- VolumeGap/Grid.lean
+def gridColour (S : ℕ) (p : ℤ × ℤ) : Bool := decide ((p.1 + p.2 - S) / 2 % 2 = 0)
 ```
 
 ```lean
@@ -494,64 +552,27 @@ noncomputable def ll (S i l : ℕ) : ℝ := (S : ℝ) / 2 + i - l
 ```
 
 ```lean
--- SquareRootGrowth/DiamBaseSup.lean
-noncomputable def cM (M : ℕ) : ℝ :=
-  2 * 4 ^ (M + 1) * (((M : ℝ) + 4) ^ 2 + 2) * Real.exp (4 * (M + 3) * ((M : ℝ) ^ 2 + 1))
-```
-
-```lean
--- VolumeGap/Grid.lean
-noncomputable def pairLinkSq (a b : ℕ) (L : ℝ) : ℝ :=
-  ((((a : ℝ) + b) / 2 + 1) ^ 2 - L ^ 2) * (L ^ 2 - (((a : ℝ) - b) / 2) ^ 2) / (4 * L ^ 2 - 1)
-```
-
-```lean
--- VolumeGap/Grid.lean
-noncomputable def gridF (s x : ℝ) : ℝ := (s + 1 / 2) ^ 2 - x ^ 2
-```
-
-```lean
--- VolumeGap/Grid.lean
-def gridG (s u : ℝ) : ℝ := (u + s + 1) * (u - s)
-```
-
-```lean
--- SquareRootGrowth/CertCode.lean
-def pos (n : Nat) : Int := fN n Int.ofNat
-```
-
-```lean
--- SquareRootGrowth/DiamGrid.lean
-def nst (S : ℕ) (p : ℕ × ℕ) : ℤ × ℤ := (S + 2 * p.1 - 2 * p.2, 2 * p.1 + 2 * p.2 - 2)
-```
-
-```lean
 -- UniformGap/Defs.lean
-def src : Finset (ℤ × ℤ) := c.sites.filter fun p => gridColour c.S p = false
+noncomputable def gam (t : ℝ) : ℝ := Real.Gamma (t + 1) / Real.Gamma (t + 1 / 2)
 ```
 
 ```lean
--- UniformGap/DiagonalSites.lean
-noncomputable def dd (r s t : ℕ) : ℝ :=
-  4 * (gam (r / 2) * gam ((r + s + t + 1 : ℕ) / 2) * (gam (s / 2) * gam (t / 2)))
+-- SquareRootGrowth/DiamBaseChain.lean
+noncomputable def fp (M n : ℕ) : ℝ := ((n : ℝ) + M + 1) / (2 * n + M + 1)
 ```
 
 ```lean
--- VolumeGap/Grid.lean
-def gridColour (S : ℕ) (p : ℤ × ℤ) : Bool := decide ((p.1 + p.2 - S) / 2 % 2 = 0)
+-- SquareRootGrowth/DiamBaseChain.lean
+noncomputable def fq (M n : ℕ) : ℝ := (n : ℝ) / (2 * n + M + 1)
+```
+
+```lean
+-- VolumeGap/SignOrbitsTables.lean
+def chiTable : ℕ :=
+  0x14a5294a52715d2547a690750b452094a525055294a5274a34f1a32835d0c2a527472254a30d4a52947b6940a4f4052917d090a36827329405294a50a30d2945a4b4550e3a20d40d08205294a5294
 ```
 
 ```lean
 -- UniformGap/Defs.lean
 noncomputable def linkSq (a m l : ℝ) : ℝ := (a ^ 2 - l ^ 2) * (l ^ 2 - m ^ 2) / (4 * l ^ 2 - 1)
-```
-
-```lean
--- VolumeGap/EqualWeightsBoxCode.lean
-def fN {α : Type} (n : ℕ) (k : ℕ → α) : α := Nat.rec (k 0) (fun m _ => k (Nat.succ m)) n
-```
-
-```lean
--- SquareRootGrowth/DiamOrder.lean
-noncomputable def gam (c₀ c₁ : ℝ) : ℝ := 4 * c₁ ^ 2 + 4 / c₀ ^ 2
 ```

@@ -12,6 +12,8 @@ paths and intermediate files that are not included, so they are not meant to run
 | `SharpSlope` | `SmallTab`, `SmallKernel…`: the 11 270 triples; `LaterKernel…`: the later steps |
 | `LowerDegrees` | `DiskKernelLow…`, `DiskLower`: the constant `2.471 < ℰ₁ < 2.485` |
 | `SquareRootGrowth` | `CertTab…`, `CertRun…`: the trial function for `3.137237` |
+| `HalfStrip` | `NumberTab…`, `NumberRun…`, `Number`: the trial function below `3.09`; `number.py` runs as it stands |
+| `LevelCrossing` | `Wide`, `Run…`, `Data`, `Inverse`: the crossing, `python cross_cert.py FOLDER` writes them |
 
 `correspondence.py` in this folder is different: it runs as it stands, and writes the `CORRESPONDENCE.md` of each library from
 `../COVERAGE.md` and the Lean sources (`python -X utf8 generators/correspondence.py`, from `lean/`).

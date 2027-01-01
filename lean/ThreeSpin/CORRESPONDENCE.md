@@ -1016,11 +1016,6 @@ noncomputable def solveHat (x : ι → ℝ) (y : κ → ℝ) (ν : κ → ι) (�
 ```
 
 ```lean
--- LowerDegrees/Defs.lean
-def omega (m i : ℕ) : ℝ := ((m : ℝ) + i) * (m + i + 1)
-```
-
-```lean
 -- VolumeGap/Operator.lean
 noncomputable def spinPlus (a : ℕ) : Matrix (Fin (a + 1)) (Fin (a + 1)) ℂ := fun p q =>
   if (p : ℕ) + 1 = q then ((√((q : ℝ) * ((a : ℝ) + 1 - q)) : ℝ) : ℂ) else 0
