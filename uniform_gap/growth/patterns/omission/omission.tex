@@ -1,0 +1,794 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Which Spin to Leave Out},pdfauthor={John Zachary Fitch},
+  pdfsubject={Five-valent vertices at which the exact equations are read as operators on three of the four outer spins; an extra state occurs only if the smallest spin is left out; an exact power of two in a resultant},
+  pdfkeywords={loop quantum gravity, volume operator, Baxter equation, Hahn polynomials, Heun operators, 2-adic numbers, resultants, integral points on elliptic curves,
+  MSC 2020 81R12, 33C45, 11S05, 11G05, 81Q10}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\cO}{}\renewcommand{\cO}{\mathcal O}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\sR}{}\renewcommand{\sR}{\mathsf R}
+\providecommand{\bet}{}\renewcommand{\bet}{\beta}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{Which Spin to Leave Out}\\[4pt]
+\essubtitle{An extra state needs the smallest spin, and powers of two keep it away}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} At a five-valent vertex with equal weights the pairs of eigenvalues of two commuting operators are the solutions of at most six polynomial equations. To read these equations as operators one leaves out one of the four outer spins and uses the states of the other three. The equations then annihilate every true state, but sometimes also one extra state.
+We ask how this depends on the spin that is left out. An extra state can occur only if this spin is smaller than each of the other three. So there is always a choice for which the equations leave exactly the true states, for instance the largest spin. If the volume is not zero, we find stronger restrictions, and we know no extra state in this case. If the volume is zero and two outer spins are integers and two are not, there is no extra state. The reason is arithmetic.
+Two tridiagonal matrices would have to have a common eigenvalue, but the power of two in the resultant of their characteristic polynomials is a finite number, and we compute it exactly. It does not depend on three of the five spins. We also find extra states of a new kind, for which an even moment of a signed weight vanishes. For the second moment there are exactly two of them. They come from the integral points of an elliptic curve of rank two.
+
+\smallskip\noindent\textsc{MSC 2020.} 81R12 (primary); 33C45, 11S05, 11G05, 81Q10.
+\end{quote}
+
+\section{The spin that is left out}\label{intro}
+
+Let $J$ be the common spin of a vertex with five legs, and $a,b,c,d$ the outer spins. They may be integers or half-integers. Two spins are \emph{of the same kind} if their difference is an integer. Let $T$ be the equal-weight volume operator and $Q$ the second conserved operator of \cite{Conserved}. They commute, and a \emph{level} is a pair of eigenvalues of $T$ and $Q$ with a common eigenstate. Each level has only one state. Write $C_l=l(l+1)$.
+
+\paragraph{Six equations.}
+We continue \cite{Last} and \cite{Exceptions}. Let $N=a+b+c+d-J$. This is always an integer $N\ge0$. For polynomials $p(s)$ let
+\begin{equation}\label{baxter}
+ \cD p(s)=\cP_+(s)\,p(s-1)+\cP_-(s)\,p(s+1)-\tau(s)\,p(s),\qquad\cP_\pm(s)=(s\pm a)(s\pm b)(s\pm c)(s\pm d),
+\end{equation}
+where $\tau(s)=2s^4+\kappa s^2+Xs+Y$ and $\kappa=C_J-C_a-C_b-C_c-C_d$. The levels are exactly the common solutions of at most six polynomial equations in $X=-2\ii T$ and $Y=2Q$ \cite[Theorem 1.1]{Last}. Two of them say that there is a monic polynomial $q$ of degree $N$ with $\cD q=0$. We call $q$ the \emph{solution} at the level. The others are the \emph{length conditions}, one for each
+outer spin $l$ with $2l+1\le N$. They concern the multiples of
+\[
+ Z_l(s)=\prod_{k=-l}^l(s-k) .
+\]
+The numbers $-l,-l+1,\dots,l$ are the \emph{grid} of $l$. We repeat the definition of the length conditions in \cref{stepsec}.
+
+\paragraph{Six operators.}
+The equations treat the four outer spins alike. To read them as operators one has to leave out one of these spins. Let this be $d$. Let $V_d$ be the space of all states of the spins $a,b,c$ with the magnetic weight $d-J$. The states of the vertex form a subspace $W_d\subset V_d$. On $V_d$ there are two commuting operators $\widehat X,\widehat Y$, and on $W_d$ they are $-2\ii T$ and $2Q$ \cite[Theorem 1.2]{Last}. Insert them into the six equations. This gives at most six operators on $V_d$, and all
+of them annihilate $W_d$. Their common kernel is the sum of all joint eigenspaces of $\widehat X,\widehat Y$ at the levels. So it is equal to $W_d$ if and only if $V_d$ contains only one joint eigenstate for each level. A level at which there is more than one is an \emph{exception for $d$}.
+
+There are infinitely many exceptions \cite{Last,Exceptions}. One with five proper legs has the outer spins $\frac32,\frac52,\frac72,\half$ and $J=3$. If the spin $\half$ is left out, the conditions leave $9$ states, and the vertex has only $8$. In \cite{Exceptions} we described many exceptions, mostly under a hypothesis on the order of the spins, and never asked what happens if another spin is left out. Here we do.
+
+\subsection{Only the smallest spin}
+
+\begin{theorem}{The smallest spin}{smallest}
+Suppose that there is an exception for $d$, and let $q$ be the solution at this level.
+\begin{enumerate}
+\item The spin $d$ is smaller than each of $a$, $b$ and $c$.
+\item At least one of $a,b,c$ is of the kind of $d$ and smaller than the largest of the three. Let $a$ be the smallest spin of the kind of $d$ among them. Then $q$ vanishes on the grid of $a$, but not on the whole grid of the largest spin.
+\item If $T=0$, then at least two of $a,b,c$ are of the kind of $d$.
+\end{enumerate}
+\end{theorem}
+
+So if $d$ is \emph{not} smaller than each of the other three spins, the common kernel of the conditions is always $W_d$. In particular one can leave out the largest spin. In \cite{Exceptions} a different description of $W_d$ was necessary, as a sum of images. By \cref{thm:smallest} it is only necessary if one insists on leaving out the smallest spin.
+
+All exceptions that we know have $T=0$. For $T\ne0$ we can show more.
+
+\begin{theorem}{Away from $T=0$}{offaxis}
+Suppose that there is an exception for $d$ with $T\ne0$. Let $a$ be as in \cref{thm:smallest}, and let $e\le f$ be the other two spins.
+\begin{enumerate}
+\item Each of the spins $a,e,f$ is larger than $d+1$.
+\item There is a number $j$ of the kind of $a$ with $\max(a,e)<j<f$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The next spin is one larger}
+
+Let $a=d+1$. This is the case of \cite[Theorem 1.2]{Exceptions}. For two spins $b,c$ and $0\le r\le2\min(b,c)$ let $\pi_r$ be the monic Hahn polynomial of degree $r$, see \cref{nextsec}. If $s$ is of the kind of $b$ and $c$, then $\pi_n(s)=0$ with $n=b+c-J$ means that the Clebsch--Gordan coefficient $\br{b,s;c,-s\mid J,0}$ vanishes. We showed that each zero $\pi_n(a)=0$ gives an exception. Now we can show that there are no others.
+
+\begin{theorem}{The next spin is one larger}{neighbour}
+Let $a=d+1$, and let $b,c$ be any spins. There is an exception for $d$ if and only if $n=b+c-J$ satisfies $0\le n\le2\min(b,c)$ and $\pi_n(a)=0$. There is then only one, at
+\begin{equation}\label{nlevel}
+ T=0,\qquad2Q=a^2\,(C_b+C_c-C_J).
+\end{equation}
+At least one of $b$ and $c$ is of the kind of $a$.
+\end{theorem}
+
+The last statement is an arithmetic one. There are zeros with $b$ of the other kind and zeros with $c$ of the other kind, but none with both. The proof is a computation modulo two.
+
+\subsection{Four choices at one level}
+
+Fix a level and change the spin that is left out. The level is the same, but the space is not.
+
+\begin{theorem}{Moving the choice}{moving}
+Let $l\le h$ be two outer spins of the same kind. The algebra generated by $\widehat X,\widehat Y$ on $V_h$ is a quotient of the algebra on $V_l$, such that $\widehat X$ goes to $\widehat X$ and $\widehat Y$ to $\widehat Y$. So at each level the generalised eigenspace in $V_h$ is not larger than the one in $V_l$.
+
+At an exception of \cref{thm:neighbour} the generalised eigenspaces in $V_d,V_a,V_b,V_c$ have the dimensions $5,2,1,1$. Let $x=\widehat X$ and let $y$ be $\widehat Y$ minus its eigenvalue. Then the map for $d$ and $a$ is
+\begin{equation}\label{map}
+ \mathbb C[x,y]\big/\big(y^2+kx^2,\,(x,y)^3\big)\;\longrightarrow\;\mathbb C[x]\big/(x^2),\qquad x\mapsto x,\quad y\mapsto0 .
+\end{equation}
+\end{theorem}
+
+Let $v$ be the generator of the generalised eigenspace in $V_d$, and $v'$ the one in $V_a$. In $V_d$ there are two eigenstates, $x^2v$ and $xyv$, and the second one is true. The map \eqref{map} carries both of them to zero. In $V_a$ the true state is $xv'$, and it comes from $xv$, which is not an eigenstate. So the true state is found at a different depth if another spin is left out. Here is an example, with $d=\half$, $a=\frac32$, $b=2$ and $c=\frac{17}2$.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+outer spins $\frac12,\frac32,2,\frac{17}2$ and $J=\frac{15}2$, left out:&$\frac12$&$\frac32$&$2$&$\frac{17}2$\\
+\midrule
+generalised eigenspace at $T=0$, $Q=\frac{207}8$&$5$&$2$&$1$&$1$\\
+eigenstates&$2$&$1$&$1$&$1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Powers of two}
+
+Part 3 of \cref{thm:smallest} has an unusual reason. Let $a$ and $d$ be of one kind and $b,e$ of the other, and let $T=0$. At an exception two matrices must be singular for the same number $Y$. We show that they have no common eigenvalue at all, and we measure by how much they fail. Write $\nu(z)$ for the exponent of two in a rational number $z\ne0$.
+
+\begin{theorem}{Powers of two}{two}
+Let $d\ge0$ be an integer or a half-integer, $a=d+g$ with an integer $g\ge1$, let $b,e$ be two spins of the other kind, and $J\ge0$ an integer. Let $\cD_0$ be the operator \eqref{baxter} with the outer spins $a,b,e,d$ for $X=Y=0$. Let $D$ and $M$ be its matrices on the functions on
+\[
+ \{-d,-d+1,\dots,d\}\qquad\text{and}\qquad\{d+1,d+2,\dots,a\},
+\]
+without the terms with a neighbour outside. Then the characteristic polynomials of $16D$ and $16M$ have integral coefficients, all their zeros are simple, and they have no common zero. The exponent of two in their resultant is
+\begin{equation}\label{valuation}
+ \sum_{r=g}^{a+d}\;\sum_{u=0}^{g-1}\big(2+\nu(C_r-C_u)\big).
+\end{equation}
+\end{theorem}
+
+The resultant itself is a large number that changes wildly with $b$, $e$ and $J$. The exponent does not see them. For instance let $d=1$ and $a=3$. Then \eqref{valuation} is $21$. For $b=\frac52$, $e=\frac72$ and $J=4$ the two polynomials are
+\[
+ x^3-528x^2-1623744x+447068160,\qquad x^2-744x+213120,
+\]
+and their resultant is $2^{21}\cdot123728158125$. The proof gives more. There is one function $f$ on the integers with values in the 2-adic numbers such that all eigenvalues of both matrices, up to a common shift and a factor, are values of $f$, and
+\begin{equation}\label{isometry}
+ \nu\big(f(t)-f(u)\big)=\nu(t-u)\qquad(t\ne u).
+\end{equation}
+The eigenvalues of $D$ and those of $M$ belong to disjoint sets of integers (\cref{fig:tree}).
+
+\subsection{The largest spin}
+
+If one leaves out the largest spin, there is no exception. But the generalised eigenspace can still be larger than the eigenspace.
+
+\begin{theorem}{The largest spin}{largest}
+Let $c$ be the largest outer spin, or one of the largest, and leave it out. If the solution $q$ at a level vanishes on the whole grid of $c$, then the generalised eigenspace in $V_c$ has the dimension two, and $T=0$. Otherwise it has the dimension one. In the first case the quotient $q/Z_c$ is not divisible by $Z_l$ for any of the other three spins $l$.
+\end{theorem}
+
+\subsection{An even moment}
+
+Let $a=d+g$ and $c=a+1$. For $b\ge c-\half$ we know the exceptions at which $q$ does not vanish on the whole grid of $c$. For $b\le c$ these are all, by \cref{thm:smallest}. They correspond to the zeros of
+\begin{equation}\label{D}
+ D_g(u,v;u',v')=\sum_{i=0}^g(-1)^i\binom gi(u)_{g-i}(v)_{g-i}(u')_i(v')_i
+\end{equation}
+for the shapes
+\begin{equation}\label{shapes}
+ u=b+d-J+1,\qquad v=b-a,\qquad u'=J+1,\qquad v'=J-b+d+1
+\end{equation}
+\cite[Theorem 1.4]{Exceptions}. There all shapes are positive, $D_g$ is the mean of $(UV-U'V')^g$ for independent gamma variables, and for even $g$ it is positive. Now let $b$ be smaller than $a$.
+
+\begin{theorem}{An even moment}{even}
+Let $a=d+g$ with an integer $g\ge1$, $c=a+1$, and let $b$ be of the other kind with $d<b<a$. There is an exception for $d$ if and only if
+\begin{equation}\label{evencond}
+ b-d\le J\le b+d\qquad\text{and}\qquad D_g(u,v;u',v')=0 .
+\end{equation}
+There is then only one, at $T=0$, $2Q=c^2(C_b+C_d-C_J)$. In $V_d$ it has exactly two eigenstates.
+
+For $g=2$ this happens exactly twice, for
+\begin{equation}\label{twins}
+ (a,b,c;\,d;\,J)=\big(\tfrac{17}2,8,\tfrac{19}2;\,\tfrac{13}2;\,\tfrac32\big)\quad\text{and}\quad\big(26111,\tfrac{52221}2,26112;\,26109;\,\tfrac{207}2\big).
+\end{equation}
+In both cases the algebra is $\mathbb C[x,y]/(y^2+kx^2,(x,y)^3)$ with $k>0$, and the true state is $xyv$.
+\end{theorem}
+
+Here $v=b-a$ is a negative half-integer. So \eqref{D} is no longer a moment of random variables, and an even $g$ is possible. For the two cases in \eqref{twins} the sums $\sigma_1/\sigma_0$ of \cite[Proposition 4.6]{Exceptions} are $\frac{134}{19}$ and $26109.4776\dots$, and $k=67$ and $k=681770679.567\dots$. The first mean is smaller than both numbers $\frac{15}2,\frac{17}2$ of the interval, because one of the two weights is negative.
+
+The second case lies far outside any search. We found it because for $g=2$ the condition \eqref{evencond} leads to the curve
+\begin{equation}\label{curve}
+ m^2=32h^4-40h^2+9,\qquad h=J+\half,\quad m=4d-4h^2+9 .
+\end{equation}
+This is an elliptic curve of rank two. Its integral points have $h=0,\pm1,\pm2,\pm104$.
+
+\paragraph{How the proofs go.}
+Everything rests on one formula (\cref{step}). Let $l<h$ be two neighbours in the list of the outer spins of one kind. Then the length condition of $h$ is that of $l$ times two determinants. They belong to the operator with $l$ replaced by $-l-1$ on the numbers $l+1,\dots,h$ and $-h,\dots,-l-1$. If the determinants are not zero, one may leave out $h$ instead of $l$, and nothing changes. So one can move along the list, and one is finished as soon as the solution does not vanish on the next grid. For
+$T\ne0$ positive weights show that they are not zero, if the other two spins lie on different sides of the interval (\cref{stepsec}). For $T=0$ the matrix of the smallest grid is symmetric, and its simple eigenvalue excludes an exception if this spin is not left out. In \cref{powersec} we write the operator at $T=0$ in the basis of Hahn polynomials. There it moves the degree by two. The two matrices become consecutive blocks of one infinite matrix, and one can diagonalise it over the 2-adic numbers, one binary digit after the other. In
+\cref{largesec} sums over an infinite ray show that the solution cannot vanish on the grid of the largest spin. For \cref{thm:even} we repeat the proof of \cite{Exceptions} and check that it does not need positive weights.
+
+\paragraph{Relation to the other papers.}
+This paper continues \cite{Exceptions} and uses many of its results, above all Theorem 1.2, Lemmas 2.1, 2.2, 4.3, 4.4 and 5.1, and Proposition 4.6. It removes hypotheses there. In \cite[Theorems 1.3 and 1.4]{Exceptions} we excluded levels at which $q$ vanishes on the whole grid of $c$. If $c$ is the largest spin, this is now a consequence. The paper gives nothing new on the size of the volume gap.
+
+\paragraph{Similar results elsewhere.}
+An operator that is bilinear in the two operators of a family of classical orthogonal polynomials is called an algebraic Heun operator \cite{GVZ2018}. There are Heun operators for the Hahn and the Racah polynomials \cite{VZ2019,BCTVZ2020}. At $T=0$ our operator is of this type, see \eqref{H}. We did not find results on the powers of two in spectra of this kind. To find all integral points on an elliptic curve one uses estimates for linear forms in elliptic logarithms
+\cite{StroekerTzanakis1994,GPZ1994}. Tzanakis treated curves of the form \eqref{curve} directly \cite{Tzanakis1996}.
+
+\paragraph{What is known, and what is new here.}
+Known are the Hahn polynomials, the results of \cite{Last,Exceptions} and the methods for integral points. New to our knowledge are \cref{thm:smallest,thm:offaxis,thm:neighbour,thm:moving,thm:two,thm:largest,thm:even}. A search of the literature did not find them. The search was not exhaustive.
+
+\section{One step in a list}\label{stepsec}
+
+\subsection{The algebras}
+
+We recall the definitions of \cite[Section 2]{Exceptions}. Let $l_1,\dots,l_4$ be numbers and $J\ge0$ such that $N=l_1+\dots+l_4-J$ is an integer, $N\ge0$. We use \eqref{baxter} with these numbers in the place of $a,b,c,d$. One has $\cD s^r=(N-r)(N+2J+1-r)\,s^{r+2}+\cdots$. So every polynomial $p$ of degree at most $N+1$ can be reduced by multiples of $\cD s^r$ with $r<N$ to a linear polynomial $[p]$. The two \emph{end conditions} are $[\cD s^N]=0$. For a spin $l$ let
+\[
+ Z_l(s,w)=\prod_{k=-l}^l(s-w-k),\qquad\Delta_l(w)=\det\big([sZ_l],[Z_l]\big) .
+\]
+Some of the $l_i$ that are spins may be \emph{marked}. Sort the marked spins into two lists, one for each kind, in increasing order. If $l$ stands at the place $i$ of its list and $2l+1\le N$, its length condition is $[w^{i-1}]\Delta_l(w)=0$. For a list $S$ of marked spins let $A_S$ be the quotient of $\mathbb C[X,Y]$ by the end conditions and the length conditions of $S$. A point of $A_S$ has a \emph{solution} $q$, monic of degree $N$ with $\cD q=0$. We often use this fact \cite[Lemma 2.1]{Exceptions}.
+\begin{enumerate}
+\item[(i)] Let $l$ be a spin that is not marked, such that no marked spin of its kind is larger. At a point at which $Z_l$ does not divide $q$, the local algebras of $A_S$ and $A_{S\cup\{l\}}$ are equal.
+\end{enumerate}
+For the outer spins let $A^{(d)}$ be the algebra in which the three spins other than $d$ are marked. Then $V_d\cong A^{(d)}$ as a module over $\mathbb C[X,Y]$, and the true states $W_d$ contain each level once \cite[Section 2.2]{Exceptions}. If all four outer spins are marked, the algebra is $\mathbb C$ at each level, because each solution of the six equations is simple \cite[Theorem 1.1]{Last}. The joint eigenstates at a level are the elements of the local algebra of $A^{(d)}$ that its maximal ideal annihilates, the
+\emph{socle}. So a level is an exception for $d$ if and only if this socle has at least the dimension two. In particular there is no exception if the maximal ideal is generated by one element, because then the local algebra is $\mathbb C[t]/(t^n)$.
+
+\subsection{The step}
+
+\begin{lemma}[One step]\label{step}
+Let $l<h$ be two of the numbers $l_i$, both spins, of the same kind and not marked, with $2h+1\le N$. Suppose that no marked spin of this kind is larger than $l$. Let $\delta_l$ and $\delta_h$ be the length conditions of $l$ and of $h$ if only this one is added to the list $S$. Let $\cD'$ be the operator with $-l-1$ in the place of $l$, and $M_+$, $M_-$ its matrices on the functions on
+\[
+ I=\{l+1,l+2,\dots,h\}\qquad\text{and}\qquad-I=\{-h,\dots,-l-1\},
+\]
+without the terms with a neighbour outside. Then in $A_S$
+\begin{equation}\label{ratio}
+ \delta_h=\gamma\,\delta_l\,\det M_+\,\det M_-
+\end{equation}
+with a number $\gamma\ne0$.
+\end{lemma}
+\begin{proof}
+Both spins get the same place $i$ in the list, because $i-1$ marked spins of this kind are not larger than $l$, and none is larger. Put $\omega(p,p_1)=\det([p],[p_1])$ over $A_S$. By the proof of \cite[Lemma 2.1]{Exceptions} the values $\omega(Z_lp,Z_lp_1)$ with $Z_l=Z_l(s,w)$ are divisible by $w^{i-1}$ for all polynomials $p,p_1$ of degree at most $N-2l$, and
+\begin{equation}\label{form}
+ [w^{i-1}]\,\omega(Z_lp,Z_lp_1)=\delta_l\,\det\big([p]',[p_1]'\big),
+\end{equation}
+where $[\,\cdot\,]'$ is the reduction with $\cD'$ in the degree $N'=N-2l-1$. Now $Z_h(s,w)=Z_l(s,w)\,H(s-w)$ with $H(s)=\prod_k(s-k)$, where $k$ runs through $I$ and $-I$. So
+\[
+ \delta_h=[w^{i-1}]\,\omega\big(Z_l\,sH(s-w),\,Z_l\,H(s-w)\big).
+\]
+Expand $H(s-w)$ in powers of $w$. All degrees here are at most $2(h-l)+1\le N-2l$. Every term $\omega(Z_lp,Z_lp_1)$ is already divisible by $w^{i-1}$, and only $H(s)$ itself contributes. By \eqref{form} $\delta_h=\delta_l\det([sH]',[H]')$.
+
+The sets $I$ and $-I$ are closed under $\cD'$. Indeed $\cP'_+(l+1)=0$, because $\cP'_+$ has the factor $s-l-1$, and $\cP'_-(h)=0$. They are not neighbours of each other. So the matrix of $\cD'$ on the values at all these points has the determinant $\det M_+\det M_-$. The proof of \cite[Lemma 2.2]{Exceptions} uses only that the set of points is closed and that there are at most $N'$ of them. Here there are $2(h-l)\le N'$ points, and the proof gives $\det([sH]',[H]')=\gamma\det M_+\det M_-$.
+\end{proof}
+
+With the leading coefficients of $\cD'$ one finds $\gamma^{-1}=\prod_{k<2(h-l)}(N'-k)(N'+2J+1-k)$.
+
+\begin{proof}[Proof of \cref{thm:moving}, first part]
+It is enough to take $l<h$ that are neighbours in the list of the outer spins of this kind, with $l$ the last of its copies and $h$ the first one. Let $S$ contain all outer spins of the other kind and those of this kind before $l$. To get $A^{(l)}$ from $A_S$ one adds the condition $\delta_h$ and then the later ones. To get $A^{(h)}$ one adds $\delta_l$ and then the same later ones, because $l$ and $h$ take the same place. By \eqref{ratio} $\delta_h$ is a multiple of $\delta_l$. So $A^{(h)}$ is a quotient of $A^{(l)}$.
+If $2h+1>N$, then $h$ and the later spins have no conditions, and the statement is still true.
+\end{proof}
+
+We draw two conclusions. Let $d$ be the spin that is left out, and if there are copies of it, let it be the last one.
+
+\begin{lemma}[When one can stop]\label{stop}
+If at a level $Z_h$ does not divide $q$ for any outer spin $h>d$ of the kind of $d$, then the level is not an exception for $d$.
+\end{lemma}
+\begin{proof}
+Mark all spins of the other kind and those of the kind of $d$ that are not larger than $d$, except $d$ itself. Let $S$ be this list. By (i), applied in increasing order, the remaining marks do not change the local algebra at this level, whether $d$ is marked before them or not. So locally $A^{(d)}=A_S$, and the algebra with all four marks is $A_S/(\delta_d)$ or $A_S$. It is $\mathbb C$. So the maximal ideal of $A^{(d)}$ is generated by one element or is zero.
+\end{proof}
+
+\begin{lemma}[When nothing changes]\label{same}
+Let $h$ be the next larger outer spin of the kind of $d$, and $I=\{d+1,\dots,h\}$. Suppose that at a level $\det M_+\det M_-\ne0$ for the operator with $-d-1$ in the place of $d$. Then the level is an exception for $d$ if and only if it is one for $h$.
+\end{lemma}
+\begin{proof}
+Let $2h+1\le N$. By \eqref{ratio} $\delta_h$ and $\delta_d$ generate the same ideal in the local algebra, and the rest of the conditions is the same. So the local algebras of $A^{(d)}$ and $A^{(h)}$ are equal. If $2h+1>N$, then neither $Z_h$ nor $Z_f$ for a larger spin $f$ divides $q$. By \cref{stop} there is no exception for $d$ and none for $h$.
+\end{proof}
+
+\subsection{\texorpdfstring{Levels with $T\ne0$}{Levels with T not zero}}
+
+At a level $X$ is imaginary and $Y$ is real. The degree of $q$ is fixed, so $q(-s)=(-1)^N\overline{q(\bar s)}$ by uniqueness.
+
+\begin{lemma}[The ray above the largest spin]\label{ray}
+Let $f$ be the largest outer spin. At a level with $T\ne0$ one has $q(f)\ne0$.
+\end{lemma}
+\begin{proof}
+Let $q(f)=0$. For $j=f+1,f+2,\dots$ the number $\cP_-(j)$ is positive. So there are positive numbers $w_j$ with $w_{j+1}\cP_+(j+1)=w_j\cP_-(j)$. Multiply $\cD q(j)=0$ by $w_j\overline{q(j)}$ and sum over $f<j\le R$. At the lower end $q(f)=0$. The other neighbours combine to real numbers, except at the upper end. The imaginary part is
+\[
+ \Is X\sum_{f<j\le R}j\,w_j|q(j)|^2=w_R\cP_-(R)\,\Is\big(\overline{q(R)}\,q(R+1)\big).
+\]
+Let $\Sigma=a+b+c+d$. Since $w_{j+1}/w_j=1-(2\Sigma+4)/j+O(j^{-2})$, we have $w_R=O(R^{-2\Sigma-4})$. On the right side we may replace $q(R+1)$ by $q(R+1)-q(R)=O(R^{N-1})$. So it is $O(R^{2N-1-2\Sigma})=O(R^{-2J-1})$ and tends to zero. But the sum on the left increases and is not zero, because $q$ is a polynomial and not zero. So $X=0$.
+\end{proof}
+
+\begin{lemma}[Positive intervals]\label{positive}
+Consider a level with $T\ne0$. Let $h$ be the next larger outer spin of the kind of $d$, and let $e\le f$ be the other two outer spins. If $e<j<f$ for all $j=d+1,\dots,h-1$, then $\det M_+\det M_-\ne0$ for the operator with $-d-1$ in the place of $d$.
+\end{lemma}
+\begin{proof}
+Here $\cP'_-(j)=(j+d+1)(j-h)(j-e)(j-f)>0$ and $\cP'_+(j+1)=(j-d)(j+1+h)(j+1+e)(j+1+f)>0$ for $d<j<h$. So there are positive numbers $w_j$ on $I$ with $w_{j+1}\cP'_+(j+1)=w_j\cP'_-(j)$. If $M_+v=0$, multiply by $w_j\overline{v_j}$ and sum. As before the imaginary part is $\Is X\sum_jj\,w_j|v_j|^2=0$. So $v=0$. For $M_-$ use the reflection $s\mapsto-s$.
+\end{proof}
+
+If $h=d+1$, there is no $j$, and the lemma says that $\tau(\pm h)\ne0$. This is clear since $X\ne0$ is imaginary.
+
+\begin{proof}[Proof of \cref{thm:smallest}, part 1]
+Suppose that $d$ is not smaller than each of the other three spins. Then one of them, say $e$, satisfies $e\le d$.
+
+\emph{Let $T\ne0$.} At most two outer spins are larger than $d$. If none of them is of the kind of $d$, use \cref{stop}. Otherwise let $h$ be the next one. If $h$ is the largest of all outer spins, then $q(h)\ne0$ by \cref{ray}, and by \cref{stop} there is no exception. Otherwise the fourth spin $f$ is larger than $h$. For $d<j<h$ we have $e<j<f$. By \cref{positive,same} we may leave out $h$ instead of $d$. Now at most $f$ is larger, and $q(f)\ne0$. So \cref{stop} applies to $h$, and there is no exception.
+
+\emph{Let $T=0$.} Let $l$ be the smallest outer spin. Then a copy of $l$ is among the three spins that are not left out. If $2l+1>N$, there are no length conditions at all, no $Z_h$ divides $q$, and \cref{stop} applies. Otherwise $l$ is the first one in its list, and by \cite[Lemma 2.2]{Exceptions} its condition is $\det M_l=0$, where $M_l$ is the matrix of $\cD$ on the grid of $l$. For $-l\le j<l$ we have $\cP_-(j)>0$, since $j$ is smaller than all four spins, and $\cP_+(j+1)>0$. So for
+$X=0$ the matrix $M_l$ is similar to a real symmetric tridiagonal matrix whose entries next to the diagonal are not zero. Its eigenvalue zero is simple, and $Y$ enters as a multiple of the identity. So $\det M_l$ has a simple zero in $Y$ at our level. Hence the maximal ideal of the local algebra of $A^{(d)}$ is generated by $X$, and there is no exception.
+\end{proof}
+
+\begin{corollary}\label{singular}
+At an exception for $d$ let $a$ be the next larger outer spin of the kind of $d$. Then $a$ exists, $q$ vanishes on the grid of $a$, and $\det M_+\det M_-=0$ for $I=\{d+1,\dots,a\}$. If $T=0$, then the matrix $M$ of $\cD$ on $I$ is singular, and so is the matrix $M_d$ of $\cD$ on the grid of $d$.
+\end{corollary}
+\begin{proof}
+By \cref{stop} there is an outer spin $h>d$ of this kind such that $Z_h$ divides $q$. Then $Z_a$ divides $q$, too. If the determinants were not zero, the level would be an exception for $a$ by \cref{same}. But $a$ is not the smallest spin. For $X=0$ the reflection carries $M_+$ into $M_-$. The matrices $M_+$ and $M$ have the same diagonal and the same products of opposite entries, because $(j-d)(j+1+d)$ does not change if $d$ becomes $-d-1$. So their determinants are equal. Finally $d$ is the first spin in its list. The condition
+$\det M_d=0$ holds at each level at which $2d+1\le N$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:offaxis}]
+By \cref{thm:smallest}, part 1, all other spins are larger than $d$. If $a$ were the largest outer spin, then $q(a)\ne0$ by \cref{ray}, against \cref{singular}. So $a<f$.
+
+\emph{Part 1.} Suppose that one of the three spins is at most $d+1$. If $a=d+1$, then $I$ has only one element. If $a>d+1$, then the small one is of the other kind, and it is $e=d+\half$. Then $e<j<f$ for all $j=d+1,\dots,a-1$. In both cases $\det M_+\det M_-\ne0$ by \cref{positive}. This contradicts \cref{singular}.
+
+\emph{Part 2.} We know that $q(a)=0$. Suppose that no number $j$ of the kind of $a$ satisfies $\max(a,e)<j<f$. Then $\cP_-(j)=(j-d)(j-a)(j-e)(j-f)\ge0$ for all such $j>a$, and it is zero only for $j=e$ and $j=f$. Consider a maximal set $\{j_0+1,j_0+2,\dots\}$ of numbers of this kind above $a$ that is cut at these zeros. It begins at $a+1$, $e+1$ or $f+1$, and it ends at $e$, at $f$, or not at all. If $q(j_0)=0$, then the sum in the proof of \cref{ray} over this set has no term at the lower end. At the upper end $\cP_-$ is zero, or there
+is the limit from before. So $q$ vanishes on the whole set. Start with $j_0=a$ and go on from one set to the next. Then $q$ vanishes at all numbers of this kind above $a$. This is impossible.
+\end{proof}
+
+\section{The next spin is one larger}\label{nextsec}
+
+In this section $a=d+1$. Let $b\le c$ and $G=C_b+C_c-C_J$. We use the operator of two spins
+\begin{equation}\label{T}
+ \cT p(s)=(s+b)(s+c)\,p(s-1)+(s-b)(s-c)\,p(s+1)-(2s^2-G)\,p(s) .
+\end{equation}
+It preserves the parity, and $\cT s^r=(C_{b+c-r}-C_J)\,s^r+\cdots$. For $0\le r\le2b$ let $\pi_r$ be the monic polynomial of degree $r$ that is an eigenfunction of $\cT$. It is a multiple of a Hahn polynomial \cite[Section 9.5]{KLS2010}, it does not depend on $J$, and
+\begin{equation}\label{rec}
+ s\,\pi_r=\pi_{r+1}+\gamma_r\,\pi_{r-1},\qquad\gamma_r=\frac{r\,(2b-r+1)(2c-r+1)(2b+2c-r+2)}{4\,(2b+2c-2r+1)(2b+2c-2r+3)} .
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:neighbour}]
+Let $0\le n\le2b$ and $\pi_n(a)=0$. Then $c-b\le J\le b+c$, and \eqref{nlevel} is an exception by \cite[Theorem 1.2]{Exceptions}.
+
+Conversely, consider an exception for $d$. By \cref{thm:offaxis} $T=0$, since $a$ is not larger than $d+1$. By \cref{thm:smallest} $b,c>d$. By \cref{singular} the number $-\tau(a)$, which is the matrix on $I=\{a\}$, is zero. With $C_a+C_d=2a^2$ this means $Y=a^2G$, and
+\[
+ \tau(s)=(s^2-a^2)(2s^2-G).
+\]
+The solution $q$ is divisible by $Z_a$. So $N=2a-1+n\ge2a+1$, and $n\ge2$.
+
+\emph{We have $n\le2b$.} Suppose that $n>2b$, so $J<c-b$. Then $C_{b+c-r}-C_J>0$ for $0\le r\le2b$. These are the eigenvalues of $\cT$ on the functions on the grid of $b$. There are positive numbers $w_j$ on this grid with $w_{j+1}(j+1+b)(j+1+c)=w_j(j-b)(j-c)$, and $\cT$ is symmetric for them. So it is positive definite. If $d$ is replaced by $-d-1=-a$, the operator $\cD$ becomes $(s^2-a^2)\,\cT$. The determinant on a grid, without the terms with a neighbour outside, does not change, as in \cref{singular}.
+
+If $b$ is of the kind of $d$, take the grid of $d$. It is a part of the grid of $b$. So $\det M_d$ is the product of the numbers $j^2-a^2\ne0$ with a principal minor of $\cT$, and it is not zero. This contradicts \cref{singular}. If $b$ is of the other kind, it is the first spin in its list, and $2b+1\le N$. Its length condition is $\det M_b=0$. But $\det M_b$ is the product of the numbers $j^2-a^2\ne0$ and $\det\cT\ne0$. This is a contradiction, too.
+
+So $0\le n\le2b$, and \cite[Theorem 1.2]{Exceptions} applies. Its last statement says that our level is not an exception if $\pi_n(a)\ne0$. The statement on the kinds of $b$ and $c$ is \cref{prop:odd}.
+\end{proof}
+
+\begin{proposition}{An odd number}{odd}
+Let $b$ and $c$ be of the same kind and $a>0$ of the other kind. Then $\pi_n(a)\ne0$ for $0\le n\le2b$.
+\end{proposition}
+\begin{proof}
+Put $P_r(z)=2^r\pi_r(z/2)$. Then $zP_r=P_{r+1}+4\gamma_rP_{r-1}$. The denominator of $4\gamma_r$ is odd, because $2b+2c$ is even. For even $r$ the numerator is even. For odd $r$ it is congruent to $2b\cdot2c$ modulo two. Let $\varepsilon\in\{0,1\}$ be the parity of $2b$ and of $2c$. By induction
+\[
+ P_{2i}\equiv(z^2+\varepsilon)^i,\qquad P_{2i+1}\equiv z\,(z^2+\varepsilon)^i\pmod2,
+\]
+where the coefficients are fractions with odd denominators. Insert $z=2a$. Its parity is not $\varepsilon$, so $z^2+\varepsilon$ is odd. So $P_{2i}(2a)\ne0$. The polynomial $P_{2i+1}$ is odd. So $P_{2i+1}=z\widetilde P$ with $\widetilde P\equiv(z^2+\varepsilon)^i$, and $P_{2i+1}(2a)\ne0$.
+\end{proof}
+
+\paragraph{The number $k$.}
+At an exception of \cref{thm:neighbour} the number $k$ in \eqref{map} has an explicit formula \cite[eq.~(1.11)]{Exceptions}. If $b\le c$ and $b$ is of the kind of $a$, then $a(a+1)\le k\le ab$. We had one example with $k<a(a+1)$, namely $(a,b,c)=(\frac32,2,\frac{17}2)$ and $J=\frac{15}2$, where $n=3$.
+
+\begin{proposition}{Degree three}{cubic}
+Let $\pi_n(a)=0$ with $n\le3$. Then $k\ge a(a+1)$, except in this example. For $n=3$ and $\sigma=b+c$ one has
+\begin{equation}\label{kdiff}
+ k-a(a+1)=\frac{\big((a-2)\,\sigma+3\big)\big((5a+1)\,\sigma-6a\big)}{9\,(\sigma-1)(\sigma-2)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \cite[eq.~(3.3)]{Exceptions} $a<b\le c$. Let $\lambda_r=C_{\sigma-r}-C_J$. For $n=2$ we have $\gamma_1=a^2$ and $k=a^2\lambda_0/\lambda_1=a^2(2\sigma-1)/(\sigma-1)$. Since $a\ge1$, this is larger than $2a^2\ge a(a+1)$. For $n=3$ we have $a^2=\gamma_1+\gamma_2$, $\pi_2(a)=\gamma_2$ and
+\[
+ k=\lambda_1\Big(\frac{\gamma_1}{\lambda_0}+\frac{\gamma_2}{\lambda_2}\Big),\qquad\lambda_0=6(\sigma-1),\quad\lambda_1=2(2\sigma-3),\quad\lambda_2=2(\sigma-2).
+\]
+With $\gamma_1=\frac{bc}{2\sigma-1}$ and $(2\sigma-3)\,a^2=3bc-\sigma$ one gets \eqref{kdiff}. The second factor is positive. The first one can only be negative for $a<2$. For $a=1$ the equation for $a^2$ is $(b-1)(c-1)=0$, and this is impossible. For $a=\frac32$ it is $(6b-11)(6c-11)=40$. Both factors are positive and congruent to one modulo three. So they are $1\cdot40$ or $4\cdot10$, and $\sigma$ is $\frac{21}2$ or $6$. The first factor of \eqref{kdiff} is $3-\sigma/2$.
+\end{proof}
+
+The second solution $(\frac32,\frac52,\frac72)$ has $k=a(a+1)$. For $b$ of the other kind the zero $a$ of $\pi_n$ lies between two points of the grid of $b$. There are infinitely many of these, for instance
+\[
+ a=\tfrac32h,\qquad b=\tfrac12(3h^2+1),\qquad c=\tfrac12(27h^4-12h^2+2),\qquad n=3\qquad(h=1,3,5,\dots).
+\]
+The example above is $h=1$.
+
+\begin{proof}[Proof of \cref{thm:moving}, second part]
+At an exception of \cref{thm:neighbour} the local algebra of $A^{(d)}$ is the one on the left side of \eqref{map} \cite[Theorem 1.2]{Exceptions}. There it is shown, too, that $Z_b$ and $Z_c$ do not divide $q$. So in the proof of the first part, with $l=d$ and $h=a$, locally $A^{(d)}=A_S/(\delta_a)$ and $A^{(a)}=A_S/(\delta_d)$, and $A^{(a)}=A^{(d)}/(\delta_d)$. Up to a factor $\delta_d$ is $\det M_d$. It is even in $x$, because $s\mapsto-s$ changes the sign of $X$. It vanishes at the level, and its
+derivative with respect to $y$ is not zero, since $d$ is the smallest spin. So in the local algebra $\delta_d=\epsilon y+\zeta x^2$ with a unit $\epsilon$ and a number $\zeta$. The ideal $(\delta_d)$ contains $y\delta_d$, which is a nonzero multiple of $y^2=-kx^2$. So it contains $x^2$ and then $y$. Hence $A^{(a)}=\mathbb C[x]/(x^2)$. If $b$ or $c$ is left out, then the spins $d$ and $a$ are marked. Since $Z_b,Z_c$ do not divide $q$, the local algebra is that of all four marks, and this is $\mathbb C$.
+\end{proof}
+
+The same argument works for every exception in \cite[Theorem 1.3]{Exceptions} and for those of \cref{thm:even}. There the algebra on $V_d$ may be larger, but $A^{(a)}=\mathbb C[x]/(x^2)$ by \cite[Lemma 4.4]{Exceptions}.
+
+\section{Powers of two}\label{powersec}
+
+We prove \cref{thm:two}. So $T=0$, and $d$, $a=d+g$ are of one kind and $b,e$ of the other. The sums $a+d$ and $w=b+e$ are integers.
+
+\subsection{From positions to spins}
+
+Let $v=d$ and $E=\{-d,\dots,d\}$, or $v=-d-1$ and $E=\{\pm(d+1),\dots,\pm a\}$. Let $\cD_v$ be the operator $\cD_0$ with $v$ in the place of $d$. In both cases the functions on $E$ are closed under $\cD_v$. In the first case its matrix is $D$. In the second case the even functions on $E$ and the odd ones are two copies of the functions on $\{d+1,\dots,a\}$. On each copy the characteristic polynomial of $\cD_v$ is that of $M$, because the diagonal and the products of opposite entries are the same.
+
+Consider the operator of the two spins $a$ and $v$ and the multiplication with $2s$,
+\[
+ Lf(s)=(s+a)(s+v)\,f(s-1)+(s-a)(s-v)\,f(s+1)+(C_a+C_v-2s^2)\,f(s),\qquad Zf(s)=2s\,f(s).
+\]
+Put $\lambda_r=r(r+1)$ for all integers $r$. Then $Ls^j=\lambda_{a+v-j}\,s^j+\cdots$. For an integer $r\le a+v$ let $p_r$ be the polynomial of degree $a+v-r$ in $s$ with $Lp_r=\lambda_rp_r$ that is monic in the variable $2s$ and even or odd. It exists and is unique, because $\lambda_r=\lambda_{r'}$ with $r\ne r'$ only holds for $r'=-1-r$, and then the degrees have different parities. The formula \eqref{rec} is an identity of rational functions of $b$ and $c$. With $a,v$ in their place it says
+\begin{equation}\label{link}
+ Zp_r=p_{r-1}+B_{r+1}\,p_{r+1},\qquad B_r=\frac{\big((a+d+1)^2-r^2\big)\big(r^2-g^2\big)}{4r^2-1} .
+\end{equation}
+Both values of $v$ give the same numbers $B_r$. We have $B_{-r}=B_r$, and $B_r=0$ for $r=\pm g$ and $r=\pm(a+d+1)$.
+
+The functions on $E$ have the basis $p_r$ with
+\begin{equation}\label{ranges}
+ g\le r\le a+d\quad\text{for }v=d,\qquad-g\le r\le g-1\quad\text{for }v=-d-1 .
+\end{equation}
+These are the polynomials of degree less than the number of points in $E$. The next polynomial $p_{g-1}$ or $p_{-g-1}$ is zero on $E$. Indeed, $\prod_{k\in E}(2s-2k)$ has the same degree and parity. Its image under $L$ vanishes on $E$ and does not have a larger degree, so it is an eigenfunction.
+
+\begin{lemma}[A Heun operator]\label{heun}
+With $w=b+e$ and $K=C_w-C_J$
+\begin{equation}\label{H}
+ 2\cD_v+2be\,(C_a+C_d)=\tfrac12\Big((Z^2+4be)\,L+K\,Z^2+w\,Z(ZL-LZ)\Big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $S_\pm$ be the two parts of $L$ that contain $f(s\pm1)$. Then $ZS_--S_-Z=2S_-$ and $ZS_+-S_+Z=-2S_+$. So the right side contains $S_-$ with the factor $2s^2+2be+2ws=2(s+b)(s+e)$, and $S_+$ with the factor $2(s-b)(s-e)$. This agrees with the left side. For the terms without a shift one uses $C_v=C_d$ and $C_b+C_e+2be=C_w$.
+\end{proof}
+
+One has $Z(ZL-LZ)=\half(Z^2L-LZ^2)+2L+Z^2-2(C_a+C_d)$. So \eqref{H} is bilinear in $L$ and $Z^2$, and this is an algebraic Heun operator in the sense of \cite{GVZ2018,BCTVZ2020}. Call it $H$. By \eqref{link} it changes $r$ only by $0$ and $\pm2$. The coefficients of $p_r$, $p_{r-2}$ and $p_{r+2}$ in $Hp_r$ are
+\begin{equation}\label{entries}
+\begin{aligned}
+ &2be\,\lambda_r+\half(B_r+B_{r+1})(\lambda_r+K)+w\big(rB_r-(r+1)B_{r+1}\big),\\
+ &\half(\lambda_r+K)+wr\qquad\text{and}\qquad B_{r+1}B_{r+2}\Big(\half(\lambda_r+K)-w(r+1)\Big).
+\end{aligned}
+\end{equation}
+
+\subsection{One line of integers}
+
+The even and the odd $r$ do not mix. Replace each odd $r$ by the even number $-1-r$. Since $\lambda_{-1-r}=\lambda_r$ and $B_{-r}=B_r$, the diagonal entry in \eqref{entries} does not change, and the product of the two entries between $r$ and $r+2$ becomes that between $-3-r$ and $-1-r$. So the characteristic polynomial stays the same if we use only even $r$, in the following way. For $v=d$ the odd $r$ in $[g,a+d]$ move to $[-a-d-1,-g-1]$. For $v=-d-1$ the interval $[-g,g-1]$ is mapped to itself. Its even numbers belong to one copy of the functions on
+$\{d+1,\dots,a\}$, since $p_r$ has the parity of $a+v-r$.
+
+Put $r=2t$ and multiply the basis vector with $2^t$. We get one tridiagonal matrix on all integers $t$. Its entries in the column $t$ are, with $r=2t$,
+\begin{equation}\label{matrix}
+\begin{aligned}
+ t\to t&:\quad2be\,\lambda_r+\half(B_r+B_{r+1})(\lambda_r+K)+w\big(rB_r-(r+1)B_{r+1}\big),\\
+ t\to t-1&:\quad\lambda_r+K+2wr,\\
+ t\to t+1&:\quad\half B_{r+1}B_{r+2}\Big(\half(\lambda_r+K)-w(r+1)\Big).
+\end{aligned}
+\end{equation}
+We cut the line of the numbers $r$ directly below the four numbers $-a-d-1$, $-g$, $g$ and $a+d+1$. At each cut the entry $t\to t+1$ is zero, because $r+1$ or $r+2$ is one of $\pm g,\pm(a+d+1)$. Between the cuts there are three blocks. The two outer ones together have the characteristic polynomial of $2D+2be(C_a+C_d)$, and the inner one has that of $2M+2be(C_a+C_d)$.
+
+\subsection{One digit after the other}
+
+Let $\mathbb Z_2$ be the ring of 2-adic integers. By a \emph{series} we mean a power series in $t$ with coefficients in $\mathbb Z_2$ that tend to zero. Modulo every power of two it is a polynomial, and it has a value in $\mathbb Z_2$ at each integer $t$. A congruence between series is meant for all coefficients. If $\phi$ is a series and $h\ne0$ an integer, then $\phi(t+h)$ and $(\phi(t+h)-\phi(t))/h$ are series. A series that is congruent to one modulo two has an inverse.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
+ \begin{scope}[shift={(-4.1,0)}]
+  \draw[esPlotGrey] (-3.3,0)--(3.3,0);
+  \foreach \t in {-2.5,-1.5,.5,1.5}{}
+  \foreach \t/\l in {-2/-2,1/1,2/2}{\fill[esPlotBlue] (\t*1.1,0) circle (3.4pt); \node[esPlotInk,below] at (\t*1.1,-.15) {$\l$};}
+  \foreach \t/\l in {-1/-1,0/0}{\fill[esPlotWine] (\t*1.1,0) circle (3.4pt); \node[esPlotInk,below] at (\t*1.1,-.15) {$\l$};}
+  \foreach \x in {-2.75,-1.65,.55,2.75}{\draw[esPlotInk,dashed] (\x,-.55)--(\x,.55);}
+  \node[esPlotInk] at (-2.2,.8) {$D$}; \node[esPlotInk] at (-.55,.8) {$M$}; \node[esPlotInk] at (1.65,.8) {$D$};
+  \node[esPlotInk] at (0,-1.1) {$t$};
+ \end{scope}
+ \begin{scope}[shift={(4,1.3)}]
+  \coordinate (r) at (0,0); \coordinate (e) at (-1.5,-.8); \coordinate (o) at (1.5,-.8);
+  \coordinate (e0) at (-2.4,-1.6); \coordinate (e2) at (-.7,-1.6); \coordinate (o1) at (.9,-1.6); \coordinate (o3) at (2.2,-1.6);
+  \coordinate (e22) at (-1.2,-2.4); \coordinate (e26) at (-.2,-2.4);
+  \draw[esPlotInk] (r)--(e) (r)--(o) (e)--(e0) (e)--(e2) (o)--(o1) (o)--(o3) (e2)--(e22) (e2)--(e26);
+  \foreach \p in {r,e,o,e2}{\fill[esPlotInk] (\p) circle (1.3pt);}
+  \foreach \p/\l in {e0/0,o3/-1}{\fill[esPlotWine] (\p) circle (3.4pt); \node[esPlotInk,below] at ([yshift=-2pt]\p) {$\l$};}
+  \foreach \p/\l in {o1/1,e22/2,e26/-2}{\fill[esPlotBlue] (\p) circle (3.4pt); \node[esPlotInk,below] at ([yshift=-2pt]\p) {$\l$};}
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:tree}%
+\schemcap{FIG.\ \theesfig}{The case $d=1$, $a=3$. Left: the integers $t$ of the three eigenvalues of $D$ and the two of $M$, with the four cuts. Right: the same integers in the tree of binary digits. Two eigenvalues of $16D$ or $16M$ differ by a number with the exponent $3$ plus the number of common digits, starting from the last one. So the six differences between $D$ and $M$ have the exponents $3,4,4,3,3,4$, and the sum is $21$.}
+
+\begin{lemma}[The matrix modulo two]\label{modtwo}
+The entries \eqref{matrix} are series in $t$. Modulo two, the diagonal is $t+\gamma$ with a constant $\gamma$, and the other two entries are zero.
+\end{lemma}
+\begin{proof}
+The denominator of $B_{2t+i}$ is $4(2t+i)^2-1$, and it has an inverse. So $B_{2t+i}$ is a series. The number $K$ is even, $\lambda_{2t}=2t(2t+1)$, and $w$ is an integer. So all entries are series, and the second one is even. For the other two we distinguish two cases.
+
+If $d$ is an integer, then $a+d+1=2d+g+1$ and $g$ have different parities. For each $i$ one of the two factors in the numerator of $B_{2t+i}$ is a difference of squares of two numbers of the same parity. So $B_{2t+i}$ is divisible by four, and the third entry by eight. Since $2b$ and $2e$ are odd, $2be\,\lambda_{2t}=4be\,(2t^2+t)\equiv t$, and the diagonal is congruent to $t$.
+
+If $d$ is a half-integer, then $a+d+1$ and $g$ have the same parity. If $i$ has this parity, both factors are divisible by four. If not, both are odd. So one of $B_{2t+1},B_{2t+2}$ is divisible by $16$, and the third entry by eight. Of $B_{2t}$ and $B_{2t+1}$ one is zero and the other is one modulo two. Here $2be\,\lambda_{2t}$ is even. So the diagonal is congruent to $\half(\lambda_{2t}+K)-wB_{2t+1}\equiv t+\half K-wB_{2t+1}$, and the last two terms are constant modulo two.
+\end{proof}
+
+\begin{lemma}[Digits]\label{digits}
+Let a tridiagonal matrix on all integers have series as its entries, with the diagonal $t+\gamma$ and the other entries zero modulo two. Then there is a series $f\equiv t+\gamma$ modulo two with the following property. If $p\le q$ are integers such that the entries $p-1\to p$ and $q\to q+1$ are zero, then the block of the matrix on $p\le t\le q$ has the eigenvalues $f(p),f(p+1),\dots,f(q)$.
+\end{lemma}
+\begin{proof}
+We use matrices $(F_h(t))$ on the integers, where $F_h$ is the entry $t\to t+h$ and a series. We always require that modulo each power of two only finitely many $F_h$ are not zero. Then products are defined. If all entries $t\to t+h$ with $t\le q<t+h$ vanish, we say that the matrix respects the cut at $q$. This is so for products and inverses, too. For a matrix that respects the cuts at $p-1$ and $q$ the block on $[p,q]$ is a homomorphism. So if we conjugate with such matrices, the eigenvalues of the block do not change.
+
+We claim that for each $i\ge0$ the matrix can be conjugated to one with a diagonal $\phi\equiv t+\gamma$ modulo two in which all other entries have $h=2^ik$ with $k\ne0$, and $F_{2^ik}$ is divisible by $2^{i+|k|}$. For $i=0$ this is the hypothesis. Let it be true for $i$. Write the matrix as $\phi+F+O$, where $O$ contains the entries with odd $k$ and $F$ those with even $k\ne0$. Put
+\[
+ U_h(t)=-\frac{O_h(t)}{\phi(t+h)-\phi(t)}\qquad(h=2^ik,\;k\text{ odd}).
+\]
+Since $\phi=t+\gamma+2\psi$ with a series $\psi$, the denominator is $h$ times a series that is one modulo two. So $U_h$ is a series and divisible by $2^{|k|}$. It vanishes where $O_h$ vanishes. So $U$ respects the cuts. By construction $\phi U-U\phi=-O$, and a short calculation gives
+\[
+ (1+U)^{-1}(\phi+F+O)(1+U)=\phi+F+(1+U)^{-1}(FU-UF+OU).
+\]
+Every product in the last term has at least two factors with $h\ne0$. By the triangle inequality its part with $h=2^ik$ is divisible by $2^{i+|k|}$, and its diagonal part by $2^{i+2}$. So the new matrix has the same form, with a new $\phi$ that is the same modulo two. Moreover, if all $O_h$ are divisible by $2^{i+m}$ with $m\ge1$, then $U$ is divisible by $2^m$. Since $F$ is divisible by $2^{i+2}$, the new odd part is divisible by $2^{i+m+1}$. If we repeat this, the product of the matrices $1+U$ converges, and in the limit the odd part is zero.
+The entries that remain have $h=2^{i+1}k'$ and are divisible by $2^{i+2|k'|}$, and $i+2|k'|\ge i+1+|k'|$. This proves the claim for $i+1$.
+
+The matrices of the claim change from $i$ to $i+1$ only by multiples of $2^{i}$. So they converge to a diagonal matrix $f$, and the characteristic polynomial of each block is the limit.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:two}]
+Take $f$ from \cref{digits} for the matrix \eqref{matrix}. Write $f=t+\gamma+2\psi$. Then $f(t)-f(u)=(t-u)(1+2\psi_1)$ with $\psi_1\in\mathbb Z_2$, and this is \eqref{isometry}. To each $r\in[g,a+d]$ and each $u\in[0,g-1]$ belongs one integer $t_r$, $t_u$, namely half of the even one of the two numbers $r,-1-r$. The eigenvalues of $16D$ are $8f(t_r)$ up to a common constant, and those of $16M$ are $8f(t_u)$ up to the same constant. Since $\lambda_r=\lambda_{2t_r}$,
+\[
+ C_r-C_u=2(t_r-t_u)\big(2t_r+2t_u+1\big),
+\]
+and so the difference of two eigenvalues has the exponent $3+\nu(t_r-t_u)=2+\nu(C_r-C_u)$. The product of all of them is the resultant up to the sign. The same argument shows that the eigenvalues of each matrix are different. The entries of $16D$ and $16M$ may be taken from \eqref{baxter}. They are integers, since $4(s+a)(s+b)(s+e)(s+d)$, $4\kappa$ and $2s$ are integers.
+\end{proof}
+
+\begin{corollary}\label{twotwo}
+If exactly one of the spins $a,b,c$ is of the kind of $d$, there is no exception for $d$ with $T=0$.
+\end{corollary}
+\begin{proof}
+Let $a$ be this spin. At an exception with $T=0$ one has $a>d$, and the matrices of $\cD=\cD_0-Y$ on the grid of $d$ and on $\{d+1,\dots,a\}$ are both singular by \cref{singular}. So $Y$ is a common eigenvalue of $D$ and $M$. Since $a+d$ and $b+c$ are integers, $J$ is an integer, and \cref{thm:two} excludes this.
+\end{proof}
+
+\section{The largest spin}\label{largesec}
+
+Let $c$ be the largest outer spin, or one copy of it, and consider a level at which the solution $q$ vanishes on the grid of $c$. Then $q(c)=0$, and $T=0$ by \cref{ray}. So $q$ is real. Let $\cD'$ be the operator with $-c-1$ in the place of $c$, and $N'=N-2c-1$. By \cite[Lemma 2.1]{Exceptions} $q=Z_cR$ with $\cD'R=0$.
+
+\begin{lemma}[A simple point]\label{field}
+Mark nothing. Then the local algebra for the numbers $a,b,d,-c-1$ at our point is $\mathbb C$.
+\end{lemma}
+\begin{proof}
+Consider a deformation of the first order $(\dot x,\dot y)$ of the point for which the end conditions hold. The solution changes by some $\dot R$ of degree less than $N'$, and
+\[
+ \cD'\dot R=(\dot xs+\dot y)\,R .
+\]
+For $j=c+1,c+2,\dots$ we have $\cP'_+(c+1)=0$, $\cP'_-(j)>0$ and $\cP'_+(j+1)>0$. Take positive numbers $w_j$ with $w_{j+1}\cP'_+(j+1)=w_j\cP'_-(j)$. Here $w_{j+1}/w_j=1-\rho/j+O(j^{-2})$ with $\rho=2(a+b+d-c-1)+4=2N'+2J+4$. So $w_j=O(j^{-2N'-2J-4})$. Multiply by $w_jR(j)$ and sum over $c<j\le j_1$. Since $\cD'R=0$ and the matrix is symmetric for these weights, only the upper end contributes to the left side. This contribution is
+\[
+ w_{j_1}\cP'_-(j_1)\big(R(j_1)\dot R(j_1+1)-\dot R(j_1)R(j_1+1)\big)=O\big(j_1^{-2N'-2J+2N'-1}\big),
+\]
+and it tends to zero. Hence
+\[
+ \dot x\sum_{j>c}j\,w_jR(j)^2+\dot y\sum_{j>c}w_jR(j)^2=0,
+\]
+and both sums converge and are positive. On the numbers $j<-c$ we get the same with $-\dot x$, since $R$ is even or odd. So $\dot x=\dot y=0$. The maximal ideal is equal to its square, and it is zero.
+\end{proof}
+
+\begin{lemma}[No second grid]\label{second}
+The quotient $R=q/Z_c$ is not divisible by $Z_l$ for any of the other three outer spins $l$.
+\end{lemma}
+\begin{proof}
+Suppose that $Z_l$ divides $R$. We may take for $l$ the smallest of the three spins of its kind. At our level all length conditions hold, and $l$ is the first one in its list. So $\det M_l=0$ by \cite[Lemma 2.2]{Exceptions}. The matrix $M'_l$ of $\cD'$ on the grid of $l$ has the same determinant.
+
+Let $\cD''$ be the operator in which both $c$ and $l$ are replaced, and $R=Z_lR_1$. Then $\cD''R_1=0$ and $\cD'(Z_lp)=Z_l\cD''p$ for all $p$. By \cref{field} the map $(\dot x,\dot y)\mapsto[(\dot xs+\dot y)R]'$ is injective, where $[\,\cdot\,]'$ is the reduction with $\cD'$. So its image is all linear polynomials. But $(\dot xs+\dot y)R_1=\cD''p+\varrho$ with a linear polynomial $\varrho$, and so $[(\dot xs+\dot y)R]'=[Z_l\,\varrho]'$. Hence $[sZ_l]'$ and $[Z_l]'$ are independent. By \cite[Lemma 2.2]{Exceptions} $\det M'_l\ne0$. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:largest}]
+Let $S$ be the list of $a,b,d$, so $A_S=A^{(c)}$. If $Z_c$ does not divide $q$, then by (i) in \cref{stepsec} the local algebra of $A^{(c)}$ is that of all four marks, and this is $\mathbb C$.
+
+Now let $Z_c$ divide $q$. Let $A'_S$ be the algebra with the same marks for the numbers $a,b,d,-c-1$. By \cite[eq.~(2.3)]{Exceptions} the local dimension of $A^{(c)}$ is one more than that of $A'_S$. By \cref{second} the polynomials $Z_a,Z_b,Z_d$ do not divide $R$. So by (i) the marks do not change the local algebra of \cref{field}. Hence $A'_S$ has the dimension one and $A^{(c)}$ the dimension two.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:smallest}, parts 2 and 3]
+Consider an exception for $d$. By part 1 and \cref{singular} $d$ is smaller than the other outer spins, the next larger spin $a$ of its kind exists, and $Z_a$ divides $q$. Let $c$ be the largest outer spin. We have to show that $Z_c$ does not divide $q$. Then also $a<c$. For $T\ne0$ this is \cref{ray}. For $T=0$ suppose that $Z_c$ divides $q$.
+
+If $a$ and $c$ are of different kinds, then $Z_a$ and $Z_c$ have no common zero, and $Z_a$ divides $q/Z_c$. This contradicts \cref{second}. So $d,a,c$ are of the same kind.
+
+Let $R=q/Z_c$. We claim that $R(d)\ne0$. We have $\cD'R=0$, where $c$ is replaced by $-c-1$. Here $\cP'_-(d)=0$, and $\cP'_+(j)\ne0$ for $-d<j\le d$. So $R(d)=0$ would give $R=0$ on the whole grid of $d$, against \cref{second}. Hence the polynomial $p=q/Z_a=R\,Z_c/Z_a$ satisfies $p(d)\ne0$, too.
+
+Now replace $a$ by $-a-1$ instead of $c$. Let $\cD^a$ be the operator and $M^a$ its matrix on $I=\{d+1,\dots,a\}$. We have $\cD^ap=0$, and $M^a$ is singular by \cref{singular}, because it has the same determinant as $M$. No outer spin of this kind lies strictly between $d$ and $a$. So the entries of $M^a$ next to the diagonal are not zero, and a vector $\ell\ne0$ with $\ell M^a=0$ has a nonzero entry at $d+1$. Apply $\ell$ to $\cD^ap=0$ on $I$. What remains are the two neighbours outside,
+\[
+ \ell_{d+1}\,\cP^a_+(d+1)\,p(d)+\ell_a\,\cP^a_-(a)\,p(a+1)=0 .
+\]
+The first term is not zero. So the second one is not zero either. If $a<c$, then $Z_c$ vanishes at $a+1$, and so does $p$. If $a=c$ and there is another copy of $c$, then $\cP^a_-(a)=0$. Both are impossible. If $a=c$ is the only copy, then no other outer spin is of the kind of $d$, since it would lie between $d$ and $c$. So we are in the case of \cref{twotwo}, and there is no exception. This proves part 2.
+
+By part 2 at least one of the three spins is of the kind of $d$. For $T=0$ it is not the only one by \cref{twotwo}.
+\end{proof}
+
+\section{An even moment}\label{evensec}
+
+Let $a=d+g$, $c=a+1$, and let $b$ be of the other kind with $d<b<a$. Put $G=C_b+C_d-C_J$, and let $\cT$ now be the operator \eqref{T} for the two spins $b$ and $d$.
+
+\subsection{The condition}
+
+Consider an exception for $d$. By \cref{thm:smallest} $q$ vanishes on the grid of $a$ but not on that of $c$. Since $c=a+1$ and $q(-s)=(-1)^N\overline{q(\bar s)}$, we have $q(c)\ne0$. In $\cD q(c)=0$ the neighbours do not contribute, because $q(a)=0$ and $\cP_-(c)=0$. So $\tau(c)=0$. The imaginary part gives $X=0$, and with $C_a+C_c=2c^2$ we get $Y=c^2G$ and $\tau(s)=(s^2-c^2)(2s^2-G)$. Replace $a$ by $-a-1=-c$. Then $\cD$ becomes $(s^2-c^2)\,\cT$. By \cref{singular} the matrices
+$M_d$ and $M$ are singular. Their determinants do not change if $a$ is replaced, and $j^2\ne c^2$ on both sets. So $\cT$ is singular on the grid of $d$ and on $\{d+1,\dots,a\}$. On the grid of $d$ it has the eigenvalues $C_{b+d-r}-C_J$ with $0\le r\le2d$. This gives $b-d\le J\le b+d$. On the other set the determinant satisfies the recurrence
+\begin{equation}\label{Drec}
+ D_k=\big(G-2(d+k)^2\big)D_{k-1}+(k-1)(b-d-k+1)(b+d+k)(2d+k)\,D_{k-2},\qquad D_0=1,
+\end{equation}
+and it is $D_g$. By \cite[Lemma 5.1]{Exceptions} $D_g=D_g(u,v;u',v')$ with the shapes \eqref{shapes}. The proof there only needs that the product $(b-d-1)(b-d-2)\cdots(b-d-g)$ is not zero. This is true, because $b-d$ is not an integer. So \eqref{evencond} is necessary.
+
+\subsection{It is sufficient}
+
+Let \eqref{evencond} be true. Then there is a monic polynomial $r$ of degree $b+d-J\le2d$ with $\cT r=0$. Since $d<b$, there are positive weights on the grid of $d$ for which $r$ is orthogonal to all polynomials of lower degree. So its zeros lie strictly between $-d$ and $d$. Put $q=Z_ar$, $X=0$ and $Y=c^2G$. Then $\cD q=0$, and $q$ is monic of degree $2a+1+b+d-J=N$.
+
+\emph{The point is a level.} We have $q(c)\ne0$, and $Z_b$ does not divide $q$, because it would divide $r$, but $2b+1>2d$. So by (i) only the length conditions of $d$ and $a$ matter. The matrix $\cT$ on the grid of $d$ is singular, and so $\det M_d=0$. This is the condition of $d$. That of $a$ is $[w]\Delta_a(w)=0$. For $X=0$ the function $\Delta_a(w)$ is even in $w$ \cite[Section 5]{Last}, and so this condition is true, too.
+
+\emph{It is an exception.} We go through \cite[Section 4]{Exceptions}. There it was assumed that $b\ge c-\half$. One use was the proof of $X=0$ and of the fact that $Z_b$ does not divide $q$. Both are true here. The set $H$ of that paper is the single point $c$, so its weights are not needed either. The other uses are at three places.
+\begin{itemize}
+\item In Lemma 4.1 of that paper $a$ is replaced by $-a-1$ and nothing is marked, and the local algebra is $\mathbb C$. Here this is simpler. The set $\{c\}$ is closed under the new operator $\cD''$, and $\cD''\dot r=(\dot xs+\dot y)\,r$ at $s=\pm c$ gives $(\pm\dot xc+\dot y)\,r(\pm c)=0$, because $\tau(\pm c)=0$. So $\dot x=\dot y=0$.
+\item Lemma 4.2 there says that $p=q/Z_d$ is not zero at $d$. Here this is clear, since $r(d)\ne0$.
+\item The matrix $M_d$ is similar to a real symmetric one, because $d$ is smaller than the other spins.
+\end{itemize}
+Everything else in Lemmas 4.3 and 4.4 and in the proof of Theorem 1.3 there uses only these facts, $\det M=0$, and that $a$ and $d$ are the only spins that matter. So its conclusion is true here. There are $\mu,\nu\ge2$ and a power series $\varphi$ of order $\mu$ such that the local algebra on $V_d$ is
+\[
+ \mathbb C[[x,y]]\big/\big(x^2-\varphi(y),\;x\,y^\nu,\;y^{\mu+\nu-1}\big),
+\]
+and there are exactly two eigenstates. Proposition 4.6 there is also true, with $\beta_H=c$.
+
+\subsection{Two points}
+
+Let $g=2$. Then $b=d+\half$ or $b=d+\frac32$. Put $h=J+\half$. By \eqref{Drec}
+\[
+ D_2=\big(G-2(d+1)^2\big)\big(G-2(d+2)^2\big)+(b-d-1)(b+d+2)(2d+2).
+\]
+For $b=d+\half$ this is $\half\big(6d^2+12dh^2+15d+2h^4+16h^2+9\big)>0$. So $b=d+\frac32$. Then the numbers $G-2(d+1)^2=d+2-h^2$ and $G-2(d+2)^2=-(3d+4+h^2)$ are the diagonal of $\cT$, and $D_2=0$ is
+\begin{equation}\label{dioph}
+ 2d^2-4dh^2+9d-2h^4-4h^2+9=0 .
+\end{equation}
+This is a quadratic equation for $d$. With $m=4d-4h^2+9$ it is \eqref{curve}. Here $J\ge b-d=\frac32$ and $J$ is a half-integer, so $h\ge2$ is an integer, and $m$ is an integer.
+
+\begin{lemma}[Integral points]\label{points}
+The integral solutions of $m^2=32h^4-40h^2+9$ have $h\in\{0,\pm1,\pm2,\pm104\}$.
+\end{lemma}
+\begin{proof}
+Put $x=8h^2-3$ and $y=4hm$. Then
+\[
+ y^2=x^3-x^2-15x-9 .
+\]
+This elliptic curve has the label \textsf{2688.a2} in the database \cite{LMFDB}. Its rank is two, and its torsion group has two elements. The integral points were computed with SageMath \cite{Sage}, which uses the method of \cite{StroekerTzanakis1994,GPZ1994}. They are
+\[
+ x=-3,\;-2,\;-1,\;5,\;6,\;15,\;29,\;159,\;86525 ,
+\]
+and the same list is in the database. The number $(x+3)/8$ is the square of an integer only for $x=-3,5,29,86525$, with the roots $0,1,2,104$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:even}]
+It remains to find the solutions for $g=2$. For $h=2$ we have $m=\pm19$ and $d=\frac{13}2$ or $d=-3$. For $h=104$ we have $m=\pm61181$ and $d=26109$ or $d<0$. Both positive values satisfy $J\le b+d$. These are the two cases in \eqref{twins}.
+
+We show that the algebra has the dimension five. By \cite[Proposition 4.6 and eq.~(6.1)]{Exceptions} this depends on the numbers $\sigma_0=h_1+h_2$ and $\sigma_1=(d+1)h_1+(d+2)h_2$, where
+\[
+ h_1=\frac1{c^2-(d+1)^2}=\frac1{4d+8},\qquad h_2=-\frac{(d+2-h^2)^2}{\rho^2}\cdot\frac1{c^2-(d+2)^2}
+\]
+and $\rho^2=(b-d-1)(b+d+2)(2d+2)>0$. Since $D_2=0$, we have $\rho^2=(d+2-h^2)(3d+4+h^2)$. So $d+2-h^2>0$, and $h_2=-R/(2d+5)$ with $0<R=\frac{d+2-h^2}{3d+4+h^2}<\frac13$. Hence $0<-h_2/h_1<\frac23$, and
+\[
+ \sigma_0>0,\qquad d-1<\frac{\sigma_1}{\sigma_0}<d+1 .
+\]
+So $\sigma_0\ne0$ and $\sigma_1+c\,\sigma_0\ne0$. By the proposition the algebra is $\mathbb C[x,y]/(y^2+kx^2,(x,y)^3)$ with $k=c\,\sigma_1/\sigma_0>0$, and the true state is $xyv$.
+\end{proof}
+
+\section{The numbers}\label{numbers}
+
+\Cref{points} depends on a computation with SageMath. Everything else in this section is a test. The program \texttt{omission.py} builds the matrices from spin matrices and computes modulo the prime $134217689$. Polynomials and determinants are computed exactly.
+
+\paragraph{Which spin is left out.}
+In $2500$ random cases with spins up to $\frac{15}2$ in which $d$ is not smaller than the other three spins, the common kernel of the conditions is always $W_d$. In $1551$ random cases in which it is smaller, there are three exceptions. They all have $a=d+1$ and $T=0$. The search of \cite[Section 8]{Exceptions} through $44204$ cases agrees with \cref{thm:smallest,thm:offaxis}.
+
+\paragraph{One step.}
+\Cref{step} was tested in $15$ rings with Gr\"obner bases, with the value of $\gamma$ given in \cref{stepsec}. Some of the four numbers were fractions, and some marked spins were equal to $l$.
+
+\paragraph{The next spin.}
+For $a=d+1\le4$ and $b,c\le\frac{13}2$ there are $7804$ cases with at most $70$ states in $V_d$. In all of them there is an exception exactly if $\pi_n(a)=0$. There are ten. For $b\le c\le23$ there are $222$ zeros $\pi_n(a)=0$ with $n\ge2$. In $173$ of them $b$ and $c$ are both of the kind of $a$, in $24$ only $b$ is, and in $25$ only $c$ is. Only one has $k<a(a+1)$.
+
+\paragraph{Four choices.}
+The dimensions in \cref{thm:moving} were found for $11$ exceptions. One of them is $(a,b,c)=(5,6,6)$, $d=2$, $J=4$, which has $a=d+3$.
+
+\paragraph{Powers of two.}
+For $630$ random choices of $d\le4$, $g\le5$, $b$, $e$ and $J$ the exponent in the resultant is \eqref{valuation}. The exponents in the two discriminants agree with \eqref{isometry}, too. Codex had tested the resultants in $8964$ cases, and one of them is divisible by exactly $2^{10024}$.
+
+\paragraph{The largest spin.}
+For $160$ random vertices with $1676$ levels we computed the kernel of all products of two conditions and of all products of three on the space $V_c$ for the largest spin $c$. Both have the same dimension. It is the number of levels plus the number of those at which $q$ vanishes on the grid of $c$, and there are $53$ of these.
+
+\paragraph{Even and odd moments.}
+We searched for zeros of $D_g$ with $d<b<a$ and $b$ of the other kind, for $d\le3000$ and $g=2$, $d\le1500$ and $g=3,4$, $d\le1000$ and $g=5,6$, $d\le750$ and $g=7,8$, and $d\le200$ and $9\le g\le40$. There is only the first case of \eqref{twins}. For this one the matrices on $V_d$ give the dimension $225$, the conditions leave $56$ states, and $55$ are true.
+
+\paragraph{Open.}
+Is there an exception with $T\ne0$? \Cref{thm:two} gives the distances of all eigenvalues at $T=0$. Is there something like it for $T\ne0$, where the even and the odd polynomials are coupled? Are there other exceptions with $d<b<a$ for $g\ge3$? Is there one in which $b$ lies between $a$ and $c$ and $c>a+1$? And is there one with $c=a+1$ and $b>c$ at which $q$ vanishes on the whole grid of $c$?
+
+\section{How the results were found, and the use of AI}\label{history}
+
+At the end of \cite{Exceptions} the larger spins in the other order were open. I sent the example $(\frac32,2,\frac{17}2)$, $d=\half$, $J=\frac{15}2$ to the session of OpenAI's Codex that runs on my own computer. It came back with a series of five papers. Four of them are the basis of this one. They contain \cref{thm:neighbour,thm:two,thm:largest}, the first part of \cref{thm:moving} and the dimensions for the four choices, \cref{thm:even} without the second case in \eqref{twins}, and \cref{prop:odd,prop:cubic}. Of \cref{thm:smallest}
+they contain parts 2 and 3, and part 1 for $T=0$. For $T\ne0$ Codex had shown that there is no exception if another outer spin is $d+1$. The fifth paper is about the zeros of the moments for fixed shapes and is not used here. Separate Codex sessions reviewed each paper.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the papers line by line and found no error in them. It joined them to this one, with the notation of \cite{Exceptions}. It noticed that Codex's argument for $T\ne0$ proves more, and this gives part 1 of \cref{thm:smallest} in general and \cref{thm:offaxis}. The proof of \cref{step} is new and shorter, and \cref{second} replaces an argument with an exact sequence. Claude saw that the equation for $g=2$ is an elliptic curve. There it found the second case of \eqref{twins} and that there is no third one. It wrote the program, made the figure, searched the literature
+and added the outside references. Then a separate Claude session checked every proof without knowing the program, and it tested the theorems with programs of its own. It found no gap in the proofs. Three wrong or unclear sentences in \cref{intro} and a few others were corrected. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BCTVZ2020}
+G.~Bergeron, N.~Cramp\'e, S.~Tsujimoto, L.~Vinet and A.~Zhedanov, The Heun--Racah and Heun--Bannai--Ito algebras, \emph{J. Math. Phys.} 61 (2020) 081701;
+doi:\href{https://doi.org/10.1063/5.0008372}{10.1063/5.0008372}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Exceptions}
+J.~Z. Fitch, One state too many, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Last}
+J.~Z. Fitch, The last condition, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{GPZ1994}
+J.~Gebel, A.~Peth\H{o} and H.~G. Zimmer, Computing integral points on elliptic curves, \emph{Acta Arith.} 68 (1994) 171--192;
+doi:\href{https://doi.org/10.4064/aa-68-2-171-192}{10.4064/aa-68-2-171-192}.
+
+\bibitem{GVZ2018}
+F.~A. Gr\"unbaum, L.~Vinet and A.~Zhedanov, Algebraic Heun operator and band-time limiting, \emph{Comm. Math. Phys.} 364 (2018) 1041--1068;
+doi:\href{https://doi.org/10.1007/s00220-018-3190-0}{10.1007/s00220-018-3190-0}.
+
+\bibitem{KLS2010}
+R.~Koekoek, P.~A. Lesky and R.~F. Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their $q$-Analogues}, Springer 2010;
+doi:\href{https://doi.org/10.1007/978-3-642-05014-5}{10.1007/978-3-642-05014-5}.
+
+\bibitem{LMFDB}
+The LMFDB Collaboration, The L-functions and modular forms database, elliptic curve 2688.a2 (read in January 2027);\newline
+\url{https://www.lmfdb.org/EllipticCurve/Q/2688/a/2}.
+
+\bibitem{Sage}
+The Sage Developers, \emph{SageMath, the Sage Mathematics Software System};
+\url{https://www.sagemath.org}.
+
+\bibitem{StroekerTzanakis1994}
+R.~J. Stroeker and N.~Tzanakis, Solving elliptic Diophantine equations by estimating linear forms in elliptic logarithms, \emph{Acta Arith.} 67 (1994) 177--196;
+doi:\href{https://doi.org/10.4064/aa-67-2-177-196}{10.4064/aa-67-2-177-196}.
+
+\bibitem{Tzanakis1996}
+N.~Tzanakis, Solving elliptic Diophantine equations by estimating linear forms in elliptic logarithms. The case of quartic equations, \emph{Acta Arith.} 75 (1996) 165--190;
+doi:\href{https://doi.org/10.4064/aa-75-2-165-190}{10.4064/aa-75-2-165-190}.
+
+\bibitem{VZ2019}
+L.~Vinet and A.~Zhedanov, The Heun operator of Hahn-type, \emph{Proc. Amer. Math. Soc.} 147 (2019) 2987--2998;
+doi:\href{https://doi.org/10.1090/proc/14425}{10.1090/proc/14425}.
+
+\end{thebibliography}
+
+\end{document}

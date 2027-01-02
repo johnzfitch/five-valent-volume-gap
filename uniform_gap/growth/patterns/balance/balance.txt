@@ -1,0 +1,36 @@
+The moments as polynomials in the shift z, exact numbers
+   60 random quartets: the hypergeometric series for m <= 9 and 480 cases of the recurrence
+   the determinant with the parameter z: identity of polynomials in b, d, J, z for g <= 6
+Odd moments, arbitrary positive shapes, exact signs
+   150 random quartets, 36 of them with a sum at most two: the zeros for m = 1, 3, ..., 15 move strictly towards L
+Integer shapes: the function P is a polynomial
+   all 3003 pairs of different pairs with shapes <= 12: P has at most one positive zero, and 181 times exactly one; 0 cases needed Sturm's theorem
+   shapes <= 16, 9180 quartets, exact signed moments for m = 0, ..., 40: at most one zero and one change of sign
+   23 of them have a zero among m = 2, ..., 40, and 18 of these are (u, v; u - 2, v + 1)
+   zeros with m >= 2: m=3 (10, 1),(4, 3); m=3 (12, 1),(7, 2); m=5 (7, 2),(5, 3); m=6 (5, 1),(3, 2); m=7 (12, 2),(9, 3); m=8 (16, 6),(14, 7); m=9 (10, 3),(8, 4); m=10 (8, 2),(6, 3); m=13 (6, 1),(4, 2); m=13 (13, 4),(11, 5); m=14 (11, 3),(9, 4); m=16 (9, 2),(7, 3); m=17 (16, 5),(14, 6); m=18 (14, 4),(12, 5); m=22 (7, 1),(5, 2); m=22 (13, 1),(10, 2); m=23 (10, 2),(8, 3); m=26 (13, 3),(11, 4); m=28 (10, 1),(6, 3); m=31 (11, 2),(9, 3); m=33 (8, 1),(6, 2); m=33 (14, 3),(12, 4); m=40 (12, 2),(10, 3)
+   the explicit case: 10230 exact signs agree with the linear function of m
+The integral formula and the inequalities of Sections 4 to 6, 20 digits
+   formula against the finite sum for m = 1, 3: 24 cases, error below 1.0e-20
+   one pair of shapes >= 1: 1020 points, all inequalities of the two lemmas hold
+   120 random quartets, shapes all >= 1: P changes its sign at most 1 time, and it does so in 16 cases
+   120 random quartets, shapes all < 1: P changes its sign at most 1 time, and it does so in 20 cases
+   120 random quartets, shapes mixed: P changes its sign at most 1 time, and it does so in 48 cases
+   700 pairs of ratios with shapes from 0.01 on, near the case of equal differences: at most 1 crossing, and 168 times one
+The moving zero
+   (9, 3),(12, 2): first zero -3/26, limit 1/2; m = 1, 3/2, 2, ..., 9, 12, 16, 24: -0.1154 -0.1019 -0.0894 -0.0669 -0.0472 -0.0297 -0.0141 -0.0000 0.0128 0.0244 0.0540 0.0846 0.1273
+   (22, 5),(19, 6): first zero 1/13, limit -1/2; m = 1, 3/2, 2, ..., 9, 12, 16, 24: 0.0769 0.0700 0.0634 0.0510 0.0393 0.0285 0.0184 0.0089 -0.0000 -0.0084 -0.0310 -0.0562 -0.0949
+   the explicit case for random real shapes: relative size of the signed moment at the predicted exponent below 3e-12
+   the limit, for odd m near 10^2, 10^3, 10^4, 10^6
+      (9, 3, 12, 2): (L - xi) 4 log m / log G(L) -> 1: 1.4015 1.2613 1.1853 1.1162
+      (6, 1, 1, 1): (xi - l) h m^(4(l-L)) -> 1: 0.2952 0.6610 0.9248 0.9987
+      (5, 1, 1, 1): w + log w - log(4 log m / h) -> 0: 0.2852 0.2213 0.1749 0.1242
+The irregular zeros of One State Too Many: signs of the odd moments below and above the degree g
+   g = 7, shapes ('9', '3', '12', '2'): + 0 -
+   g = 37, shapes ('65', '16', '68', '15'): + 0 -
+   g = 61, shapes ('121', '28', '118', '29'): - 0 +
+   g = 3, shapes ('34', '4', '16', '9'): - 0 +
+   g = 3, shapes ('44', '1', '10', '6'): - 0 +
+   g = 3, shapes ('49', '1/2', '17/2', '5'): - 0 +
+   g = 3, shapes ('110', '14', '49', '32'): - 0 +
+   g = 3, shapes ('152', '2', '22', '17'): - 0 +
+   g = 3, shapes ('204', '6', '41', '32'): - 0 +

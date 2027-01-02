@@ -1,6 +1,6 @@
 # Every statement, and what is proved in Lean
 
-This table covers the twenty-three current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-five current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -38,7 +38,9 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*The Last Condition*](#the-last-condition) | 13 |  |  |  | 13 |  |
 | [*One State Too Many*](#one-state-too-many) | 15 |  |  |  | 15 |  |
 | [*Logarithms at the Physical Boundary*](#logarithms-at-the-physical-boundary) | 7 |  |  |  | 7 |  |
-| **Together** | 342 | 165 | 19 | 39 | 119 | |
+| [*Which Spin to Leave Out*](#which-spin-to-leave-out) | 22 |  |  |  | 22 |  |
+| [*Two Products Balance at Most Once*](#two-products-balance-at-most-once) | 16 |  |  |  | 16 |  |
+| **Together** | 380 | 165 | 19 | 39 | 157 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -595,3 +597,55 @@ Claims without a number:
 | Lemma 3.1: Two signs | not in Lean |  |  |
 | Lemma 4.1: Error | not in Lean |  |  |
 | Proposition 7.1: Continuation | not in Lean |  |  |
+
+## Which Spin to Leave Out
+
+[PDF](growth/patterns/omission/omission.pdf), [guide](growth/patterns/omission/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: The smallest spin | not in Lean |  |  |
+| Theorem 1.2: Away from $T=0$ | not in Lean |  |  |
+| Theorem 1.3: The next spin is one larger | not in Lean |  |  |
+| Theorem 1.4: Moving the choice | not in Lean |  |  |
+| Theorem 1.5: Powers of two | not in Lean |  |  |
+| Theorem 1.6: The largest spin | not in Lean |  |  |
+| Theorem 1.7: An even moment | not in Lean |  |  |
+| Lemma 2.1: One step | not in Lean |  |  |
+| Lemma 2.2: When one can stop | not in Lean |  |  |
+| Lemma 2.3: When nothing changes | not in Lean |  |  |
+| Lemma 2.4: The ray above the largest spin | not in Lean |  |  |
+| Lemma 2.5: Positive intervals | not in Lean |  |  |
+| Corollary 2.6 | not in Lean |  |  |
+| Proposition 3.1: An odd number | not in Lean |  |  |
+| Proposition 3.2: Degree three | not in Lean |  |  |
+| Lemma 4.1: A Heun operator | not in Lean |  |  |
+| Lemma 4.2: The matrix modulo two | not in Lean |  |  |
+| Lemma 4.3: Digits | not in Lean |  |  |
+| Corollary 4.4 | not in Lean |  |  |
+| Lemma 5.1: A simple point | not in Lean |  |  |
+| Lemma 5.2: No second grid | not in Lean |  |  |
+| Lemma 6.1: Integral points | not in Lean |  |  |
+
+## Two Products Balance at Most Once
+
+[PDF](growth/patterns/balance/balance.pdf), [guide](growth/patterns/balance/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: At most once | not in Lean |  |  |
+| Theorem 1.2: Odd exponents | not in Lean |  |  |
+| Theorem 1.3: The moving zero | not in Lean |  |  |
+| Theorem 1.4: An explicit case | not in Lean |  |  |
+| Lemma 2.1: One integral | not in Lean |  |  |
+| Lemma 2.2: Sign changes | not in Lean |  |  |
+| Lemma 2.3: Two tilts | not in Lean |  |  |
+| Lemma 2.4: Equal sums | not in Lean |  |  |
+| Lemma 3.1: One balance point | not in Lean |  |  |
+| Lemma 3.2: The side of the limit | not in Lean |  |  |
+| Proposition 3.3: The edges | not in Lean |  |  |
+| Lemma 4.1: First bounds | not in Lean |  |  |
+| Lemma 4.2: The key | not in Lean |  |  |
+| Proposition 5.1: Two ratios cross at most once | not in Lean |  |  |
+| Theorem 8.1: A determinant with a shift | not in Lean |  |  |
+| Corollary 8.2 | not in Lean |  |  |

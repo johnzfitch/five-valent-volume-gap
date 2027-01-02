@@ -13,7 +13,7 @@
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
-This table covers the twenty-three current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-five current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -2198,4 +2198,170 @@ status = "open"
 
 [[paper.statement]]
 label = "prop:continuation"
+status = "open"
+
+
+[[paper]]
+key = "omission"
+title = "Which Spin to Leave Out"
+source = "growth/patterns/omission/omission.tex"
+guide = "growth/patterns/omission/README.md"
+
+[[paper.statement]]
+label = "thm:smallest"
+status = "open"
+
+[[paper.statement]]
+label = "thm:offaxis"
+status = "open"
+
+[[paper.statement]]
+label = "thm:neighbour"
+status = "open"
+
+[[paper.statement]]
+label = "thm:moving"
+status = "open"
+
+[[paper.statement]]
+label = "thm:two"
+status = "open"
+
+[[paper.statement]]
+label = "thm:largest"
+status = "open"
+
+[[paper.statement]]
+label = "thm:even"
+status = "open"
+
+[[paper.statement]]
+label = "step"
+status = "open"
+
+[[paper.statement]]
+label = "stop"
+status = "open"
+
+[[paper.statement]]
+label = "same"
+status = "open"
+
+[[paper.statement]]
+label = "ray"
+status = "open"
+
+[[paper.statement]]
+label = "positive"
+status = "open"
+
+[[paper.statement]]
+label = "singular"
+status = "open"
+
+[[paper.statement]]
+label = "prop:odd"
+status = "open"
+
+[[paper.statement]]
+label = "prop:cubic"
+status = "open"
+
+[[paper.statement]]
+label = "heun"
+status = "open"
+
+[[paper.statement]]
+label = "modtwo"
+status = "open"
+
+[[paper.statement]]
+label = "digits"
+status = "open"
+
+[[paper.statement]]
+label = "twotwo"
+status = "open"
+
+[[paper.statement]]
+label = "field"
+status = "open"
+
+[[paper.statement]]
+label = "second"
+status = "open"
+
+[[paper.statement]]
+label = "points"
+status = "open"
+
+
+[[paper]]
+key = "balance"
+title = "Two Products Balance at Most Once"
+source = "growth/patterns/balance/balance.tex"
+guide = "growth/patterns/balance/README.md"
+
+[[paper.statement]]
+label = "thm:once"
+status = "open"
+
+[[paper.statement]]
+label = "thm:odd"
+status = "open"
+
+[[paper.statement]]
+label = "thm:moving"
+status = "open"
+
+[[paper.statement]]
+label = "thm:explicit"
+status = "open"
+
+[[paper.statement]]
+label = "lem:formula"
+status = "open"
+
+[[paper.statement]]
+label = "signs"
+status = "open"
+
+[[paper.statement]]
+label = "tilts"
+status = "open"
+
+[[paper.statement]]
+label = "equal"
+status = "open"
+
+[[paper.statement]]
+label = "rise"
+status = "open"
+
+[[paper.statement]]
+label = "side"
+status = "open"
+
+[[paper.statement]]
+label = "prop:edge"
+status = "open"
+
+[[paper.statement]]
+label = "mono"
+status = "open"
+
+[[paper.statement]]
+label = "key"
+status = "open"
+
+[[paper.statement]]
+label = "prop:ratios"
+status = "open"
+
+[[paper.statement]]
+label = "thm:pencil"
+status = "open"
+
+[[paper.statement]]
+label = "cor:spins"
 status = "open"

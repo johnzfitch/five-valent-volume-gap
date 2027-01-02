@@ -1,0 +1,743 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Two Products Balance at Most Once},pdfauthor={John Zachary Fitch},
+  pdfsubject={The signed moments of the difference of two products of independent gamma variables; at most one real exponent gives zero; the zero as a function of a shift of the shapes},
+  pdfkeywords={gamma variables, signed moments, continuous Hahn polynomials, Whittaker functions, confluent hypergeometric functions, Riccati equations, total positivity, Selberg integral, loop quantum gravity, volume operator,
+  MSC 2020 60E15, 33C15, 33C45, 81R12}}
+
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\cO}{}\renewcommand{\cO}{\mathcal O}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\sR}{}\renewcommand{\sR}{\mathsf R}
+\providecommand{\bet}{}\renewcommand{\bet}{\beta}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{Two Products Balance at Most Once}\\[4pt]
+\essubtitle{Signed moments of differences of gamma products, and a zero that moves slowly}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Let $U,V,U',V'$ be independent gamma variables with arbitrary shapes. Take the mean of $|UV-U'V'|^m$ with the sign of the difference. For which exponents $m$ is it zero? If the two pairs of shapes are equal, this is so for every $m$. Otherwise we expect at most one such $m\ge0$. We prove this if all shapes are at least one, and in one case with a smaller shape. For odd $m$ we prove it for all shapes. If one adds $z$ to the first two shapes and subtracts it from the other two, there is exactly one balance point $z$ for each $m$. If $m$ runs through the odd numbers, it moves in one direction, and we compute its limit and the slow rate. In the simplest case that is not trivial the exponent is an explicit rational function of the shapes. The question comes from loop quantum gravity. There an odd moment of this kind decides whether some equations for the volume of a five-valent vertex have one solution too many.
+
+\smallskip\noindent\textsc{MSC 2020.} 60E15 (primary); 33C15, 33C45, 81R12.
+\end{quote}
+
+
+\section{Two products}\label{intro}
+
+\subsection{The question}
+
+A gamma variable with the shape $u>0$ has the density $x^{u-1}\ee^{-x}/\Gamma(u)$ on $(0,\infty)$. Let $U,V,U',V'$ be independent gamma variables with the shapes $u,v,u',v'$. Which of the products $UV$ and $U'V'$ is larger? There is no single answer. We ask for the sign of
+\begin{equation}\label{S}
+ S_m(u,v;u',v')=\EE\,\sgn(X)\,|X|^m,\qquad X=UV-U'V',\qquad m\ge0 .
+\end{equation}
+Here $\sgn(0)=0$, and $S_0=\EE\sgn(X)$. We call $S_m$ the \emph{signed moment}, and $m$ need not be an integer. A zero of $S_m$ is an exponent at which the two products balance. For odd $m$ the signed moment is the ordinary one,
+\begin{equation}\label{D}
+ D_m(u,v;u',v')=\EE X^m=\sum_{j=0}^m(-1)^j\binom mj(u)_{m-j}(v)_{m-j}(u')_j(v')_j ,
+\end{equation}
+where $(x)_j=x(x+1)\cdots(x+j-1)$. The variable $X$ is the determinant of a random matrix with the rows $(U,U')$ and $(V',V)$.
+
+For $m=1$ the sign is that of $uv-u'v'$. For large $m$ only the tails matter, and we will see that the sign is that of $u+v-u'-v'$. These two signs can be different. Take the shapes $(9,3;12,2)$. Then $uv=27$ is larger than $u'v'=24$, but $9+3$ is smaller than $12+2$. Relative to the sum of $\EE(UV)^m$ and $\EE(U'V')^m$ the moments are
+\begin{center}
+\begin{tabular}{rccccccc}
+\toprule
+$m$&$1$&$3$&$5$&$7$&$9$&$11$&$13$\\
+\midrule
+$D_m$, relative&$0.059$&$0.045$&$0.025$&$0$&$-0.029$&$-0.059$&$-0.091$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The moment $D_7$ is exactly zero. Can such a thing happen twice for the same four shapes? It can if $\{u,v\}=\{u',v'\}$. Then $X$ and $-X$ have the same distribution, and all $S_m$ are zero.
+
+\subsection{The results}
+
+\begin{theorem}{At most once}{once}
+Let $u,v,u',v'$ be positive numbers with $\{u,v\}\ne\{u',v'\}$. Assume that all of them are at least one, or that
+\begin{equation}\label{smallrange}
+ \half\le v<1,\qquad v'\ge1,\qquad u'\ge\tfrac52 .
+\end{equation}
+Then $S_m$ is zero for at most one real number $m\ge0$, and this zero is simple. If $u+v=u'+v'$, there is none. If $u+v>u'+v'$, then $S_m>0$ for large $m$, and at a zero the sign changes from minus to plus.
+\end{theorem}
+
+Of course $u,v$ can be exchanged here, and $u',v'$ too. If the two pairs are exchanged, all signs change. So for $u+v>u'+v'$ there is a zero $m>1$ if and only if $uv<u'v'$. We do not know whether the hypothesis on the shapes is necessary. For odd exponents it is not.
+
+\begin{theorem}{Odd exponents}{odd}
+Let $u,v,u',v'$ be positive numbers with $\{u,v\}\ne\{u',v'\}$. Then the sequence $D_1,D_3,D_5,\dots$ contains at most one zero and changes its sign at most once.
+\end{theorem}
+
+So two different odd moments are zero only if $\{u,v\}=\{u',v'\}$, and then all of them are.
+
+Now shift the shapes. For real $z$ let $S_m(z)$ and $D_m(z)$ belong to the shapes $u+z$, $v+z$, $u'-z$, $v'-z$. They are positive for $z$ in the interval
+\[
+ \cI=(\ell,r),\qquad\ell=-\min(u,v),\qquad r=\min(u',v').
+\]
+Put $s=u+v+u'+v'$ and
+\begin{equation}\label{xL}
+ \xi_1=\frac{u'v'-uv}{s},\qquad L=\frac{u'+v'-u-v}4 .
+\end{equation}
+At $z=\xi_1$ the two pairs have the same product, and at $z=L$ the same sum. If $\xi_1=L$, the pairs coincide at this point.
+
+\begin{theorem}{The moving zero}{moving}
+Let $u,v,u',v'$ be positive numbers. For every real $m>0$ there is exactly one $\xi(m)\in\cI$ with $S_m(\xi(m))=0$. One has $\xi(1)=\xi_1$, and $S_m(z)$ has the sign of $z-\xi(m)$.
+\begin{enumerate}
+\item If $\xi_1=L$, then $\xi(m)=L$ for all $m$.
+\item If $\xi_1<L$, then $\xi(1)<\xi(3)<\xi(5)<\cdots$, and $\xi(m)<L$ for all real $m\ge1$. If $\xi_1>L$, this holds with the opposite signs.
+\item If $\xi_1\ne L$ and all four shifted shapes are at least one at $z=\xi_1$ and at $z=L$, then $\xi(m)$ moves for real $m\ge1$ strictly from $\xi_1$ towards $L$, with a derivative that is not zero.
+\item For $m\to\infty$, $\xi(m)$ tends to the point of $[\ell,r]$ next to $L$. Put
+\begin{equation}\label{G}
+ G(z)=\frac{\Gamma(u'-z)\,\Gamma(v'-z)}{\Gamma(u+z)\,\Gamma(v+z)} .
+\end{equation}
+For $L\in\cI$
+\begin{equation}\label{slow}
+ \xi(m)=L-\frac{\log G(L)}{4\log m}+O\big((\log m)^{-2}\big).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The cases in which $L$ is not in $\cI$ are in \cref{prop:edge}. \Cref{fig:moving} shows three examples. For $(9,3;12,2)$ one has $\xi_1=-\frac3{26}$, $L=\half$, $G(L)=\frac{133}5$, and $\xi(7)=0$.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=1.05cm,y=2.1cm]
+ \draw[esPlotGrey] (0,0)--(10.4,0);
+ \draw[esPlotInk] (0,-.9)--(0,1.02);
+ \foreach \m/\x in {1/0,2/1.686,3/2.672,5/3.914,7/4.733,10/5.6,20/7.286,50/9.514}{\draw[esPlotInk] (\x,-.9)--(\x,-.94) node[below] {$\m$};}
+ \draw[esPlotInk] (0,-.9)--(10.4,-.9); \node[esPlotInk] at (10.15,-1.06) {$m$};
+ \foreach \y/\l in {-.8/-0.2,-.4/-0.1,0/0,.4/0.1,.8/0.2}{\draw[esPlotInk] (0,\y)--(-.08,\y) node[left] {$\l$};}
+ \draw[esPlotBlue,line width=1pt] plot[smooth] coordinates {(0.000,-0.462) (0.560,-0.433) (1.120,-0.399) (1.680,-0.358) (2.240,-0.310) (2.800,-0.254) (3.360,-0.190) (3.920,-0.118) (4.480,-0.038) (5.040,0.048) (5.600,0.140) (6.160,0.236) (6.720,0.334) (7.280,0.432) (7.840,0.528) (8.400,0.620) (8.960,0.708) (9.520,0.790) (10.080,0.866)};
+ \draw[esPlotWine,line width=1pt] plot[smooth] coordinates {(0.000,0.308) (0.560,0.293) (1.120,0.276) (1.680,0.254) (2.240,0.228) (2.800,0.196) (3.360,0.158) (3.920,0.114) (4.480,0.062) (5.040,0.002) (5.600,-0.065) (6.160,-0.140) (6.720,-0.221) (7.280,-0.308) (7.840,-0.398) (8.400,-0.490) (8.960,-0.581) (9.520,-0.671) (10.080,-0.758)};
+ \draw[esPlotAmber,line width=1pt] plot[smooth] coordinates {(0.000,0.235) (0.560,0.214) (1.120,0.189) (1.680,0.160) (2.240,0.126) (2.800,0.088) (3.360,0.046) (3.920,0) (4.480,-0.050) (5.040,-0.101) (5.600,-0.153) (6.160,-0.206) (6.720,-0.257) (7.280,-0.306) (7.840,-0.352) (8.400,-0.396) (8.960,-0.436) (9.520,-0.473) (10.080,-0.506)};
+ \fill[esPlotBlue] (4.733,0) circle (2.6pt); \fill[esPlotWine] (5.057,0) circle (2.6pt); \fill[esPlotAmber] (3.914,0) circle (2.6pt);
+ \node[esPlotBlue,left] at (9.3,.86) {$(9,3;12,2)$}; \node[esPlotWine,left] at (9,-.74) {$(22,5;19,6)$}; \node[esPlotAmber,right] at (8.1,-.27) {$(7,2;5,3)$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:moving}%
+\schemcap{FIG.\ \theesfig}{The balance point $\xi(m)$ for three quartets $(u,v;u',v')$, with a logarithmic axis for $m$. The curves pass through zero at $m=7$, $m=8$ and $m=5$. So $D_7(9,3;12,2)=0$ and $D_5(7,2;5,3)=0$. The zero at $m=8$ is one of the signed moment, and no ordinary moment vanishes there. The limits are $\half$, $-\half$ and $-\frac14$.}
+
+The zeros in the last theorem are not explicit in general. There is one case in which they are.
+
+\begin{theorem}{An explicit case}{explicit}
+Let $u>2$ and $v>0$. For every real $m\ge0$ the signed moment $S_m(u,v;u-2,v+1)$ is a positive multiple of
+\begin{equation}\label{linear}
+ m\,v-\big(u^2-(v+3)\,u-2v^2+v+2\big).
+\end{equation}
+\end{theorem}
+
+So here the products balance at $m=(u^2-(v+3)u-2v^2+v+2)/v$ if this number is not negative, and at no other exponent. For $u=3k+2$, $v=k$ it is $m=4k+2$. All real numbers $m\ge0$ occur.
+
+\subsection{Where the question comes from}\label{origin}
+
+A five-valent vertex of a spin network has five spins. Two commuting matrices $T$ and $Q$ belong to it, and the volume is a function of $T$ \cite{Conserved}. At most six polynomial equations contain all pairs of eigenvalues \cite{Last}. If one reads these equations as operators on the states of three of the spins $a,b,c$, they sometimes leave one state too many \cite{Exceptions}. Let $d$ be the fourth spin, $J$ the common one, $a=d+g$ with an integer $g\ge1$, $c=a+1$ and $b\ge c-\half$. Under the conditions that we repeat in \cref{pencilsec}, this happens exactly if $D_g(u,v;u',v')=0$ for the shapes
+\begin{equation}\label{shapes}
+ u=b+d-J+1,\qquad v=b-c+1,\qquad u'=J+1,\qquad v'=J-b+d+1
+\end{equation}
+\cite[Theorem 1.4]{Exceptions}. One infinite family of zeros has $\{u,v\}=\{u',v'\}$. Two others come from Pell's equation $x^2-13y^2=36$, for instance $(9,3;12,2)$ with $g=7$. A few zeros with $g=3$ looked like accidents. By \cref{thm:once} the exponent $g$ is the only balance point of the four shapes, except in the first family. This does not restrict the exceptions, since the shapes \eqref{shapes} determine $g=u'-v'-v$. But it says what they are: at the exponent $g$ the influence of the products $uv$ and $u'v'$ goes over to that of the sums. The shift $z$ has a meaning for the spins, too. In \cite{Exceptions} the number $D_g$ is the determinant of a small matrix, and we show in \cref{thm:pencil} that the shifted moment $D_g(z)$ is the determinant of a matrix that is linear in $z$.
+
+\subsection{Why it is true}
+
+The proof of \cref{thm:odd} uses a recurrence. Up to factors the $D_m(z)$ are the continuous Hahn polynomials. So $D_{m+2}$ is a combination of $D_{m+1}$ and $D_m$. At a zero of $D_m$ with odd $m$ only $D_{m+1}$ remains. It is positive because $m+1$ is even, and the sign of its factor is known.
+
+For real $m$ we write the signed moment as one integral (\cref{lem:formula}),
+\[
+ S_m=(\text{positive factor})\int_0^\infty t^m\,\ee^{-t}\,P(t)\dd t,
+\]
+where $P$ does not depend on $m$. If $P$ changes its sign at most once, then the same holds for the integral as a function of $m$. This is the variation diminishing property of the kernel $t^m$ \cite{KPB1961}. The function $P$ has the sign of a difference of two ratios $f_{a,d}/f_{d,a}$ of Whittaker functions. So we have to show that two such ratios cross at most once (\cref{prop:ratios}). The logarithmic derivatives of $f_{a,d}$ and $f_{d,a}$ satisfy Riccati equations. For two ratios the differences of these quantities satisfy a linear system with one driving term, and this term is strictly increasing. Here we need the inequality of \cref{key}.
+
+\paragraph{What is known.}
+Moments of random determinants are an old subject \cite{NRR1954}, and differences of gamma variables lead to Whittaker functions \cite{Klar2015}. That the number of zeros of a moment as a function of the exponent is at most the number of sign changes is in \cite{KPB1961}. The continuous Hahn polynomials and their recurrence are classical \cite{AS1985,Askey1985,KLS2010}. They are orthogonal if the parameters are two conjugate pairs, and then all zeros are on one line. For this case the zeros have been studied in detail \cite{CLL2019,JJ2025}. Our zero is a zero for real parameters that are not such pairs, and it is not on this line. The functions $p_m$ with such parameters are also Clebsch--Gordan coefficients of $\mathfrak{su}(1,1)$ \cite{KVdJ1998,GKR2005}. Riccati equations are a standard tool for ratios of confluent hypergeometric functions \cite{Segura2025}, and there are many inequalities for these functions \cite{Lorch1967,BI2013}. Simon \cite{Simon2014} found the order of total positivity for the product of a beta and a gamma variable, and he used determinants of the same functions. The averages that we need for \cref{thm:explicit} are due to Aomoto \cite{Aomoto1987}, see also \cite{FW2008}. We did not find \cref{thm:once,thm:odd,thm:moving,thm:explicit} or \cref{prop:ratios} in the literature. The search was not exhaustive.
+
+\section{One integral}\label{integral}
+
+For $a,d>0$ and $t>0$ put
+\begin{equation}\label{f}
+ f_{a,d}(t)=\int_0^\infty\ee^{-x}\,x^{d-1}\,(x+t)^{a-1}\dd x .
+\end{equation}
+In terms of the functions of Tricomi and Whittaker \cite[(13.4.4), (13.14.3)]{DLMF}
+\begin{equation}\label{whittaker}
+ f_{a,d}(t)=\Gamma(d)\,t^{a+d-1}\,U(d,a+d,t)=\Gamma(d)\,\ee^{t/2}\,t^{(a+d)/2-1}\,W_{\kappa,\mu}(t),\qquad\kappa=\frac{a-d}2,\quad\mu=\frac{a+d-1}2 .
+\end{equation}
+Exchanging $a$ and $d$ changes the sign of $\kappa$. Put
+\begin{equation}\label{rho}
+ \rho_{a,d}=\frac{f_{a,d}}{f_{d,a}} .
+\end{equation}
+
+\begin{lemma}[One integral]\label{lem:formula}
+Let $u,v,u',v'>0$ and $m\ge0$. Then
+\begin{gather}
+ S_m(u,v;u',v')=\frac{\Gamma(u+u'+m)\,\Gamma(v+v'+m)}{\Gamma(u)\Gamma(v)\Gamma(u')\Gamma(v')\,\Gamma(s+m-1)}\int_0^\infty t^m\,\ee^{-t}\,P(t)\dd t,\label{mellin}\\
+ P=f_{u,v'}\,f_{v,u'}-f_{v',u}\,f_{u',v} .\label{P}
+\end{gather}
+Here $s+m>1$ is assumed.
+\end{lemma}
+\begin{proof}
+The variables $x=U/(U+U')$ and $y=V'/(V+V')$ are independent of the sums $U+U'$ and $V+V'$, and $X=(U+U')(V+V')(x-y)$. So $S_m$ is the product of $\EE(U+U')^m\,\EE(V+V')^m$ and
+\[
+ \frac{\Gamma(u+u')\Gamma(v+v')}{\Gamma(u)\Gamma(u')\Gamma(v)\Gamma(v')}\int_0^1\!\!\int_0^1x^{u-1}(1-x)^{u'-1}\,y^{v'-1}(1-y)^{v-1}\,\sgn(x-y)\,|x-y|^m\dd x\dd y .
+\]
+For $x>y$ put $p=y/(x-y)$, $q=(1-x)/(x-y)$ and $h=1+p+q=1/(x-y)$. Then $x=(1+p)/h$, $1-y=(1+q)/h$, and $\dd x\dd y=h^{-3}\dd p\dd q$. This part of the integral becomes
+\[
+ \int_0^\infty\!\!\int_0^\infty\frac{(1+p)^{u-1}p^{v'-1}(1+q)^{v-1}q^{u'-1}}{h^{s+m-1}}\dd p\dd q .
+\]
+Insert $h^{-\nu}=\Gamma(\nu)^{-1}\int_0^\infty t^{\nu-1}\ee^{-t(1+p+q)}\dd t$ with $\nu=s+m-1$, and then $tp$ and $tq$ as new variables. One gets $\Gamma(\nu)^{-1}\int t^m\ee^{-t}f_{u,v'}f_{v,u'}\dd t$. For $x<y$ the roles of $(u,u')$ and $(v',v)$ are exchanged, and this gives the other term. All integrands are positive, so the order of integration does not matter.
+\end{proof}
+
+The functions \eqref{f} are at most polynomially large for $t\to\infty$. If $u+v'$ and $v+u'$ are larger than one, they are bounded near $t=0$. So \eqref{mellin} can be differentiated with respect to $m$ for $m\ge0$.
+
+\begin{lemma}[Sign changes]\label{signs}
+Let $P$ be continuous, not identically zero, and such that $\int t^m\ee^{-t}|P|(1+|\log t|)\dd t$ is finite for $m\ge0$. If $P$ does not change its sign, $\int t^m\ee^{-t}P\dd t$ has no zero. If $P$ changes its sign once, from minus to plus, the integral has at most one zero $m\ge0$. It is simple, and the integral is positive for large $m$.
+\end{lemma}
+\begin{proof}
+Let $P\le0$ on $(0,t_0)$ and $P\ge0$ on $(t_0,\infty)$. The function $m\mapsto\int(t/t_0)^m\ee^{-t}P\dd t$ has the derivative $\int(t/t_0)^m\log(t/t_0)\,\ee^{-t}P\dd t>0$. The part over $(0,t_0)$ is bounded, and the other one grows without bound.
+\end{proof}
+
+This is the simplest case of a theorem in \cite{KPB1961}. Since $P$ has the sign of $\log\rho_{u,v'}+\log\rho_{v,u'}$, we need to compare the functions \eqref{rho}. Two comparisons are easy.
+
+\begin{lemma}[Two tilts]\label{tilts}
+Fix $t>0$.
+\begin{enumerate}
+\item For $k>0$ the number $\rho_{d+k,d}(t)$ is strictly decreasing in $d>0$, and it is larger than one.
+\item For $d\ge1$ the number $\rho_{a,d}(t)$ is strictly increasing in $a>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If one multiplies a density by an increasing function that is not constant and normalises it again, the mean of every strictly increasing function becomes larger. This follows from the covariance $\half\EE(\phi(x)-\phi(x'))(\psi(x)-\psi(x'))$ with an independent copy $x'$ of $x$.
+
+1. $\rho_{d+k,d}(t)$ is the mean of $(1+t/x)^k>1$ for the density proportional to $\ee^{-x}x^{d+k-1}(x+t)^{d-1}$. A larger $d$ multiplies the density by a positive power of $x(x+t)$, and $(1+t/x)^k$ is decreasing in $x$.
+
+2. The derivative of $\log\rho_{a,d}$ with respect to $a$ is the mean of $\log(x+t)$ for the density proportional to $\ee^{-x}x^{d-1}(x+t)^{a-1}$ minus the mean of $\log y$ for the one proportional to $\ee^{-y}y^{a-1}(y+t)^{d-1}$. In the variable $y=x+t$ the first density is the second one times a multiple of $((y-t)/(y+t))^{d-1}$ on $y>t$ and zero on $y<t$. For $d\ge1$ this factor is increasing.
+\end{proof}
+
+\begin{lemma}[Equal sums]\label{equal}
+Let $u,v,u',v'$ be positive with $u+v=u'+v'$ and $\{u,v\}\ne\{u',v'\}$. Then $S_m$ has the sign of $uv-u'v'$ for every real $m\ge0$ with $s+m>1$.
+\end{lemma}
+\begin{proof}
+We may assume that $v$ is the smallest of the four numbers or equal to it, and $u'\ge v'$. If not, we exchange the two pairs or the members of a pair. Then $v<v'\le u'<u$, so $uv<u'v'$. With $k=u-v'=u'-v>0$ part 1 of \cref{tilts} gives $\rho_{v'+k,v'}<\rho_{v+k,v}$, and so $P<0$ for all $t>0$.
+\end{proof}
+
+\section{The balance point}\label{point}
+
+Let $u,v,u',v'>0$ be fixed. All shapes are shifted as in \cref{thm:moving}, and $z\in\cI$.
+
+\begin{lemma}[One balance point]\label{rise}
+For real $m>0$ the function $S_m(z)$ is strictly increasing and continuous on $\cI$. It is negative near $\ell$ and positive near $r$.
+\end{lemma}
+\begin{proof}
+A gamma variable with the shape $u_1+u_2$ is the sum of two independent ones with the shapes $u_1$ and $u_2$. So for $z_1<z_2$ all variables can be realised on one space such that $U$ and $V$ become larger and $U'$, $V'$ smaller. Then $X$ becomes larger, and so do $\sgn(X)|X|^m$ and its mean. Dominated convergence gives the continuity. If $z\to\ell$, one of the shapes $u+z$, $v+z$ tends to zero. So $UV\to0$ in probability, and $S_m$ tends to $-\EE(U'V')^m<0$. The other end is similar.
+\end{proof}
+
+This gives $\xi(m)$ and the sign of $S_m(z)$ in \cref{thm:moving}. Since $D_1(z)=s\,(z-\xi_1)$, one has $\xi(1)=\xi_1$. If $\xi_1=L$, the pairs of shifted shapes have the same sum and the same product at $z=L$. So they are equal, and $S_m(L)=0$ for all $m$. This is part 1.
+
+\begin{lemma}[The side of the limit]\label{side}
+If $\xi_1<L$, then $\xi(m)<L$ for all real $m\ge1$.
+\end{lemma}
+\begin{proof}
+This is clear for $L\ge r$. Otherwise $\ell<\xi_1<L<r$. At $z=L$ the sums of the two pairs are equal, and the difference of the products is $D_1(L)=s(L-\xi_1)>0$. By \cref{equal} $S_m(L)>0$.
+\end{proof}
+
+\subsection{Three terms}
+
+The numbers $D_m(z)$ are values of continuous Hahn polynomials at imaginary points. In the notation of \cite[Section 9.4]{KLS2010}
+\begin{equation}\label{hahn}
+\begin{aligned}
+ D_m(z)&=\ii^m\,m!\;p_m(-\ii z;\,u,v,u',v')\\
+ &=(-1)^m(u+u')_m(u+v')_m\;{}_3F_2\!\left({-m,\;m+s-1,\;u+z\atop u+u',\;u+v'};1\right).
+\end{aligned}
+\end{equation}
+The finite sum \eqref{D} is another form of the same series. One way to see this is as follows. Both sides are polynomials in $z$. Let $f^\pm(z)=f(z\pm\half)$, $\nabla f=f^+-f^-$ and $Rf=(u+z)(v+z)f^+-(u'-z)(v'-z)f^-$. By Pascal's rule $D_{m+1}=R\,D_m^*$, where the star means that $\half$ is added to all four shapes. Moreover $\nabla R=R^*\nabla+s$. By induction $R\nabla D_m=m(m+s-1)D_m$. This is the difference equation of the
+continuous Hahn polynomials \cite[(9.4.5)]{KLS2010}, and for generic $s$ it has only one polynomial solution of the degree $m$ up to a factor. Both sides of \eqref{hahn} have the leading coefficient $(m+s-1)_m$.
+
+Let $H_m=D_m/(m+s-1)_m$ be the monic polynomial. The recurrence \cite[(9.4.4)]{KLS2010} becomes
+\begin{gather}
+ H_{j+1}=(z-\delta_j)\,H_j+\alpha_{j-1}\beta_j\,H_{j-1}\qquad(j\ge1),\label{tri}\\
+ \alpha_j=\frac{(j+s-1)(j+u+u')(j+u+v')}{(2j+s-1)(2j+s)},\qquad\beta_j=\frac{j\,(j+v+u'-1)(j+v+v'-1)}{(2j+s-2)(2j+s-1)},\notag\\
+ \delta_j=\alpha_j-\beta_j-u=L+(\xi_1-L)\,\frac{s\,(s-2)}{(2j+s)(2j+s-2)},\label{delta}
+\end{gather}
+with $\alpha_0=(u+u')(u+v')/s$, $H_0=1$ and $H_1=z-\xi_1$. The plus sign in front of the last term comes from the imaginary argument. All $\alpha_{j-1}\beta_j$ are positive.
+
+\begin{proof}[Proof of \cref{thm:moving}, part 2, and of \cref{thm:odd}]
+If one exchanges the two pairs of shapes and replaces $z$ by $-z$, then $\xi(m)$, $\xi_1$ and $L$ change their signs. So let $\xi_1<L$. The bound $\xi(m)<L$ is \cref{side}. Let $m$ be odd. At $z=\xi(m)$ one has $H_m=0$, and $H_{m+1}>0$ because $m+1$ is even. So \eqref{tri} with $j=m+1$ gives
+\begin{equation}\label{step}
+ H_{m+2}(\xi(m))=(\xi(m)-\delta_{m+1})\,H_{m+1}(\xi(m)) .
+\end{equation}
+If this is negative, then $\xi(m+2)>\xi(m)$. So we need $\xi(m)<\delta_{m+1}$.
+
+Let $s\le2$. Then $\delta_j\ge L$ for $j\ge1$ by \eqref{delta}, and $\xi(m)<L$.
+
+Let $s>2$. Then $\delta_j$ increases strictly with $j\ge0$ if we put $\delta_0=\xi_1$. We show $\xi(m)\le\delta_{m-1}$ for odd $m$ by induction. It is true for $m=1$. Let it be true for $m$. If $\delta_{m+1}\ge r$, then $\xi(m+2)<\delta_{m+1}$ is clear. Otherwise $\delta_{m+1}>\delta_{m-1}\ge\xi(m)$, and $\delta_{m+1}$ is in $\cI$. At $z=\delta_{m+1}$ the first term on the right of \eqref{tri} with $j=m+1$ vanishes. The second one is positive, since $H_m(\delta_{m+1})>0$. So $\xi(m+2)<\delta_{m+1}$.
+
+For \cref{thm:odd} take the shift $z=0$. By \cref{rise} $D_m$ has the sign of $-\xi(m)$. If $\{u,v\}\ne\{u',v'\}$, then either $\xi_1\ne L$ and the sequence $\xi(1),\xi(3),\dots$ is strictly monotone. Or $\xi(m)=L$ for all $m$, and $L\ne0$, because for $L=0$ the pairs would be equal. In both cases at most one $\xi(m)$ is zero, and the sign changes at most once.
+\end{proof}
+
+\subsection{The limit}
+
+\begin{proposition}{The edges}{edge}
+Let $L\le\ell$. Then $u\ne v$. Put $\epsilon(m)=\xi(m)-\ell$ and
+\[
+ h=\frac{\Gamma(u'-\ell)\,\Gamma(v'-\ell)}{\Gamma(|u-v|)} .
+\]
+Then for $m\to\infty$
+\begin{align}
+ L<\ell:\qquad&\epsilon(m)\sim\frac1h\,m^{-4(\ell-L)},\label{edge1}\\
+ L=\ell:\qquad&\epsilon(m)=\frac{\log\log m-\log\log\log m+\log(4/h)+o(1)}{4\log m} .\label{edge2}
+\end{align}
+For $L\ge r$ one exchanges the two pairs and replaces $z$ by $-z$.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:moving}, part 4, and of \cref{prop:edge}]
+For $x,y\ge0$ and real $m\ge1$ we have
+\[
+ \big|\sgn(x-y)|x-y|^m-x^m+y^m\big|\le m\,(x^{m-1}y+y^{m-1}x) .
+\]
+For $x\ge y$ this follows from $x^m-mx^{m-1}y\le(x-y)^m\le x^m-y^m$. Insert $x=UV$ and $y=U'V'$, and let $A_m=\EE(UV)^m$, $B_m=\EE(U'V')^m$ for the shifted shapes. Then $A_{m-1}/A_m=1/((u+z+m-1)(v+z+m-1))\le(m-1)^{-2}$, and the same bound holds for $B$. The means of $UV$ and $U'V'$ are bounded on $\cI$. So
+\begin{equation}\label{outer}
+ |S_m(z)-A_m+B_m|\le O(1/m)\,(A_m+B_m)
+\end{equation}
+uniformly for $z\in\cI$. The quotient of gamma functions has a uniform asymptotic form for bounded shifts, and with \eqref{G}
+\begin{equation}\label{quotient}
+ \frac{A_m}{B_m}=\frac{\Gamma(u+z+m)\Gamma(v+z+m)}{\Gamma(u'-z+m)\Gamma(v'-z+m)}\,G(z)=m^{4(z-L)}\,G(z)\,\big(1+O(1/m)\big) .
+\end{equation}
+So for fixed $z\in\cI$ with $z\ne L$ the sign of $S_m(z)$ is that of $z-L$ for large $m$. By \cref{rise} this gives the limit. At $z=\xi(m)$ the two estimates give
+\begin{equation}\label{balance}
+ 4\,(\xi(m)-L)\log m+\log G(\xi(m))=O(1/m) .
+\end{equation}
+If $L\in\cI$, then $\log G$ is smooth near $L$. First $\xi(m)-L=O(1/\log m)$, and then \eqref{slow}.
+
+Let $L\le\ell$. If $u=v$, then $\ell=-u$, and $4L\le4\ell$ means $(u'-\ell)+(v'-\ell)\le0$, which is impossible. So $u\ne v$. Only one of the gamma functions in the denominator of $G$ has a pole at $\ell$, and $G(\ell+\epsilon)=h\,\epsilon\,(1+O(\epsilon))$. For $L<\ell$ equation \eqref{balance} first gives $\epsilon(m)=O(m^{-4(\ell-L)})$. So $\epsilon(m)\log m\to0$, and inserting this we get \eqref{edge1}. For $L=\ell$ put $w=4\epsilon(m)\log m$. Then $w+\log w=\log(4\log m/h)+o(1)$. This gives
+$w\sim\log\log m$, then $\log w=\log\log\log m+o(1)$, and \eqref{edge2}.
+\end{proof}
+
+At $z=0$ this shows that for large $m$ the sign of $S_m$ is that of $u+v-u'-v'$, for all positive shapes with $L\ne0$. The approach to the limit is very slow. For $(9,3;12,2)$ the limit is $\half$, and at $m=10^6+1$ the distance from it is still $0.066$. If one replaces $9,3,12,2$ by $5,1,1,1$, then $L=\ell=-1$, and for $6,1,1,1$ the distance from $\ell$ is of the order $1/m$.
+
+\section{One ratio}\label{one}
+
+Let $a>d\ge1$, $k=a-d$, and $2\mu=a+d-1$ as in \eqref{whittaker}. Write $f_+=f_{a,d}$, $f_-=f_{d,a}$ and $\theta=t\,\frac{\dd}{\dd t}$. We study
+\begin{equation}\label{KZ}
+ K=\theta\log\frac{f_+}{f_-},\qquad Z=1+R,\qquad R=t+a+d-2-\theta\log(f_+f_-) .
+\end{equation}
+The functions $y_\pm=\ee^{-t/2}t^{-\mu}f_\pm$ are $t^{-1/2}W_{\pm k/2,\mu}(t)$ up to constant factors. Whittaker's equation says
+\[
+ \theta^2y_\pm=\Big(\frac{t^2}4\mp\frac{kt}2+\mu^2\Big)\,y_\pm .
+\]
+Since $K=\theta\log y_+-\theta\log y_-$ and $Z=-\theta\log y_+-\theta\log y_-$, this gives
+\begin{equation}\label{system}
+ \theta K=ZK-kt,\qquad\theta R=\tfrac12\big(Z^2+K^2-t^2\big)-2\mu^2 .
+\end{equation}
+
+\begin{lemma}[First bounds]\label{mono}
+For $t>0$ one has $0<\theta R\le R$, $0<K<t$ and $0<\theta\log K<1$. If one of $a$, $d$ becomes larger and the other stays the same, $R$ does not become smaller. For $t\to\infty$ one has $Z=t+1+O(1/t)$, $\theta R=t+O(1/t)$ and $K\to k$.
+\end{lemma}
+\begin{proof}
+Let $\EE_+$ be the mean for the density proportional to $\ee^{-x}x^{d-1}(x+t)^{a-1}$ on $x>0$, and $\EE_-$ the one with $a$ and $d$ exchanged. Put $g_+=f_+'/f_+=(a-1)\,\EE_+(x+t)^{-1}$ and $g_-=f_-'/f_-=(d-1)\,\EE_-(x+t)^{-1}$. In the variable $y=x+t$ the first density is proportional to $\ee^{-y}y^{a-1}(y-t)^{d-1}$ on $y>t$. If $t$ becomes larger, it is multiplied by a factor that does not decrease in $y$ and is not constant. So $g_+$ decreases strictly, and $g_-$ does not increase. For $t\to0$ they tend to $(a-1)/(a+d-2)$ and $(d-1)/(a+d-2)$, and the sum of these is one. So $g_++g_-<1$ for $t>0$. Hence
+\[
+ R=a+d-2+t\,(1-g_+-g_-)
+\]
+has a positive derivative, and $K=t(g_+-g_-)<t$. Since $tg_+=(a-1)\,(1-\EE_+\frac x{x+t})$, we also have
+\begin{equation}\label{Rmean}
+ R=t+(a-1)\,\EE_+\frac x{x+t}+(d-1)\,\EE_-\frac x{x+t} .
+\end{equation}
+By the argument in \cref{tilts} both means increase with $a$ and with $d$. They do not increase with $t$, because $x/(x+t)$ decreases and the densities are multiplied by factors that do not increase in $x$. So $\theta R\le t\le R$.
+
+Expanding $(1+x/t)^{a-1}$ one gets $tg_+=a-1+O(1/t)$, and $tg_-=d-1+O(1/t)$. The expansions may be differentiated. This gives the limits for $t\to\infty$.
+
+By \eqref{system} $(Ky_+y_-)'=-k\,y_+y_-$. So with $p=y_+y_->0$
+\begin{equation}\label{Kint}
+ K(t)=k\int_t^\infty\frac{p(\tau)}{p(t)}\dd\tau>0,\qquad\log\frac{p(\tau)}{p(t)}=-\int_t^\tau Z(\sigma)\,\frac{\dd\sigma}\sigma .
+\end{equation}
+With $\tau=t\eta$ the exponent becomes $-\int_1^\eta Z(t\sigma)\dd\sigma/\sigma$. It decreases strictly in $t$, because $Z$ increases. So $K/t$ decreases strictly. With $\tau=t+\eta$ the exponent becomes $-\int_0^\eta Z(t+\sigma)\dd\sigma/(t+\sigma)$. It increases strictly, because $Z/t$ decreases by \eqref{Rmean}. So $K$ increases strictly. In both cases one may differentiate under the integral, and the derivatives are not zero.
+\end{proof}
+
+Put
+\begin{equation}\label{w}
+ w=\theta\log\frac tK=k\,\frac tK-R .
+\end{equation}
+The two forms agree by \eqref{system}, and $0<w<1$ by \cref{mono}. The next inequality is the key. The simpler bound $w(2w-1)<1$ is not enough for small $t$.
+
+\begin{lemma}[The key]\label{key}
+For $t>0$ one has $\theta R>w(2w-1)$.
+\end{lemma}
+\begin{proof}
+By \eqref{w} and \eqref{system}
+\[
+ \theta w=w(R+w)-\theta R,\qquad\theta^2R=Z\,\theta R+K^2(1-w)-t^2 .
+\]
+Let $E=\theta R-w(2w-1)$. At a zero of $E$ one has $\theta R=2w^2-w$. So $\theta w=w(R+1-w)$ and
+\begin{equation}\label{Ezero}
+ \theta E=w^2\,(4w-2R-3)+K^2(1-w)-t^2 .
+\end{equation}
+Here $K^2(1-w)<t^2$. Moreover $R\ge\theta R=2w^2-w$, so $4w-2R-3\le-4w^2+6w-3<0$. So $\theta E<0$ at every zero of $E$. But $E>0$ for large $t$, and at the last zero the derivative would be non-negative. So $E$ has no zero.
+\end{proof}
+
+\section{Two ratios}\label{two}
+
+\begin{proposition}{Two ratios cross at most once}{ratios}
+Let $a_1>d_1\ge1$ and $a_2>d_2\ge1$, and let the pairs be different. Then $\rho_{a_1,d_1}-\rho_{a_2,d_2}$ has at most one change of sign on $(0,\infty)$. If $a_1-d_1=a_2-d_2$, it has the sign of $d_2-d_1$. If $a_1-d_1>a_2-d_2$, it is positive for large $t$.
+\end{proposition}
+\begin{proof}
+Let $k_i=a_i-d_i$. The case $k_1=k_2$ is part 1 of \cref{tilts}. Let $k_1>k_2$. If $d_1\le d_2$, then by \cref{tilts} $\rho_{a_1,d_1}>\rho_{d_1+k_2,d_1}\ge\rho_{a_2,d_2}$. So let $d_1>d_2$, and then $a_1>a_2$. We attach an index to $K,Z,R,w,\mu$. We write $\Delta$ for the first value minus the second, and a bar for the arithmetic mean of the two. By \cref{mono} $\Delta R\ge0$.
+
+\emph{A linear system.} Put
+\[
+ M=\Delta K,\qquad N=\Delta Z-\Delta k\,\frac t{K_2},\qquad H=\overline Z\,\frac t{K_2}-\theta\,\frac t{K_2} .
+\]
+The differences of the equations \eqref{system} are
+\begin{equation}\label{linear2}
+ \theta M=Z_1M+K_2N,\qquad\theta N=\overline Z\,N+\overline K\,M+\Delta k\,H-2(\mu_1^2-\mu_2^2) .
+\end{equation}
+In the first one we used $Z_1K_1-Z_2K_2=Z_1M+K_2\,\Delta Z$. In the second one $\Delta(Z^2)=2\overline Z\,\Delta Z$, and the same for $K$.
+
+\emph{The driving term increases.} By \eqref{w} $\theta(t/K_2)=w_2\,t/K_2$. So $H=(\overline Z-w_2)\,t/K_2$. With $\theta w_2$ from the last proof and $\overline Z-R_2=1+\half\Delta R$ one gets
+\begin{equation}\label{drive}
+ \frac{K_2}t\,\theta H=\theta\overline R+\theta R_2-w_2(2w_2-1)+\half\,\Delta R\;w_2>0
+\end{equation}
+by \cref{key}. Moreover $H\sim t^2/k_2$ for $t\to\infty$. So the function
+\[
+ \phi=\Delta k\,H-2(\mu_1^2-\mu_2^2)
+\]
+increases strictly, and it is positive for large $t$.
+
+\emph{A triangular system.} Let $t_0>0$, and let $\beta$ be the solution of
+\begin{equation}\label{riccati}
+ \theta\beta=\overline K+(\overline Z-Z_1)\,\beta-K_2\,\beta^2,\qquad\beta(t_0)=0 .
+\end{equation}
+It exists on $[t_0,\infty)$ and is non-negative and bounded. For $\beta=0$ the right side is positive. For large $\beta$ it is negative, uniformly in $t\ge t_0$, because $\overline K$ is bounded, $\overline Z-Z_1=-\half\Delta R\le0$ and $K_2(t)\ge K_2(t_0)>0$. With $Y=N-\beta M$ the system \eqref{linear2} becomes
+\begin{equation}\label{triangular}
+ \theta Y=(\overline Z-\beta K_2)\,Y+\phi,\qquad\theta M=(Z_1+\beta K_2)\,M+K_2\,Y .
+\end{equation}
+
+\emph{Signs.} Both equations have the form $\theta y=A(t)\,y+\psi(t)$ with $A=t+O(1)$. The functions $Y$ and $M$ grow at most like a power of $t$. So
+\begin{equation}\label{back}
+ y(t)=-\int_t^\infty\exp\Big(-\int_t^\tau A(\sigma)\frac{\dd\sigma}\sigma\Big)\,\psi(\tau)\,\frac{\dd\tau}\tau .
+\end{equation}
+If $\psi$ is positive, $y$ is negative. If $\psi$ changes its sign once, from minus to plus, then $y$ is negative, or it changes its sign once, from plus to minus. To see this, multiply \eqref{back} by a positive function of $t$ such that only the lower limit of the integral depends on $t$. The same holds with all signs reversed.
+
+Use this first for $Y$ and $\psi=\phi$, and then for $M$ and $\psi=K_2Y$. So on $[t_0,\infty)$ the function $M$ is positive, or it changes its sign once, from minus to plus. Since $t_0$ is arbitrary, this holds on $(0,\infty)$. Now $M=\theta\,(\log\rho_{a_1,d_1}-\log\rho_{a_2,d_2})$. For $t\to0$ both $\rho$ tend to one, because $f_{a,d}(0)=\Gamma(a+d-1)=f_{d,a}(0)$. For $t\to\infty$ one has $M\to k_1-k_2>0$, so the difference of the logarithms tends to infinity. It starts at zero, possibly decreases up to some point, and then
+increases. So it is positive, or it changes its sign once, from minus to plus.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:once} for shapes that are at least one]
+The case $u+v=u'+v'$ is \cref{equal}. Exchanging the pairs changes the sign of $S_m$. So let $u+v>u'+v'$. By \eqref{P} $P$ has the sign of
+\begin{equation}\label{signP}
+ \log\rho_{u,v'}-\log\rho_{u',v},
+\end{equation}
+because $\rho_{v,u'}=1/\rho_{u',v}$. If $u\ge v'$ and $v\ge u'$, this is not negative by part 1 of \cref{tilts}, and it is not zero for all $t$. Otherwise, after exchanging $u$ with $v$ and $u'$ with $v'$ if necessary, $v<u'$. Then $u-v'>u'-v>0$, and \cref{prop:ratios} with $(a_1,d_1)=(u,v')$ and $(a_2,d_2)=(u',v)$ says that \eqref{signP} is positive, or changes its sign once, from minus to plus. Now use
+\cref{lem:formula,signs}. The sum $s$ is at least four, and all factors in \eqref{mellin} are positive.
+\end{proof}
+
+\section{One small shape}\label{small}
+
+In the application the shape $v$ can be $\half$. Then the densities in \cref{mono} are no longer compared in one direction only. But the comparison is still possible where it is needed.
+
+\begin{proof}[Proof of \cref{thm:once} under \eqref{smallrange}]
+Now $v<1\le v'$ and $v<1<u'$. The sum of an unprimed and a primed shape is always larger than one, and $s>4$. So \cref{lem:formula,signs} apply again. Exchange $u'$ and $v'$ in \eqref{P}, which is allowed. Then $P$ has the sign of
+\[
+ \log\rho_{u,u'}-\log\rho_{v',v} .
+\]
+Here $\rho_{v',v}>1$ by \cref{tilts}, since $v'>v$. If $u\le u'$, then $\rho_{u,u'}\le1$ and $P<0$. Let $u>u'$, and put
+\[
+ (a_1,d_1)=(u,u'),\qquad(a_2,d_2)=(v',v),\qquad a_1>d_1\ge\tfrac52,\qquad a_2\ge1>d_2\ge\half .
+\]
+If $k_1\le k_2$, then $\rho_{a_1,d_1}\le\rho_{d_1+k_2,d_1}<\rho_{a_2,d_2}$ by \cref{tilts}, and $P<0$. This is the case $u+v\le u'+v'$. So let $k_1>k_2$. Then $a_1>a_2$ and $d_1>d_2$. We go through the proof of \cref{prop:ratios} once more. The first pair satisfies \cref{mono,key}. For the second pair we drop the index for a moment.
+
+\emph{What is still true.} The equations \eqref{system}, \eqref{w}, \eqref{Kint}, the limits for $t\to\infty$ and \eqref{Rmean} hold for all positive shapes. The last term in \eqref{Rmean} is now negative. If we drop it, we only make $R_2$ larger, and the other terms are not larger than for the first pair. So $\Delta R\ge0$.
+
+The function $K$ is still strictly increasing. For this we show that $Z/t$ decreases strictly. Let $p=x/(x+t)$. Differentiating the normalised integral one finds
+\[
+ \theta\,\EE_-p=-\EE_-p(1-p)+(1-d)\operatorname{Var}_-(p)\ge-\tfrac14 .
+\]
+Since $a\ge1$, the term with $\EE_+$ in \eqref{Rmean} does not increase. So $\theta Z\le t+\frac{1-d}4$. But $Z\ge t+d$, because $\EE_-p<1$. With $d\ge\half$ this gives $\theta Z<Z$.
+
+\emph{Where the comparison is needed.} Let $y=K/t$. By \eqref{system} $\theta y=Ry-k$, or
+\begin{equation}\label{yeq}
+ \theta(y-1)=R\,(y-1)+(R-k) .
+\end{equation}
+Suppose that at some point $y=1$ and $\theta y\ge0$. Then $R\ge k$ there. In the region $y\ge1$, $R\ge k$ one has $K\ge t$ and $Z\ge k+1$. So by \eqref{system}
+\[
+ \theta R\ge\half\big((k+1)^2-(a+d-1)^2\big)>0,
+\]
+because $k+1=a-d+1>a+d-1>0$ for $d<1$. So $R>k$ immediately after this point, and $y>1$ by \eqref{yeq}. The solution cannot leave the region again. But $y\to0$ for $t\to\infty$. So $\theta y<0$ at every point with $y=1$. Hence $\{t:K<t\}$ is an interval $(t_*,\infty)$ with $t_*\ge0$. For $t\le t_*$ we have $K_1<t\le K_2$ and $\Delta K<0$.
+
+On $(t_*,\infty)$ one has $\theta R>0$. Otherwise there is a last zero of $\theta R$, since $\theta R=t+O(1/t)$. To the right of it $Z$ increases strictly. So \eqref{Kint} with $\tau=t\eta$ shows that $K/t$ has a negative derivative at this point, and $w>0$. Then $\theta^2R=K^2(1-w)-t^2<0$ there, because $K<t$. This is impossible at the last zero, after which $\theta R$ is positive. So $Z$ increases on $(t_*,\infty)$, and as before $0<w<1$ there.
+
+\emph{The driving term.} We show that \eqref{drive} still holds on $(t_*,\infty)$. There $R_2$ increases strictly. Where $R_2\ge\half$, the proof of \cref{key} works, because $4w_2-2R_2-3<0$ is clear. This range extends to infinity. Where $R_2<\half$, we use $R_1\ge a_1+d_1-2>3$ from the proof of \cref{mono}. Then $\Delta R>2$, and \eqref{drive} is larger than $w_2\,(1+\half\Delta R-2w_2)>0$.
+
+\emph{The end.} The rest of the proof of \cref{prop:ratios} applies to every $t_0>t_*$. The coefficient $K_2$ is increasing and $\Delta R\ge0$, and this is all that is needed for \eqref{riccati}. So $M=\Delta K$ is positive on $(t_*,\infty)$, or it changes its sign once, from minus to plus. If $t_*>0$, it is negative on $(0,t_*]$. So it changes its sign at most once on $(0,\infty)$, from minus to plus, and $M\to k_1-k_2>0$. Both $\rho$ tend to one for $t\to0$. As before $P$ is positive, or it changes its sign once, from minus to plus.
+\end{proof}
+
+\newpage
+\section{Two consequences}\label{motionsec}
+
+We follow the balance point for real exponents, and then we prove \cref{thm:explicit}.
+
+\subsection{The zero for real exponents}
+
+\begin{proof}[Proof of \cref{thm:moving}, part 3]
+We may assume $\xi_1<L$. All shifted shapes are at least one for $z\in[\xi_1,L]$, because each of them is linear in $z$. In particular $L\in\cI$.
+
+For fixed $z$ with $\xi_1<z<L$ the first moment is $S_1(z)=s(z-\xi_1)>0$, and for large $m$ the sign of $S_m(z)$ is that of $z-L$, so $S_m(z)<0$. By \cref{thm:once} there is exactly one zero $m>1$, it is simple, and the derivative with respect to $m$ is negative there. At $z=\xi_1$ the only zero is $m=1$, and the same is true for the derivative. So for real $m\ge1$ one has $S_m(\xi_1)\le0$, and $S_m(L)>0$ by \cref{side}. Hence $\xi(m)\in[\xi_1,L)$, and
+\[
+ \partial_mS_m(z)<0\quad\text{at }z=\xi(m) .
+\]
+The derivative with respect to $z$ is positive. To see this, differentiate with respect to one shape, for instance that of $U$. One gets the covariance of $\sgn(X)|X|^m$ and $\log U$, and given the other three variables both are strictly increasing functions of $U$. For $U'$ and $V'$ both the covariance and the factor from the shift are negative. Both derivatives are continuous in $(m,z)$, because one may differentiate under the integral. Only $\log|X|$ and the logarithms of the variables appear as new factors. By the implicit function theorem $\xi'(m)=-\partial_mS/\partial_zS>0$.
+\end{proof}
+
+Under these hypotheses each $z$ between $\xi_1$ and $L$ is the balance point for exactly one real $m\ge1$. For $(22,5;19,6)$ and $z=0$ this is $m=8$. There is no zero among the ordinary odd moments, but the sign changes between $D_7$ and $D_9$.
+
+\subsection{Shapes that differ by integers}
+
+Exchange $U'$ and $V'$ in the proof of \cref{lem:formula}. If $u-u'$ and $v'-v$ are integers $\ge0$, the densities of $x$ and $y$ there differ by a polynomial factor. We use this in the simplest case. For $(u',v')=(u-1,v+1)$ the sums are equal, and the sign is constant. The next case is \cref{thm:explicit}.
+
+\begin{proof}[Proof of \cref{thm:explicit}]
+We use the formula at the beginning of the proof of \cref{lem:formula}, but with $U'$ and $V'$ exchanged. Now $x=U/(U+V')$ and $y=U'/(U'+V)$ are independent, and $X$ is a positive variable independent of them, times $x-y$. The density of $(x,y)$ is a multiple of
+\[
+ x^{u-1}(1-x)^{v}\,y^{u-3}(1-y)^{v-1}=x^2(1-x)\;(xy)^{u-3}\big((1-x)(1-y)\big)^{v-1} .
+\]
+The function $\sgn(x-y)|x-y|^m$ is odd under the exchange of $x$ and $y$. So only the odd part of the first factor matters, and this is half of
+\[
+ x^2(1-x)-y^2(1-y)=(x-y)\,q,\qquad q=e_1-e_1^2+e_2,\quad e_1=x+y,\quad e_2=xy .
+\]
+So $S_m$ is a positive multiple of the mean $\langle q\rangle$ for the density proportional to
+\[
+ \Phi=(xy)^{\alpha-1}\big((1-x)(1-y)\big)^{\beta-1}|x-y|^{2\gamma},\qquad\alpha=u-2,\quad\beta=v,\quad2\gamma=m+1 .
+\]
+Integrate $\partial_x(x^2(1-x)\Phi)+\partial_y(y^2(1-y)\Phi)$ over the square. The result is zero, and the integrand is $\Phi$ times
+\[
+ (\alpha+1)\,e_1-(\alpha+\beta+1)(x^2+y^2)+2\gamma\,q .
+\]
+Since $x^2+y^2=e_1-e_2-q$, this gives
+\[
+ (\alpha+\beta+1+2\gamma)\,\langle q\rangle=\beta\,\langle e_1\rangle-(\alpha+\beta+1)\,\langle e_2\rangle .
+\]
+Aomoto's formulas \cite{Aomoto1987} for two variables are
+\[
+ \langle e_1\rangle=\frac{2(\alpha+\gamma)}{\alpha+\beta+2\gamma},\qquad\langle e_2\rangle=\frac{\alpha\,(\alpha+\gamma)}{(\alpha+\beta+2\gamma)(\alpha+\beta+\gamma)} .
+\]
+So $\langle q\rangle$ is a positive multiple of $2\beta(\alpha+\beta+\gamma)-\alpha(\alpha+\beta+1)$. With the values of $\alpha,\beta,\gamma$ this is \eqref{linear}.
+\end{proof}
+
+For larger differences $q$ is replaced by another symmetric polynomial. Its mean is known in principle, and it is a rational function of $m$. For $(u',v')=(u+3,v-1)$ and $(u-3,v+1)$, odd $m$ and $m=u'-v'-v$ the zeros are given by the equation $x^2-13y^2=36$ \cite[Theorem 1.5]{Exceptions}.
+
+\section{A determinant with a shift}\label{pencilsec}
+
+We return to the spins of \cref{origin}. Let $G=C_b+C_d-C_J$ with $C_l=l(l+1)$. Consider the operator
+\begin{equation}\label{Tz}
+ \cT_zf(t)=(t+b)(t+d)\,f(t-1)+(t-b-z)(t-d)\,f(t+1)-\big(2t^2-G-z\,(t+b+J+1)\big)f(t)
+\end{equation}
+on the functions on $d+1,d+2,\dots,d+g$, without the terms with a neighbour outside. For $z=0$ this is the matrix whose determinant decides about an exception in \cite[Section 5]{Exceptions}.
+
+\begin{theorem}{A determinant with a shift}{pencil}
+Let $g\ge1$, and let $u,v,u',v'$ be the numbers \eqref{shapes} with $c=d+g+1$. Then for all $b,d,J$ and $z$
+\begin{equation}\label{det}
+ \det\cT_z=D_g(u+z,\,v+z;\,u'-z,\,v'-z) .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Both sides are polynomials in all variables. So we may assume that the numbers below are not zero. Let $D_k$ be the determinant on the first $k$ points. Expanding along the last row we get $D_0=1$ and
+\begin{equation}\label{Dk}
+ D_k=\big(G-2(d+k)^2+z(d+k+b+J+1)\big)D_{k-1}+(k-1)(m_0-k+2)(2d+k)(b+d+k)\,D_{k-2}
+\end{equation}
+with $m_0=b-d-1+z$. We claim that $D_k=D_k(u+z,v+g-k+z;u'-z,v'-z)$ for $k\le g$. Since $v+g-k+z=m_0-k+1$, one has $(v+g-k+z)_{k-i}=m_0^{\underline k}/m_0^{\underline i}$ with the falling powers $m_0^{\underline i}=m_0(m_0-1)\cdots(m_0-i+1)$. So the claim is $D_k=k!\,m_0^{\underline k}\,[w^k]F(w)$ for
+\[
+ F(w)=(1-w)^{-(u+z)}\sum_{i=0}^g\frac{(u'-z)_i(v'-z)_i}{(-m_0)_i\,i!}\,w^i .
+\]
+Let $\vartheta=w\frac{\dd}{\dd w}$. The sum $B(w)$ satisfies $\vartheta(\vartheta-m_0-1)B=w(\vartheta+u'-z)(\vartheta+v'-z)B$ up to the order $w^g$. Insert $B=(1-w)^{u+z}F$ and multiply by $1-w$. With $u+u'=b+d+2$, $u+v'=2d+2$ and $(u+z)\,m_0-(u'-z)(v'-z)=G-2(d+1)^2+z\,(d+b+J+2)$ the result is
+\[
+ \vartheta(\vartheta-m_0-1)F+w\big(G-2(\vartheta+d+1)^2+z(\vartheta+b+d+J+2)\big)F+w^2(\vartheta+2d+2)(\vartheta+b+d+2)F=0
+\]
+up to the same order. The coefficient of $w^k$, multiplied by $(k-1)!\,m_0^{\underline{k-1}}$, is \eqref{Dk}.
+\end{proof}
+
+Let $b\ge c-\half$, let $J-b+d$ be an integer and $b-d\le J\le b+d$, as in \cite[Theorem 1.4]{Exceptions}. Then $u,u',v'$ are at least one, and $v\ge\half$. If $v=\half$, then $u'=v+v'+g\ge\frac52$. So the shapes of an exception always satisfy the hypotheses of \cref{thm:once}. The pairs $\{u,v\}$ and $\{u',v'\}$ are equal exactly for the first family in \cite[Theorem 1.5]{Exceptions}, because $u'>v$. This gives the following description.
+
+\begin{corollary}\label{cor:spins}
+Let $a=d+g$ with an integer $g\ge1$, $c=a+1$ and $b\ge c-\half$. Consider an exception at which $q$ does not vanish on the whole grid $-c,\dots,c$. It belongs to the family $\{u,v\}=\{u',v'\}$, or $m=g$ is the only real number $m\ge0$ with $S_m(u,v;u',v')=0$. In the second case the sign of $S_m$ is that of $uv-u'v'$ for $1\le m<g$ and that of $u+v-u'-v'$ for $m>g$, if $g>1$.
+\end{corollary}
+
+\section{The numbers}\label{numbers}
+
+The program \texttt{balance.py} is in the repository. The proofs do not need it. The series in \eqref{hahn} and the recurrence \eqref{tri} were compared with \eqref{D} for $60$ random quartets of fractions. \Cref{thm:pencil} was checked as an identity of polynomials in $b,d,J,z$ for $g\le6$. For $150$ random quartets, and for $36$ of them with $s\le2$, exact signs show that $\xi(1),\xi(3),\dots,\xi(15)$ move strictly towards $L$.
+
+\paragraph{Integers.}
+If all shapes are integers, $P$ is a polynomial with integer coefficients, and the integral in \eqref{mellin} is an integer for every integer $m\ge0$. So the signs can be computed exactly. There are $3003$ choices of two different pairs with shapes at most $12$. In $181$ of them $P$ has one positive zero, and in the others none. Even the sequence of the coefficients of $P$ changes its sign at most once in all cases, and we do not know why. For shapes at most $16$ there are $23$ quartets with a balance point among $m=2,3,\dots,40$. For $18$ of them \cref{thm:explicit} gives the point. This theorem was also checked with exact signs for $10230$ integer triples $(u,v,m)$.
+
+\paragraph{Real numbers.}
+The inequalities of \cref{mono,key} hold at $1020$ points with $20$ digits. The table has the signs at the exceptions with $g\ge3$ that are outside the first family, for $b\le165$.
+\begin{center}\small
+\begin{tabular}{rlccc}
+\toprule
+$g$&$(u,v;u',v')$&$m<g$&$m=g$&$m>g$\\
+\midrule
+$7$&$(9,3;12,2)$&$+$&$0$&$-$\\
+$37$&$(65,16;68,15)$&$+$&$0$&$-$\\
+$61$&$(121,28;118,29)$&$-$&$0$&$+$\\
+$3$&$(34,4;16,9)$, $(44,1;10,6)$, $(49,\half;\frac{17}2,5)$&$-$&$0$&$+$\\
+$3$&$(110,14;49,32)$, $(152,2;22,17)$, $(204,6;41,32)$&$-$&$0$&$+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Open.}
+Does \cref{thm:once} hold for all positive shapes? We tested $240$ random quartets with shapes between $0.05$ and $16$, and in half of them all shapes are smaller than one. The function $P$ never changes its sign more than once. For $700$ pairs of ratios with shapes from $0.01$ on, close to the case of equal differences, there is also never more than one crossing. Is there a similar theorem for products of three gamma variables?
+
+\section{How the results were found, and the use of AI}\label{history}
+
+Codex had written the odd moment as the condition for an extra state \cite{Exceptions}. Claude noticed that this moment is a value of a continuous Hahn polynomial, and I passed this on to the session of OpenAI's Codex that runs on my own computer. It came back with a paper on the polynomials with a shift. That paper contains \cref{thm:odd}, part 4 of \cref{thm:moving} for odd $m$ with \cref{prop:edge}, and \cref{thm:pencil}. In the next round Codex met a point of a Pell equation with the even
+degree $8$, at $(22,5;19,6)$. So it allowed real exponents. This led to a paper with \cref{thm:once}, \cref{prop:ratios} and part 3 of \cref{thm:moving}. Separate Codex sessions reviewed both papers.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read both papers line by line and found no error in them. It joined them to this one. It used \cref{equal} to shorten the proof of \cref{thm:odd}, extended part 4 of \cref{thm:moving} to real exponents, and found \cref{thm:explicit} in the list of exact zeros. It wrote the program, made the figure, searched the literature and added the outside references. Then a separate Claude session checked every proof without knowing the program, and it tested the statements with programs of its own. It found no error in a theorem or a proof. It saw that no condition on $u$ is needed in \eqref{smallrange}. One wrong sentence in \cref{numbers} and some others, above all in \cref{intro}, were corrected. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Aomoto1987}
+K.~Aomoto, Jacobi polynomials associated with Selberg integrals, \emph{SIAM J. Math. Anal.} 18 (1987) 545--549;
+doi:\href{https://doi.org/10.1137/0518042}{10.1137/0518042}.
+
+\bibitem{Askey1985}
+R.~Askey, Continuous Hahn polynomials, \emph{J. Phys. A: Math. Gen.} 18 (1985) L1017--L1019;
+doi:\href{https://doi.org/10.1088/0305-4470/18/16/004}{10.1088/0305-4470/18/16/004}.
+
+\bibitem{AS1985}
+N.~M. Atakishiyev and S.~K. Suslov, The Hahn and Meixner polynomials of an imaginary argument and some of their applications, \emph{J. Phys. A: Math. Gen.} 18 (1985) 1583--1596;
+doi:\href{https://doi.org/10.1088/0305-4470/18/10/014}{10.1088/0305-4470/18/10/014}.
+
+\bibitem{BI2013}
+\'A.~Baricz and M.~E.~H. Ismail, Tur\'an type inequalities for Tricomi confluent hypergeometric functions, \emph{Constr. Approx.} 37 (2013) 195--221;
+doi:\href{https://doi.org/10.1007/s00365-012-9171-1}{10.1007/s00365-012-9171-1}.
+
+\bibitem{CLL2019}
+L.-H. Cao, Y.-T. Li and Y.~Lin, Asymptotic approximations of the continuous Hahn polynomials and their zeros, \emph{J. Approx. Theory} 247 (2019) 32--47;
+doi:\href{https://doi.org/10.1016/j.jat.2019.07.001}{10.1016/j.jat.2019.07.001}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, Chapter 13;
+\url{https://dlmf.nist.gov/13}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Last}
+J.~Z. Fitch, The last condition, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Exceptions}
+J.~Z. Fitch, One state too many, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{FW2008}
+P.~J. Forrester and S.~O. Warnaar, The importance of the Selberg integral, \emph{Bull. Amer. Math. Soc.} 45 (2008) 489--534;
+doi:\href{https://doi.org/10.1090/S0273-0979-08-01221-4}{10.1090/S0273-0979-08-01221-4}.
+
+\bibitem{GKR2005}
+W.~Groenevelt, E.~Koelink and H.~Rosengren, Continuous Hahn functions as Clebsch--Gordan coefficients, in: \emph{Theory and Applications of Special Functions}, Developments in Mathematics 13, Springer 2005, 221--284;
+doi:\href{https://doi.org/10.1007/0-387-24233-3_11}{10.1007/0-387-24233-3\_11}.
+
+\bibitem{JJ2025}
+A.~S. Jooste and K.~Jordaan, Interlacing of zeros from different sequences of Meixner--Pollaczek, pseudo-Jacobi and continuous Hahn polynomials, \emph{Numer. Algorithms} 102 (2026) 1553--1566;
+doi:\href{https://doi.org/10.1007/s11075-025-02092-y}{10.1007/s11075-025-02092-y}.
+
+\bibitem{KPB1961}
+S.~Karlin, F.~Proschan and R.~E. Barlow, Moment inequalities of P\'olya frequency functions, \emph{Pacific J. Math.} 11 (1961) 1023--1033;
+doi:\href{https://doi.org/10.2140/pjm.1961.11.1023}{10.2140/pjm.1961.11.1023}.
+
+\bibitem{Klar2015}
+B.~Klar, A note on gamma difference distributions, \emph{J. Stat. Comput. Simul.} 85 (2015) 3708--3715;
+doi:\href{https://doi.org/10.1080/00949655.2014.996566}{10.1080/00949655.2014.996566}.
+
+\bibitem{KLS2010}
+R.~Koekoek, P.~A. Lesky and R.~F. Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their $q$-Analogues}, Springer 2010;
+doi:\href{https://doi.org/10.1007/978-3-642-05014-5}{10.1007/978-3-642-05014-5}.
+
+\bibitem{KVdJ1998}
+H.~T. Koelink and J.~Van der Jeugt, Convolutions for orthogonal polynomials from Lie and quantum algebra representations, \emph{SIAM J. Math. Anal.} 29 (1998) 794--822;
+doi:\href{https://doi.org/10.1137/S003614109630673X}{10.1137/S003614109630673X}.
+
+\bibitem{Lorch1967}
+L.~Lorch, Inequalities for some Whittaker functions, \emph{Arch. Math. (Brno)} 3 (1967) 1--9;
+\url{http://dml.cz/dmlcz/104624}.
+
+\bibitem{NRR1954}
+H.~Nyquist, S.~O. Rice and J.~Riordan, The distribution of random determinants, \emph{Quart. Appl. Math.} 12 (1954) 97--104;
+doi:\href{https://doi.org/10.1090/qam/63591}{10.1090/qam/63591}.
+
+\bibitem{Segura2025}
+J.~Segura, On bounds for ratios of contiguous hypergeometric functions, in: \emph{Contemporary Mathematics} 818, American Mathematical Society 2025, 71--93;
+doi:\href{https://doi.org/10.1090/conm/818/16368}{10.1090/conm/818/16368}.
+
+\bibitem{Simon2014}
+T.~Simon, Produit b\^eta-gamma et r\'egularit\'e du signe, \emph{Studia Sci. Math. Hungar.} 51 (2014) 429--453;
+doi:\href{https://doi.org/10.1556/sscmath.51.2014.4.1280}{10.1556/sscmath.51.2014.4.1280}.
+
+\end{thebibliography}
+
+\end{document}

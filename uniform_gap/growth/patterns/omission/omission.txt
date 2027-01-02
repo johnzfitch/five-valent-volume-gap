@@ -1,0 +1,24 @@
+Theorem 1.1: which spin is left out
+   2500 random cases in which d is not smaller than the other three spins: the conditions always leave exactly the true states
+   1551 random cases in which it is: exceptions ['2, 5, 11/2; 1; 15/2', '3/2, 9/2, 11/2; 1/2; 5', '3/2, 5/2, 7/2; 1/2; 3']
+Lemma 2.1: one step in a list. Rings by Groebner bases modulo the prime 32003
+   15 rings: the condition of the next spin is the one of the last spin times the two determinants, with the constant in the text
+Theorem 1.3: a = d + 1, all other spins
+   7804 cases: an exception exactly if pi_n(a) = 0; 10 exceptions
+   zeros with b <= c <= 23 by the kinds of b and c (0: the kind of a, 1: the other kind): {(0, 0): 173, (0, 1): 24, (1, 0): 25}  together 222
+   with k < a(a+1): ['3/2, 2, 17/2; 1/2; 15/2  k = 1131/323']
+   degree 3: the formula for k - a(a+1) and the infinite family are identities
+Theorem 1.4: the same level, four choices of the spin that is left out
+   11 exceptions: if d, a, b, c is left out, the generalised eigenspace has the dimension 5, 2, 1, 1, and the eigenspace 2, 1, 1, 1
+Theorem 1.5: powers of two
+   630 random cases: the powers of two in the resultant and in both discriminants are as stated
+   example a, b, e; d; J = 3, 5/2, 7/2; 1; 4: ([447068160, -1623744, -528, 1], [213120, -744, 1])  resultant 259476754268160000  power of two 21
+Theorem 1.6: the largest spin is left out
+   160 vertices with 1676 levels: at 53 levels q vanishes on the grid of the largest spin, and exactly there the generalised eigenspace has the dimension two, otherwise one
+Theorem 1.7: c = a + 1 and a spin b of the other kind between d and a
+   1620 determinants agree with the polynomial D_g
+   zero: g = 2, a, b, c; d; J = 17/2, 8, 19/2; 13/2; 3/2  sigma1/sigma0 = 134/19  k = 67  dimension five: True
+   search over 169682469 cases: 2d <= 6000 for g = 2, 3000 for g = 3, 4, 2000 for g = 5, 6, 1500 for g = 7, 8 and 400 for 9 <= g <= 40
+   second zero for g = 2: d = 26109, J = 207/2: the determinant is zero, sigma1/sigma0 = 79844161163130/3058052801, k = 2084890736291650560/3058052801
+   integers 0 <= h < 10^6 with 32h^4 - 40h^2 + 9 a square: [0, 1, 2, 104]
+   matrices for 17/2, 8, 19/2; 13/2; 3/2 : dimensions 225 56 55  y^2 = -67 x^2, and the true state is xyv
