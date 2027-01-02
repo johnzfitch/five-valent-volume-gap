@@ -13,7 +13,7 @@
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
-This table covers the twenty-five current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-six current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -2364,4 +2364,51 @@ status = "open"
 
 [[paper.statement]]
 label = "cor:spins"
+status = "open"
+
+
+[[paper]]
+key = "rows"
+title = "Extra States in Rows"
+source = "growth/patterns/rows/rows.tex"
+guide = "growth/patterns/rows/README.md"
+
+[[paper.statement]]
+label = "thm:rows"
+status = "open"
+
+[[paper.statement]]
+label = "thm:pairs"
+status = "open"
+
+[[paper.statement]]
+label = "thm:large"
+status = "open"
+
+[[paper.statement]]
+label = "thm:offsets"
+status = "open"
+
+[[paper.statement]]
+label = "positive"
+status = "open"
+
+[[paper.statement]]
+label = "tilt"
+status = "open"
+
+[[paper.statement]]
+label = "test"
+status = "open"
+
+[[paper.statement]]
+label = "tail"
+status = "open"
+
+[[paper.statement]]
+label = "line"
+status = "open"
+
+[[paper.statement]]
+label = "expansion"
 status = "open"

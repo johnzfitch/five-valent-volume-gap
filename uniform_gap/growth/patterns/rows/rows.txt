@@ -1,0 +1,44 @@
+Degree three: the identities (2.2), (2.3) and (2.5) hold
+   rows -3 <= T <= 45 without 0, 4, 20: 20809 divisors, 202 integral triples
+   T, R, L, p, 2v, 1+2R+V = -2 18 8 7 18 793
+   T, R, L, p, 2v, 1+2R+V = 2 54 504 35 10 1009
+   T, R, L, p, 2v, 1+2R+V = 12 156 6144 114 9 2536
+   T, R, L, p, 2v, 1+2R+V = 13 301 12852 223 17 8644
+   T, R, L, p, 2v, 1+2R+V = 36 68 8192 54 1 256
+   T, R, L, p, 2v, 1+2R+V = 40 220 28080 169 4 1849
+   T, R, L, p, 2v, 1+2R+V = 42 726 95304 549 14 17161
+   zero in the row t = 18: (49,1/2;17/2,5), v/p = 1/108
+   zero in the row t = 20: (152,2;22,17), v/p = 2/169
+   zero in the row t = 21: (493,7;66,56), v/p = 7/549
+   row t = 2: (34,4;16,9) (110,14;49,32) (688,90;300,207) (4255,559;1849,1287) (13298,1748;5776,4025)
+   row t = 10: (44,1;10,6) (204,6;41,32) (395,12;78,63) (1763,55;343,285) (7839,246;1520,1271) (15092,474;2925,2448)
+   all zeros of degree three with p < 200 and v < p: the exchange zeros and 5 others, as in Theorem 1.1
+Tilted beta variables: the sign of (3.2) agrees with exact signed moments in 4800 cases, both forms
+   all factorisations for the offsets (2,1), (3,1), (4,1), (5,1) hold, and E_+ is a difference of two values of W
+   orbit of (6, 0): odd m at the steps [1, 3] modulo 6 for epsilon = 1 and [2] for epsilon = -1
+   orbit of (7, 1): odd m at the steps [2, 4] modulo 6 for epsilon = 1 and [3] for epsilon = -1
+   orbit of (19, 5): odd m at the steps [1, 5] modulo 6 for epsilon = 1 and [0] for epsilon = -1
+   (x,y)=(19,5) epsilon=-1 m=1 (9,2;6,3) moment zero
+   (x,y)=(33,9) epsilon=+1 m=7 (9,3;12,2) moment zero
+   (x,y)=(58,16) epsilon=-1 m=8 (22,5;19,6) signed moment zero
+   (x,y)=(202,56) epsilon=+1 m=37 (65,16;68,15) moment zero degree three (34,4;16,9)
+   (x,y)=(357,99) epsilon=-1 m=61 (121,28;118,29) moment zero
+   (x,y)=(631,175) epsilon=+1 m=113 (207,49;210,48) moment zero degree three (110,14;49,32)
+   (x,y)=(2203,611) epsilon=-1 m=388 (732,170;729,171) signed moment zero
+   (x,y)=(3894,1080) epsilon=+1 m=691 (1287,300;1290,299) moment zero degree three (688,90;300,207)
+   (x,y)=(6883,1909) epsilon=-1 m=1217 (2281,530;2278,531) moment zero
+   (x,y)=(24031,6665) epsilon=+1 m=4258 (7952,1849;7955,1848)  degree three (4255,559;1849,1287)
+   offset (3,1): lambda = 0.434259, beta/m at m = 10^6: 0.434257 0.434260
+   offset (4,1): lambda = 0.138071, beta/m at m = 10^6: 0.138071 0.138072
+   offset (5,1): lambda = 0.057177, beta/m at m = 10^6: 0.057176 0.057177
+   offset (5,2): lambda = 1.079360, beta/m at m = 10^6: 1.079356 1.079365
+   offset (6,2): lambda = 0.434259, beta/m at m = 10^6: 0.434256 0.434261
+   offset (7,3): lambda = 1.738351, beta/m at m = 10^6: 1.738341 1.738361
+Offset (4,1): k, z, n = (48, -4, -2) (48, 2, 0)
+Offset (5,1): the rest of the remainder is a polynomial with 18 terms and integral coefficients, the largest is 3860265714591032
+   23906 pairs (z,n) with 32 <= |z| < 2^52 were tested, and all with |z| <= 31: no zero
+Large spins: G_0 = alpha (chi - phi) for all h, and the degrees of G_0, ..., G_5 are as stated
+   h = 1, ..., 30: the interpolation agrees with the direct recurrence, and l_1, ..., l_5 give (5.7) and the numbers of part 3
+   the same two identities hold as polynomials in h
+   the sum in (5.7) is positive for h >= 2 and chi >= 0: least coefficients 1614642700 and 21404
+   h = 1: the polynomial is 3 (9/8)^4 t (t-10) (t-2)^2 (t+2) (t+6)

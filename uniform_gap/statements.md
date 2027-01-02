@@ -1,6 +1,6 @@
 # Every statement, and what is proved in Lean
 
-This table covers the twenty-five current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-six current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -40,7 +40,8 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*Logarithms at the Physical Boundary*](#logarithms-at-the-physical-boundary) | 7 |  |  |  | 7 |  |
 | [*Which Spin to Leave Out*](#which-spin-to-leave-out) | 22 |  |  |  | 22 |  |
 | [*Two Products Balance at Most Once*](#two-products-balance-at-most-once) | 16 |  |  |  | 16 |  |
-| **Together** | 380 | 165 | 19 | 39 | 157 | |
+| [*Extra States in Rows*](#extra-states-in-rows) | 10 |  |  |  | 10 |  |
+| **Together** | 390 | 165 | 19 | 39 | 167 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -649,3 +650,20 @@ Claims without a number:
 | Proposition 5.1: Two ratios cross at most once | not in Lean |  |  |
 | Theorem 8.1: A determinant with a shift | not in Lean |  |  |
 | Corollary 8.2 | not in Lean |  |  |
+
+## Extra States in Rows
+
+[PDF](growth/patterns/rows/rows.pdf), [guide](growth/patterns/rows/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Three infinite rows | not in Lean |  |  |
+| Theorem 1.2: One point, two degrees | not in Lean |  |  |
+| Theorem 1.3: Large spins | not in Lean |  |  |
+| Theorem 1.4: Neighbouring shapes | not in Lean |  |  |
+| Lemma 2.1 | not in Lean |  |  |
+| Lemma 3.1: Three terms | not in Lean |  |  |
+| Lemma 3.2: The test | not in Lean |  |  |
+| Lemma 4.1: A bound | not in Lean |  |  |
+| Lemma 4.2: A line | not in Lean |  |  |
+| Lemma 5.1: The expansion | not in Lean |  |  |

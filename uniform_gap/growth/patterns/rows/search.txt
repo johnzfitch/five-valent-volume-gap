@@ -1,0 +1,14 @@
+Zeros with p <= 1300, 2v <= p and odd 3 <= g <= 61. For p <= 260 every v' was tested, above it the signs are in floating point.
+Degrees at which a known exchange zero was missed: none. Number of other zeros: 12
+   g = 3, p = 43, shapes (34,4;16,9)
+   g = 3, p = 50, shapes (44,1;10,6)
+   g = 3, p = 54, shapes (49,1/2;17/2,5)
+   g = 3, p = 142, shapes (110,14;49,32)
+   g = 3, p = 169, shapes (152,2;22,17)
+   g = 3, p = 236, shapes (204,6;41,32)
+   g = 3, p = 458, shapes (395,12;78,63)
+   g = 3, p = 549, shapes (493,7;66,56)
+   g = 3, p = 895, shapes (688,90;300,207)
+   g = 7, p = 11, shapes (9,3;12,2)
+   g = 37, p = 80, shapes (65,16;68,15)
+   g = 61, p = 150, shapes (121,28;118,29)

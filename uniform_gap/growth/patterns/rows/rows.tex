@@ -1,0 +1,774 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Extra States in Rows},pdfauthor={John Zachary Fitch},
+  pdfsubject={Integral zeros of an odd moment of a difference of products of gamma variables; the zeros of degree three lie in rows, three of them infinite; Pell equations for 13 and 10; a bound for large spins},
+  pdfkeywords={Pell equation, Diophantine equations, Runge's method, gamma variables, beta variables, continuous Hahn polynomials, zeros of coupling coefficients, loop quantum gravity, volume operator,
+  MSC 2020 11D09, 11D25, 33C45, 81R12}}
+
+\providecommand{\sT}{}\renewcommand{\sT}{\mathsf T}
+\providecommand{\sL}{}\renewcommand{\sL}{\mathsf L}
+\providecommand{\sV}{}\renewcommand{\sV}{\mathsf V}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\cO}{}\renewcommand{\cO}{\mathcal O}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\sR}{}\renewcommand{\sR}{\mathsf R}
+\providecommand{\bet}{}\renewcommand{\bet}{\beta}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{Extra States in Rows}\\[4pt]
+\essubtitle{Two Pell equations, one point that serves two degrees, and a bound for large spins}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} For some five-valent vertices the exact equations for the volume leave one state too many. In one large class this happens, apart from a degenerate case, if and only if an odd moment of a difference of two products of gamma variables is zero. Most of the known zeros belong to one simple family, and for that family the two products have the same distribution. The other zeros had no explanation, except for two families from a Pell equation. Here we explain them. In a suitable coordinate the zeros of degree three lie in rows. Exactly three rows are infinite. One is the simple family, and the other two belong to the Pell equations for $13$ and $10$. All other rows are finite and can be listed one by one. In the first two million of them there are only three zeros. The Pell equation for $13$ gives the zeros of two different degrees at the same time. For every fixed odd degree we prove that at every other zero with large spins two of the spins are close to each other, compared with their size.
+
+\smallskip\noindent\textsc{MSC 2020.} 11D09 (primary); 11D25, 33C45, 81R12.
+\end{quote}
+
+\section{Zeros that looked like accidents}\label{intro}
+
+\subsection{An odd moment}
+
+We continue \cite{Exceptions} and \cite{Balance}. A five-valent vertex has the outer spins $a,b,c,d$ and the common spin $J$. At most six polynomial equations contain all pairs of eigenvalues of its two commuting operators $T$ and $Q$ \cite{Last}. If one reads them as operators on the states of $a,b,c$, they leave all true states and sometimes one more. We call such a level an \emph{exception}. Let
+\begin{equation}\label{range}
+ a=d+g,\qquad c=a+1,\qquad b\ge a+\tfrac12,\qquad b-d\le J\le b+d,
+\end{equation}
+where $g\ge1$ and $J-b+d$ are integers. Put
+\begin{equation}\label{shapes}
+ u=b+d-J+1,\qquad v=b-a,\qquad u'=J+1,\qquad v'=J-b+d+1 .
+\end{equation}
+Then $u$, $v'$ are positive integers, $2v$ is a positive integer, and
+\begin{equation}\label{relation}
+ u'=v+v'+g .
+\end{equation}
+Conversely the \emph{shapes} $(u,v;u',v')$ with these properties determine the five spins. Let $U,V,U',V'$ be independent gamma variables with these shapes. At an exception there is a polynomial solution $q$ of Baxter's equation. Apart from the case that $q$ vanishes at all points $-c,\dots,c$, there is an exception of the class \eqref{range} if and only if
+\begin{equation}\label{D}
+ D_g(u,v;u',v')=\EE\,(UV-U'V')^g=\sum_{i=0}^g(-1)^i\binom gi(u)_{g-i}(v)_{g-i}(u')_i(v')_i=0 .
+\end{equation}
+This is \cite[Theorem 1.4]{Exceptions}. An even power has a positive mean, so $g$ is odd. We call $g$ the \emph{degree} of the zero. For $g=1$ the condition is $uv=u'v'$. So let $g\ge3$.
+
+If the two pairs $\{u,v\}$ and $\{u',v'\}$ are equal, $D_g=0$ for every odd $g$. We call these the \emph{exchange zeros}. By \eqref{relation} they are $u=u'$, $v=v'$, and there is one for every $v\ge1$ and $g$. For $b\le165$ there are $1750$ of them with $g\ge3$, and only nine others \cite[Section 8]{Exceptions}. Three of the nine, with $g=7,37,61$, come from the equation $x^2-13y^2=36$. The other six have $g=3$ and looked like accidents. They are not.
+
+\subsection{Degree three}
+
+Let $C_l=l(l+1)$ and
+\begin{equation}\label{pt}
+ p=2d+2=u+v',\qquad t=2(p+6)-3\,(C_J+C_a-C_b) .
+\end{equation}
+For $g=3$ the number $2t$ is an integer. A \emph{row} is the set of all zeros of degree three with a given $t$.
+
+\begin{theorem}{Three infinite rows}{rows}
+Let $g=3$. Every zero has $t>-2$, and exactly three rows are infinite.
+\begin{enumerate}
+\item The row $t=0$ consists of the exchange zeros.
+\item The zeros with $t=2$ correspond to the solutions of $x^2-13y^2=36$ with $x\equiv7\pmod{13}$, $x>33$, $y>0$. Put $n=(x-7)/13$. Then $J=n$, $p=3n-2$ and $v=\frac12(y-3n-3)$.
+\item The zeros with $t=10$ correspond to the solutions of $y^2-10n^2=9$ with $n>4$, $y>0$. Then $J=\frac n2$, $p=3n-4$ and $v=\frac12(y-3n-1)$.
+\item Every other row is finite. Its zeros are found by testing the divisors of one integer, see \cref{divisors}. All of them satisfy
+\begin{equation}\label{bounds}
+ v<\tfrac{16}{27}\,p^{4/5}\qquad\text{and}\qquad\frac vp\le\frac7{549},
+\end{equation}
+with equality on the right only for the shapes $(493,7;66,56)$.
+\end{enumerate}
+\end{theorem}
+
+In both equations all solutions are known (\cref{rowsec}). The six zeros without an explanation are now these. Two are in the row $t=2$, namely $(34,4;16,9)$ and $(110,14;49,32)$. Two are in the row $t=10$, namely $(44,1;10,6)$ and $(204,6;41,32)$. The last two are alone in their rows $t=18$ and $t=20$, see \cref{fig:rows}. The only other single zero that we know is $(493,7;66,56)$ with $t=21$.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=.125cm]
+ \draw[esPlotInk] (0,-4)--(11.4,-4); \draw[esPlotInk] (0,-4)--(0,25);
+ \foreach \x/\l in {.6/10,2.6/10^2,4.6/10^3,6.6/10^4,8.6/10^5,10.6/10^6}{\draw[esPlotInk] (\x,-4)--(\x,-4.7) node[below] {$\l$};}
+ \node[esPlotInk] at (11.2,-6.6) {$p$};
+ \foreach \y in {0,2,10,18,20.8}{\draw[esPlotGrey] (0,\y)--(11.4,\y);}
+ \node[left,esPlotInk] at (0,-.5) {$t=0$}; \node[left,esPlotInk] at (0,2.7) {$2$}; \node[left,esPlotInk] at (0,10) {$10$}; \node[left,esPlotInk] at (0,18) {$18$}; \node[left,esPlotInk] at (0,20.4) {$20$}; \node[left,esPlotInk] at (0,23.2) {$21$};
+ \draw[esPlotGrey] (0,23.2)--(11.4,23.2);
+ \draw[esPlotInk,line width=2.2pt] (2.9,0)--(11.4,0);
+ \foreach \x in {0.156,0.508,0.758,0.952,1.111,1.244,1.36,1.463,1.554,1.637,1.713,1.782,1.906,2.015,2.156,2.278,2.417,2.537,2.667,2.801,2.935}{\fill[esPlotInk] (\x,0) circle (1.7pt);}
+ \foreach \x in {1.867,2.905,4.504,6.087,7.077,8.658,10.239}{\fill[esPlotBlue] (\x,2) circle (2.5pt);}
+ \foreach \x in {1.998,3.346,3.922,5.223,6.519,7.088,8.383,9.678,10.247}{\fill[esPlotWine] (\x,10) circle (2.5pt);}
+ \fill[esPlotAmber] (2.065,18) circle (2.5pt); \fill[esPlotAmber] (3.056,20.8) circle (2.5pt); \fill[esPlotAmber] (4.079,23.2) circle (2.5pt);
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:rows}%
+\schemcap{FIG.\ \theesfig}{All zeros of degree three with $p\le1.6\cdot10^6$. The axis for $p=2d+2$ is logarithmic, and the distances between the three upper rows are not to scale. The row $t=0$ has one zero for each $p=6,9,12,\dots$ The rows $t=2$ and $t=10$ never end. In all other rows there are only the three zeros at the top.}
+
+For a fixed row the test is fast. We carried it out for all rows with $t\le1\,000\,000$ and found no other zero. So by \eqref{cut} every further zero of degree three has $d>840\,000$.
+
+\subsection{One point, two degrees}
+
+The zero of degree $37$ with the shapes $(65,16;68,15)$ and the zero of degree three with $(34,4;16,9)$ come from the same point $(x,y)=(202,56)$. This is not a coincidence. To see it one should not ask for odd degrees. For real $m\ge0$ let
+\begin{equation}\label{S}
+ S_m(u,v;u',v')=\EE\,\sgn(X)\,|X|^m,\qquad X=UV-U'V',
+\end{equation}
+be the signed moment of \cite{Balance}. For odd $m$ it is $D_m$.
+
+\begin{theorem}{One point, two degrees}{pairs}
+Let $x>0$ and $y\ge0$ be integers with $x^2-13y^2=36$. Choose $\varepsilon=\pm1$ such that $x\equiv7\varepsilon\pmod{13}$, and put
+\begin{equation}\label{decode}
+ \beta=\frac{x-7\varepsilon}{13},\qquad m=\frac{\beta-1+4\varepsilon+y}2 .
+\end{equation}
+Suppose that $\beta\ge1$ and $m\ge1$. These numbers are integers.
+\begin{enumerate}
+\item The signed moment $S_m$ is zero for the shapes
+\[
+ (\alpha,\beta+1;\alpha+3,\beta),\;\;\alpha=m+2\beta-2\quad(\varepsilon=1),\qquad(\alpha+3,\beta;\alpha,\beta+1),\;\;\alpha=m+2\beta+1\quad(\varepsilon=-1).
+\]
+They satisfy \eqref{relation} with $g=m$. All zeros of these two forms with integers $\beta,m\ge1$ arise in this way. For odd $m$ they give exceptions of degree $m$.
+\item If $\varepsilon=1$ and $\beta>2$, then the same point gives a zero of degree three, with the shapes
+\begin{equation}\label{companion}
+ (m-3,\;m-2\beta-3;\;\beta+1,\;3\beta+1-m) .
+\end{equation}
+These are exactly the zeros in the row $t=2$.
+\end{enumerate}
+\end{theorem}
+
+For odd $m$ the zeros in part 1 are those of \cite[Theorem 1.5]{Exceptions}. It is new that there are no others of these forms. If $m$ is even, the larger degree is lost, but the zero of degree three remains. The first such point is $(24031,6665)$, where $m=4258$. For $\varepsilon=-1$ we know no companion.
+
+\subsection{Large spins}
+
+\begin{theorem}{Large spins}{large}
+For every odd $g\ge3$ there is a number $K_g$ such that every zero of degree $g$ satisfies
+\begin{equation}\label{power}
+ b-a\le K_g\,(2d+2)^{4/5},
+\end{equation}
+except for the exchange zeros and, for $g=3$, the rows $t=2$ and $t=10$.
+\end{theorem}
+
+For the exchange zeros $b-a=\frac13(2d+2-g)$. So in this sense they are the only ones of a given degree $g\ge5$ that survive for large spins. By \eqref{power} the common spin is also smaller than one expects, $J=O_g(d^{9/10})$. We do not know whether there are infinitely many other zeros for any degree $g\ge5$. For $g=5$ we do not know a single one.
+
+\subsection{Neighbouring shapes}
+
+In \cref{thm:pairs} the two pairs of shapes differ by $(3,-1)$. What about other small differences? For integers $i,j\ge1$ consider
+\begin{equation}\label{orient}
+\begin{aligned}
+ (+)\quad&(\alpha,\beta+j;\,\alpha+i,\beta),&\alpha&=m+2\beta+j-i,\\
+ (-)\quad&(\alpha+i,\beta;\,\alpha,\beta+j),&\alpha&=m+2\beta+j .
+\end{aligned}
+\end{equation}
+The formula for $\alpha$ is \eqref{relation} with $g=m$.
+
+\begin{theorem}{Neighbouring shapes}{offsets}
+Fix $i,j$ and one of the two forms in \eqref{orient}.
+\begin{enumerate}
+\item If $m$ is a large real number, $S_m$ is zero for exactly one real $\beta>0$ if $i>2j$, and for none if $i\le2j$. In the first case $\beta=\lambda m+O(1)$, where $\lambda>0$ depends only on $i$ and $j$.
+\item Let $j=1$, and let $\beta,m\ge1$ be integers. For $i=1$ there is no zero. For $i=2$ there are only the zeros $(2\beta,\beta+1;2\beta+2,\beta)$ with $m=1$. For $i=3$ the zeros are those of \cref{thm:pairs}. For $i=4$ there is only $(8,1;4,2)$ with $m=1$. For $i=5$ there is none.
+\end{enumerate}
+\end{theorem}
+
+So for $i=4$ and $i=5$ there is a real zero for every large $m$, but it never meets the integers again. The reason is arithmetic, and the proof for $i=5$ needs a computation with about $24\,000$ cases.
+
+\subsection{How the proofs go, and what is known}
+
+For degree three we write $D_3=WH-r(r-2)(r-6)$ with $W=C_b-C_a$ and a number $H$. In the coordinate $t$ a multiple of $H$ must divide a polynomial in $t$ alone, and for $t>-2$ this polynomial vanishes only at $t=0,2,10$. For \cref{thm:pairs,thm:offsets} we use a recurrence of three terms for tilted beta variables (\cref{tilt}). For the offset $(3,1)$ it gives a conic. \Cref{thm:large} is proved with rational approximation: $C_b-C_a$ is very close to a rational number with a small denominator, and a certain polynomial of degree six decides that it is not equal to it. The offset $(5,1)$ leads to a curve of degree four, and we use the method of Runge \cite{Runge1887,Walsh1992}.
+
+Zeros of coupling coefficients and equations of Pell have been studied since the 1980s \cite{BLS1986,LS1987}. Searches showed that there are far fewer zeros if the degree is larger \cite{RVRR1993,Pain2020}. A similar picture is known for the integral zeros of Krawtchouk polynomials: a few infinite families, and some sporadic zeros \cite{CS1990,HS1993}. In our case the polynomials are continuous Hahn polynomials at zero \cite[eq.~(1.20)]{Exceptions}. We did not find \cref{thm:rows,thm:pairs,thm:large,thm:offsets} in the literature. The search was not exhaustive.
+
+After this work Codex found a complete test for exceptions of all five-valent vertices, without the hypothesis \eqref{range}. It is not used here, and it is not yet checked line by line.
+
+\section{Degree three}\label{cubicsec}
+
+\subsection{A number that divides}
+
+Let $g=3$, and put
+\begin{equation}\label{W}
+ W=C_b-C_a=v\,(v+p+5),\qquad r=C_J-W=(v'+2)(v'+3)+v\,(2v'-p) .
+\end{equation}
+So $t=2(p+6)-3r$, and $2r$, $4W$ and $2t$ are integers. Expanding \eqref{D} with $u=p-v'$ and $u'=v+v'+3$ one finds
+\begin{equation}\label{identity}
+ D_3=W\,H-r\,(r-2)\,(r-6),\qquad H=2(p+1)(p+6)-(3p+2)\,r .
+\end{equation}
+
+\begin{lemma}\label{positive}
+At a zero of degree three $r>6$, $H>0$ and $t>-2$.
+\end{lemma}
+\begin{proof}
+Here $p\ge2$, $v\ge\half$ and $W\ge\frac{15}4$. The product $r(r-2)(r-6)$ is not positive for $r\le0$ and for $2\le r\le6$. For $r\le0$ we have $H>0$, so $D_3>0$. For $0<r<2$ one has $H>2(p+2)^2\ge32$, and the product is less than $24$. So $D_3>0$. For $2\le r\le6$ one has $H\ge2p(p-2)\ge0$, with $H=0$ only for $p=2$, $r=6$. But $p=2$ means $u=v'=1$, and then $r=12$. So again $D_3>0$. At a zero with $r>6$ the product is positive, and so is $H$. With $3r=2(p+6)-t$ we get $3H=(3p+2)\,t+2p+12$. So $H>0$ gives $t>-\frac{2p+12}{3p+2}\ge-2$.
+\end{proof}
+
+Put $\sT=2t$, $\sR=2r$, $\sV=4W$ and $\sL=8H$. These are integers, and
+\begin{equation}\label{linear}
+ \sL=(3\sT+4)\,\sR+\sT(\sT-20)=\tfrac43\big((3\sT+4)\,p+2\sT+24\big),\qquad p=\frac{3\sR+\sT-24}4 .
+\end{equation}
+The equation $D_3=0$ becomes
+\begin{equation}\label{VL}
+ \sV\,\sL=4\,\sR\,(\sR-4)(\sR-12) .
+\end{equation}
+Multiply by $(3\sT+4)^3$. Modulo $\sL$ we have $(3\sT+4)\sR\equiv-\sT(\sT-20)$. So
+\begin{equation}\label{div}
+ \sL\;\big|\;4\,\sT\,(\sT-20)\,(\sT-4)^2\,(\sT+4)\,(\sT+12) .
+\end{equation}
+By \cref{positive} $\sT\ge-3$. So the right side is zero exactly for $\sT=0,4,20$, that is, for $t=0,2,10$.
+
+\subsection{The three infinite rows}\label{rowsec}
+
+In these rows $\sL$ has common factors with $\sR(\sR-4)(\sR-12)$, and \eqref{VL} gives $W$ and $J$ directly:
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$t$&$\sL$&$W$&$J$\\
+\midrule
+$0$&$4\sR$&$\frac49(p+3)(p-3)$&$\frac23p$\\[3pt]
+$2$&$16(\sR-4)$&$\frac19(p+5)(p-4)$&$\frac13(p+2)$\\[3pt]
+$10$&$64\sR$&$\frac1{36}(p-2)(p-8)$&$\frac16(p+4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+By \eqref{W} the shape $v$ is the positive solution of $v(v+p+5)=W$. So
+\begin{equation}\label{square}
+ (2v+p+5)^2=(p+5)^2+4W .
+\end{equation}
+
+\paragraph{The row $t=0$.}
+Here $v=\frac13(p-3)$. Since $2v$ is an integer, $p$ is divisible by three, and $v$ is an integer. With $J=\frac23p=2v+2$ and $J=u'-1$ we get $u'=2v+3$ and $v'=v$, $u=u'$. These are the exchange zeros.
+
+\paragraph{The row $t=2$.}
+Here $n=J=\frac13(p+2)$ is an integer, because $2J$ and $p$ are. Put $y=2v+p+5=2v+3n+3$ and $x=13n+7$. Then \eqref{square} is
+\begin{equation}\label{thirteen}
+ y^2=(n+1)(13n+1),\qquad\text{or}\qquad x^2-13y^2=36 .
+\end{equation}
+Since $W>0$, one has $n>2$ and $x>33$. Conversely let $(x,y)$ be a solution with $y>0$, $x\equiv7\pmod{13}$ and $x>33$. Then $n>2$, and $y\equiv n+1\pmod2$. So $v=\half(y-3n-3)$ is an integer. From $v(v+3n+3)=W=(n+1)(n-2)>0$ we get $0<v<\frac13(n-2)$. Hence $v'=J+1-v-3=n-v-2$ is a positive integer less than $p$. All conditions are satisfied, and we have a zero.
+
+All solutions of \eqref{thirteen} with $x>0$ and $y\ge0$ arise exactly once from
+\begin{equation}\label{steps}
+ (6,0),\quad(7,1),\quad(19,5)\qquad\text{by repeating}\qquad(x,y)\mapsto\Big(\frac{11x+39y}2,\;\frac{3x+11y}2\Big).
+\end{equation}
+Indeed the step is the multiplication of $x+y\sqrt{13}$ by $\eta=\half(11+3\sqrt{13})$, which has the norm one. It preserves integers, because $x\equiv y\pmod2$. Every solution can be moved into the interval $6\le x+y\sqrt{13}<6\eta$, and there $0\le y<9$. Only $y=0,1,5$ give squares. The step changes the sign of $x$ modulo $13$. So all three sequences contain infinitely many zeros of the row. The first one is $(202,56)$ with $n=15$ and the shapes $(34,4;16,9)$.
+
+\paragraph{The row $t=10$.}
+Here $n=2J=\frac13(p+4)$ is an integer. With $y=2v+p+5=2v+3n+1$ equation \eqref{square} becomes
+\begin{equation}\label{ten}
+ y^2-10\,n^2=9 .
+\end{equation}
+Since $p\ge2$ and $W=\frac14(n-2)(n-4)>0$, we have $n>4$. Conversely let $(y,n)$ be a solution with $y>0$ and $n>4$. Then $y$ is odd, and $2v=y-3n-1$ is a positive integer with the parity of $n$. From $v(v+3n+1)=W$ we get $v<\frac1{12}(n-4)$. So $v'=\frac n2-v-2$ is a positive integer less than $p$, and we have a zero. All solutions of \eqref{ten} with $y>0$ and $n\ge0$ arise from
+\begin{equation}\label{tensteps}
+ (3,0),\quad(7,2),\quad(13,4)\qquad\text{by repeating}\qquad(y,n)\mapsto(19y+60n,\;6y+19n),
+\end{equation}
+by the same argument with $19+6\sqrt{10}$. Here one has to test $0\le n<18$. The first zeros are $(44,1;10,6)$, $(204,6;41,32)$ and $(395,12;78,63)$.
+
+In the three rows $v/p$ tends to $\frac13$, $\frac16(\sqrt{13}-3)$ and $\frac16(\sqrt{10}-3)$.
+
+\subsection{All other rows}\label{divisors}
+
+Let $\sT\ge-3$ be different from $0,4,20$. Then $\sL$ is one of the finitely many positive divisors of the integer in \eqref{div}. Each divisor gives at most one zero:
+\begin{equation}\label{inverse}
+ \sR=\frac{\sL-\sT(\sT-20)}{3\sT+4},\qquad p=\frac{3\sR+\sT-24}4,\qquad\sV=\frac{4\sR(\sR-4)(\sR-12)}{\sL} .
+\end{equation}
+These numbers must be integers with $\sR>12$ and $p\ge2$. Moreover $(p+5)^2+\sV$ and $1+2\sR+\sV$ must be squares, namely those of $2v+p+5$ and $2J+1$. If $v>0$ and $v'=J-v-2$ is an integer with $1\le v'\le p-1$, we have a zero, and otherwise we have not. So every row except the three is finite.
+
+\begin{proof}[Proof of \cref{thm:rows}]
+Only \eqref{bounds} is left. Let $\sT\ge24$. Then $\sL>4p\,\sT$ by \eqref{linear}, and the integer in \eqref{div} is less than $4\,\sT^6$. So $p<\sT^5$. Moreover $\sR\le\frac43p$ and $\sL>\frac43(3\sT+4)p$. Since $W>vp$, we get
+\begin{equation}\label{cut}
+ \frac vp<\frac W{p^2}=\frac{\sR(\sR-4)(\sR-12)}{\sL\,p^2}<\frac{16}{9\,(3\sT+4)}<\frac{16}{27\,\sT} .
+\end{equation}
+This gives $v<\frac{16}{27}p^{4/5}$. For $\sT\ge46$ the third expression is less than $\frac7{549}$.
+
+For $-3\le\sT\le45$ the test is a finite computation with $20809$ divisors. In $202$ cases the numbers \eqref{inverse} are integers with $\sR>12$ and $p\ge2$. In seven of them $(p+5)^2+\sV$ is a square:
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\sT$&$\sR$&$\sL$&$p$&$2v$&$1+2\sR+\sV$\\
+\midrule
+$-2$&$18$&$8$&$7$&$18$&$793$\\
+$2$&$54$&$504$&$35$&$10$&$1009$\\
+$12$&$156$&$6144$&$114$&$9$&$2536$\\
+$13$&$301$&$12852$&$223$&$17$&$8644$\\
+\midrule
+$36$&$68$&$8192$&$54$&$1$&$256=16^2$\\
+$40$&$220$&$28080$&$169$&$4$&$1849=43^2$\\
+$42$&$726$&$95304$&$549$&$14$&$17161=131^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is a square only in the last three cases. They give the zeros $(49,\half;\frac{17}2,5)$, $(152,2;22,17)$ and $(493,7;66,56)$. The quotients $v/p$ are $\frac1{108}$, $\frac2{169}$ and $\frac7{549}$, and the last one is the largest. All three satisfy $v<\frac{16}{27}p^{4/5}$.
+\end{proof}
+
+The two squares are both needed. Without the second one there would be four more candidates, and all of them violate \eqref{bounds}.
+
+\section{Tilted beta variables}\label{tiltsec}
+
+\subsection{A recurrence}
+
+Let $x,y$ be independent beta variables with the same parameters $(\alpha,\beta)$, and put $\sigma=\alpha+\beta$ and $\Delta=x-y$. Let $m\ge1$ be a real number, and
+\[
+ M_k=\EE\,x^k\,\sgn(\Delta)|\Delta|^m,\qquad N_k=\EE\,x^k|\Delta|^{m+1},\qquad H_k=M_k/M_1 .
+\]
+Exchanging $x$ and $y$ we see $M_0=0$ and $2M_1=N_0>0$.
+
+\begin{lemma}[Three terms]\label{tilt}
+One has $H_0=0$, $H_1=1$, and for $k\ge0$
+\begin{gather}
+ (2\sigma+m+k)(\sigma+m+1+k)\,H_{k+2}=a_k\,H_{k+1}-(\alpha+k)(2\alpha+m+k)\,H_k,\label{three}\\
+ a_k=(\sigma+k)(2\alpha+m+k+1)+(\alpha+k)(2\sigma+2m+k)+(m+1)(\sigma+m) .\notag
+\end{gather}
+\end{lemma}
+\begin{proof}
+For a beta variable $x$ and a function $f$ with a bounded derivative $\EE\,x(1-x)f'(x)=\EE\,(\sigma x-\alpha)f(x)$. Use this for both variables and $f=x^k\sgn(\Delta)|\Delta|^m$, and add. With $x(1-x)-y(1-y)=\Delta\,(1-x-y)$ and $y=x-\Delta$ one gets
+\[
+ (\sigma+m)\,N_k=(2\sigma+2m+k)\,M_{k+1}-(2\alpha+m+k)\,M_k .
+\]
+For $f=x^k|\Delta|^{m+1}$ and the variable $x$ alone one gets
+\[
+ (\sigma+k)\,N_{k+1}=(\alpha+k)\,N_k+(m+1)(M_{k+1}-M_{k+2}) .
+\]
+Eliminate $N_k$ and $N_{k+1}$.
+\end{proof}
+
+\begin{lemma}[The test]\label{test}
+For both forms in \eqref{orient}, with any $\alpha,\beta>0$, the signed moment $S_m$ is zero if and only if
+\begin{equation}\label{Zij}
+ Z_{i,j}=\sum_{l=0}^j(-1)^l\binom jl\,H_{i+l}=0 .
+\end{equation}
+More precisely $S_m$ has the sign of $-Z_{i,j}$ for the form $(+)$ and the sign of $Z_{i,j}$ for $(-)$.
+\end{lemma}
+\begin{proof}
+The variables $x_1=U/(U+V')$ and $y_1=U'/(U'+V)$ are independent beta variables, and $X$ is $x_1-y_1$ times a positive variable that is independent of them \cite[Section 7.2]{Balance}. For the form $(+)$ the parameters are $(\alpha,\beta)$ and $(\alpha+i,\beta+j)$. So $S_m$ is a positive multiple of $\EE\,y^i(1-y)^j\sgn(\Delta)|\Delta|^m=-\EE\,x^i(1-x)^j\sgn(\Delta)|\Delta|^m=-M_1Z_{i,j}$. For $(-)$ the two variables are exchanged.
+\end{proof}
+
+So $Z_{i,j}$ is a rational function of $\alpha,\beta,m$. For $(i,j)=(2,1)$ and fixed shapes this is \cite[Theorem 1.4]{Balance}. For $(3,1)$ one gets
+\begin{equation}\label{fixedshapes}
+ Z_{3,1}=-\frac{(2\alpha+m+1)\,\big((\alpha+2)(\alpha-3\beta)(\sigma+1)-\beta\,(m-1)(m+2\sigma+4)\big)}{(\sigma+m+1)(\sigma+m+2)(\sigma+m+3)(2\sigma+m+1)} .
+\end{equation}
+So for fixed shapes $S_m$ has one zero $m\ge1$ if $\alpha\ge3\beta$, and none otherwise. It is the positive solution of a quadratic equation.
+
+\subsection{The offset \texorpdfstring{$(3,1)$}{(3,1)}}
+
+Now insert $\alpha$ from \eqref{orient}. For $(3,1)$ the recurrence gives
+\begin{align*}
+ (+)\quad Z_{3,1}&=\frac{(2\beta+m)(4\beta+3m-3)\;E_+}{3(3\beta+2m)(2\beta+m-1)(3\beta+2m-1)(3\beta+2m+1)},\\
+ (-)\quad Z_{3,1}&=\frac{(4\beta+3m+3)\;E_-}{3(3\beta+2m+2)(3\beta+2m+3)(3\beta+2m+4)},
+\end{align*}
+\begin{equation}\label{conic}
+ E_+=3\beta^2+\beta m+2\beta-m^2+3m-2,\qquad E_-=3\beta^2+\beta m-\beta-m^2-5m-6 .
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:pairs}]
+For integers $\beta,m\ge1$ with $\alpha\ge1$ all other factors are positive. So we need $E_\varepsilon=0$. As quadratic equations in $m$ they have the discriminant $y^2=(\beta+\varepsilon)(13\beta+\varepsilon)$. With $x=13\beta+7\varepsilon$ this is $x^2-13y^2=36$, and the larger solution is \eqref{decode}. The smaller one is negative for $\varepsilon=-1$, and for $\varepsilon=1$ and $\beta\ge2$. For $\varepsilon=1$ and $\beta=1$ the discriminant is $28$. Conversely $x\equiv y\pmod2$, so $m$ in \eqref{decode} is an integer. If $\beta,m\ge1$, then $\alpha\ge1$: this is clear for $\varepsilon=-1$, and for $\varepsilon=1$ we have $\beta\ge2$. This proves part 1.
+
+For part 2 compare with the row $t=2$ and $n=\beta$. There $p=3\beta-2$ and $v=\half(y-3\beta-3)=m-2\beta-3$. The other shapes are $u'=J+1=\beta+1$, $v'=\beta-v-2=3\beta+1-m$ and $u=p-v'=m-3$. The condition $n>2$ is $\beta>2$.
+\end{proof}
+
+The connection between the two degrees is an identity. With $p=3\beta-2$ and $v=m-2\beta-3$
+\[
+ E_+=(\beta+1)(\beta-2)-v\,(v+p+5) .
+\]
+The first term is $W$ in the row $t=2$, and the second is $W$ computed from $v$.
+
+The parity of $m$ and the sign $\varepsilon$ repeat after six steps of \eqref{steps}, because $\eta^6$ is one modulo four and modulo $\sqrt{13}$. Odd $m$ occur for the steps $1,3$ (from $(6,0)$), $2,4$ (from $(7,1)$) and $1,5$ (from $(19,5)$) modulo six if $\varepsilon=1$, and for the step $2$ (from $(6,0)$), $3$ (from $(7,1)$) and $0$ (from $(19,5)$) if $\varepsilon=-1$. So there are infinitely many exceptions of both kinds.
+
+\section{Neighbouring shapes}\label{offsetsec}
+
+We prove \cref{thm:offsets}. Let $i,j\ge1$, and insert $\alpha$ from \eqref{orient}.
+
+\subsection{Large exponents}
+
+Put $z=m/(m+\beta)$ and $\delta=1/m$. Divide the coefficients in \eqref{three} by $(m+\beta)^2$. Since $\beta/(m+\beta)=1-z$, $1/(m+\beta)=z\delta$ and $\alpha/(m+\beta)=2-z+O(z\delta)$, they become polynomials in $z$ and $\delta$. For $\delta=0$ the first one is $(6-3z)(3-z)$, and it is positive for $0\le z\le1$. So $Z_{i,j}$ is analytic in a neighbourhood of this interval for small $\delta$. At $\delta=0$ the recurrence does not depend on $k$:
+\[
+ H_{k+2}=\Pi\,H_{k+1}-\tfrac13\Pi\,H_k,\qquad\Pi=\frac{4-z}{3-z} .
+\]
+Let $\xi\ge\eta$ be the solutions of $\xi+\eta=\Pi$, $\xi\eta=\frac13\Pi$. So
+\begin{equation}\label{three2}
+ \frac1\xi+\frac1\eta=3 .
+\end{equation}
+With $\vartheta(x)=x^i(1-x)^j$ and $H_k=(\xi^k-\eta^k)/(\xi-\eta)$ we get at $\delta=0$
+\begin{equation}\label{limit}
+ Z_{i,j}=\frac{\vartheta(\xi)-\vartheta(\eta)}{\xi-\eta} .
+\end{equation}
+Put $\omega=\xi/\eta$. Then $\xi=\frac13(1+\omega)$, $\eta=\frac13(1+\omega^{-1})$. If $z$ goes from $0$ to $1$, $\Pi$ increases from $\frac43$ to $\frac32$ and $\omega$ from $1$ to $2$.
+
+\begin{proof}[Proof of \cref{thm:offsets}, part 1]
+Let $\omega=\ee^\tau$ with $0<\tau<\log2$. Then
+\[
+ \log\frac{\vartheta(\xi)}{\vartheta(\eta)}=\tau\,\big(i-j\,\kappa(\tau)\big),\qquad\kappa(\tau)=\frac{\log(2-\ee^{-\tau})-\log(2-\ee^\tau)}\tau=2\sum_{k\ge1}\frac{\sinh(k\tau)}{2^k\,k\,\tau} .
+\]
+The function $\kappa$ increases strictly from $2$ to $\infty$. So for $i\le2j$ the limit \eqref{limit} is negative for $0<z<1$. For $i>2j$ it is positive for small $z$, and it has exactly one zero, which is simple. At $z=1$ we have $\xi=1$, $\eta=\half$, and \eqref{limit} is negative. At $z=0$ its value is $\vartheta'(\frac23)=\vartheta(\frac23)\,(\frac32i-3j)$.
+
+Let $i\ne2j$. Then the limit is not zero at the two ends. By compactness $Z_{i,j}$ has for small $\delta$ the same number of zeros in $0<z<1$ as the limit, and the zero is an analytic function of $\delta$. With $\beta=m(1-z)/z$ this is the assertion.
+
+Let $i=2j$. For $z=0$ all terms with $\delta$ vanish, so $Z_{i,j}=0$ at $z=0$ for every $\delta$, and $Z_{i,j}/z$ is analytic. At $\delta=0$ and $z\to0$ we have $\kappa=2+\kappa_2\tau^2+\cdots$ with $\kappa_2>0$, $\xi-\eta\sim\frac23\tau$ and $\Pi-\frac43\sim\frac13\tau^2\sim\frac19z$. So \eqref{limit} is a negative multiple of $\tau^2$, and $Z_{i,j}/z$ has a negative limit. So $Z_{i,j}/z$ is negative for $0\le z\le1$ and small $\delta$.
+
+In the limit both forms in \eqref{orient} are equal. So $\lambda$ is the same for both.
+\end{proof}
+
+The number $\lambda$ follows from the solution $1<\omega<2$ of
+\begin{equation}\label{lambda}
+ \omega^{i+j}(2-\omega)^j=(2\omega-1)^j,\qquad\frac{4\lambda+3}{3\lambda+2}=\frac{2+\omega+\omega^{-1}}3 .
+\end{equation}
+For $(3,1)$ we get $\lambda=\frac16(\sqrt{13}-1)$, in agreement with \eqref{conic}.
+
+\subsection{One and two}
+
+Let $j=1$. For $i=1$ the sums of the two pairs are equal and the pairs are different, and then $S_m$ has no zero \cite[Lemma 2.4]{Balance}. For $i=2$ \cref{tilt} gives
+\[
+ Z_{2,1}=-\frac{(2\alpha+m+1)\,\big(\alpha^2-\alpha\beta+\alpha-2\beta^2-\beta-\beta m\big)}{(\sigma+m+1)(\sigma+m+2)(2\sigma+m+1)} .
+\]
+With \eqref{orient} the second factor is $(m-1)(m+2\beta)$ for $(+)$ and $(m+2)(m+2\beta+1)$ for $(-)$. So the only zeros are those with $m=1$ for $(+)$, and then $\alpha=2\beta$.
+
+\subsection{Four and five}
+
+Both forms lead to the same polynomial. Put
+\begin{equation}\label{coords}
+ (z,n)=(2\beta+m,\,m)\;\text{ for }(+),\qquad(z,n)=(-2\beta-m-1,\,-m-1)\;\text{ for }(-) .
+\end{equation}
+So $0<n/z<1$ and $|z-n|\ge2$. From \cref{tilt} one finds that $Z_{4,1}$ and $Z_{5,1}$ are zero if and only if $P_4(z,n)=0$ or $P_5(z,n)=0$, where
+\begin{align}
+ P_4={}&(5-7z)\,n^2-(6z^2-28z+14)\,n+9z^3-9z^2-30z+24,\label{P4}\\
+ P_5={}&(9-11z)\,n^3-(27z^2-103z+50)\,n^2+(3z^3+79z^2-256z+128)\,n\notag\\
+ &+27z^4-111z^3+26z^2+272z-192 .\label{P5}
+\end{align}
+The other factors are these. Here $(x)_k=x(x+1)\cdots(x+k-1)$, $a_1=2\beta+m$, $a_2=3\beta+2m$ and $a_3=4\beta+3m$.
+\begin{center}\small
+\begin{tabular}{ccc}
+\toprule
+&$i=4$&$i=5$\\
+\midrule
+$(+)$&$\dfrac{a_1(a_3-5)(a_3-3)}{12\,(a_1-1)(a_2-2)_4(3a_1-5)}$&$\dfrac{a_1(a_3-7)(a_3-5)}{8\,(a_2-3)_5(3a_1-7)(3a_1-5)}$\\[14pt]
+$(-)$&$-\dfrac{(a_3+3)(a_3+5)}{12\,(a_2+2)_4(3a_1+5)}$&$\dfrac{(a_3+3)(a_3+5)}{24\,(a_2+2)_5(3a_1+5)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+They are not zero for $\alpha\ge1$, because then $a_1\ge i$ for the form $(+)$.
+
+\begin{proof}[Proof for $i=4$]
+We have $343\,P_4(\frac57,n)=144\,(7n+3)$. So at an integral zero $7z-5$ divides $144(7n+3)$. By \eqref{coords} the quotient $k=144(7n+3)/(7z-5)$ is an integer with $1\le k\le144$. Insert $n=(k(7z-5)-432)/1008$ in $P_4$. Up to the factor $(7z-5)/1016064$ one gets
+\[
+ (1306368-6048k-49k^2)\,z^2+(70k^2+34272k)\,z-(25k^2+18432k+6283008) .
+\]
+For $1\le k\le144$ the discriminant is a square only for $k=48$. Then $(z,n)=(2,0)$ or $(-4,-2)$, and only the second point satisfies \eqref{coords}. It is $\beta=m=1$ for the form $(-)$, with the shapes $(8,1;4,2)$.
+\end{proof}
+
+For $i=5$ the same idea gives a quotient without a bound. But one can use higher powers of $n$. The leading form of $P_5$ is divisible by $z$. So the method of Runge applies \cite{Runge1887,Walsh1992}, and we use it in an explicit form.
+
+\begin{lemma}[A bound]\label{tail}
+Every integral zero of $P_5$ with $0<n/z<1$ satisfies $|z|<2^{52}$.
+\end{lemma}
+\begin{proof}
+Let
+\begin{multline*}
+ \Lambda(n)=5707402642480\,n^6-60455937823259\,n^5\\+349236809553247\,n^4-1137617718939174\,n^3
+\end{multline*}
+and $w=9-11z$. Divide $\Lambda$ by $P_5$ as polynomials in $n$. The coefficients of the remainder are polynomials in $z$ and $1/w$. The remainder is the sum of a polynomial in $z,n$ with \emph{integral} coefficients and of
+\begin{equation}\label{small}
+ \frac{627200}{1331\,w}\Big(\rho_0\big(\tfrac nw\big)+\frac{\rho_1(\frac nw)}w+\frac{\rho_2(\frac nw)}{w^2}+\frac{\rho_3}{w^3}\Big),
+\end{equation}
+\begin{align*}
+ \rho_0(s)&=6617995266786+2861655483005\,s-299029591661955\,s^2,\\
+ \rho_1(s)&=33715542615085+749004842629120\,s+833860346704000\,s^2,\\
+ \rho_2(s)&=-700592663740165-1386157459456000\,s,\qquad\rho_3=-38394986448000 .
+\end{align*}
+This is an identity of polynomials, and the program checks it. At an integral zero $\Lambda(n)$ is equal to its remainder. So \eqref{small} is an integer. Let $|z|\ge2^{52}$. Then $|w|>10|z|$ and $|n/w|<\frac1{10}$. There $3\cdot10^{12}<\rho_0<11\cdot10^{12}$, and $|\rho_1|,|\rho_2|,|\rho_3|<10^{15}$. So the bracket in \eqref{small} lies between $2\cdot10^{12}$ and $12\cdot10^{12}$. Hence \eqref{small} is not zero, and its absolute value is less than $500\cdot12\cdot10^{12}/(10\cdot2^{52})<1$. This is a contradiction.
+\end{proof}
+
+The four coefficients of $\Lambda$ were chosen such that in the remainder all terms disappear that do not tend to zero and are not integral.
+
+\begin{lemma}[A line]\label{line}
+Let $f(\rho)=-11\rho^3-27\rho^2+3\rho+27$ and $h(\rho)=9\rho^3+103\rho^2+79\rho-111$. Let $\rho$ be the only zero of $f$ in $(\frac34,1)$, and $\zeta=-h(\rho)/f'(\rho)$. If $P_5(z,n)=0$, $0<n/z<1$ and $|z|\ge32$, then $|n-\rho z-\zeta|<30/|z|$.
+\end{lemma}
+\begin{proof}
+Put $s=n/z$. Then $P_5=0$ says
+\[
+ f(s)+\frac{h(s)}z+\frac{26-256s-50s^2}{z^2}+\frac{272+128s}{z^3}-\frac{192}{z^4}=0 .
+\]
+For $0\le s\le1$ the numerators in the second to fourth term have absolute values at most $111$, $280$, $400$. So $|z\,f(s)|<125$. On $[0,\frac34]$ the function $f$ is at least $9$, since it is concave for $s\ge0$ and larger than $9$ at both ends. On $[\frac34,1]$ we have $f'<-50$. So $s>\frac34$ and $|z(s-\rho)|<\frac52$. Expand $f$ and $h$ at $\rho$ with $|f''|\le120$ and $|h'|\le312$. Then
+\[
+ |z|\,|n-\rho z-\zeta|\le\tfrac1{50}\big(60\,(\tfrac52)^2+312\cdot\tfrac52+280+\tfrac{400}{32}+\tfrac{192}{32^2}\big)<30 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof for $i=5$]
+For $|z|\le31$ one tests all pairs. For $|z|\ge32$ and each $H=2^5,2^6,\dots,2^{51}$ we have to consider $H\le|z|<2H$. Let $A/B$ be the last convergent of the continued fraction of $\rho$ with $B\le H$. Then $|B\rho-A|<1/H$. By \cref{line} the integer $k=Bn-Az$ satisfies $|k-B\zeta|<30B/H+2\le32$. We test the $66$ integers from $\lfloor B\zeta\rfloor-32$ to $\lfloor B\zeta\rfloor+33$. For each of them $z$ is determined modulo $B$, and then $n=(Az+k)/B$. This gives $23906$ pairs in all. None of them satisfies $0<n/z<1$ and $P_5(z,n)=0$. The program encloses $\rho$ and $\zeta$ between rational numbers, such that all choices are certain.
+\end{proof}
+
+\section{Large spins}\label{largesec}
+
+We prove \cref{thm:large}. Let $g=2h+1\ge3$ be fixed. Constants may depend on $g$. For general $g$ put
+\begin{equation}\label{general}
+ W=C_b-C_a=v\,(v+p+2g-1),\qquad r=C_J-W,\qquad t=(g-1)(p+2g)-3r .
+\end{equation}
+For $g=3$ this agrees with \eqref{pt} and \eqref{W}. Again $4W$ and $2t$ are integers, because $r=(v'+g-1)(v'+g)+v(2v'-p)$. For the exchange zeros $t=0$.
+
+\subsection{Small quantities}
+
+By \cite[Section 5]{Exceptions} $D_g$ is a tridiagonal determinant. Its leading minors satisfy $\mathcal M_0=1$, $\mathcal M_{-1}=0$, $\mathcal M_g=D_g$ and
+\begin{equation}\label{minors}
+\begin{aligned}
+ \mathcal M_{n+1}={}&\big((g-1-2n)\,p+g(g-1)-2n^2-r\big)\,\mathcal M_n\\
+ &+n\,(p+n-1)\,\big(W+(g-n)(p+g+n-1)\big)\,\mathcal M_{n-1} .
+\end{aligned}
+\end{equation}
+For $0<n<g$ the last coefficient is positive. So after a diagonal change of the basis the matrix is the sum of a real diagonal matrix and a skew-symmetric one. If it has a real null vector $f$, then $r$ is a mean of the numbers $(g-1-2n)p+g(g-1)-2n^2$ with the weights $f_n^2$. So at every zero
+\begin{equation}\label{rbound}
+ |r|=O(p),\qquad|t|=O(p) .
+\end{equation}
+For given $p$ there are only finitely many zeros. Indeed there are finitely many $v'$, and $D_g$ is a polynomial in $v$ that is not zero at $v=0$.
+
+Put
+\begin{equation}\label{scale}
+ \mathsf x=\frac1p,\qquad\phi=\frac{p^2}W>0,\qquad\chi=\frac94\Big(1+\frac{15\,t}{(g-1)(g+2)}\Big).
+\end{equation}
+The number $\chi$ lies in the lattice $\mathbb Z/M$ for a fixed integer $M$. With
+\begin{align*}
+ \mathsf d_n&=\tfrac13(4h-6n)+\tfrac13\mathsf x\,(2hg-6n^2+t),\\
+ \mathsf e_n&=\big(1+(n-1)\mathsf x\big)\big(1+(g-n)\,\mathsf x\phi\,(1+(g+n-1)\mathsf x)\big)
+\end{align*}
+the two coefficients in \eqref{minors} are $p\,\mathsf d_n$ and $n\,Wp\,\mathsf e_n$. Put
+\[
+ \mathcal E_j=\frac{\mathcal M_{2j}}{(2j-1)!!\,(Wp)^j},\qquad\mathcal O_j=\frac{\mathcal M_{2j+1}}{(2j+1)!!\,p\,(Wp)^j} .
+\]
+Then $\mathcal E_0=1$, $\mathcal O_{-1}=0$ and
+\begin{equation}\label{two}
+\begin{aligned}
+ (2j+1)\,\mathcal O_j&=\mathsf d_{2j}\,\mathcal E_j+2j\,\mathsf e_{2j}\,\mathcal O_{j-1},\\
+ \mathcal E_{j+1}&=\mathsf e_{2j+1}\,\mathcal E_j+\mathsf x\phi\,\mathsf d_{2j+1}\,\mathcal O_j .
+\end{aligned}
+\end{equation}
+For $\mathsf x=0$ this gives $\mathcal E_j=1$ and $\mathcal O_j=\frac43(h-j)$. So $\mathcal O_h$ vanishes at $\mathsf x=0$, and the zeros are the zeros of the polynomial
+\[
+ \mathcal G(\mathsf x,\phi,\chi)=\mathcal O_h/\mathsf x=\sum_{k\ge0}\mathsf x^k\,\mathcal G_k(\phi,\chi) .
+\]
+In \eqref{two} $\phi$ and $\chi$ always occur with a factor $\mathsf x$. So $\mathcal G_k$ has the total degree at most $k+1$. Moreover $\mathcal G(\mathsf x,0,\chi)$ is affine in $\chi$, because for $\phi=0$ the $\mathcal E_j$ do not depend on $\chi$.
+
+\subsection{A polynomial that decides}
+
+\begin{lemma}[The expansion]\label{expansion}
+\begin{enumerate}
+\item One has $\mathcal G_0=\alpha\,(\chi-\phi)$ with $\alpha=\frac8{405}h(2h+3)$. So $\mathcal G=0$ has exactly one formal solution
+\begin{equation}\label{formal}
+ \phi=\chi+l_1\,\mathsf x+l_2\,\mathsf x^2+l_3\,\mathsf x^3+\cdots,
+\end{equation}
+and $l_i$ is a polynomial in $\chi$ with rational coefficients and a degree at most $i+1$.
+\item The polynomial $\mathcal S=l_1^3-2\chi\,l_1l_2+\chi^2l_3$ is
+\begin{equation}\label{Spoly}
+ \mathcal S=-\frac{8\,(4\chi-9)(4h+3)}{1856598975}\;\sum_{k=0}^5\big(s_{k2}h^2+s_{k1}h+s_{k0}\big)\,\chi^k
+\end{equation}
+with the numbers
+\begin{center}\small
+\begin{tabular}{crrr}
+\toprule
+$k$&$s_{k2}$&$s_{k1}$&$s_{k0}$\\
+\midrule
+$0$&$2078524800$&$3117787200$&$1169170200$\\
+$1$&$5773680$&$8660520$&$162384750$\\
+$2$&$-88981740$&$-133472610$&$-23127525$\\
+$3$&$8263134$&$12394701$&$-9743085$\\
+$4$&$1011222$&$1516833$&$-1679130$\\
+$5$&$21404$&$32106$&$-80460$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $h\ge2$ its degree is six, and its only zero with $\chi\ge0$ is $\chi=\frac94$. For $h=1$
+\begin{equation}\label{hone}
+ \mathcal S=3\,\big(\tfrac98\big)^4\,t\,(t-10)(t-2)^2(t+2)(t+6) .
+\end{equation}
+\item Let $\chi=0$ and $h\ge2$. Then $l_1=\frac{12}7(4h+3)$, and the coefficient of $\mathsf x^3$ in the Laurent series of $1/\phi$ is not zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a fixed $h$ these are computations with polynomials. To get all $h$ at once we regard $\mathcal E_j$ and $\mathcal O_j$ as functions of $j$, and keep $h$ as a variable in \eqref{two}. \emph{The coefficients of $\mathsf x^k$ in $\mathcal E_j$ and $\mathcal O_j$ are polynomials in $j$ of the degrees at most $3k$ and $3k+1$.} We prove this by induction. The coefficient of $\mathsf x^i$ in $\mathsf e_n$ has the degree at most $i$ in $n$, and that in $\mathsf d_n$ the degree at most $i+1$. So by the second equation the coefficient of $\mathsf x^k$ in $\mathcal E_{j+1}-\mathcal E_j$ has the degree at most $3k-1$, and that in $\mathcal E_j$ at most $3k$. In the first equation we put $2j\,\mathcal O_{j-1}$ on the left side. The right side then has the degree at most $3k+1$. The operator $f(j)\mapsto(2j+1)f(j)-2jf(j-1)$ multiplies $j(j-1)\cdots(j-i+1)$ by $2i+1$. So it can be inverted on polynomials without raising the degree.
+
+Hence the coefficient of $\mathsf x^{k+1}$ in $\mathcal O_h$ is determined by the values of $\mathcal O_j$ for $0\le j\le3k+4$, with polynomials in $h$ as coefficients:
+\[
+ \mathcal G_k=\sum_{i=0}^{3k+4}\binom hi\sum_{j=0}^i(-1)^{i-j}\binom ij\,[\mathsf x^{k+1}]\,\mathcal O_j .
+\]
+We need $k\le5$, and so $j\le19$. This gives $\mathcal G_0$. The slope in $\phi$ is $-\alpha\ne0$. So \eqref{formal} can be solved step by step, and the degrees follow from those of $\mathcal G_k$. Three steps give \eqref{Spoly} and \eqref{hone}.
+
+Let $h\ge2$, and let $\mathcal R(h,\chi)$ be the sum in \eqref{Spoly}. The polynomials $(1+\zeta)^5\mathcal R(2+\eta,\frac{5\zeta}{1+\zeta})$ and $\mathcal R(2+\eta,5+\zeta)$ in $\eta,\zeta$ have only positive coefficients. So $\mathcal R>0$ for $0\le\chi\le5$ and for $\chi\ge5$.
+
+For $\chi=0$ five steps are needed. The coefficient in question, multiplied by $l_1^5$, is
+\[
+ l_2^4-3l_1l_2^2l_3+l_1^2l_3^2+2l_1^2l_2l_4-l_1^3l_5=-\frac{36864\,(h-1)(2h+5)}{5667519983125}\;\mathcal T(h),
+\]
+\begin{multline*}
+ \mathcal T=258028053784\,h^6+1161126242028\,h^5+1996983983502\,h^4+1636728542901\,h^3\\
+ +609654606075\,h^2+52862565060\,h-14766405300,
+\end{multline*}
+and this is not zero for $h\ge2$.
+\end{proof}
+
+The zeros $t=0,2,10$ of \eqref{hone} are the three infinite rows of \cref{thm:rows}, and the product is that in \eqref{div}.
+
+\subsection{Too close to a rational number}
+
+\begin{proof}[Proof of \cref{thm:large}]
+Suppose that the theorem is false for $g$. Then there is a sequence of zeros outside the excluded sets with $v/p^{4/5}\to\infty$. Since there are finitely many for each $p$, we have $p\to\infty$. From $W>vp$ and \eqref{rbound}
+\begin{equation}\label{first}
+ 0<\phi<\frac pv=o(\mathsf x^{-1/5}),\qquad\chi=O(1/\mathsf x) .
+\end{equation}
+
+\emph{Step 1: $\chi=\phi+o(1)$.} The derivative $\partial_\phi\mathcal G$ is bounded, because its terms are polynomials in $\mathsf x$, $\mathsf x\phi$, $\mathsf x\chi$. So $0=\mathcal G(\mathsf x,\phi,\chi)$ gives $\mathcal G(\mathsf x,0,\chi)=O(\phi)$. The left side is affine in $\chi$, and it is $\alpha\chi+O(\mathsf x(1+|\chi|))$. So $\chi=O(1+\phi)$. Now all terms of $\mathcal G$ with $k\ge1$ are $O(\mathsf x(1+\phi)^2)$, and this tends to zero by \eqref{first}. Hence $\phi-\chi=O(\mathsf x(1+\phi)^2)=o(1)$. Since $\chi$ lies in a lattice and $\phi>0$, we may assume that $\chi=0$ for all members of the sequence, or that $\chi$ is positive and bounded from below.
+
+\emph{Step 2: $\chi=0$ is impossible.} For $h=1$ it would mean $t=-\frac23$, but $2t$ is an integer. Let $h\ge2$. Then $\phi\to0$. By the implicit function theorem $\phi$ is the analytic solution \eqref{formal} at $\chi=0$. So $W=p^2/\phi$ is a cubic polynomial in $p$ with fixed rational coefficients, plus $c_0/p+O(p^{-2})$ with $c_0\ne0$ by part 3 of \cref{expansion}. But $4W$ is an integer, and the values of the cubic polynomial have a bounded denominator. This is impossible for large $p$.
+
+\emph{Step 3: $\chi=\frac94$ gives exchange zeros.} Then $t=0$. For the same $p$ let $v_*=\frac13(p-g)$, and take the real shapes $(p-v_*,v_*;p-v_*,v_*)$. They satisfy \eqref{relation}, they have $t=0$, and $D_g=0$ because the pairs are equal. Let $W_*=v_*(v_*+p+2g-1)$. Both $p^2/W_*$ and $\phi$ tend to $\frac94$. By the implicit function theorem there is only one solution of $\mathcal G=0$ near $\phi=\frac94$. So $W=W_*$, and then $v=v_*$. Since $C_J=W+r$ is also the same, $J$ is the same, and the zero is an exchange zero. This was excluded.
+
+\emph{Step 4: all other positive $\chi$.} For $h=1$ the values $t=2$ and $t=10$ are excluded, and $t=-2,-6$ belong to negative $\chi$. So by part 2 of \cref{expansion} $\mathcal S\ne0$. Since its degree is six and $\chi$ lies in a lattice, $|\mathcal S|/\chi^4$ lies between two positive multiples of $\chi^2$.
+
+Let $L=\chi+l_1\mathsf x+l_2\mathsf x^2+l_3\mathsf x^3$. In $\mathcal G(\mathsf x,L,\chi)$ the coefficient of $\mathsf x^k$ has the degree at most $k+1$ in $\chi$, and it vanishes for $k\le3$. Since $\mathsf x\chi\to0$, we get $\mathcal G(\mathsf x,L,\chi)=O(\mathsf x^4\chi^5)$. Between $L$ and $\phi$ the derivative $\partial_\phi\mathcal G$ is $-\alpha+o(1)$. So $\phi=L+O(\mathsf x^4\chi^5)$. Now take reciprocals:
+\begin{equation}\label{reciprocal}
+ W=\frac{p^2}\phi=\frac{p^2}\chi-\frac{p\,l_1}{\chi^2}+\frac{l_1^2-\chi l_2}{\chi^3}-\frac{\mathcal S}{p\,\chi^4}+O\Big(\frac{\chi^3}{p^2}\Big).
+\end{equation}
+The sum of the first three terms is a rational number with a denominator at most $c_1\chi^3$, because $p$ and $M\chi$ are integers and the $l_i$ are fixed polynomials. By \eqref{reciprocal} its distance from $W$ is not zero, and it is at most $c_2\chi^2/p$. Since $4W$ is an integer, this distance is at least $c_3/\chi^3$. So $\chi^5\ge c_4\,p$. But $\chi=\phi+o(1)=o(p^{1/5})$ by \eqref{first}. This is a contradiction.
+\end{proof}
+
+The exponent $\frac45$ comes from the last step. The denominator contributes $\chi^3$ and the distance $\chi^2$. We do not know whether the exponent can be improved.
+
+\section{The numbers}\label{numbers}
+
+The program \texttt{rows.py} is in the repository. The proofs use it for the finite test in \cref{thm:rows}, for the factorisations of $Z_{i,1}$, for the $144$ discriminants with $i=4$, for the pairs with $|z|\le31$ and the list of $23906$ pairs with $i=5$, and for the polynomials in \cref{tail,expansion}. All of this is done with exact numbers. The rest is a test.
+
+\paragraph{Rows.}
+For $45<\sT\le2\,000\,000$ the test \eqref{inverse} was carried out for all divisors, in exact numbers. There is no further zero.
+
+\paragraph{Other degrees.}
+For $p\le1300$, $2v\le p$ and odd degrees $3\le g\le61$ we searched for all zeros. For given $p$ and $v$ there is at most one $v'$ \cite[Theorem 1.4]{Exceptions}. For $p\le260$ every $v'$ was tested in exact numbers. For larger $p$ we located $v'$ by the sign of $D_g$ in floating point and then tested it exactly. All exchange zeros of this range came out, and twelve others. Nine have $g=3$, and \cref{thm:rows} explains them. The other ones have $g=7$, $37$ and $61$, and they belong to \cref{thm:pairs}.
+
+\paragraph{The two degrees.}
+The table shows the first points of \cref{thm:pairs} with $\varepsilon=1$. All zeros were checked with the sum \eqref{D} or, for even $m$, with the integral formula of \cite{Balance}, where $S_m$ is a multiple of an integer.
+\begin{center}\small
+\begin{tabular}{rrrll}
+\toprule
+$x$&$y$&$m$&shapes, degree $m$&shapes, degree three\\
+\midrule
+$33$&$9$&$7$&$(9,3;12,2)$&--\\
+$202$&$56$&$37$&$(65,16;68,15)$&$(34,4;16,9)$\\
+$631$&$175$&$113$&$(207,49;210,48)$&$(110,14;49,32)$\\
+$3894$&$1080$&$691$&$(1287,300;1290,299)$&$(688,90;300,207)$\\
+$24031$&$6665$&$4258$&signed moment only&$(4255,559;1849,1287)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The recurrence.}
+The sign of \eqref{Zij} was compared with exact signed moments for $4800$ choices of $i\le5$, $j\le3$, $\alpha$, $\beta$ and $m$.
+
+\paragraph{The expansion.}
+For $h=1,\dots,30$ we computed $\mathcal G$ directly from \eqref{two}, without the interpolation in $h$. All formulas in \cref{expansion} agree.
+
+\paragraph{Open.}
+Are there infinitely many zeros of degree three outside the three rows? For each odd $g\ge5$, are there infinitely many zeros besides the exchange zeros? Is there one with $g=5$? Is $(3,1)$ the only offset with $j=1$ and infinitely many zeros with $m\ge2$? And does the equation for $10$ belong to a second list of zeros, as the one for $13$ does?
+
+\section{How the results were found, and the use of AI}\label{history}
+
+In \cite{Exceptions} six zeros of degree three had no explanation. I passed this question, with the families that Claude had found for $x^2-13y^2=36$, to the session of OpenAI's Codex that runs on my own computer. It came back with a series of five papers. Four of them are the basis of this one, and the fifth is a part of \cite{Balance}. Codex found the coordinate $t$ and the row with $10$, the companion at degree three, the recurrence, the results on fixed offsets for $i=3,4,5$ and for large $m$, and \cref{thm:large}. Separate Codex sessions reviewed each paper.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the papers line by line and found no error in them. It joined them to this one, with the notation of \cite{Exceptions}. It added the cases $i=1,2$ in \cref{thm:offsets} and extended the search over the rows from $\sT=45$ to $\sT=2\,000\,000$. It computed all identities and lists again with its own program, made the figure, searched the literature and added the outside references. Another Claude session then checked all proofs without knowing the earlier reviews. It found no error in the theorems or the proofs. Its six remarks on the wording are included. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BLS1986}
+W.~A. Beyer, J.~D. Louck and P.~R. Stein, Zeros of Racah coefficients and the Pell equation, \emph{Acta Appl. Math.} 7 (1986) 257--311;
+doi:\href{https://doi.org/10.1007/BF00047095}{10.1007/BF00047095}.
+
+\bibitem{CS1990}
+L.~Chihara and D.~Stanton, Zeros of generalized Krawtchouk polynomials, \emph{J. Approx. Theory} 60 (1990) 43--57;
+doi:\href{https://doi.org/10.1016/0021-9045(90)90072-X}{10.1016/0021-9045(90)90072-X}.
+
+\bibitem{Last}
+J.~Z. Fitch, The last condition, draft (January 2027);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Exceptions}
+J.~Z. Fitch, One state too many, draft (January 2027), in the repository of \cite{Last}.
+
+\bibitem{Balance}
+J.~Z. Fitch, Two products balance at most once, draft (January 2027), in the repository of \cite{Last}.
+
+\bibitem{HS1993}
+L.~Habsieger and D.~Stanton, More zeros of Krawtchouk polynomials, \emph{Graphs Combin.} 9 (1993) 163--172;
+doi:\href{https://doi.org/10.1007/BF02988302}{10.1007/BF02988302}.
+
+\bibitem{LS1987}
+J.~D. Louck and P.~R. Stein, Weight-2 zeros of $3j$ coefficients and the Pell equation, \emph{J. Math. Phys.} 28 (1987) 2812--2823;
+doi:\href{https://doi.org/10.1063/1.527731}{10.1063/1.527731}.
+
+\bibitem{Pain2020}
+J.-C. Pain, Some properties of Wigner $3j$ coefficients: non-trivial zeros and connections to hypergeometric functions, \emph{Eur. Phys. J. A} 56 (2020) 296;
+doi:\href{https://doi.org/10.1140/epja/s10050-020-00303-9}{10.1140/epja/s10050-020-00303-9}.
+
+\bibitem{RVRR1993}
+J.~Raynal, J.~Van der Jeugt, K.~Srinivasa Rao and V.~Rajeswari, On the zeros of $3j$ coefficients: polynomial degree versus recurrence order, \emph{J. Phys. A: Math. Gen.} 26 (1993) 2607--2623;
+doi:\href{https://doi.org/10.1088/0305-4470/26/11/011}{10.1088/0305-4470/26/11/011}.
+
+\bibitem{Runge1887}
+C.~Runge, Ueber ganzzahlige L\"osungen von Gleichungen zwischen zwei Ver\"anderlichen, \emph{J. Reine Angew. Math.} 100 (1887) 425--435;
+doi:\href{https://doi.org/10.1515/crll.1887.100.425}{10.1515/crll.1887.100.425}.
+
+\bibitem{Walsh1992}
+P.~G. Walsh, A quantitative version of Runge's theorem on diophantine equations, \emph{Acta Arith.} 62 (1992) 157--172;
+doi:\href{https://doi.org/10.4064/aa-62-2-157-172}{10.4064/aa-62-2-157-172}.
+
+\end{thebibliography}
+
+\end{document}
