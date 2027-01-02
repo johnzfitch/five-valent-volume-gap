@@ -1,0 +1,679 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Every Extra State},pdfauthor={John Zachary Fitch},
+  pdfsubject={The joint eigenstates that the exact equations of a five-valent vertex leave over: all of them have volume zero, and two short tridiagonal determinants find them},
+  pdfkeywords={Baxter equation, transfer matrix, spin chain, pseudo-Hermitian operators, tridiagonal matrices, Jordan blocks, loop quantum gravity, volume operator,
+  MSC 2020 81R12, 15A18, 33C45, 83C45}}
+
+\providecommand{\sT}{}\renewcommand{\sT}{\mathsf T}
+\providecommand{\sL}{}\renewcommand{\sL}{\mathsf L}
+\providecommand{\sV}{}\renewcommand{\sV}{\mathsf V}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\cO}{}\renewcommand{\cO}{\mathcal O}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\sR}{}\renewcommand{\sR}{\mathsf R}
+\providecommand{\bet}{}\renewcommand{\bet}{\beta}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\providecommand{\cH}{}\renewcommand{\cH}{\mathcal H}
+\providecommand{\cV}{}\renewcommand{\cV}{\mathcal V}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{Every Extra State}\\[4pt]
+\essubtitle{All of them have volume zero, and two short determinants find them}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} The levels of a five-valent vertex are the common solutions of at most six polynomial equations. If one reads the equations as operators on the states of three of the spins, they leave all true states and sometimes one more. Here we find every extra state, for all five spins and for every choice of the spin that is left out. First, extra states exist only at volume zero. The reason is a real spectrum. If one spin is replaced by its negative partner, the operator that is imaginary on the true states becomes self-adjoint for a hidden positive inner product, as soon as one of the other spins is not much larger. Second, there is a short test. Take the two intervals between the spin that is left out and the next two outer spins of its kind. Each interval has a small tridiagonal matrix. Under simple conditions on the order of the spins and on the common spin, the extra states are exactly the common eigenvalues of the two matrices. At each of them there are exactly two joint eigenstates.
+
+\smallskip\noindent\textsc{MSC 2020.} 81R12 (primary); 15A18, 33C45, 83C45.
+\end{quote}
+
+\section{One state too many, in general}\label{intro}
+
+\subsection{What an extra state is}
+
+Let $J$ be the common spin of a vertex with five legs, and $a,b,c,d$ the outer spins. They may be integers or half-integers, and zero is allowed for the outer spins and for $J$. Two spins are \emph{of the same kind} if their difference is an integer. Let $T$ be the equal-weight volume operator and $Q$ the second conserved operator of \cite{Conserved}. The dimensionless volume is $\sqrt{|8T|}$. The two operators commute, and a \emph{level} is a pair of eigenvalues of $T$ and $Q$ with a common eigenstate. Each level has only one state. We write $C_l=l(l+1)$ and use the numbers $X=-2\ii T$ and $Y=2Q$. So at a level $X$ is imaginary and $Y$ is real.
+
+We continue \cite{Last,Exceptions,Omission}. Let $N=a+b+c+d-J$. This is an integer $N\ge0$. For polynomials $p(s)$ let
+\begin{equation}\label{baxter}
+ \cD p(s)=\cP_+(s)\,p(s-1)+\cP_-(s)\,p(s+1)-\tau(s)\,p(s),\qquad\cP_\pm(s)=(s\pm a)(s\pm b)(s\pm c)(s\pm d),
+\end{equation}
+where $\tau(s)=2s^4+\kappa s^2+Xs+Y$ and $\kappa=C_J-C_a-C_b-C_c-C_d$. At each level there is exactly one monic polynomial $q$ of degree $N$ with $\cD q=0$. We call it the \emph{solution}. The levels are the common solutions of at most six equations in $X$ and $Y$ \cite[Theorem 1.1]{Last}. Two of them, the \emph{end conditions}, say that $q$ exists. The others are the \emph{length conditions}, one for each outer spin $l$ with $2l+1\le N$. They concern the multiples of
+\[
+ Z_l(s)=\prod_{k=-l}^l(s-k) .
+\]
+We call the numbers $-l,-l+1,\dots,l$ the \emph{grid} of $l$. So $Z_l$ divides $q$ if $q$ vanishes on the grid of $l$.
+
+To read the equations as operators one leaves out one outer spin, say $d$. Let $V_d$ be the space of all states of the other three spins with the magnetic weight $d-J$. The states of the vertex form a subspace $W_d\subset V_d$. On $V_d$ there are two commuting operators $\widehat X,\widehat Y$, and on $W_d$ they are $-2\ii T$ and $2Q$ \cite[Theorem 1.2]{Last}. The equations become at most six operators on $V_d$. Their common kernel is the sum of all joint eigenspaces of $\widehat X,\widehat Y$ at the levels. It is equal to $W_d$ if and only if there is only one joint eigenstate for each level. If there is more than one, the level is an \emph{exception for $d$}, and there is an \emph{extra state}.
+
+Infinitely many exceptions are known \cite{Last,Exceptions,Omission,Rows}. The simplest one with five proper legs is
+\begin{equation}\label{firstex}
+ d=1,\quad(a,b,c)=(2,3,3),\quad J=2,\qquad T=0,\quad Q=36 .
+\end{equation}
+In those papers we had criteria under extra hypotheses on the order of the spins. We did not know whether there is an exception with $T\ne0$, and we had no test for general spins. Both questions are settled here.
+
+\subsection{Only at volume zero}
+
+\begin{theorem}{Only at volume zero}{zero}
+Every exception has $T=0$.
+
+More precisely, let $d$ be an outer spin, and suppose that one of the other three outer spins is at most $d+\half$. Then the generalised joint eigenspace of $\widehat X,\widehat Y$ in $V_d$ at a level has the dimension one or two. It is two if and only if $Z_d$ divides the solution $q$, and then $T=0$.
+\end{theorem}
+
+So for all nonzero volumes the six equations do their work also as operators, whichever spin one leaves out. Earlier we could only show that an exception with $T\ne0$ needs three other spins that are larger than $d+1$, and a gap between two of them \cite[Theorem 1.2]{Omission}. Now that case is empty.
+
+The reason is a statement about another space. Let $h=-d-1$. Then $C_h=C_d$, and nothing changes in $\tau$. The operators $\widehat X,\widehat Y$ for $h$ in the place of $d$ act on the states of the other three spins with the magnetic weight $h-J=-d-J-1$. We call this the \emph{reflected space} and write $V_d'$ for it. By \cite[Theorem 1.2]{Last}
+\begin{equation}\label{sequence}
+ V_d/W_d\;\cong\;V_d',
+\end{equation}
+and this isomorphism respects $\widehat X$ and $\widehat Y$. So a generalised eigenspace in $V_d$ can be larger than that in $W_d$ only if the level also occurs in the reflected space.
+
+\begin{theorem}{A real spectrum}{real}
+Suppose that one of the other three outer spins is at most $d+\half$. Then there is a positive definite inner product on the reflected space $V_d'$ for which both $\widehat X$ and $\widehat Y$ are self-adjoint. Their joint spectrum is real and simple.
+\end{theorem}
+
+On the true states $\widehat X=-2\ii T$ is \emph{anti}-self-adjoint. So the two spectra of $\widehat X$ lie on two different axes, and they can only meet at zero. This is why $T=0$.
+
+The number $\half$ cannot be replaced by one. For $d=\half$, the other spins $\frac32,\frac52,\frac72$ and $J=3$ the matrix $\widehat X$ on the reflected space has the characteristic polynomial $x^4(x^6-4576x^4+3744000x^2-829440000)$, and the ranks of $\widehat X,\widehat X^2,\widehat X^3$ are $8,7,6$. So it is not diagonalisable. For $d=0$, three spins $\frac32$ and $J=\frac32$ it has a pair of imaginary eigenvalues.
+
+\subsection{Two intervals}
+
+Let $d<a<c$ be of the same kind. Put
+\[
+ I=\{d+1,d+2,\dots,a\},\qquad H=\{a+1,\dots,c\},\qquad g=a-d,\quad h=c-a .
+\]
+Let $M$ and $P$ be the matrices of $\cD$ on functions on $I$ and on $H$, where all terms with a neighbour outside the interval are dropped. These are tridiagonal matrices of the sizes $g$ and $h$. We write $M(X,Y)$ and $P(X,Y)$ for their determinants.
+
+\begin{theorem}{Two intervals}{intervals}
+There is an exception for $d$ only if $a$, $b$, $c$ can be named such that
+\begin{equation}\label{order}
+ d<a<c\text{ are of the same kind},\qquad b>d,\qquad b\text{ is of the other kind or }b\ge c,
+\end{equation}
+and only if
+\begin{equation}\label{window}
+ \max\{\,b-d-h+1,\;h+d-b\,\}\;\le\;J\;\le\;b+d+h-1 .
+\end{equation}
+In this case the exceptions for $d$ are exactly the numbers $T=0$, $2Q=Y$ with
+\begin{equation}\label{meet}
+ M(0,Y)=0\qquad\text{and}\qquad P(0,Y)=0 .
+\end{equation}
+All common zeros are real. In particular there are at most $\min(g,h)$ exceptions.
+\end{theorem}
+
+In words: take the next two outer spins of the kind of $d$, counted with repetitions. They must be different from each other and from $d$. Check where $b$ and $J$ lie. Then compare two lists of numbers. Nothing else is needed, no polynomial of high degree and no matrix on the states. It is not even necessary to know that a common zero is a level.
+
+\Cref{fig:two} shows an example in which both intervals have two points.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=.74cm]
+ \fill[esPlotWine!16] (1.6,-.42) rectangle (3.4,.42); \fill[esPlotAmber!26] (3.6,-.42) rectangle (5.4,.42);
+ \draw[esPlotGrey] (-1.8,0)--(6.6,0); \draw[esPlotGrey,densely dotted] (-3.2,0)--(-1.8,0);
+ \foreach \x in {-1,0,1}{\draw[esPlotInk,fill=white,line width=.9pt] (\x,0) circle (3.1pt);}
+ \foreach \x in {2,3}{\draw[esPlotInk,fill=white,line width=.9pt] (\x,0) circle (3.1pt);}
+ \foreach \x in {4,5}{\fill[esPlotInk] (\x,0) circle (3.1pt);}
+ \foreach \x/\l in {1/13,2/14,3/15,4/16,5/17}{\node[esPlotInk,below] at (\x,-.5) {$\l$};}
+ \node[esPlotInk] at (1,.75) {$d$}; \node[esPlotInk] at (3,.75) {$a$}; \node[esPlotInk] at (5,.75) {$c$}; \node[esPlotInk] at (2.1,.75) {$I$}; \node[esPlotInk] at (4.1,.75) {$H$};
+ \draw[esPlotBlue,->] (3.5,-1.25)--(3.5,-.45); \node[esPlotBlue] at (3.5,-1.45) {$b=\frac{31}2$};
+ \begin{scope}[shift={(9.4,0)}]
+  \draw[esPlotInk] (0,.55)--(6.2,.55); \draw[esPlotInk] (0,-.45)--(6.2,-.45);
+  \node[esPlotInk,left] at (0,.55) {$I$}; \node[esPlotInk,left] at (0,-.45) {$H$};
+  \foreach \x in {1,3.15}{\fill[esPlotWine] (\x,.55) circle (2.6pt);}
+  \foreach \x in {1,6.0}{\fill[esPlotAmber] (\x,-.45) circle (2.6pt);}
+  \draw[esPlotGrey,densely dashed] (1,-.95)--(1,1.05);
+  \node[esPlotInk] at (1,1.25) {$116688$}; \node[esPlotInk] at (3.15,.95) {$117810$}; \node[esPlotInk] at (6.0,-.05) {$119298$};
+  \node[esPlotInk] at (1,-1.3) {$2Q$};
+ \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:two}%
+\schemcap{FIG.\ \theesfig}{The vertex with the outer spins $13,15,17,\frac{31}2$ and $J=\frac32$, where $d=13$ is left out. Left, the two intervals. At the exception the solution $q$ vanishes on the grid of $a$ (open points) and not on $H$ (full points). Right, the zeros $Y$ of $M(0,Y)$ and of $P(0,Y)$. They have one number in common. So there is exactly one exception, at $T=0$ and $Q=58344$.}
+
+For $h=1$ the second matrix is a single number. Then \eqref{meet} says $2Q=c^2(C_b+C_d-C_J)$ and $M=0$, and for this $Y$ the number $M$ is, up to a factor that is not zero, the polynomial $D_g$ of four shapes, a moment of a difference of products of gamma variables if the shapes are positive. This is the case of \cite[Theorem 1.4]{Exceptions}, \cite[Theorem 1.7]{Omission} and \cite{Rows}. For $g=1$ it says that $a$ is a zero of a Hahn polynomial. If $b$ is of the kind of $a$, this is the vanishing of a Clebsch--Gordan coefficient \cite[Theorem 1.3]{Omission}.
+
+\subsection{What the space looks like there}
+
+\begin{theorem}{The algebra}{algebra}
+Let $(0,Y_0)$ be an exception for $d$. Put $x=\widehat X$ and $y=\widehat Y-Y_0$, and let $v$ be the component of the aligned state of \cite{Last} in the generalised eigenspace at this level. It generates this eigenspace.
+\begin{enumerate}
+\item The solution $q$ vanishes on the grids of $d$ and $a$, but not on that of $b$ or $c$. There are integers $\mu,\nu\ge2$ and a power series $\varphi$ of order $\mu$ such that the algebra of $\widehat X,\widehat Y$ on the generalised eigenspace is
+\begin{equation}\label{normal}
+ \mathbb C[[x,y]]\big/\big(x^2-\varphi(y),\;x\,y^\nu,\;y^{\mu+\nu-1}\big).
+\end{equation}
+So its dimension is $\mu+2\nu-1\ge5$. There are exactly two joint eigenstates, $y^{\mu+\nu-2}v$ and $x\,y^{\nu-1}v$. The second one is the true state.
+\item If one leaves out $a$, $b$ or $c$ instead of $d$, the generalised eigenspace at this level has the dimension $2$, $1$ and $1$.
+\item Let $M_X,M_Y,P_X,P_Y$ be the partial derivatives of the two determinants at $(0,Y_0)$. Then $M_XP_X\ne0$. One has $\mu=2$ if and only if $M_YP_Y\ne0$, and $\nu=2$ if and only if $M_XP_Y+M_YP_X\ne0$. If both hold, the algebra is
+\begin{equation}\label{five}
+ \mathbb C[x,y]\big/\big(y^2+k\,x^2,\;(x,y)^3\big),\qquad k=\frac{M_XP_X}{M_YP_Y},
+\end{equation}
+the dimension is five, and $xyv$ is the true state.
+\end{enumerate}
+\end{theorem}
+
+So the two determinants give the level and also its algebra. In all examples that we know the dimension is five. It was proved for $c=a+1$ with $b\ge c-\half$ and for $a=d+1$ \cite[Theorem 1.2]{Exceptions}, and in two cases with $g=2$ \cite[Theorem 1.7]{Omission}. We do not know whether it is always true. If $M_Y,P_Y\ne0$, the quotients $M_X/M_Y$ and $P_X/P_Y$ are weighted means of the points of $I$ and $H$. But some weights can be negative. In the example of \cref{fig:two} the means are $\frac{2378}{187}<13$ and $\frac{1496}{87}>17$, so both lie outside their intervals, and $k=\frac{656}3$.
+
+\subsection{How the proofs go, and what is known}
+
+\Cref{thm:real} is proved in \cref{realsec}. We couple the spins in two pairs. The pair with the negative partner has an indefinite inner product. Its sign alternates from one coupling to the next. The operator $\widehat X$ changes exactly one of the two couplings by one step, and $\widehat Y$ changes both or none. So if one reverses every second sign, $\widehat X$ passes from anti-self-adjoint to self-adjoint, and $\widehat Y$ stays self-adjoint.
+
+In \cref{lengthsec} we write the length conditions in a new form, as coefficients of the determinants of tridiagonal matrices on shifted grids (\cref{displaced}). In this form they do not notice whether another spin is replaced by its negative partner. Then \cref{thm:zero} follows. In \cref{algebrasec} we repeat the local analysis of \cite[Section 4]{Exceptions}. There positive weights were necessary, and they required an order of the spins. Now \cref{thm:real} takes their place. \Cref{thm:intervals} is proved in \cref{meetsec} with linear algebra on spaces of even or odd polynomials. On the union of the two intervals the reflected operator has a link that works only in one direction. So at a common eigenvalue the eigenvector sits on one side only.
+
+Operators that become self-adjoint for another inner product are called quasi-Hermitian \cite{SGH1992} or pseudo-Hermitian \cite{Mostafazadeh2002}. For spin chains such inner products are known for other models \cite{Bytsko2011}. Chains of infinite-dimensional representations of $\mathfrak{sl}_2$ have been studied in detail \cite{DKM2001}. Here three spins are ordinary and one is such a representation. That Baxter's equation has solutions which do not belong to eigenstates is well known for spin chains, see \cite{Tarasov2018}. Other papers on this are cited in \cite{Last}. We did not find \cref{thm:zero,thm:real,thm:intervals,thm:algebra} in the literature. The search was not exhaustive.
+
+The paper gives nothing new on the size of the volume gap.
+
+\section{A hidden positive inner product}\label{realsec}
+
+In this section we prove \cref{thm:real}. Let $d$ be the spin that is left out, $h=-d-1$, and let $e$ be one of the other three spins with $e\le d+\half$. Call the remaining two $f$ and $f'$.
+
+\subsection{A spin with a negative top}
+
+Let $U_h$ be the vector space with the basis $\epsilon_0,\epsilon_1,\epsilon_2,\dots$ and the spin operators
+\begin{equation}\label{module}
+ J_z\epsilon_i=(h-i)\,\epsilon_i,\qquad J_-\epsilon_i=\epsilon_{i+1},\qquad J_+\epsilon_i=i\,(2h-i+1)\,\epsilon_{i-1} .
+\end{equation}
+It behaves like a spin $h$ without a bottom. Write $x^{\underline i}=x(x-1)\cdots(x-i+1)$ and $(x)_i=x(x+1)\cdots(x+i-1)$. The Hermitian form
+\begin{equation}\label{form}
+ \br{\epsilon_i,\epsilon_j}=\delta_{ij}\,i!\,(2h)^{\underline i}
+\end{equation}
+satisfies $J_+^*=J_-$ and $J_z^*=J_z$. Since $h<0$ it is nondegenerate, and its sign alternates with $i$. An ordinary spin $l$ has the same formulas with $h=l$ and $0\le i\le2l$, and there the form is positive.
+
+Consider the product of $U_h$ and the three spins $e,f,f'$. Let $\cH$ be the space of its \emph{top vectors} with the weight $J$, that is, of all vectors with the weight $J$ that the total raising operator annihilates. Let
+\[
+ \cT(s)=\tr\,(s+\bs\cdot\mathbf J_1)(s+\bs\cdot\mathbf J_2)(s+\bs\cdot\mathbf J_3)(s+\bs\cdot\mathbf J_4)
+\]
+be the trace over the four factors. It commutes with the total spin. Since the spin operators of different factors commute, one may permute the factors cyclically.
+
+\begin{lemma}[The reflected space]\label{top}
+The reflected space $V_d'$ with $\widehat X,\widehat Y$ is isomorphic to $\cH$, such that $\widehat X$ and $\widehat Y$ become the coefficients of $s$ and $1$ in $\cT(s)$, where the four factors are $e,h,f,f'$ in this order.
+\end{lemma}
+\begin{proof}
+First let $U_h$ be the last factor. As in \cite[Section 3]{Last} a top vector has the form
+\begin{equation}\label{lift}
+ \sum_{i\ge0}\frac{(-1)^i}{i!\,(2h)^{\underline i}}\;F_+^iw\otimes\epsilon_i,\qquad w\in V[J-h],
+\end{equation}
+where $F_+$ belongs to the three spins, and $w$ is arbitrary. Write $\sM(s)$ for the product of the three first factors, with the entries $\sA,\sB,\sC,\sD$ as in \cite{Last}. Then $\cT=\sA(s+J_z)+\sB J_++\sC J_-+\sD(s-J_z)$ with the spin operators of $U_h$. The component of $\cT$ applied to \eqref{lift} at $\epsilon_0$ is $\big((s+h)\sA+(s-h)\sD-\sB F_+\big)w$. Now rotate the three spins by $\pi$ about the $x$-axis. This exchanges $\sA$ with $\sD$, $\sB$ with $\sC$, $F_+$ with $F_-$ and the weight $J-h$ with $h-J$. The result is $(s-h)\sA+(s+h)\sD-\sC F_-$ on $V[h-J]$. This is the operator that defines $\widehat X,\widehat Y$ on $V_d'$ \cite[eq.~(1.8)]{Last}.
+
+By \cite[Theorem 1.3]{Last} the space $V_d'$ is isomorphic, as a module over the polynomials in $\widehat X,\widehat Y$, to an algebra in which the order of the three spins does not occur. That theorem allows $h=-d-1$, since the three spins have the weight $h-J$ and $J\ge0$. So we may take the order $f,f',e$. Permute $f,f',e,h$ cyclically to $e,h,f,f'$.
+\end{proof}
+
+\subsection{The signs}
+
+Now couple $e$ with $U_h$, and $f$ with $f'$.
+
+\begin{lemma}[Norms of top vectors]\label{topnorm}
+Let $r<0$, and let $l$ be a spin. For $0\le i\le2l$ the product of $U_r$ and the spin $l$ contains exactly one top vector with the weight $r+l-i$, up to a factor. If its component at $\epsilon_0$ is $w\otimes\epsilon_0$, its norm is
+\begin{equation}\label{normfactor}
+ \frac{(i-2r-2l-1)_i}{(-2r)_i}\;\|w\|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{lift} the vector $w$ has the weight $l-i$ in the spin $l$, and $\|F_+^kw\|^2=i^{\underline k}\,(2l-i+1)_k\,\|w\|^2$. So the norm of \eqref{lift} is $\|w\|^2$ times
+\[
+ \sum_{k=0}^i\binom ik\frac{(2l-i+1)_k}{(2r)^{\underline k}}=\sum_{k=0}^i\frac{(-i)_k\,(2l-i+1)_k}{k!\,(-2r)_k} .
+\]
+This is the sum of Chu and Vandermonde \cite[(15.4.24)]{DLMF}.
+\end{proof}
+
+\emph{The first pair.} For $r=h=-d-1$ and $l=e$ the weights of the top vectors are $-t-1$ with
+\begin{equation}\label{t}
+ t=d-e+i,\qquad0\le i\le2e .
+\end{equation}
+By the hypothesis $t\ge-\half$. The numerator of \eqref{normfactor} is $(2d-2e+i+1)_i$. For $i\ge1$ its first factor is at least $2d-2e+2\ge1$. So all these top vectors have a positive norm. Each of them generates a copy of $U_{-t-1}$ by lowering, and $-t-1<0$, so the form is not degenerate there. The Casimir operator of the pair has the value $C_t$ on it. These values are different, since $t\ge-\half$. So the copies are orthogonal to each other. Counting the weights one sees that they fill the whole product.
+
+\emph{The second pair} decomposes into ordinary spins $z$ with $|f-f'|\le z\le f+f'$.
+
+\emph{Both pairs.} The product of $U_{-t-1}$ and the spin $z$ contains a top vector with the weight $J$ if and only if $n=z-t-1-J$ is an integer and $0\le n\le2z$, and then only one. By \cref{topnorm} with $r=-t-1$, $l=z$ and $i=n$ its norm has the sign of $(-n-2J-1)_n$, because the denominator $(2t+2)_n$ is positive. All $n$ factors are negative. So these vectors form an orthogonal basis of $\cH$, and the sign of their norm is
+\begin{equation}\label{signs}
+ (-1)^{z-t-1-J} .
+\end{equation}
+
+\subsection{Which steps are possible}
+
+Write $\bs\cdot\mathbf J_i=G_i$. These are matrices of size two with operators as entries and with trace zero. The entries of $G_i$ and $G_j$ commute for $i\ne j$. So $G_iG_j+G_jG_i$ is the scalar $\Omega_{ij}=\tr(G_iG_j)$, and
+\begin{equation}\label{split}
+ G_iG_j=\half\Omega_{ij}+R_{ij},\qquad R_{ij}=\half(G_iG_j-G_jG_i) .
+\end{equation}
+Let $P_{ij}=G_i+G_j$. Then the coefficients of $s$ and $1$ in $\cT(s)$ are
+\begin{equation}\label{XY}
+ \widehat X=\tr(R_{12}P_{34})+\tr(P_{12}R_{34}),\qquad\widehat Y=\half\,\Omega_{12}\Omega_{34}+\tr(R_{12}R_{34}),
+\end{equation}
+since $P_{ij}$ and $R_{ij}$ have trace zero.
+
+\emph{Adjoints.} For the forms from above $(G_i)_{\alpha\beta}^*=(G_i)_{\beta\alpha}$. So $(P_{ij})_{\alpha\beta}^*=(P_{ij})_{\beta\alpha}$ and $(R_{ij})_{\alpha\beta}^*=-(R_{ij})_{\beta\alpha}$. With \eqref{XY} it follows that $\widehat X^*=-\widehat X$ and $\widehat Y^*=\widehat Y$ for the indefinite form on $\cH$.
+
+\emph{Steps.} The entries of $P_{ij}$ are the components of the spin of the pair, and $\Omega_{ij}$ is a number plus the Casimir operator $K_{ij}$ of the pair. Both do not change the coupling of the pair. We claim that the entries of $R_{ij}$ change it by exactly one: from $t$ to $t\pm1$ in the first pair, and from $z$ to $z\pm1$ in the second. Indeed $G_i$ is a vector operator for the pair. So for a multiplet $U_r$ with the top weight $r$ it gives an intertwiner from the product of the adjoint representation and $U_r$ to the pair. On this product
+\[
+ \prod_{\delta=-1}^1(K-C_{r+\delta})=0
+\]
+for the Casimir operator $K$. For large integers $2r$ this is the usual rule for a spin one and a spin $r$. In the natural basis the entries of $K$ are polynomials in $r$, so it holds for all $r$. In the first pair $r=-t-1$, and $C_{r\pm1}=C_{t\mp1}$. The values $C_{t'}$ with $t'\ge-\half$ are different. For $t=-\half$ one has $C_{t-1}=C_{t+1}$, and for $t=0$ one has $C_{t-1}=C_t$. So only $t'=t,t\pm1$ are possible. Finally
+\begin{equation}\label{commutator}
+ 2R_{ij}=[K_{ij},G_i],
+\end{equation}
+for example $(F_iE_j-E_iF_j)=[\Omega_{ij},H_i]$ with $G_i=\begin{psmallmatrix}H_i&F_i\\E_i&-H_i\end{psmallmatrix}$. So $R_{ij}$ has no matrix elements between states of the pair with the same value of $K_{ij}$.
+
+\begin{proof}[Proof of \cref{thm:real}]
+Let $\Theta$ be the operator on $\cH$ that multiplies each basis vector by its sign \eqref{signs}. In each term of $\widehat X$ in \eqref{XY} exactly one of $t$ and $z$ changes, and it changes by one. In $\widehat Y$ either none changes or both do. So
+\begin{equation}\label{theta}
+ \Theta\widehat X=-\widehat X\Theta,\qquad\Theta\widehat Y=\widehat Y\Theta .
+\end{equation}
+The form $(v,w)=\br{v,\Theta w}$ is positive definite, and for it both operators are self-adjoint. They commute, so there is a basis of joint eigenvectors with real eigenvalues. By \cite[Theorem 1.3]{Last} the space $V_d'$ is generated by one vector under the polynomials in $\widehat X,\widehat Y$. So each pair of eigenvalues occurs only once.
+\end{proof}
+
+\section{The length conditions are determinants}\label{lengthsec}
+
+\subsection{Shifted grids}
+
+We need the length conditions in their exact form. For a polynomial $p$ of degree at most $N+1$ let $[p]$ be the linear polynomial that remains after one has subtracted multiples of $\cD s^{N-1},\dots,\cD1$. This is possible, because
+\begin{equation}\label{lead}
+ \cD s^r=c_r\,s^{r+2}+\cdots,\qquad c_r=(N-r)(N+2J+1-r) .
+\end{equation}
+For a spin $l$ let $Z_l(s,u)=\prod_{k=-l}^l(s-u-k)$ and $\Delta_l(u)=\det([sZ_l],[Z_l])$, the determinant of the two coefficients. As in \cite[Section 2]{Exceptions} we allow any four numbers $l_1,\dots,l_4$ in the place of the outer spins, and we \emph{mark} some of those that are spins. The marked spins of each kind form a list in increasing order, with repetitions. If $l$ stands at the place $i$ of its list and $2l+1\le N$, then its length condition is $[u^{i-1}]\,\Delta_l(u)=0$. For a list $S$ of marked spins let $A_S$ be the quotient of $\mathbb C[X,Y]$ by the two end conditions $[\cD s^N]=0$ and the length conditions of $S$.
+
+Let $M_l(u)$ be the matrix of $\cD$ on functions on the shifted grid $u-l,u-l+1,\dots,u+l$, where the two terms with a neighbour outside are dropped. Its size is $2l+1$.
+
+\begin{lemma}[Shifted grids]\label{displaced}
+In the definition of $A_S$ one may replace the length condition of each marked spin $l$ with $2l+1\le N$ by $[u^{i-1}]\det M_l(u)=0$, with the same place $i$. The ideal does not change.
+\end{lemma}
+\begin{proof}
+It is enough to consider one list. Let $l$ be a marked spin with $2l+1\le N$, $e$ the number of its copies in $S$, and $k$ the number of smaller marked spins in its list. Let $\overline M_l(u)$ be the matrix with $2l+1$ rows in which the two outer neighbours are \emph{not} dropped. So it has two more columns, for the points $u\pm(l+1)$. Each of them has only one entry, $\cP_+(u-l)$ or $\cP_-(u+l)$, and both are divisible by $u^e$.
+
+We go through the different spins of the list in increasing order and show three statements. In the first two we calculate modulo the conditions of the spins smaller than $l$, and in the third also modulo those of $l$.
+\begin{enumerate}
+\item[(a)] $\det M_l(u)$ is divisible by $u^k$.
+\item[(b)] $\Delta_l(u)\equiv\gamma_l\,\det M_l(u)\pmod{u^{k+e}}$ with a number $\gamma_l\ne0$.
+\item[(c)] All minors of the size $2l+1$ of $\overline M_l(u)$ are divisible by $u^{k+e}$.
+\end{enumerate}
+By (a) and (b) the two sets of conditions for the copies of $l$, which stand at the places $k+1,\dots,k+e$, say the same. This proves the lemma.
+
+If $k>0$, let $w$ be the largest marked spin of this list that is smaller than $l$. Then $w\le l-1$. So the rows of $\overline M_w(u)$ are rows of $M_l(u)$, they do not belong to the endpoints $u\pm l$, and all their entries different from zero are in columns of $M_l(u)$. By (c) for $w$ all minors of these rows are divisible by $u^k$. Now (a) follows if one expands $\det M_l(u)$ along these rows.
+
+\emph{Proof of (c).} The minor without the two outer columns is $\det M_l(u)$. By (a), (b) and the conditions of $l$ it is divisible by $u^{k+e}$. A minor with an outer column contains a factor $u^e$ from this column, and after expansion along the column the rows of $\overline M_w(u)$ are still there. They give the factor $u^k$.
+
+\emph{Proof of (b).} Put $n=2l+1$ and $Z=Z_l(s,u)$. Consider the linear map
+\[
+ \mathbb C[s]_{<N}\oplus\mathbb C^2\to\mathbb C[s]_{<N+2},\qquad(f,h_1,h_0)\mapsto\cD f+(h_1s+h_0)\,Z .
+\]
+In the bases of monomials its determinant is $\pm\Delta_l(u)\,c_0c_1\cdots c_{N-1}$ by \eqref{lead}. Now use other bases. On both sides split the polynomials into the part of degree less than $n$, which we describe by its values on the shifted grid, and the multiples of $Z$, for which we use $Z,sZ,s^2Z,\dots$. The changes of bases on the two sides have the same determinant. In the rows for the values on the grid we see $\cD f$ there. Without the terms with outer neighbours these rows are $(M_l(u),0)$, because $Z$ vanishes on the grid. The other rows, restricted to the multiples of $Z$ and to $h_1,h_0$, form a triangular matrix with the diagonal entries $1,1,c_n,\dots,c_{N-1}$, up to the order. So without the outer terms the determinant is $\pm c_n\cdots c_{N-1}\det M_l(u)$. The outer terms are in the two rows of the endpoints, and they contain the factor $u^e$. Expand the determinant in these two rows. Each term with at least one outer contribution still contains the rows of $\overline M_w(u)$, and these give the factor $u^k$. So it is divisible by $u^{k+e}$. This is (b) with $\gamma_l^{-1}=\pm c_0c_1\cdots c_{n-1}$.
+\end{proof}
+
+For the smallest spin of a list this is \cite[Lemma 2.2]{Exceptions}. The new form has an advantage. Replace one of the four numbers, $r$, by $-r-1$. We call this a \emph{reflection}. It does not change $C_r$ and $\tau$. In a tridiagonal determinant only the diagonal and the products of opposite entries matter. Here the diagonal is $-\tau(j)$, and the products are
+\begin{equation}\label{links}
+ \cP_-(j)\,\cP_+(j+1)=\prod_{r}\,(j-r)(j+1+r)=\prod_r\,(C_j-C_r) .
+\end{equation}
+So \emph{no such determinant changes under a reflection}, whether the grid is shifted or not.
+
+\subsection{When the space is larger}
+
+For a list of marks the local dimensions of $A_S$ have a meaning. Let $S$ consist of the three spins other than $d$. Then $V_d$ is isomorphic to $A_S$ as a module, and the reflected space $V_d'$ to the algebra $A_S'$ that one gets with $-d-1$ in the place of $d$ and $N'=N-2d-1$ in the place of $N$. If $N<2d+1$, both $A'_S$ and $V'_d$ are zero \cite[Section 2]{Exceptions}. At a level the local dimensions satisfy
+\begin{equation}\label{count}
+ \dim A_S=1+\dim A_S' .
+\end{equation}
+
+We often use two facts from \cite[Lemma 2.1]{Exceptions}. Let $l$ be one of the four numbers, a spin that is not marked, such that no marked spin of its kind is larger.
+\begin{enumerate}
+\item[(i)] At a point at which $Z_l$ does not divide $q$, the algebras $A_S$ and $A_{S\cup\{l\}}$ have the same local algebra.
+\item[(ii)] If $\delta$ is the length condition of $l$ in the list $S\cup\{l\}$, the ideal $(\delta)\subset A_S$ is a quotient of the algebra $A'_S$ in which $l$ is reflected.
+\end{enumerate}
+They come from the identity
+\begin{equation}\label{divide}
+ \cD(Z_lf)=Z_l\,\cD'f,
+\end{equation}
+where $\cD'$ is the operator with $-l-1$ in the place of $l$. So a solution $q'$ of the reflected problem gives the solution $q=Z_lq'$.
+
+\begin{proposition}{When the space is larger}{larger}
+Let $d$ be any outer spin. At a level the generalised joint eigenspace in $V_d$ has a dimension larger than one if and only if $Z_d$ divides the solution $q$.
+\end{proposition}
+\begin{proof}
+By \eqref{count} we have to show that the level is a point of $A_S'$ if and only if $Z_d$ divides $q$. At a point of $A_S'$ there is a solution $q'$, and $q=Z_dq'$ by \eqref{divide} and uniqueness. This is one direction. Now let $q=Z_dq'$. Then $\cD'q'=0$, so the end conditions of $A_S'$ hold. Let $l$ be one of the three marked spins, with $2l+1\le N'$ and with the place $i$. The level is a point of $A_S$. So by \cref{displaced} $[u^{i-1}]\det M_l(u)=0$ for the original numbers. The determinant does not change if $d$ is reflected. By \cref{displaced} again, now for the reflected numbers, the length condition of $l$ in $A'_S$ holds.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:zero}]
+Suppose that one of the other three spins is at most $d+\half$. By \cref{thm:real} each local algebra of $A'_S\cong V'_d$ is $\mathbb C$. So by \eqref{count} and \cref{prop:larger} the dimension in $V_d$ is two if $Z_d$ divides $q$, and one otherwise. In the first case the number $X$ of the level is an eigenvalue of $\widehat X$ on the reflected space, so it is real. On the true states it is imaginary. So $X=0$.
+
+Now consider any exception for $d$. By \cite[Corollary 2.6]{Omission} there is a next larger outer spin $a$ of the kind of $d$, and $Z_a$ divides $q$. Since $d<a$, we can use what we just proved for $a$ in the place of $d$. Hence $T=0$.
+\end{proof}
+
+\section{Two eigenstates}\label{algebrasec}
+
+In this section we prove \cref{thm:algebra} and one half of \cref{thm:intervals}.
+
+\subsection{Even and odd places}
+
+At a level with $X=0$ the solution $q$ is real, and it is even or odd. The reflection $s\mapsto-s$ carries $\cD$ into the same operator with $-X$ in the place of $X$. It preserves the end conditions, and it changes $\Delta_l(u)$ into $\Delta_l(-u)$ \cite[Section 2.2]{Exceptions}.
+
+\begin{lemma}[An even place]\label{place}
+Let $d$ be smaller than each of the other three outer spins, and consider a level. Among the outer spins of one kind whose grids are zeros of $q$ let $l$ be the largest, and if there are copies of it, the last one. If $l\ne d$, then the place of $l$ in the list of all outer spins of its kind is even.
+\end{lemma}
+\begin{proof}
+Leave out $l$ instead of $d$. Since $d<l$ and $Z_l$ divides $q$, \cref{thm:zero} says that the local algebra $B$ of $V_l$ has the dimension two, and that $X=0$ at our level. Put $x=\widehat X$ and $y=\widehat Y-Y_0$ in $B$. The spin $d$ is marked. It is the first one in its list, and $2d+1\le2l+1\le N$. So by \cref{displaced} $\det M_d(0)=0$ in $B$. Here $M_d(0)$ is the matrix on the grid of $d$. By \eqref{links} the products of opposite entries are $\prod_r(C_j-C_r)$ with $-d\le j<d$, and all four factors are negative. So at $X=0$ this matrix is similar to a real symmetric tridiagonal matrix whose entries next to the diagonal are not zero. Its eigenvalues are simple. Since $Y$ enters as a multiple of the identity,
+\begin{equation}\label{ddelta}
+ \det M_d(0)=y\cdot\text{unit}+(\text{a power series in $x^2$ without constant term}) .
+\end{equation}
+The square of the maximal ideal of $B$ is zero. So $y=0$ in $B$, and $1,x$ is a basis.
+
+Let $S$ consist of all outer spins of the other kind and those before $l$ in its own list. By (i) the spins after $l$ do not change the local algebra, whether $l$ is marked or not. So $B$ is the local algebra of $A_S$. With $l$ we get the algebra of all four marks, which is $\mathbb C$, because each level is a simple solution \cite[Theorem 1.1]{Last}. Let $i$ be the place of $l$. The condition $[u^{i-1}]\Delta_l(u)=0$ must remove $x$. By the symmetry $(u,x)\mapsto(-u,-x)$ it is an even function of $x$ if $i$ is odd. But in $B$ an even function of $x$ that vanishes at the level is zero. So $i$ is even.
+\end{proof}
+
+\begin{proposition}{The pattern}{pattern}
+Let $(0,Y_0)$ be an exception for $d$. Then \eqref{order} holds for a suitable order of the names. The solution $q$ vanishes on the grids of $d$ and $a$, but not on that of $b$ or $c$. Moreover $M(0,Y_0)=0$.
+\end{proposition}
+\begin{proof}
+By \cref{thm:zero} $T=0$ at each exception. By \cite[Theorem 1.1]{Omission} $d$ is smaller than the other three spins, at least two of these are of the kind of $d$, and $q$ does not vanish on the grid of the largest one. Let $a\le c$ be the next two spins of the kind of $d$. By \cite[Corollary 2.6]{Omission} $Z_a$ divides $q$, and the determinant of $\cD$ on $I$ is zero. So by \cref{place} the last spin of this kind whose grid consists of zeros of $q$ has the place two or four. If it is four, then all four spins are of this kind and the largest one divides $q$, which is excluded. So the place is two. Hence $Z_c$ does not divide $q$, and $a<c$. If $b$ is of the same kind, then $b\ge c$, and $Z_b$ does not divide $q$. If $b$ is of the other kind, it is alone in its list. Its place is one, and $Z_b$ does not divide $q$ by \cref{place}.
+\end{proof}
+
+\subsection{The local algebra}
+
+Now assume \eqref{order}, and consider a level $(0,Y_0)$ at which
+\begin{equation}\label{candidate}
+ Z_a\text{ divides }q,\qquad Z_c\text{ does not}.
+\end{equation}
+Then $Z_b$ does not divide $q$. If $b$ is of the kind of $c$, this holds because $b\ge c$, and otherwise by \cref{place}. We show that the level is an exception if and only if $M(0,Y_0)=0$, and then \eqref{normal}. This is the statement of \cite[Theorem 1.3]{Exceptions} without its hypothesis $b\ge c-\half$. Its proof is in \cite[Section 4]{Exceptions}. The hypothesis was used there for the following points. We go through them.
+
+\emph{The value at $a+1$.} If $q(a+1)=0$, then $q$ vanishes at $a$ and $a+1$, and $\cD q=0$ gives zeros at $a+2,\dots,c$, because $\cP_-(j)\ne0$ for $a<j<c$ by \eqref{order}. Since $q$ is even or odd, it would vanish on the grid of $c$. So
+\begin{equation}\label{next}
+ q(a+1)\ne0 .
+\end{equation}
+
+\emph{The value at $d$.} Assume $M(0,Y_0)=0$, and let $f=q/Z_a$ and $p=q/Z_d$. We claim that
+\begin{equation}\label{atd}
+ f(d)\ne0\qquad\text{and}\qquad p(d)\ne0 .
+\end{equation}
+Let $\cD^a$ be the operator with $-a-1$ in the place of $a$, and $\cP^a_\pm$ its coefficients. Then $\cD^af=0$. The matrix $M^a$ of $\cD^a$ on $I$ has the same determinant as $M$. So there is a vector $\ell\ne0$ with $\ell M^a=0$. The entries of $M^a$ next to the diagonal are not zero, because no outer spin lies between $d$ and $a$ on this lattice. So $\ell$ is not zero at both ends. Apply $\ell$ to $\cD^af=0$ on $I$. What remains are the two neighbours outside,
+\begin{equation}\label{ends2}
+ \ell_{d+1}\,\cP^a_+(d+1)\,f(d)+\ell_a\,\cP^a_-(a)\,f(a+1)=0 .
+\end{equation}
+Both coefficients are different from zero by \eqref{order}, and $f(a+1)\ne0$ by \eqref{next}. So $f(d)\ne0$. The quotient $Z_a/Z_d$ does not vanish at $d$, and the second claim follows.
+
+\emph{The outer interval.} This is \cite[Lemma 4.1]{Exceptions}: if $a$ is reflected and nothing is marked, the local algebra at our point is $\mathbb C$. Its solution is $f$. By \eqref{atd} $Z_d$ does not divide $f$, and $Z_b,Z_c$ do not divide it, since they do not divide $q$. So by (i) we may mark $d$, $b$ and $c$ without a change. This is the local algebra of the reflected space $V_a'$. Since $d<a$, it is $\mathbb C$ by \cref{thm:real}.
+
+\emph{The inner interval.} This is \cite[Lemma 4.4]{Exceptions}: the algebra $A/(\delta_d)$ has the dimension two, where $A$ is the local algebra without marks, and $\delta_d$ is the condition of $d$. By (i) this is the local algebra of $V_a$. So it is a part of \cref{thm:zero}. The formula \eqref{ddelta} for $\delta_d$ holds, since $d$ is the smallest spin.
+
+Everything else in \cite[Section 4]{Exceptions} holds without a change. If $M(0,Y_0)\ne0$, then $\delta_a$ and $\delta_d$ generate the same ideal in $A$, and there is no exception. If $M(0,Y_0)=0$, one gets \eqref{normal}, the two eigenstates and the true state. We repeat only one argument, since we need it in \cref{fivesec}. Let $\cD^d$ be the operator with $-d-1$ in the place of $d$.
+
+\begin{lemma}[No linear terms]\label{linear}
+If $M(0,Y_0)=0$, then the two end conditions for the operator $\cD^d$ belong to $(x,y)^2$ at our point.
+\end{lemma}
+\begin{proof}
+The solution is $p$. It vanishes on $I$ and $-I$, and these sets are closed under $\cD^d$. There is a vector $\ell\ne0$ on $I$ that annihilates $\cD^df$ for all polynomials $f$, and the same vector on $-I$. Since $\deg p\ge2g$, the two functionals are independent on the polynomials of degree at most $\deg p+1$. They vanish on $\cD^ds^r$ for $r<\deg p$. So they separate the linear polynomials. To first order the solution changes by some $\dot p$, and the end conditions are the coefficients of the linear polynomial $\cD^d\dot p-(\dot xs+\dot y)\,p$. Both functionals annihilate it.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:algebra}, parts 1 and 2]
+By \cref{prop:pattern} an exception satisfies \eqref{order}, \eqref{candidate} and $M(0,Y_0)=0$. So we have \eqref{normal}. The dimensions for the other choices follow from \cref{thm:zero}, since $d$ is smaller than $a$, $b$ and $c$.
+\end{proof}
+
+\section{Where the two intervals meet}\label{meetsec}
+
+We prove \cref{thm:intervals}. Let \eqref{order} hold. We always have $X=0$ here. The number $Y$ may be complex, until we know that it is real. Put
+\begin{equation}\label{degrees}
+ m=N-2a-1=b+d+h-1-J,\qquad m_d=m-2d-1,\qquad m_b=m-2b-1 .
+\end{equation}
+Then \eqref{window} says
+\begin{equation}\label{window2}
+ m\ge0,\qquad m_d\le2h-3,\qquad m_b\le-2 .
+\end{equation}
+
+\subsection{Even and odd polynomials}
+
+Let $\cD'$ be the operator \eqref{baxter} in which some of the four numbers are reflected, and let $n$ be $N$ minus the numbers $2r+1$ for the reflected $r$. Suppose that $n\ge0$. For $X=0$ it preserves the space
+\[
+ \cW_n=\{f:\deg f\le n,\;f(-s)=(-1)^nf(s)\} .
+\]
+Indeed it respects the parity, and by \eqref{lead} the highest coefficient vanishes for $r=n$. Let $E=\cD'+Y$. This operator does not depend on $Y$. By \eqref{lead} it raises the degree by two, with a nonzero factor as long as the degree is less than $n$. So $\cW_n$ is generated by its lowest monomial under $E$, and \emph{the same holds for each quotient of $\cW_n$ by an invariant subspace}. An operator that generates a space from one vector has only one eigenvector for each eigenvalue.
+
+If $E$ has the eigenvalue $Y$ on $\cW_n$, there is a polynomial $f\ne0$ in $\cW_n$ with $\cD'f=0$. Again by \eqref{lead} its degree is exactly $n$.
+
+\subsection{A link in one direction}
+
+Let $F=\varnothing$, or $F=\{b\}$ if $b$ is of the other kind. Let $m_F$ be $m$ or $m_b$, and let $\cD^{a,F}$ be the operator in which $a$ and the spins in $F$ are reflected.
+
+\begin{lemma}[Only on $H$]\label{onlyH}
+Let $M(0,Y)=P(0,Y)=0$ and $m_F\ge-1$. Then $m_F\ge0$, and there is a polynomial $f\in\cW_{m_F}$ that does not vanish on all of $H$, with $\cD^{a,F}f=0$ at all points of $H$ and $-H$.
+\end{lemma}
+\begin{proof}
+Reflect $d$ and $F$, but not $a$. The degree is now $n=2g+m_F\ge2g-1$. The new factor $\cP'_+$ vanishes at $d+1$, and $\cP'_-$ vanishes at $c$. So the values on $I\cup H$ are closed under $\cD'$. Moreover $\cP'_-(a)=0$. So the values on $I$ are closed alone, but at $a+1$ the value at $a$ enters, with the coefficient $\cP'_+(a+1)\ne0$. In the order $I,H$ the matrix is
+\begin{equation}\label{oneway}
+ \begin{pmatrix}M'&0\\ L&P'\end{pmatrix},
+\end{equation}
+where $L$ has only one entry, from $a$ to $a+1$. By \eqref{links} $\det M'=M(0,Y)=0$ and $\det P'=P(0,Y)=0$. The entries of $M'$ and $P'$ next to the diagonal are not zero by \eqref{order}.
+
+\emph{Each null vector of \eqref{oneway} vanishes on $I$.} Otherwise its part on $I$ is a null vector of $M'$, and it is not zero at $a$. Then the part $\phi$ on $H$ satisfies $P'\phi=-L(\cdot)$, where the right side is different from zero exactly at $a+1$. Let $\lambda\ne0$ be a vector with $\lambda P'=0$. It is not zero at $a+1$. This is a contradiction.
+
+Now evaluate the polynomials in $\cW_n$ on $I\cup H$. The values form an invariant space $\cV$. Its projection to the functions on $I$ is surjective: the squares of the $g$ points of $I$ are different and not zero, and there are at least $g$ monomials in $\cW_n$, because $n\ge2g-1$. So the operator on $\cV$ has the characteristic polynomial of $M'$ as a factor. Hence it has a null vector at $Y$. By what we just saw this is a polynomial $w\in\cW_n$ that vanishes on $I$, but not on $H$. By its parity it vanishes on $-I$, too. So
+\[
+ w=f\prod_{j\in I}(s^2-j^2)=f\,Z_a/Z_d .
+\]
+Hence $m_F\ge0$ and $f\in\cW_{m_F}$. Using \eqref{divide} for $d$ and for $a$ we get $\cD'(fZ_a/Z_d)=(Z_a/Z_d)\,\cD^{a,F}f$. The factor is not zero on $H$.
+\end{proof}
+
+\subsection{The condition is necessary}
+
+Let $(0,Y)$ be an exception. By \cref{prop:pattern} $M(0,Y)=0$, and $f=q/Z_a$ is a solution of $\cD^af=0$ of the degree $m\ge0$, even or odd. The set $H$ is closed under $\cD^a$, and $f(a+1)\ne0$ by \eqref{next}. So the matrix of $\cD^a$ on $H$ is singular. Its determinant is $P(0,Y)$.
+
+\emph{The bound for $m_d$.} Suppose that $m_d\ge2h-2$. The grid of $d$ is closed under $\cD^a$, and so are $H$ and $-H$. Let $G$ be the union of these three sets. It has $2d+1+2h\le m+2$ points. Count the monomials in $\cW_m$. If $2d$ is odd, there are $d+\half+h$ squares, and $\cW_m$ has the dimension $\lfloor\frac m2\rfloor+1\ge d+\half+h$. If $d$ is an integer, there are $d+h$ squares different from zero. For odd $m$ this is enough, and $\frac{m+1}2\ge d+h$. For even $m$ one has to add the point zero, where odd functions vanish. Then $m\ge2d+2h$, since $m\ge2d+2h-1$, and $\frac m2+1\ge d+h+1$. So every function on $G$ with the parity of $m$ is the restriction of a polynomial in $\cW_m$. Hence the functions on $G$ with this parity are a quotient of $\cW_m$ by an invariant subspace. The restriction of $f$ to the grid of $d$, continued by zero, is an eigenvector of $E$ for $Y$ there, and $f(d)\ne0$ by \eqref{atd}. The restriction of $f$ to $H\cup(-H)$ is a second one. But there can be only one. So $m_d\le2h-3$.
+
+\emph{The bound for $m_b$.} If $b$ is of the kind of $d$, then $b\ge c$ and $m_b=d+h-2-b-J\le d-a-2<-2$. Let $b$ be of the other kind, and suppose that $m_b\ge-1$. By \cref{onlyH} with $F=\{b\}$ we have $m_b\ge0$ and a polynomial $f_b\in\cW_{m_b}$, not zero on $H$, such that $\cD^{a,b}f_b$ vanishes on $H$ and $-H$. Now $\cD^{a,b}f_b\in\cW_{m_b}$, and $m_b\le d+h-2-b<2h$ because $b>d$. So this polynomial has more zeros than its degree allows, and $\cD^{a,b}f_b=0$. By \eqref{divide} $Z_aZ_bf_b$ is a solution of $\cD q=0$. It is the only one up to a factor. So $Z_b$ divides $q$. This contradicts \cref{prop:pattern}. Hence $m_b\le-2$.
+
+\subsection{The condition is sufficient}
+
+Let \eqref{order} and \eqref{window2} hold, and let $Y$ be a common zero of $M(0,Y)$ and $P(0,Y)$, possibly complex. By \cref{onlyH} with $F=\varnothing$ there is a polynomial $f\in\cW_m$, not zero on $H$, such that $\cD^af$ vanishes on $H$ and $-H$. The polynomials in $\cW_m$ that vanish on $H$ form a subspace that is invariant under $E=\cD^a+Y$, because $H$ and $-H$ are closed. On the quotient $f$ is an eigenvector for $Y$. So $Y$ is also an eigenvalue on $\cW_m$ itself. Hence there is a polynomial $r\in\cW_m$ of the degree $m$ with $\cD^ar=0$, and $q=Z_ar$ satisfies $\cD q=0$.
+
+\emph{$r(a+1)\ne0$.} Suppose $r(a+1)=0$. Since $\cP^a_+(a+1)=0$, the equation $\cD^ar=0$ on $H$ gives $r=0$ on $H$, and on $-H$ by parity. Since $M(0,Y)=0$, we can use \eqref{ends2} for $r$. It gives $r(d)=0$. The grid of $d$ is closed under $\cD^a$, and no entry next to the diagonal is zero there. So $r=0$ on the whole grid of $d$. Altogether $r$ has $2h+2d+1$ zeros. But its degree is $m\le2d+2h-2$. This is a contradiction.
+
+\emph{$r(d)\ne0$.} This follows from \eqref{ends2} and $r(a+1)\ne0$.
+
+\emph{$(0,Y)$ is a level.} The end conditions hold, because $q$ exists. We mark the four outer spins one after the other.
+\begin{itemize}
+\item The spin $d$ is the first one in its list. Its condition is $\det M_d(0)=0$. The restriction of $r$ to the grid of $d$ is a null vector of the matrix with $a$ reflected, and this matrix has the same determinant.
+\item The spin $a$ has the place two. Its condition is $[u]\Delta_a(u)=0$. For $X=0$ the function $\Delta_a(u)$ is even. So the condition holds.
+\item $Z_c$ does not divide $q$, since $q(a+1)\ne0$. So by (i) the condition of $c$ holds. If $b$ is of the same kind, then $b\ge c$, and the same is true for $b$.
+\item If $b$ is of the other kind, $Z_b$ has no common zero with $Z_a$. If it divided $q$, it would divide $r$. But $2b+1>m$ by \eqref{window2}. So by (i) the condition of $b$ holds.
+\end{itemize}
+So all equations of \cite[Theorem 1.1]{Last} hold, and $(0,Y)$ is a level. In particular $Y$ is real. At this level \eqref{candidate} holds and $M(0,Y)=0$. By \cref{algebrasec} it is an exception. This completes the proof of \cref{thm:intervals}. \qed
+
+\section{When the dimension is five}\label{fivesec}
+
+\begin{proof}[Proof of \cref{thm:algebra}, part 3]
+Consider an exception. We use the operator $\cD^d$ with $d$ reflected, and its solution $p=q/Z_d$. By \cref{linear} the end conditions have no linear terms. For small $x,y$ there is exactly one monic polynomial of the degree of $p$ which $\cD^d(x,y)$ maps to a linear polynomial $\varrho$. Here $\cD^d(x,y)=\cD^d-(xs+y)$ is the operator near the point. The coefficients of $\varrho$ are the two end conditions. Since $\varrho$ has no terms of the first order, this polynomial is
+\begin{equation}\label{first}
+ p+y\,U+x\,V+O\big((x,y)^2\big),\qquad\cD^dU=p,\quad\cD^dV=s\,p ,
+\end{equation}
+where $\cD^d$ is taken at the point of the exception. Put $\alpha=U(a)$ and $\beta=V(a)$.
+
+\emph{On $I$.} Here $p=0$, and $I$ is closed. So $U$ and $V$ are null vectors of the matrix of $\cD^d$ on $I$. Its entries next to the diagonal are not zero. So there is a null vector $\phi$ with $\phi(a)=1$, and $U=\alpha\phi$, $V=\beta\phi$ on $I$. Let $\ell\ne0$ be a left null vector, and $\sigma_i=\sum_{j\in I}j^i\,\ell_j\,\phi(j)$ for $i=0,1$. The rank of the matrix is $g-1$, so its adjugate is a nonzero multiple of the matrix $(\phi(i)\,\ell_j)$. Since $x$ and $y$ enter only in the diagonal $-\tau(j)$, and since the determinant does not change under the reflection,
+\begin{equation}\label{slopes1}
+ (M_X,M_Y)=\gamma\,(\sigma_1,\sigma_0),\qquad\gamma\ne0 .
+\end{equation}
+
+\emph{On $H$.} Here $p(a)=0$ and $p(a+1)\ne0$ by \eqref{next}. So $p$ is a null vector of the matrix of $\cD^d$ on $H$. Let $\lambda\ne0$ be a left null vector. Apply it to the two equations in \eqref{first}. On the left side only the neighbour at $a$ remains, and
+\[
+ \lambda_{a+1}\,\cP^d_+(a+1)\,(\alpha,\beta)=\Big(\sum_{j\in H}\lambda_jp(j),\;\sum_{j\in H}j\,\lambda_jp(j)\Big) .
+\]
+The factor is not zero. As before the two sums are proportional to $P_Y$ and $P_X$. So
+\begin{equation}\label{slopes2}
+ (P_X,P_Y)=\gamma'\,(\beta,\alpha),\qquad\gamma'\ne0 .
+\end{equation}
+
+\emph{The quadratic terms.} Apply $\ell$ on $I$ to $\varrho=\big(\cD^d-(xs+y)\big)(p+yU+xV+\cdots)$. It annihilates everything that comes from the operator at the point. What remains is
+\[
+ \sum_{j\in I}\ell_j\,\varrho(j)=-\sum_{j\in I}\ell_j\,(xj+y)(yU+xV)(j)\equiv-(\alpha y+\beta x)(\sigma_0y+\sigma_1x)\pmod{(x,y)^3} .
+\]
+On $-I$ one gets the same with $-x$, up to a sign. By the proof of \cref{linear} the two functionals determine $\varrho$. So the quadratic parts of the end conditions are spanned by
+\[
+ \alpha\sigma_0\,y^2+\beta\sigma_1\,x^2\qquad\text{and}\qquad(\alpha\sigma_1+\beta\sigma_0)\,xy .
+\]
+On the other hand these end conditions generate the ideal $(x^2-\varphi(y),\,x\,y^{\nu-1})$ with $\mu,\nu\ge2$ \cite[Section 4.4]{Exceptions}. Compare the quadratic parts. The term $x^2$ always occurs, so $\beta\sigma_1\ne0$. One has $\mu=2$ if and only if $\alpha\sigma_0\ne0$, and then $x^2=-\frac{\alpha\sigma_0}{\beta\sigma_1}\,y^2+\cdots$. And $\nu=2$ if and only if $\alpha\sigma_1+\beta\sigma_0\ne0$. With \eqref{slopes1} and \eqref{slopes2} these are the statements of the theorem.
+\end{proof}
+
+For positive weights on $H$ the quotient $P_X/P_Y=\beta/\alpha$ is the number $\beta_H$ of \cite[Proposition 4.6]{Exceptions}.
+
+\section{Examples and tests}\label{numbers}
+
+The program \texttt{every.py} is in the repository. It also finds the extra states for five given spins. No proof uses it. All calculations are exact.
+
+\paragraph{All spins up to $\frac{13}2$.}
+For all outer spins up to $\frac{13}2$, every choice of $d$ and every $J$ there are $107\,800$ cases. \Cref{thm:intervals} gives an exception in $13$ of them. These are the exceptions that the direct search with matrices found \cite[Section 8]{Exceptions}. For outer spins up to $24$ there are $301$ exceptions. In all of them the dimension is five, and both means $M_X/M_Y$ and $P_X/P_Y$ are positive. In $25$ of them both intervals have more than one point. Some examples:
+\begin{center}\small
+\begin{tabular}{cccccc}
+\toprule
+$d$&$a,b,c$&$J$&$Q$&$M_X/M_Y$, $P_X/P_Y$&$k$\\
+\midrule
+$1$&$2,3,3$&$2$&$36$&$2$, $3$&$6$\\[2pt]
+$1$&$2,4,6$&$4$&$84$&$2$, $\frac72$&$7$\\[2pt]
+$2$&$5,6,6$&$4$&$504$&$\frac{2100}{541}$, $6$&$\frac{12600}{541}$\\[2pt]
+$\half$&$\frac32,2,\frac{17}2$&$\frac{15}2$&$\frac{207}8$&$\frac32$, $\frac{754}{323}$&$\frac{1131}{323}$\\[2pt]
+$13$&$15,\frac{31}2,17$&$\frac32$&$58344$&$\frac{2378}{187}$, $\frac{1496}{87}$&$\frac{656}3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The means show that averaging is not a good picture. In the fourth line $H=\{\frac52,\dots,\frac{17}2\}$, but the mean $\frac{754}{323}$ is smaller than all points of $H$.
+
+\paragraph{Two points in both intervals.}
+Let $g=h=2$. Put $w=C_b-C_J-C_a$. The resultant of $M(0,Y)$ and $P(0,Y)$ with respect to $Y$ is $48\,C_a(2a+1)^2$ times
+\begin{equation}\label{quartic}
+ w^4-2w^3-(10\,C_J+4\,C_a)\,w^2+(8\,C_a-12)\,C_J\,w+12\,C_J^2\,C_a .
+\end{equation}
+So under \eqref{order} and \eqref{window} there is an exception if and only if \eqref{quartic} is zero. The last line of the table is a solution. It also answers a question of \cite{Omission}: $b$ can lie between $a$ and $c$ with $c>a+1$.
+
+\paragraph{An infinite family.}
+Let $g$ be odd and
+\begin{equation}\label{family}
+ d=\tfrac12(g+6),\quad a=d+g,\quad c=a+2,\quad b=a+4,\quad J=g+4 .
+\end{equation}
+For $g\le41$ there is exactly one exception, with $Q=\frac1{16}(27g^4+432g^3+2556g^2+6640g+6464)$. For even $g\le40$ there is none. Codex has a proof for all $g$ in a later paper, which has not yet been checked line by line.
+
+\paragraph{The reflected space.}
+\Cref{thm:real} was tested for $1222$ reflected spaces up to the dimension $14$. The characteristic polynomials have only real zeros, and the joint spectrum is simple. The two examples after \cref{thm:real}, where the hypothesis fails, were calculated in the same way.
+
+\paragraph{Shifted grids.}
+\Cref{displaced} was tested with Gr\"obner bases modulo the prime $32003$ for $24$ lists of marked spins, $17$ of them with equal spins.
+
+\paragraph{Open.}
+Is the dimension at an exception always five? By \cref{thm:algebra} this means that $M_Y$ and $P_Y$ are not zero and that the sum of the two means is not zero. Are both means always positive? Is the condition \eqref{window} needed? In the check of this paper (\cref{history}) more than three million cases with \eqref{order} and without \eqref{window} were searched, and the two determinants never had a common zero. Are there infinitely many exceptions in which both intervals have more than two points?
+
+\section{How the results were found, and the use of AI}\label{history}
+
+At the end of \cite{Omission} it was open whether an extra state can exist at a nonzero volume. I passed this on to the session of OpenAI's Codex that runs on my own computer, with the observation of Claude that it never happened in any search, and with the second solution for $g=2$ in \cite{Omission}. Codex came back with a series of five papers. Three of them are the basis of this one. They contain all four theorems. The other two are about the moments of gamma variables and are the subject of \cite{Shapes}. Separate Codex sessions reviewed each paper.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the papers line by line and found no error in them. It joined them to this one, with the notation of \cite{Exceptions}, and shortened some proofs. \Cref{prop:larger} now follows from \eqref{count}. The proof of \cref{thm:intervals} no longer needs the characteristic polynomials of the reflected spaces. Codex had used them to count the levels with \eqref{candidate}: their number is the coefficient of $z^m$ in $(1-z^{2b+1})(1+z+\dots+z^{2d})(1+z^2+\dots+z^{2h-2})$. This is not needed here, and we left it out. Claude also found the family \eqref{family}, wrote the program and the figure, searched the literature and added the outside references. A second session of Claude, which had not taken part in the writing and did not see the program, checked this paper line by line. It found no gap in the proofs, but a wrong clause in \cref{thm:algebra} and a wrong count in \cref{numbers}, and both are corrected. With its own programs it confirmed \cref{thm:intervals} in more than $22\,000$ cases and \cref{thm:algebra} at all $301$ exceptions. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Bytsko2011}
+A.~G. Bytsko, Non-Hermitian spin chains with inhomogeneous coupling, \emph{St. Petersburg Math. J.} 22 (2011) 393--410;
+doi:\href{https://doi.org/10.1090/S1061-0022-2011-01148-3}{10.1090/S1061-0022-2011-01148-3}.
+
+\bibitem{DKM2001}
+S.~\'E. Derkachov, G.~P. Korchemsky and A.~N. Manashov, Noncompact Heisenberg spin magnets from high-energy QCD: I. Baxter $Q$-operator and separation of variables, \emph{Nuclear Phys. B} 617 (2001) 375--440;
+doi:\href{https://doi.org/10.1016/S0550-3213(01)00457-6}{10.1016/S0550-3213(01)00457-6}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, Chapter 15;
+\url{https://dlmf.nist.gov/15.4}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Last}
+J.~Z. Fitch, The last condition, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Exceptions}
+J.~Z. Fitch, One state too many, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Omission}
+J.~Z. Fitch, Which spin to leave out, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Rows}
+J.~Z. Fitch, Extra states in rows, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Shapes}
+J.~Z. Fitch, Two products at every shape, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Mostafazadeh2002}
+A.~Mostafazadeh, Pseudo-Hermiticity versus PT symmetry: the necessary condition for the reality of the spectrum of a non-Hermitian Hamiltonian, \emph{J. Math. Phys.} 43 (2002) 205--214;
+doi:\href{https://doi.org/10.1063/1.1418246}{10.1063/1.1418246}.
+
+\bibitem{SGH1992}
+F.~G. Scholtz, H.~B. Geyer and F.~J.~W. Hahne, Quasi-Hermitian operators in quantum mechanics and the variational principle, \emph{Ann. Physics} 213 (1992) 74--101;
+doi:\href{https://doi.org/10.1016/0003-4916(92)90284-S}{10.1016/0003-4916(92)90284-S}.
+
+\bibitem{Tarasov2018}
+V.~Tarasov, Completeness of the Bethe ansatz for the periodic isotropic Heisenberg model, \emph{Rev. Math. Phys.} 30 (2018) 1840018;
+doi:\href{https://doi.org/10.1142/S0129055X18400184}{10.1142/S0129055X18400184}.
+
+\end{thebibliography}
+
+\end{document}

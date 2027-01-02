@@ -1,0 +1,29 @@
+Theorem 1.2: the reflected space
+   1222 spaces up to the dimension 14 with another spin at most d + 1/2: X and Y commute, and their joint spectrum is real and simple
+   d = 1/2, other spins 3/2, 5/2, 7/2, J = 3: characteristic polynomial of X x^10 + (-4576)*x^8 + 3744000*x^6 + (-829440000)*x^4  ranks of X, X^2, X^3: 8 7 6
+   d = 0, other spins 3/2, 3/2, 3/2, J = 3/2: characteristic polynomial of X x^6 + (-909/4)*x^4 + (-135)*x^2  real: False
+Lemma 3.1: the length conditions are determinants
+   24 ideals, 17 of them with equal marked spins, up to 3 length conditions: both lists generate the same ideal (modulo 32003)
+Theorem 1.3: all outer spins up to 13/2
+   107800 cases, 13 with an extra state, the same as in the direct search of the earlier paper: True
+    1, 3, 5; 0; 6   T = 0, Q = 0, means 1 and 15/7, k = 15/7, dimension five: True
+    1, 7/2, 4; 0; 11/2   T = 0, Q = 0, means 1 and 28/13, k = 28/13, dimension five: True
+    3/2, 5/2, 7/2; 1/2; 3   T = 0, Q = 225/16, means 3/2 and 5/2, k = 15/4, dimension five: True
+    3/2, 9/2, 11/2; 1/2; 5   T = 0, Q = 549/16, means 3/2 and 49/16, k = 147/32, dimension five: True
+    2, 3, 3; 1; 2   T = 0, Q = 36, means 2 and 3, k = 6, dimension five: True
+    2, 4, 6; 1; 4   T = 0, Q = 84, means 2 and 7/2, k = 7, dimension five: True
+    2, 5, 11/2; 1; 15/2   T = 0, Q = 4, means 2 and 1038/323, k = 2076/323, dimension five: True
+    3, 7/2, 4; 2; 3/2   T = 0, Q = 144, means 3 and 4, k = 12, dimension five: True
+    3, 4, 6; 2; 5   T = 0, Q = 144, means 3 and 4, k = 12, dimension five: True
+    7/2, 9/2, 11/2; 5/2; 4   T = 0, Q = 3969/16, means 7/2 and 9/2, k = 63/4, dimension five: True
+    4, 5, 11/2; 3; 7/2   T = 0, Q = 400, means 4 and 5, k = 20, dimension five: True
+    5, 6, 6; 2; 4   T = 0, Q = 504, means 2100/541 and 6, k = 12600/541, dimension five: True
+    5, 6, 6; 4; 3   T = 0, Q = 900, means 5 and 6, k = 30, dimension five: True
+   outer spins up to 24: 301 extra states, 301 with the dimension five, 301 with two positive means, 25 with more than one point in both intervals
+Examples
+    15, 17, 31/2; 13; 3/2   T = 0, Q = 58344, means 2378/187 and 1496/87, k = 656/3, dimension five: True
+    26111, 52221/2, 26112; 26109; 207/2   T = 0, Q = 464835073342832640, means 79844161163130/3058052801 and 26112, k = 2084890736291650560/3058052801, dimension five: True
+    3/2, 2, 17/2; 1/2; 15/2   T = 0, Q = 207/8, means 3/2 and 754/323, k = 1131/323, dimension five: True
+    the determinants for 13, 15, 17, 31/2 and 3/2: (1, [(x + (-117810), 1), (x + (-116688), 1)]) (1, [(x + (-119298), 1), (x + (-116688), 1)])
+    the family d = (g+6)/2, d+g, d+g+2, d+g+4, J = g+4: one extra state for each odd g <= 41, none for even g
+    g = h = 2: the resultant is 48 C_a (2a+1)^2 times the quartic in the text

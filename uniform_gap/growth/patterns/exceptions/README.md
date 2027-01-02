@@ -19,9 +19,9 @@ The paper gives nothing new on the size of the volume gap.
 **Open.**
 
 - Whether there are zeros with g ≥ 5 outside the three families. There is none for b ≤ 165. The zeros with g = 3 are explained in [*Extra States in Rows*](../rows/README.md).
-- Whether the algebra can be larger than five in Theorem 1.3.
-- What happens if the larger spins are in the other order, c > b + ½. There is an exception with even g there, with the outer spins 17/2, 8, 19/2, 13/2 and the common spin 3/2. [*Which Spin to Leave Out*](../omission/README.md) has results on this order.
-- What happens if the solution of Baxter's equation vanishes on the whole grid of c. If c is the largest spin, there is then no exception, by [*Which Spin to Leave Out*](../omission/README.md).
+- Whether the algebra can be larger than five in Theorem 1.3. [*Every Extra State*](../every/README.md) has a criterion, and no example is known.
+- What happens if the larger spins are in the other order, c > b + ½. There is an exception with even g there, with the outer spins 17/2, 8, 19/2, 13/2 and the common spin 3/2. [*Every Extra State*](../every/README.md) has a complete test for every order.
+- What happens if the solution of Baxter's equation vanishes on the whole grid of c. There is then no exception, by [*Every Extra State*](../every/README.md).
 
 ## The program
 

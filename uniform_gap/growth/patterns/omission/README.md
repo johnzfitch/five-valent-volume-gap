@@ -2,7 +2,7 @@
 
 A draft of 1 January 2027. No independent expert has read it, and there is no formal proof.
 
-- *Which Spin to Leave Out*, 21 pages: [`omission.pdf`](omission.pdf), source [`omission.tex`](omission.tex)
+- *Which Spin to Leave Out*, 22 pages: [`omission.pdf`](omission.pdf), source [`omission.tex`](omission.tex)
 
 It continues [*One State Too Many*](../exceptions/README.md). At most six polynomial equations give all pairs of eigenvalues of the equal-weight operator T and the second operator Q. To read them as operators one leaves out one of the four outer spins and uses the states of the other three. Then the equations sometimes leave one state too many. This paper asks how that depends on the spin that is left out.
 
@@ -20,8 +20,8 @@ The paper gives nothing new on the size of the volume gap.
 
 **Open.**
 
-- Whether there is an extra state with T ≠ 0.
-- Whether there are more extra states of the new kind for degrees larger than two.
+- Whether there is an extra state with T ≠ 0. This is settled in [*Every Extra State*](../every/README.md). There is none, so the case T ≠ 0 of Theorem 1.2 never happens.
+- Whether there are more extra states of the new kind for degrees larger than two. [*Every Extra State*](../every/README.md) has a test for all spins and more examples.
 
 ## The programs
 

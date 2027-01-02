@@ -19,7 +19,7 @@ The paper gives nothing new on the size of the volume gap.
 **Open.**
 
 - Whether the block at a level in Theorem 1.5 can be longer than two. No longer one was found.
-- A complete rule for the exceptions. With outer spins up to 4 there are four. [*One State Too Many*](../exceptions/README.md) has a rule for many of them, and it describes the states of the vertex in every order of the spins.
+- A complete rule for the exceptions. [*Every Extra State*](../every/README.md) has one. With outer spins up to 4 there are four. [*One State Too Many*](../exceptions/README.md) has a rule for many of them, and it describes the states of the vertex in every order of the spins.
 
 ## The program
 

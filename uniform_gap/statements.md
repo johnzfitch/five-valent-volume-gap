@@ -1,6 +1,6 @@
 # Every statement, and what is proved in Lean
 
-This table covers the twenty-six current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-eight current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -41,7 +41,9 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*Which Spin to Leave Out*](#which-spin-to-leave-out) | 22 |  |  |  | 22 |  |
 | [*Two Products Balance at Most Once*](#two-products-balance-at-most-once) | 16 |  |  |  | 16 |  |
 | [*Extra States in Rows*](#extra-states-in-rows) | 10 |  |  |  | 10 |  |
-| **Together** | 390 | 165 | 19 | 39 | 167 | |
+| [*Every Extra State*](#every-extra-state) | 12 |  |  |  | 12 |  |
+| [*Two Products at Every Shape*](#two-products-at-every-shape) | 14 |  |  |  | 14 |  |
+| **Together** | 416 | 165 | 19 | 39 | 193 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -667,3 +669,43 @@ Claims without a number:
 | Lemma 4.1: A bound | not in Lean |  |  |
 | Lemma 4.2: A line | not in Lean |  |  |
 | Lemma 5.1: The expansion | not in Lean |  |  |
+
+## Every Extra State
+
+[PDF](growth/patterns/every/every.pdf), [guide](growth/patterns/every/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Only at volume zero | not in Lean |  |  |
+| Theorem 1.2: A real spectrum | not in Lean |  |  |
+| Theorem 1.3: Two intervals | not in Lean |  |  |
+| Theorem 1.4: The algebra | not in Lean |  |  |
+| Lemma 2.1: The reflected space | not in Lean |  |  |
+| Lemma 2.2: Norms of top vectors | not in Lean |  |  |
+| Lemma 3.1: Shifted grids | not in Lean |  |  |
+| Proposition 3.2: When the space is larger | not in Lean |  |  |
+| Lemma 4.1: An even place | not in Lean |  |  |
+| Proposition 4.2: The pattern | not in Lean |  |  |
+| Lemma 4.3: No linear terms | not in Lean |  |  |
+| Lemma 5.1: Only on $H$ | not in Lean |  |  |
+
+## Two Products at Every Shape
+
+[PDF](growth/patterns/shapes/shapes.pdf), [guide](growth/patterns/shapes/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Every shape | not in Lean |  |  |
+| Theorem 1.2: One minimum at most | not in Lean |  |  |
+| Theorem 1.3: The zero in motion | not in Lean |  |  |
+| Theorem 1.4: An exponent with sines | not in Lean |  |  |
+| Lemma 2.1: Convergence | not in Lean |  |  |
+| Lemma 2.2: One pair dominates | not in Lean |  |  |
+| Lemma 3.1: Two integrals | not in Lean |  |  |
+| Lemma 4.1: Two situations | not in Lean |  |  |
+| Lemma 4.2: Only upwards | not in Lean |  |  |
+| Lemma 5.1: Equal differences | not in Lean |  |  |
+| Proposition 5.2: A small sum | not in Lean |  |  |
+| Proposition 5.3: A large sum | not in Lean |  |  |
+| Proposition 6.1: Equal sums | not in Lean |  |  |
+| Proposition 9.1: Two changes of sign | not in Lean |  |  |

@@ -17,7 +17,7 @@ The paper gives nothing new on the size of the volume gap. It says what the spor
 
 **Open.**
 
-- Whether Theorem 1.1 is true for all positive shapes. We found no counterexample.
+- Whether Theorem 1.1 is true for all positive shapes. It is, by [*Two Products at Every Shape*](../shapes/README.md).
 - Whether there is a similar theorem for products of three variables.
 
 ## The program

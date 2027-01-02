@@ -1,0 +1,637 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={Two Products at Every Shape},pdfauthor={John Zachary Fitch},
+  pdfsubject={The signed moments of a difference of two products of gamma variables have at most one zero as a function of the real exponent, for all positive shapes and all exponents at which they converge},
+  pdfkeywords={gamma variables, signed moments, Mellin transform, sign changes, unimodality, Tricomi function, Whittaker functions, Riccati equation,
+  MSC 2020 60E15, 33C15, 44A15, 26D10}}
+
+\providecommand{\sT}{}\renewcommand{\sT}{\mathsf T}
+\providecommand{\sL}{}\renewcommand{\sL}{\mathsf L}
+\providecommand{\sV}{}\renewcommand{\sV}{\mathsf V}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\Is}{}\renewcommand{\Is}{\operatorname{Im}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{}\renewcommand{\va}{\mathbf a}
+\providecommand{\vb}{}\renewcommand{\vb}{\mathbf b}
+\providecommand{\vc}{}\renewcommand{\vc}{\mathbf c}
+\providecommand{\vd}{}\renewcommand{\vd}{\mathbf d}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cC}{}\renewcommand{\cC}{\mathcal C}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\sY}{}\renewcommand{\sY}{\mathsf Y}
+\providecommand{\sH}{}\renewcommand{\sH}{\mathsf H}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cL}{}\renewcommand{\cL}{\mathcal L}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cR}{}\renewcommand{\cR}{\mathcal R}
+\providecommand{\res}{}\renewcommand{\res}{\operatorname{res}}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Sym}{}\renewcommand{\Sym}{\operatorname{Sym}}
+\providecommand{\sA}{}\renewcommand{\sA}{\mathsf A}
+\providecommand{\sB}{}\renewcommand{\sB}{\mathsf B}
+\providecommand{\sC}{}\renewcommand{\sC}{\mathsf C}
+\providecommand{\sD}{}\renewcommand{\sD}{\mathsf D}
+\providecommand{\sP}{}\renewcommand{\sP}{\mathsf P}
+\providecommand{\sG}{}\renewcommand{\sG}{\mathsf G}
+\providecommand{\sM}{}\renewcommand{\sM}{\mathsf M}
+\providecommand{\vJ}{}\renewcommand{\vJ}{\mathbf J}
+\providecommand{\vK}{}\renewcommand{\vK}{\mathbf K}
+\providecommand{\vL}{}\renewcommand{\vL}{\mathbf L}
+\providecommand{\vR}{}\renewcommand{\vR}{\mathbf R}
+\providecommand{\vX}{}\renewcommand{\vX}{\mathbf X}
+\providecommand{\vY}{}\renewcommand{\vY}{\mathbf Y}
+\providecommand{\bs}{}\renewcommand{\bs}{\symbf{\sigma}}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cY}{}\renewcommand{\cY}{\mathcal Y}
+\providecommand{\fm}{}\renewcommand{\fm}{\mathfrak m}
+\providecommand{\cO}{}\renewcommand{\cO}{\mathcal O}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\sR}{}\renewcommand{\sR}{\mathsf R}
+\providecommand{\bet}{}\renewcommand{\bet}{\beta}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\providecommand{\cH}{}\renewcommand{\cH}{\mathcal H}
+\providecommand{\cV}{}\renewcommand{\cV}{\mathcal V}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\cJ}{}\renewcommand{\cJ}{\mathcal J}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{Two Products at Every Shape}\\[4pt]
+\essubtitle{A difference of products of gamma variables balances at most at one exponent}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} Let $U,V,U',V'$ be independent gamma variables and $X=UV-U'V'$. For a real exponent $m$ the signed moment is the mean of $\sgn(X)|X|^m$. In an earlier paper we showed that it has at most one zero $m\ge0$ if the four shapes are not too small. Here we prove this for all positive shapes and for all exponents at which the moment converges, also for negative ones. The only exception is the case in which the two pairs of shapes are equal. The proof is about the ratio of the positive and the negative part. If one pair contains the largest and the smallest shape and also has the larger sum, this ratio increases with the exponent, or it has exactly one minimum, and the value there is less than one. If the shapes of the two pairs are shifted against each other, there is exactly one shift for each exponent at which the two products balance. With growing exponent it is constant or moves with a speed that is never zero. If the two larger shapes have a sum less than one, there is an exponent at which the ratio is a quotient of products of sines.
+
+\smallskip\noindent\textsc{MSC 2020.} 60E15 (primary); 33C15, 44A15, 26D10.
+\end{quote}
+
+\section{Small shapes and negative exponents}\label{intro}
+
+\subsection{The question}
+
+A gamma variable with the shape $u>0$ has the density $x^{u-1}\ee^{-x}/\Gamma(u)$ on $(0,\infty)$. Let $U,V,U',V'$ be independent gamma variables with the shapes $u,v,u',v'$, and
+\begin{equation}\label{S}
+ X=UV-U'V',\qquad S_m=\EE\,\sgn(X)\,|X|^m .
+\end{equation}
+We call $S_m$ the \emph{signed moment}. A zero of $S_m$ is an exponent at which the two products balance. If the pairs $\{u,v\}$ and $\{u',v'\}$ are equal, $X$ and $-X$ have the same distribution, and all $S_m$ are zero. We call this the case of \emph{exchange}.
+
+In \cite{Balance} we proved that outside of exchange there is at most one balance point $m\ge0$, if all shapes are at least one or in a certain range with one smaller shape. This was enough for the question from which the moments came: for odd $m$ they decide whether the exact equations of a five-valent vertex of a spin network leave one state too many \cite{Exceptions}. But the hypothesis looked artificial. Numerical tests found no second zero for small shapes. Two things stood in the way. The comparison of special functions in \cite{Balance} fails for small shapes, and for negative $m$ the integral itself can diverge. Here both are removed.
+
+\subsection{The results}
+
+Write $\Sigma=u+v+u'+v'$, and
+\begin{equation}\label{eta}
+ \eta=\min\big(1,\;\min(u,v)+\min(u',v')\big).
+\end{equation}
+
+\begin{theorem}{Every shape}{every}
+Let $u,v,u',v'$ be any positive numbers with $\{u,v\}\ne\{u',v'\}$. The mean in \eqref{S} converges absolutely if and only if $m>-\eta$. On this whole interval $S_m$ is zero for at most one $m$, and this zero is simple. If $u+v=u'+v'$, there is none. If $u+v>u'+v'$, then $S_m>0$ for large $m$, and at a zero the sign changes from minus to plus.
+\end{theorem}
+
+The theorem rests on a statement about two functions. Let
+\begin{equation}\label{R}
+ S_m^\pm=\EE\big[\,|X|^m;\,\pm X>0\,\big],\qquad\cR(m)=\frac{S_m^+}{S_m^-},
+\end{equation}
+so $S_m=S_m^+-S_m^-$. Exchange the members of a pair or the two pairs, if necessary. Then either $u\ge u'$ and $v\ge v'$, and $X$ is more often positive in a strong sense (\cref{dominate}), or the pairs are \emph{nested},
+\begin{equation}\label{nested}
+ u>u'\ge v'>v .
+\end{equation}
+
+\begin{theorem}{One minimum at most}{ratio}
+Let \eqref{nested} hold with $u+v>u'+v'$. Then $\cR(m)\to\infty$ for $m\to\infty$. If $\Sigma\le2$, $\cR$ is strictly increasing on $(-\eta,\infty)$. If $\Sigma>2$, either this is also true, or $\cR$ has exactly one stationary point. It is a minimum with $\cR''>0$, and the value of $\cR$ there is less than one.
+\end{theorem}
+
+Now shift the shapes. We may assume $u\ge v$ and $u'\ge v'$. Let $S_m(z)$ be the signed moment for the shapes $u+z,\,v+z,\,u'-z,\,v'-z$, where $-v<z<v'$. Put
+\begin{equation}\label{points}
+ z_0=\frac{v'-v}2,\qquad L=\frac{u'+v'-u-v}4 .
+\end{equation}
+The point $z_0$ is the middle of the interval. At $z=z_0$ the two smaller shapes are equal, and at $z=L$ the two sums are. The sum $v+v'$ of the smaller shapes does not change, and neither does $\eta$.
+
+\begin{theorem}{The zero in motion}{moving}
+For each $m>-\eta$ there is exactly one $\xi(m)\in(-v,v')$ with $S_m(\xi(m))=0$, and $S_m(z)$ has the sign of $z-\xi(m)$. If $u-v=u'-v'$, then $\xi(m)=z_0=L$ for all $m$. Otherwise $\xi$ is a real analytic function of $m$, its derivative is never zero, and it has the sign of $L-\xi(m)$. Moreover
+\begin{align}
+ \lim_{m\to\infty}\xi(m)&=\min\big(v',\max(-v,L)\big),\label{right}\\
+ \lim_{m\to-\eta}\xi(m)&=z_0\qquad\text{if }v+v'\le1 .\label{left}
+\end{align}
+\end{theorem}
+
+So for $v+v'\le1$ the zero starts in the middle, where the smaller shapes agree, and moves without a stop towards the point where the sums agree. In \cite{Balance} we knew this only for $m\ge1$ and large enough shapes. For $v+v'>1$ there is also a limit at the left end. It is the zero of an explicit integral (\cref{motionsec}).
+
+Between the two ends there is sometimes an exponent at which the double integral behind the moment is a product of two simple ones.
+
+\begin{theorem}{An exponent with sines}{sines}
+Let $u+u'<1$, where $u\ge v$ and $u'\ge v'$, and $m_*=1-\Sigma$. Then $m_*>-\eta$, and
+\begin{equation}\label{sine}
+ \cR(m_*)=\frac{\sin(\pi u)\,\sin(\pi v)}{\sin(\pi u')\,\sin(\pi v')} .
+\end{equation}
+\end{theorem}
+
+For example $\sin54^\circ\sin18^\circ=\frac14=\sin^230^\circ$. So for the shapes $(\frac3{10},\frac1{10};\frac16,\frac16)$ the two products balance at $m=\frac4{15}$. By \cref{thm:every} this is the only exponent. And $\sin90^\circ\sin30^\circ=\half=\sin^245^\circ$. So for $(\half,\frac16;\frac14,\frac14)$ the balance point is negative, $m=-\frac16$. \Cref{fig:motion} shows the first example in motion.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=2.35cm,y=52cm]
+ \draw[esPlotGrey,densely dashed] (0,0.033333)--(5.6,0.033333); \draw[esPlotGrey,densely dashed] (0,-0.016667)--(5.6,-0.016667);
+ \draw[esPlotGrey] (0,0)--(5.6,0); \draw[esPlotInk] (0,-0.021)--(0,0.038);
+ \node[left,esPlotInk] at (0,0.033333) {$z_0=\frac1{30}$}; \node[left,esPlotInk] at (0,0) {$0$}; \node[left,esPlotInk] at (0,-0.016667) {$L=-\frac1{60}$};
+ \draw[esPlotWine,line width=1.5pt] plot[smooth] coordinates {(0.00,0.032840) (0.25,0.032466) (0.50,0.031820) (0.75,0.030730) (1.00,0.028952) (1.25,0.026215) (1.50,0.022337) (1.75,0.017433) (2.00,0.012040) (2.25,0.006953) (2.50,0.002802) (2.75,-0.000237) (3.00,-0.002355) (3.25,-0.003855) (3.50,-0.004973) (3.75,-0.005857) (4.00,-0.006587) (4.25,-0.007211) (4.50,-0.007755) (4.75,-0.008236) (5.00,-0.008665) (5.25,-0.009052) (5.50,-0.009403)};
+ \draw[esPlotBlue,fill=white,line width=1.1pt] (2.7270,0) circle (2.7pt); \node[esPlotBlue,above right] at (2.7270,0.0005) {$m=\frac4{15}$};
+ \foreach \x/\l in {1/{-0.257},2/{-0.167},3/{0.73},4/{9.7},5/{99.7}}{\draw[esPlotInk] (\x,-0.021)--(\x,-0.0222) node[below] {$\l$};} \draw[esPlotInk] (0,-0.021)--(5.6,-0.021); \node[esPlotInk] at (5.5,-0.0255) {$m$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:motion}%
+\schemcap{FIG.\ \theesfig}{The zero $\xi(m)$ for the shapes $(\frac3{10}+z,\frac1{10}+z;\frac16-z,\frac16-z)$. Here $\eta=\frac4{15}$, $z_0=\frac1{30}$ and $L=-\frac1{60}$. The curve starts at $z_0$ for $m\to-\frac4{15}$, passes through zero at $m=\frac4{15}$ (open circle), and tends to $L$. The scale is linear in $\log(m+\eta)$.}
+
+\subsection{How the proof goes, and what is known}
+
+For $x=U/(U+V')$ and $y=U'/(U'+V)$ the variable $X$ is a positive factor times $x-y$. This gives both parts $S_m^\pm$ as integrals of the same form,
+\begin{equation}\label{two}
+ S_m^+\propto\int_0^\infty t^{\ell-1}\,p(t)\dd t,\qquad S_m^-\propto\int_0^\infty t^{\ell-1}\,q(t)\dd t,\qquad\ell=\Sigma+m-1,
+\end{equation}
+with the same factor, and $p,q$ do not depend on $m$. If $p/q$ is monotone, so is $\cR$. If $p/q$ first decreases and then increases, $\cR$ has at most one minimum. This is a case of the variation diminishing property \cite{KPB1961}, and results of this kind for ratios of Laplace and Mellin transforms are the subject of recent papers \cite{YT2019,MT2024,KVZ2025}. The work is in $p/q$. It is a quotient of two ratios of Whittaker functions. For these we use Riccati equations, as is often done for confluent hypergeometric functions \cite{Segura2025}.
+
+Two choices make it work for small shapes. First, one may exchange $U'$ and $V'$ without changing $X$. This changes $p$ and $q$. In \cite{Balance} we took $x=U/(U+U')$. With this choice the corresponding statement about the sign of $p-q$ is false for some shapes (\cref{prop:counter}). Here the pairs are chosen such that the differences of the shapes, $u-u'$ and $v'-v$, compete. Second, for $\Sigma\le2$ the integrals \eqref{two} can diverge at $t=0$. If one integrates by parts, $-p'$ and $-q'$ take the place of $p$ and $q$. The new integrals always converge, and the ratio $p'/q'$ behaves even better than $p/q$.
+
+Moments of random determinants are an old subject \cite{NRR1954}, and products of gamma variables have densities with Bessel functions. The total positivity of related kernels is known \cite{Simon2014}. The dependence of the balance point on the exponent and its connection with the continuous Hahn polynomials are described in \cite{Balance}, with more references. We did not find \cref{thm:every,thm:ratio,thm:moving,thm:sines} in the literature. The search was not exhaustive.
+
+\section{The easy cases}\label{easysec}
+
+\begin{lemma}[Convergence]\label{domain}
+$\EE|X|^m$ is finite if and only if $m>-\eta$. On this interval $S_m^\pm$ are positive and real analytic in $m$.
+\end{lemma}
+\begin{proof}
+For $u\ge v$ the product $UV$ has the density
+\begin{equation}\label{density}
+ \frac{x^{v-1}}{\Gamma(u)\Gamma(v)}\int_0^\infty w^{u-v-1}\,\ee^{-w-x/w}\dd w .
+\end{equation}
+It decreases faster than every power for $x\to\infty$. For $x\to0$ the integral tends to $\Gamma(u-v)$ if $u>v$, and it grows like $|\log x|$ if $u=v$. So large values of $UV$ and $U'V'$ do no harm. Near a point of the diagonal away from the origin the condition is $m>-1$. Near the origin let $b$ and $b'$ be the smaller shapes of the two pairs. If one product is $x$ and the other one $xy$ with $0<y<1$, the integrand is, up to logarithms, $x^{m+b+b'-1}\,y^{b-1}(1-y)^m$ or the same with $y^{b'-1}$. It is integrable if and only if $m>-b-b'$ and $m>-1$. At $m=-b-b'$ the integral diverges with or without a logarithm. Logarithms of $|X|$ are bounded by powers with small exponents. So the integral converges locally uniformly for all complex $m$ with $\operatorname{Re}m>-\eta$, and it is holomorphic there.
+\end{proof}
+
+\begin{lemma}[One pair dominates]\label{dominate}
+Let $u\ge u'$ and $v\ge v'$, and let the pairs be different. Then $S_m>0$ for all $m>-\eta$.
+\end{lemma}
+\begin{proof}
+Replace $u$ by $u+\delta$ with $\delta>0$. Then the density \eqref{density} is multiplied at $x$ by a constant and by the mean of $w^\delta$ for the density proportional to $w^{u-v-1}\ee^{-w-x/w}$. This formula holds for $u<v$, too. For a larger $x$ this density is multiplied by an increasing function of $w$. So the mean increases strictly with $x$. Hence the density $\phi$ of $UV$ divided by the density $\phi'$ of $U'V'$ is strictly increasing. For $x>y$ we get $\phi(x)\phi'(y)>\phi(y)\phi'(x)$. Multiply by $(x-y)^m$ and integrate.
+\end{proof}
+
+So \cref{thm:every} holds if one pair dominates the other. In this case $u+v>u'+v'$. From now on we assume \eqref{nested}. There
+\begin{equation}\label{competition}
+ u+v>u'+v'\iff u-u'>v'-v .
+\end{equation}
+
+\section{Two integrals}\label{integralsec}
+
+For $a,d>0$ and $t>0$ let
+\begin{equation}\label{f}
+ f_{a,d}(t)=\int_0^\infty\ee^{-x}x^{d-1}(x+t)^{a-1}\dd x ,
+\end{equation}
+as in \cite{Balance}. This is $\Gamma(d)\,t^{a+d-1}$ times Tricomi's function $U(d,a+d,t)$. Put
+\begin{equation}\label{pq}
+ p(t)=\ee^{-t}\,t^{2-\Sigma}\,f_{u,u'}(t)\,f_{v,v'}(t),\qquad q(t)=\ee^{-t}\,t^{2-\Sigma}\,f_{u',u}(t)\,f_{v',v}(t) .
+\end{equation}
+
+\begin{lemma}[Two integrals]\label{integrals}
+Let $\ell=\Sigma+m-1$ and
+\[
+ c_m=\frac{\Gamma(u+v'+m)\,\Gamma(u'+v+m)}{\Gamma(u)\Gamma(v)\Gamma(u')\Gamma(v')} .
+\]
+The functions $p$ and $q$ are strictly decreasing, and for $m>-\eta$
+\begin{align}
+ S_m^+&=\frac{c_m}{\Gamma(\ell)}\int_0^\infty t^{\ell-1}\,p(t)\dd t\quad\text{if }\ell>0,\label{mellin1}\\
+ S_m^+&=\frac{c_m}{\Gamma(\ell+1)}\int_0^\infty t^{\ell}\,\big(-p'(t)\big)\dd t .\label{mellin2}
+\end{align}
+The same formulas with $q$ give $S_m^-$.
+\end{lemma}
+\begin{proof}
+The variables $x=U/(U+V')$ and $y=U'/(U'+V)$ have beta distributions. They are independent of the sums $U+V'$ and $U'+V$, and $X=(U+V')(U'+V)(x-y)$. For $x>y$ put $w_1=y/(x-y)$, $w_2=(1-x)/(x-y)$ and $h=1+w_1+w_2=1/(x-y)$. Then $x=(1+w_1)/h$, $1-y=(1+w_2)/h$, and the Jacobian is $h^{-3}$. One gets
+\begin{equation}\label{double}
+ S_m^+=c_m\int_0^\infty\!\!\int_0^\infty h^{-\ell}\;(1+w_1)^{u-1}w_1^{u'-1}\;(1+w_2)^{v-1}w_2^{v'-1}\dd w_1\dd w_2 .
+\end{equation}
+For $x<y$ the roles of $u,u'$ and those of $v,v'$ are exchanged. Since $\int_0^\infty\ee^{-tw}(1+w)^{a-1}w^{d-1}\dd w=t^{1-a-d}f_{a,d}(t)$, we have
+\[
+ p(t)=\int_0^\infty\!\!\int_0^\infty\ee^{-th}\,(1+w_1)^{u-1}w_1^{u'-1}\,(1+w_2)^{v-1}w_2^{v'-1}\dd w_1\dd w_2 ,
+\]
+and $p$ decreases strictly. Now insert
+\[
+ h^{-\ell}=\frac1{\Gamma(\ell)}\int_0^\infty t^{\ell-1}\,\ee^{-th}\dd t\quad\text{for \eqref{mellin1},}\qquad h^{-\ell}=\frac1{\Gamma(\ell+1)}\int_0^\infty t^{\ell}\,h\,\ee^{-th}\dd t\quad\text{for \eqref{mellin2}.}
+\]
+We have $\ell+1=\Sigma+m>0$ and $u+v'+m>0$, $u'+v+m>0$. All integrands are positive, so the order of integration does not matter.
+\end{proof}
+
+We use \eqref{mellin1} for $\Sigma>2$, where $\ell>\Sigma-2>0$, and \eqref{mellin2} for $\Sigma\le2$.
+
+\paragraph{Reduction.}
+In \eqref{double} replace $u$ by $u+\half\delta$ and $u'$ by $u'-\half\delta$ with $\delta>0$. This does not change $\ell$. The integrand is multiplied by $((1+w_1)/w_1)^{\delta/2}>1$, and the one for $S_m^-$ by the reciprocal. So the quotient of the two double integrals, which is $\cR(m)$, increases strictly. If $u-u'<v'-v$, we can choose $\delta$ such that the two differences become equal. Here $u'-\half\delta=\half(u+u'+v-v')>0$, because $u+u'>v+v'$. The two integrals still converge. For $w_1\ge1$ the new factor is bounded. For $w_1\le1$ only the exponent of $w_1$ changes, and it is still larger than $-1$. So it is enough to show two things. If
+\begin{equation}\label{equalgaps}
+ u-u'=v'-v,\qquad u+u'>v+v',
+\end{equation}
+then the quotient of the two double integrals in \eqref{double} is less than one, for every $m$ that is larger than $-\eta$ for the original shapes. And if $u-u'>v'-v$, then \cref{thm:ratio} holds. In the second case \cref{thm:every} follows, as we will see in \cref{finalsec}. In \eqref{equalgaps} we do not assume $u'\ge v'$. So the shifted shapes can have a smaller $\eta$, and then the factor $c_m$ may be infinite. The quotient stays finite, because the conditions $m>-1$, $m>-(u+u')$ and $m>-(v+v')$ do not change.
+
+\section{One pair of shapes}\label{pairsec}
+
+In this section $a>d>0$ are fixed. Put $k=a-d$, $\sigma=a+d-1$ and $\vartheta=t\frac{\dd}{\dd t}$. Let $f_+=f_{a,d}$, $f_-=f_{d,a}$, and
+\begin{equation}\label{AB}
+ \cA=\half(t+\sigma)-\vartheta\log f_+,\qquad\cB=\half(t+\sigma)-\vartheta\log f_-,\qquad K=\cB-\cA=\vartheta\log\frac{f_+}{f_-},\qquad Z=\cA+\cB .
+\end{equation}
+
+\subsection{Equations}
+
+Integrate $\frac{\dd}{\dd x}\big(\ee^{-x}x^d(x+t)^{a-2}\big)$ and multiply by $1-a$. This gives the equation of Kummer, $tf_+''+(1-\sigma-t)f_+'+(a-1)f_+=0$, and the same holds for $f_-$ with $d-1$ in the place of $a-1$. For $\cA$ and $\cB$ these are two Riccati equations,
+\begin{equation}\label{riccati}
+ \vartheta\cA=\cA^2-\tfrac14(t^2+\sigma^2)+\half kt,\qquad\vartheta\cB=\cB^2-\tfrac14(t^2+\sigma^2)-\half kt .
+\end{equation}
+Their difference and sum are
+\begin{equation}\label{KZ}
+ \vartheta K=ZK-kt,\qquad2\,\vartheta Z=Z^2+K^2-t^2-\sigma^2 .
+\end{equation}
+For $t\to\infty$ one has $f_+=\Gamma(d)\,t^{a-1}(1+O(1/t))$, and this expansion may be differentiated. So
+\begin{equation}\label{far}
+ K=k+O(1/t),\qquad Z=t+1+O(1/t),\qquad\vartheta Z=t+O(1/t) .
+\end{equation}
+
+\emph{Signs.} Let $\nu=\ee^{-t}t^{-\sigma}f_+f_-$. Then $\vartheta\nu=-Z\nu$, and \eqref{KZ} gives $(K\nu)'=-k\nu$. So
+\begin{equation}\label{Kpos}
+ K(t)=\frac k{\nu(t)}\int_t^\infty\nu(x)\dd x>0 .
+\end{equation}
+Let $V=t/K$ and $w=\vartheta\log V$. By \eqref{KZ} $w=1-Z+kV$. Integrating $(x\,\nu(x))'=(1-Z(x))\,\nu(x)$ one finds
+\begin{equation}\label{wmean}
+ w(t)=\frac{\int_t^\infty(Z(x)-Z(t))\,\nu(x)\dd x}{\int_t^\infty\nu(x)\dd x} .
+\end{equation}
+So $w>0$ if $Z$ increases on $(t,\infty)$.
+
+\emph{Mean values.} Let $\EE_+$ be the mean for the probability density on $x>0$ proportional to the integrand of $f_+$, and $\EE_-$ the one for $f_-$. Put $\rho=x/(x+t)$. Differentiation under the integral and one integration by parts give
+\begin{align}
+ Z-K=2\cA&=t+\sigma+2(1-a)\big(1-\EE_+\rho\big)=t-\sigma+2\,\EE_+x,\label{mA}\\
+ Z+K=2\cB&=t+1+k+2(d-1)\,\EE_-\rho,\label{mB}\\
+ Z&=t+1+(a-1)\,\EE_+\rho+(d-1)\,\EE_-\rho .\label{mZ}
+\end{align}
+Both means of $\rho$ are strictly decreasing in $t$. Indeed, in the variable $x/t$ the function $\rho$ does not depend on $t$, and a larger $t$ multiplies the density by a decreasing exponential.
+
+\begin{lemma}[Two situations]\label{situations}
+\begin{enumerate}
+\item Let $a<1$. Then $Z-K>t+|\sigma|$, $\;\vartheta Z>ZK>0$ and $w>0$.
+\item Let $d\ge1$. Then $0<K<t$, $\;0<\vartheta Z\le Z-1$ and $w>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+1. The first claim follows from the two formulas in \eqref{mA}. By \eqref{KZ} $2(\vartheta Z-ZK)=(Z-K)^2-t^2-\sigma^2$, and this is positive. So $Z$ increases, and $w>0$ by \eqref{wmean}.
+
+2. Let $g_\pm=f_\pm'/f_\pm$. Then $g_+=(a-1)$ times the mean of $1/y$ for the density proportional to $\ee^{-y}y^{a-1}(y-t)^{d-1}$ on $y>t$. For a larger $t$ this density is multiplied by a function of $y$ that does not decrease and is not constant. So $g_+$ decreases strictly. In the same way $g_-\ge0$ does not increase. At $t=0$ the values are $\frac{a-1}{\sigma-1}$ and $\frac{d-1}{\sigma-1}$, with the sum one. So $K=t(g_+-g_-)<t$, and $Z=\sigma+t(1-g_+-g_-)$ has a positive derivative. By \eqref{mZ} $Z-t$ does not increase, so $\vartheta Z\le t\le Z-1$. Finally $w>0$ by \eqref{wmean}.
+\end{proof}
+
+\subsection{An integration rule}
+
+Several times we have an equation $\vartheta y=\cC y+r$ on $(0,\infty)$, where $\cC=c_0t+O(1)$ with $c_0>0$ at infinity, and $y,r$ are at most polynomially large there. Then
+\begin{equation}\label{rule}
+ y(t)=-\int_t^\infty\exp\Big(-\int_t^x\cC(\zeta)\frac{\dd\zeta}\zeta\Big)\,r(x)\,\frac{\dd x}x .
+\end{equation}
+So if $r>0$, then $y<0$. If $r$ changes its sign once, from minus to plus, then $y$ is negative everywhere or changes its sign once, from plus to minus. To see this, multiply $y$ by the integrating factor. The product decreases as long as $r<0$, and it is negative afterwards. The rule also holds with all signs reversed.
+
+\subsection{The key inequality}
+
+\begin{lemma}[Only upwards]\label{upwards}
+Let $0<d<a<1$ or $a>d\ge1$, and let $b>0$ be any number. Put
+\begin{equation}\label{y}
+ y=V(Z-w)+b\,V^2 .
+\end{equation}
+At each point with $y\ge0$ one has $\vartheta y>0$. Moreover $y\to\infty$ for $t\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $\Pi=\vartheta Z$ and $r=K^2(1-w)-t^2$. By \cref{situations} $\Pi>0$ and $w>0$. From \eqref{KZ} one gets
+\begin{equation}\label{dots}
+ \vartheta\Pi=Z\Pi+r,\qquad\vartheta w=(Z+w-1)\,w-\Pi .
+\end{equation}
+Put $E=2\Pi-w(2w-1)$ and $G=2\Pi-w(2Z-1)$. There are two ways to write the derivative of \eqref{y},
+\begin{equation}\label{twoways}
+ \vartheta y=V\,E+2b\,w\,V^2=V\,G+2w\,y .
+\end{equation}
+\emph{Claim: at each point $E>0$ or $G>0$.} Note that $E-G=2w(Z-w)$. So $E\ge G$ where $Z\ge w$, and $G\ge E$ where $Z\le w$. By \eqref{far} $E=2t+O(1)$ for large $t$. Suppose that the claim is false, and consider the last point at which $\max(E,G)=0$. We show that there every one of the two functions that is equal to the maximum has a negative derivative. Then the maximum is negative immediately to the right, which is a contradiction.
+
+Let $E=0$ and $Z\ge w$. Then $\Pi=w(w-\half)$, so $w>\half$. By \eqref{dots} $\vartheta w=w(Z-\half)$, and
+\[
+ \half\,\vartheta E=-w\big((w-\half)^2+w(Z-w)\big)+r .
+\]
+If $w\ge1$, then $r<0$. If $w<1$ and $d\ge1$, then $r<0$ because $K<t$. If $w<1$ and $a<1$, then $K<\Pi/Z\le w-\half$ by \cref{situations}. So $r<(1-w)(w-\half)^2<w(w-\half)^2$. In all cases $\vartheta E<0$.
+
+Let $G=0$ and $Z\le w$. Then $\Pi=w(Z-\half)$, so $Z>\half$. Now $\vartheta w=w(w-\half)$, and
+\[
+ \half\,\vartheta G=w(Z-\half)(Z-2w+\half)+r\le-w(Z-\half)^2+r .
+\]
+Again $r<0$ if $w\ge1$ or $d\ge1$. In the remaining case $K<\Pi/Z$, and since $w(1-w)\le\frac14<Z^2$,
+\[
+ r<\frac{w^2(1-w)}{Z^2}\,(Z-\half)^2<w(Z-\half)^2 .
+\]
+So $\vartheta G<0$. This proves the claim.
+
+Now let $y\ge0$. If $E>0$, use the first form in \eqref{twoways}, and if $G>0$, the second one. Finally $V\sim t/k$, $w\to1$ and $Z\sim t$, so $y\to\infty$.
+\end{proof}
+
+\section{Two pairs}\label{pairssec}
+
+In this section we assume $u-u'\ge v'-v>0$ and $u+u'>v+v'$. The condition $u'\ge v'$ is only needed in \cref{prop:largesum}. Let
+\[
+ (a_1,d_1)=(u,u'),\qquad(a_2,d_2)=(v',v) .
+\]
+We attach the index of the pair to all quantities of \cref{pairsec}. Let $\Delta$ be the first value minus the second, a bar the mean of both, and $b=\half\Delta k$. So $b\ge0$, and
+\begin{equation}\label{sums}
+ \sigma_1>\sigma_2,\qquad\sigma_1+\sigma_2=\Sigma-2 .
+\end{equation}
+By \eqref{pq}
+\begin{equation}\label{pqlog}
+ \frac pq=\frac{f_{u,u'}}{f_{u',u}}\cdot\frac{f_{v,v'}}{f_{v',v}},\qquad\vartheta\log\frac pq=\Delta K .
+\end{equation}
+
+\begin{lemma}[Equal differences]\label{equalk}
+If $k_1=k_2$, then $p<q$ for all $t$.
+\end{lemma}
+\begin{proof}
+The quotient $f_+/f_-$ is the mean of $(1+t/x)^k$ for the density proportional to $\ee^{-x}x^{a-1}(x+t)^{d-1}$. If $d$ becomes larger with the same $k$, this density is multiplied by a positive power of $x(x+t)$. Since $(1+t/x)^k$ decreases in $x$, the mean becomes smaller. Here $d_1>d_2$.
+\end{proof}
+
+\subsection{\texorpdfstring{If $\Sigma\le2$}{If the sum is at most two}}
+
+\begin{proposition}{A small sum}{small}
+Let $\Sigma\le2$. If $k_1=k_2$, then $p'/q'<1$ for all $t$. If $k_1>k_2$, then $p'/q'$ is strictly increasing and tends to infinity for $t\to\infty$.
+\end{proposition}
+\begin{proof}
+By \eqref{sums} $\sigma_1+\sigma_2\le0$, so $\sigma_1^2\le\sigma_2^2$. From \eqref{riccati} and \eqref{KZ}
+\begin{align*}
+ \vartheta\Delta\cA&=(\cA_1+\cA_2)\,\Delta\cA+\tfrac14(\sigma_2^2-\sigma_1^2)+bt,\\
+ \vartheta\Delta K&=(Z_1+K_2)\,\Delta K+2K_2\,\Delta\cA-2bt,\\
+ \vartheta\Delta Z&=\overline Z\,\Delta Z+\overline K\,\Delta K+\half(\sigma_2^2-\sigma_1^2) .
+\end{align*}
+In the second line we used $\Delta Z=\Delta K+2\Delta\cA$. Apply \eqref{rule} three times. One gets $\Delta\cA\le0$, then $\Delta K\ge0$ and then $\Delta Z\le0$, with strict signs if $b>0$. Put
+\[
+ \chi=\half\Delta K\ge0,\qquad\zeta=-\half\Delta Z\ge0,\qquad\epsilon=\half\Delta\sigma>0,\qquad H=\overline Z+\overline\sigma .
+\]
+From \eqref{pq} and \eqref{AB} $-\vartheta\log p=\cA_1+\cB_2+\overline\sigma=H-\chi$ and $-\vartheta\log q=H+\chi$. Both are positive, since $p$ and $q$ decrease. So
+\begin{equation}\label{quotient}
+ \frac{p'}{q'}=\frac pq\cdot\frac{H-\chi}{H+\chi} .
+\end{equation}
+For $b=0$ the first factor is less than one by \cref{equalk}, and the second is at most one. Now let $b>0$. We take the logarithmic derivative of \eqref{quotient} and insert $\vartheta\chi=Z_1\chi-K_2\zeta-bt$ and $\vartheta H=\vartheta\overline Z$ from \eqref{KZ}. The result is
+\begin{equation}\label{magic}
+ (H^2-\chi^2)\,\vartheta\log\frac{p'}{q'}=\chi\,\big((H+\zeta)^2-t^2-\epsilon^2+K_1K_2\big)+2H\,(bt+K_2\zeta) .
+\end{equation}
+Here $H+\zeta=Z_2+\overline\sigma=Z_2+\sigma_2+\epsilon$, and $Z_2+\sigma_2>t+K_2$ by the second formula in \eqref{mA}. So the right side of \eqref{magic} is positive. For $t\to\infty$ $p/q$ grows like $t^{2b}$, and the other factor in \eqref{quotient} tends to one.
+\end{proof}
+
+\subsection{\texorpdfstring{If $\Sigma>2$}{If the sum is larger than two}}
+
+\begin{proposition}{A large sum}{largesum}
+Let \eqref{nested} hold with $\Sigma>2$ and $k_1>k_2$. Then $p/q$ tends to infinity for $t\to\infty$, and it is strictly increasing, or first strictly decreasing and then strictly increasing. Its limit for $t\to0$ is at most one.
+\end{proposition}
+\begin{proof}
+Now $\sigma_1+\sigma_2>0$. We compare $\cB$ instead of $\cA$. Put
+\[
+ \cQ=\frac{\Delta\cB}b,\qquad c=\frac{\sigma_1^2-\sigma_2^2}{4b}>0 .
+\]
+From \eqref{riccati} $\vartheta\cQ=(\cB_1+\cB_2)\,\cQ-t-c$. With $\vartheta V_2=w_2V_2$, $2\cB_2=Z_2+K_2$, $K_2V_2=t$ and $\Delta Z=2b\,\cQ-\Delta K$ one gets the triangular system
+\begin{align}
+ \vartheta(\cQ-V_2)&=(\cB_1+\cB_2+bV_2)\,(\cQ-V_2)+V_2(Z_2-w_2)+bV_2^2-c,\label{tri1}\\
+ \vartheta\Delta K&=(Z_1-K_2)\,\Delta K+2b\,K_2\,(\cQ-V_2) .\label{tri2}
+\end{align}
+
+\emph{Claim: $\cQ-V_2$ is negative everywhere, or it changes its sign once, from plus to minus.}
+
+\emph{Let $v\ge1$ or $v'<1$.} Then \cref{upwards} holds for the second pair. So the sum of the last three terms in \eqref{tri1} is $y-c$, and it can pass through zero only upwards. It is positive for large $t$. So it is positive everywhere, or it changes its sign once, from minus to plus. The claim follows from \eqref{rule}.
+
+\emph{Let $v<1\le v'$.} In this case \cref{upwards} can fail for the second pair, and we argue in another way. We have $u'\ge v'\ge1$. By \eqref{mB}
+\begin{equation}\label{Qmean}
+ \cQ=1+\frac1b\Big((u'-1)\,\EE_{1-}\rho+(1-v)\,\EE_{2-}\rho\Big).
+\end{equation}
+So $\cQ>1$, and $\cQ$ is strictly decreasing. Therefore it is enough to show that $V_2$ increases strictly where $V_2>1$. We drop the index 2. Let $\psi=K/t=1/V$. Then $\vartheta\psi=(Z-1)\,\psi-k$. Consider the region where $\psi\ge1$ and $Z-1\ge k$. There
+\[
+ 2\,\vartheta Z\ge(1+k)^2-\sigma^2=(2-2v)\cdot2v'>0 .
+\]
+So a solution cannot leave this region for larger $t$. On the boundary $\psi=1$ the derivative of $\psi$ is not negative, and if it is zero, the second derivative is positive. But $\psi\to0$ for $t\to\infty$. So the region is never entered. Hence $Z-1<k$ and $\vartheta\psi<0$ at each point with $\psi=1$. So $\psi<1$ exactly on a final interval, possibly on all of $(0,\infty)$. On this interval $\vartheta Z>0$. Otherwise there is a last zero $t_1$ of $\vartheta Z$, since $\vartheta Z\sim t$. To its right $Z$ increases, so $w(t_1)>0$ by \eqref{wmean}. The first equation in \eqref{dots} gives $\vartheta^2Z=K^2(1-w)-t^2<0$ at $t_1$, because $K<t$. Then $\vartheta Z$ would be negative immediately to the right of $t_1$. So $Z$ increases on the interval, $w>0$ there by \eqref{wmean}, and $V$ increases strictly. This proves the claim.
+
+Now apply \eqref{rule} to \eqref{tri2}. So $\Delta K=\vartheta\log(p/q)$ is positive everywhere, or it changes its sign once, from minus to plus. For $t\to\infty$ $p/q$ grows like $t^{2b}$. For $t\to0$ we have $\sigma_1>0$. So $f_{u,u'}$ and $f_{u',u}$ have the same limit $\Gamma(\sigma_1)$. And $f_{v,v'}<f_{v',v}$ by comparison of the integrands.
+\end{proof}
+
+\section{From the kernels to the moments}\label{finalsec}
+
+\begin{proof}[Proof of \cref{thm:ratio}]
+We have $k_1>k_2$. For $\Sigma\le2$ let $g=p'/q'$ and $\dd\mu_m=t^\ell\,(-q')\dd t$, and for $\Sigma>2$ let $g=p/q$ and $\dd\mu_m=t^{\ell-1}\,q\dd t$. By \cref{integrals}
+\begin{equation}\label{average}
+ \cR(m)=\frac{\int g\dd\mu_m}{\int\dd\mu_m} .
+\end{equation}
+For $m\to\infty$ these measures, divided by their mass, move to infinity. Since $g\to\infty$, also $\cR\to\infty$. Differentiation with respect to $m$ gives a factor $\log t$.
+
+\emph{If $g$ is strictly increasing}, then $\cR'(m)$ is the covariance of $g$ and $\log t$, and it is positive. By \cref{prop:small} this includes $\Sigma\le2$.
+
+\emph{If $g$ first decreases and then increases}, let $m_0$ be a stationary point of $\cR$ and $h=g-\cR(m_0)$. Then
+\[
+ \int h\dd\mu_{m_0}=0,\qquad\int h\,\log t\dd\mu_{m_0}=0 .
+\]
+So $h$ has at least two changes of sign. With only one change at $t_1$ the function $h\log(t/t_1)$ would have a constant sign. Because of the shape of $g$ there are exactly two, at $t_1<t_2$, and the signs are $+,-,+$. In particular $\cR(m_0)<g(0+)\le1$. Since $\cR'(m_0)=0$,
+\[
+ \cR''(m_0)=\frac{\int h\,(\log t)^2\dd\mu_{m_0}}{\int\dd\mu_{m_0}}=\frac{\int h\,\log\frac t{t_1}\,\log\frac t{t_2}\dd\mu_{m_0}}{\int\dd\mu_{m_0}}>0 .
+\]
+So each stationary point is a strict minimum, and there is at most one. If there is none, then $\cR'>0$ everywhere, because $\cR\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:every}]
+The convergence is \cref{domain}. If one pair dominates the other, use \cref{dominate}. Otherwise we may assume \eqref{nested}, after an exchange of the two pairs if necessary, which changes all signs.
+
+Under \eqref{equalgaps} \cref{equalk} and \cref{prop:small} say that $p<q$ for $\Sigma>2$ and $-p'<-q'$ for $\Sigma\le2$. So the quotient of the two integrals in \eqref{mellin1} or \eqref{mellin2} is less than one for each $m$ for which they converge. By the reduction at the end of \cref{integralsec} $S_m<0$ for all $m>-\eta$ if $u-u'\le v'-v$. By \eqref{competition} this is the case $u+v\le u'+v'$. So there is no zero, and the signs are as claimed.
+
+Let $u-u'>v'-v$. Then $S_m>0$ for large $m$ by \cref{thm:ratio}. Let $\cR(m)=1$. With $g$ and $\mu_m$ from the last proof $\int(g-1)\dd\mu_m=0$. So $g-1$ changes its sign. By \cref{prop:small} or \cref{prop:largesum} it changes only once, at some $t_1$, from minus to plus. Hence
+\[
+ \cR'(m)=\frac{\int(g-1)\,\log\frac t{t_1}\dd\mu_m}{\int\dd\mu_m}>0 .
+\]
+So $\cR$ passes through one at most once, and upwards. Since $S_m=S_m^-(\cR(m)-1)$, the theorem follows.
+\end{proof}
+
+The case of equal sums is also clear now.
+
+\begin{proposition}{Equal sums}{equalsums}
+Let \eqref{nested} hold with $u+v=u'+v'$. Then $\cR<1$, and
+\[
+ \lim_{m\to\infty}\cR(m)=\frac{\Gamma(u')\,\Gamma(v')}{\Gamma(u)\,\Gamma(v)} .
+\]
+$\cR$ is strictly increasing for $\Sigma<2$, constant for $\Sigma=2$, and strictly decreasing for $\Sigma>2$.
+\end{proposition}
+\begin{proof}
+Now $b=0$ and $k_1=k_2$. For $\Sigma\le2$ we use the proof of \cref{prop:small}. If $\Sigma<2$, then $\sigma_1^2<\sigma_2^2$, so $\Delta\cA<0$ and $\Delta K>0$, and by \eqref{magic} $p'/q'$ is strictly increasing. If $\Sigma=2$, then $\Delta\cA=0$ and $\Delta K=0$. So $p/q$ is constant. Let $\Sigma>2$. As above $\vartheta\Delta\cB=(\cB_1+\cB_2)\,\Delta\cB-\frac14(\sigma_1^2-\sigma_2^2)$ and $\vartheta\Delta K=(Z_1-K_2)\,\Delta K+2K_2\,\Delta\cB$. By \eqref{rule} $\Delta\cB>0$ and $\Delta K<0$, so $p/q$ is strictly decreasing. In all cases $\cR$ inherits this by \eqref{average}. For $t\to\infty$ we have $f_{a,d}\sim\Gamma(d)\,t^{a-1}$. This gives the limit of $p/q$ and of $p'/q'$.
+\end{proof}
+
+\section{The zero in motion}\label{motionsec}
+
+\begin{proof}[Proof of \cref{thm:moving}]
+Let $u\ge v$, $u'\ge v'$ and $m>-\eta$. For $a,d>0$ let $\phi_{a,d}(x)=(1+x)^{a-1}x^{d-1}$. By \eqref{double} $S_m(z)$ is a positive factor times
+\begin{equation}\label{J}
+ \cJ(m,z)=\int_0^\infty\!\!\int_0^\infty\frac{\phi_{u+z,u'-z}(x)\,\phi_{v+z,v'-z}(y)-\phi_{u'-z,u+z}(x)\,\phi_{v'-z,v+z}(y)}{(1+x+y)^{\Sigma+m-1}}\dd x\dd y .
+\end{equation}
+If $z$ grows by $\delta>0$, the first product is multiplied by $\big(\frac{(1+x)(1+y)}{xy}\big)^\delta>1$ and the second one by the reciprocal. So $\cJ$ is strictly increasing in $z$, even with $\partial_z\cJ>0$. For $z\to-v$ the integral of the second product grows without bound, because of $y^{v+z-1}$ near $y=0$, and that of the first one decreases. For $z\to v'$ it is the other way round. So there is exactly one zero $\xi(m)$, and the sign is as stated. The integral converges locally uniformly for complex $m$ and $z$ near the real values. So $\cJ$ is real analytic, and so is $\xi$ by the implicit function theorem.
+
+If $u-v=u'-v'$, we have the case of exchange at $z=z_0$, and $z_0=L$. So $\xi(m)=z_0$. Otherwise the two pairs of shapes are different for all $z$. The difference of the two sums at $z$ is $4(z-L)$. At $z=\xi(m)$ it is not zero by \cref{thm:every}, and $S_m$ as a function of $m$ changes its sign there in the direction of $\xi(m)-L$, with a derivative that is not zero. So
+\[
+ \xi'(m)=-\frac{\partial_m\cJ}{\partial_z\cJ}
+\]
+has the sign of $L-\xi(m)$. For each fixed $z\ne L$ in $(-v,v')$ $S_m(z)$ has the sign of $z-L$ for large $m$. This gives \eqref{right}.
+
+\emph{The left end for $v+v'\le1$.} Put $P=u+u'$ and $Q=v+v'$, so $\eta=Q$. Let $u-v\ne u'-v'$. Then $P>Q$, because $P=Q$ would give $u=v$ and $u'=v'$. For $m\to-Q$ the exponent of the denominator tends to $P-1$. Write $\phi_1,\phi_2$ for the two factors of the first product in \eqref{J} and $\tilde\phi_1,\tilde\phi_2$ for those of the second one. Then the numerator is
+\begin{equation}\label{parts}
+ \phi_1\,(\phi_2-\tilde\phi_2)+(\phi_1-\tilde\phi_1)\,\tilde\phi_2 .
+\end{equation}
+All factors are integrable at zero. At infinity $\phi_1$ and $\tilde\phi_1$ behave like $x^{P-2}$, and their difference is $O(x^{P-3})$. The same holds for $\phi_2,\tilde\phi_2$ with $Q$. Fix $z\ne z_0$. The difference $\phi_2-\tilde\phi_2$ has the sign of $(v+z)-(v'-z)=2(z-z_0)$ for all $y$. In the limit the integral of the first term diverges, already for $x>1$ and $1<y<2$, because the integrand behaves like $x^{-1}$. The second term stays bounded. For $x>\max(1,y)$ one integrates over $y$ first and gets $O(x^{-2}(1+\log x))$. For $y>\max(1,x)$ one integrates over $x$ first and gets $O\big(y^{Q-P-1}(1+\log y)(1+y^{P-2})\big)$. Both are integrable, since $Q<P$ and $Q\le1$. So $\cJ(m,z)$ tends to $\pm\infty$ with the sign of $z-z_0$, and \eqref{left} follows.
+\end{proof}
+
+\paragraph{The left end for $v+v'>1$.}
+Then $\eta=1$, and $u+u'\ge v+v'>1$. For $m\to-1$ the integral \eqref{J} converges to
+\begin{equation}\label{Jstar}
+ \cJ_*(z)=\int_0^\infty\!\!\int_0^\infty\frac{\phi_1(x)\,\phi_2(y)-\tilde\phi_1(x)\,\tilde\phi_2(y)}{(1+x+y)^{\Sigma-2}}\dd x\dd y .
+\end{equation}
+This integral converges, because both terms in \eqref{parts} are absolutely integrable, by estimates as before. The single products are not. The convergence is locally uniform in $z$. Also $\cJ_*$ is strictly increasing, because the integrand increases with $z$. On the unit square $x,y<1$ the argument from above applies. For $z\to-v$ the integral over the rest is at most its value at a fixed $z$. So $\cJ_*\to-\infty$ there, and in the same way $\cJ_*\to\infty$ for $z\to v'$. So it has exactly one zero, and $\xi(m)$ tends to it. For the shapes $(3,\half;2,\frac45)$ it is near $0.1134$, while $z_0=\frac3{20}$ and $L=-\frac7{40}$.
+
+\section{The exponent with sines}\label{sinesec}
+
+\begin{proof}[Proof of \cref{thm:sines}]
+We have $v+v'\le u+u'<1$, so $\eta=v+v'$, and $m_*=1-\Sigma>-(v+v')$. At $m_*$ the exponent $\ell=\Sigma+m_*-1$ is zero. So the denominator in \eqref{J} disappears for $z=0$, and both double integrals are products. For $a+d<1$
+\[
+ \int_0^\infty(1+x)^{a-1}x^{d-1}\dd x=\frac{\Gamma(d)\,\Gamma(1-a-d)}{\Gamma(1-a)} .
+\]
+Divide this by the same integral with $a$ and $d$ exchanged. Since $\Gamma(d)\Gamma(1-d)=\pi/\sin(\pi d)$, the quotient is $\sin(\pi a)/\sin(\pi d)$. Use this for $(a,d)=(u,u')$ and $(v,v')$.
+\end{proof}
+
+\section{Why the pairs matter}\label{pairing}
+
+In \cite[Lemma 2.1]{Balance} the signed moment is a positive factor times $\int_0^\infty t^m\ee^{-t}P(t)\dd t$ with
+\begin{equation}\label{P}
+ P=f_{u,v'}\,f_{v,u'}-f_{v',u}\,f_{u',v} .
+\end{equation}
+This belongs to $x=U/(U+U')$ and $y=V'/(V+V')$. For shapes that are at least one $P$ changes its sign at most once \cite[Proposition 5.1]{Balance}. One could hope that this holds for all shapes. It does not.
+
+\begin{proposition}{Two changes of sign}{counter}
+For the shapes
+\begin{equation}\label{example}
+ (u,v;u',v')=\Big(\frac{14750001}{2000000},\;\frac34;\;\frac{21}4,\;\frac{1249999}{2000000}\Big)
+\end{equation}
+the function $P$ changes its sign at least twice, and $S_m>0$ for all $m>-1$.
+\end{proposition}
+\begin{proof}
+Here $u>u'$ and $v>v'$. So $S_m>0$ by \cref{dominate}, and $\eta=1$. The sums $u+v'-1=7$ and $v+u'-1=5$ are integers. By Taylor's formula
+\begin{equation}\label{taylor}
+ \frac{f_{a,d}(t)}{\Gamma(\sigma)}=\sum_{j=0}^3\binom{a-1}j\frac{\Gamma(\sigma-j)}{\Gamma(\sigma)}\,t^j+\varepsilon,\qquad\sigma=a+d-1>4 .
+\end{equation}
+For $a\le5$ the error satisfies $|\varepsilon|\le\big|\binom{a-1}4\big|\,t^4\,\Gamma(\sigma-4)/\Gamma(\sigma)$. For $5<a\le9$ and $t\le\frac1{100}$ one has to replace $\Gamma(\sigma-4)$ by $\frac{11}{10}\big(\frac1d+\Gamma(\sigma-4)\big)$, because $(x+t)^{a-5}\le\frac{11}{10}\max(1,x^{a-5})$. With these bounds and exact fractions the program \texttt{shapes.py} shows
+\[
+ 1.6\cdot10^{-10}<\frac{P(10^{-3})}{\Gamma(7)\Gamma(5)}<1.7\cdot10^{-10},\qquad-7.1\cdot10^{-9}<\frac{P(10^{-2})}{\Gamma(7)\Gamma(5)}<-1.1\cdot10^{-9} .
+\]
+For $t\to\infty$ $P$ is positive, because $f_{a,d}\sim\Gamma(d)\,t^{a-1}$ and $u+v>u'+v'$.
+\end{proof}
+
+Codex found these shapes as follows. For small $t$
+\[
+ \log\frac{f_{a,d}}{f_{d,a}}=\varkappa\,t+\frac{\varkappa\,(\varkappa^2-1)}{6\,(\sigma-2)(\sigma-3)}\,t^3+O(t^4),\qquad\varkappa=\frac{a-d}{\sigma-1} .
+\]
+Choose the two sums $\sigma=7$ and $5$ and the same $\varkappa=\frac98$ for both pairs. Then the linear terms in the sign of $P$ cancel, and the cubic one is negative. A change of $10^{-6}$ in one difference makes the linear term positive. So there is a plus sign for very small $t$, then a minus sign, and a plus sign for large $t$.
+
+With the pairs of this paper the kernel for the shapes \eqref{example} has only one sign.
+
+\section{The numbers}\label{numbers}
+
+Only \cref{prop:counter} uses the program \texttt{shapes.py}. It also checks the identities \eqref{riccati}, \eqref{KZ}, \eqref{dots}, \eqref{twoways}, \eqref{magic}, \eqref{tri1} and \eqref{tri2} symbolically. The rest is a test with floating-point numbers. For the tests we write both parts $S_m^\pm$ as values of the function ${}_3F_2$ at one.
+
+\paragraph{Zeros and minima.}
+We took $200$ random nested quartets with shapes between $0.025$ and $6.3$ and eleven exponents for each, from $-0.99\,\eta$ to about $32$. We only used quartets in which the two sums differ by at most half of the larger one, because there a zero is more likely. The sign changes at most once. It changes in $94$ cases, in $14$ of them at a negative exponent. For $u+v>u'+v'$ the ratio $\cR$ turns at most once. This happens in $70$ cases, always at a minimum below one and always with $\Sigma>2$.
+
+\paragraph{Equal sums.}
+\Cref{prop:equalsums} was tested for the quartets $(\frac7{10},\frac1{10};\half,\frac3{10})$, $(\frac9{10},\frac1{10};\frac35,\frac25)$ and $(3,1;2,2)$.
+
+\paragraph{Sines.}
+Formula \eqref{sine} was compared with the ${}_3F_2$ for $20$ random quartets and agrees to $20$ digits.
+
+\paragraph{Motion.}
+\Cref{fig:motion} shows $23$ calculated points. At $m=\frac4{15}$ the calculated zero is $0$ up to $10^{-18}$.
+
+\paragraph{Open.}
+How many changes of sign can $P$ in \eqref{P} have? Is there a formula for the left end of $\xi$ for $v+v'>1$? And is there a reason for \cref{thm:every} that does not choose a pairing?
+
+\section{How the results were found, and the use of AI}\label{history}
+
+In \cite{Balance} the restriction on the shapes was open. Claude had tested shapes below one without finding a second zero, and had found balance points at other exponents. I passed this on to the session of OpenAI's Codex that runs on my own computer. It came back with a series of five papers. Two of them are the basis of this one. They contain \cref{thm:every,thm:ratio,thm:moving,thm:sines} and \cref{prop:counter}. The other three are about the exact equations of a vertex \cite{Every}. Separate Codex sessions reviewed each paper.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+A session of Anthropic's Claude read the papers line by line and found no error in them. It turned them into this one, with the notation of \cite{Balance}. It left out one result of Codex: if all four shapes are less than one, the function \eqref{P} changes its sign at most once. It checked the identities and the numbers with its own program, made the figure, searched the literature and added the outside references. Then a separate Claude session checked every proof without knowing the program, and it tested the theorems with programs of its own, with more than $19\,000$ quartets. It found no error in a theorem or a proof. Two sentences in the abstract were too general, and a few others were not clear. They are corrected, and \cref{prop:equalsums} was added. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Balance}
+J.~Z. Fitch, Two products balance at most once, draft (January 2027);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Exceptions}
+J.~Z. Fitch, One state too many, draft (January 2027), in the repository of \cite{Balance}.
+
+\bibitem{Every}
+J.~Z. Fitch, Every extra state, draft (January 2027), in the repository of \cite{Balance}.
+
+\bibitem{KPB1961}
+S.~Karlin, F.~Proschan and R.~E. Barlow, Moment inequalities of P\'olya frequency functions, \emph{Pacific J. Math.} 11 (1961) 1023--1033;
+doi:\href{https://doi.org/10.2140/pjm.1961.11.1023}{10.2140/pjm.1961.11.1023}.
+
+\bibitem{KVZ2025}
+D.~Karp, A.~Vishnyakova and Y.~Zhang, Unimodality preservation by ratios of functional series and integral transforms, \emph{Results Math.} 80 (2025) 112;
+doi:\href{https://doi.org/10.1007/s00025-025-02431-4}{10.1007/s00025-025-02431-4}.
+
+\bibitem{MT2024}
+Z.-X. Mao and J.-F. Tian, Monotonicity rules for the ratio of two function series and two integral transforms, \emph{Proc. Amer. Math. Soc.} 152 (2024) 2511--2527;
+doi:\href{https://doi.org/10.1090/proc/16728}{10.1090/proc/16728}.
+
+\bibitem{NRR1954}
+H.~Nyquist, S.~O. Rice and J.~Riordan, The distribution of random determinants, \emph{Quart. Appl. Math.} 12 (1954) 97--104;
+doi:\href{https://doi.org/10.1090/qam/63591}{10.1090/qam/63591}.
+
+\bibitem{Segura2025}
+J.~Segura, On bounds for ratios of contiguous hypergeometric functions, in: \emph{Contemporary Mathematics} 818, American Mathematical Society 2025, 71--93;
+doi:\href{https://doi.org/10.1090/conm/818/16368}{10.1090/conm/818/16368}.
+
+\bibitem{Simon2014}
+T.~Simon, Produit b\^eta-gamma et r\'egularit\'e du signe, \emph{Studia Sci. Math. Hungar.} 51 (2014) 429--453;
+doi:\href{https://doi.org/10.1556/sscmath.51.2014.4.1280}{10.1556/sscmath.51.2014.4.1280}.
+
+\bibitem{YT2019}
+Z.~Yang and J.-F. Tian, Monotonicity rules for the ratio of two Laplace transforms with applications, \emph{J. Math. Anal. Appl.} 470 (2019) 821--845;
+doi:\href{https://doi.org/10.1016/j.jmaa.2018.10.034}{10.1016/j.jmaa.2018.10.034}.
+
+\end{thebibliography}
+
+\end{document}

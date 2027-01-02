@@ -13,7 +13,7 @@
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
-This table covers the twenty-six current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-eight current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -2411,4 +2411,120 @@ status = "open"
 
 [[paper.statement]]
 label = "expansion"
+status = "open"
+
+[[paper]]
+key = "every"
+title = "Every Extra State"
+source = "growth/patterns/every/every.tex"
+guide = "growth/patterns/every/README.md"
+
+[[paper.statement]]
+label = "thm:zero"
+status = "open"
+
+[[paper.statement]]
+label = "thm:real"
+status = "open"
+
+[[paper.statement]]
+label = "thm:intervals"
+status = "open"
+
+[[paper.statement]]
+label = "thm:algebra"
+status = "open"
+
+[[paper.statement]]
+label = "top"
+status = "open"
+
+[[paper.statement]]
+label = "topnorm"
+status = "open"
+
+[[paper.statement]]
+label = "displaced"
+status = "open"
+
+[[paper.statement]]
+label = "prop:larger"
+status = "open"
+
+[[paper.statement]]
+label = "place"
+status = "open"
+
+[[paper.statement]]
+label = "prop:pattern"
+status = "open"
+
+[[paper.statement]]
+label = "linear"
+status = "open"
+
+[[paper.statement]]
+label = "onlyH"
+status = "open"
+
+[[paper]]
+key = "shapes"
+title = "Two Products at Every Shape"
+source = "growth/patterns/shapes/shapes.tex"
+guide = "growth/patterns/shapes/README.md"
+
+[[paper.statement]]
+label = "thm:every"
+status = "open"
+
+[[paper.statement]]
+label = "thm:ratio"
+status = "open"
+
+[[paper.statement]]
+label = "thm:moving"
+status = "open"
+
+[[paper.statement]]
+label = "thm:sines"
+status = "open"
+
+[[paper.statement]]
+label = "domain"
+status = "open"
+
+[[paper.statement]]
+label = "dominate"
+status = "open"
+
+[[paper.statement]]
+label = "integrals"
+status = "open"
+
+[[paper.statement]]
+label = "situations"
+status = "open"
+
+[[paper.statement]]
+label = "upwards"
+status = "open"
+
+[[paper.statement]]
+label = "equalk"
+status = "open"
+
+[[paper.statement]]
+label = "prop:small"
+status = "open"
+
+[[paper.statement]]
+label = "prop:largesum"
+status = "open"
+
+[[paper.statement]]
+label = "prop:equalsums"
+status = "open"
+
+[[paper.statement]]
+label = "prop:counter"
 status = "open"
