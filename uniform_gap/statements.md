@@ -1,6 +1,6 @@
 # Every statement, and what is proved in Lean
 
-This table covers the twenty-eight current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-nine current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -43,7 +43,8 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*Extra States in Rows*](#extra-states-in-rows) | 10 |  |  |  | 10 |  |
 | [*Every Extra State*](#every-extra-state) | 12 |  |  |  | 12 |  |
 | [*Two Products at Every Shape*](#two-products-at-every-shape) | 14 |  |  |  | 14 |  |
-| **Together** | 416 | 165 | 19 | 39 | 193 | |
+| [*The Slope of the Boundary Determinant*](#the-slope-of-the-boundary-determinant) | 7 |  |  |  | 7 |  |
+| **Together** | 423 | 165 | 19 | 39 | 200 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -709,3 +710,17 @@ Claims without a number:
 | Proposition 5.3: A large sum | not in Lean |  |  |
 | Proposition 6.1: Equal sums | not in Lean |  |  |
 | Proposition 9.1: Two changes of sign | not in Lean |  |  |
+
+## The Slope of the Boundary Determinant
+
+[PDF](growth/patterns/boundary-slope/slope.pdf), [guide](growth/patterns/boundary-slope/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: The slope | not in Lean |  |  |
+| Theorem 1.2: Moments | not in Lean |  |  |
+| Proposition 1.3: Both signs | not in Lean |  |  |
+| Proposition 2.1: An integer degree | not in Lean |  |  |
+| Lemma 3.1: Double sum | not in Lean |  |  |
+| Lemma 4.1: Difference | not in Lean |  |  |
+| Lemma 5.1: Limit | not in Lean |  |  |

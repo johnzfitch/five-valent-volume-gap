@@ -13,7 +13,7 @@
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
-This table covers the twenty-eight current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the twenty-nine current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -2527,4 +2527,38 @@ status = "open"
 
 [[paper.statement]]
 label = "prop:counter"
+status = "open"
+
+[[paper]]
+key = "boundary-slope"
+title = "The Slope of the Boundary Determinant"
+source = "growth/patterns/boundary-slope/slope.tex"
+guide = "growth/patterns/boundary-slope/README.md"
+
+[[paper.statement]]
+label = "thm:slope"
+status = "open"
+
+[[paper.statement]]
+label = "thm:moments"
+status = "open"
+
+[[paper.statement]]
+label = "prop:signs"
+status = "open"
+
+[[paper.statement]]
+label = "prop:integer"
+status = "open"
+
+[[paper.statement]]
+label = "double"
+status = "open"
+
+[[paper.statement]]
+label = "diff"
+status = "open"
+
+[[paper.statement]]
+label = "limit"
 status = "open"

@@ -1,6 +1,6 @@
 # Fixed patterns of the outer spins
 
-Twenty of the current papers are here, each in its own folder with its programs. Most of them keep the differences of the four outer spins fixed, or ask what one end of the strip does. The five papers *What One Direction Remembers*, *The Last Condition*, *One State Too Many*, *Which Spin to Leave Out* and *Every Extra State* are about finite spins. *Two Products Balance at Most Once*, *Extra States in Rows* and *Two Products at Every Shape* study the moments that appear in them.
+Twenty-one of the current papers are here, each in its own folder with its programs. Most of them keep the differences of the four outer spins fixed, or ask what one end of the strip does. The five papers *What One Direction Remembers*, *The Last Condition*, *One State Too Many*, *Which Spin to Leave Out* and *Every Extra State* are about finite spins. *Two Products Balance at Most Once*, *Extra States in Rows* and *Two Products at Every Shape* study the moments that appear in them.
 
 - [*Two Reflections at Fixed Common Spin*](every-common-spin/README.md)
 - [*Low Levels at Fixed Common Spin*](low-levels/README.md)
@@ -22,6 +22,7 @@ Twenty of the current papers are here, each in its own folder with its programs.
 - [*Prescribing the Mean up to the Boundary*](boundary/README.md)
 - [*Which Frequencies Can the Mean See?*](boundary-orders/README.md)
 - [*Logarithms at the Physical Boundary*](logarithms/README.md)
+- [*The Slope of the Boundary Determinant*](boundary-slope/README.md)
 
 Two more folders, [`phase`](phase/README.md) and [`waves`](waves/README.md), have programs for *One Phase for the Low Levels*, *Hearing the Spins* and *Waves at the Ends*. The note [`conjecture.md`](conjecture.md) tells how the phase was first found from numbers.
 

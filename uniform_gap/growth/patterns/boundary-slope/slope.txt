@@ -1,0 +1,30 @@
+Section 4: the recurrences in n, the summation by parts and the identity that gives (1.2) hold
+Section 3: 2n^2 - C_n'(0) from the definition and from (3.2), largest relative error for n <= 5 4.6e-20
+Section 4: the difference in n from the definition and from (1.2), largest relative error for n <= 5 6.2e-20
+Theorem 1.1: n, C_n'(0), and the first two terms of the law
+     1 -0.1884396152 -0.1699751305   n^(3/2) times the difference -0.018464
+     2 -0.3810685086 -0.3726862384   n^(3/2) times the difference -0.023709
+     3 -0.5431954351 -0.5382803378   n^(3/2) times the difference -0.02554
+     4 -0.6845740486 -0.6812719406   n^(3/2) times the difference -0.026417
+     5 -0.8112827743 -0.8088749958   n^(3/2) times the difference -0.02692
+     6 -0.9270169744 -0.9251633666   n^(3/2) times the difference -0.027242
+     7 -1.034171512 -1.032688509   n^(3/2) times the difference -0.027466
+     8 -1.134390991 -1.13316996   n^(3/2) times the difference -0.027629
+     9 -1.228858487 -1.2278306   n^(3/2) times the difference -0.027753
+    10 -1.318457156 -1.317576443   n^(3/2) times the difference -0.027851
+    20 -2.047102946 -2.046786889   n^(3/2) times the difference -0.028269
+    40 -3.085086912 -3.084974396   n^(3/2) times the difference -0.028464
+    64 -4.026795595 -4.026739862   n^(3/2) times the difference -0.028535
+Theorem 1.1: the bracket in (1.4) has the coefficients 1 3/16 13/256 -105/8192 -3767/262144
+Theorem 1.2 for n = 1: the first five coefficients of f_0 from the density and from the recursion, largest difference 4.2e-48  f_0: 1.0 -2.18843962 3.4937522 -4.88432328 6.34251188
+(8.1): t^2 c(t) at t = 5, 10, 20, 40: -0.10717325 -0.11993563 -0.12368805 -0.12466899
+Section 8: 1000 times the relative error of (1.8), and then of (8.2), at x = 0.1, 0.25, 0.5, 0.75, 1
+   n = 1: -10.86 -22.63 -35.04 -42.68 -48.03    -1.90 -5.05 -11.11 -17.70 -24.34
+   n = 2: -6.78 -12.82 -17.07 -18.06 -17.72    -0.84 -2.14 -4.32 -6.15 -7.42
+   n = 3: -5.14 -9.18 -11.47 -11.87 -11.86    -0.52 -1.42 -3.07 -4.60 -5.94
+   n = 4: -4.19 -7.00 -7.91 -7.43 -6.69    -0.34 -0.90 -1.80 -2.44 -2.80
+   n = 5: -3.57 -5.72 -6.16 -5.71 -5.27    -0.26 -0.71 -1.45 -2.05 -2.51
+   n = 6: -3.13 -4.77 -4.78 -4.14 -3.55    -0.20 -0.52 -1.01 -1.32 -1.48
+   n = 7: -2.79 -4.10 -3.96 -3.40 -2.98    -0.16 -0.44 -0.86 -1.16 -1.37
+   n = 8: -2.53 -3.57 -3.26 -2.66 -2.21    -0.13 -0.35 -0.66 -0.83 -0.91
+   n = 9: -2.31 -3.16 -2.80 -2.27 -1.92    -0.11 -0.31 -0.57 -0.75 -0.86

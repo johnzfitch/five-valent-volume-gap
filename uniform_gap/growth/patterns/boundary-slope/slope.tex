@@ -1,0 +1,507 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={The Slope of the Boundary Determinant},pdfauthor={John Zachary Fitch},
+  pdfsubject={The first derivative of a Wronskian determinant from the five-valent vertex for every dimension, a representation by moments, and a formula with the error function for the whole curve},
+  pdfkeywords={loop quantum gravity, Wronskian, hypergeometric sums, creative telescoping, moment determinant, complementary error function, asymptotic expansion,
+  MSC 2020 33C20, 15B57, 41A60, 44A10, 45D05}}
+
+\providecommand{\R}{}\renewcommand{\R}{\mathcal R}
+\providecommand{\N}{}\renewcommand{\N}{\mathcal N}
+\providecommand{\J}{}\renewcommand{\J}{\mathcal J}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[2]{\langle #1,#2\rangle}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\CT}{}\renewcommand{\CT}{\operatorname{CT}}
+\providecommand{\FP}{}\renewcommand{\FP}{\operatorname{FP}}
+\providecommand{\hg}{}\renewcommand{\hg}{{}_2F_1}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+\providecommand{\cW}{}\renewcommand{\cW}{\mathcal W}
+\providecommand{\cL}{}\renewcommand{\cL}{L}
+\providecommand{\lm}{}\renewcommand{\lm}{\varpi}
+
+\providecommand{\cG}{}\renewcommand{\cG}{\mathcal S}
+\providecommand{\erfc}{}\renewcommand{\erfc}{\operatorname{erfc}}
+\allowdisplaybreaks
+
+\begin{document}
+
+\begin{center}
+\estitle{The Slope of the Boundary Determinant}\\[4pt]
+\essubtitle{A positive sum for every dimension, and an error function for the whole curve}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} In an earlier paper a Wronskian determinant of size $n$ decides how certain directions of the five-spin half-strip behave at infinity. After a large explicit factor is taken out, a function $C_n(x)$ on $0\le x\le1$ remains, with $C_n(0)=1$. In numbers it is positive and decreases slowly with $n$. We do not know why. Here we study it near $x=0$ for every $n$. We show that $C_n'(0)$ is negative and compute its asymptotic expansion. It begins with $-\sqrt{n/\pi}$. The proof turns an alternating sum into a positive one. We also write the determinant as a determinant of moments. For every even $n$, and for $n=3$ and $n=5$, the density of this determinant takes both signs. So for these $n$ it does not show directly that $C_n$ is positive. The slope and the equation for the densities suggest a formula for the whole curve, with the complementary error function and without a free parameter. It is not proved. For $n=9$ it agrees with the known values up to $0.32$ percent, and the differences become smaller with $n$. We also find its first correction in closed form, from numbers.
+
+\smallskip\noindent\textsc{MSC 2020.} 33C20 (primary); 15B57, 41A60, 44A10, 45D05.
+\end{quote}
+
+\section{A small remainder}\label{intro}
+
+\subsection{The determinant}
+
+This paper continues \cite{Logs}. There, for each $n\ge1$, $n$ functions $f_0,\dots,f_{n-1}$ on $0<x\le1$ describe the directions that no angular mean of a zero mode of the half-strip can contain, if the two differences of the outer spins are equal to $n$. They are the bounded solutions of a homogeneous Volterra equation, and $f_i=x^{2i}(1+o(1))$. All we need is recalled in \cref{equation}. Let
+\begin{equation}\label{C}
+ \cW_n(x)=\det\Big(\frac{x^j}{j!}f_i^{(j)}(x)\Big)_{0\le i,j<n}=2^{n(n-1)/2}\;\frac{x^{n(n-1)}}{(1+x)^{2n^2}}\;C_n(x),\qquad C_n(0)=1 .
+\end{equation}
+The functions $f_i$ contain logarithms, but the determinant does not. If $C_n(1)\ne0$ for all $n$, then a conjecture on the orders of these directions at infinity is true. In \cite{Logs} it was proved that $C_n>0$ on $(0,1]$ for $n\le4$. For $n\le9$ it was seen in numbers that $C_n$ lies between one half and one. The numbers $C_n(1)$ seemed to decrease like $n^{-1/4}$. The same power appears in the determinant of Hilbert's matrix \cite{Hilbert1894,DIK2011}.
+
+\subsection{The slope at zero}
+
+Put $\lambda_n=n^2-\frac14$, $w_r=\Gamma(r+\half)/\Gamma(r+1)$ and
+\begin{equation}\label{Dn}
+ D_n=\frac{\Gamma(n+\frac32)^2}{\pi^{3/2}\,\Gamma(n+1)^2\,\lambda_n\,(n+\frac32)}\;\sum_{r\ge0}w_r\,\Big(n+2r+\frac32\Big)\,\frac{\Gamma(n+r+\half)\,\Gamma(n+r+\frac32)}{\Gamma(n+r+2)^2}.
+\end{equation}
+All terms are positive.
+
+\begin{theorem}{The slope}{slope}
+For every $n\ge1$
+\begin{equation}\label{exact}
+ C_n'(0)=\half-\lambda_n\sum_{m\ge n}D_m .
+\end{equation}
+We have $C_n'(0)<0$, and for $n\to\infty$
+\begin{equation}\label{law}
+ C_n'(0)=\half-\sqrt{\frac n\pi}\,\Big(1+\frac3{16n}+O(n^{-2})\Big).
+\end{equation}
+The bracket has an expansion in powers of $1/n$ to every order, and its coefficients are rational.
+\end{theorem}
+
+The next three coefficients are $\frac{13}{256}$, $-\frac{105}{8192}$ and $-\frac{3767}{262144}$.
+
+The logarithmic derivative of $\cW_n/x^{n(n-1)}$ at zero is $-2n^2+C_n'(0)$. So the large term $2n^2$ that is split off in \eqref{C} is right up to an error of the order $\sqrt n$. For $n=1$ one has $C_1'(0)=2-\Gamma(\frac14)^4/(8\pi^2)=-0.18844\dots$ by \cite[eq.~(1.5)]{Logs}.
+
+\subsection{Moments with signs}
+
+Let
+\begin{equation}\label{Phi}
+ \Phi(a)=\ee^{a}\erfc(\sqrt a),\qquad\erfc(t)=\frac2{\sqrt\pi}\int_t^\infty\ee^{-v^2}\dd v .
+\end{equation}
+With $\nu=n-\half$ let $p(q)=\hg(-\nu,\nu+1;1;q)$.
+
+\begin{theorem}{Moments}{moments}
+There are continuous real functions $\psi_0,\dots,\psi_{n-1}$ on $(0,\infty)$ with $\psi_i(t)\sim t^{i+1/2}/\Gamma(i+\frac32)$ for $t\to0$ and with at most polynomial growth, such that for $0<x\le1$
+\begin{equation}\label{momentdet}
+ \frac{x^{n(2n+1)}}{(1+x)^{2n^2}}\;C_n(x)=\det\Big(\frac1{j!}\int_0^\infty t^j\,\ee^{-t/x^2}\,\psi_i(t)\dd t\Big)_{0\le i,j<n}.
+\end{equation}
+They are solutions of
+\begin{equation}\label{dual}
+ \psi(t)+\int_0^1p'(1-v)\,\Phi\big(t(1-v)\big)\,\psi(tv)\dd v=0 .
+\end{equation}
+\end{theorem}
+
+In \cite{Logs} we asked whether $\cW_n$ is a determinant of moments of a positive measure. Then it would be positive. By \eqref{momentdet} it is an integral over $0<t_1<\dots<t_n$. Up to positive factors the density is $\prod_{i<j}(t_j-t_i)\cdot\det(\psi_i(t_j))$. For $n=1$ it is positive, because $-p'>0$ and $\Phi>0$ in \eqref{dual}. But in general it has both signs.
+
+\begin{proposition}{Both signs}{signs}
+Let $n$ be even, or $n=3$ or $n=5$. Then the function $\det(\psi_{i-1}(t_j))_{1\le i,j\le n}$ on $0<t_1<\dots<t_n$ takes positive and negative values.
+\end{proposition}
+
+\subsection{A guess for the whole curve}
+
+The function $\Phi$ in the equation \eqref{dual} is the Laplace transform of the angular distribution. The function $\sqrt{\Phi(nx^2)}$ has the slope $-\sqrt{n/\pi}$ at $x=0$. This is the leading term in \eqref{law}. The factor $\sqrt{1+x}$ gives the constant $\half$. So one may guess that
+\begin{equation}\label{guess}
+ C_n(x)=\sqrt{(1+x)\,\Phi(nx^2)}\;\big(1+o(1)\big)\qquad\text{for }n\to\infty,\text{ uniformly in }0\le x\le1 .
+\end{equation}
+This is not proved. \Cref{fig:curve} shows how well it agrees with the numbers of \cite{Logs}. For $n=9$ the relative error is less than $0.32\%$ at all five points. Since $\Phi(a)\sim1/\sqrt{\pi a}$, the guess \eqref{guess} implies
+\begin{equation}\label{constant}
+ \lim_{n\to\infty}n^{1/4}\,C_n(1)=\frac{\sqrt2}{\pi^{1/4}}=1.06225\dots
+\end{equation}
+So the power $n^{-1/4}$ may be the square root of a Gaussian tail and have nothing to do with Hilbert's matrix. In \cref{profile} we give much sharper evidence for \eqref{guess}. There we find a closed form for the first correction. With it the largest error for $n=9$ drops from $0.32\%$ to $0.09\%$.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=9.6cm,y=9.4cm]
+ \draw[esPlotInk] (0,0.58)--(0,1.02); \draw[esPlotInk] (0,0.58)--(1,0.58);
+ \foreach \x/\l in {0/0,0.25/{\frac14},0.5/{\half},0.75/{\frac34},1/1}{\draw[esPlotInk] (\x,0.58)--(\x,0.572) node[below] {$\l$};}
+ \foreach \y/\l in {0.6/0.6,0.7/0.7,0.8/0.8,0.9/0.9,1/1}{\draw[esPlotInk] (0,\y)--(-0.008,\y) node[left] {$\l$};}
+ \draw[esPlotGrey,line width=1.2pt] plot[smooth] coordinates {(0.000,1.00000) (0.025,0.99836) (0.050,0.99664) (0.075,0.99486) (0.100,0.99303) (0.125,0.99115) (0.150,0.98923) (0.175,0.98728) (0.200,0.98530) (0.225,0.98331) (0.250,0.98129) (0.275,0.97927) (0.300,0.97723) (0.325,0.97519) (0.350,0.97315) (0.375,0.97111) (0.400,0.96907) (0.425,0.96704) (0.450,0.96502) (0.475,0.96301) (0.500,0.96101) (0.525,0.95902) (0.550,0.95705) (0.575,0.95509) (0.600,0.95315) (0.625,0.95122) (0.650,0.94932) (0.675,0.94743) (0.700,0.94556) (0.725,0.94371) (0.750,0.94188) (0.775,0.94007) (0.800,0.93829) (0.825,0.93652) (0.850,0.93477) (0.875,0.93305) (0.900,0.93135) (0.925,0.92967) (0.950,0.92801) (0.975,0.92637) (1.000,0.92475)};
+ \fill[esPlotGrey] (0.1,0.98225) circle (2.3pt); \fill[esPlotGrey] (0.25,0.95908) circle (2.3pt); \fill[esPlotGrey] (0.5,0.92733) circle (2.3pt); \fill[esPlotGrey] (0.75,0.90168) circle (2.3pt); \fill[esPlotGrey] (1,0.88034) circle (2.3pt);
+ \node[esPlotGrey,right] at (1.01,0.8803) {$n=1$};
+ \draw[esPlotBlue,line width=1.2pt] plot[smooth] coordinates {(0.000,1.00000) (0.025,0.98832) (0.050,0.97713) (0.075,0.96640) (0.100,0.95612) (0.125,0.94626) (0.150,0.93679) (0.175,0.92771) (0.200,0.91899) (0.225,0.91062) (0.250,0.90258) (0.275,0.89485) (0.300,0.88741) (0.325,0.88026) (0.350,0.87338) (0.375,0.86676) (0.400,0.86038) (0.425,0.85424) (0.450,0.84832) (0.475,0.84261) (0.500,0.83710) (0.525,0.83179) (0.550,0.82666) (0.575,0.82171) (0.600,0.81692) (0.625,0.81229) (0.650,0.80782) (0.675,0.80349) (0.700,0.79931) (0.725,0.79526) (0.750,0.79133) (0.775,0.78753) (0.800,0.78385) (0.825,0.78028) (0.850,0.77682) (0.875,0.77346) (0.900,0.77020) (0.925,0.76704) (0.950,0.76396) (0.975,0.76098) (1.000,0.75808)};
+ \fill[esPlotBlue] (0.1,0.95120) circle (2.3pt); \fill[esPlotBlue] (0.25,0.89429) circle (2.3pt); \fill[esPlotBlue] (0.5,0.82750) circle (2.3pt); \fill[esPlotBlue] (0.75,0.78194) circle (2.3pt); \fill[esPlotBlue] (1,0.74909) circle (2.3pt);
+ \node[esPlotBlue,right] at (1.01,0.7491) {$n=3$};
+ \draw[esPlotWine,line width=1.2pt] plot[smooth] coordinates {(0.000,1.00000) (0.025,0.97145) (0.050,0.94524) (0.075,0.92114) (0.100,0.89892) (0.125,0.87840) (0.150,0.85941) (0.175,0.84181) (0.200,0.82545) (0.225,0.81023) (0.250,0.79604) (0.275,0.78278) (0.300,0.77038) (0.325,0.75877) (0.350,0.74787) (0.375,0.73762) (0.400,0.72798) (0.425,0.71889) (0.450,0.71031) (0.475,0.70221) (0.500,0.69453) (0.525,0.68727) (0.550,0.68037) (0.575,0.67383) (0.600,0.66760) (0.625,0.66168) (0.650,0.65604) (0.675,0.65066) (0.700,0.64552) (0.725,0.64062) (0.750,0.63593) (0.775,0.63144) (0.800,0.62713) (0.825,0.62301) (0.850,0.61905) (0.875,0.61526) (0.900,0.61161) (0.925,0.60810) (0.950,0.60472) (0.975,0.60147) (1.000,0.59833)};
+ \fill[esPlotWine] (0.1,0.89684) circle (2.3pt); \fill[esPlotWine] (0.25,0.79352) circle (2.3pt); \fill[esPlotWine] (0.5,0.69259) circle (2.3pt); \fill[esPlotWine] (0.75,0.63448) circle (2.3pt); \fill[esPlotWine] (1,0.59719) circle (2.3pt);
+ \node[esPlotWine,right] at (1.01,0.5972) {$n=9$};
+ \node[esPlotInk] at (0.625,0.555) {$x$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:curve}%
+\schemcap{FIG.\ \theesfig}{The numbers $C_n(x)$ of \cite{Logs} for $n=1,3,9$ (points) and the curves $\sqrt{(1+x)\,\Phi(nx^2)}$. No parameter was fitted.}
+
+\subsection{How the proofs go, and what is known}
+
+The slope is a finite sum of values ${}_3F_2(1)$ with alternating signs. By Euler's transformation of a generating function it becomes a double sum with positive terms (\cref{doublesec}). The double sum for $n+1$ can be compared with the one for $n$, because its terms satisfy first order recurrences in $n$. After two summations by parts only the single sum \eqref{Dn} is left (\cref{differencesec}). Certificates of this kind can be found by creative telescoping \cite{Zeilberger1991}. Then one only has to know the limit for $n\to\infty$, and this is an elementary integral (\cref{limitsec}). The formula \eqref{momentdet} is a Laplace transform of the Volterra equation (\cref{momentsec}). \Cref{prop:signs} follows for even $n$ from a sum rule in \cite{Logs}. For $n=3$ and $n=5$ it follows from the zeros that were found there, with the integral formula of Andr\'eief \cite{Forrester2019}.
+
+There is a large literature on the asymptotic behaviour of determinants of moments, see \cite{DIK2011}. The functions $\psi_i$ here have no simple product form, and we did not find a theorem that applies. We did not find \cref{thm:slope,thm:moments} or the curve \eqref{guess} in the literature. The search was not exhaustive. The paper gives nothing new on the volume gap.
+
+\section{The equation}\label{equation}
+
+Let $W=\tan^2\vartheta$ with $\vartheta$ uniform on $(0,\half\pi)$, and let $\EE$ be the mean over $W$. We write $r=x^{-2}$ and $g_i(r)=r^{-3/2}f_i(r^{-1/2})$. Then the equation of \cite[eq.~(2.1)]{Logs} becomes
+\begin{equation}\label{T}
+ \cG g(r)=\int_r^\infty g(u)\;\EE\,p\Big(\frac{u-r}{u+W}\Big)\dd u=0\qquad(r>1),
+\end{equation}
+and $\cG g(r)=2x\,\cT f(x)$ with the operator $\cT$ there. Let $p(q)=\sum_ka_kq^k$. The numbers $k\,|a_k|$ are bounded. So $|p(q)|\le C(1+|\log(1-q)|)$ and $|p'(q)|\le C/(1-q)$ for $0\le q<1$. The constants $C$ may depend on $n$, except in \cref{limitsec}.
+
+\paragraph{Powers.}
+For fixed $W$ and $b>0$ the substitution $v=(r+W)/(u+W)$ gives
+\begin{equation}\label{power}
+ \int_r^\infty(u+W)^{-b-1}\,p\Big(\frac{u-r}{u+W}\Big)\dd u=P(b)\,(r+W)^{-b}
+\end{equation}
+with
+\[
+ P(b)=\int_0^1v^{b-1}p(1-v)\dd v=\frac{\Gamma(b)^2}{\Gamma(b-\nu)\,\Gamma(b+\nu+1)} .
+\]
+For $b>0$ the zeros of $P$ are $b_i=i+\half$ with $0\le i<n$, and they are simple. In the notation of \cite{Logs} $P(b)=2M_0(2b-1)$. There it is shown that the solution $f_i$ is a convergent series in $x$ and $\log x$ near $x=0$, and that
+\begin{equation}\label{fi}
+ f_i(x)=x^{2i}\Big(1-\frac{M_1(2i)}{M_0(2i+1)}\,x+o(x)\Big),\qquad\cT x^l=M_0(l)\,x^l+M_1(l)\,x^{l+1}+\cdots .
+\end{equation}
+
+\paragraph{Where the large factor comes from.}
+Let $\delta=-\frac{\dd}{\dd r}$. Since $\delta=\half x^3\frac{\dd}{\dd x}$, \eqref{C} is the same as
+\begin{equation}\label{J}
+ J(r)=\det\Big(\frac1{j!}\,\delta^jg_i(r)\Big)_{0\le i,j<n}=\frac{x^{n(2n+1)}}{(1+x)^{2n^2}}\;C_n(x).
+\end{equation}
+For comparison replace the half-integer $\nu$ by the integer $n$ in \eqref{T}. This is not the problem of the vertex, but it can be solved.
+
+\begin{proposition}{An integer degree}{integer}
+Let $\nu=n$, and let $g_0,\dots,g_{n-1}$ be solutions of \eqref{T} on $r>1$ that are integrable at infinity. Then $J(r)=c\;r^{-n(n+1)}(1+x)^{-2n(n+1)}$ with a constant $c$.
+\end{proposition}
+\begin{proof}
+Now $p$ is a polynomial of the degree $n$, and for fixed $W$ the kernel is a polynomial of the degree $n$ in $r$. So $\delta^{n+1}$ makes a differential operator of the order $n$ out of the integral. We claim that for fixed $W$
+\[
+ \delta^{n+1}\int_r^\infty g(u)\,p\Big(\frac{u-r}{u+W}\Big)\dd u=(r+W)^{-n-1}\,\delta^n\big((r+W)^{n+1}g(r)\big).
+\]
+It is enough to test this on $g=(r+W)^{-b-1}$ for all large $b$. By \eqref{power} both sides are $\frac{\Gamma(b)}{\Gamma(b-n)}(r+W)^{-b-n-1}$. Take the mean over $W$. The equation $\cG g=0$ gives
+\[
+ \delta^ng-n(n+1)\,b(r)\,\delta^{n-1}g+\cdots=0,\qquad b(r)=\EE\frac1{r+W}=\frac1{\sqrt r\,(\sqrt r+1)} .
+\]
+So $J'=-n(n+1)\,b\,J$. Since $\frac{\dd}{\dd r}\big(\log r+2\log(1+r^{-1/2})\big)=b(r)$, the claim follows.
+\end{proof}
+
+For $\nu=n-\half$ the kernel is not a polynomial in $r$, and there is no such equation. But the local term with $b(r)$ is still there, now with the factor $\nu(\nu+1)=\lambda_n=n^2-\frac14$. It alone would give $(1+x)^{-2\lambda_n}=(1+x)^{-2n^2}\sqrt{1+x}$. The power of $r$ does not come out right in this way, so this is only a hint. It suggests to write
+\begin{equation}\label{Z}
+ C_n(x)=\sqrt{1+x}\;Z_n(x).
+\end{equation}
+This is where the factor $\sqrt{1+x}$ in \eqref{guess} comes from. \Cref{thm:slope} says that $Z_n'(0)=-\lambda_n\sum_{m\ge n}D_m$.
+
+\section{A positive double sum}\label{doublesec}
+
+Put $S_n=2n^2-C_n'(0)$, and for $j\ge n$ and $k>n$
+\begin{equation}\label{qd}
+ q_{n,j}=\frac{\Gamma(j+\half)\,\Gamma(j+\frac32)}{\Gamma(j+1-n)\,\Gamma(j+1+n)},\qquad
+ d_{n,k}=\frac{\Gamma(k+n)\,\Gamma(k-n-\half)}{\Gamma(k+1)^2},\qquad
+ K_n=\frac4{\pi^{3/2}}\,\frac{\Gamma(n+\frac32)^2}{\Gamma(n)^2}.
+\end{equation}
+These numbers are positive.
+
+\begin{lemma}[Double sum]\label{double}
+\begin{equation}\label{doubleeq}
+ S_n=K_n\sum_{n\le j<k}q_{n,j}\,d_{n,k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The slope.} In \eqref{C} we may replace $x^jf^{(j)}$ by $(x\frac{\dd}{\dd x})^jf$. So the lowest term of $\cW_n$ is a Vandermonde determinant of the exponents $0,2,\dots,2n-2$. By \eqref{fi} the next term arises if one row $x^{2i}$ is replaced by $x^{2i+1}$. This multiplies the Vandermonde determinant by
+\[
+ V_i=\prod_{h\ne i}\frac{2i+1-2h}{2i-2h}=\frac{(\frac32)_i\,(\half)_{n-1-i}}{i!\,(n-1-i)!}.
+\]
+With \eqref{C} we get $S_n=\sum_{i<n}V_iM_1(2i)/M_0(2i+1)$.
+
+\emph{The numbers $M_1(2i)$.} For fixed $W$ put $t=W/r$. Expand $u^{-b_i-1}$ in powers of $W/(u+W)$ and use \eqref{power}. This gives
+\begin{equation}\label{Fi}
+ \int_r^\infty u^{-b_i-1}\,p\Big(\frac{u-r}{u+W}\Big)\dd u=r^{-b_i}F_i(t),\qquad F_i(t)=\sum_{j\ge i}\frac{\Gamma(b_j+1)\,P(b_j)}{\Gamma(b_i+1)\,(j-i)!}\;\frac{t^{j-i}}{(1+t)^{b_j}} .
+\end{equation}
+The terms with $j<n$ vanish, since $P(b_j)=0$. For $j\ge n$ we have $P(b_j)>0$. So $F_i\ge0$ and $F_i(t)=O(t^{n-i})$ for $t\to0$. It is bounded for $t\to\infty$, because $1-q=\frac{r+W}{u+W}\ge\frac ru$ on the left side. The variable $t=x^2W$ has the density $\frac{x}{\pi\sqrt t\,(t+x^2)}$. Hence $\EE F_i=x\,m_i+o(x)$ with $m_i=\frac1\pi\int_0^\infty F_i(t)\,t^{-3/2}\dd t$, and $m_i=2M_1(2i)$ by \eqref{fi}. Integrate term by term with $\int_0^\infty t^{j-i-3/2}(1+t)^{-b_j}\dd t=\Gamma(j-i-\half)\Gamma(i+1)/\Gamma(j+\half)$.
+
+\emph{Together.} Now $2M_0(2i+1)=P(i+1)$. With $\Gamma(i+\frac32-n)\,\Gamma(n-\half-i)=(-1)^{n-1-i}\pi$ one finds
+\begin{equation}\label{alternating}
+ S_n=\frac2\pi\sum_{j\ge n}q_{n,j}\,\Sigma_j,\qquad\Sigma_j=\sum_{i=0}^{n-1}\frac{(-1)^{n-1-i}\,\Gamma(i+n+\frac32)}{i!^2\,(n-1-i)!}\;\frac{\Gamma(j-i-\half)}{\Gamma(j-i+1)} .
+\end{equation}
+The sum $\Sigma_j$ alternates. It is the coefficient of $z^j$ in
+\[
+ \frac{(-1)^{n-1}\,\Gamma(n+\frac32)\,\Gamma(-\half)}{\Gamma(n)}\;(1-z)^{1/2}\;\hg(1-n,\,n+\tfrac32;\,1;\,z).
+\]
+By Euler's transformation \cite[15.8.1]{DLMF} the last two factors are $(1-z)^{-1}\,\hg(n,-n-\half;1;z)$. So the coefficient of $z^j$ is a partial sum of the series $\hg(n,-n-\half;1;1)$. The whole series is zero by the theorem of Gauss, because $1/\Gamma(1-n)=0$. Its terms are $d_{n,k}/\big(\Gamma(n)\,\Gamma(-n-\half)\big)$. Hence the partial sum up to $j$ is minus the rest,
+\[
+ -\frac1{\Gamma(n)\,\Gamma(-n-\half)}\sum_{k>j}d_{n,k}.
+\]
+With $\Gamma(-\half)=-2\sqrt\pi$ and $\Gamma(n+\frac32)\,\Gamma(-n-\half)=(-1)^{n+1}\pi$ this is \eqref{doubleeq}. The sum converges, since $q_{n,j}\to1$ and $d_{n,k}=O(k^{-5/2})$.
+\end{proof}
+
+\section{The difference in the dimension}\label{differencesec}
+
+\begin{lemma}[Difference]\label{diff}
+For all $n\ge1$ we have $\dfrac{S_n}{\lambda_n}-\dfrac{S_{n+1}}{\lambda_{n+1}}=D_n$, and $D_n>\half\Big(\dfrac1{\lambda_n}-\dfrac1{\lambda_{n+1}}\Big)$.
+\end{lemma}
+\begin{proof}
+Write $q_j$, $d_k$ for $q_{n,j}$, $d_{n,k}$, and let $\Delta$ be the forward difference, $\Delta_jy_j=y_{j+1}-y_j$. Put
+\[
+ \alpha=\frac2{n-\half},\qquad\beta=\frac{2n+\frac32}{n^2},\qquad\eta=\frac{n^2}{(n+\frac32)^2},\qquad\gamma=\frac{n+\frac32}{n-\half}.
+\]
+From \eqref{qd} one checks that
+\begin{align}
+ q_{n+1,j}&=\gamma\,q_j-\alpha\,\Delta_j\big[(j-n)\,q_j\big]&&(j\ge n),\label{recq}\\
+ d_{n+1,k}&=\eta\,d_k-\eta\beta\,\Delta_k\Big[\frac{k^2d_k}{k-n-\frac32}\Big]&&(k\ge n+2),\label{recd}
+\end{align}
+where $q_{n+1,n}=0$. Insert \eqref{recd} in the double sum for $n+1$ and sum over $k>j$. The difference leaves one boundary term, $\eta\beta\,(j+1)^2d_{j+1}/(j-n-\half)$. In the term with $\eta\,d_k$ insert \eqref{recq} and sum over $n\le j<k$. This leaves $-\alpha\,(k-n)\,q_k$. We have $K_{n+1}\eta=K_n$ and $\lambda_{n+1}=\gamma\lambda_n$. So
+\[
+ \frac{\lambda_{n+1}}{K_n}\Big(\frac{S_n}{\lambda_n}-\frac{S_{n+1}}{\lambda_{n+1}}\Big)=\alpha\sum_{k>n}(k-n)\,q_kd_k-\beta\sum_{j\ge n}q_{n+1,j}\,\frac{(j+1)^2d_{j+1}}{j-n-\half}.
+\]
+All sums converge absolutely. Put $j=n+r$, also $k=j+1$ in the first sum, and
+\[
+ H_j=\frac{\Gamma(j+\frac32)\,\Gamma(j+\frac52)}{\Gamma(j+2)^2},\qquad q_jd_{j+1}=\frac{w_rH_j}{(j+\half)(j+\frac32)} .
+\]
+The first sum is $\sum_rw_rH_{n+r}/(2n+1+r)$. In the second one $r\,w_r/(r-\half)=w_{r-1}$ for $r\ge1$, and after a shift it is $\sum_rw_rH_{n+r}/(2n+2+r)$. With $\mu=2n+1$ one has
+\[
+ w_r\Big(\frac\alpha{\mu+r}-\frac\beta{\mu+1+r}\Big)=\frac1{2n^2(n-\half)}\,\frac{w_r}{\mu+r}+\frac1{n^2}\,\Delta_r\Big[\frac{r\,w_r}{\mu+r}\Big].
+\]
+Sum by parts once more, with $H_{j-1}/H_j=1+\frac1{4(j+1/2)(j+3/2)}$. The boundary term at infinity vanishes, because $w_r\to0$ and $H_j\to1$. The result is
+\begin{equation}\label{two}
+ \frac{\lambda_{n+1}}{K_n}\Big(\frac{S_n}{\lambda_n}-\frac{S_{n+1}}{\lambda_{n+1}}\Big)=\sum_{r\ge0}\frac{w_rH_j}{\mu+r}\Big[\frac1{2n^2(n-\half)}+\frac r{4n^2(j+\half)(j+\frac32)}\Big]_{j=n+r}.
+\end{equation}
+Since $2(j+\half)(j+\frac32)+(n-\half)\,r=(\mu+r)(n+2r+\frac32)$, the factor $\mu+r$ cancels, and we get \eqref{Dn}.
+
+For the inequality drop the second term in the bracket in \eqref{two} and use $H_j>1$, which holds since $\Gamma$ is strictly log convex. With
+\begin{equation}\label{U1}
+ \sum_{r\ge0}\frac{w_r}{z+r}=\pi\,\frac{\Gamma(z)}{\Gamma(z+\half)}\qquad(z>0)
+\end{equation}
+we find that $D_n$ divided by $\half(\lambda_n^{-1}-\lambda_{n+1}^{-1})$ is larger than
+\[
+ R_n=\frac2{\sqrt\pi}\,\Big(\frac{\Gamma(n+\frac32)}{\Gamma(n+1)}\Big)^2\,\frac{\Gamma(2n+1)}{\Gamma(2n+\frac32)} .
+\]
+Here $R_1=\frac65$, and
+\[
+ \frac{R_{n+1}}{R_n}=\frac{(n+\frac32)^2(n+\half)}{(n+1)(n+\frac34)(n+\frac54)}>1,
+\]
+because the numerator minus the denominator is $\half n^2+\frac{13}{16}n+\frac3{16}$.
+\end{proof}
+
+\section{The limit and the expansion}\label{limitsec}
+
+\begin{lemma}[Limit]\label{limit}
+$S_n/\lambda_n\to2$ for $n\to\infty$.
+\end{lemma}
+\begin{proof}
+In this proof the constants $C$ do not depend on $n$. The relevant scale is $j=n^2u$, $k=n^2v$. The product formulas
+\[
+ q_{n,j}=\prod_{l>j}\frac{l^2-n^2}{l^2-\frac14},\qquad\frac{d_{n,k}}{d_{0,k}}=\prod_{l=0}^{n-1}\frac{k+l}{k-l-\frac32}
+\]
+with $d_{0,k}=\Gamma(k)\Gamma(k-\half)/\Gamma(k+1)^2\sim k^{-5/2}$ give $q_{n,j}\to\ee^{-1/u}$ and $n^5d_{n,k}\to v^{-5/2}\ee^{1/v}$, uniformly for $u,v$ in compact intervals.
+
+\emph{Small $j$.} From \eqref{qd} $k^2d_{n,k}-(k+1)^2d_{n,k+1}=\big(\frac k2+n(n+\half)\big)d_{n,k}$. So $\sum_{k>j}d_{n,k}\le(j+1)^2d_{n,j+1}/n^2$, and $q_{n,j}$ times this is at most $C\,w_{j-n}/n^2$. Since $K_n/\lambda_n\sim4n/\pi^{3/2}$, the part $j\le\varepsilon n^2$ contributes at most $C\sqrt\varepsilon$.
+
+\emph{Large $k$.} For $k\ge2n^2$ we have $d_{n,k}\le C\,k^{-5/2}$, and $q_{n,j}\le1$. So the part $k\ge An^2$ contributes at most $C/\sqrt A$.
+
+The rest is a Riemann sum. With $u=zv$
+\[
+ \frac4{\pi^{3/2}}\iint_{0<u<v}v^{-5/2}\,\ee^{-1/u+1/v}\dd u\dd v=\frac4{\pi^{3/2}}\int_0^1\!\!\int_0^\infty v^{-3/2}\,\ee^{-(1/z-1)/v}\dd v\dd z=\frac4\pi\int_0^1\sqrt{\frac z{1-z}}\dd z=2 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:slope}]
+By the two lemmas $S_n/\lambda_n-2=\sum_{m\ge n}D_m$. Since $S_n=2n^2-C_n'(0)=2\lambda_n+\half-C_n'(0)$, this is \eqref{exact}. By the inequality in \cref{diff} the sum is larger than $\half\lambda_n^{-1}$. So $C_n'(0)<0$.
+
+\emph{The expansion.} Let $U_l(n)=\sum_{r\ge0}w_r(n+r)^{-l}$. By \eqref{U1}
+\[
+ U_1=\frac\pi{\sqrt n}\Big(1+\frac1{8n}+\cdots\Big),\quad U_2=-U_1'=\frac\pi{\sqrt n}\Big(\frac1{2n}+\frac3{16n^2}+\cdots\Big),\quad U_3=\half U_1''=\frac\pi{\sqrt n}\Big(\frac3{8n^2}+\cdots\Big).
+\]
+With $j=n+r$ the quotient of the last gamma functions in \eqref{Dn} is $j^{-2}\big(1-\frac7{4j}+O(j^{-2})\big)$, and $n+2r+\frac32=2j+\frac32-n$. So the sum in \eqref{Dn} is
+\[
+ 2U_1-nU_2-2U_2+\tfrac74nU_3+O(n^{-5/2})=\frac\pi{\sqrt n}\Big(\frac32-\frac9{32n}+O(n^{-2})\Big).
+\]
+The factor in front is $\pi^{-3/2}n^{-2}\big(1-\frac3{4n}+O(n^{-2})\big)$. Hence
+\[
+ D_n=\frac1{\sqrt\pi\,n^{5/2}}\Big(\frac32-\frac{45}{32n}+O(n^{-2})\Big),\qquad\sum_{m\ge n}D_m=\frac1{\sqrt\pi\,n^{3/2}}\Big(1+\frac3{16n}+O(n^{-2})\Big)
+\]
+by Euler's summation formula. Multiply by $\lambda_n=n^2-\frac14$. In the same way one gets all further terms. Stirling's series has rational coefficients for quotients of gamma functions at rational shifts, and only the factor $1/\sqrt\pi$ is not rational.
+\end{proof}
+
+\section{The moments}\label{momentsec}
+
+\begin{proof}[Proof of \cref{thm:moments}]
+\emph{The series at zero.} The function $\Phi$ is entire in $\sqrt a$. So the left side of \eqref{dual} maps $t^b$ with $b>0$ to a series in $t^{b},t^{b+1/2},\dots$. Its first coefficient is
+\[
+ 1+\int_0^1p'(1-v)\,v^b\dd v=b\int_0^1p(1-v)\,v^{b-1}\dd v=b\,P(b).
+\]
+For $b=\half,1,\frac32,\dots$ this vanishes only for $b=b_0,\dots,b_{n-1}$, and these zeros are simple. On $t^bF(\log t)$ with a polynomial $F$ one has to replace $b$ by $b+\partial$, where $\partial$ is the derivative with respect to $\log t$. Now argue as in \cite[Section 3.2]{Logs}. For each $i<n$ there is exactly one formal solution $\psi_i=\sum_bt^bF_b(\log t)$ that starts with $t^{b_i}/\Gamma(b_i+1)$ and for which the constant terms of $F_{b_k}$ with $k\ne i$ are zero. The degrees of the polynomials are at most $n-1$.
+
+\emph{Convergence.} Consider functions $\sum_{j<n}\phi_j(\sqrt t)\,(\log t)^j/j!$ with $\phi_j$ analytic on a disc $|\sqrt t|\le\varrho$ and divisible by $(\sqrt t)^d$, where $\log t$ is treated as a variable of its own. Since $|p'(1-v)|\le C/v$ and $\Phi$ is bounded on such discs, the integral in \eqref{dual} has on them at most the norm $C\int_0^1v^{d/2-1}\sum_{j<n}|\log v|^j/j!\dd v=C\sum_{j<n}(2/d)^{j+1}$. This is less than one for large $d$. Cut the formal series off and correct it by a contraction. Since $\varrho$ is arbitrary, the series converge for all $t>0$.
+
+\emph{Growth.} Since $0<\Phi\le1$, $|\psi(t)|\le C\,Y(t)$ with $Y(t)=\int_0^t|\psi(s)|\frac{\dd s}s$. So $Y'\le CY/t$, and $Y$ grows at most like a power.
+
+\emph{The Laplace transform.} Let $\psi$ be one of these functions and $g(r)=\int_0^\infty\ee^{-rt}\psi(t)\dd t$. From \eqref{T}
+\[
+ \delta\,\cG g(r)=g(r)+\int_r^\infty g(u)\,\sum_{k\ge1}k\,a_k\,(u-r)^{k-1}\,\EE(u+W)^{-k}\dd u .
+\]
+We have $\EE\,\ee^{-aW}=\frac2\pi\int_0^\infty\frac{\ee^{-av^2}}{1+v^2}\dd v=\Phi(a)$, because both sides are one for $a=0$ and satisfy $\Phi'=\Phi-1/\sqrt{\pi a}$. So $\EE(u+W)^{-k}=\frac1{(k-1)!}\int_0^\infty z^{k-1}\ee^{-zu}\Phi(z)\dd z$. Insert this, integrate over $u$, and put $t=s+z$, where $s$ is the variable in the integral for $g(u)$. The result is
+\[
+ \delta\,\cG g(r)=\int_0^\infty\ee^{-rt}\Big[\psi(t)+\int_0^t\frac1t\,p'\Big(1-\frac st\Big)\,\Phi(t-s)\,\psi(s)\dd s\Big]\dd t=0
+\]
+by \eqref{dual}. The exchange is allowed, since $\sum_kk|a_k|(1-\frac st)^{k-1}\le Ct/s$, and $\ee^{-rt}Y(t)$ is integrable. Since $|g(u)|\le C\,u^{-3/2}$ and $|p(q)|\le C(1+\log\frac ur)$ in \eqref{T}, we have $\cG g(r)=O(r^{-1/2})$ for $r\to\infty$. So $\cG g=0$.
+
+\emph{The determinant.} The Laplace transform of $\psi_i$ is $r^{-i-3/2}(1+o(1))$. So the functions $r^{3/2}g(r)$ are $n$ bounded continuous solutions on $0<x\le1$ with the leading powers $x^{2i}$. By \cite[Lemma 2.1]{Logs} there are no others. So they differ from $f_0,\dots,f_{n-1}$ by a triangular change of basis with ones on the diagonal. This does not change the determinant \eqref{J}. Since $\delta^j$ of $\ee^{-rt}$ is $t^j\ee^{-rt}$, \eqref{J} is \eqref{momentdet}.
+\end{proof}
+
+\section{Why the density has signs}\label{signsec}
+
+\begin{proof}[Proof of \cref{prop:signs}]
+Let $G(t_1,\dots,t_n)=\det(\psi_{i-1}(t_j))$ for $t_1<\dots<t_n$. If all $t_j$ are multiplied by a small $\epsilon$, $G$ is a power of $\epsilon$ times $\det\big(t_j^{i-1/2}/\Gamma(i+\half)\big)+o(1)$. This determinant is positive. So $G$ takes positive values.
+
+\emph{Even $n$.} The function $f_{n-1}(x)=r^{3/2}\int_0^\infty\ee^{-rt}\psi_{n-1}(t)\dd t$ is a solution for all $x>0$. By \cite[eq.~(7.1)]{Logs} it is integrable on $(0,\infty)$, and $x^2f_{n-1}(x)$ tends to $\frac{2(-1)^{n-1}}\pi\int_0^\infty f_{n-1}\dd w$ for $x\to\infty$. If $\psi_{n-1}\ge0$, then $f_{n-1}>0$, and for even $n$ the limit would be negative. This is impossible. So there is a $t_*$ with $\psi_{n-1}(t_*)<0$. Put $t_n=t_*$ and multiply $t_1,\dots,t_{n-1}$ by a small $\epsilon$. Expand $G$ along the last column. The term with $\psi_{n-1}(t_*)$ has the lowest power of $\epsilon$, and its other factor is positive. So $G<0$ for small $\epsilon$.
+
+\emph{$n=3$ and $n=5$.} Suppose that $G\ge0$ everywhere, and let $r_1>\dots>r_n\ge1$. By Andr\'eief's formula \cite{Forrester2019}
+\begin{equation}\label{andreief}
+ \det\Big(\int_0^\infty\ee^{-r_jt}\,\psi_{i-1}(t)\dd t\Big)_{1\le i,j\le n}=\int_{t_1<\dots<t_n}G(t)\,\det\big(\ee^{-r_jt_k}\big)_{j,k}\dd t_1\cdots\dd t_n .
+\end{equation}
+The determinant of the exponentials never vanishes, because a sum of $n$ real exponentials has at most $n-1$ real zeros. It is positive, as one sees when the $t_k$ come together. So \eqref{andreief} is positive. Hence no nontrivial combination of the functions $f_0,\dots,f_{n-1}$ vanishes at $n$ different points of $(0,1]$. But by \cite[Theorem 1.2]{Logs}, which was proved with ball arithmetic, there are combinations with at least $4$ zeros for $n=3$ and $8$ zeros for $n=5$.
+\end{proof}
+
+For these $n$ one cannot prove that $C_n$ is positive by looking at the sign of the density. Perhaps the integral of the density over each slice $\sum t_j=\mathrm{const}$ is positive, or there is another representation. We do not know whether the density has both signs for odd $n\ge7$.
+
+\section{The curve near zero, and its first correction}\label{profile}
+
+This section has no proofs. All numbers come from \texttt{local.py} and \texttt{slope.py}.
+
+\paragraph{Local coefficients.}
+\Cref{thm:slope} suggests the scale $x=t/\sqrt n$. With $Z_n$ from \eqref{Z} let
+\[
+ a_{n,k}=[t^k]\,\log Z_n\big(t/\sqrt n\big),\qquad a_k=[t^k]\,\half\log\Phi(t^2).
+\]
+If \eqref{guess} holds also in this local sense, then $a_{n,k}\to a_k$. For $k=1$ this is a part of \cref{thm:slope}.
+\begin{center}\small
+\begin{tabular}{c|rrrr|r|rr}
+\toprule
+$k$&$a_{10,k}$&$a_{20,k}$&$a_{40,k}$&$a_{64,k}$&$a_k\;\;$&$c_k$ from numbers&$c_k$ from \eqref{c}\\
+\midrule
+$1$&$-.575047$&$-.569550$&$-.566852$&$-.565849$&$-.564190$&$-.10578554$&$-.10578555$\\
+$2$&$.198696$&$.190200$&$.185948$&$.184352$&$.181690$&$.17042270$&$.17042253$\\
+$3$&$-.066753$&$-.058994$&$-.055172$&$-.053748$&$-.051386$&$-.15068229$&$-.15068233$\\
+$4$&$.019394$&$.014293$&$.011882$&$.011002$&$.009564$&$.09084503$&$.09084506$\\
+\midrule
+$5$&$-.004609$&$-.002036$&$-.000912$&$-.000519$&$.000105$&$-.03857240$&$-.03857241$\\
+$6$&$.000826$&$-.000180$&$-.000554$&$-.000674$&$-.000848$&$.01020029$&$.01020030$\\
+$7$&$-.000095$&$.000198$&$.000269$&$.000283$&$.000295$&$-.00025652$&$-.00025652$\\
+$8$&$.000010$&$-.000045$&$-.000037$&$-.000030$&$-.000013$&$-.00124628$&$-.00124629$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=1$ the numbers $n(a_{n,k}-a_k)$ have the limit $c_1=-3/(16\sqrt\pi)$ by \cref{thm:slope}. For $k\ge2$ they seem to have a limit $c_k$, too. The column headed \emph{from numbers} is the extrapolation of the four values to $n=\infty$.
+
+\paragraph{The first correction.}
+The second number looks like $\frac14-\frac1{4\pi}$. This led to the following form. Let
+\begin{equation}\label{c}
+ c(t)=\frac{t^2(1+t^2)}4-\frac{3t\,(1+2t^2)}{16}\,u+\frac{t^2u^2}8,\qquad u=\frac1{\sqrt\pi\;\ee^{t^2}\erfc t} .
+\end{equation}
+Its Taylor coefficients are in the last column. We expect that for fixed $t$
+\begin{equation}\label{refined}
+ \log C_n(x)=\half\log(1+x)+\half\log\Phi(t^2)+\frac{c(t)}n+O(n^{-2}),\qquad t=\sqrt n\,x .
+\end{equation}
+The five rational numbers in \eqref{c} were fixed with $c_1,\dots,c_4$. The coefficients $c_5,\dots,c_8$ are a test, and they agree up to $2\cdot10^{-8}$. There is a second test. For $t\to\infty$ we have $u=t+\frac1{2t}-\frac1{2t^3}+\cdots$, and the terms of the orders $t^4$, $t^2$ and $1$ in \eqref{c} cancel. What is left is
+\[
+ c(t)=-\frac1{8t^2}+O(t^{-4}).
+\]
+So for a fixed $x>0$ the correction is only of the order $n^{-2}$. The terms $t^4$ and $t^2$ had to cancel if \eqref{refined} is to fit together with \eqref{guess}. That the constant cancels, too, was not to be expected.
+
+\paragraph{The known values.}
+The next table compares the numbers $C_n(x)$ of \cite{Logs}, in the six digits of its program output, with \eqref{guess} and then with \eqref{refined}, both without the error term. The entries are $1000\,(C_n/\text{formula}-1)$.
+\begin{center}\small
+\begin{tabular}{c|rrrrr|rrrrr}
+\toprule
+$n$&$x=\frac1{10}$&$\frac14$&$\half$&$\frac34$&$1$&$x=\frac1{10}$&$\frac14$&$\half$&$\frac34$&$1$\\
+\midrule
+$1$&$-10.86$&$-22.63$&$-35.04$&$-42.68$&$-48.03$&$-1.90$&$-5.05$&$-11.11$&$-17.70$&$-24.34$\\
+$2$&$-6.78$&$-12.82$&$-17.07$&$-18.06$&$-17.72$&$-0.84$&$-2.14$&$-4.32$&$-6.15$&$-7.42$\\
+$3$&$-5.14$&$-9.18$&$-11.47$&$-11.87$&$-11.86$&$-0.52$&$-1.42$&$-3.07$&$-4.60$&$-5.94$\\
+$4$&$-4.19$&$-7.00$&$-7.91$&$-7.43$&$-6.69$&$-0.34$&$-0.90$&$-1.80$&$-2.44$&$-2.80$\\
+$5$&$-3.57$&$-5.72$&$-6.16$&$-5.71$&$-5.27$&$-0.26$&$-0.71$&$-1.45$&$-2.05$&$-2.51$\\
+$6$&$-3.13$&$-4.77$&$-4.78$&$-4.14$&$-3.55$&$-0.20$&$-0.52$&$-1.01$&$-1.32$&$-1.48$\\
+$7$&$-2.79$&$-4.10$&$-3.96$&$-3.40$&$-2.98$&$-0.16$&$-0.44$&$-0.86$&$-1.16$&$-1.37$\\
+$8$&$-2.53$&$-3.57$&$-3.26$&$-2.66$&$-2.21$&$-0.13$&$-0.35$&$-0.66$&$-0.83$&$-0.91$\\
+$9$&$-2.31$&$-3.16$&$-2.80$&$-2.27$&$-1.92$&$-0.11$&$-0.31$&$-0.57$&$-0.75$&$-0.86$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All differences are negative. The last column is not quite regular. The even and the odd $n$ seem to follow two different curves. So the term of the order $n^{-2}$ may contain the sign $(-1)^n$.
+
+\section{The numbers}\label{numbers}
+
+The proofs of \cref{thm:slope,thm:moments} do not depend on a computer. The cases $n=3$ and $n=5$ of \cref{prop:signs} use \cite[Theorem 1.2]{Logs}, which does. The program \texttt{slope.py} checks the recurrences \eqref{recq}, \eqref{recd} and the summations by parts in \cref{differencesec} symbolically. It compares \eqref{doubleeq} and \eqref{Dn} with the definition of the slope for $n\le5$, with $19$ digits. It also computes the next coefficients in \eqref{law} with exact fractions. For $n=1$ it computes the density $\psi_0$ as a series. The first five coefficients of its Laplace transform agree with those of $f_0$.
+
+Here are the slopes and the first two terms of \eqref{law}.
+\begin{center}\small
+\begin{tabular}{c|cccccccc}
+\toprule
+$n$&$1$&$2$&$3$&$5$&$10$&$20$&$40$&$64$\\
+\midrule
+$C_n'(0)$&$-0.18844$&$-0.38107$&$-0.54320$&$-0.81128$&$-1.31846$&$-2.04710$&$-3.08509$&$-4.02680$\\
+law&$-0.16998$&$-0.37269$&$-0.53828$&$-0.80887$&$-1.31758$&$-2.04679$&$-3.08497$&$-4.02674$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{local.py} computes the coefficients in \cref{profile} in ball arithmetic. Its main part was written by Codex and uses the recurrences of \cite[Section 5]{Logs}.
+
+\paragraph{Open.}
+Is $C_n$ positive on $(0,1]$ for every $n$? Is \eqref{guess} true, and can one derive \eqref{c}? Equation \eqref{T} is exact for every $n$. So a proof may start from an integral equation for the scaled variable $t$. Is there a closed form for $C_n(1)$?
+
+\section{How the results were found, and the use of AI}\label{history}
+
+In \cite{Logs} a session of Anthropic's Claude had found the law \eqref{C} in numbers, and it asked whether $C_n$ is positive and whether there is a connection with Hilbert's matrix. I passed this on to a session of OpenAI's Codex that runs in the cloud. It came back with one note. The note contains \cref{thm:slope} without the form \eqref{exact}, \cref{thm:moments,prop:integer}, \cref{prop:signs} for $n=3,4,5$, the guess \eqref{guess} with its limit \eqref{constant}, and the local coefficients $a_{n,k}$.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to
+follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for
+outside references was made at my request. The results were found and first written by the
+models, as described above.
+
+The Claude session read the note line by line and derived the steps again. It found one wrong sign in an intermediate formula, which did not matter for the result. It wrote the difference of two dimensions in the form \eqref{Dn}, and with it \eqref{exact}. It found the first correction \eqref{c} in the numbers. It wrote \texttt{slope.py}, made the figure, searched the literature and added the outside references. Then a separate Claude session checked every proof without knowing the programs, and it repeated all numbers with programs of its own. It found no error in a theorem or a proof. It found the proof of \cref{prop:signs} for even $n$ and the further coefficients in \eqref{law}. One wrong sentence on the role of the computer and several sentences that claimed too much were corrected. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{DIK2011}
+P.~Deift, A.~Its and I.~Krasovsky, Asymptotics of Toeplitz, Hankel, and Toeplitz+Hankel determinants with Fisher--Hartwig singularities, \emph{Ann. of Math.} 174 (2011) 1243--1299;
+doi:\href{https://doi.org/10.4007/annals.2011.174.2.12}{10.4007/annals.2011.174.2.12}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Chapters 5, 7 and 15; \url{https://dlmf.nist.gov}.
+
+\bibitem{Logs}
+J.~Z. Fitch, Logarithms at the physical boundary, draft (January 2027);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Forrester2019}
+P.~J. Forrester, Meet Andr\'eief, Bordeaux 1886, and Andreev, Kharkov 1882--1883, \emph{Random Matrices Theory Appl.} 8 (2019) 1930001;
+doi:\href{https://doi.org/10.1142/S2010326319300018}{10.1142/S2010326319300018}.
+
+\bibitem{Hilbert1894}
+D.~Hilbert, Ein Beitrag zur Theorie des Legendre'schen Polynoms, \emph{Acta Math.} 18 (1894) 155--159;
+doi:\href{https://doi.org/10.1007/BF02418278}{10.1007/BF02418278}.
+
+\bibitem{Zeilberger1991}
+D.~Zeilberger, The method of creative telescoping, \emph{J. Symbolic Comput.} 11 (1991) 195--204;
+doi:\href{https://doi.org/10.1016/S0747-7171(08)80044-2}{10.1016/S0747-7171(08)80044-2}.
+
+\end{thebibliography}
+
+\end{document}
