@@ -1,0 +1,4 @@
+Both polynomial envelopes verified on 512 intervals.
+Finite envelope below .232, worst doubled b 129
+Infinite envelope below .203 + .029 = .232.
+Total inverse bound below 25/57.

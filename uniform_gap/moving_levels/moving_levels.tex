@@ -1,0 +1,636 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={How the Levels Move When the Spins Change},pdfauthor={John Zachary Fitch},
+  pdfsubject={Comparisons between the eigenvalues of the equal-weight five-valent volume operator for neighbouring spins, and the motion of its levels between the lattice values of the spins},
+  pdfkeywords={loop quantum gravity, volume operator, eigenvalue, monotonicity, congruence, Sylvester's law of inertia, perturbation theory, zero eigenvalue,
+  MSC 2020 81Q10, 15A18, 15A42, 47A55, 81R05}}
+
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cI}{}\renewcommand{\cI}{\mathcal I}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cA}{}\renewcommand{\cA}{\mathcal A}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[2]{\langle #1,#2\rangle}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\ga}{}\renewcommand{\ga}{\gamma}
+\providecommand{\inn}{}\renewcommand{\inn}{\mathrm{in}}
+\providecommand{\out}{}\renewcommand{\out}{\mathrm{out}}
+\providecommand{\Ker}{}\renewcommand{\Ker}{\operatorname{ker}}
+\providecommand{\rk}{}\renewcommand{\rk}{\operatorname{rank}}
+\theoremstyle{esmath-tier2}
+\newaliascnt{conjecture}{tcb@cnt@theorem}
+\newtheorem{conjecture}[conjecture]{Conjecture}
+\aliascntresetthe{conjecture}
+\crefname{conjecture}{conjecture}{conjectures}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\allowdisplaybreaks
+
+\begin{document}
+
+\begin{center}
+\estitle{How the Levels Move When the Spins Change}\\[4pt]
+\essubtitle{Raising four outer spins can lower the least volume. Raising two large ones seems to raise every volume}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} The volume of a five-valent vertex with two equally weighted triple products is the square root of the modulus of an eigenvalue of a finite matrix. The matrix depends on a common spin and four outer spins. We ask how the nonzero eigenvalues, the levels, move if the spins change. If all four outer spins are raised by one half, the least level can go down, even if the common spin and the largest outer spin together are smaller than the sum of the other three. We give five examples of this, proved with whole numbers. If two outer spins are raised together by one, and the other two and the common spin are not too large, then in our numbers every level goes up. We prove this if the two spins are equal and not smaller than the other two, under one more linear condition, and for a continuous version if the two spins are large. We also explain what the full statement would mean for the sharp gap. Finally we move the common spin and one outer spin together and allow all real values. At lattice points levels can pass through zero. To first order their squares are then linear in the distance to the lattice point, and the speeds are squares of singular values of a small explicit matrix. In one example a level passes through zero between two lattice points.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 15A18, 15A42, 47A55, 81R05.
+\end{quote}
+
+\section{Three ways to change the spins}\label{intro}
+
+\subsection{The levels}
+
+Let $V_s$ be the spin-$s$ representation of $\mathrm{SU}(2)$ with Hermitian generators $[J^a,J^b]=\ii\epsilon_{abc}J^c$. For positive spins in $\half\mathbb Z$ with integral sum let
+\begin{equation}\label{T}
+ T=\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5)\qquad\text{on}\qquad\operatorname{Inv}(V_J\otimes V_A\otimes V_B\otimes V_C\otimes V_D).
+\end{equation}
+We call $J$ the common spin and $A,B,C,D$ the outer spins. The spectrum is symmetric about zero, and it does not change if the outer spins are permuted \cite[Lemma 2.1]{Uniform}. We call the positive eigenvalues of $8T$ the \emph{levels} of the vertex, counted with multiplicity. Their square roots are the nonzero volumes in loop quantum gravity, in suitable units \cite{AL1998,Fitch}.
+
+There is a positive lower bound for all levels at all vertices \cite{Uniform}. The best bound is conjectured to be $q_*=2\sqrt{18-2\sqrt{41}}=4.5579\dots$, the least level at $J=\half$ and the outer spins $\half,1,1,1$. In \cite{Repeated} this was proved for all vertices with two equal outer spins, and in several other cases. For the remaining cases it would help if one could compare vertices. Is there a step from a vertex to a smaller one at which the least level does not go up?
+
+\subsection{Raising all four outer spins}
+
+The first idea is to change all four outer spins by the same amount.
+
+\begin{theorem}{Four spins}{four}
+For each row of the following table let $q$ be the least level at $(J;A,B,C,D)$, and let $q_-$ be the least level at $(J;A-\half,B-\half,C-\half,D-\half)$. Then $q<t<q_-$.
+\begin{center}\small
+\begin{tabular}{cccc|c|c}
+$A$&$B$&$C$&$D$&$J$&$t$\\\hline
+$18$&$18$&$\frac{47}2$&$\frac{47}2$&$35$&$1637.6$\\[2pt]
+$48$&$49$&$63$&$64$&$93$&$5857$\\[2pt]
+$44$&$45$&$58$&$\frac{117}2$&$\frac{175}2$&$5307$\\[2pt]
+$64$&$65$&$84$&$85$&$121$&$9200$\\[2pt]
+$48$&$49$&$62$&$\frac{125}2$&$\frac{185}2$&$5952$
+\end{tabular}
+\end{center}
+\end{theorem}
+
+So a larger vertex can have a smaller least level. If $J+D\ge A+B+C$, where $D$ is the largest outer spin, this happens already at small spins. At $J=\frac32$ the outer spins $1,1,\frac32,2$ have the least level $17.25\dots$, and $\half,\half,1,\frac32$ have $21.81\dots$ In each row of the table $J+D<A+B+C$. There the differences are small. In the first row the two levels are $1637.5525\dots$ and $1637.6618\dots$ At small spins with this inequality we did not meet any example (\cref{numbers}).
+
+\subsection{Raising two outer spins}
+
+Now keep $A$, $B$ and $J$ and raise $C$ and $D$ together. We assume
+\begin{equation}\label{sat}
+ C+D\ge A+B+J .
+\end{equation}
+Then the total spin $k$ of the pair $(C,D)$ is limited from above only by the triangle inequality with $J$ and the other pair. So the space does not change if $C$ and $D$ are raised.
+
+\begin{theorem}{Two equal spins}{equal}
+Let $A\le B\le C$ and $2C\ge A+B+J$. If
+\begin{equation}\label{easy}
+ 12C+18\ge14B ,
+\end{equation}
+then every level increases strictly if the outer spins $(A,B,C,C)$ are replaced by $(A,B,C+1,C+1)$: in increasing order the $i$-th level of the second vertex is larger than the $i$-th level of the first one. The numbers of levels are equal. The condition \eqref{easy} can be replaced by the weaker condition \eqref{scalar} at every site.
+\end{theorem}
+
+For different spins $C$ and $D$ we have a result for large spins. Keep $A$, $B$, $J$ and $n=|D-C|$, and put
+\[
+ M=C+D+1,\qquad K=A+B+J .
+\]
+Under \eqref{sat} the matrix of $8T$ on the grid of \cref{grid} makes sense for every real $M\ge K+1$. It is $H(M)=X+Y(M)$, where $X$ contains the links of the pair $(A,B)$. The links in $Y(M)$ contain the factors $\sqrt{M^2-k^2}$.
+
+\begin{theorem}{A continuous motion}{motion}
+Let $v$ be a unit eigenvector of $H(M)$ for a simple level $\lambda$. Then
+\begin{equation}\label{flow}
+ M\,\frac{\dd\lambda}{\dd M}=2\,\br v{G\,(\lambda-X)\,v}
+\end{equation}
+with an explicit diagonal matrix $G\ge\half$ that commutes with $X$. In particular every level larger than $\norm X$ increases. Let $\sigma$ be the least positive singular value of the matrix $V$ that one gets from $Y(M)$ if all factors $\sqrt{M^2-k^2}$ are replaced by one. Then all levels are at least $\big(M-\frac{K^2}M\big)\sigma-\norm X$, and all of them increase strictly as long as
+\begin{equation}\label{tail}
+ \Big(M-\frac{K^2}M\Big)\,\sigma>2\norm X .
+\end{equation}
+\end{theorem}
+
+At a multiple level \eqref{flow} holds for suitable eigenvectors. So for fixed $A$, $B$, $J$ and $|D-C|$ all levels increase from some $C$ on.
+
+\subsection{A conjecture, and what it would give}
+
+\begin{conjecture}\label{conj}
+Let $C+D\ge A+B+J$. If $(A,B,C,D)$ is replaced by $(A,B,C+1,D+1)$, then the number of levels stays the same, and every level increases strictly.
+\end{conjecture}
+
+There is no condition on the order of the spins, but \eqref{sat} is needed. At $J=1$ and the outer spins $\half,1,\half,1$ the least level is $\sqrt{224}=14.96\dots$ If the last two are raised to $\frac32$ and $2$, it is $10.95\dots$ We tested the conjecture for all spins in a large box and for many random larger spins, in more than $140\,000$ steps, and found no exception (\cref{numbers}). Here is why it is interesting.
+
+\begin{proposition}{A reduction of the sharp gap}{reduction}
+Suppose that \cref{conj} is true. If there is a vertex with a level less than $q_*$, then there is one with $J\ge\frac52$ and four different outer spins $s_1<s_2<s_3<s_4$, all larger than $7$, and
+\begin{equation}\label{balanced}
+ s_3+s_4\le s_1+s_2+J+1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take a vertex with a level less than $q_*$ and the least possible sum of the outer spins. By \cite[Theorem 1.1]{Repeated} the outer spins are different and larger than $7$, and $J\ge\frac52$. If \eqref{balanced} is false, then $(s_3-1)+(s_4-1)\ge s_1+s_2+J$, because the two sides differ by an integer. By the conjecture the vertex with the outer spins $s_1,s_2,s_3-1,s_4-1$ has as many levels, and its least level is smaller. This contradicts the choice.
+\end{proof}
+
+So only vertices remain with $(s_3-s_1)+(s_4-s_2)\le J+1$. There the outer spins are close together in comparison with $J$. At the vertices with \eqref{balanced}, $s_1>7$ and $J\ge\frac52$ that we computed, all levels are larger than $50$ (\cref{numbers}).
+
+\subsection{Between the spins}
+
+The third motion raises $J$ and one outer spin together. Fix positive spins $A,B,C$ with $B\le C$ and integral $C-B$. If $B-A$ is an integer, let also $A\le B$. This can always be reached by changing the names. Fix a number $\kappa$ with $|\kappa|\le A+B+C$ such that $A+B+C+\kappa$ is an integer. Let
+\begin{equation}\label{line}
+ s=2J,\qquad D=J-\kappa .
+\end{equation}
+For integral $s$ these are spins. We let $s$ be real with $D\ge A$. In \cref{between} we define a symmetric matrix $\cA(s)$ of a fixed size whose entries are square roots of rational functions of $s$. At an integral $s$ it splits into two blocks,
+\begin{equation}\label{split}
+ \cA(s)=L\oplus\ii R
+\end{equation}
+with real symmetric matrices $L$ and $R$. The block $L$ is the matrix of $8T$ for the outer spins $A,B,C,D$. The block $R$ belongs to labels at which the triangle inequality with $J$ is violated. In \cite{Common} such a matrix appears as a pencil for the three spins $A,B,C$.
+
+\begin{theorem}{Passing through zero}{crossing}
+For every real $s>0$ with $D\ge A$ all eigenvalues of $\cA(s)$ are real or purely imaginary. Let $s=N$ be an integer, $s=N+\delta$, and let $E$ be the compression \eqref{E} of the links between the two blocks to $\Ker R\to\Ker L$. Let $\nu_1,\dots,\nu_k$ be the positive singular values of $E$. Then
+\begin{equation}\label{number}
+ 2k=\dim\Ker L+\dim\Ker R-h ,
+\end{equation}
+where $h$ is the dimension of the kernel of $\cA(s)$ for nonintegral $s$. Besides the $h$ permanent zeros exactly $2k$ eigenvalues tend to zero for $\delta\to0$. They form $k$ pairs $\pm\lambda_i$ with
+\begin{equation}\label{speed}
+ \lambda_i^2=\delta\,\nu_i^2+o(\delta).
+\end{equation}
+If $D=A$ at $s=N$, only $\delta>0$ is allowed.
+\end{theorem}
+
+So these eigenvalues come along the imaginary axis for $s<N$, meet at zero, and leave along the real axis for $s>N$. This is one way in which a vertex gets new levels if $J$ grows. In \cref{example} we see that a pair can also pass through zero between two integers. In a special case we have a lower bound for the speeds, and a bound for the number of small levels.
+
+\begin{theorem}{Slow levels need unused zeros}{slow}
+In the situation of \cref{thm:crossing} let $J=N/2$ be half-odd and $B-A$ half-odd. Put
+\[
+ p_*=\frac{2(N+1)}\pi,\qquad s_*=N+\half,\qquad t_*=N+\tfrac32 .
+\]
+Then $\nu_i^2\ge4s_*t_*$ for all $i$. Let $z$ be the number of pairs of labels $(\ell,\ell')$ of $R$ with even $J+\ell-\ell'$ minus the number of those with odd $J+\ell-\ell'$. Here $\ell$ and $\ell'$ are the total spins of $B,C$ and of $A,D$. Then
+\begin{equation}\label{fewsmall}
+ \#\{\text{levels of }8T\text{ smaller than }2\sqrt{p_*s_*}\}\le z-k .
+\end{equation}
+\end{theorem}
+
+Here $z$ is the dimension of a part of $\Ker R$, and $k$ of these zeros take part in the crossings. If all of them do, all levels are at least $2\sqrt{p_*s_*}$. For $J\ge\frac32$ this is larger than $q_*$.
+
+\subsection{How the proofs go, and what is known}
+
+\Cref{thm:four} is a finite calculation. We count eigenvalues on both sides of $t$ with Sylvester's law of inertia, by an elimination with whole numbers. \Cref{thm:equal} uses a map between the two grids that turns one matrix exactly into the other one, $H_1=QH_0Q^{\mathsf T}$. By a theorem of Ostrowski \cite{Ostrowski1959} the eigenvalues are then multiplied by numbers between the least and the largest eigenvalue of $QQ^{\mathsf T}$. So we need $Q^{\mathsf T}Q>1$. This matrix is not diagonal. But if $Q$ is written as a product of two triangular matrices, all mixed terms cancel, and only one scalar condition at each site is left. \Cref{thm:motion} is the formula for the derivative of an eigenvalue, which is often named after Hellmann and Feynman. The same method shows how the zeros of orthogonal polynomials move with a parameter \cite{IM1991}. \Cref{thm:crossing} is perturbation theory at a zero eigenvalue \cite{Kato1995}. The eigenvalues lie on the two axes because $\cA(s)^2$ is similar to a real symmetric matrix up to zeros. Matrices of this kind are selfadjoint for an indefinite inner product \cite{GLR2005}. We did not find the theorems in the literature. The search was not exhaustive.
+
+\section{The grid}\label{grid}
+
+\subsection{The matrix}
+
+Divide the outer spins into two pairs $(a_1,a_2)$ and $(b_1,b_2)$, in any way. Let $\ell$ and $k$ be the total spins of the pairs. They can be integral or half-odd. Put $a=a_1+a_2+1$, $m=|a_1-a_2|$, $b=b_1+b_2+1$, $n=|b_1-b_2|$ and
+\begin{equation}\label{links}
+ x_\ell^2=\frac{(a^2-\ell^2)(\ell^2-m^2)}{4\ell^2-1},\qquad y_k^2=\frac{(b^2-k^2)(k^2-n^2)}{4k^2-1}
+\end{equation}
+for $m<\ell<a$ and $n<k<b$. The labels $\ell=m,\dots,a-1$ and $k=n,\dots,b-1$ with
+\begin{equation}\label{triangle}
+ |\ell-k|\le J\le\ell+k
+\end{equation}
+are the sites of a grid. With $u=\ell+k$ and $d=\ell-k$ the matrix of $8T$ has the entries
+\begin{equation}\label{entries}
+\begin{aligned}
+ (\ell-1,k)\,\text{--}\,(\ell,k):&\quad 2x_\ell\sqrt{(u-J)(u+J+1)(J+d)(J+1-d)},\\
+ (\ell,k-1)\,\text{--}\,(\ell,k):&\quad 2y_k\sqrt{(u-J)(u+J+1)(J-d)(J+1+d)},
+\end{aligned}
+\end{equation}
+with $u$ and $d$ at $(\ell,k)$, and zeros elsewhere \cite[Lemma 2.1]{Uniform}. The signs of the entries can be chosen freely in each direction. Every entry changes the parity of $u-J$. We call the sites with odd $u-J$ sources, with the set $\cS$, and the other ones equations, with the set $\cP$. So the spectrum is symmetric, and the levels are the positive singular values of the block between $\cS$ and $\cP$. Let
+\begin{equation}\label{weights}
+ \ga(t)=\frac{\Gamma(t+1)}{\Gamma(t+\half)},\qquad f(u)=2\ga\big(\tfrac{u-J}2\big)\ga\big(\tfrac{u+J+1}2\big),\qquad g(d)=2\ga\big(\tfrac{J+d}2\big)\ga\big(\tfrac{J-d}2\big).
+\end{equation}
+Since $\ga(t)\ga(t+\half)=t+\half$, the matrix \eqref{entries} is $2\sqrt{fg}\,Z\sqrt{fg}$, where $Z$ has the entries $x_\ell$ and $y_k$.
+
+\subsection{Counting eigenvalues}\label{counting}
+
+Let $H$ be the matrix \eqref{entries} with positive entries, and let $\varrho$ be the number of its positive eigenvalues. By symmetry the matrix $H+t$ has $\varrho$ negative eigenvalues if and only if all levels are larger than $t$. This number is known. If the pairs are chosen as in \cite[Section 5.1]{Repeated}, then $\varrho$ is the number of sources with $\ell>m$ \cite[Lemma 5.1]{Repeated}. We also use a simple case: if $m=0$ and $\ell$ is integral, then $\varrho$ is the number of all sources. Indeed a source with $\ell>0$ has the neighbour $(\ell-1,k)$ in $\cP$, whose equation determines the value at the source from the rows before. There is no source with $\ell=0$, because there $k=J$. This argument also works if the grid is cut off at some largest $\ell$ and $k$.
+
+Multiply $H+t$ by $2^{72}$ and round all entries to integers. If we want an upper bound for the number of negative eigenvalues, we round such that the integer matrix is smaller as a quadratic form, and for a lower bound such that it is larger. Each row has at most four entries outside the diagonal. So it is enough to round these entries down and to change the diagonal entry by five. Then we eliminate row by row. In each step the sign of the pivot is recorded, and the new entries are rounded down. The diagonal entry is corrected by the number of the changed neighbours, so that the error has the right sign. This is explained in \cite[Proposition 5.4]{Repeated}. The elimination uses only whole numbers.
+
+\section{Raising all four outer spins}\label{reversals}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:four}}{the first theorem}}
+
+For the first row of the table we take the pairs $(A,B)$ and $(C,D)$, for the other ones $(B,C)$ and $(A,D)$. So in the first row $m=0$, and in the other ones we can use \cite[Lemma 5.1]{Repeated}, before and after the change.
+
+The program \texttt{reversal.py} gives the following numbers. At the larger vertex, $i$ is an upper bound for the number of levels that are at least $t$. At the smaller vertex, $i_-$ is a lower bound for the number of levels larger than $t$.
+\begin{center}\small
+\begin{tabular}{r|rr|rr|rr}
+\toprule
+$t$&$i$&$\varrho$&$i_-$&$\varrho_-$&sites&sites after lowering\\\midrule
+$1637.6$&$520$&$521$&$486$&$486$&$1\,067$&$996$\\
+$5857$&$3\,750$&$3\,751$&$3\,658$&$3\,658$&$7\,566$&$7\,379$\\
+$5307$&$3\,103$&$3\,104$&$3\,016$&$3\,016$&$6\,265$&$6\,089$\\
+$9200$&$6\,708$&$6\,709$&$6\,588$&$6\,588$&$13\,505$&$13\,262$\\
+$5952$&$3\,686$&$3\,687$&$3\,594$&$3\,594$&$7\,433$&$7\,247$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row $i<\varrho$, so the least level at the larger vertex is smaller than $t$. And $i_-=\varrho_-$, so all levels at the smaller vertex are larger than $t$.\qed
+
+\subsection{What lowers the level?}\label{split two}
+
+If one raises the four spins from $(\frac{35}2,\frac{35}2,23,23)$ to $(18,18,\frac{47}2,\frac{47}2)$, two things happen. The links change, because $a$ goes from $36$ to $37$ and $b$ from $47$ to $48$. And the grid gets new sites, because the largest labels go from $35$ and $46$ to $36$ and $47$. We can separate these changes. We take the matrix \eqref{entries} with given $a$ and $b$ and keep only the sites with $\ell\le\ell_{\max}$ and $k\le k_{\max}$. The same program gives intervals for the least positive eigenvalue:
+\begin{center}\small
+\begin{tabular}{rrrr|l}
+\toprule
+$a$&$b$&$\ell_{\max}$&$k_{\max}$&least level in\\\midrule
+$36$&$47$&$35$&$46$&$(1637,1638)$\\
+$37$&$47$&$35$&$46$&$(1684,1685)$\\
+$36$&$48$&$35$&$46$&$(1591,1592)$\\
+$37$&$48$&$35$&$46$&$(1640,1641)$\\\midrule
+$37$&$48$&$35$&$47$&$(1641,1642)$\\
+$37$&$48$&$36$&$46$&$(1632,1633)$\\
+$37$&$48$&$36$&$47$&$(1637,1638)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the old sites the larger links of the first pair raise the level by about $47$, and the larger links of the second pair lower it by about $46$. Together they raise it by about $3$. The new sites with $k=47$ raise it once more. But the new sites with $\ell=36$ lower it by more than that. So the change in \cref{thm:four} is the small rest of large changes that nearly cancel.
+
+If only one pair is raised with all its new sites, the level moves much more. With $a=37$, $b=47$, $\ell_{\max}=36$ and $k_{\max}=46$ it is in $(1679,1680)$, and with $36,48,35,47$ in $(1595,1596)$. So raising the larger pair alone lowers the level by more than $41$. Here $C+D=46$ is much smaller than $A+B+J=70$.
+
+\section{Two equal spins}\label{equal}
+
+We prove \cref{thm:equal}. So let $A\le B\le C$, $2C\ge A+B+J$, and let $(C,C)$ be replaced by $(C+1,C+1)$.
+
+\subsection{A congruence}
+
+Let $a_0,\dots,a_{p+1}$ and $b_0,\dots,b_{q+1}$ be numbers in $(0,1]$ with $a_0=a_{p+1}=b_0=b_{q+1}=1$. Put
+\[
+ c_i=\sqrt{a_i},\qquad s_i=\sqrt{1-a_i},\qquad e_j=\sqrt{b_j},\qquad t_j=\sqrt{1-b_j} .
+\]
+On the rectangle $0\le i\le p$, $0\le j\le q$ let $Z_0$ and $Z_1$ be the symmetric matrices with zero diagonal and the following links:
+\begin{center}\small
+\begin{tabular}{c|cc}
+\toprule
+&$(i,j)$ -- $(i+1,j)$&$(i,j)$ -- $(i,j+1)$\\\midrule
+$Z_0$&$s_{i+1}c_i$&$-t_{j+1}e_{j+2}$\\
+$Z_1$&$s_{i+1}c_{i+2}$&$-t_{j+1}e_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $L_0$ and $N_0$ be the matrices
+\begin{align*}
+ (L_0z)_{ij}&=c_ie_{j+1}z_{ij}-s_it_{j+1}z_{i-1,j+1},\\
+ (N_0z)_{ij}&=c_{i+1}e_jz_{ij}-s_{i+1}t_jz_{i+1,j-1},
+\end{align*}
+where terms outside the rectangle are left out. Both preserve $i+j$. On a diagonal $i+j=\text{const}$ they are triangular with a positive diagonal. So they are invertible. Put $Q_0=N_0L_0^{-1}$ and
+\[
+ v_{ij}=a_i+b_{j+1}-1,\qquad w_{ij}=a_{i+1}+b_j-1 .
+\]
+We use the same letters for the diagonal matrices with these entries.
+
+\begin{lemma}[The congruence]\label{congruence}
+Suppose that $v_{ij}>0$ and $w_{ij}>0$ for all $i$ and $j$. Then
+\begin{equation}\label{cong}
+ Z_1=Q_0Z_0Q_0^{\mathsf T},\qquad Q_0^{\mathsf T}w^{-1}Q_0=v^{-1}.
+\end{equation}
+If $F_0$ and $F_1$ are diagonal matrices with $F_1(i,j)=F_0(i+1,j-1)$ whenever both sites are in the rectangle, then
+\begin{equation}\label{gram}
+ N_0^{\mathsf T}F_1N_0-L_0^{\mathsf T}F_0L_0=w\,F_1-v\,F_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first prove \eqref{gram}. In $N_0^{\mathsf T}F_1N_0$ the site $(i,j)$ is joined with $(i+1,j-1)$, with the coefficient $-c_{i+1}e_js_{i+1}t_jF_1(i,j)$. In $L_0^{\mathsf T}F_0L_0$ the same two sites are joined with the coefficient $-c_{i+1}e_js_{i+1}t_jF_0(i+1,j-1)$. These coefficients agree. At the site $(i,j)$ the diagonal entry of $N_0^{\mathsf T}F_1N_0$ is $a_{i+1}b_jF_1(i,j)+(1-a_i)(1-b_{j+1})F_1(i-1,j+1)$, and $F_1(i-1,j+1)=F_0(i,j)$. That of $L_0^{\mathsf T}F_0L_0$ is $a_ib_{j+1}F_0(i,j)+(1-a_{i+1})(1-b_j)F_0(i+1,j-1)$, and $F_0(i+1,j-1)=F_1(i,j)$. The difference is $w_{ij}F_1(i,j)-v_{ij}F_0(i,j)$. At the boundary the missing terms have a factor $1-a_0$, $1-a_{p+1}$, $1-b_0$ or $1-b_{q+1}$, and these are zero.
+
+Since $w_{ij}=v_{i+1,j-1}$, we may take $F_1=w^{-1}$ and $F_0=v^{-1}$ in \eqref{gram}. The right side is zero. This is the second identity in \eqref{cong}.
+
+For the first identity split $Z_0=R_0+R_0^{\mathsf T}$ and $Z_1=R_1+R_1^{\mathsf T}$, where $R_0$ and $R_1$ raise $i+j$ by one. Let $S$ be the matrix that maps a vector at $(i,j)$ to $(i+1,j)$ and $(i,j+1)$ with the factors
+\[
+ \frac{s_{i+1}c_{i+1}}{w_{ij}},\qquad-\frac{t_{j+1}e_{j+1}}{v_{ij}} .
+\]
+Then
+\begin{equation}\label{intertwine}
+ R_0v^{-1}L_0=L_0S,\qquad R_1w^{-1}N_0=N_0S .
+\end{equation}
+In the first equation a unit vector at $(i,j)$ goes to $(i+1,j)$, $(i,j+1)$ and $(i+2,j-1)$. At $(i+2,j-1)$ both sides are $-s_{i+1}t_j\,s_{i+2}c_{i+1}/v_{i+1,j-1}$, since $v_{i+1,j-1}=w_{ij}$. At $(i,j+1)$ both sides are $-c_ie_{j+1}t_{j+1}e_{j+2}/v_{ij}$. At $(i+1,j)$, after division by $s_{i+1}e_{j+1}$, the equation is
+\[
+ \frac{a_i}{v_{ij}}+\frac{1-b_j}{w_{ij}}=\frac{a_{i+1}}{w_{ij}}+\frac{1-b_{j+1}}{v_{ij}} .
+\]
+Both sides differ by $v_{ij}/v_{ij}-w_{ij}/w_{ij}=0$. The second equation in \eqref{intertwine} follows if one exchanges the two axes and changes the common sign. Now $R_1w^{-1}Q_0=N_0SL_0^{-1}=Q_0R_0v^{-1}$. With $w^{-1}Q_0=Q_0^{-\mathsf T}v^{-1}$ from the second identity in \eqref{cong} this says $R_1=Q_0R_0Q_0^{\mathsf T}$. Add the transpose.
+\end{proof}
+
+\subsection{The two chains}
+
+Use the pairs $(A,C)$ and $(B,C)$. Count the labels of the first one from below and those of the second one from above:
+\begin{equation}\label{labels}
+ \ell=C-A+i,\quad0\le i\le2A,\qquad k=C+B-j,\quad0\le j\le2B .
+\end{equation}
+If $C$ grows by one, $\ell$ and $k$ grow by one at the same $(i,j)$. So $d=\ell-k=i+j-A-B$ does not change. The least value of $u=\ell+k$ is $2C-A-B\ge J$. So \eqref{triangle} only says $|i+j-A-B|\le J$. It selects whole diagonals of the rectangle, and both vertices have the same set of sites. Every link changes the parity of $i+j$. So we can take the parity of $i+j$ for the two colours, and they do not change either.
+
+Let $s=C+1$, and for $a\in\{A,B\}$
+\begin{equation}\label{U}
+ U_a(t)=\frac{t(t+1)+s^2-a(a+1)}{s(2t+1)},\qquad a_i=\frac{1+U_A(\ell)}2,\qquad b_j=\frac{1+U_B(k+1)}2
+\end{equation}
+with $\ell$ and $k$ from \eqref{labels}, also for $i=2A+1$ and $j=2B+1$. We have
+\begin{equation}\label{factors}
+ 1-U_a(t)=\frac{(a+s-t)(a+1+t-s)}{s(2t+1)},\qquad1+U_a(t)=\frac{(s+t-a)(s+t+a+1)}{s(2t+1)} .
+\end{equation}
+So $U_a\le1$ at all these arguments, with $U_a=1$ exactly at the two ends. And $U_a>0$, because $s\ge a+1$ gives $s^2>a(a+1)$. Therefore $v=\half(U_A(\ell)+U_B(k))>0$ and $w=\half(U_A(\ell+1)+U_B(k+1))>0$.
+
+By \eqref{factors} the links \eqref{links} of the pair $(A,C)$ are
+\[
+ x_{\ell+1}^2=s^2\big(1-U_A(\ell+1)\big)\big(1+U_A(\ell)\big)=4s^2(1-a_{i+1})\,a_i .
+\]
+For the pair $(A,C+1)$ the link between $\ell+1$ and $\ell+2$ is $s^2(1-U_A(\ell+1))(1+U_A(\ell+2))=4s^2(1-a_{i+1})\,a_{i+2}$. On the other axis the same formulas give $4s^2(1-b_{j+1})\,b_{j+2}$ before and $4s^2(1-b_{j+1})\,b_j$ after the step. Hence on the whole rectangle the matrices of the links $x_\ell$ and $y_k$ are $2sZ_0$ and $2sZ_1$. (The sign of the links on the second axis can be chosen.) The condition $|i+j-A-B|\le J$ keeps some of the diagonals. Since $L_0$, $N_0$ and $Q_0$ preserve $i+j$, all identities of \cref{congruence} remain true if the matrices are restricted to these diagonals. From now on we mean these restrictions.
+
+\subsection{The weights}
+
+Let $F_0=f(u)g(d)$ and $F_1=f(u+2)g(d)$, where $u$ and $d$ belong to the first vertex. Then $F_1(i,j)=F_0(i+1,j-1)$. By \eqref{weights} the matrices of $8T$ at the two vertices are
+\[
+ H_0=4s\sqrt{F_0}Z_0\sqrt{F_0},\qquad H_1=4s\sqrt{F_1}Z_1\sqrt{F_1}=QH_0Q^{\mathsf T},\qquad Q=\sqrt{F_1}\,Q_0F_0^{-1/2} .
+\]
+By \eqref{gram}, $Q^{\mathsf T}Q>1$ if and only if
+\begin{equation}\label{site}
+ w\,F_1>v\,F_0\qquad\text{at every site.}
+\end{equation}
+In this case $Q=Q_\cP\oplus Q_\cS$ respects the colours, and both parts increase the length of every vector. The block of $H_1$ between the colours is $Q_\cP$ times the block of $H_0$ times $Q_\cS^{\mathsf T}$. So its rank is the same, and by the min--max principle each positive singular value is strictly larger. This is the theorem under the condition \eqref{site}.
+
+It remains to simplify \eqref{site}. Put $z=\ell+\half$, $y=k+\half$, $u_1=u+2$, $K_a=s^2-(a+\half)^2$ and $j_*=J(J+1)$. Then $2sU_A(\ell)=z+K_A/z$, and $f(u+2)/f(u)=(u_1^2+u_1-j_*)/(u_1^2-u_1-j_*)$. With $z+y=u_1-1$ condition \eqref{site} becomes
+\begin{equation}\label{scalar}
+ 4u_1^2-2j_*+\frac{K_A\,\big((z-y)u_1+j_*\big)}{z(z+1)}+\frac{K_B\,\big((y-z)u_1+j_*\big)}{y(y+1)}>0 .
+\end{equation}
+At most one of the two fractions is negative. Since $z\ge s-(A+\half)$, we have
+\[
+ \frac{K_A}{z(z+1)}\le\frac{s+A+\half}{s-A+\half}\le13,
+\]
+and the last step follows from $14A\le14B\le12C+18$. The same holds for $K_B$ and $y$. Moreover $|z-y|=|d|\le J$. So if one fraction is negative, the left side of \eqref{scalar} is at least
+\[
+ 4u_1^2-13Ju_1+11J(J+1)>0,
+\]
+because the discriminant $169J^2-176J(J+1)$ is negative. If no fraction is negative, \eqref{scalar} follows from $u_1\ge J+2$. This proves \cref{thm:equal}.\qed
+
+\subsection{A sign that fails}
+
+The condition \eqref{scalar} is not always true, not even under \eqref{sat}. Let $A=50$, $B=C=52$ and $J=2$. Then $2C=A+B+J$. At $\ell=2$ and $k=4$ the left side of \eqref{scalar} is $-\frac{304}{63}$. So here $Q$ shortens some vectors. This does not mean that a level goes down. In numbers all levels increase here, too.
+
+\section{A continuous motion}\label{motion}
+
+Now the four outer spins are arbitrary, with $C+D\ge A+B+J$. Use the pairs $(A,B)$ and $(C,D)$. Then $a$, $m$ and $n$ are fixed, and $b=M=C+D+1$. Since $k\le\ell+J\le K$, the condition $k\le M-1$ is no restriction. So for $M\ge K+1$ the grid does not depend on $M$, and \eqref{entries} defines $H(M)$ for every real $M\ge K+1$. At the values of $M$ that belong to spins it is the matrix of $8T$. We write $H(M)=X+Y(M)$ with the links between different $\ell$ in $X$ and those between different $k$ in $Y(M)$.
+
+\begin{proof}[Proof of \cref{thm:motion}]
+Put $G_n=\half$ and
+\begin{equation}\label{G}
+ G_k=\frac{M^2}{M^2-k^2}-G_{k-1}\qquad(n<k\le K).
+\end{equation}
+We claim that $\half\le G_k\le\frac{M^2}{M^2-k^2}-\half$. This is true for $k=n$. The fractions increase with $k$. So if it holds for $k-1$, then $G_{k-1}\le\frac{M^2}{M^2-k^2}-\half$, and this gives the lower bound for $G_k$. The upper bound follows from $G_{k-1}\ge\half$.
+
+Let $G$ be the diagonal matrix with the entry $G_k$ at the site $(\ell,k)$. It commutes with $X$. The link of $Y$ between $k-1$ and $k$ is $\sqrt{M^2-k^2}$ times a number that does not depend on $M$. So $M$ times its derivative is the link times $\frac{M^2}{M^2-k^2}=G_k+G_{k-1}$. This says
+\begin{equation}\label{identity}
+ M\,\frac{\dd H}{\dd M}=GY+YG .
+\end{equation}
+For a simple eigenvalue $M\lambda'$ is $\br v{MH'v}=2\br v{GYv}$, and $Yv=(\lambda-X)v$. This is \eqref{flow}. Since $G$ commutes with $X$,
+\[
+ M\lambda'=2\br{G^{1/2}v}{(\lambda-X)\,G^{1/2}v}\ge2(\lambda-\norm X)\,\br v{Gv},
+\]
+and this is positive for $\lambda>\norm X$.
+
+Let $(\ell,k)$ with $k=\ell+J$ be the last site of a line with fixed $\ell$. Here $u-J=2\ell$. So these sites have the same colour for all $\ell$. Let $\cI$ be the other colour. On every line the equation at the last site determines the next value, the equation two steps before determines the value after that, and so on. All links of $V$ are positive, so $V$ is injective on $\cI$. Thus the positive singular values of $V$ are those of its block on $\cI$, and $\norm{Vx}\ge\sigma\norm x$ for $x$ on $\cI$. Now put $e_n=0$ and $e_k=-\half\log(1-\frac{k^2}{M^2})-e_{k-1}$. As above one gets $0\le e_k\le-\half\log(1-\frac{K^2}{M^2})$. Let $E$ be the diagonal matrix with the entries $\exp(-e_k)$. Then $Y=M\,EVE$, and $E\ge(1-\frac{K^2}{M^2})^{1/2}$. Therefore
+\[
+ \norm{H(M)x}\ge\norm{Yx}-\norm{Xx}\ge\Big(\Big(M-\frac{K^2}M\Big)\sigma-\norm X\Big)\norm x\qquad(x\text{ on }\cI).
+\]
+If the bracket is positive, the levels are all singular values of the block of $H(M)$ on $\cI$, and they are at least as large as the bracket. If it is not positive, there is nothing to prove. Under \eqref{tail} all levels are larger than $\norm X$. The condition remains true if $M$ grows. The ordered levels are Lipschitz functions of $M$ on bounded intervals. At a multiple level the one-sided derivatives are the eigenvalues of the compression of $H'$ to the eigenspace \cite[Chapter II]{Kato1995}, and \eqref{identity} shows in the same way that they are positive. So all levels increase strictly.
+\end{proof}
+
+The identity \eqref{identity} shows one way to prove \cref{conj}. For a level $\lambda\le\norm X$ one needs $\br v{GXv}<\lambda\br v{Gv}$. It is not enough that all links increase. In \cref{split two} we saw that larger links can lower a level.
+
+\Needspace{16\baselineskip}
+\section{Between the spins}\label{between}
+
+\subsection{The matrix}
+
+Let $A,B,C$ and $\kappa$ be as in \cref{intro}, $s>0$ real, $J=\frac s2$ and $D=J-\kappa\ge A$. We use the pairs $(B,C)$ and $(A,D)$. The labels are $\ell$ and $g=k-J$. They are integers with
+\[
+ C-B\le\ell\le B+C,\qquad-A-\kappa\le g\le A-\kappa,\qquad r=\ell+g\ge0,\qquad t=\ell-g\ge0 .
+\]
+This set $\cD$ of sites does not depend on $s$. We have $r=u-J$ and $t=J+d$, so $r$ and $t$ have the same parity. For spins $J$ and $D$ the grid of \cref{grid} consists of the sites with $t\le s$, since the third condition $d\le J$ says $t\le2J$. In $\cD$ we do not ask for it.
+
+Let $Z$ be the matrix on $\cD$ with the links $x_\ell$ and $y_k$ from \eqref{links}, where $k=J+g$ is real. They are positive because $D\ge A$. Let $\cA(s)$ be the symmetric matrix with zero diagonal and the links
+\begin{equation}\label{pencil}
+ 2Z_{ij}\sqrt{(r_0+1)(t_0+1)(s+r_0+2)(s-t_0)},
+\end{equation}
+where $r_0$ and $t_0$ are the smaller values of $r$ and $t$ at the two ends. The root of a negative number is taken on the positive imaginary axis. A comparison with \eqref{entries} shows that for an integer $s$ the sites with $t\le s$ carry the matrix of $8T$. The links between $t=s$ and $t=s+1$ are zero there. This is the decomposition \eqref{split}.
+
+\begin{lemma}[The axes]\label{axes}
+All eigenvalues of $\cA(s)$ are real or purely imaginary.
+\end{lemma}
+\begin{proof}
+Let $s$ be no integer, and let $N$ be the integer below $s$. With $\ga$ from \eqref{weights}, continued by the gamma function, put
+\begin{equation}\label{W}
+ W=4\,\ga\big(\tfrac r2\big)\,\ga\big(\tfrac t2\big)\,\ga\big(\tfrac{s+r+1}2\big)\,\ga\big(\tfrac{s-t}2\big).
+\end{equation}
+For $t\le N+1$ the last argument is larger than $-\half$ and the factor is positive. From $t$ to $t+1$ the product of the two values is $\frac{s-t}2$. This is negative for $t\ge N+1$. So $W$ is positive for $t\equiv N+1$ modulo two, and for $t\equiv N$ it is positive up to $t=N$ and negative after that. Since $\ga(x)\ga(x+\half)=x+\half$, we have $\cA(s)=2\sqrt W\,Z\sqrt W$, with roots that are positive or positive imaginary. Let $+$ be the colour $t\equiv N+1$ and $-$ the other one. The square of $\cA(s)$ on $+$ is
+\[
+ 4\sqrt{W_+}\,Z_{+-}W_-Z_{-+}\sqrt{W_+} .
+\]
+This matrix is real and symmetric. The square on $-$ has the same nonzero eigenvalues, because these are the two products of the same two blocks. So all eigenvalues of $\cA(s)^2$ are real. For integral $s$ use \eqref{split}.
+\end{proof}
+
+\begin{lemma}[The rank]\label{rank}
+The rank of $Z$ does not depend on $s$. It is twice the number of sites in $\cD$ with odd $r$ if $B-A$ is half-odd, and twice the number of those with $\ell>C-B$ if $B-A$ is integral. In the first case $\norm{Z\psi}\ge\norm\psi$ for all $\psi$ on the sites with odd $r$.
+\end{lemma}
+\begin{proof}
+If $r$ is odd, then $t$ is odd, and $r,t\ge1$. So all neighbours of such a site in the whole rectangle of labels belong to $\cD$. The first chain has the eigenvalues $2v$ with $v=-B,\dots,B$ \cite[Lemma 3.1]{Uniform}. The second one has the eigenvalues $2v$ with $v=-A,\dots,A$, because its characteristic polynomial is a rational function of $D$, and for the spins $D\ge A$ this is the same lemma.
+
+If $B-A$ is half-odd, the sum of an eigenvalue of each chain is an odd integer. So $\norm{Z\psi}\ge\norm\psi$ on the rectangle, and $Z$ is injective on the sites with odd $r$.
+
+If $B-A$ is integral, then $A\le B$. A site with odd $r$ and $\ell>C-B$ has the neighbour $(\ell-1,k)$ in $\cD$. Its equation determines the value at the site. So a kernel vector on the odd sites is determined by its values with $\ell=C-B$. These can be prescribed. Solve the equations from row to row in the rectangle. In each step $r$ and $t$ do not decrease, so the solution stays in $\cD$. Only the equations in the last row $\ell=B+C$ remain. The left side there is a multiple of $\prod_{v=-B}^B(\half\widehat Y-v)$ applied to the first row, where $\widehat Y$ is the second chain. Since $A\le B$, this product is zero.
+\end{proof}
+
+For nonintegral $s$ all $W$ are nonzero. So $\cA(s)$ has the same rank as $Z$, and the number $h$ in \cref{thm:crossing} is well defined.
+
+\subsection{Proof of \texorpdfstring{\cref{thm:crossing}}{the theorem on the crossings}}
+
+Let $s=N$ be an integer. Call the sites with $t\le N$ inside and the others outside. Let $V$ be the real matrix from the outside to the inside with the entries
+\[
+ V_{ij}=2Z_{ij}\sqrt{(r_0+1)(N+1)(N+r_0+2)}
+\]
+for the links between $t=N$ and $t=N+1$. The links \eqref{pencil} there are $\sqrt{s-N}\,V_{ij}$ to first order. Let $\Pi_L$ and $\Pi_R$ be the orthogonal projections to $\Ker L$ and $\Ker R$, and
+\begin{equation}\label{E}
+ E=\Pi_L\,V\,\Pi_R .
+\end{equation}
+
+\emph{The count.} Inside we use the weight \eqref{W} at $s=N$. Outside we use
+\[
+ W^{\out}=\lim_{\delta\downarrow0}\frac{W(N+\delta)}\delta\quad(t\equiv N+1),\qquad W^{\out}=\lim_{\delta\downarrow0}\big(-\delta\,W(N+\delta)\big)\quad(t\equiv N).
+\]
+The limits exist and are positive. For $t=N+1+2j$ we have
+\begin{equation}\label{limit}
+ \lim_{\delta\downarrow0}\frac1\delta\,\ga\Big(\frac{\delta-1}2-j\Big)=\frac\pi2\,\ga(j).
+\end{equation}
+Indeed $\ga(x)=\Gamma(x+1)/\Gamma(x+\half)$ gives $\half\sqrt\pi$ for $j=0$, and $\ga(x-1)=\ga(x)\frac{x-1/2}x$ gives the factor $\frac{j+1}{j+1/2}$ from $j$ to $j+1$. The case $t\equiv N$ follows with $\ga(x)\ga(x+\half)=x+\half$. Multiply $2Z$ from both sides by the roots of these positive weights. By taking limits at each link one sees that the result is $L$ inside, $R$ outside, and $V$ between them.
+
+Take the part of this matrix from the colour $t\equiv N+1$ to the colour $t\equiv N$. The cut joins $t=N$ inside with $t=N+1$ outside. So this part has the form
+\[
+ \begin{pmatrix}L_0&V_0\\0&R_0\end{pmatrix},
+\]
+and its rank is the number $\varrho_0=\half\rk Z$. On the other hand its rank is $\rk L_0+\rk R_0+\rk E$. Indeed beyond the images of $L_0$ and $R_0$ there is only what $V_0$ makes from $\Ker R_0$, modulo the image of $L_0$. So $k=\varrho_0-\rk L_0-\rk R_0$. Since $\dim\Ker L+\dim\Ker R=|\cD|-2\rk L_0-2\rk R_0$ and $h=|\cD|-2\varrho_0$, this is \eqref{number}.
+
+\emph{The speeds.} Let $s=N+w^2$, where $w$ is positive or positive imaginary. Then
+\[
+ \cA(s)=\begin{pmatrix}L&0\\0&\ii R\end{pmatrix}+w\begin{pmatrix}0&V\\V^{\mathsf T}&0\end{pmatrix}+O(w^2).
+\]
+The first matrix is normal. Its kernel is $\Ker L\oplus\Ker R$. The compression of the second matrix to this kernel has the eigenvalues $\pm\nu_i$, and the other ones are zero. By the reduction process of perturbation theory \cite[Section II.2.3]{Kato1995} the eigenvalues of $\cA(s)$ near zero are $w\mu+o(w)$, where $\mu$ runs over the eigenvalues of this compression. By \eqref{number} exactly $h$ of them have $\mu=0$, and $h$ eigenvalues are zero for all $w\ne0$. So the other $2k$ eigenvalues are $\pm w\nu_i+o(w)$. The spectrum of $\cA(s)$ is symmetric about zero. This proves \eqref{speed}. \Cref{axes} is the remaining statement.\qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:slow}}{the theorem on slow levels}}
+
+Now $N=2J$ is odd and $B-A$ is half-odd. Let $F$ be the part of $L$ from the sites with odd $t$ to those with even $t$, and let $C_0=\Pi_RV^{\mathsf T}$ on the inside sites with odd $t$. We show
+\begin{equation}\label{two bounds}
+ \frac{\norm{Fv}^2}{p_*}+\frac{\norm{C_0v}^2}{t_*}\ge4s_*\norm v^2
+\end{equation}
+for all $v$ on the inside sites with odd $t$.
+
+\emph{The weights.} We need three bounds: $W\ge p_*$ inside for even $t$, $W\ge s_*$ inside for odd $t$, and $W^{\out}\ge t_*$ for even $t$. Since $1/\ga(x)=\pi^{-1/2}\int_0^1y^{x-1/2}(1-y)^{-1/2}\dd y$, the function $\ga$ increases and $\log\ga$ is concave on $[0,\infty)$. So $\ga(\frac t2)\ga(\frac{N-t}2)$ is smallest at the ends of an interval for $t$. For even $t$ take $r=t=0$. With $\ga(0)=\pi^{-1/2}$ this gives
+\[
+ W\ge\frac4\pi\,\ga\big(\tfrac N2\big)\ga\big(\tfrac{N+1}2\big)=\frac{2(N+1)}\pi .
+\]
+For odd $t$ we have $r\ge1$ and $1\le t\le N$. The smallest value occurs at $r=1$ and $t=N$. With $\ga(\half)=\half\sqrt\pi$ it is $2\ga(J)\ga(J+1)=2\ga(J)^2\frac{J+1}{J+1/2}$. By Watson's inequality $\ga(J)^2>J+\frac14$ \cite{Watson1959}, and $(J+\frac14)(J+1)\ge(J+\frac14)(J+\half)$, this is more than $2J+\half=s_*$. Outside let $t=N+1+2j$. By \eqref{limit} and $\ga(j)\ge\pi^{-1/2}$
+\[
+ W^{\out}=4\ga\big(\tfrac r2\big)\ga\big(\tfrac{N+1}2+j\big)\ga\big(\tfrac{N+r+1}2\big)\,\frac\pi2\,\ga(j)\ge2\ga\big(\tfrac{N+1}2\big)^2>N+\tfrac32 .
+\]
+
+\emph{The inequality.} Use the matrix with positive weights from the last proof. Give it the vector $v$ on the inside sites with odd $t$, and a vector $w$ on the outside sites with odd $t$. The values at the inside sites with even $t$ are $Fv$, because $w$ is not joined with them. At the outside sites with even $t$ we get $V^{\mathsf T}v+R_0^{\mathsf T}w$. We choose $w$ such that only the part of $V^{\mathsf T}v$ orthogonal to the image of $R_0^{\mathsf T}$ remains. This part is $C_0v$. Now undo the weights. By \cref{rank} the matrix $Z$ on the sites with odd $t$ does not shorten vectors. So
+\[
+ \frac14\Big(\frac{\norm{Fv}^2}{p_*}+\frac{\norm{C_0v}^2}{t_*}\Big)\ge\norm{\sqrt W\,v}^2\ge s_*\norm v^2 .
+\]
+
+\emph{The consequences.} On $\Ker F$ we get $\norm{C_0v}^2\ge4s_*t_*\norm v^2$. The matrix $C_0$ on $\Ker F$ is $E^{\mathsf T}$, because $V$ only reaches the inside sites with $t=N$. So $\dim\Ker F=k$, and all $\nu_i^2$ are at least $4s_*t_*$. Next let $U$ be the span of the eigenvectors of $F^{\mathsf T}F$ with eigenvalues below $4p_*s_*$. Its dimension is $k$ plus the number of levels smaller than $2\sqrt{p_*s_*}$. By \eqref{two bounds} $C_0$ is injective on $U$. So the dimension of $U$ is at most that of the kernel of $R$ on the sites with even $t$. With $v=0$ the argument above shows that $R$ is injective on the sites with odd $t$. So this kernel has the dimension $z$. This proves \cref{thm:slow}. For $N\ge3$ we have $4p_*s_*\ge\frac{112}\pi>q_*^2$.\qed
+
+\subsection{A push from the other side}
+
+The other block also acts on the nonzero levels.
+
+\begin{proposition}{A response formula}{response}
+Let $q$ be a simple level of $L$ with the unit eigenvector $f$, and continue it as an eigenvalue of $\cA(s)$ near $s=N$. Let $L'$ be the derivative at $s=N$ of the links \eqref{pencil} inside. Then
+\begin{equation}\label{resp}
+ \frac{\dd q^2}{\dd s}=2q\,\br f{L'f}+2q^2\,\br{V^{\mathsf T}f}{(q^2+R^2)^{-1}V^{\mathsf T}f} .
+\end{equation}
+In the situation of \cref{thm:slow} the last term is at least $t_*\big(4s_*-\frac{q^2}{p_*}\big)$.
+\end{proposition}
+\begin{proof}
+Eliminate the outside. To first order in $\delta=s-N$ the inside matrix is $L+\delta L'+\delta V(q-\ii R)^{-1}V^{\mathsf T}$. So $q'=\br f{L'f}+\br{V^{\mathsf T}f}{(q-\ii R)^{-1}V^{\mathsf T}f}$. Here $(q-\ii R)^{-1}=(q+\ii R)(q^2+R^2)^{-1}$. The vector $V^{\mathsf T}f$ lives on $t=N+1$ and $R$ changes the colour. So the imaginary part vanishes.
+
+The kernel of $R$ alone contributes $2\norm{\Pi_RV^{\mathsf T}f}^2=2\norm{C_0f_1}^2$ to the last term, where $f_1$ is the part of $f$ with odd $t$. It has the norm $\frac1{\sqrt2}$, and $\norm{Ff_1}^2=\half q^2$. Now use \eqref{two bounds}.
+\end{proof}
+
+So for half-odd $J$ and half-odd $B-A$ a small level at $s=N$ is pushed up strongly by the other block. But the first term in \eqref{resp} can have the other sign. So this is not yet a proof of a gap.
+
+\subsection{A zero that is not at a spin}\label{example}
+
+One could hope that the eigenvalues pass through zero only at integral $s$. This is not true. Let $A=B=C=2$ and $\kappa=0$, so that $D=J$ and $s\ge4$. Here $\cD$ has $19$ sites, $h=3$, and there are $8$ pairs $\pm\lambda$ for nonintegral $s$. With $x=2(s+1)$ the product of their squares is a positive constant times
+\begin{equation}\label{poly}
+ (x^2-4)(x^2-36)(x^2-100)\,P(x^2),
+\end{equation}
+\[
+ P(y)=251y^5-64316y^4+5329632y^3-172597120y^2+1889781504y-6330420224 .
+\]
+The program \texttt{passing.py} computes this from \eqref{pencil} with fractions. At $s=4$ we have $x=10$. There $D=A$, and one pair leaves zero with the speed $\nu^2=\frac{155520}{203}=766.1\dots$ The next integer is $s=5$ with $x=12$. But $P(11^2)<0<P(12^2)$. So at least one more square changes its sign between $s=4.5$ and $s=5$. By \cref{axes} it passes through zero, at $s=4.7196\dots$ \Cref{fig:passing} shows this. For nonintegral $s$ the matrix $\cA(s)$ has the constant rank $16$. So at this point zero is an eigenvalue with a Jordan block.
+
+\begin{schemfigure}
+\begin{tikzpicture}
+\begin{axis}[width=.86\textwidth,height=7.2cm,xmin=3.92,xmax=8.05,ymin=-85,ymax=215,axis lines=left,xtick={4,5,6,7,8},ytick={-50,0,50,100,150,200},
+ yticklabels={$50\,\ii$,$0$,$50$,$100$,$150$,$200$},xlabel={$s=2J=2D$},tick label style={font=\footnotesize},label style={font=\footnotesize},clip=true]
+\addplot[draw=esPlotGrey,line width=.5pt] coordinates {(3.92,0) (8.05,0)};
+\addplot[draw=esPlotInk,line width=.7pt] coordinates {(4.000,-73.32) (4.002,-73.22) (4.006,-72.93) (4.014,-72.43) (4.020,-72.05) (4.025,-71.73) (4.039,-70.83) (4.056,-69.73) (4.070,-68.81) (4.077,-68.41) (4.100,-66.88) (4.121,-65.51) (4.171,-62.13) (4.222,-58.67) (4.272,-55.11) (4.322,-51.43) (4.373,-47.61) (4.423,-43.60) (4.473,-39.36) (4.524,-34.77) (4.574,-29.69) (4.600,-26.84) (4.611,-25.44) (4.622,-24.05) (4.625,-23.79) (4.633,-22.67) (4.643,-21.30) (4.652,-19.93) (4.661,-18.58) (4.669,-17.22) (4.675,-16.16) (4.676,-15.87) (4.683,-14.53) (4.690,-13.19) (4.695,-11.86) (4.700,-10.53) (4.705,-9.20) (4.709,-7.87) (4.712,-6.54) (4.715,-5.22) (4.717,-3.89) (4.718,-2.54) (4.719,-1.13) (4.720,0.67) (4.720,1.47) (4.721,2.71) (4.722,4.00) (4.724,5.29) (4.725,5.72) (4.727,6.60) (4.730,7.90) (4.734,9.20) (4.739,10.50) (4.744,11.80) (4.750,13.09) (4.756,14.38) (4.763,15.67) (4.770,16.95) (4.776,17.79) (4.778,18.23) (4.787,19.50) (4.796,20.57) (4.806,20.67) (4.817,20.77) (4.826,20.86) (4.828,20.88) (4.840,21.00) (4.876,21.36) (4.927,21.83) (4.977,22.29) (5.028,22.74) (5.078,23.17) (5.128,23.59) (5.179,24.01) (5.229,24.41) (5.279,24.81) (5.330,25.20) (5.380,25.58) (5.431,25.96) (5.481,26.33) (5.531,26.70) (5.582,27.06) (5.632,27.41) (5.683,27.76) (5.733,28.11) (5.783,28.45) (5.834,28.79) (5.884,29.13) (5.934,29.47) (5.985,29.80) (6.035,30.12) (6.086,30.45) (6.136,30.77) (6.186,31.09) (6.237,31.41) (6.287,31.73) (6.337,32.04) (6.388,32.36) (6.438,32.67) (6.489,32.98) (6.539,33.28) (6.589,33.59) (6.640,33.89) (6.690,34.20) (6.741,34.50) (6.791,34.80) (6.841,35.10) (6.892,35.40) (6.942,35.69) (6.992,35.99) (7.043,36.28) (7.093,36.58) (7.144,36.87) (7.194,37.16) (7.244,37.45) (7.295,37.74) (7.345,38.03) (7.395,38.32) (7.446,38.61) (7.496,38.90) (7.547,39.18) (7.597,39.47) (7.647,39.75) (7.698,40.04) (7.748,40.32) (7.798,40.61) (7.849,40.89) (7.899,41.17) (7.950,41.45) (8.000,41.73)};
+\addplot[draw=esPlotInk,line width=.7pt] coordinates {(4.000,0.00) (4.002,1.09) (4.006,2.18) (4.014,3.27) (4.020,3.89) (4.025,4.34) (4.039,5.39) (4.056,6.44) (4.070,7.16) (4.077,7.46) (4.100,8.46) (4.121,9.23) (4.171,10.82) (4.222,12.14) (4.272,13.27) (4.322,14.26) (4.373,15.16) (4.423,15.97) (4.473,16.72) (4.524,17.42) (4.574,18.07) (4.600,18.39) (4.611,18.53) (4.622,18.66) (4.625,18.69) (4.633,18.79) (4.643,18.90) (4.652,19.01) (4.661,19.11) (4.669,19.20) (4.675,19.27) (4.676,19.29) (4.683,19.36) (4.690,19.43) (4.695,19.50) (4.700,19.55) (4.705,19.60) (4.709,19.65) (4.712,19.68) (4.715,19.71) (4.717,19.73) (4.718,19.75) (4.719,19.76) (4.720,19.76) (4.720,19.77) (4.721,19.78) (4.722,19.79) (4.724,19.81) (4.725,19.82) (4.727,19.84) (4.730,19.88) (4.734,19.92) (4.739,19.97) (4.744,20.02) (4.750,20.08) (4.756,20.15) (4.763,20.22) (4.770,20.30) (4.776,20.35) (4.778,20.38) (4.787,20.47) (4.796,20.76) (4.806,22.02) (4.817,23.28) (4.826,24.31) (4.828,24.52) (4.840,25.76) (4.876,26.12) (4.927,26.43) (4.977,26.74) (5.028,27.04) (5.078,27.35) (5.128,27.65) (5.179,27.95) (5.229,28.25) (5.279,28.55) (5.330,28.85) (5.380,29.15) (5.431,29.44) (5.481,29.74) (5.531,30.03) (5.582,30.32) (5.632,30.61) (5.683,30.90) (5.733,31.19) (5.783,31.48) (5.834,31.77) (5.884,32.06) (5.934,32.34) (5.985,32.63) (6.035,32.91) (6.086,33.20) (6.136,33.48) (6.186,33.76) (6.237,34.04) (6.287,34.33) (6.337,34.61) (6.388,34.89) (6.438,35.17) (6.489,35.45) (6.539,35.73) (6.589,36.00) (6.640,36.28) (6.690,36.56) (6.741,36.84) (6.791,37.11) (6.841,37.39) (6.892,37.66) (6.942,37.94) (6.992,38.22) (7.043,38.49) (7.093,38.76) (7.144,39.04) (7.194,39.31) (7.244,39.59) (7.295,39.86) (7.345,40.13) (7.395,40.40) (7.446,40.68) (7.496,40.95) (7.547,41.22) (7.597,41.49) (7.647,41.76) (7.698,42.03) (7.748,42.30) (7.798,42.57) (7.849,42.84) (7.899,43.11) (7.950,43.38) (8.000,43.65)};
+\addplot[draw=esPlotInk,line width=.7pt] coordinates {(4.000,20.29) (4.002,20.30) (4.006,20.33) (4.014,20.39) (4.020,20.43) (4.025,20.47) (4.039,20.57) (4.056,20.70) (4.070,20.80) (4.077,20.84) (4.100,21.01) (4.121,21.16) (4.171,21.52) (4.222,21.87) (4.272,22.21) (4.322,22.55) (4.373,22.89) (4.423,23.23) (4.473,23.56) (4.524,23.89) (4.574,24.21) (4.600,24.38) (4.611,24.45) (4.622,24.52) (4.625,24.54) (4.633,24.59) (4.643,24.66) (4.652,24.71) (4.661,24.77) (4.669,24.82) (4.675,24.86) (4.676,24.87) (4.683,24.91) (4.690,24.95) (4.695,24.99) (4.700,25.02) (4.705,25.05) (4.709,25.07) (4.712,25.09) (4.715,25.11) (4.717,25.12) (4.718,25.13) (4.719,25.14) (4.720,25.14) (4.720,25.14) (4.721,25.15) (4.722,25.16) (4.724,25.17) (4.725,25.18) (4.727,25.19) (4.730,25.21) (4.734,25.23) (4.739,25.26) (4.744,25.29) (4.750,25.33) (4.756,25.37) (4.763,25.41) (4.770,25.46) (4.776,25.49) (4.778,25.51) (4.787,25.56) (4.796,25.62) (4.806,25.68) (4.817,25.75) (4.826,25.81) (4.828,25.82) (4.840,25.89) (4.876,29.27) (4.927,33.38) (4.977,36.93) (5.028,40.08) (5.078,42.93) (5.128,45.53) (5.179,47.93) (5.229,50.17) (5.279,52.27) (5.330,54.25) (5.380,56.12) (5.431,57.91) (5.481,59.61) (5.531,61.24) (5.582,62.81) (5.632,64.32) (5.683,65.78) (5.733,67.20) (5.783,68.57) (5.834,69.90) (5.884,71.20) (5.934,72.47) (5.985,73.71) (6.035,74.92) (6.086,76.11) (6.136,77.27) (6.186,78.41) (6.237,79.53) (6.287,80.64) (6.337,81.72) (6.388,82.79) (6.438,83.85) (6.489,84.89) (6.539,85.92) (6.589,86.93) (6.640,87.94) (6.690,88.93) (6.741,89.91) (6.791,90.88) (6.841,91.84) (6.892,92.80) (6.942,93.74) (6.992,94.68) (7.043,95.61) (7.093,96.53) (7.144,97.45) (7.194,98.36) (7.244,99.26) (7.295,100.16) (7.345,101.05) (7.395,101.94) (7.446,102.82) (7.496,103.70) (7.547,104.57) (7.597,105.43) (7.647,106.30) (7.698,107.16) (7.748,108.01) (7.798,108.86) (7.849,109.71) (7.899,110.55) (7.950,111.39) (8.000,112.23)};
+\addplot[draw=esPlotInk,line width=.7pt] coordinates {(4.000,48.00) (4.002,48.05) (4.006,48.18) (4.014,48.41) (4.020,48.58) (4.025,48.73) (4.039,49.14) (4.056,49.63) (4.070,50.04) (4.077,50.22) (4.100,50.89) (4.121,51.48) (4.171,52.89) (4.222,54.28) (4.272,55.65) (4.322,56.99) (4.373,58.32) (4.423,59.27) (4.473,60.07) (4.524,60.88) (4.574,61.68) (4.600,62.09) (4.611,62.27) (4.622,62.45) (4.625,62.48) (4.633,62.62) (4.643,62.77) (4.652,62.92) (4.661,63.06) (4.669,63.19) (4.675,63.28) (4.676,63.30) (4.683,63.41) (4.690,63.51) (4.695,63.60) (4.700,63.68) (4.705,63.76) (4.709,63.82) (4.712,63.87) (4.715,63.91) (4.717,63.94) (4.718,63.97) (4.719,63.98) (4.720,63.99) (4.720,63.99) (4.721,64.01) (4.722,64.03) (4.724,64.06) (4.725,64.08) (4.727,64.11) (4.730,64.16) (4.734,64.22) (4.739,64.29) (4.744,64.37) (4.750,64.46) (4.756,64.56) (4.763,64.67) (4.770,64.79) (4.776,64.87) (4.778,64.92) (4.787,65.05) (4.796,65.20) (4.806,65.35) (4.817,65.52) (4.826,65.66) (4.828,65.69) (4.840,65.88) (4.876,66.46) (4.927,67.25) (4.977,68.03) (5.028,68.82) (5.078,69.61) (5.128,70.39) (5.179,71.17) (5.229,71.95) (5.279,72.73) (5.330,73.51) (5.380,74.29) (5.431,75.06) (5.481,75.84) (5.531,76.61) (5.582,77.38) (5.632,78.15) (5.683,78.92) (5.733,79.69) (5.783,80.46) (5.834,81.23) (5.884,81.99) (5.934,82.75) (5.985,83.52) (6.035,84.28) (6.086,85.04) (6.136,85.80) (6.186,86.56) (6.237,87.32) (6.287,88.08) (6.337,88.83) (6.388,89.59) (6.438,90.35) (6.489,91.10) (6.539,91.85) (6.589,92.61) (6.640,93.36) (6.690,94.11) (6.741,94.86) (6.791,95.61) (6.841,96.36) (6.892,97.11) (6.942,97.86) (6.992,98.60) (7.043,99.35) (7.093,100.09) (7.144,100.84) (7.194,101.58) (7.244,102.33) (7.295,103.07) (7.345,103.81) (7.395,104.56) (7.446,105.30) (7.496,106.04) (7.547,106.78) (7.597,107.52) (7.647,108.26) (7.698,109.00) (7.748,109.74) (7.798,110.47) (7.849,111.21) (7.899,111.95) (7.950,112.69) (8.000,113.42)};
+\addplot[draw=esPlotInk,line width=.7pt] coordinates {(4.000,52.42) (4.002,52.44) (4.006,52.52) (4.014,52.65) (4.020,52.75) (4.025,52.83) (4.039,53.06) (4.056,53.34) (4.070,53.57) (4.077,53.67) (4.100,54.05) (4.121,54.39) (4.171,55.21) (4.222,56.02) (4.272,56.84) (4.322,57.65) (4.373,58.46) (4.423,59.62) (4.473,60.91) (4.524,62.17) (4.574,63.42) (4.600,64.04) (4.611,64.33) (4.622,64.60) (4.625,64.65) (4.633,64.85) (4.643,65.09) (4.652,65.32) (4.661,65.52) (4.669,65.72) (4.675,65.86) (4.676,65.90) (4.683,66.06) (4.690,66.21) (4.695,66.35) (4.700,66.47) (4.705,66.58) (4.709,66.67) (4.712,66.75) (4.715,66.81) (4.717,66.86) (4.718,66.90) (4.719,66.92) (4.720,66.93) (4.720,66.93) (4.721,66.95) (4.722,66.99) (4.724,67.04) (4.725,67.06) (4.727,67.10) (4.730,67.18) (4.734,67.27) (4.739,67.38) (4.744,67.50) (4.750,67.63) (4.756,67.78) (4.763,67.94) (4.770,68.12) (4.776,68.24) (4.778,68.31) (4.787,68.51) (4.796,68.72) (4.806,68.95) (4.817,69.20) (4.826,69.41) (4.828,69.45) (4.840,69.72) (4.876,70.56) (4.927,71.70) (4.977,72.83) (5.028,73.95) (5.078,75.05) (5.128,76.15) (5.179,77.23) (5.229,78.31) (5.279,79.38) (5.330,80.43) (5.380,81.48) (5.431,82.52) (5.481,83.56) (5.531,84.59) (5.582,85.60) (5.632,86.62) (5.683,87.62) (5.733,88.63) (5.783,89.62) (5.834,90.61) (5.884,91.59) (5.934,92.57) (5.985,93.55) (6.035,94.52) (6.086,95.48) (6.136,96.44) (6.186,97.40) (6.237,98.35) (6.287,99.30) (6.337,100.24) (6.388,101.18) (6.438,102.12) (6.489,103.06) (6.539,103.99) (6.589,104.92) (6.640,105.84) (6.690,106.76) (6.741,107.68) (6.791,108.60) (6.841,109.51) (6.892,110.42) (6.942,111.33) (6.992,112.24) (7.043,113.15) (7.093,114.05) (7.144,114.95) (7.194,115.85) (7.244,116.74) (7.295,117.64) (7.345,118.53) (7.395,119.42) (7.446,120.31) (7.496,121.19) (7.547,122.08) (7.597,122.96) (7.647,123.84) (7.698,124.72) (7.748,125.60) (7.798,126.48) (7.849,127.36) (7.899,128.23) (7.950,129.10) (8.000,129.97)};
+\addplot[draw=esPlotInk,line width=.7pt] coordinates {(4.000,75.71) (4.002,75.78) (4.006,75.96) (4.014,76.27) (4.020,76.51) (4.025,76.71) (4.039,77.28) (4.056,77.97) (4.070,78.54) (4.077,78.80) (4.100,79.75) (4.121,80.60) (4.171,82.68) (4.222,84.78) (4.272,86.91) (4.322,89.06) (4.373,91.24) (4.423,93.43) (4.473,95.64) (4.524,97.86) (4.574,100.09) (4.600,101.23) (4.611,101.75) (4.622,102.25) (4.625,102.34) (4.633,102.72) (4.643,103.16) (4.652,103.57) (4.661,103.96) (4.669,104.32) (4.675,104.59) (4.676,104.66) (4.683,104.97) (4.690,105.25) (4.695,105.51) (4.700,105.73) (4.705,105.94) (4.709,106.11) (4.712,106.26) (4.715,106.38) (4.717,106.47) (4.718,106.54) (4.719,106.58) (4.720,106.59) (4.720,106.61) (4.721,106.65) (4.722,106.71) (4.724,106.81) (4.725,106.84) (4.727,106.93) (4.730,107.08) (4.734,107.25) (4.739,107.45) (4.744,107.68) (4.750,107.94) (4.756,108.22) (4.763,108.53) (4.770,108.86) (4.776,109.10) (4.778,109.23) (4.787,109.62) (4.796,110.03) (4.806,110.48) (4.817,110.95) (4.826,111.36) (4.828,111.44) (4.840,111.97) (4.876,113.61) (4.927,115.85) (4.977,118.09) (5.028,120.33) (5.078,122.55) (5.128,124.76) (5.179,126.96) (5.229,129.14) (5.279,131.31) (5.330,133.47) (5.380,135.62) (5.431,137.75) (5.481,139.87) (5.531,141.97) (5.582,144.06) (5.632,146.13) (5.683,148.19) (5.733,150.23) (5.783,152.27) (5.834,154.28) (5.884,156.29) (5.934,158.28) (5.985,160.26) (6.035,162.23) (6.086,164.18) (6.136,166.12) (6.186,168.06) (6.237,169.98) (6.287,171.89) (6.337,173.79) (6.388,175.67) (6.438,177.55) (6.489,179.42) (6.539,181.28) (6.589,183.13) (6.640,184.98) (6.690,186.81) (6.741,188.64) (6.791,190.45) (6.841,192.26) (6.892,194.06) (6.942,195.86) (6.992,197.65) (7.043,199.43) (7.093,201.20) (7.144,202.97) (7.194,204.73) (7.244,206.48) (7.295,208.23) (7.345,209.98) (7.395,211.71) (7.446,213.44)};
+\addplot[draw=esPlotInk,line width=.7pt] coordinates {(4.000,103.69) (4.002,103.74) (4.006,103.90) (4.014,104.17) (4.020,104.37) (4.025,104.54) (4.039,105.02) (4.056,105.60) (4.070,106.08) (4.077,106.29) (4.100,107.09) (4.121,107.79) (4.171,109.50) (4.222,111.22) (4.272,112.93) (4.322,114.64) (4.373,116.35) (4.423,118.05) (4.473,119.76) (4.524,121.47) (4.574,123.17) (4.600,124.03) (4.611,124.43) (4.622,124.80) (4.625,124.87) (4.633,125.16) (4.643,125.49) (4.652,125.81) (4.661,126.10) (4.669,126.37) (4.675,126.57) (4.676,126.62) (4.683,126.86) (4.690,127.07) (4.695,127.26) (4.700,127.43) (4.705,127.59) (4.709,127.72) (4.712,127.83) (4.715,127.92) (4.717,127.99) (4.718,128.04) (4.719,128.07) (4.720,128.08) (4.720,128.09) (4.721,128.12) (4.722,128.17) (4.724,128.24) (4.725,128.27) (4.727,128.33) (4.730,128.44) (4.734,128.58) (4.739,128.73) (4.744,128.90) (4.750,129.09) (4.756,129.30) (4.763,129.54) (4.770,129.79) (4.776,129.97) (4.778,130.06) (4.787,130.35) (4.796,130.67) (4.806,131.00) (4.817,131.35) (4.826,131.66) (4.828,131.72) (4.840,132.12) (4.876,133.35) (4.927,135.04) (4.977,136.72) (5.028,138.41) (5.078,140.09) (5.128,141.77) (5.179,143.44) (5.229,145.12) (5.279,146.79) (5.330,148.46) (5.380,150.12) (5.431,151.79) (5.481,153.45) (5.531,155.11) (5.582,156.76) (5.632,158.41) (5.683,160.07) (5.733,161.71) (5.783,163.36) (5.834,165.00) (5.884,166.64) (5.934,168.28) (5.985,169.92) (6.035,171.55) (6.086,173.18) (6.136,174.81) (6.186,176.44) (6.237,178.06) (6.287,179.69) (6.337,181.31) (6.388,182.93) (6.438,184.54) (6.489,186.16) (6.539,187.77) (6.589,189.38) (6.640,190.99) (6.690,192.59) (6.741,194.20) (6.791,195.80) (6.841,197.40) (6.892,199.00) (6.942,200.60) (6.992,202.19) (7.043,203.78) (7.093,205.38) (7.144,206.97) (7.194,208.55) (7.244,210.14) (7.295,211.73) (7.345,213.31) (7.395,214.89)};
+\addplot[draw=esPlotInk,line width=.7pt] coordinates {(4.000,157.80) (4.002,157.88) (4.006,158.12) (4.014,158.52) (4.020,158.83) (4.025,159.08) (4.039,159.81) (4.056,160.69) (4.070,161.42) (4.077,161.74) (4.100,162.95) (4.121,164.02) (4.171,166.63) (4.222,169.25) (4.272,171.87) (4.322,174.50) (4.373,177.13) (4.423,179.77) (4.473,182.41) (4.524,185.06) (4.574,187.71) (4.600,189.06) (4.611,189.67) (4.622,190.26) (4.625,190.37) (4.633,190.81) (4.643,191.34) (4.652,191.83) (4.661,192.29) (4.669,192.71) (4.675,193.03) (4.676,193.11) (4.683,193.47) (4.690,193.81) (4.695,194.11) (4.700,194.38) (4.705,194.61) (4.709,194.82) (4.712,195.00) (4.715,195.14) (4.717,195.25) (4.718,195.33) (4.719,195.38) (4.720,195.39) (4.720,195.41) (4.721,195.46) (4.722,195.53) (4.724,195.65) (4.725,195.69) (4.727,195.79) (4.730,195.96) (4.734,196.17) (4.739,196.41) (4.744,196.68) (4.750,196.98) (4.756,197.31) (4.763,197.68) (4.770,198.07) (4.776,198.35) (4.778,198.50) (4.787,198.96) (4.796,199.45) (4.806,199.98) (4.817,200.53) (4.826,201.02) (4.828,201.12) (4.840,201.74) (4.876,203.69) (4.927,206.36) (4.977,209.03) (5.028,211.70) (5.078,214.38)};
+\addplot[only marks,mark=*,mark size=1.9pt,draw=esPlotWine,fill=esPlotWine] coordinates {(4,0) (4.7196,0)};
+\end{axis}
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:passing}%
+\schemcap{FIG.\ \theesfig}{The eigenvalues of $\cA(s)$ for $A=B=C=2$ and $\kappa=0$, one from each pair, and without the zeros. Above the axis they are real, below the axis they are imaginary. For integral $s$ the real ones are the levels of the vertices with the spins $2,2,2,J$ and the common spin $J$. One curve starts at zero at $s=4$, and another one passes through zero at $s=4.7196\dots$ (dots).}
+
+\section{Numbers}\label{numbers}
+
+All numbers in this section are floating-point results of the programs \texttt{steps.py} and \texttt{moves.py}. No proof uses them.
+
+\paragraph{The conjecture.} We took all vertices with $A,B\le6$ and $C,D\le12$ that satisfy \eqref{sat} and have at least one level, and computed all levels before and after the step of \cref{conj}. These are $139\,247$ steps with $1\,743\,468$ levels. Each of them increased, by at least $8$ per cent. Write the quotient of two levels as $\big(\frac{M+2}M\big)^\alpha$ with $M=C+D+1$. In the box $\alpha$ is always larger than $1$. So the levels grow at least like $M$. In $3\,000$ random steps with $A,B,J\le30$ and $C+D$ close to $A+B+J$ there was no exception either. In $15$ of them some level had $\alpha<1$, and the least $\alpha$ was $0.979$.
+
+\paragraph{The remaining vertices.} \Cref{prop:reduction} leaves four different spins with \eqref{balanced}. We computed the least level at the $8\,400$ such vertices with $\frac{15}2\le s_1\le10$, $s_4-s_1\le\frac92$ and $\frac52\le J\le20$. The minimum for given $s_1$ always occurs at $J=\frac52$ and the outer spins $s_1,s_1+\half,s_1+1,s_1+2$:
+\begin{center}\small
+\begin{tabular}{l|rrrrrr}
+\toprule
+$s_1$&$\frac{15}2$&$8$&$\frac{17}2$&$9$&$\frac{19}2$&$10$\\\midrule
+least level&$53.48$&$55.53$&$57.56$&$59.57$&$61.56$&$63.53$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So there is much room between these levels and $q_*=4.5579\dots$
+
+\paragraph{All four outer spins.} At outer spins up to $6$ with $J+D<A+B+C$, where $D$ is the largest one, there are $3\,345$ steps as in \cref{thm:four} with levels on both sides. The least level always goes up, by at least $1.9$ per cent. If $J+D\ge A+B+C$ and the outer spins are at most $4$, it goes down in $477$ of $983$ cases.
+
+\paragraph{The theorems.} The program \texttt{moves.py} compares the statements of this paper with direct calculations: the congruence on random lists, \cref{thm:equal} in $3\,000$ random steps, the identity \eqref{identity} and the sign of the derivative in $1\,500$ random cases, the speeds \eqref{speed} at $20$ crossings, and \eqref{fewsmall} at $867$ vertices. There was no contradiction. In the $1\,500$ cases the derivative of the least level was always positive, also for levels below $\norm X$, where \cref{thm:motion} says nothing.
+
+\section{The programs}\label{programs}
+
+The proofs use one program, \texttt{reversal.py}, for \cref{thm:four} and the table in \cref{split two}. It works with whole numbers only. \Cref{example} uses \texttt{passing.py}, which works with fractions only. The programs \texttt{moves.py} and \texttt{steps.py} belong to \cref{numbers}, and \texttt{figure.py} computes \cref{fig:passing}. All programs and their outputs are in the folder of this paper.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+This paper has two sources. Both come from the work on the sharp gap in \cite{Repeated}, which was done by a session of OpenAI's Codex on my computer.
+
+In the first round of that work Codex moved the common spin and one outer spin together. It found \cref{thm:crossing,thm:slow}, \cref{prop:response} and the example in \cref{example}. In its version the number $k$ also has a meaning for the commuting operators of \cite{Common}. We do not need this, so we left it out.
+
+Later a session of Anthropic's Claude suggested to compare vertices by lowering all four outer spins by $\half$. It had numerical evidence for small spins with $J+D<A+B+C$, and it expected that the least level never goes up there. This was wrong. Codex found the five examples in \cref{thm:four} and proved them. It also found \cref{thm:equal,thm:motion}. Claude then tested steps of two spins in many cases and proposed \cref{conj} and \cref{prop:reduction}.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for outside references was made at my request. The results were found and first written by the models, as described above.
+
+The Claude session read the drafts of Codex line by line and derived all steps again. It wrote the programs \texttt{moves.py}, \texttt{steps.py} and \texttt{passing.py}, and it shortened the program for the counts. It put the results together into this paper, searched the literature and added the outside references. A second session of Claude, which had not taken part in the writing, checked all proofs line by line and repeated the numbers with programs of its own. It found no wrong theorem. One reason was missing in the proof of \cref{thm:equal}, one count was described wrongly, and some sentences around the theorems promised too much. All of this is corrected. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+\bibitem{AL1998}
+A.~Ashtekar and J.~Lewandowski, Quantum theory of geometry II: Volume operators, \emph{Adv. Theor. Math. Phys.} 1 (1997) 388--429;
+doi:\href{https://doi.org/10.4310/ATMP.1997.v1.n2.a8}{10.4310/ATMP.1997.v1.n2.a8}; arXiv:gr-qc/9711031.
+
+\bibitem{Fitch}
+J.~Z. Fitch, The volume gap at five-valent vertices, preprint, version 1.2.0 (December 2026); doi:\href{https://doi.org/10.5281/zenodo.25735004}{10.5281/zenodo.25735004};\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026), in the repository of \cite{Fitch}.
+
+\bibitem{Common}
+J.~Z. Fitch, Growth with the common spin, draft (December 2026), in the repository of \cite{Fitch}.
+
+\bibitem{Repeated}
+J.~Z. Fitch, The sharp gap with a repeated outer spin, draft (January 2027), in the repository of \cite{Fitch}.
+
+\bibitem{GLR2005}
+I.~Gohberg, P.~Lancaster and L.~Rodman, \emph{Indefinite Linear Algebra and Applications}, Birkh\"auser, 2005;
+doi:\href{https://doi.org/10.1007/b137517}{10.1007/b137517}.
+
+\bibitem{IM1991}
+M.~E.~H. Ismail and M.~E. Muldoon, A discrete approach to monotonicity of zeros of orthogonal polynomials, \emph{Trans. Amer. Math. Soc.} 323 (1991) 65--78;
+doi:\href{https://doi.org/10.1090/S0002-9947-1991-1014251-8}{10.1090/S0002-9947-1991-1014251-8}.
+
+\bibitem{Kato1995}
+T.~Kato, \emph{Perturbation Theory for Linear Operators}, Springer, 1995;
+doi:\href{https://doi.org/10.1007/978-3-642-66282-9}{10.1007/978-3-642-66282-9}.
+
+\bibitem{Ostrowski1959}
+A.~M. Ostrowski, A quantitative formulation of Sylvester's law of inertia, \emph{Proc. Natl. Acad. Sci. USA} 45 (1959) 740--744;
+doi:\href{https://doi.org/10.1073/pnas.45.5.740}{10.1073/pnas.45.5.740}.
+
+\bibitem{Watson1959}
+G.~N. Watson, A note on gamma functions, \emph{Edinburgh Math. Notes} 42 (1959) 7--9;
+doi:\href{https://doi.org/10.1017/S0950184300003207}{10.1017/S0950184300003207}.
+\end{thebibliography}
+
+\end{document}

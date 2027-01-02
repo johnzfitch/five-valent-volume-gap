@@ -1,0 +1,26 @@
+Theorem 1.4: both identities as polynomials in 3480 cases
+   g = 1: outer spins 7/2, 9/2, 13/2, 17/2, J = 5, Q = 16119/16, means 4.50000 and 6.04167
+   g = 3: outer spins 9/2, 15/2, 19/2, 23/2, J = 7, Q = 63239/16, means 6.44508 and 9.19091
+   g = 5: outer spins 11/2, 21/2, 25/2, 29/2, J = 9, Q = 174439/16, means 8.37055 and 12.26531
+   g = 7: outer spins 13/2, 27/2, 31/2, 35/2, J = 11, Q = 391191/16, means 10.28576 and 15.31046
+   g = 41: outer spins 47/2, 129/2, 133/2, 137/2, J = 45, Q = 110644759/16, means 42.44212 and 66.45520
+   g = 101: outer spins 107/2, 309/2, 313/2, 317/2, J = 105, Q = 3281471719/16, means 98.73038 and 156.48089
+Theorem 1.1: all g up to 101
+Theorem 1.2: the moment is zero if and only if the two determinants have a common zero, in 7200 cases with g <= 8, d, v <= 15
+Theorem 1.2: d <= 40, odd g <= 15, v <= 80: 102400 cases, 15 exceptions
+   g = 1: d = 2, a = 3, c = 5, b = 16, J = 14, Q = 414, means 3.00000, 4.38462
+   g = 1: d = 5/2, a = 7/2, c = 11/2, b = 21/2, J = 8, Q = 8281/16, means 3.50000, 4.94898
+   g = 1: d = 3, a = 4, c = 6, b = 9, J = 6, Q = 720, means 4.00000, 5.50000
+   g = 1: d = 7/2, a = 9/2, c = 13/2, b = 17/2, J = 5, Q = 16119/16, means 4.50000, 6.04167  (the family)
+   g = 1: d = 9/2, a = 11/2, c = 15/2, b = 17/2, J = 4, Q = 30129/16, means 5.50000, 7.10606
+   g = 3: d = 9/2, a = 15/2, c = 19/2, b = 23/2, J = 7, Q = 63239/16, means 6.44508, 9.19091  (the family)
+   g = 1: d = 11/2, a = 13/2, c = 17/2, b = 9, J = 7/2, Q = 26195/8, means 6.50000, 8.15385
+   g = 5: d = 11/2, a = 21/2, c = 25/2, b = 29/2, J = 9, Q = 174439/16, means 8.37055, 12.26531  (the family)
+   g = 7: d = 13/2, a = 27/2, c = 31/2, b = 35/2, J = 11, Q = 391191/16, means 10.28576, 15.31046  (the family)
+   g = 1: d = 15/2, a = 17/2, c = 21/2, b = 21/2, J = 3, Q = 132651/16, means 8.50000, 10.22059
+   g = 9: d = 15/2, a = 33/2, c = 37/2, b = 41/2, J = 13, Q = 765335/16, means 12.19450, 18.34091  (the family)
+   g = 11: d = 17/2, a = 39/2, c = 43/2, b = 47/2, J = 15, Q = 1359079/16, means 14.09868, 21.36288  (the family)
+   g = 13: d = 19/2, a = 45/2, c = 49/2, b = 53/2, J = 17, Q = 2244999/16, means 15.99943, 24.37949  (the family)
+   g = 15: d = 21/2, a = 51/2, c = 55/2, b = 59/2, J = 19, Q = 3506039/16, means 17.89746, 27.39249  (the family)
+   g = 1: d = 27/2, a = 29/2, c = 33/2, b = 16, J = 5/2, Q = 58029, means 14.50000, 16.32184
+Corollary 1.6 and the identity (4.8): 252 exchange zeros, and all 58 zeros with odd 3 <= g <= 11, d <= 20, v <= 30

@@ -1,0 +1,1438 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={The Sharp Gap with a Repeated Outer Spin},pdfauthor={John Zachary Fitch},
+  pdfsubject={The least nonzero eigenvalue of the equal-weight five-valent volume operator for every vertex with two equal outer spins, or with an outer spin at most seven},
+  pdfkeywords={loop quantum gravity, volume operator, spectral gap, tridiagonal matrix, Clebsch-Gordan coefficient, positive commutator, inertia,
+  MSC 2020 81Q10, 47B36, 15A09, 15A42, 81R05, 65G20}}
+
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cB}{}\renewcommand{\cB}{\mathcal B}
+\providecommand{\cE}{}\renewcommand{\cE}{\mathcal E}
+\providecommand{\cS}{}\renewcommand{\cS}{\mathcal S}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\br}{}\renewcommand{\br}[2]{\langle #1,#2\rangle}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\diag}{}\renewcommand{\diag}{\operatorname{diag}}
+\providecommand{\Rs}{}\renewcommand{\Rs}{\operatorname{Re}}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf 1}
+\providecommand{\ga}{}\renewcommand{\ga}{\gamma}
+\allowdisplaybreaks
+
+\begin{document}
+
+\begin{center}
+\estitle{The Sharp Gap with a Repeated Outer Spin}\\[4pt]
+\essubtitle{The least nonzero volume at equal weights, for every vertex with two equal outer spins or with an outer spin at most seven}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} The volume of a five-valent vertex with two equally weighted triple products is the square root of $|8T|$, where $T$ is a matrix that depends on one common spin $J$ and four outer spins. It is known that the nonzero eigenvalues of $8T$ stay away from zero. Their least modulus is conjectured to be $q_*=2\sqrt{18-2\sqrt{41}}=4.5579\dots$, at the spins $(\frac12;\frac12,1,1,1)$. We prove this for every vertex at which at least two outer spins are equal, and for every vertex with an outer spin at most $7$. We also prove it for the common spins $J\le\frac32$ and $J=2,3,4,5$. For the other integral $J$ we prove it if the two middle outer spins differ by at most $3$ or by at least $J-1$. If an outer spin is $\frac12$, every nonzero eigenvalue of $8T$ has modulus greater than $4\sqrt{10-6\sqrt2}\,J$, and this constant is the best possible. If an outer spin $P$ is repeated and $J\ge\frac52$ is half-odd, the modulus is at least a constant times $(2P+1)^{1/4}$. The proofs reduce the question to sums over one chain of labels, to an energy that decreases from row to row, and to positive sums over the squares of a grid. Some steps use finite computations. The new ones are done with whole numbers and fractions, and every rounding is in the safe direction. For $J=\frac32$ we also use an interval computation from an earlier paper. Four different outer spins, all larger than $7$, remain open.
+
+\smallskip\noindent\textsc{MSC 2020.} 81Q10 (primary); 47B36, 15A09, 15A42, 81R05, 65G20.
+\end{quote}
+
+\section{The least nonzero volume}\label{intro}
+
+\subsection{The question}
+
+Let $V_s$ be the spin-$s$ representation of $\mathrm{SU}(2)$, with Hermitian generators $[J^a,J^b]=\ii\epsilon_{abc}J^c$. For positive spins $j_1,\dots,j_5\in\half\mathbb Z$ with integral sum let
+\begin{equation}\label{T}
+ T=\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3+\mathbf J_4\times\mathbf J_5)\qquad\text{on}\qquad \operatorname{Inv}(V_{j_1}\otimes\dots\otimes V_{j_5}).
+\end{equation}
+We call $J=j_1$ the common spin and the other four the outer spins. The spectrum does not change if the outer spins are permuted \cite[Lemma 2.1]{Uniform}. We write $q$ for the modulus of any nonzero eigenvalue of $8T$. In loop quantum gravity $\sqrt q$ is a volume in suitable units. It belongs to one of the four kinds of five-valent vertices in general position \cite{Fitch}. The operator goes back to \cite{AL1998}, and its spectra were first studied in numbers in \cite{BR2008a}.
+
+Can $q$ be arbitrarily small? In \cite{Uniform} we proved that it cannot. There is a bound $q\ge10^{-12}$ for all spins. The constant comes from generous estimates. The true bound is conjectured to be much larger \cite[Conjecture 11.1]{Fitch}:
+\begin{equation}\label{conj}
+ q\ \ge\ q_*=2\sqrt{18-2\sqrt{41}}=4.5579607\dots
+\end{equation}
+This value occurs at $J=\half$ and the outer spins $(\half,1,1,1)$. We call \eqref{conj} the sharp bound. Before this paper it was known for $J=\half$ \cite[Theorem 1.1]{Sharp} and for $J=1$ \cite[Theorem 6.12]{Fitch}. For $J\ge1$ it was also known if an outer spin is $\half$ \cite[Corollary 6.8]{Fitch}. For integral $J\ge2$ it was known if the outer spins do not all agree modulo one \cite[Theorem 6.5]{Fitch}, and for integral $J\ge6$ if two outer spins are equal, by a bound $4(2J+1)/\pi^2$ of Canli \cite[Theorem 4]{Canli}. For $J=2$, for three outer spins up to $3$, and for all five spins up to $19$ there was the bound $4.5579607$ \cite[Theorem 6.1]{Fitch}. It is smaller than $q_*$ by less than $4\cdot10^{-8}$.
+
+\subsection{The results}
+
+We write the outer spins in increasing order as $s_1\le s_2\le s_3\le s_4$, and $\lceil s\rceil$ is the least integer that is at least $s$.
+
+\Needspace{24\baselineskip}
+\begin{theorem}{The sharp gap}{main}
+The sharp bound \eqref{conj} holds in each of the following cases.
+\begin{enumerate}
+\item[(a)] At least two outer spins are equal.
+\item[(b)] The smallest outer spin is at most $7$.
+\item[(c)] $J\le\frac32$, or $J\in\{2,3,4,5\}$.
+\item[(d)] $J$ is integral, and the outer spins do not all agree modulo one.
+\item[(e)] $J$ is integral, and $s_3-s_2\le3$ or $s_3-s_2\ge J-1$.
+\item[(f)] $s_2\ge4\lceil s_1\rceil^2+\lceil s_1\rceil$.
+\end{enumerate}
+In all these cases equality holds only for $J=\half$ and the outer spins $(\half,1,1,1)$. If $J\ge\frac32$ and all outer spins are at least $1$, then even $q\ge4.56$.
+\end{theorem}
+
+Case (d) is not new. The number $4.56$ is a little larger than $q_*$. It is convenient, because $4.56/2=57/25$.
+
+If an outer spin is $\half$, much more is true.
+
+\begin{theorem}{A line for a short spin}{line}
+If one outer spin is $\half$, then $q>4\sqrt{10-6\sqrt2}\;J=4.9229\dots J$. The constant cannot be increased. The quotient $q_{\min}/J$ tends to it for the outer spins $(\half,1,1,D)$ and $J=D\pm\half$, as $D\to\infty$. Here $q_{\min}$ is the least $q$.
+\end{theorem}
+
+The same constant was known for the limit $J\to\infty$ with three fixed outer spins, and for finite spins under the conditions $J\ge1000s_3$ and $s_4\ge100s_1^2$ \cite[Theorems 1.1 and 1.2]{Common}. Here there is no condition on the other spins.
+
+For a repeated spin and half-odd $J\ge\frac52$ the levels grow. This theorem does not use a computer.
+
+\Needspace{9\baselineskip}
+\begin{theorem}{Growth with the repeated spin}{grow}
+There is a constant $c>0$ with the following property. Let $J\ge\frac52$ be half-odd. If two of the outer spins are equal to $P$, then $q\ge c\,(2P+1)^{1/4}$.
+\end{theorem}
+
+It does not matter how close the other two spins are to each other or to $P$. In our numbers the growth is much faster, close to $(2P+1)/\log(2P+1)$ (\cref{numbers}).
+
+\subsection{How the proofs go}
+
+Couple the outer spins in two pairs. The matrix $T$ then lives on a grid of labels $(\ell,k)$, where $\ell$ and $k$ are the total spins of the pairs. The triangle inequality with $J$ cuts a region out of a rectangle. Each entry of $T$ joins two neighbours, so the sites have two colours, and the positive levels are singular values of a rectangular block. This block is a product of a simple matrix $Z$ with explicit diagonal matrices. Two things make it hard. The matrix $Z$ loses entries at the walls of the region. And it can have a kernel on the rectangle.
+
+\emph{From one wall to the other.} In \cref{two,forward} we solve the equations row by row, starting at the smallest $\ell$. On the whole rectangle this solution is explicit. If one diagonalises the second chain, one scalar chain remains for each of its eigenvalues. The inverse of such a chain can be read from its two ends, and its norm is a finite sum of binomial coefficients. On the right sides that really occur, the solution in the rectangle agrees with the solution in the region. This gives the bound in case (f) and, for each smallest outer spin, leaves finitely many vertices. For smallest spins up to $7$ there are $32\,847$ of them. We check them with whole numbers. The same calculation with an outer spin $\half$ gives \cref{thm:line}.
+
+\emph{Integral $J$.} Here no entry is lost at one of the walls. So only the kernel matters. In \cref{integral} we estimate it with inverse moments of the chains. For $s_3-s_2=3$ we use that $1/\cD^2$ is a Clebsch--Gordan coefficient squared, and we change the pairing of the spins inside a norm.
+
+\emph{A repeated spin and half-odd $J$.} Take the equal spins as the first pair. Now there is no kernel. If the pair is large, we follow an energy from row to row (\cref{energy}). At the free end of a row one has to remove exactly half of a square. Then the energy stays positive, and without a right side it decreases. In the other case we use a multiplier (\cref{cubic}), as in \cite{Uniform}. It gives a weighted sum of squares. The weight is large enough except in one corner of the region, and there only if the other two spins differ by $\half$. In \cref{diagonals} we change the multiplier in this corner. The change brings one more square into every diagonal of the region. These sections give \cref{thm:grow}, too.
+
+\emph{The common spin $\frac32$} needs a supplement to the interval computation of \cite[Appendix E]{Fitch}. It is in \cref{threehalves}.
+
+\subsection{What is known, and what remains}
+
+That $q$ stays away from zero was first proved for each fixed $J$ by Canli \cite{Canli}, and for all $J$ together in \cite{Uniform}. For a repeated spin and half-odd $J$ his explicit bound \cite[Theorem 4]{Canli} tends to zero if $J$ is fixed and the outer spins grow. He also proves for each fixed $J$ that $q$ grows with the smallest outer spin, if $s_3+s_4-s_1-s_2\le J-1$ and either $J$ is half-odd or the outer spins agree modulo one \cite[Theorem 1]{Canli}. The constants depend on $J$. In \cite{Square} there are growth laws for other families.
+
+Estimates with multipliers of this kind are called positive commutator estimates. They go back to Putnam and to Mourre \cite{Mourre1981}, mostly for infinite systems. Inverses of tridiagonal matrices through their two ends are classical \cite{GK2002,Meurant1992}. That one can read the signs of eigenvalues from an elimination is Sylvester's law of inertia. Elimination with controlled rounding errors is a standard tool of verified computation \cite{Rump2010}. We did not find the theorems above in the literature. The search was not exhaustive.
+
+After this paper, \eqref{conj} is open only for four different outer spins, all larger than $7$, with $s_2<4\lceil s_1\rceil^2+\lceil s_1\rceil$. There are two cases. Either $J\ge\frac52$ is half-odd. Or $J\ge6$ is integral, the outer spins agree modulo one, and $4\le s_3-s_2\le J-2$. For each $s_1$ these are finitely many vertices (\cref{finite}). A part with very large $J$ is settled by \cite[Theorem 1.2]{Common}. In \cref{open} we describe one more range that is settled, and we explain why the method for repeated spins does not simply carry over. The paper \cite{Moving} has a conjecture that would leave only the vertices with $s_3+s_4\le s_1+s_2+J+1$.
+
+\section{The grid}\label{grid}
+
+\subsection{Chains, sites and weights}
+
+For two spins $p\le t$ the \emph{chain} of the pair is the symmetric tridiagonal matrix on the labels $t-p,t-p+1,\dots,t+p$ with zero diagonal and the positive links
+\begin{equation}\label{chain}
+ x_\ell^2=\frac{\big((p+t+1)^2-\ell^2\big)\big(\ell^2-(t-p)^2\big)}{4\ell^2-1}
+\end{equation}
+between $\ell-1$ and $\ell$. A missing link is zero. We need two facts \cite[Lemma 3.1]{Uniform}. The eigenvalues are $2v$ with $v=-p,-p+1,\dots,p$. Let
+\begin{equation}\label{Ds}
+ D_s(v)=\Gamma(s+1+v)\,\Gamma(s+1-v).
+\end{equation}
+In a unit eigenvector for $2v$ the squared entries at the lowest label (bottom) and at the highest label (top) are proportional to
+\begin{equation}\label{ends}
+ \frac{D_t(v)}{D_p(v)}\quad\text{(bottom)},\qquad \frac1{D_p(v)D_t(v)}\quad\text{(top)}.
+\end{equation}
+The entry at distance $i$ from an end is the entry at this end times a real polynomial in $v$ of degree $i$ and parity $i$.
+
+Divide the outer spins into two pairs. Let $X$ with links $x_\ell$ be the chain of the first pair, $Y$ with links $y_k$ the chain of the second pair, and
+\begin{equation}\label{Z}
+ Z=X\otimes I-I\otimes Y
+\end{equation}
+on the rectangle of all labels $(\ell,k)$. We put
+\[
+ u=\ell+k,\qquad d=\ell-k,\qquad h=J+\half,\qquad H=J+1,\qquad \ga(t)=\frac{\Gamma(t+1)}{\Gamma(t+\half)} .
+\]
+The \emph{region} consists of the sites with $|d|\le J\le u$. We call the sites with $u-J$ odd \emph{sources} and write $\cS$ for their set. The sites with $u-J$ even are the \emph{equations}, with the set $\cP$. Let
+\begin{equation}\label{D}
+\begin{gathered}
+ \cD^2=f(u)\,g(d),\qquad f(u)=2\ga\big(\tfrac{u-J}2\big)\ga\big(\tfrac{u+J+1}2\big),\\
+ g(d)=2\ga\big(\tfrac{J+d}2\big)\ga\big(\tfrac{J-d}2\big).
+\end{gathered}
+\end{equation}
+By \cite[Lemma 2.1]{Uniform} the numbers $q/2$ are the positive singular values of
+\begin{equation}\label{block}
+ \cB=\cD_\cP\,Z_{\cP\cS}\,\cD_\cS .
+\end{equation}
+There both chains have a plus sign. The sign in \eqref{Z} only changes the sign of some basis vectors. We use both choices. If there are no sources or no equations, there is no $q$ and nothing to prove. Except in \cref{short} we always choose a first pair with integral sum. This is possible, since two of the outer spins agree modulo one. So $\ell$ is integral, and $J+d$ has the parity of $u-J$.
+
+To bound $q$ from below we show that every $r$ in the range of $Z_{\cP\cS}$ has a solution $\psi$ of $Z_{\cP\cS}\psi=r$ with
+\begin{equation}\label{goal}
+ \norm{\cD_\cS^{-1}\psi}\le C\,\norm{\cD_\cP r}.\qquad\text{Then } q\ge2/C .
+\end{equation}
+Indeed the solution for which $\cD_\cS^{-1}\psi$ is orthogonal to the kernel of $\cB$ is at most as long.
+
+\subsection{The size of the weights}
+
+For $t\ge0$ we have \cite{Watson1959}, \cite[Section 2]{Uniform}
+\begin{equation}\label{gamma}
+ \ga(t)\ga(t+\half)=t+\half,\qquad t+\tfrac14\le\ga(t)^2\le t+\half,\qquad \frac{\ga(t+1)}{\ga(t)}=\frac{t+1}{t+\half}.
+\end{equation}
+In particular $\ga(0)=1/\sqrt\pi$ and $\ga(\half)=\sqrt\pi/2$. By the last formula $\log\ga$ is concave along steps of length one.
+
+\begin{lemma}[Bounds for the weights]\label{weights}
+In the region
+\begin{align}
+ \cD^4&\ge(u-J+\half)(J+d+\half)(J-d+\half)(u+J+\tfrac32),\label{four}\\
+ \cD^4&\ge(J+\tfrac14)\big((u+1)^2-h^2\big),\qquad \cD^2\ge J,\qquad \cD^2\ge\tfrac{u+1}2,\label{far}\\
+ &\sqrt{(u+1)^2-h^2}\le f(u)\le u+\tfrac32 .\label{f}
+\end{align}
+Let $\mu=\min_\cS\cD^2\cdot\min_\cP\cD^2$. Then
+\begin{equation}\label{mu}
+ \mu\ge\tfrac8\pi J(J+1),\qquad\text{and}\quad \mu\ge4J(J+1)\ \text{ for integral }J .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{four} follows from $\ga(t)^2\ge t+\frac14$ for the four factors. For fixed $u$ the product of the two middle factors is least at $|d|=J$, where it is $\half(2J+\half)=J+\frac14$. The first and the last factor have the product $(u+1)^2-h^2$. This gives the first bound in \eqref{far}. At $u=J$ it is $(J+\frac14)(J+\frac34)\ge J^2$. The last bound in \eqref{far} says $(u+1)^2J\ge h^2(J+\frac14)$ up to this step. It holds because $(u+1)^2\ge(h+\half)^2=h^2+h+\frac14\ge h^2(1+\frac1{4J})$ for $J\ge\half$. The lower bound in \eqref{f} is again $\ga(t)^2\ge t+\frac14$. The upper bound follows from $\ga(t)^2\le t+\half$ and the inequality between the geometric and the arithmetic mean.
+
+Now let $\ell$ be integral. On one colour $u$ and $d$ vary in steps of two. So $f$ increases with $u$, and $g$ is least at an end of the range of $d$. For half-odd $J$ the ends are $|d|=J$ and $|d|=J-1$ on both colours. We have $g(J-1)\ge g(J)$, since $\ga(t+\half)/\ga(t)=(t+\half)/\ga(t)^2\le\pi/2$ for $t\ge0$. So
+\[
+ \mu\ge f(J)f(J+1)g(J)^2=\frac8\pi\,(J+1)\,\ga(J)^2\ge\frac8\pi(J+1)J .
+\]
+Here we used \eqref{gamma} for $f(J)f(J+1)=4\ga(0)\ga(\half)\ga(J+\half)\ga(J+1)=2(J+1)$ and $g(J)=2\ga(J)/\sqrt\pi$. For integral $J$ and $u-J$ odd, $|d|\le J-1$. So the least product is $f(J)g(J)\cdot f(J+1)g(J-1)=2(J+1)\cdot4\ga(J)\ga(0)\ga(J-\half)\ga(\half)=4J(J+1)$.
+\end{proof}
+
+\subsection{Multipliers}
+
+Let $R_d$ and $R_u$ be the parts of $Z$ that raise $d$ and $u$. So $R_d+R_d^*=Z=R_u+R_u^*$. For real functions $\alpha(u)$ and $\beta(d)$, evaluated at the output, we use the matrix
+\begin{equation}\label{U}
+ U=\alpha(u)(R_d^*-R_d)+\beta(d)(R_u^*-R_u).
+\end{equation}
+The two lemmas below are taken from \cite[Section 2]{Uniform}.
+
+\begin{lemma}[A sum of squares]\label{squares}
+For a vector $\psi$ on the rectangle, extended by zero, $\Rs\br{Z\psi}{U\psi}=\sum W|\psi|^2$ with
+\begin{align}
+ W={}&x_\ell^2\,[\alpha(u-1)+\beta(d-1)]-x_{\ell+1}^2\,[\alpha(u+1)+\beta(d+1)]\notag\\
+ &+y_k^2\,[\beta(d+1)-\alpha(u-1)]+y_{k+1}^2\,[\alpha(u+1)-\beta(d-1)] .\label{W}
+\end{align}
+Let $\psi$ live on $\cS$, and let $\beta(J+1)=0$ and $\alpha(u)\ge0$ at $d=J+1$. Then
+\begin{equation}\label{inside}
+ \sum_\cS W|\psi|^2\le\Rs\br{Z_{\cP\cS}\psi}{U_{\cP\cS}\psi}.
+\end{equation}
+\end{lemma}
+
+The second statement holds since the only output outside the region is at $d=J+1$. It occurs only for half-odd $J$, and there $\Rs\br{Z\psi}{U\psi}$ has the contribution $-\alpha|Z\psi|^2\le0$.
+
+\begin{lemma}[A commutator]\label{commutator}
+Let $v$ and $e$ be unit vectors with $\cB v=\lambda e$ and $\cB^*e=\lambda v$, where $\lambda>0$. Put $\psi=\cD_\cS v$, so $Z_{\cP\cS}\psi=\lambda\cD_\cP^{-1}e$. Then
+\[
+ \Big|\Rs\big\langle Z_{\cP\cS}\psi,\big(f(u)(R_d^*-R_d)\big)_{\cP\cS}\psi\big\rangle\Big|\le2\pi\lambda^2 .
+\]
+\end{lemma}
+\begin{proof}
+We repeat the short argument. Let $\phi$ be a function of $d$ that increases by $1/g(d_\cP)$ along an edge from $d-1$ to $d$, where $d_\cP$ is the value at the equation of the edge. This is well defined. On each edge the quotient of the entries shows that $\cD_\cP^{-1}f(u)(R_d^*-R_d)\cD_\cS$ is $\cB\phi-\phi\cB$. So the inner product is $\lambda^2(\br v{\phi v}-\br e{\phi e})$. By \eqref{gamma} we have $g(d)^2\ge h^2-d^2$. Each value $d_\cP$ occurs at most twice, and $\sum_d(h^2-d^2)^{-1/2}\le\int_{-h}^h(h^2-t^2)^{-1/2}\dd t=\pi$ by convexity. So the values of $\phi$ lie in an interval of length $2\pi$.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\section{One chain from two ends}\label{two}
+
+In this section there is only one chain. We solve its equations from one end and compute the norm of the solution.
+
+\subsection{A triangular inverse}
+
+Let $0<B\le C$ be spins, $m=C-B$, and let $X$ be the chain \eqref{chain} of the pair $(B,C)$. Number its labels $0,1,\dots,N$ from below, with $N=2B$. For a real number $y$ define the matrix $G(y)$ as follows. To compute $\phi=G(y)r$ start with $\phi_0=0$ and solve
+\begin{equation}\label{scalar}
+ (X-y)\phi=r
+\end{equation}
+row by row, for the rows $0,1,\dots,N-1$. The last row is not used. So $G(y)$ is strictly lower triangular. Its first row and its last column are zero, and the rest is the inverse of $X-y$ without its last row and its first column. The entries are polynomials in $y$. Changing the sign of every second basis vector gives $-G(-y)$, so $G(y)$ and $G(-y)$ have the same norms. We use the Frobenius norm $\norm{\cdot}_F$. Let
+\begin{equation}\label{binom}
+ h_i=(-1)^i\binom{2B}i,\quad t_i=\binom{2C}{i+m},\quad p_i=\frac{|h_i|}{t_i},\quad w_i=|h_i|\,t_i,\quad \sigma_i=2(i-B)-y\qquad(0\le i\le2B).
+\end{equation}
+
+If $m$ is half-odd, $t_i$ means $\Gamma(2C+1)/D_C(i-B)$. For integral $m$ this is the same number.
+
+\begin{lemma}[The cost of a chain]\label{cost}
+If no $\sigma_i$ is zero, then
+\begin{equation}\label{gram}
+ \norm{G(y)}_F^2=\frac{\big(\sum_ip_i\sigma_i^{-2}\big)\big(\sum_iw_i\sigma_i^{-2}\big)-\big(\sum_ih_i\sigma_i^{-2}\big)^2}{\big(\sum_ih_i\sigma_i^{-1}\big)^2}.
+\end{equation}
+If $\sigma_j=0$, then
+\begin{equation}\label{pole}
+ \norm{G(y)}_F^2=\sum_{i\ne j}\frac{p_jw_i+p_iw_j-2h_ih_j}{4(i-j)^2h_j^2}.
+\end{equation}
+For fixed $B$ and $y$ the norm does not increase if $C$ is replaced by $C+\half$.
+\end{lemma}
+\begin{proof}
+Let $R=(X-y)^{-1}$ exist, and let $e_0,e_N$ be the first and the last basis vector. The corner $R_{0N}$ is a product of links divided by $\det(X-y)$, up to a sign. So it is not zero. Then
+\[
+ G(y)=R-\frac{(Re_N)(Re_0)^{\mathsf T}}{R_{0N}} .
+\]
+Indeed the subtracted term makes the first entry of the answer zero and changes only the last equation. Now subtract the transpose. Since $G(y)$ is strictly triangular, the square of the norm doubles. Since $R$ is symmetric, $R$ itself drops out. What remains is an antisymmetric product of two vectors. Its norm gives
+\[
+ \norm{G(y)}_F^2=\frac{(R^2)_{00}(R^2)_{NN}-\big((R^2)_{0N}\big)^2}{(R_{0N})^2}.
+\]
+The eigenvalues of $X$ are $2(i-B)$. By \eqref{ends} with $v=i-B$ the squared entries at the two ends are proportional to $p_i$ and $w_i$. Their products have alternating signs, because the residues of $R_{0N}$ alternate. So they are proportional to $h_i=\pm\sqrt{p_iw_i}$. The normalisations cancel. This proves \eqref{gram}.
+
+Since $p_iw_i=h_i^2$, the terms with equal indices cancel in the numerator. So it is the sum over pairs $i<j$ of
+\begin{equation}\label{pairs}
+ \frac{|h_ih_j|}{\sigma_i^2\sigma_j^2}\Big(\frac{t_i}{t_j}+\frac{t_j}{t_i}-2(-1)^{i+j}\Big).
+\end{equation}
+If $\sigma_j\to0$, the denominator of \eqref{gram} is asymptotic to $h_j^2/\sigma_j^2$, and only pairs with $j$ survive. This gives \eqref{pole}, because $G$ is continuous in $y$. Only the bracket in \eqref{pairs} depends on $C$. The quotient $t_i/t_j$ is $D_C(j-B)/D_C(i-B)$. Let $|i-B|\le|j-B|$. Then this quotient is at least one. It is a product of factors $(C+1+a)/(C-a)$ with $0\le a<C$, and these decrease with $C$. So the bracket does not increase.
+\end{proof}
+
+\subsection{The cost at one}
+
+\begin{theorem}{A sharp uniform bound}{pi}
+For all spins $0<B\le C$ we have $\norm{G(1)}_F<\pi/2$. The constant cannot be decreased.
+\end{theorem}
+\begin{proof}
+By \cref{cost} we may take $C=B$. Then $p_i=1$ and $w_i=h_i^2$.
+
+\emph{Integral $B$.} No $\sigma_i$ is zero at $y=\pm1$. Let $S(y)=\sum_ih_i/\sigma_i$. By partial fractions $S(y)$ is a constant divided by $\prod_i\sigma_i$. Its square has double poles. If one expands it at each pole, one gets
+\[
+ S(y)^2=\sum_ih_i^2\Big(\frac1{\sigma_i^2}+\frac{H_i-H_{2B-i}}{\sigma_i}\Big),\qquad H_n=\sum_{k=1}^n\frac1k ,
+\]
+because the coefficient at the simple pole is $-h_i^2\sum_{j\ne i}\frac{2}{2(j-i)}$, and $\sum_{j\ne i}\frac1{j-i}=H_{2B-i}-H_i$. At $y=\pm1$ take the sign for which $\sigma_i=2(i-B)+1$. This is positive for $i\ge B$, where $H_i\ge H_{2B-i}$, and negative for $i<B$, where $H_i<H_{2B-i}$. So every term with a simple pole is at least zero, and $S^2\ge\sum_ih_i^2/\sigma_i^2$. With \eqref{gram} we get
+\[
+ \norm{G(1)}_F^2\le\sum_i\frac1{\sigma_i^2}<\sum_{n\in\mathbb Z}\frac1{(2n+1)^2}=\frac{\pi^2}4 .
+\]
+
+\emph{Half-odd $B$.} Now $\sigma_j=0$ for one index $j$ next to $B$. By \eqref{pole}
+\begin{equation}\label{half}
+ \norm{G(1)}_F^2=\sum_{k\ne0}\frac{\big(1-(-1)^k\rho_k\big)^2}{4k^2},\qquad\rho_k=\Big|\frac{h_{j+k}}{h_j}\Big| ,
+\end{equation}
+where $k$ runs over the indices with $0\le j+k\le2B$. The number $|h_j|$ is the largest binomial coefficient, so $\rho_k\le1$. We replace $\rho_k^2$ by one, put $\rho_k=0$ outside the range and add the missing indices. This makes the sum larger. It becomes
+\[
+ \sum_{k\ge1}\frac{1-(-1)^kc_k}{k^2},\qquad c_k=\frac{\rho_k+\rho_{-k}}2=\binom{2B+1}{B+\half+k}\bigg/\binom{2B+1}{B+\half}
+\]
+by Pascal's rule. The numbers $c_k$ are the cosine moments $\int\cos(k\theta)\dd\nu$ of the probability measure $\nu$ on $[-\pi,\pi]$ with density proportional to $(2\cos\frac\theta2)^{2B+1}$. This is the binomial formula. So the sum is the mean with respect to $\nu$ of
+\[
+ \sum_{k\ge1}\frac{1-\cos(k(\pi+\theta))}{k^2}=\frac{(\pi+\theta)(\pi-\theta)}4\le\frac{\pi^2}4 ,
+\]
+by the Fourier series of the quadratic function.
+
+\emph{The constant.} Let $B\to\infty$ through half-odd values. Then every $\rho_k$ tends to one. By dominated convergence \eqref{half} tends to the sum of $1/k^2$ over all odd integers $k$, which is $\pi^2/4$.
+\end{proof}
+
+\section{An outer spin one half}\label{short}
+
+In this section one outer spin is $\half$. Order the others as $B\le C\le D$. Use the pairs $(B,C)$ and $(\half,D)$. Here $\ell$ can be integral or half-odd. The chain $X$ of the first pair has the labels $m,\dots,B+C$ with $m=C-B$. The second pair has only the two labels $k=D\pm\half$ and the link one. So the grid has two columns. We use plus signs in both chains. Put
+\[
+ \delta=J-D,\qquad e=k-J,\qquad r=\ell+e,\qquad s=\ell-e .
+\]
+Then $r=u-J$ and $s=J+d$. In the region $r$, $s$ and $2J-s$ are integers and at least zero. If $\delta-m-\half$ is not an integer, the invariant space is zero. We divide the weights by $J$ and write
+\begin{equation}\label{w2}
+ \omega=\frac{\cD^2}J=\frac4J\ga\big(\tfrac r2\big)\ga\big(\tfrac s2\big)\ga\big(J+\tfrac{r+1}2\big)\ga\big(J-\tfrac s2\big).
+\end{equation}
+Then $q/(2J)$ runs over the positive singular values of $\sqrt{\omega_\cP}\,Z_{\cP\cS}\sqrt{\omega_\cS}$. We have to show that they are larger than $\sqrt\xi$ with
+\[
+ \xi=40-24\sqrt2,\qquad \sqrt\xi=2.4614\dots
+\]
+Except in two cases we prove the slightly larger bound $\eta=2.462$.
+
+\subsection{The block between the colours}
+
+If both sites with the same $\ell$ are in the region, they have different colours. So we can use $\ell$ as a coordinate on each colour. Then $Z_{\cP\cS}$ is a part of the matrix $I+X$, or of its transpose. The ones on the diagonal are the links between the columns.
+
+Without the limits $m\le\ell\le B+C$ the two columns are $|J-k|\le\ell\le J+k$ for $k=D\pm\half$. Their upper ends differ by one. Their lower ends differ by one or, for $J=D$, are equal. So the labels $\ell$ with two sites form an interval, and there is at most one label with a single site at each end of it. If only one site of the region exists, or none, there is no $q$.
+
+\begin{lemma}[The rank]\label{rank}
+If both columns contain all labels $m,\dots,B+C$, then the rank of $Z_{\cP\cS}$ is $2B+1$ for integral $B$ and $2B$ for half-odd $B$, and its positive singular values are at least one. Otherwise the rank is $\min(|\cP|,|\cS|)$, and the positive singular values are larger than $2/\pi$. In the second case, and in the first case for half-odd $B$, the block has a square part of this rank whose inverse is a part of $G(1)$, up to signs and a transpose.
+\end{lemma}
+\begin{proof}
+In the first case the block is $I+X$ with the eigenvalues $1+2v$, $v=-B,\dots,B$. For half-odd $B$ one of them is zero. Without the first column and the last row we get an invertible part of rank $2B$.
+
+In the second case at least one end has a single site. Let the labels $a,\dots,b$ have two sites. If both ends have a single site and the two single sites have different colours, then one colour has the labels $a-1,\dots,b$ and the other one $a,\dots,b+1$. This is $I+X$ on the labels $a-1,\dots,b+1$ without a last row and a first column, or the transpose. Otherwise one colour has exactly the labels $a,\dots,b$, and the other one has $a-1$ or $b+1$ in addition, or both. From the other colour we keep the labels $a-1,\dots,b-1$ or $a+1,\dots,b+1$. This is again such a part, and it has the size of the smaller colour.
+
+Its inverse consists of the entries of $G(1)$ for these labels. Indeed $G(1)$ is strictly triangular, and a right side at one label has no effect at this label or below. By \cref{thm:pi} the norm of this inverse is less than $\pi/2$. Finally, if a part of a matrix has the same rank, then its least positive singular value is at most that of the whole matrix.
+\end{proof}
+
+The last remark holds also after multiplication with the positive diagonal matrices $\sqrt\omega$.
+
+\subsection{Large labels}
+
+By \eqref{gamma}
+\begin{equation}\label{V}
+ \omega^2\ge V=(r+\half)(s+\half)\Big(2+\frac{r+\frac32}J\Big)\Big(2+\frac{\half-s}J\Big).
+\end{equation}
+For fixed $k$ and $J$ the logarithm of $V$ is a concave function of real $\ell$. So on an interval $V$ is least at an end.
+
+\begin{lemma}[Only small labels matter]\label{sixteen}
+If $\ell\ge16$, then $V\ge15.5$. If all labels in the region are at least $16$, then $q>2\eta J$.
+\end{lemma}
+\begin{proof}
+Put $a=r+\half$, $b=s+\half$, $c=2J-s+\half$. Then $b+c=2J+1$, and
+\[
+ V=\frac{abc\,(a+b+c)}{J^2}\ge\frac{4abc}{b+c} .
+\]
+Moreover $a+b=2\ell+1$, and $a+c=2k+1\ge2D\ge B+C\ge\ell$. All three numbers are at least $\half$. If $a\ge\ell-\half$, then $4bc/(b+c)\ge1$ gives $V\ge a\ge15.5$. If $a<\ell-\half$, then $c\ge\ell-a$ and $b\ge2(\ell-a)$, hence $bc/(b+c)\ge\frac23(\ell-a)$ and $V\ge\frac83a(\ell-a)$. For $\half\le a\le\ell-\half$ this is at least $\frac43(\ell-\half)>15.5$. Now $\sqrt{15.5}>3.93>\eta\,\pi/2$. So \cref{rank} gives the bound.
+\end{proof}
+
+\begin{lemma}[Large $B$]\label{largeB}
+If $B\ge64$, then $q>2\eta J$.
+\end{lemma}
+\begin{proof}
+Let some label $\ell<16$ occur. In the region $|e|\le\ell$. So $|\delta|\le16$ and $J\ge48$.
+
+\emph{All labels are at least $4$.} We have $(r+\half)(s+\half)\ge\half(2\ell+\half)$ and $s\le2\ell$. So \eqref{V} gives
+\begin{equation}\label{Vlow}
+ V\ge4\big(\ell+\tfrac14\big)\Big(1-\frac{\max(0,2\ell-\half)}{2J}\Big).
+\end{equation}
+For $J\ge48$ and $4\le\ell\le16$ the right side is at least $3.93^2$, because it is concave in $\ell$ and this is true at $4$ and at $16$. With \cref{sixteen} all weights $\omega$ are larger than $3.93$, and \cref{rank} gives the bound.
+
+\emph{Some label is at most $3.5$.} Then
+\[
+ m\le3.5,\qquad |e|\le4.5,\qquad|\delta|\le4,\qquad J\ge60 .
+\]
+We claim that $\omega>1.27$ everywhere and $\omega>15.9$ for $\ell\ge10$. For $\half\le\ell\le16$ the first bound follows from \eqref{Vlow}, which is least at $\ell=\half$, and for larger $\ell$ from \cref{sixteen}. At $\ell=0$ we have $k=J$ and $\omega=4(J+\half)/(\pi J)>1.27$. For the second bound we look at the ends of the interval from $\ell=10$ to $\ell=J+k$. At $\ell=10$ we have $(r+\half)(s+\half)=10.5^2-e^2\ge90$ and $s\le14.5$, hence $V\ge360\,(1-\frac{14}{120})>15.9^2$. At $\ell=J+k$ we use $V\ge4abc/(b+c)$ from the last proof with $a=2k+\half$, $b=2J+\half$ and $c=\half$. Since $k\ge63.5$ and $k\le J+4.5$, this is at least $4k-1>15.9^2$.
+
+\emph{A shifted part.} In the cases of \cref{rank} with a part of $G(1)$ we estimate this part with the weights. Put $n=B+C+1\ge129$. For $\ell\le10$
+\[
+ x_\ell^2=\frac{n^2-\ell^2}4\cdot\frac{\ell^2-m^2}{\ell^2-\frac14}\ge\frac{129^2-100}4\Big(1-\frac{3.5^2}{4.5^2}\Big)>40^2 ,
+\]
+because $\ell\ge m+1$. The product of the numbers $\max(1,x_\ell/x_{\ell+1})$ over these links is less than $1.16$. To see this, note that the first factor of $x_\ell^2$ contributes at most $129^2/(129^2-100)$ to the square of the product. The second factor increases with $\ell$ if $m>\half$, and it is constant if $m=\half$. For $m=0$ it decreases from $\frac43$ towards one and contributes at most $\frac43$. Now let the right side of \eqref{scalar} be a unit vector. The solution is at first $1/x_{\ell+1}$, and each further step multiplies the maximum of the last two values by at most $\max(1,x_\ell/x_{\ell+1})(1+\frac1{40})$. There are at most ten labels below $10$. So every entry of $G(1)$ with both labels below $10$ is less than $1.16\,(1+\frac1{40})^9/40<0.037$, and there are at most $45$ such entries. All other entries have a label with $\omega>15.9$. Hence the square of the Frobenius norm of the weighted inverse is less than
+\[
+ \frac{45\cdot0.037^2}{1.27^2}+\frac{\pi^2/4}{1.27\cdot15.9}<\frac1{\eta^2}.
+\]
+
+\emph{Two complete columns and integral $B$.} Here $m\ge|\delta|+\half$, and the singular values of $I+X$ are at least one. So it is enough that all $\omega>\eta$. For $\ell\ge\frac32$ this follows from \eqref{Vlow} and \cref{sixteen}. Since $\ga(J+\frac{r+1}2)^2\ge J$ and $\ga(J-\frac s2)^2\ge J-\frac s2+\frac14$, we also have
+\begin{equation}\label{wlow}
+ \omega\ge4\ga\big(\tfrac r2\big)\ga\big(\tfrac s2\big)\sqrt{1-\max(0,s-\half)/(2J)} .
+\end{equation}
+At $\ell=1$ we have $r+s=2$, and the product of the first two gamma quotients is at least $\ga(0)\ga(1)=2/\pi$. So $\omega>2.53$ there. The label $\ell=\half$ remains. It occurs only for $m=\half$ and $\delta=0$.
+
+In this last case \eqref{wlow} gives $\omega\ge1.9$ at $\ell=\half$, because $\ga(0)\ga(\half)=\half$. At all other labels $\omega\ge3.8$. Up to $\ell=3.5$ this follows from $\ga(\frac r2)\ga(\frac s2)\ge\ga(\half)\ga(1)=1$ and $s\le4$, and from $\ell=4$ on from the first part of this proof. Let $R=(I+X)^{-1}$. Then $\norm R\le1$. By \eqref{ends} the squared first entries $\pi_v$ of the unit eigenvectors are symmetric in $v$, and for $v\ge0$
+\[
+ \frac{\pi_{v+1}}{\pi_v}=\Big(1+\frac1{2(B+1+v)}\Big)\Big/\Big(1+\frac1{2(B-v)}\Big)<1 .
+\]
+For $B\ge64$ this gives $\pi_v>0.9\,\pi_0$ for $|v|\le5$, so $\pi_0<0.1$. Hence
+\[
+ R_{00}=\sum_v\frac{\pi_v}{1+2v}=\pi_0-\sum_{v\ge1}\frac{2\pi_v}{4v^2-1}\in[0,\pi_0],
+\]
+since $\sum_{v\ge1}\frac2{4v^2-1}=1$. We claim that $W_0\pm\eta R$ is positive definite for $W_0=\diag(1.9,3.8,3.8,\dots)$. For $|x|\le1$ we have $(3.8\pm\eta x)^{-1}\le(3.8\mp\eta x)/(3.8^2-\eta^2)$. So the first diagonal entry of $(3.8\,I\pm\eta R)^{-1}$ is at most $(3.8+0.1\,\eta)/(3.8^2-\eta^2)$. This number times $1.9$ is less than one. So we may subtract $1.9$ from the first diagonal entry of $3.8\,I\pm\eta R$, and the matrix stays positive definite. This is the claim, and it says $\norm{W_0^{-1/2}RW_0^{-1/2}}<1/\eta$. The weights on both colours are at least $W_0$. So the inverse of the weighted block has a norm less than $1/\eta$.
+\end{proof}
+
+\subsection{The remaining vertices}\label{shortfinite}
+
+By \cref{sixteen,largeB} we may assume
+\[
+ \half\le B\le63.5,\qquad0\le m<16,\qquad|\delta|\le16 .
+\]
+For given $B$, $m$ and $\delta$ the spin $D$ is still free. But if $B+C\le J+D-\half$, then the upper limits of the columns play no role. In this range the numbers $r$ and $s$ at all sites do not depend on $D$. The product of the last two factors of $V$ is a concave function of $1/J$ if $s\ge1$, and it increases with $1/J$ if $s=0$. So $V$ is at least the smaller one of its value at the first $D$ of the range and its limit $4(r+\half)(s+\half)$. We treat this whole range as one case, and every smaller $D$ as a case of its own. There are $319\,352$ cases.
+
+The program \texttt{short.py} computes at each site an integer $g$ with $g/10^5>\eta/\omega$ from \eqref{V}, with integer square roots. If $g\le63600$ everywhere, or if $g\le99999$ everywhere and the columns are complete, then \cref{rank} gives $q>2\eta J$, because $0.636<2/\pi$. Otherwise the program counts the negative eigenvalues of the matrix $\diag(g/10^5)-Z$ by an exact elimination with integers. If their number is the rank in \cref{rank}, then $\sqrt\omega Z\sqrt\omega$ has as many eigenvalues larger than $\eta$. So all positive singular values of the block are larger than $\eta$. The result is:
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+\estabhead{result} & \estabhead{cases}\\
+\midrule
+no link in the region & $2\,720$\\
+bounded by \cref{rank} & $308\,248$\\
+bounded by counting & $8\,382$\\
+not decided & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The sharp cases}
+
+The two cases that are left have $B=C=1$. They are $\delta=\half$ with $D\ge1$, and $\delta=-\half$ with $D\ge\frac32$. Put $z=-2\delta=\pm1$. In the coordinates $(\ell,e)$ the equations are $(0,0),(1,z),(2,0)$ and the sources are $(1,0),(2,z)$. The links are $x_1^2=\frac83$ and $x_2^2=\frac43$. So the block without weights is
+\[
+ \begin{pmatrix}\sqrt{8/3}&0\\1&\sqrt{4/3}\\\sqrt{4/3}&1\end{pmatrix}.
+\]
+On each link let $r_0$ and $s_0$ be the smaller one of the two values of $r$ and of $s$. By \eqref{w2} and \eqref{gamma} the product of the two weights, times $J^2$, is $(r_0+1)(s_0+1)(2J+r_0+2)(2J-s_0)$. Let $M$ be the matrix $\cS\to\cS$ that is $J^2$ times the block with weights, multiplied from the left by its transpose. Its diagonal entries are
+\[
+ \begin{array}{c|cc}
+  &M_{11}&M_{22}\\\hline
+ z=-1&40J^2+36J-20&40J^2+12J-52\\
+ z=1&40J^2+44J-16&40J^2+68J-24
+ \end{array}
+\]
+and $M_{12}^2$ is $64(J-1)(2J-1)(3J+4)^2$ for $z=-1$ and $64(J+2)(2J+3)(3J-1)^2$ for $z=1$. Since $\xi^2-80\xi+448=0$, the determinant of $M-\xi J^2$ is
+\begin{align*}
+ z=-1:&\quad(576-48\xi)J^3+(72\xi-464)J^2-576J+16,\\
+ z=1:&\quad(1216-112\xi)J^3+(40\xi+496)J^2-288J .
+\end{align*}
+We have $6<\xi<7$. For $z=-1$ and $J=\frac32+t$ all coefficients of this polynomial in $t$ are positive. For $z=1$ and $J\ge1$ it is positive as well. Moreover $M_{11}>\xi J^2$. So both eigenvalues of $M$ are larger than $\xi J^2$, and $q>2\sqrt\xi J=4\sqrt{10-6\sqrt2}\,J$. For $J\to\infty$ the matrix $M/J^2$ has the limits $80$ and $448$ of trace and determinant, and $\xi$ is the smaller eigenvalue of the limit. So the constant is attained in the limit. With \cref{sixteen,largeB} and the table this proves \cref{thm:line}.\qed
+
+For $J\ge1$ \cref{thm:line} gives $q>4.92$. For $J=\half$ the sharp bound holds by \cite{Sharp}. So \eqref{conj} is true whenever an outer spin is $\half$.
+
+\Needspace{22\baselineskip}
+\section{A forward solution on the whole rectangle}\label{forward}
+
+\subsection{Choice of the pairs}
+
+Now let $J\ge\frac32$, and let all outer spins be at least $1$. In this section we use the following pairs. The first pair is $(B,C)$ with $B\le C$ and integral $m=C-B$. The second pair is $(A,D)$ with $A\le D$ and $A\le B$, and $n=D-A$.
+\begin{itemize}
+\item Let $J$ be half-odd. Then three outer spins agree modulo one. Write them as $p\le B\le C$ and the fourth one as $t$, and put $A=\min(p,t)$ and $D=\max(p,t)$.
+\item Let $J$ be integral. We use this section only for four different outer spins that agree modulo one. Then $A<B<C<D$.
+\end{itemize}
+In both cases $A$ is the smallest outer spin, and $B$ is at least as large as the second smallest one.
+
+\begin{lemma}[A free first row]\label{free}
+A vector in the kernel of $Z_{\cP\cS}$ is determined by its values at the sources with $\ell=m$, and these values can be prescribed. So the rank of $Z_{\cP\cS}$ is the number of sources with $\ell>m$.
+\end{lemma}
+\begin{proof}
+For different spins this is \cite[Lemma 3.2]{Uniform}. We repeat the argument for half-odd $J$, because we allow equal spins. Start with $\psi_m=e_{k_0}$ at a source $(m,k_0)$ and solve
+\begin{equation}\label{march}
+ x_{\ell+1}\psi_{\ell+1}=Y\psi_\ell-x_\ell\psi_{\ell-1}+r_\ell
+\end{equation}
+with $r=0$ for all labels $k$ of the second chain. From row to row $k$ changes by at most one. So $\psi$ lives on $u\ge J+1$ and $d\ge-J+1$. We delete the values with $d>J$. They do not touch an equation in the region, because equations have $d\le J-1$. The equations in the last row $\ell=B+C$ remain. There, before the deletion, the left side of the equation is a multiple of $\prod_{i=-B}^B(\frac12Y-i)\,e_{k_0}$. If $A$ and $B$ agree modulo one, this is zero, because then all eigenvalues of $\frac12Y$ are zeros of the product. Otherwise $A=t$, $D=p\le B$. We expand in the eigenvectors of $Y$ from its top. On an eigenvalue $2v$ the product is $\pm D_B(v)/\pi$, with signs that alternate. By \eqref{ends} the value at the label $k$ is a multiple of
+\[
+ \sum_{v=-A}^A(-1)^{A-v}\binom{2A}{A+v}\,\frac{D_B(v)}{D_D(v)}\,Q(v),
+\]
+where $Q$ has degree at most $2(A+D)-k-k_0$. The quotient $D_B/D_D$ is a polynomial of degree $2(B-D)$. At an equation in the last row $k\ge B+C-J+1$, and $k_0\ge J-m+1$. So the whole polynomial has degree at most $2A+2B-k-k_0\le2A-2$. The sum is a difference of order $2A$, so it is zero.
+
+For $m=0$ there is no source in the first row, because $\ell=0$ forces $k=J$. In all cases each source with $\ell>m$ has the predecessor $(\ell-1,k)$ in $\cP$. Its equation determines the value at the source. This proves uniqueness.
+\end{proof}
+
+\begin{theorem}{One chain for each frequency}{multi}
+With $G$ from \cref{two} let
+\[
+ F^2=F(B,C;A)^2=\max_{v=-A,-A+1,\dots,A}\norm{G(2v)}_F^2 .
+\]
+Then $q\ge2\sqrt\mu/F$.
+\end{theorem}
+\begin{proof}
+Let $r$ be in the range of $Z_{\cP\cS}$. By \cref{free} there is a solution $\psi$ of $Z_{\cP\cS}\psi=r$ that is zero on the first row. Extend $r$ by zero to the rectangle, and let $\phi$ be the solution of \eqref{march} with $\phi_m=0$, without the last equation. We claim that $\phi=\psi$ on $\cS$. Both satisfy the equation of the predecessor of each source. We only have to see that $\phi$ vanishes at those neighbours of the predecessor that are not in $\cS$. The values $\phi$ spread from $(\ell,k)$ with $r\ne0$ to $(\ell+1,k)$, and then from one row to the next with a change of $k$ by at most one. So $u\ge J+1$ and $d\ge-J+1$ hold wherever $\phi\ne0$. Values of $\phi$ with $d>J$ are possible. But along every step of \eqref{march} $d$ does not decrease. So they have no influence on values with $d\le J$.
+
+Now diagonalise $Y$ on the whole second chain. On an eigenvector for $2v$ the solution is $\phi=G(2v)r$. So the map $r\mapsto\phi$ has the norm $\max_v\norm{G(2v)}\le F$. Hence
+\[
+ \norm{\cD_\cS^{-1}\psi}\le F\,\big(\min_\cS\cD^2\big)^{-1/2}\norm r\le\frac F{\sqrt\mu}\,\norm{\cD_\cP r},
+\]
+and \eqref{goal} gives the bound.
+\end{proof}
+
+It is important that no factor counts the columns. By \cref{cost} the number $F$ is explicit, and it decreases if $C$ grows.
+
+\begin{lemma}[A much larger pair]\label{long}
+Let $\rho=\lceil A\rceil$. If $B\ge4\rho^2+\rho$, then $F^2<4.2$.
+\end{lemma}
+\begin{proof}
+By \cref{cost} we may take $C=B$, so $p_i=1$ and $w_i=h_i^2$. Write $h(v)=\Gamma(2B+1)/D_B(v)$. Then $|h_i|=h(i-B)\le h(0)$. For $|v|\le A$
+\[
+ \frac{h(0)}{h(v)}\le\Theta=\prod_{j=1}^\rho\frac{B+j}{B+1-j},\qquad\log\Theta\le\sum_{j=1}^\rho\frac{2j-1}{B+1-\rho}=\frac{\rho^2}{B+1-\rho}<\frac14 .
+\]
+So $\Theta<1.29$. Let $y=2v$.
+
+If $A$ and $B$ differ modulo one, then the $\sigma_i$ are different odd integers. By partial fractions
+\[
+ \Big|\sum_i\frac{h_i}{\sigma_i}\Big|=\frac{\Gamma(2B+1)}{2\prod_i|i-B-v|}=\frac\pi2\,h(v),
+\]
+because the product is $D_B(v)|\sin\pi(B-v)|/\pi$ with $|\sin|=1$. In the numerator of \eqref{gram} we leave out the last square. The sum of $1/\sigma^2$ over all odd integers is $\pi^2/4$. So $\norm{G(y)}_F^2\le\frac{\pi^2}4\Theta^2<4.2$.
+
+If $A$ and $B$ agree modulo one, we use \eqref{pole}, where $|h_i/h_j|\le\Theta$. Mixed terms with even $i-j$ are negative, and we leave them out. So
+\[
+ \norm{G(y)}_F^2\le(1+\Theta^2)\sum_{n\ne0}\frac1{4n^2}+2\Theta\sum_{n\text{ odd}}\frac1{4n^2}=\frac{\pi^2}{12}(1+\Theta^2)+\frac{\pi^2}8\Theta<4.2 .\qedhere
+\]
+\end{proof}
+
+For $J\ge\frac52$ we have $\mu\ge\frac8\pi\cdot\frac{35}4>\frac{245}{11}$. So under the condition of \cref{long} we get $q\ge2\sqrt{245/46.2}>4.6$.
+
+\subsection{A second bound}\label{second}
+
+Suppose that no value is lost beyond $d=J$. This is the case if $J$ is integral, because then $|d|\le J-1$ on $\cS$. It is also the case if $B+C-n\le J$. Then all neighbours of sources in the rectangle belong to the region. So $F^2$ in \cref{thm:multi} can be replaced by $K$, where $K=1$ if $B-A$ is not integral, and otherwise
+\begin{equation}\label{K}
+ K=\frac14+\max_{v=-A,\dots,A}\;\sum_{\substack{u=-B,\dots,B\\u\ne v}}\frac{w(u)}{4(u-v)^2\,w(v)},\qquad w(v)=\frac{D_C(v)}{D_B(v)} .
+\end{equation}
+Indeed in the first case all eigenvalues $2u-2v$ of $Z$ on the rectangle are odd, so $\norm{Z\psi}\ge\norm\psi$. In the second case take the solution $\psi$ with first row zero. In the product of the two bases of eigenvectors $r=Z\psi$ has the coefficients $\hat r_{uv}=2(u-v)\hat\psi_{uv}$. This gives all $\hat\psi_{uv}$ with $u\ne v$. The remaining ones follow from the condition on the first row. By \eqref{ends} it says $\sum_u\sqrt{w(u)}\,\hat\psi_{uv}=0$ for each $v$, so
+\begin{equation}\label{diagonal}
+ \hat\psi_{vv}=-\sum_{u\ne v}\frac{\sqrt{w(u)}}{2(u-v)\sqrt{w(v)}}\,\hat r_{uv} .
+\end{equation}
+The Cauchy--Schwarz inequality gives $\norm\psi^2\le K\norm r^2$.
+
+\subsection{Finitely many vertices for each smallest spin}\label{finite}
+
+Fix $A$. Let $J\ge\frac52$ be half-odd, or let $J\ge3$ be integral with four different outer spins that agree modulo one. By \cref{long} we only need $B<4\rho^2+\rho$. Put $\Lambda=(57/25)^2F(B,C;A)^2$. If $q<4.56$ at a vertex, then $\mu<\Lambda$. With \eqref{mu}, \eqref{far} and $u\ge m+n$ this gives
+\begin{equation}\label{box}
+ \tfrac{28}{11}J(J+1)<\Lambda,\qquad(J+\tfrac14)\big((m+n+1)^2-h^2\big)<\Lambda .
+\end{equation}
+So for each $A$ and $B$ only finitely many $J$, $m$ and $n$ are left. This is a finite problem for every smallest spin $A$.
+
+The program \texttt{range\_count.py} lists the vertices with $A\le7$ that are left by \eqref{box} and, where it applies, by $\frac{28}{11}J(J+1)<(57/25)^2K$. For integral $J$ it uses that $n\ge m+(B-A)+1$ for different spins. It computes $F$ and $K$ with fractions. The numbers of vertices are:
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrrrrrr}
+\toprule
+$2A$&2&3&4&5&6&7&8&9&10&11&12&13&14\\\midrule
+vertices&0&0&5&27&79&184&382&776&1\,468&2\,690&4\,823&8\,305&14\,108\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together these are $32\,847$ vertices.
+
+\Needspace{9\baselineskip}
+\begin{proposition}{Counting with whole numbers}{count}
+All nonzero $q$ at these $32\,847$ vertices are larger than $4.56$.
+\end{proposition}
+\begin{proof}
+Let $M_T$ be the symmetric matrix of $8T$ with positive links. The square of the link between $(\ell-1,k)$ and $(\ell,k)$ is
+\[
+ 4x_\ell^2\,(u-J)(u+J+1)(J+d)(J+1-d)
+\]
+with $u,d$ at $(\ell,k)$, and for a link between $(\ell,k-1)$ and $(\ell,k)$ one replaces $x_\ell$ by $y_k$ and $d$ by $-d$. This follows from \eqref{block} and \eqref{gamma}. The spectrum of $M_T$ is symmetric. So the number of its negative eigenvalues is the rank $\varrho$ from \cref{free}. We have to show that $M_T+4.56$ still has $\varrho$ negative eigenvalues.
+
+Let $L=2^{18}$. Round every entry of $LM_T$ outside the diagonal down to an integer, with an integer square root, and put $\lceil4.56L\rceil+5$ on the diagonal. Each row has at most four other entries. So this integer matrix minus $L(M_T+4.56)$ is positive definite. Now eliminate row by row. Each exact step splits off the sign of one pivot and leaves a matrix with the other signs \cite{Haynsworth1968}. If $p$ is the pivot and $x_i$ are the other entries of its row, the exact step adds $-x_ix_j/p$ to the entries of the neighbours. Round these numbers down outside the diagonal. On the diagonal round up and add the number of the other neighbours. Then the new matrix minus the exact one is positive semidefinite, since it is diagonally dominant. So the number of negative pivots is at most the number of negative eigenvalues of $M_T+4.56$. The program \texttt{pivots.py} does this with whole numbers only. No pivot is zero, and in all cases it finds $\varrho$ negative pivots.
+\end{proof}
+
+With \cref{thm:line} this proves case (b) of \cref{thm:main} for half-odd $J\ge\frac52$. Case (f) for half-odd $J\ge\frac52$ follows from \cref{long}, because $B\ge s_2$. The next two sections treat integral $J$ and $J=\frac32$.
+
+\section{Integral common spin}\label{integral}
+
+Let $J\ge2$ be integral. We show cases (a), (d) and (e) of \cref{thm:main} for integral $J$, with $q\ge4.56$. Cases (b) and (f) then follow from \cref{forward}, and (c) from (d) and (e). Indeed, if all outer spins agree modulo one, then $s_3-s_2$ is an integer, and for $J\le5$ it is at most $3$ or at least $J-1$.
+
+\subsection{Two residues, or a repeated spin}
+
+The two arguments here are from \cite[Section 3]{Uniform}, with better constants. The sum of the outer spins is integral. So if they do not all agree modulo one, there are two integral and two half-odd ones. Pair them by residue. Then all eigenvalues $2u-2v$ of $Z$ are odd, and no value of $Z\psi$ is lost at the walls for $\psi$ on $\cS$. So $\norm\psi\le\norm{Z_{\cP\cS}\psi}$, and $q\ge2\sqrt\mu\ge2\sqrt{24}$.
+
+Let all outer spins agree modulo one, and let a spin $p$ be repeated. Take $(p,p)$ as the first pair. There is no source with $\ell=0$. By \eqref{ends} the bottom weights of the first chain are constant. The argument for \eqref{K} gives $K\le\frac14+\frac14\sum_{n\ne0}n^{-2}=\frac14+\frac{\pi^2}{12}$. If an eigenvalue $2v$ of the second chain does not occur in the first one, only the first term is needed. So $q\ge2\sqrt{24/1.08}$.
+
+\subsection{A large middle difference}
+
+From here on let $A<B<C<D$ be the outer spins, all in one residue class. By \cref{thm:line} we may assume $A\ge1$. Put
+\[
+ \Sigma=A+B+C+D+2,\qquad E=2\big(C(C+1)+D(D+1)-A(A+1)-B(B+1)\big).
+\]
+
+\begin{lemma}[The spread]\label{spread}
+If $E\ge2J\Sigma$, then $q\ge4.56$. This holds if $C-B\ge J-1$.
+\end{lemma}
+\begin{proof}
+If $C-B\ge J-1$, then $C-A\ge J$ and $D-B\ge J$, and $E=2(C-A)(C+A+1)+2(D-B)(D+B+1)\ge2J\Sigma$.
+
+Use the pairs $(A,B)$ and $(C,D)$ in this proof, and $\alpha=u+1$, $\beta=d$ in \cref{squares}. From \eqref{chain} one gets
+\begin{equation}\label{casimir}
+ (2\ell-1)x_\ell^2-(2\ell+3)x_{\ell+1}^2=2\ell(\ell+1)+1-(A+B+1)^2-(B-A)^2,
+\end{equation}
+and the same for $k$. So \eqref{W} becomes $W=E+2d(u+1)$. On $\cS$ we have $|d|\le J-1$ and $u+1<\Sigma$. Hence $W\ge2\Sigma$.
+
+Let $v,e,\lambda,\psi$ be as in \cref{commutator}, and $\lambda=q/2$. For integral $J$ no output is lost, so \eqref{inside} is an equality. We subtract $f(u)(R_d^*-R_d)$ from $U$. This costs at most $2\pi\lambda^2$. The entries of the rest are bounded by $|u+1-f(u)|+|d|$ times the links. By \eqref{f} this factor is at most
+\[
+ L=2J+1-\sqrt{J+\tfrac34},
+\]
+because $u+1-\sqrt{(u+1)^2-h^2}$ decreases with $u$ and $u+1\ge h+\half$. The links alone give a matrix of norm at most $2A+2C<\Sigma$. So
+\[
+ 2\Sigma\norm\psi^2\le\lambda\,\big(\min_\cP\cD^2\big)^{-1/2}L\,\Sigma\norm\psi+2\pi\lambda^2 .
+\]
+With $\norm\psi^2\ge\min_\cS\cD^2$ we get
+\begin{equation}\label{spreadbound}
+ 2\le\frac{\lambda L}{\sqrt\mu}+\frac{2\pi\lambda^2}{\Sigma\min_\cS\cD^2} .
+\end{equation}
+Here both labels $\ell$ and $k$ are at least one. So the sites of $\cP$ with $u=J$ and $|d|=J$ do not occur. By \eqref{gamma} the next values of $\cD^2$ on $\cP$ are larger by a factor of at least $g(J-2)/g(J)=2-\frac1J$ or $f(J+2)/f(J)\ge2$. With the proof of \eqref{mu}
+\begin{equation}\label{muint}
+ \mu\ge4J(J+1)\Big(2-\frac1J\Big),\qquad\min_\cS\cD^2\ge f(J+1)g(J-1)=\pi\,\ga(J+1)\,\ga(J-\half)>\pi J .
+\end{equation}
+Also $\Sigma\ge12$. Let $\lambda\le2.28$. For $J=2$ and $J=3$ the right side of \eqref{spreadbound} is less than $1.71$ and $1.59$. For $J\ge4$ we use $L\le2J$ and get at most $2.28/\sqrt{7/4}+2(2.28)^2/48<2$. This contradicts \eqref{spreadbound}. So $\lambda>2.28$.
+\end{proof}
+
+This settles $J=2$. From now on $J\ge3$.
+
+\subsection{Inverse moments}
+
+We return to the pairs $(B,C)$ and $(A,D)$, with $m=C-B$ and $n=D-A\ge m+2$. Let $U_u$ and $V_v$ be the unit eigenvectors of $X$ and $Y$ for $2u$ and $2v$.
+
+On vectors with total magnetic number zero the operator $2J_{B,z}$ acts in the coupled basis of the pair $(B,C)$ by the chain $X$ \cite[Section 2]{Uniform}. So $U_u$ is the state $|u\rangle_B|{-u}\rangle_C$, and in the same way $V_v$ is the state $|v\rangle_A|{-v}\rangle_D$. The labels $\ell$ and $k$ are the total spins of the pairs.
+
+\begin{lemma}[Inverse moments]\label{moments}
+Let $\Delta_x=m(B+C+1)$ and $\Delta_y=n(A+D+1)$. For all $u$ and $v$
+\begin{equation}\label{moment}
+ \sum_\ell\frac{U_u(\ell)^2}{\ell(\ell+1)}=\frac1{\Delta_x},\qquad\sum_k\frac{V_v(k)^2}{k(k+1)}=\frac1{\Delta_y}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Q$ be the diagonal matrix of $\ell(\ell+1)$. In the basis $U_{-B},\dots,U_B$ it is tridiagonal, with the diagonal entries $a_{u-1}+a_u+\Delta_x$ and the links $-\sqrt{a_u(a_u+\Delta_x)}$ between $u$ and $u+1$, where $a_u=B(B+1)-u(u+1)$. This is the action of $\mathbf K^2=(\mathbf J_B+\mathbf J_C)^2$ on the vectors with the magnetic numbers $u$ and $-u$. We have $a_{-B-1}=a_B=0$. Eliminate from below up to $u$. By induction the pivots are $a_{u'}+\Delta_x$. Eliminate from above down to $u$. The pivots are $a_{u'-1}+\Delta_x$. What remains at $u$ is the number $\Delta_x$. Its inverse is the diagonal entry of $Q^{-1}$.
+\end{proof}
+
+\begin{lemma}[Weights and labels]\label{weightlabels}
+Let $J\ge3$ and $m\in\{1,2\}$. Then
+\[
+ \cD^4\ge16.5\;\ell(\ell+1)\ \text{ on }\cS,\qquad\cD^4\ge2\big(m+\tfrac14\big)\,k(k+1)\ \text{ on }\cP .
+\]
+\end{lemma}
+\begin{proof}
+Put $a=u-J+\half$, $b=J+d+\half$ and $c=J-d+\half$. Then $\cD^4\ge abc\,(a+b+c)$ by \eqref{four}, and $a+b=2\ell+1$, $a+c=2k+1$, $b+c=2J+1$. On $\cS$ all three numbers are at least $\frac32$. So $ac\ge\frac32(2k-\half)=3(k-\frac14)$ and $bc\ge3(J-\frac14)$. Moreover
+\[
+ abc\,(a+b+c)\ge abc\,(a+b)=(a+b)^2\,\frac{ac\cdot bc}{ac+bc}\ge(2\ell+1)^2\;\frac32\Big(\min(k,J)-\frac14\Big).
+\]
+Since $k\ge n\ge3$ and $J\ge3$, this is at least $6\cdot\frac{11}4\,\ell(\ell+1)$. On $\cP$ the three numbers are at least $\half$. We exchange $b$ and $c$. Then $ab\ge\ell+\frac14$ and $bc\ge J+\frac14$, and the same calculation gives $2\,(\min(\ell,J)+\frac14)\,k(k+1)$.
+\end{proof}
+
+Let $r$ be in the range of $Z_{\cP\cS}$ with $\norm{\cD_\cP r}=1$, and let $\psi$ be the solution with first row zero. As in \cref{second} write $\psi=\psi'+\sum_v\eta_v\,U_v\otimes V_v$, where $\psi'$ has the coefficients $\hat r_{uv}/(2(u-v))$ with $u\ne v$, and $\eta_v=\hat\psi_{vv}$ is given by \eqref{diagonal}. We have
+\begin{equation}\label{off}
+ \norm{\cD_\cS^{-1}\psi'}\le\frac1{2\sqrt\mu}.
+\end{equation}
+For the other part the Cauchy--Schwarz inequality, \cref{weightlabels} and \eqref{moment} give
+\begin{equation}\label{diagpart}
+ \Big\|\cD_\cS^{-1}\sum_v\eta_vU_v\otimes V_v\Big\|^2\le\norm\eta\,\Big(\sum\frac{|\sum_v\eta_vU_vV_v|^2}{\cD^4}\Big)^{1/2}\le\frac{\norm\eta^2}{\sqrt{16.5\,\Delta_x}} .
+\end{equation}
+Here the sum over $k$ is done first. The vectors $V_v$ are orthonormal, so no mixed terms occur. The same argument with $k$ and $\ell$ exchanged gives, for every vector $b$ on the first chain,
+\begin{equation}\label{functional}
+ \norm{\cD_\cP^{-1}(b\otimes V_v)_\cP}^2\le\frac{\norm b^2}{\sqrt{2(m+\frac14)\,\Delta_y}} .
+\end{equation}
+It remains to estimate $\eta$.
+
+\subsection{Middle difference one or two}\label{onetwo}
+
+Put $N=2B+1$. Since $A\ge1$, we have $B\ge2$ and $N\ge5$. By \eqref{mu} $\mu\ge48$, so \eqref{off} is less than $0.073$, and $\norm r\le\norm{\cD_\cP r}/\sqrt J\le1/\sqrt3$.
+
+\emph{Difference one.} Here $w(u)$ is proportional to $(B+1)^2-u^2$. From $w(u)=w(v)-2v(u-v)-(u-v)^2$ we get
+\[
+ \sum_{u\ne v}\frac{w(u)}{4(u-v)^2w(v)}\le\frac{\pi^2}{12}+\frac{|v|}{2w(v)}\Big|\sum_{u\ne v}\frac1{u-v}\Big|\le\frac{\pi^2}{12}+\frac{1+\log2B}8\le\sqrt N .
+\]
+Indeed $w(v)\ge(B+1)^2-(B-1)^2=4B$ for $|v|\le A\le B-1$. In the sum over $u$ opposite distances cancel. So $\norm\eta\le N^{1/4}\norm r$. With $\Delta_x=2B+2>N$ the cost is at most $0.073+16.5^{-1/4}/\sqrt3<0.36$. This is less than $1/2.28=0.4385\dots$, so $q>4.56$ by \eqref{goal}.
+
+\emph{Difference two.} Here $w(u)=\big((B+1)^2-u^2\big)\big((B+2)^2-u^2\big)=z(u)^2-(B+\frac32)^2$ with $z(u)=B^2+3B+\frac52-u^2$. Write $\sqrt{w(u)}=z(u)-\epsilon(u)$. Then $0\le\epsilon(u)\le B+\frac32$, and
+\[
+ \sqrt{w(u)}=\big(z(v)-\epsilon(u)\big)-(u-v)(u+v).
+\]
+For $|v|\le B-1$ we have $z(v)\ge5B+\frac32$, and therefore $z(v)^2/w(v)\le\frac98$. In \eqref{diagonal} the bracket gives a vector of norm at most $\sqrt{9/8}\,\frac\pi{\sqrt{12}}\norm r\le\norm r\le1/\sqrt3$. In the second part the factor $u-v$ cancels. It is the vector with the entries
+\[
+ \eta''_v=\sum_ub_v(u)\,\hat r_{uv},\qquad b_v(u)=\frac{u+v}{2\sqrt{w(v)}} .
+\]
+Here the term $u=v$ may be included, because $\hat r_{vv}=0$. So $\eta''_v$ is the inner product of $r$ with $\sum_ub_v(u)U_u\otimes V_v$. By \eqref{functional} $\norm{\eta''}^2\le\sum_v\norm{b_v}^2/\sqrt{4.5\,\Delta_y}$. Moreover
+\[
+ \sum_v\norm{b_v}^2\le\sum_v\frac{NB^2}{w(v)}\le2N\sum_{i\ge1}\frac1{(i+1)(i+2)}=N,
+\]
+since $\sum_u(u+v)^2\le N\big(\frac{B(B+1)}3+v^2\big)\le4NB^2$ and $w(v)\ge B^2(i+1)(i+2)$ for $i=B-|v|\ge1$. Together the cost is at most
+\[
+ 0.073+\frac1{(16.5\,\Delta_x)^{1/4}}\Big(\frac1{\sqrt3}+\frac{\sqrt N}{(4.5\,\Delta_y)^{1/4}}\Big)<0.4385,
+\]
+because $\Delta_x=2(2B+3)\ge2N$, $\Delta_y=D(D+1)-A(A+1)\ge(B+3)(B+4)-(B-1)B\ge4N$ and $N\ge5$. So again $q>4.56$.
+
+\subsection{Middle difference three}\label{three}
+
+Now $C=B+3$. By \cref{spread} we may assume $J\ge5$. We have $A\le B-1$ and $D\ge B+4$. Put $L_D=2D+1$.
+
+We use again that $U_u$ and $V_v$ are states with magnetic numbers $u,-u$ and $v,-v$.
+
+\begin{lemma}[A change of the pairing]\label{pairchange}
+For every vector $b$ on the first chain and every $v$
+\begin{align*}
+ \norm{\cD_\cP^{-1}(b\otimes V_v)_\cP}^2&\le\frac\pi{2L_D}\norm b^2,\\
+ \norm{\cD_\cS^{-1}(U_v\otimes V_v)_\cS}^2&\le\frac\pi{2\max(L_D,4|v|+1)} .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Let $\Phi=\sum\Phi_{\ell k}|\ell,0\rangle|k,0\rangle$ be a vector of the four outer spins with magnetic number zero in both pairs, and let $E_j$ be the projection onto total spin $j$. Then $\norm{E_j\Phi}^2=\sum|\Phi_{\ell k}|^2\,\langle\ell0;k0|j0\rangle^2$. The Clebsch--Gordan coefficients with three zeros are known in closed form \cite[Section 34.3]{DLMF}. They are zero if $\ell+k+j$ is odd or the triangle inequality is violated. Otherwise, with $\cD_j$ for the weight \eqref{D} at the common spin $j$,
+\begin{equation}\label{cg}
+ \frac{\langle\ell0;k0|j0\rangle^2}{2j+1}=\frac2\pi\,\frac1{\cD_j(\ell,k)^2}.
+\end{equation}
+To see this, put $G=(\ell+k+j)/2$. The left side is
+\[
+ \binom{2G-2\ell}{G-\ell}\binom{2G-2k}{G-k}\binom{2G-2j}{G-j}\bigg/(2G+1)\binom{2G}G ,
+\]
+and $\binom{2x}x=4^x/(\sqrt\pi\,\ga(x))$. With $\ga(G)\ga(G+\half)=G+\half$ this becomes $1/\big(2\pi\,\ga(G-\ell)\ga(G-k)\ga(G-j)\ga(G+\half)\big)$.
+
+So on $\cP$ we have $\sum_\cP|\Phi|^2/\cD_J^2=\frac\pi2\norm{E_J\Phi}^2/(2J+1)$. Sites of $\cS$ belong to the even triangles for $J-1$ and for $J+1$. The function $1/\ga(t)=\frac1{\sqrt\pi}\int_0^1s^{t-1/2}(1-s)^{-1/2}\dd s$ is logarithmically convex. So $1/\cD_j^2$ is logarithmically convex in $j$, and at $j=J$ it is at most the mean of its values at $J\pm1$. Hence $\sum_\cS|\Phi|^2/\cD_J^2$ is at most $\frac\pi2$ times the mean of $\norm{E_j\Phi}^2/(2j+1)$ for $j=J\pm1$.
+
+Finally let $\Phi=\varphi\otimes\chi$ be a product of unit vectors, where $\varphi$ belongs to a representation of spin $t$. Let $\chi$ be in an irreducible representation first. Since $E_j\ge0$, we have $\br\Phi{E_j\Phi}\le\br\varphi{(\operatorname{Tr}_2E_j)\varphi}$. The partial trace $\operatorname{Tr}_2E_j$ commutes with rotations. So it is a number, and by its trace this number is $(2j+1)/(2t+1)$. Therefore
+\begin{equation}\label{trace}
+ \frac{\norm{E_j\Phi}^2}{2j+1}\le\frac1{2t+1} .
+\end{equation}
+If $\chi$ or $\varphi$ has components in several irreducible representations, $E_j$ has no entries between them, and \eqref{trace} holds with the smallest $t$. Now take $\varphi=|{-v}\rangle_D$ and for $\chi$ the state of the other three spins. This gives the bounds with $L_D$. For $U_v\otimes V_v$ we can also take $\varphi=|v\rangle_B|v\rangle_A$. It has the magnetic number $2v$, so all its components have a spin of at least $2|v|$.
+\end{proof}
+
+\begin{lemma}[The last case]\label{threelemma}
+If $C=B+3$ and $J\ge5$, then $q\ge4.56$.
+\end{lemma}
+\begin{proof}
+First $\sqrt\mu\ge20$. For $J\ge7$ this is \eqref{muint}. For $J=5$ and $6$ we have $u\ge m+n\ge8$, hence $f(u)^2\ge81-h^2$, and $g(J)g(J-1)=2J$. So $\mu\ge2J\,(81-h^2)>400$.
+
+We use $\psi=\psi'+\sum\eta_vU_v\otimes V_v$ as before. In \eqref{diagonal} split $\sqrt{w(u)/w(v)}$ into $\min(1,\cdot)$ and the excess over one. The first part costs at most $\frac\pi{\sqrt{12}}\,\mu^{-1/2}$, the vector $\psi'$ at most $\half\mu^{-1/2}$. Let
+\[
+ \tau_v^2=\sum_{u\ne v}\frac{\big(\sqrt{w(u)/w(v)}-1\big)_+^2}{4(u-v)^2}.
+\]
+The excess part of $\eta_v$ is the inner product of $r$ with a vector $b\otimes V_v$, $\norm b=\tau_v$. So \cref{pairchange} and the triangle inequality give the total cost
+\begin{equation}\label{threecost}
+ \frac1{20}\Big(\frac12+\frac\pi{\sqrt{12}}\Big)+\frac\pi2\sum_v\frac{\tau_v}{\sqrt{L_D\max(L_D,4|v|+1)}} .
+\end{equation}
+
+\emph{The sum.} There is an excess only for $|u|<|v|$. Put $i=B-|v|\ge1$, $z=2|v|$, $a=i+2$, $p=z+a$ and $Q=(a-1)a(a+1)$. Here
+\[
+ w(u)=\prod_{j=1}^3\big((B+j)^2-u^2\big),\qquad w(v)=W_1W_2W_3,\quad W_j=(i+j)(z+i+j),
+\]
+so $w(v)=Q\,p(p^2-1)$. For $v>0$ let $u=v-e$ with $1\le e\le z-1$ and $t=e(z-e)=v^2-u^2$. Then $w(u)=\prod_j(W_j+t)$. The function $\sqrt{\prod_j(W_j+t)}$ is convex for $t\ge0$. Indeed with $\xi_j=1/(W_j+t)$ its second derivative has the sign of $(\sum\xi_j)^2-2\sum\xi_j^2=4\xi_2\xi_3-(\xi_1-\xi_2-\xi_3)^2$. This is positive, because $\xi_2\le\xi_1\le\frac94\xi_2$ and $\half\xi_2\le\xi_3\le\xi_2$. So $\sqrt{w(u)w(v)}\ge w(v)+\frac t2\sum_{j<k}W_jW_k$, and
+\[
+ \big(\sqrt{w(u)}-\sqrt{w(v)}\big)^2\le t^3+t^2\sum_jW_j=t^3+t^2(3ap+2).
+\]
+We divide by $4e^2w(v)$ and sum over $e$. With $\sum_ee(z-e)^3\le z^5/20$ and $\sum_e(z-e)^2\le z^3/3$ we get
+\[
+ 4\tau_v^2\le\frac{\frac1{20}z^5+\frac13(3ap+2)z^3}{Q\,p(p^2-1)} .
+\]
+Now $L_D\ge2B+9=z+2a+5$ and $L_D(1-p^{-2})\ge(z+2a)\big(1+\frac2{3ap}\big)$, because $p\ge4$ and $a\ge3$. Also $\max(L_D,4|v|+1)\ge2z$. Put $x=a/(2B+4)$. Then $z+2a=2B+4$, and the two values $\pm v$ together contribute to the sum in \eqref{threecost} at most
+\begin{equation}\label{envelope}
+ \frac1{\sqrt{40Q}}\Big(\frac{(1-2x)^4}{(1-x)^3}+\frac{20x(1-2x)^2}{(1-x)^2}\Big)^{1/2}\le\frac{\min(1+8x,\frac85)}{\sqrt{40Q}} .
+\end{equation}
+The last step is an inequality between polynomials on $0\le x\le\half$. The program \texttt{three.py} proves it with integers on $512$ intervals. The same program sums the right side of \eqref{envelope} over $i$ with upward rounding. For $2B\le4095$ the sum is less than $0.232$. For larger $B$ the part without $x$ is less than $0.203$, and the part with $8x$ is at most $16/\sqrt{160B}<0.029$, since $a/\sqrt Q\le1/\sqrt i$. So \eqref{threecost} is less than $0.0705+\frac\pi2\cdot0.232<0.4385$.
+\end{proof}
+
+This completes the case of integral $J$.
+
+\section{Common spin three halves}\label{threehalves}
+
+In \cite[Theorem 6.14]{Fitch} we proved $q\ge3.7$ for $J=\frac32$. The proof in \cite[Appendix E]{Fitch} splits the vertices into eight regimes. In each of them it bounds the block from below by two paths and evaluates this bound in interval arithmetic up to some size, and with estimates for the tail beyond. In six regimes this already gives more than $4.56$ up to this size. We keep the notation of that appendix. In particular $n$ and $a$ are now the numbers $n_1$ and $m_1$ of the first pair, $L=1+\log n$, and $D_0,D_1,N,P_1,P_2$ and $\Lambda_c$ are as there.
+
+\begin{proposition}{The slice $J=\frac32$}{slice}
+If $J=\frac32$ and all outer spins are at least $1$, then $q>4.56$.
+\end{proposition}
+\begin{proof}
+Let $F_0,F_1$ be upper bounds for the inverse squares of the least singular values of $D_0,D_1$, and let $C_\Lambda$ be as in \cite[Corollary E.4]{Fitch}. As in \cite[Lemma E.8]{Fitch} the bound $q\ge4.56$ follows from
+\begin{equation}\label{pay}
+ \lambda_*\Big[F_0+\Big(\frac73+C_\Lambda\Big)F_1\Big]<1,\qquad\lambda_*=\Big(\frac{4.56}8\Big)^2=\Big(\frac{57}{100}\Big)^2 .
+\end{equation}
+
+\emph{What the old certificate gives.} In the old interval computation the certified lower bounds for $q$ are $10.87$, $7.12$, $4.72$ and $6.50$ in the regimes R1, R2$^+$, R2$^-$ and R4 up to $n=4000$, and $8.21$ and $4.62$ in R1c and R4c up to $n=10^5$. Beyond that, the left side of \eqref{pay} with $3.7$ in place of $4.56$ is at most $0.5189$, $0.000915$, $3\cdot10^{-6}$ and $7.03\cdot10^{-5}$ in R2$^-$, R4, R1c and R4c. Multiplied with $(4.56/3.7)^2<1.52$ these numbers stay below one. What is left are the tails $n\ge4000$ of R1 and R2$^+$, and the two families Tm and Tp.
+
+\emph{The tail of \textup{R1}.} The old estimates are $F_0\le4.22/n$, $F_1\le\frac{16}{3n}S(2a-3)$ and $C_\Lambda\le a\,(2.67L^2+12.6L+9.3)$ with $S(x)=\sum_{i\ge1}1/(i(i+x))\le\frac{\pi^2}6$. We have
+\[
+ a\,S(2a-3)\le1+\half\big(1+\log2n\big).
+\]
+For $x=2a-3\ge3$ the left side is $\half H_x+\frac3{2x}H_x$ with a harmonic number $H_x$, and $H_x/x\le H_3/3$, $H_x\le1+\log x$ and $x<2n$. For $x=0,1,2$ one checks it directly. At $n=4000$ we have $L<9.3$, and the right side is less than $6$. This gives less than $0.931$ in \eqref{pay}.
+
+\emph{The tail of \textup{R2}$^+$.} The old estimates are $F_0\le16/n$ and $C_\Lambda\le16L^2+\frac23L$. Here $a\ge\half$, $m_2=a+\half$ and $n_2\ge n+\frac32$. The path of $D_1$ has the rows $i=a+1,\dots,n-1$, and
+\begin{align*}
+ (p'_i)^2&=\tfrac3{16}(n-i-1)(n+i+1)(i+1-a)(i+1+a)\,\tfrac{2i-1}{2i+1},\\
+ (q'_i)^2&\ge\tfrac3{16}(n+2-i)(n+1+i)(i-a-1)(i+a)\,\tfrac{i+1}i .
+\end{align*}
+The lemma on tall chains \cite[Lemma E.7]{Fitch} gives
+\begin{align*}
+ F_1&\le\sum_{i=a+1}^{n-2}\frac{n-1-i}{(p'_i)^2}+\sum_{i=a+2}^{n-1}\frac{i-a-1}{(q'_i)^2}\\
+ &\le\frac{32}{3n}\sum_{j\ge2}\frac1{j(j+1)}+\frac{16}{3n}\sum_{i=a+2}^{n-1}\frac1{i(n+2-i)}\le\frac{16}{3n}+\frac{32L}{3n(n+2)} .
+\end{align*}
+The gain compared with the old estimate comes from the fact that $j=i+1-a$ starts at two. At $n=4000$ the left side of \eqref{pay} is less than $0.608$.
+
+In both tails each term has at least one factor $1/n$ and at most three logarithms. So it decreases for $n\ge4000$, because there $L>3$.
+
+\emph{The families \textup{Tm} and \textup{Tp}.} Take $\epsilon=-1$ for Tm and $\epsilon=1$ for Tp. Here the first pair has two spins $(n-1)/2$, and $n_2=n+\epsilon/2$, $m_2=\half$, $n\ge3$. For $n\ge2000$ the old estimates
+\[
+ F_0\le\frac{64L^2}{3n^2},\qquad F_1\le\frac{16}n\Big(\frac{\pi^2}6-1\Big)+\frac{32L}{3n(n+1)},\qquad C_\Lambda\le6L^2
+\]
+give less than $0.775$ at $n=2000$, and again less for larger $n$. For $3\le n\le9$ we use $\norm{\cB'(x,y)}^2\ge\br x{(D_0^{\mathsf T}D_0-\tau N^{\mathsf T}N)x}+\frac\tau{1+\tau}\norm{D_1y}^2$ with $\tau=\frac15$, where $\cB'$ is the block of $T$. Both parts are tridiagonal, and the program \texttt{slices.py} checks with fractions that after subtraction of $\lambda_*$ all their pivots are positive. For $10\le n<2000$ let $R_c$ be the squared norm of row $c$ of $D_0^{-1}$. Then
+\[
+ R_0=0,\qquad R_c=\frac{1+q_{c-1}^2R_{c-1}}{p_{c-1}^2},\qquad F_0=\sum_cR_c,\qquad C_\Lambda=\sum_cR_c\max(\Lambda_c,0),
+\]
+and $F_1$ is the sum from the lemma on tall chains. The program computes these sums with integers and rounds every term up to a multiple of $2^{-64}$. The largest value of the left side of \eqref{pay} occurs at $n=10$ for both families. It is less than $0.9645$ for Tm and less than $0.7390$ for Tp.
+\end{proof}
+
+\section{A large repeated pair}\label{energy}
+
+\subsection{The setting}\label{setting}
+
+From here to \cref{growth} let $J\ge\frac52$ be half-odd, and let the outer spins be $P,P,A,B$ with $A\le B$. We do not order the two pairs. Take $(P,P)$ as the first pair and $(A,B)$ as the second one, and put
+\[
+ M=2P+1,\qquad N=A+B+1,\qquad n=B-A .
+\]
+Since the sum of all spins is integral, $n$ is half-odd. The labels are $\ell=0,\dots,M-1$ and $k=n,\dots,N-1$, with
+\begin{equation}\label{links2}
+ x_\ell^2=\frac{(M^2-\ell^2)\,\ell^2}{4\ell^2-1},\qquad y_k^2=\frac{(N^2-k^2)(k^2-n^2)}{4k^2-1}\quad(k>n),\qquad y_n=0 .
+\end{equation}
+It is convenient to describe a site by the three numbers
+\begin{equation}\label{abc}
+ a=u-J,\qquad b=J+d,\qquad c=J-d .
+\end{equation}
+They are integers and at least zero. On $\cS$ the numbers $a,b$ are odd and $c$ is even. On $\cP$ it is the other way round. We have $u+J=a+b+c$, and \eqref{four} reads
+\begin{equation}\label{four2}
+ \cD^4\ge(a+\half)(b+\half)(c+\half)(a+b+c+\tfrac32).
+\end{equation}
+There is no source with $\ell=0$, because this would need $k=J$. Every source $(\ell,k)$ has the equation $(\ell-1,k)$ as a predecessor. So the block $\cB$ is injective.
+
+\Needspace{9\baselineskip}
+\begin{theorem}{A repeated spin}{pair}
+Let $J\ge\frac52$ be half-odd and $P,A\ge1$. Then $q\ge4.56$.
+\end{theorem}
+
+By case (b) of \cref{thm:main} for half-odd $J\ge\frac52$ (\cref{forward}) we may assume that $P$ and $A$ are larger than $7$. So
+\begin{equation}\label{start}
+ M\ge16,\qquad N\ge16+n .
+\end{equation}
+
+\subsection{An energy with a free end}
+
+In this section let $M\ge N+J$. We want to prove \eqref{goal}. Let $\psi$ live on $\cS$, and let $r=Z_{\cP\cS}\psi$ with $Z$ as in \eqref{Z}. Extend both by zero, and write $\psi_\ell$ and $r_\ell$ for their rows. The sources of the rows $\ell$ and $\ell-1$ lie at alternating labels $k$. Together they form one sequence $v_k$ for
+\[
+ k_0=\ell-J-1\le k\le\ell+J-1,
+\]
+with zeros at missing positions. Its first position $k_0$ belongs to the row $\ell-1$. For $1\le\ell\le M-1$ put
+\begin{equation}\label{energydef}
+ E_\ell=x_\ell^2\big(\norm{\psi_\ell}^2+\norm{\psi_{\ell-1}}^2\big)-x_\ell\Rs\br{\psi_\ell}{Y\psi_{\ell-1}},\qquad F_\ell=E_\ell-\half x_\ell^2|v_{k_0}|^2 .
+\end{equation}
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=1.15cm,y=1.15cm]
+ \foreach \r/\l in {0/{\ell-1},1/{\ell},2/{\ell+1}}{\draw[esPlotGrey!60] (-0.2,\r)--(9.6,\r); \node[left,esPlotInk] at (-0.35,\r) {$\l$};}
+ \draw[esPlotBlue,line width=1.1pt] (0,0)--(1,1)--(2,0)--(3,1)--(4,0)--(5,1)--(6,0)--(7,1);
+ \draw[esPlotWine,densely dashed,line width=1.1pt] (1,1)--(2,2)--(3,1)--(4,2)--(5,1)--(6,2)--(7,1)--(8,2);
+ \foreach \x in {0,2,4,6}{\fill[esPlotInk] (\x,0) circle (2.3pt); \fill[esPlotInk] (\x+2,2) circle (2.3pt);}
+ \foreach \x in {1,3,5,7}{\fill[esPlotInk] (\x,1) circle (2.3pt);}
+ \draw[esPlotBlue,line width=1.1pt] (0,0) circle (5pt); \draw[esPlotWine,line width=1.1pt] (1,1) circle (5pt);
+ \draw[esPlotBlue,fill=white,line width=.9pt] (8,0) circle (2.3pt); \draw[esPlotWine,fill=white,line width=.9pt] (9,1) circle (2.3pt);
+ \foreach \x/\l in {0/{\frac12},1/{\frac32},2/{\frac52},3/{\frac72},4/{\frac92},5/{\frac{11}2},6/{\frac{13}2},7/{\frac{15}2},8/{\frac{17}2},9/{\frac{19}2}}{\node[below,esPlotInk] at (\x,-0.28) {$\l$};}
+ \node[left,esPlotInk] at (-0.35,-0.55) {$k$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:energy}%
+\schemcap{FIG.\ \theesfig}{The sources of three rows for $J=\frac72$ and $\ell=5$. The solid line joins the sequence $v_k$ of the rows $4$ and $5$, the dashed line that of the rows $5$ and $6$. Large circles mark the free ends, where half a square is subtracted. Open circles mark the other ends, where the value is zero.}
+
+\begin{lemma}[The energy]\label{energylemma}
+$\sqrt{F_\ell}$ is a norm on the two rows $\psi_\ell,\psi_{\ell-1}$, and
+\begin{equation}\label{energysum}
+ |\psi_{\ell k}|^2\le\frac{2(\ell+J-k)}{x_\ell^2}\,F_\ell,\qquad\sqrt{F_\ell}\le\sum_{i=0}^{\ell-1}\norm{r_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{It is positive.} The form $E_\ell$ contains the links $y_k$ of $Y$ with $k\ge\ell-J$. For them $y_k\le x_\ell$. Indeed $\ell\le k+J$ and $k\le N$ and $M\ge N+J$ give
+\[
+ 4y_k^2\le N^2-k^2\le(N+J)^2-(k+J)^2\le M^2-\ell^2\le4x_\ell^2 .
+\]
+So, with $v_{\ell+J}=0$,
+\[
+ F_\ell\ge x_\ell^2\Big(\sum_k|v_k|^2-\sum_k|v_k||v_{k+1}|-\half|v_{k_0}|^2\Big)=\frac{x_\ell^2}2\sum_{k=k_0}^{\ell+J-1}\big(|v_{k+1}|-|v_k|\big)^2 .
+\]
+The half square that we subtracted is exactly the missing term at the free end. The Cauchy--Schwarz inequality for the sum of the differences from $k$ to $\ell+J$ gives the first bound in \eqref{energysum}.
+
+\emph{Without a right side it decreases.} Let $r_\ell=0$ first. The equations of the row $\ell$ determine $\psi_{\ell+1}$ for $\ell<M-1$. Put $s=x_{\ell+1}\psi_{\ell+1}$, $t=x_\ell\psi_{\ell-1}$ and $\rho=s+t-Y\psi_\ell$. All equations of the region in the row $\ell$ say $\rho=0$. The only other label at which $\rho$ can be nonzero is $k_0$, where $d=J+1$. There
+\[
+ s=0,\qquad\rho=x_\ell v_{k_0}-y_{\ell-J}v_{\ell-J} .
+\]
+From $Y\psi_\ell=s+t-\rho$ one gets
+\[
+ E_{\ell+1}-E_\ell=-(x_\ell^2-x_{\ell+1}^2)\norm{\psi_\ell}^2+\Rs\br\rho{s-t} .
+\]
+The last term is $-\Rs\overline{(x_\ell v_{k_0}-y_{\ell-J}v_{\ell-J})}\,x_\ell v_{k_0}\le\half y_{\ell-J}^2|v_{\ell-J}|^2-\half x_\ell^2|v_{k_0}|^2$. In the cut between the rows $\ell+1$ and $\ell$ the free end is at $\ell-J$, in the row $\ell$. Therefore
+\[
+ F_{\ell+1}-F_\ell\le-(x_\ell^2-x_{\ell+1}^2)\norm{\psi_\ell}^2+\half\big(y_{\ell-J}^2-x_{\ell+1}^2\big)|v_{\ell-J}|^2\le0 ,
+\]
+because $x_\ell^2$ decreases in $\ell$, $y_{\ell-J}\le x_\ell$ and $|v_{\ell-J}|\le\norm{\psi_\ell}$.
+
+\emph{With a right side.} The true row $\psi_{\ell+1}$ differs from the one above by $r_\ell/x_{\ell+1}$. In $\sqrt{F_{\ell+1}}$ this change has the norm $\norm{r_\ell}$. At the start $\psi_0=0$ and $\psi_1=r_0/x_1$, so $F_1=\norm{r_0}^2$. The triangle inequality gives the second bound.
+\end{proof}
+
+If one subtracts the whole square at the free end, the form is no longer positive in this way. If one subtracts nothing, the term $\half y^2|v|^2$ at the new end is not paid for.
+
+\subsection{The sum}
+
+On the row $\ell$ of $\cP$ or $\cS$ write $\max_\ell$ and $\sum_{k\in\cS_\ell}$ for the maximum and the sum over the labels $k$. Put
+\begin{equation}\label{IT}
+ I_\ell=\sum_{i=0}^{\ell-1}\max_{k\in\cP_i}\cD_{ik}^{-2},\qquad T_\ell=\sum_{k\in\cS_\ell}\frac{2(\ell+J-k)}{\cD_{\ell k}^2}.
+\end{equation}
+The Cauchy--Schwarz inequality in the second bound of \eqref{energysum} gives $F_\ell\le I_\ell\norm{\cD_\cP r}^2$. So
+\begin{equation}\label{price}
+ \norm{\cD_\cS^{-1}\psi}^2\le\norm{\cD_\cP r}^2\sum_{\ell=1}^{M-1}\frac{T_\ell I_\ell}{x_\ell^2}.
+\end{equation}
+
+\begin{lemma}[The price]\label{pricelemma}
+The sum in \eqref{price} is less than $(25/57)^2=0.1923\dots$.
+\end{lemma}
+\begin{proof}
+We may take all positive half-odd labels $k$ of the triangle in \eqref{IT}. This makes the sums larger. By \eqref{start} $h=J+\half\le M-16$ and $M\ge19$.
+
+\emph{An estimate for all $M$.} On the row $\ell$ the sources are $k=\ell+J-1-2j$ with $0\le j<\min(\ell,h)$. There $a=2\ell-1-2j$, $b=2j+1$ and $c=2h-2-2j$. By \eqref{four2}
+\begin{equation}\label{Tsum}
+ T_\ell\le\sum_{j=0}^{\min(\ell,h)-1}\frac{2(2j+1)}{\sqrt{(2\ell-2j-\half)(2j+\frac32)(2h-2j-\frac32)(2\ell+2h-2j-\half)}} .
+\end{equation}
+Put $m=\min(\ell,h)$ and $m'=\max(\ell,h)$. The sum is at most $\sqrt{m/m'}$ times the sum for $\ell=h=m$, as one sees from the first factor if $\ell>h$ and from the third one if $h>\ell$. For $\ell=h=m$ put $i=m-j$. Since $(2j+1)^2\le(2j+\frac32)(4m-2j-\half)$, the sum is at most
+\[
+ \sum_{i=1}^m\frac2{\sqrt{(2i-\half)(2i-\frac32)}}\le\frac4{\sqrt3}+\sum_{i=2}^m\frac1{i-1}\le3.31+\log m .
+\]
+For $I_\ell$ we use $\cD^2\ge J$ in the first $h$ rows and $\cD^2\ge(u+1)/2\ge(i+1)/2$ in the later ones. So $I_\ell\le\frac65+2\max(0,\log(\ell/h))$, and $I_\ell\sqrt{m/m'}\le2$. With $1/x_\ell^2\le4/(M^2-\ell^2)$ and partial fractions
+\[
+ \sum_{\ell=1}^{M-1}\frac{T_\ell I_\ell}{x_\ell^2}\le\frac{4\,(3.31+\log M)(1+\log2M)}M .
+\]
+At $M=2400$ this is less than $0.176$, and it decreases.
+
+\emph{$178\le M\le2400$.} The program \texttt{energy.py} computes upper bounds for $T_\ell$ and $I_\ell$ from \eqref{Tsum} and \eqref{four2} with integer square roots. In the row $i$ of $\cP$ the product in \eqref{four2} is logarithmically concave in $k$, so its least value is at an end. For all $h,\ell\le2400$ the product of the bounds, with the factor $\sqrt{m/m'}$, is less than $1.704$. With $\log2M$ replaced by the number of binary digits of $2M$ this is enough from $M=178$ on.
+
+\emph{$19\le M<178$.} Here the program sums \eqref{price} with the exact weights \eqref{D}. The values of $\ga$ at integers and at half-odd numbers are rational multiples of $1/\sqrt\pi$ and $\sqrt\pi$. So $\cD^2$ is a rational multiple of $\pi$ on $\cS$ and of $1/\pi$ on $\cP$. With $3.14<\pi<\frac{22}7$ and upward rounding the largest sum is less than $0.1614$, at $M=21$ and $h=5$.
+\end{proof}
+
+This proves \cref{thm:pair} for $M\ge N+J$. The estimate for all $M$ also shows $q\ge c\sqrt M/(1+\log M)$ there, for $J\ge\frac52$ and without \eqref{start}.
+
+\section{Two inverse cubic terms}\label{cubic}
+
+We keep the setting of \cref{setting}. In this section and the next one let $M<N+J$. We use \cref{squares} with plus signs in both chains. So we alternate the signs on one axis.
+
+\subsection{The differences of the links}
+
+Put $z=\ell+\half$ and $w=k+\half$. Division in \eqref{links2} gives for $\ell\ge1$ and, if $n\ge\frac32$, for all $k$
+\begin{equation}\label{diff}
+\begin{aligned}
+ 2(x_\ell^2-x_{\ell+1}^2)&=z+\frac{M^2-\frac14}{4z(z^2-1)},\\
+ 2(y_k^2-y_{k+1}^2)&=w-\frac{(N^2-\frac14)(n^2-\frac14)}{w(w^2-1)} .
+\end{aligned}
+\end{equation}
+For $n=\half$ the second difference is $w$ for $k>\half$, and $-2y_{3/2}^2$ at $k=\half$. So in all cases $2(y_k^2-y_{k+1}^2)\le w$.
+
+Let $v,e,\lambda,\psi$ be as in \cref{commutator}, with $\lambda=q/2$. We show that $\lambda\le2.28$ is impossible.
+
+\subsection{A large difference of the pairs}
+
+Let $N-M\ge4H$. Take $\alpha=u+J+2$ and $\beta=d-J-1$. By \eqref{casimir} and the same formula for $k$, \eqref{W} becomes
+\[
+ W=N^2+n^2-M^2+2d(u+1)-2H(y_k^2-y_{k+1}^2)\ge(H+4)(M+N) .
+\]
+Here we used $d\ge1-J$ on $\cS$, $u+1<M+N$ and $w\le N$. From $U$ we subtract $f(u)(R_d^*-R_d)$. By \eqref{f} $|\alpha-f|\le2H$ and $|\beta|\le2H$ on the equations, and the links give a matrix of norm less than $M+N$. As in the proof of \cref{spread}
+\begin{equation}\label{largediff}
+ H+4\le\frac{4H\lambda}{\sqrt\mu}+\frac{2\pi\lambda^2}{(M+N)J} .
+\end{equation}
+For $\lambda\le2.28$ the right side is less than $7.2$, by \eqref{mu} and $M+N\ge32.5$. This is a contradiction, since $H\ge\frac72$.
+
+\subsection{The weight}\label{weight}
+
+Now we may assume $M-N\le h$ and $N-M\le4H$. In the rest of this section let $n\ge\frac32$. So we treat the range
+\begin{equation}\label{domain}
+ M\ge16,\qquad N\ge17.5,\qquad M-N\le h,\qquad N-M\le4H .
+\end{equation}
+Take $\alpha=u+J+1$ and $\beta=H-d$. Then
+\begin{equation}\label{Wold}
+ W=2(k+H)(x_\ell^2-x_{\ell+1}^2)-2\ell(y_k^2-y_{k+1}^2).
+\end{equation}
+Since $k+H=w+h$ and $n^2-\frac14\ge2$, \eqref{diff} gives $W\ge W_0$ with
+\begin{equation}\label{W0}
+\begin{gathered}
+ W_0=d_0+p\,(M^2-\tfrac14)+t\,(N^2-\tfrac14),\\
+ d_0=h\ell+\half(w+h),\qquad p=\frac{w+h}{4z(z^2-1)},\qquad t=\frac{2\ell}{w(w^2-1)} .
+\end{gathered}
+\end{equation}
+So the weight has two terms that decrease like the inverse third power of $z$ and of $w$. Both are needed. Without the second one the estimate fails for small $w$.
+
+Let $U_0$ be $U$ with $\alpha-f$ in place of $\alpha$. On the equations $0\le\alpha-f\le2H$ and $0\le\beta\le2H$ by \eqref{f}. Let $b_{ij}$ be the modulus of the entry of $U_0$ between the equation $i$ and the source $j$, and put $\rho=\sqrt{2\ell+1}$ with the label $\ell$ of the site. Let $K=2M+N$.
+
+\begin{lemma}[Rows and columns]\label{rows}
+For each equation $i$ and each source $j$
+\begin{equation}\label{rowsum}
+ \sum_jb_{ij}\frac{\rho_j}{\rho_i}\le2HK,\qquad\sum_ib_{ij}\frac{\rho_i}{\rho_j}\le2HK .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The coefficient of a link along $\ell$ is $\pm(\alpha-f+\beta)$, and that of a link along $k$ is $\pm(\alpha-f-\beta)$. So they are at most $4H$ and $2H$. For the two links along $\ell$ at a given site, with the quotients of $\rho$,
+\[
+ x_\ell\sqrt{\frac{2\ell-1}{2\ell+1}}\le\frac{M\ell}{2\ell+1},\qquad x_{\ell+1}\sqrt{\frac{2\ell+3}{2\ell+1}}\le\frac{M(\ell+1)}{2\ell+1} .
+\]
+Together this is at most $M$. Each link along $k$ is at most $N/2$.
+\end{proof}
+
+\begin{lemma}[Two local inequalities]\label{site}
+In the range \eqref{domain} at every source $j$
+\begin{equation}\label{local}
+ W_0\,\cD_j^2\ge4.6\,HK,\qquad W_0\ge2.6\sum_i\frac{b_{ij}\,\rho_i}{\cD_i^2\,\rho_j} .
+\end{equation}
+\end{lemma}
+
+We prove this in \cref{proofsite}. It finishes the case $n\ge\frac32$. Let $\cE=\sum_\cS W|\psi|^2$. Since $\sum|\psi|^2/\cD^2=1$, the first inequality gives $\cE\ge4.6HK$. By the Cauchy--Schwarz inequality with the weights $\rho$, \eqref{rowsum} and the second inequality
+\[
+ \norm{\cD_\cP^{-1}U_0\psi}^2\le2HK\sum_j|\psi_j|^2\sum_i\frac{b_{ij}\rho_i}{\cD_i^2\rho_j}\le\frac{2HK}{2.6}\,\cE .
+\]
+With \eqref{inside} and \cref{commutator} we get $\cE\le\lambda\sqrt{2HK\cE/2.6}+2\pi\lambda^2$, hence
+\[
+ 1\le\lambda\sqrt{\frac2{2.6\cdot4.6}}+\frac{2\pi\lambda^2}{4.6\,HK} .
+\]
+For $\lambda\le2.28$, $H\ge\frac72$ and $K\ge49.5$ the right side is less than $0.975$. So $\lambda>2.28$.
+
+\subsection{Proof of the local inequalities}\label{proofsite}
+
+We use the numbers \eqref{abc}. At a source $\ell=(a+b)/2$, $w=(a+c+1)/2\ge2$ and $h=(b+c+1)/2\ge3$. Let $\cD_*^2$ be the minimum of $\cD^2$ over the source and its neighbours in the region. By \eqref{rowsum} both inequalities in \eqref{local} follow from
+\begin{equation}\label{rough}
+ W_0\,\cD_*^2\ge5.2\,HK .
+\end{equation}
+Put $R=\min(M,N)$. Then $R\ge16$ and $K\le3R+4H$.
+
+\emph{Large sites.} Let $T=\max(z,w,h)\ge50\,000$ and $s=\min(z,w,h)$. The three numbers $a+\half$, $b+\half$, $c+\half$ have the pair sums $2z$, $2w$, $2h$. So the middle one is at least $s$ and the largest one at least $T$. At a neighbour each of them changes by one, and their sum is at least $2T-1$. So \eqref{four2} gives
+\begin{equation}\label{Dstar}
+ \cD_*^2\ge\sqrt{\half(s-1)(T-1)(2T-1)}\ge\half T\sqrt s .
+\end{equation}
+We also have $d_0\ge hz$, $H\le\frac76h$, $p\ge T/(4z^3)$ and $t\ge4z/(3w^3)$. For the third one note $w+h\ge z$. Hence
+\begin{align*}
+ \frac{d_0\cD_*^2}{H^2}&\ge\frac{18}{49}\,z\sqrt s\,\frac Th,\\
+ \frac{\sqrt{d_0(p+t)}\,\cD_*^2}H&\ge\frac{3\sqrt T}{14}\cdot\frac Tz\sqrt{\frac sh}\sqrt{1+\frac{16z^4}{3Tw^3}}\ge\frac{3\sqrt T}{14} .
+\end{align*}
+The last step is clear for $s=z$ and $s=h$. For $s=w$ the square of the factor after the first fraction is at least $16z^2/(3w^2)$ by $h\le T$, and $z\ge w$.
+
+Suppose first that not $s=z<36$. Then either $s\ge36$, or $s<36$ is $w$ or $h$ and $z\ge T-36$ by the triangle inequality. So the first number above is larger than $79$, and the second one is larger than $47$. We use half of $d_0$ for the part $5.2\cdot4H^2$ of the right side of \eqref{rough}. The other half and $0.99(p+t)R^2$ give the part $5.2\cdot3HR$ by the inequality of the means.
+
+Now let $s=z<36$. Then $1\le\ell\le35$ and $|w-h|\le z$, so $h\ge T-36$. At a neighbour the first two factors in \eqref{four2} are at least $\half$, and their sum is at least $2\ell-1$. So their product is at least $(4\ell-3)/4$. The other two factors are at least $1.99h$. Hence
+\[
+ \frac{\cD_*^2}h\ge v=1.99\sqrt{\frac{4\ell-3}4},\qquad\frac{d_0}h\ge\ell+0.999,\qquad\frac ph\ge p_0=\frac{0.499}{z(z^2-1)} .
+\]
+For these $35$ values of $\ell$ the program \texttt{pair.py} checks
+\[
+ v\big(\ell+0.999+p_0(16^2-\tfrac14)\big)\ge5.2\cdot4.01,\qquad32\,v\,p_0\ge5.2\cdot\frac3{40\,000} .
+\]
+Since $H(48+4H)/h^2<4.01$ and $H/h^2<1/40\,000$, this is \eqref{rough} at $R=16$, and by differentiation for all larger $R$.
+
+\emph{The remaining sites.} Here $a,b,c<10^5$. We divide the set of these triples into boxes and use fractions only. In a box take the lower ends for $\ell,w,h$ in $d_0$, $p$ and $t$, and the upper ends in the denominators and for $H$. Bound $\cD_*^2$ by \eqref{four2} at the smallest triple and its neighbours, and the square root from below. Then \eqref{rough} with $K=3R+4H$ is a quadratic inequality in $R\ge16$. If it fails, divide the box into two parts. The program finds $3\,773$ boxes in which the inequality holds, and $1\,134$ single triples in which this argument does not decide. Their largest values are $a=23$, $b=21$, $c=640$. For each of them it checks the two inequalities \eqref{local} with the exact weights \eqref{D} and $3.14<\pi<\frac{22}7$. Both have the form
+\[
+ d_0+p(M^2-\tfrac14)+t(N^2-\tfrac14)\ge\kappa M+\kappa'N
+\]
+with rational $\kappa,\kappa'$. The minimum of the difference over \eqref{domain} is found exactly, since it is a convex quadratic function with separate variables. It is never negative. This proves \cref{site}.\qed
+
+\section{A square on every diagonal}\label{diagonals}
+
+\subsection{Where the estimate fails}
+
+Let $n=\half$. Then the second cubic term in \eqref{W0} is missing. At $k=\half$ the weight is large, because there $y_k=0$. But a few sites further on there is no gain. The local estimate really fails. Take $M=2h^2$, $N=M+\half$, and the source with $a=3$, $c=0$, so $\ell=h+1$ and $k=\frac32$. For $h\to\infty$ one finds $W/h^2\to2$ and $\cD^2/h\to3$, and $W\cD^2/(HK)\to1$. This is less than $4.6$. Here $A=P$ and $B=P+\half$, so three outer spins are equal.
+
+In \eqref{inside} we left out a square outside the region. We now bring such squares into the region.
+
+\subsection{A multiplier with two arguments}
+
+Let $M\ge16$, $N\ge16.5$, $M-N\le h$ and $N-M\le4H$. We write the sources as
+\[
+ a=2i+1,\qquad c=2j,\qquad\ell=h+i-j,\qquad k=i+j+\half\qquad(i,j\ge0,\;j<h),
+\]
+and $p_{ij}=\psi_{\ell k}$, extended by zero. Here we use the signs $X-Y$ in $Z$. For $0\le j<h$ put
+\[
+ F_{ij}=x_\ell\,p_{ij}-y_k\,p_{i-1,j},\qquad G_{ij}=y_k\,p_{ij}-x_\ell\,p_{i-1,j},
+\]
+and $G_{i,h}=0$. Both expressions contain the same two links, in the opposite order. So
+\begin{equation}\label{swap}
+ |F_{ij}|^2-|G_{ij}|^2=(x_\ell^2-y_k^2)\big(|p_{ij}|^2-|p_{i-1,j}|^2\big).
+\end{equation}
+At the equation $(\ell-1,k)$ the value of $Z\psi$ is $F_{ij}-G_{i,j+1}$, and $(R_d^*-R_d)\psi$ is $F_{ij}+G_{i,j+1}$. There $u-J=2i$ and $J-d=2j+1$. With $j=-1$ we get the output outside the region at $d=J+1$.
+
+Put
+\begin{equation}\label{eta}
+ \eta_j=\frac2{(j+1)(j+2)},\qquad t_j=\frac2{j+1}-\frac2{h+1},\qquad\theta=\begin{cases}\half&N>M\\0&N<M\end{cases},\qquad s_j=\frac{2\theta j}{j+1} .
+\end{equation}
+Then $t_j-t_{j+1}=\eta_j$ and $s_{j+1}-s_j=\theta\eta_j$. Note that $N$ is half-odd and $M$ is an integer. At the equation with $u-J=2i$ and $J-d=2j+1$ we take
+\begin{equation}\label{newab}
+ \alpha=2i+2h-t_{j+1},\qquad\beta=2j+2-s_{j+1} .
+\end{equation}
+These are the old coefficients $u+J+1$ and $H-d$ minus small corrections. Now $\alpha$ depends on both $u$ and $d$.
+
+\begin{lemma}[The new weight]\label{newweight}
+Let $v_x=x_\ell^2-x_{\ell+1}^2$, $v_y=y_k^2-y_{k+1}^2$, $\tau_i=\frac1{2i+1}$ and $\nu_i=\frac1{2i+2}$. With \eqref{newab} the inequality \eqref{inside} holds if $W$ is replaced by
+\begin{equation}\label{Vweight}
+ V=W-(t_j+s_j)v_x+(t_j-s_j)v_y+\eta_j\big[(\tau_i-\theta)x_\ell^2+(\theta-\nu_i)y_{k+1}^2\big],
+\end{equation}
+where $W$ is \eqref{Wold}.
+\end{lemma}
+\begin{proof}
+At the outside output $\beta=0$ and $\alpha=2i+2h-t_0>0$. So leaving it out makes the right side of \eqref{inside} larger, as before. The correction of $\alpha$ changes $\Rs\br{Z\psi}{U\psi}$ by
+\[
+ -\sum_{i}\sum_{j\ge-1}t_{j+1}\big(|F_{ij}|^2-|G_{i,j+1}|^2\big)=\sum_{i}\sum_{j\ge0}\Big(-t_j\big(|F_{ij}|^2-|G_{ij}|^2\big)+\eta_j|F_{ij}|^2\Big).
+\]
+Here $F_{i,-1}=0$, and the links $x_M$ and $y_N$ beyond the rectangle are zero. If $i$ increases by one, $\ell$ and $k$ increase by one. So by \eqref{swap} the first term gives the weight $-t_j(v_x-v_y)$ at $p_{ij}$. For the second one we use
+\[
+ |F_{ij}|^2\ge\tau_i\,x_\ell^2|p_{ij}|^2-\frac{\tau_i}{1-\tau_i}\,y_k^2|p_{i-1,j}|^2\quad(i\ge1),\qquad|F_{0j}|^2=x_\ell^2|p_{0j}|^2 .
+\]
+Since $\tau_{i+1}/(1-\tau_{i+1})=\nu_i$, this gives the weight $\eta_j(\tau_ix_\ell^2-\nu_iy_{k+1}^2)$. The coefficient $\beta$ depends only on $d$, so \eqref{W} applies. Its correction gives
+\[
+ -s_{j+1}(x_\ell^2-y_{k+1}^2)+s_j(x_{\ell+1}^2-y_k^2)=-s_j(v_x+v_y)-\theta\eta_j(x_\ell^2-y_{k+1}^2).\qedhere
+\]
+\end{proof}
+
+The choice of $\theta$ has a simple reason. For $n=\half$ we have $4y_{k+1}^2=N^2-(k+1)^2$. In \eqref{Vweight} the part with $N^2-M^2$ is $\frac14\eta_j(\theta-\nu_i)(N^2-M^2)$, and this is at least zero in both cases. So below we may replace $N^2$ by $M^2$ in $y_{k+1}^2$.
+
+\subsection{One inequality is enough}
+
+The coefficients $\alpha-f$ and $\beta$ still lie between $0$ and $2H$ on the equations. Indeed $0\le t_{j+1},s_{j+1}\le1$ there, and $\alpha-f\ge J-\frac32$ by \eqref{f}. So \eqref{rowsum} holds as before. For a source $j$ let $S_j=\sum_ib_{ij}\rho_i/(\cD_i^2\rho_j)$ with the new $U_0$. We claim that at every source
+\begin{equation}\label{young}
+ V\ge1.3\,S_j+\frac{2HK+33}{\cD_j^2},
+\end{equation}
+up to finitely many vertices that we treat separately. This excludes $\lambda\le2.28$. Put $\cE'=\sum_jS_j|\psi_j|^2$. As in \cref{weight} the right side of \eqref{inside} is at most
+\[
+ \lambda\sqrt{2HK\cE'}+2\pi\lambda^2\le1.3\,\cE'+\frac{\lambda^2HK}{2.6}+2\pi\lambda^2<1.3\,\cE'+2HK+33 .
+\]
+By \eqref{young} and $\sum|\psi|^2/\cD^2=1$ the left side is at least the last number. This is a contradiction.
+
+By \eqref{rowsum} we have $S_j\le2HK/\cD_*^2$. Also $K\le3M+4H$ and $33\le0.2HK$. So \eqref{young} follows from
+\begin{equation}\label{onecost}
+ V\,\cD_*^2\ge4.8\,H(3M+4H).
+\end{equation}
+
+\begin{lemma}[A lower bound for the new weight]\label{gainlemma}
+Let $T=\max(z,w,h)$. Then
+\begin{equation}\label{gain}
+ V\ge\frac{hz}6+\frac{TM^2}{12z^3}+\frac{M^2}{16\,(i+1)^2(j+1)^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We always may use $v_y\le w/2$, because its coefficient in $V$ is $-(2\ell-t_j+s_j)\le0$. Also $t_j+s_j\le2$ and $s_j\le1$. Put $P_0=(w+h-1)/(4z(z^2-1))$ and $\Delta_i=\tau_i-\nu_i=1/((2i+1)(2i+2))$. With \eqref{diff} the first three terms of $V$ are at least $(h-1)z+P_0(M^2-\frac14)$. The bracket in \eqref{Vweight} is $\Delta_ix_\ell^2+(\theta-\nu_i)(y_{k+1}^2-x_\ell^2)$ with $|\theta-\nu_i|\le\half$. After replacing $N$ by $M$ we have $4(y_{k+1}^2-x_\ell^2)=\ell^2-(k+1)^2-(M^2-\ell^2)/(4\ell^2-1)$. So
+\begin{align}
+ V\ge{}&(h-1)z+P_0\big(M^2-\tfrac14\big)+\frac{\eta_j\Delta_i}4(M^2-\ell^2)\notag\\
+ &-\frac{\eta_j}8\Big(\big|h-2j-\tfrac32\big|\big(h+2i+\tfrac32\big)+\frac{M^2}{4\ell^2-1}\Big).\label{coarse}
+\end{align}
+We have $(h-1)z\ge\frac23hz$. From $\ell\le h+i\le h(i+1)$ we get $\Delta_i\ell^2\le\half hz$, which costs $\frac18hz$. Further $|h-2j-\frac32|\le h$ and $h+2i+\frac32\le2z+2j+\half$, and $\eta_j(2z+2j+\half)\le3z$. This costs $\frac38hz$. So $\frac16hz$ is left. Next, $w+h\ge4$ and $w+h\ge T$ give $P_0(M^2-\frac14)\ge0.186\,TM^2/z^3$. The last term in \eqref{coarse} is at most $\frac3{32}TM^2/z^3$, since $4\ell^2-1=4z(z-1)\ge\frac43z^2$. The difference is at least $\frac1{12}TM^2/z^3$. Finally $\eta_j\ge(j+1)^{-2}$ and $\Delta_i\ge\frac14(i+1)^{-2}$.
+\end{proof}
+
+The third term in \eqref{gain} is the new square. It is large where $i$ and $j$ are small, and this is the corner where the old weight was too small.
+
+\subsection{Checking}
+
+\emph{Large sites.} Let $T\ge10^{10}$ and $s=\min(z,w,h)$. Then $\cD_*^2\ge\half T\sqrt s$ as in \eqref{Dstar}, and this is true also for $s=1$.
+
+Let $z\ge1000$. We use $\frac1{12}hz$ for the part $19.2\,H^2$ of the right side of \eqref{onecost}. This works because $\frac1{24}zT\sqrt s/h>19.2\cdot(\frac76)^2$. The other $\frac1{12}hz$ and the second term in \eqref{gain} give, with the inequality of the means, at least
+\[
+ \frac T{14z}\sqrt{\frac{sT}h}\;MH .
+\]
+This is more than $14.4\,MH$ if $s=z$, $s=h$ or $s\ge50\,000$. If $s=w<50\,000$, we use the third term instead of the second one. Since $(i+1)(j+1)\le w^2$, we get at least $\frac3{14\sqrt{12}}\sqrt{z/h}\,T\,w^{-3/2}\,MH>14.4\,MH$, because $|z-h|\le w$.
+
+Let $z<1000$. Then $h,w\ge10^{10}-1000$ and $j\ge h-1000$. So $\eta_j<3/h^2$, and \eqref{coarse} gives $V/h\ge0.99z+p_1(M^2-\frac14)$ with $p_1=0.49/(z(z^2-1))$. As before $\cD_*^2/h\ge v$. The program \texttt{corner.py} checks for $1\le\ell\le999$
+\[
+ v\big(0.99z+p_1(16^2-\tfrac14)\big)\ge4.8\cdot4.01,\qquad32\,v\,p_1\ge14.4\cdot2\cdot10^{-10}.
+\]
+This gives \eqref{onecost} for $M=16$ and then for all larger $M$.
+
+\emph{The remaining sites.} The three integers $i$, $j$ and $h-j$ are at most $10^{10}$. We divide into boxes again and use \eqref{coarse} and \eqref{onecost}. There are $20\,807$ boxes in which the inequality holds, and $4\,751$ single triples. At these triples the program checks \eqref{young} with the exact $V$ and the exact weights. First it replaces $N$ on the right side by $M$ or $M+4H$. If this is not enough, it goes through all possible values of $2(N-M)$ and all integers $M$, up to the point from which on the quadratic function increases. In this way it finds a list of $7\,508$ vertices. It contains every vertex at which \eqref{young} fails at some site:
+\begin{center}\small
+\begin{tabular}{l|rrrrrrrr}
+\toprule
+$h$&3&4&5&6&7&8&9&10\\\midrule
+vertices&637&933&1182&1234&1256&1097&820&349\\
+largest $M$&121&133&138&136&113&65&67&67\\
+\bottomrule
+\end{tabular}
+\end{center}
+At these vertices we count eigenvalues as in \cref{prop:count}, now with $L=2^{72}$. The number of levels above $4.56$ is the rank of the block in all cases. The elimination runs through $3\,593\,048$ sites. This proves \cref{thm:pair}.\qed
+
+\medskip
+For repeated spins and half-odd $J\ge\frac52$ the sharp bound follows from \cref{thm:pair,thm:line}. With \cref{prop:slice}, \cref{forward,integral} and the known cases $J=\half$ and $J=1$ the proof of \cref{thm:main} is complete. For equality note that all bounds for $J\ge1$ are larger than $q_*$: for $J=1$ the bound in \cite[Theorem 6.12]{Fitch} is $4.558$. For $J=\half$ the minimum occurs only at $(\half,1,1,1)$ \cite[Theorem 1.1]{Sharp}.
+
+\section{Growth with the repeated spin}\label{growth}
+
+We prove \cref{thm:grow}. In this section $x\lesssim y$ means $x\le Cy$ with a constant $C$ that does not depend on the spins, and $x\asymp y$ means $x\lesssim y\lesssim x$. We do not use \eqref{start} or any computer check. For $P=\half$ the claim follows from $q\ge10^{-12}$ \cite{Uniform}. So let $P\ge1$. The other two spins are arbitrary.
+
+Let $\lambda=q/2$. We may assume $\lambda\le M$. If $M\ge N+J$, the estimate for all $M$ in the proof of \cref{pricelemma} gives $\lambda\gtrsim\sqrt M/(1+\log M)$. If $N-M\ge4H+M^{1/4}$, the argument for \eqref{largediff} holds with $H+4+M^{1/4}$ on the left side. So $M^{1/4}\lesssim\lambda+\lambda^2/M\lesssim\lambda$. Hence let
+\begin{equation}\label{mid}
+ M-N\le h,\qquad N-M\le4H+M^{1/4}.
+\end{equation}
+
+\emph{Two sums.} Use the multiplier of \cref{weight} if $n\ge\frac32$, and \eqref{newab} if $n=\half$. Write $W$ also for $V$ in the second case. The identities did not use the size of $N-M$. Neighbouring values of $\cD$ have bounded quotients, and the coefficients are at most $2H$. So $\cD_\cP^{-1}U_0\cD_\cS$ has a norm $\lesssim H(M+N)\lesssim h(M+h)$. With \cref{commutator} and $\lambda\le M$ we get for the vector $\psi$ of a singular pair
+\begin{equation}\label{twosums}
+ \sum_\cS\frac{|\psi|^2}{\cD^2}=1,\qquad\sum_\cS W|\psi|^2\lesssim\lambda\,h\,(M+h).
+\end{equation}
+We claim that at every source
+\begin{equation}\label{away}
+ \frac{W\cD^2}{h(M+h)}\gtrsim M^{1/4}.
+\end{equation}
+Then the first sum in \eqref{twosums} is $\lesssim M^{-1/4}\lambda$, and the theorem follows.
+
+\emph{Most sites.} Let $T=\max(z,w,h)$ and $s=\min(z,w,h)$. By \eqref{four2} $\cD^2\gtrsim T\sqrt s$. By \eqref{W0} and \eqref{gain} $W\gtrsim hz+TM^2/z^3$. The constants in \eqref{gain} are still positive for $M\ge3$.
+
+If $M\le8h$, the least value of $hz+TM^2/z^3$ over $z$ is $\gtrsim h\sqrt M$ because of $T\ge h$, and $\cD^2\gtrsim h$. So \eqref{away} holds, even with $\sqrt M$.
+
+Let $M>8h$ and $w\ge h/8$. The mean of the two terms in $W$, and the second term alone, show that the left side of \eqref{away} is at least a constant times
+\[
+ \frac Tz\sqrt{\frac{sT}h}\gtrsim\sqrt T\qquad\text{and}\qquad\frac{MT^2\sqrt s}{hz^3}\gtrsim\frac M{T^{3/2}} .
+\]
+For both one uses that $s=z$ or $s\ge h/8$. The larger one of the two numbers is $\gtrsim M^{1/4}$.
+
+Let $M>8h$, $w<h/8$ and $n\ge\frac32$. Then $z\asymp h\asymp T$ and $N\gtrsim M$. The term with $N$ in \eqref{W0} gives $W\gtrsim h^2+hM^2/w^3$, and $\cD^2\gtrsim h\sqrt w$. So the left side of \eqref{away} is at least a constant times $h^{3/2}/w$ and times $Mh/w^{5/2}$. These are $\ge\sqrt h$ and $\ge M/h^{3/2}$, and \eqref{away} follows again.
+
+\emph{The corner.} Let $M>8h$, $w<h/8$ and $n=\half$. Then $z\asymp h$. Put $R=(i+1)(j+1)$. By \eqref{four2} $\cD^2\gtrsim h\sqrt R$, since $b\asymp h$. By \eqref{gain} $W\gtrsim h^2+M^2/h^2+M^2/R^2$. So
+\[
+ \frac{W\cD^2}{h(M+h)}\gtrsim\Big(\frac{h^2}M+\frac M{h^2}\Big)\sqrt R+\frac M{R^{3/2}}\ge2\sqrt R+\frac M{R^{3/2}}\gtrsim M^{1/4}.
+\]
+This is \eqref{away} at all sites.\qed
+
+\medskip
+The new square is needed exactly in the corner. Without it there would be no growth where $R$ is bounded and $M$ is about $h^2$.
+
+\section{Four different outer spins}\label{open}
+
+\subsection{The last equations}
+
+For half-odd $J$ the forward solution of \cref{forward} satisfies all equations in the rectangle except some in the last row $\ell=B+C$. These lie outside the region. One can put them back with a small linear system.
+
+Keep the pairs $(B,C)$ and $(A,D)$ of \cref{forward}. In this section let $J\ge\frac52$ be half-odd, and let the spin $A$ be the one that does not agree with the others modulo one. So the other spins are $D\le B\le C$. All eigenvalues $2u-2v$ of $Z$ on the rectangle are odd, and $R=Z^{-1}$ has norm at most one. Put
+\begin{equation}\label{width}
+ \varrho=B+C-(D-A)-J-1 .
+\end{equation}
+This is an integer. If $\varrho<0$, no value is lost at $d>J$, and $q\ge2\sqrt\mu$ by \cref{second}. Let
+\[
+ h_s(x)=\frac{D_s(0)}{D_s(x)},\qquad D_s(x)=\Gamma(s+1+x)\Gamma(s+1-x),
+\]
+and write $\sum_s$ for a sum over $x=-s,-s+1,\dots,s$.
+
+\begin{theorem}{A further range}{further}
+Let $0\le\varrho\le2A$. Then
+\begin{equation}\label{Krho}
+ \frac2q\le\frac{1+\frac\pi2\sqrt{K_\varrho}}{\sqrt\mu},\qquad K_\varrho=\sup_\varphi\frac{\sum_Bh_B\,h_C\,|\varphi|^2}{\sum_Ah_B^2\,h_A\,|\varphi|^2/h_D},
+\end{equation}
+where $\varphi$ runs over the polynomials of degree at most $\varrho$ and parity $\varrho$. For $\varrho\le1$ it follows that $q\ge4.56$. For $A\ge\frac{15}2$ and $x_0=B/A$ the same bound follows from
+\begin{equation}\label{logrange}
+ 1+\pi\,x_0^{1/4}\big(25\sqrt{x_0}\big)^\varrho\le\frac{25}{57}\sqrt{\frac8\pi J(J+1)} .
+\end{equation}
+\end{theorem}
+
+So for bounded $B/A$ the values of $\varrho$ that are covered grow like $\log J$.
+
+\begin{proof}
+Let $r$ be in the range of $Z_{\cP\cS}$, and let $\phi$ be the forward solution with first row zero. On the rectangle $Z\phi=r+b$, where $b$ lives on the last row at labels with $d>J$ and $u-J$ even. These are the labels $k=n+i$ with $0\le i\le\varrho$ and $i\equiv\varrho$ modulo two. So $\phi=Rr+Rb$. Let $L_0$ be the restriction to the first row. Since $\phi$ vanishes there, $L_0Rb=-L_0Rr$.
+
+Use the coefficients with respect to the eigenvectors $U_u\otimes V_v$, with signs such that the bottom entries are positive. Let $\pi(u)$ and $\omega(u)$ be the squared bottom and top entries of $U_u$, and $\kappa(v)$ the squared bottom entry of $V_v$. By \eqref{ends}
+\[
+ \pi=\pi(0)\,\frac{h_B}{h_C},\qquad\omega=\omega(0)\,h_Bh_C,\qquad\kappa=\kappa(0)\,\frac{h_A}{h_D}.
+\]
+Here $\pi(0)$, $\omega(0)$, $\kappa(0)$ are the values of these formulas at zero. All three quotients are at most one on their grids. Indeed for $x\ge0$ the derivative of $\log D_s(x)$ is $\sum_{j\ge1}2x/((s+j)^2-x^2)$. It is at least zero and decreases in $s$. The vector $b$ has the coefficients
+\[
+ \pm(-1)^{B-u}\sqrt{\omega(u)\kappa(v)}\;\varphi(v)
+\]
+with a polynomial $\varphi$ as in the theorem. Let $b'$ have the same coefficients with $\varphi(u)$ in place of $\varphi(v)$. In $Rb-Rb'$ the polynomial is $(\varphi(v)-\varphi(u))/(2(u-v))$. Its total degree is at most $\varrho-1$. A product of degree $i$ in $u$ and $j$ in $v$ belongs to $\ell=B+C-i$ and $k=n+j$ or to labels closer to the corner, hence to $d\ge J+2$. So $Rb=Rb'$ on $\cS$.
+
+It remains to compare the norms of $Rb'$ and $L_0Rb$. As in the proof of \cref{long} partial fractions give
+\[
+ \Big|\sum_u\frac{(-1)^{B-u}\sqrt{\pi(u)\omega(u)}}{2(u-v)}\Big|=\frac\pi2\sqrt{\pi(0)\omega(0)}\;h_B(v).
+\]
+So
+\[
+ \norm{L_0Rb}^2=\frac{\pi^2}4\,\pi(0)\,\omega(0)\,\kappa(0)\sum_Ah_B^2\,\frac{h_A}{h_D}\,|\varphi|^2 .
+\]
+Sums of $1/(2(u-v))^2$ over one grid are at most $\frac{\pi^2}4$. Hence
+\[
+ \norm{Rb'}^2\le\frac{\pi^2}4\,\omega(0)\,\kappa(0)\sum_Bh_Bh_C|\varphi|^2,\qquad\norm{L_0Rr}^2\le\frac{\pi^2}4\,\pi(0)\,\norm r^2 .
+\]
+Together $\norm{Rb'}\le\frac\pi2\sqrt{K_\varrho}\,\norm r$. So on $\cS$ we have $\norm\phi\le(1+\frac\pi2\sqrt{K_\varrho})\norm r$, and \eqref{goal} gives \eqref{Krho}.
+
+\emph{A bound for $K_\varrho$.} Put $T_s=\sum_sh_s$ and $T'_A=\sum_Ah_A^2$. By the duplication formula $T_s=\sqrt\pi\,\ga(s)$, and by Vandermonde's formula $T'_A=T_A^2/T_{2A}$. For $t=A,B$ let $M_t$ be the supremum of $\sum_th_t|\varphi|^2/\sum_Ah_A^2|\varphi|^2$. We have $h_C\le1$, $h_D\le1$, $h_B\ge h_A$, and
+\[
+ \Big(\sum_Ah_A^2|\varphi|^2\Big)^2\le\sum_Ah_A^3|\varphi|^2\;\sum_Ah_A|\varphi|^2 .
+\]
+So $K_\varrho\le M_AM_B$.
+
+Let $\varrho\le1$. By \cref{thm:main}(b) we may assume $A\ge\frac{15}2$. For $\varrho=0$ we have $M_t=T_t/T'_A$. For $\varrho=1$ this is multiplied by the quotient $\frac t2\cdot\frac{4A-1}{A^2}$ of the variances of a binomial and a hypergeometric distribution. So in both cases
+\[
+ K_\varrho\le4x_0\,\frac{T_B}{T_A}\Big(\frac{T_{2A}}{T_A}\Big)^2\le9\,x_0^{3/2} .
+\]
+Since $J=B+C-D+A-1-\varrho\ge A+B-2\ge7.5\,x_0+5.5$, the bound $q\ge4.56$ follows from
+\[
+ 1+\frac{3\pi}2x_0^{3/4}\le1+\frac{3\pi}8(3x_0+1)\le\frac{25}{57}\sqrt{\frac8\pi}\,(7.5\,x_0+5.5) .
+\]
+
+In general let $Q_j$ be the orthonormal polynomials for the probabilities $h_A^2/T'_A$. By \eqref{ends} and \eqref{chain} for the pair $(A,A)$ their recurrence has the squared coefficients
+\[
+ g_j=\frac{j(4A+2-j)(2A+1-j)^2}{4\,(4(2A+1-j)^2-1)},\qquad\frac{jA}8\le g_j\le\frac{jA}2\qquad(1\le j\le2A).
+\]
+For the probabilities $h_t/T_t$ they are $j(2t+1-j)/4\le jt/2$. So in this norm multiplication with the variable costs at most $2\sqrt{jt/2}$ on polynomials of degree less than $j$. Let $\beta_j$ be the norm of $Q_j$ there. The recurrence gives
+\[
+ \beta_j\le4\sqrt{t/A}\,\beta_{j-1}+2\beta_{j-2},\qquad\text{hence}\quad\beta_j\le\big(5\sqrt{t/A}\big)^j .
+\]
+Expanding $\varphi$ we get $M_t\le\frac{T_t}{T'_A}\cdot\frac{25}{24}\big(25\,t/A\big)^\varrho$. The product for $t=A$ and $t=B$ gives $\sqrt{K_\varrho}\le2x_0^{1/4}(25\sqrt{x_0})^\varrho$, and \eqref{logrange} follows.
+\end{proof}
+
+\subsection{Two warnings}
+
+Why does the method for a repeated spin not carry over at once? And could one not simply estimate the forward solution in the region? Here are two examples.
+
+\begin{proposition}{A large forward solution}{bad}
+Let $B\ge64$ be an integer. Take the pairs $(B,B)$ and $(B,B+\half)$ and $J=B+\half$. Extend a vector on $\cP$ by zero, solve \eqref{march} with first row zero and without the last equation, and restrict the solution to $\cS$. This map has a norm of at least
+\[
+ \frac{(13/12)^{\lfloor B/8\rfloor-1}}{B\,(2B+2)} .
+\]
+\end{proposition}
+\begin{proof}
+Let $\phi$ be the positive unit eigenvector of $Y$ for the largest eigenvalue $2B$. Number the labels of $Y$ by $i=0,\dots,2B$, so $k=i+\half$. Let the right side be the part of $\phi$ with even $i$ on the row $\ell=B$. These sites belong to $\cP$. The solution on the row $B+t$ is $a_t\phi$ on the labels $i\equiv t-1$ modulo two, with $a_0=0$, $a_1=1/x_{B+1}$ and $x_{B+t+1}a_{t+1}=2Ba_t-x_{B+t}a_{t-1}$. For $\ell>B$ we have $x_\ell<\frac78B$. By induction $a_{t+1}\ge\frac53a_t$, since $\frac{16}7-\frac35>\frac53$.
+
+The link of $Y$ below the label $i$ has the square $\frac14(2B+1-i)(2B+2+i)$. For $i\le\frac B8+2$ it is at least $(0.99B)^2$. The equations for the eigenvector at the labels $i+2$ and $i+1$ give $\phi_{i+1}/\phi_i\ge0.99/(2-\half\cdot0.99^2)>0.65$ for $i\le\frac B8$. Moreover $\phi_0\ge1/(2B+2)$ by \eqref{ends} and \eqref{gamma}. For $t=\lfloor B/8\rfloor$ the site with $i=t-1$ in the row $B+t$ has $d=J$. It is a source, and the solution there is $a_t\phi_{t-1}$. This gives the bound, because $\frac53\cdot0.65=\frac{13}{12}$ and $a_1\ge1/B$.
+\end{proof}
+
+Here three outer spins are equal, and by \cref{thm:grow} the true levels grow. So the large values come only from right sides that are not in the range. An estimate of the forward solution has to use this. In \cref{thm:multi} the maximum over all right sides is taken, and for $A$ close to $B$ it is too large.
+
+The second example is about the multiplier \eqref{newab}. For four different spins the first pair has a difference $m\ge1$, and the links $x_\ell$ near $\ell=m$ are small. Take the pairs $(B,B+4)$ and $(B-1,B+\frac{11}2)$ and $J=\frac{13}2$. There are two sources on the first row, and the kernel of $Z_{\cP\cS}$ has dimension two. On the three sources with $\ell=5$ and $k=J,J+2,J+4$ the quadratic form $\Rs\br{Z\psi}{U\psi}$ with \eqref{newab} is diagonal. Divided by $(2B+5)^2$, its three values tend to $-\frac{17825}{27456}$, $-\frac{383209}{320320}$ and $-\frac{491889}{320320}$ for $B\to\infty$. So there is a vector orthogonal to the kernel on which the form is negative. This says nothing about the levels themselves. For $B=40$, for example, the eigenvector of the least level has less than $1$ percent of its weight on these three sites, and the form is clearly positive on it.
+
+\subsection{Numbers}\label{numbers}
+
+The program \texttt{gap.py} compares the statements of this paper with direct calculations in floating point. For a repeated spin $P$ and half-odd $J\ge\frac52$ it finds the least $q$ over the other spins $1\le A\le B\le9$. The result is $21.37$ for $P=1$, $12.81$ for $P=\frac32$ and $14.36$ for $P=2$, and from there on it grows up to $27.46$ for $P=7$. Except for $P=1$ the minimum always occurs at $J=\frac52$ and the outer spins $(P-\half,P,P,P)$. For this family one finds:
+\begin{center}\small
+\begin{tabular}{l|rrrrrr}
+\toprule
+$P$&$\frac32$&4&16&64&256&1024\\\midrule
+least $q$&12.81&20.02&46.41&124.42&364.66&1135.65\\
+$q\,\log(2P+1)/(2P+1)$&4.44&4.89&4.92&4.69&4.44&4.23\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the exponent $\frac14$ in \cref{thm:grow} is not the truth. The numbers suggest a growth like $(2P+1)/\log(2P+1)$. For $J=\half$ such a law is a theorem \cite{Sharp}, and \cite[Conjecture 11.2]{Fitch} expects it in general. The numbers also show how much room the constant $4.56$ leaves. Among $3\,840$ vertices with four different outer spins $\frac{15}2\le s_1\le9$, $s_4\le s_1+5$ and $\frac52\le J\le10$ the least $q$ is $53.48$.
+
+\section{The programs}\label{programs}
+
+All new computations are done with integers or fractions, and every rounding is in the safe direction. The programs are in the folder of this paper, together with their outputs:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+\estabhead{program} & \estabhead{used in} & \estabhead{what it does}\\
+\midrule
+\texttt{short.py} & \cref{shortfinite} & $319\,352$ cases with an outer spin $\half$\\
+\texttt{range\_count.py}, \texttt{pivots.py} & \cref{finite} & the $32\,847$ vertices with smallest spin up to $7$\\
+\texttt{three.py} & \cref{three} & the inequality and the sum for $s_3-s_2=3$\\
+\texttt{slices.py} & \cref{threehalves} & the tails and two families for $J=\frac32$\\
+\texttt{energy.py} & \cref{energy} & the sum \eqref{price} for $M\le2400$\\
+\texttt{pair.py} & \cref{cubic} & boxes and single sites for $n\ge\frac32$\\
+\texttt{corner.py}, \texttt{inertia.py} & \cref{diagonals} & the same for $n=\half$, and $7\,508$ vertices\\
+\bottomrule
+\end{tabular}
+\end{center}
+In addition \cref{threehalves} uses the certificate for $J=\frac32$ of \cite{Fitch}. It was calculated in interval arithmetic. \Cref{thm:main} uses the theorems for $J=\half$ and $J=1$ from \cite{Sharp,Fitch}, and the one for $J=1$ rests on a finite exact computation, too. \Cref{thm:grow,thm:pi,thm:multi,thm:further} do not use a program, except that \cref{thm:further} refers to \cref{thm:main} for small $A$.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+The uniform bound of \cite{Uniform} left the question of the best constant. A session of OpenAI's Codex that runs on my computer came back to it in three rounds.
+
+In the first round it found the inverse from two ends and \cref{thm:line}. In the second one it found \cref{thm:multi}, the finite reduction, the cases with integral $J$ and $J=\frac32$, and \cref{open}. It proved the sharp gap for two families with three equal outer spins. In the third round it proved \cref{thm:pair,thm:grow}. They contain these two families, so we left them out. Each round came with its programs.
+
+Between the second and the third round a session of Anthropic's Claude suggested a way to reduce the general case. If all four outer spins are lowered by $\half$ at once, the least level should not rise, as long as the spins satisfy two inequalities. This was wrong. Codex found counterexamples. They are in \cite{Moving}, together with what is true.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for outside references was made at my request. The results were found and first written by the models, as described above.
+
+The Claude session read the drafts of Codex line by line and checked the steps again. It ran all the programs again with the same results, and it wrote \texttt{gap.py}. It put the results together into this paper, searched the literature and added the outside references. A second session of Claude, which had not taken part in the writing, checked all proofs line by line and repeated the numbers with programs of its own. It found no error in a theorem. It found a wrong reason in one step, twenty empty cases in a list, and sentences that claimed too much or left out earlier results. All of this is corrected. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{AL1998}
+A.~Ashtekar and J.~Lewandowski, Quantum theory of geometry II: Volume operators, \emph{Adv. Theor. Math. Phys.} 1 (1997) 388--429;
+doi:\href{https://doi.org/10.4310/ATMP.1997.v1.n2.a8}{10.4310/ATMP.1997.v1.n2.a8}; arXiv:gr-qc/9711031.
+
+\bibitem{BR2008a}
+J.~Brunnemann and D.~Rideout, Properties of the volume operator in loop quantum gravity: I. Results, \emph{Class. Quantum Grav.} 25 (2008) 065001;
+doi:\href{https://doi.org/10.1088/0264-9381/25/6/065001}{10.1088/0264-9381/25/6/065001}; arXiv:0706.0469.
+
+\bibitem{Canli}
+A.~Canli, The volume gap at five-valent vertices: the last sign class at fixed common spin, preprint, version 1.3 (24 December 2026);\newline
+\url{https://github.com/arhancanli/quantavane-volume-gap-five-edges}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov}.
+
+\bibitem{Fitch}
+J.~Z. Fitch, The volume gap at five-valent vertices, preprint, version 1.2.0 (December 2026); doi:\href{https://doi.org/10.5281/zenodo.25735004}{10.5281/zenodo.25735004};\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Uniform}
+J.~Z. Fitch, A uniform volume gap at equal weights, draft (December 2026), in the repository of \cite{Fitch}.
+
+\bibitem{Sharp}
+J.~Z. Fitch, The sharp five-valent gap at common spin one half, draft (December 2026), in the repository of \cite{Fitch}.
+
+\bibitem{Common}
+J.~Z. Fitch, Growth with the common spin, draft (December 2026), in the repository of \cite{Fitch}.
+
+\bibitem{Square}
+J.~Z. Fitch, The square-root law, draft (December 2026), in the repository of \cite{Fitch}.
+
+\bibitem{Moving}
+J.~Z. Fitch, How the levels move when the spins change, draft (January 2027), in the repository of \cite{Fitch}.
+
+\bibitem{GK2002}
+F.~R. Gantmacher and M.~G. Krein, \emph{Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems}, revised edition, AMS Chelsea Publishing, 2002;
+doi:\href{https://doi.org/10.1090/chel/345}{10.1090/chel/345}.
+
+\bibitem{Haynsworth1968}
+E.~V. Haynsworth, Determination of the inertia of a partitioned Hermitian matrix, \emph{Linear Algebra Appl.} 1 (1968) 73--81;
+doi:\href{https://doi.org/10.1016/0024-3795(68)90050-5}{10.1016/0024-3795(68)90050-5}.
+
+\bibitem{Meurant1992}
+G.~Meurant, A review on the inverse of symmetric tridiagonal and block tridiagonal matrices, \emph{SIAM J. Matrix Anal. Appl.} 13 (1992) 707--728;
+doi:\href{https://doi.org/10.1137/0613045}{10.1137/0613045}.
+
+\bibitem{Mourre1981}
+E.~Mourre, Absence of singular continuous spectrum for certain self-adjoint operators, \emph{Comm. Math. Phys.} 78 (1981) 391--408;
+doi:\href{https://doi.org/10.1007/BF01942331}{10.1007/BF01942331}.
+
+\bibitem{Rump2010}
+S.~M. Rump, Verification methods: rigorous results using floating-point arithmetic, \emph{Acta Numer.} 19 (2010) 287--449;
+doi:\href{https://doi.org/10.1017/S096249291000005X}{10.1017/S096249291000005X}.
+
+\bibitem{Watson1959}
+G.~N. Watson, A note on gamma functions, \emph{Edinburgh Math. Notes} 42 (1959) 7--9;
+doi:\href{https://doi.org/10.1017/S0950184300003207}{10.1017/S0950184300003207}.
+
+\end{thebibliography}
+
+\end{document}

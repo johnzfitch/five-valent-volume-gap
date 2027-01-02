@@ -1,0 +1,5 @@
+R1 tail used below 931/1000
+R2+ tail used below 608/1000
+T tail used below 775/1000
+e -1 7 rational pivot checks, 1990 directed integer checks worst n 10 below 9645/10000
+e 1 7 rational pivot checks, 1990 directed integer checks worst n 10 below 7390/10000

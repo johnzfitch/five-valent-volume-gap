@@ -1,6 +1,6 @@
 # Fixed patterns of the outer spins
 
-Twenty-one of the current papers are here, each in its own folder with its programs. Most of them keep the differences of the four outer spins fixed, or ask what one end of the strip does. The five papers *What One Direction Remembers*, *The Last Condition*, *One State Too Many*, *Which Spin to Leave Out* and *Every Extra State* are about finite spins. *Two Products Balance at Most Once*, *Extra States in Rows* and *Two Products at Every Shape* study the moments that appear in them.
+Twenty-two of the current papers are here, each in its own folder with its programs. Most of them keep the differences of the four outer spins fixed, or ask what one end of the strip does. The six papers *What One Direction Remembers*, *The Last Condition*, *One State Too Many*, *Which Spin to Leave Out*, *Every Extra State* and *An Infinite Family of Extra States* are about finite spins. *Two Products Balance at Most Once*, *Extra States in Rows* and *Two Products at Every Shape* study the moments that appear in them.
 
 - [*Two Reflections at Fixed Common Spin*](every-common-spin/README.md)
 - [*Low Levels at Fixed Common Spin*](low-levels/README.md)
@@ -15,6 +15,7 @@ Twenty-one of the current papers are here, each in its own folder with its progr
 - [*Two Products Balance at Most Once*](balance/README.md)
 - [*Extra States in Rows*](rows/README.md)
 - [*Every Extra State*](every/README.md)
+- [*An Infinite Family of Extra States*](family/README.md)
 - [*Two Products at Every Shape*](shapes/README.md)
 - [*The Three Pairings on One State*](three-pairings/README.md)
 - [*The Other Conserved Quantity*](conserved/README.md)

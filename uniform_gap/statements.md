@@ -1,6 +1,6 @@
 # Every statement, and what is proved in Lean
 
-This table covers the twenty-nine current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the thirty-two current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -44,7 +44,10 @@ Thirteen papers have a Lean file of their own, in [`lean/Papers`](https://github
 | [*Every Extra State*](#every-extra-state) | 12 |  |  |  | 12 |  |
 | [*Two Products at Every Shape*](#two-products-at-every-shape) | 14 |  |  |  | 14 |  |
 | [*The Slope of the Boundary Determinant*](#the-slope-of-the-boundary-determinant) | 7 |  |  |  | 7 |  |
-| **Together** | 423 | 165 | 19 | 39 | 200 | |
+| [*The Sharp Gap with a Repeated Outer Spin*](#the-sharp-gap-with-a-repeated-outer-spin) | 30 |  |  |  | 30 |  |
+| [*How the Levels Move When the Spins Change*](#how-the-levels-move-when-the-spins-change) | 10 |  |  |  | 10 |  |
+| [*An Infinite Family of Extra States*](#an-infinite-family-of-extra-states) | 9 |  |  |  | 9 |  |
+| **Together** | 472 | 165 | 19 | 39 | 249 | |
 
 ## The Volume Gap at Five-Valent Vertices
 
@@ -724,3 +727,73 @@ Claims without a number:
 | Lemma 3.1: Double sum | not in Lean |  |  |
 | Lemma 4.1: Difference | not in Lean |  |  |
 | Lemma 5.1: Limit | not in Lean |  |  |
+
+## The Sharp Gap with a Repeated Outer Spin
+
+[PDF](repeated_spin/repeated_spin.pdf), [guide](repeated_spin/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: The sharp gap | not in Lean |  |  |
+| Theorem 1.2: A line for a short spin | not in Lean |  |  |
+| Theorem 1.3: Growth with the repeated spin | not in Lean |  |  |
+| Lemma 2.1: Bounds for the weights | not in Lean |  |  |
+| Lemma 2.2: A sum of squares | not in Lean |  |  |
+| Lemma 2.3: A commutator | not in Lean |  |  |
+| Lemma 3.1: The cost of a chain | not in Lean |  |  |
+| Theorem 3.2: A sharp uniform bound | not in Lean |  |  |
+| Lemma 4.1: The rank | not in Lean |  |  |
+| Lemma 4.2: Only small labels matter | not in Lean |  |  |
+| Lemma 4.3: Large $B$ | not in Lean |  |  |
+| Lemma 5.1: A free first row | not in Lean |  |  |
+| Theorem 5.2: One chain for each frequency | not in Lean |  |  |
+| Lemma 5.3: A much larger pair | not in Lean |  |  |
+| Proposition 5.4: Counting with whole numbers | not in Lean |  |  |
+| Lemma 6.1: The spread | not in Lean |  |  |
+| Lemma 6.2: Inverse moments | not in Lean |  |  |
+| Lemma 6.3: Weights and labels | not in Lean |  |  |
+| Lemma 6.4: A change of the pairing | not in Lean |  |  |
+| Lemma 6.5: The last case | not in Lean |  |  |
+| Proposition 7.1: The slice $J=\frac32$ | not in Lean |  |  |
+| Theorem 8.1: A repeated spin | not in Lean |  |  |
+| Lemma 8.2: The energy | not in Lean |  |  |
+| Lemma 8.3: The price | not in Lean |  |  |
+| Lemma 9.1: Rows and columns | not in Lean |  |  |
+| Lemma 9.2: Two local inequalities | not in Lean |  |  |
+| Lemma 10.1: The new weight | not in Lean |  |  |
+| Lemma 10.2: A lower bound for the new weight | not in Lean |  |  |
+| Theorem 12.1: A further range | not in Lean |  |  |
+| Proposition 12.2: A large forward solution | not in Lean |  |  |
+
+## How the Levels Move When the Spins Change
+
+[PDF](moving_levels/moving_levels.pdf), [guide](moving_levels/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: Four spins | not in Lean |  |  |
+| Theorem 1.2: Two equal spins | not in Lean |  |  |
+| Theorem 1.3: A continuous motion | not in Lean |  |  |
+| Proposition 1.5: A reduction of the sharp gap | not in Lean |  |  |
+| Theorem 1.6: Passing through zero | not in Lean |  |  |
+| Theorem 1.7: Slow levels need unused zeros | not in Lean |  |  |
+| Lemma 4.1: The congruence | not in Lean |  |  |
+| Lemma 6.1: The axes | not in Lean |  |  |
+| Lemma 6.2: The rank | not in Lean |  |  |
+| Proposition 6.3: A response formula | not in Lean |  |  |
+
+## An Infinite Family of Extra States
+
+[PDF](growth/patterns/family/family.pdf), [guide](growth/patterns/family/README.md)
+
+| Statement | State | Lean | Note |
+|---|---|---|---|
+| Theorem 1.1: The family | not in Lean |  |  |
+| Theorem 1.2: Two points | not in Lean |  |  |
+| Theorem 1.3: How many | not in Lean |  |  |
+| Theorem 1.4: Taking differences | not in Lean |  |  |
+| Theorem 1.5: A convex sum | not in Lean |  |  |
+| Corollary 1.6 | not in Lean |  |  |
+| Proposition 3.1: The means | not in Lean |  |  |
+| Lemma 4.1: Two minima | not in Lean |  |  |
+| Proposition 4.2: The first moment | not in Lean |  |  |

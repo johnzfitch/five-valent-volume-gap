@@ -64,7 +64,9 @@ def statements(path):
     section = count = 0
     appendix = False
     out = []
-    for m in re.finditer(r"\\section\{|\\appendix\b|\\begin\{(" + "|".join(KINDS) + r")\}", text):
+    # A conjecture is not in the table. But in some papers it has the same counter.
+    kinds = list(KINDS) + ["conjecture"] * (r"\newaliascnt{conjecture}{tcb@cnt@theorem}" in source(path))
+    for m in re.finditer(r"\\section\{|\\appendix\b|\\begin\{(" + "|".join(kinds) + r")\}", text):
         if m.group(0) == r"\section{":
             section, count = section + 1, 0
             continue
@@ -73,6 +75,8 @@ def statements(path):
             continue
         kind = m.group(1)
         count += 1
+        if kind == "conjecture":
+            continue
         body = text[m.end():text.index(r"\end{" + kind + "}", m.end())]
         start = len(body) - len(body.lstrip())
         title, labels = "", []

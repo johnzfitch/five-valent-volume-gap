@@ -1,0 +1,537 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-plot}
+\usepackage{array,colortbl}
+
+% Equations are numbered by section.
+\numberwithin{equation}{section}
+
+\newcounter{esfig}
+\crefname{esfig}{figure}{figures}
+\Crefname{esfig}{Figure}{Figures}
+\newcommand{\esfiglabel}[1]{\refstepcounter{esfig}\label{#1}}
+
+\hypersetup{pdftitle={An Infinite Family of Extra States},pdfauthor={John Zachary Fitch},
+  pdfsubject={An infinite family of exceptional levels of the five-valent volume operator with two intervals of more than one point, and the sign of a signed sum},
+  pdfkeywords={loop quantum gravity, volume operator, Baxter equation, tridiagonal matrix, Darboux transformation, shape invariance, Racah polynomials, gamma variables, maximum principle,
+  MSC 2020 81R12, 33C45, 34B05, 39A12, 60E15}}
+
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\cT}{}\renewcommand{\cT}{\mathcal T}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1\rangle}
+\providecommand{\dd}{}\renewcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm i}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm e}
+\providecommand{\half}{}\renewcommand{\half}{\tfrac12}
+\providecommand{\EE}{}\renewcommand{\EE}{\mathbb E}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\begin{center}
+\estitle{An Infinite Family of Extra States}\\[4pt]
+\essubtitle{Taking differences removes one eigenvalue, and a convex sum gives the sign}\\[10pt]
+{\normalsize John Zachary Fitch}\\[1pt]
+{\small\texttt{zack@internetuniverse.org}}
+\end{center}
+
+\esrule
+
+\begin{quote}\small
+\textsc{Abstract.} The levels of a five-valent vertex are the common solutions of at most six equations. Read as operators on the states of three spins, these equations sometimes leave one state too many. By an earlier result such an extra state is a common eigenvalue of two small tridiagonal matrices, one for each of two intervals between the spins. Here we prove that an infinite family of extra states, which was found by a search, is real. It has one member for each odd length of the first interval, and the second interval has two points. The proof passes to other spins by taking differences. This removes one eigenvalue from the second matrix and leaves the eigenvalues of the first one unchanged, up to a common shift. Then only one point is left in the second interval, where the answer is known. To see that the space at each extra state has dimension five, we need the sign of a sum whose terms alternate in sign. We prove that this sum belongs to a convex function on the real line. This also settles a sign that was left open before. For this type of spins we find all extra states with first interval up to length $101$.
+
+\smallskip\noindent\textsc{MSC 2020.} 81R12 (primary); 33C45, 34B05, 39A12, 60E15.
+\end{quote}
+
+\section{The family}\label{intro}
+
+\subsection{What is known}
+
+We continue \cite{Exceptions,Every}. Let $J$ be the common spin of a vertex with five legs, and $a,b,c,d$ the outer spins, integral or half-odd. Two spins are of the same kind if their difference is an integer. We write $C_l=l(l+1)$. Let $T$ be the equal-weight volume operator and $Q$ the second conserved operator of \cite{Conserved}. A \emph{level} is a pair of eigenvalues of $T$ and $Q$ with a common eigenstate. At most six polynomial equations in $X=-2\ii T$ and $Y=2Q$ have exactly the levels as solutions. If one leaves out the spin $d$, the equations become operators on a space $V_d$ of states of the other three spins. An \emph{exception for $d$} is a level at which the common kernel of these operators contains more than the true state. So there is an \emph{extra state}.
+
+All exceptions are known in the following sense. For functions $p$ on a lattice let
+\begin{equation}\label{baxter}
+ \cD p(s)=\cP_+(s)\,p(s-1)+\cP_-(s)\,p(s+1)-\tau(s)\,p(s),\qquad\cP_\pm(s)=(s\pm a)(s\pm b)(s\pm c)(s\pm d),
+\end{equation}
+with $\tau(s)=2s^4+\kappa s^2+Xs+Y$ and $\kappa=C_J-C_a-C_b-C_c-C_d$. Let $d<a<c$ be of the same kind, and
+\[
+ I=\{d+1,\dots,a\},\qquad H=\{a+1,\dots,c\},\qquad g=a-d,\quad h=c-a .
+\]
+Let $M(X,Y)$ and $P(X,Y)$ be the determinants of $\cD$ on functions on $I$ and on $H$, where all terms with a neighbour outside the interval are dropped. By \cite[Theorem 1.3]{Every} there is an exception for $d$ only if the other three spins can be named such that
+\begin{equation}\label{order}
+ d<a<c\text{ are of the same kind},\qquad b>d,\qquad b\text{ is of the other kind or }b\ge c,
+\end{equation}
+\begin{equation}\label{window}
+ \max\{\,b-d-h+1,\;h+d-b\,\}\;\le\;J\;\le\;b+d+h-1,
+\end{equation}
+and then the exceptions are exactly the numbers $X=0$, $Y$ with $M(0,Y)=P(0,Y)=0$. At each of them there are exactly two joint eigenstates of $T$ and $Q$ in $V_d$ \cite[Theorem 1.4]{Every}. The generalised eigenspace has a dimension of at least five.
+
+In practice one has to find common zeros of two polynomials of the degrees $g$ and $h$. Infinitely many exceptions were known with $g=1$ or $h=1$, where one interval is a single point \cite{Exceptions,Rows}. If both intervals have more than one point, there were only single examples, and a family found by a computer search \cite[Section 7]{Every}.
+
+\subsection{The results}
+
+\begin{theorem}{The family}{family}
+For every odd $g\ge1$ let
+\begin{equation}\label{family}
+ d=\frac{g+6}2,\qquad a=d+g,\qquad c=a+2,\qquad b=a+4,\qquad J=g+4 .
+\end{equation}
+There is exactly one exception for $d$. It has $T=0$ and
+\begin{equation}\label{Q}
+ Q=\frac{27g^4+432g^3+2556g^2+6640g+6464}{16}.
+\end{equation}
+The generalised eigenspace there has the dimension five. For even $g\ge2$ there is no exception for these spins.
+\end{theorem}
+
+The simplest example is $g=1$ with the outer spins $\frac72,\frac92,\frac{13}2,\frac{17}2$, $J=5$ and $Q=\frac{16119}{16}$. For $g\ge3$ both intervals have more than one point.
+
+The family is a case of a more general result for $h=2$, $J=b-d$ and $b\ge a+\frac32$. (If $b$ is of the other kind, \eqref{order} also allows smaller $b$. We do not treat this case.) The result uses random variables. A \emph{gamma variable} with the shape $u>0$ has the density $x^{u-1}\ee^{-x}/\Gamma(u)$ on $(0,\infty)$.
+
+\Needspace{18\baselineskip}
+
+\begin{theorem}{Two points}{two}
+Let $d\ge\half$ be a spin, $g\ge1$ an integer, and $v\ge\half$ an integer or half-integer. Put
+\begin{equation}\label{spins}
+ a=d+g,\qquad c=a+2,\qquad b=a+1+v,\qquad J=b-d=g+1+v .
+\end{equation}
+Let $U,V,U',V'$ be independent gamma variables with the shapes $2d$, $v$, $3$, $g+v+3$. There is an exception for $d$ if and only if
+\begin{equation}\label{moment}
+ \EE\,(UV-U'V')^g=0 .
+\end{equation}
+In this case there is only one. It has $T=0$ and
+\[
+ Q=(d+1)(a+1)(a+2)\,b-(g+1)(a+2)(2a+3+v)-v(a+1)(a+d+2) .
+\]
+The generalised eigenspace there has the dimension five.
+\end{theorem}
+
+\Cref{thm:family} follows at once. For $v=3$ and $2d=g+6$ the shapes are $g+6,3$ and $3,g+6$. So $UV$ and $U'V'$ have the same distribution. Every odd moment of the difference is zero, and every even moment is positive.
+
+\begin{theorem}{How many}{many}
+In the situation of \cref{thm:two} there is no exception for even $g$. For each odd $g$ there are only finitely many $(d,v)$ with an exception, and all of them have $d\ge2$. For $g=1$ there are eight. For $3\le g\le101$ there is exactly one, the member of the family.
+\end{theorem}
+
+\subsection{One eigenvalue less}
+
+\Cref{thm:two} comes from a step to other spins. Put
+\begin{equation}\label{step}
+ d'=d+\half,\quad a'=a+\half,\quad c'=c-\half,\quad b'=b-\half,\quad J'=J+1 ,
+\end{equation}
+and let $M'$ and $P'$ be the two determinants for these spins.
+
+\begin{theorem}{Taking differences}{differences}
+Let $d\ge\half$, $g\ge1$ and $h\ge2$, and let $b>d+1$ be of the other kind or $b\ge c$. Suppose that
+\begin{equation}\label{section}
+ J=b-d+h-2 .
+\end{equation}
+Put
+\[
+ Y_0=2\,(d+1)(a+1)\,c\,b,\qquad Y_1=2\,(d+\half)(a+\half)(c+\half)(b+\half).
+\]
+Then $M(0,Y_0)\ne0$, and for all $\lambda$
+\begin{align}
+ M(0,Y_0+\lambda)&=M'(0,Y_1+\lambda),\label{same}\\
+ P(0,Y_0+\lambda)&=-\lambda\,P'(0,Y_1+\lambda).\label{less}
+\end{align}
+Both vertices satisfy \eqref{order} and \eqref{window}. So $Y\mapsto Y+Y_1-Y_0$ maps the exceptions for $d$ to the exceptions for $d'$, one to one.
+\end{theorem}
+
+The new intervals have $g$ and $h-1$ points. The point that is lost belongs to the eigenvalue $Y_0$ of a constant function on $H$. See \cref{fig:steps}.
+
+\begin{schemfigure}
+\begin{tikzpicture}[font=\footnotesize,x=1.5cm,y=1cm]
+ \fill[esPlotWine!16] (.7,1.15) rectangle (3.3,1.85); \fill[esPlotAmber!26] (3.7,1.15) rectangle (5.3,1.85);
+ \fill[esPlotWine!16] (1.2,-.35) rectangle (3.8,.35); \fill[esPlotAmber!26] (4.2,-.35) rectangle (4.8,.35);
+ \draw[esPlotGrey] (.2,1.5)--(5.8,1.5); \draw[esPlotGrey] (.2,0)--(5.8,0);
+ \foreach \x in {1,2,3}{\draw[esPlotGrey,densely dotted] (\x,1.5)--(\x+.5,0); \draw[esPlotGrey,densely dotted] (\x+1,1.5)--(\x+.5,0);}
+ \draw[esPlotGrey,densely dotted] (4,1.5)--(4.5,0); \draw[esPlotGrey,densely dotted] (5,1.5)--(4.5,0);
+ \foreach \x/\l in {1/{\frac{11}2},2/{\frac{13}2},3/{\frac{15}2},4/{\frac{17}2},5/{\frac{19}2}}{\fill[esPlotInk] (\x,1.5) circle (2.6pt); \node[above,esPlotInk] at (\x,1.9) {$\l$};}
+ \foreach \x/\l in {1.5/6,2.5/7,3.5/8,4.5/9}{\fill[esPlotInk] (\x,0) circle (2.6pt); \node[below,esPlotInk] at (\x,-.4) {$\l$};}
+ \node[esPlotInk] at (0,1.5) {$f$}; \node[esPlotInk] at (0,0) {$u$};
+ \node[esPlotWine] at (2,2.75) {$I$}; \node[esPlotAmber!70!black] at (4.5,2.75) {$H$}; \node[esPlotWine] at (2.5,-1.15) {$I'$}; \node[esPlotAmber!70!black] at (4.5,-1.15) {$H'$};
+\end{tikzpicture}
+\end{schemfigure}
+\esfiglabel{fig:steps}%
+\schemcap{FIG.\ \theesfig}{The member $g=3$ of the family, with $d=\frac92$, $a=\frac{15}2$, $c=\frac{19}2$, $b=\frac{23}2$ and $J=7$. Above, the intervals $I$ and $H$. Below, the intervals for the spins \eqref{step}, which are $5,8,9,11$ with $J'=8$. The value $u$ at a point below is the difference of the values $f$ at the two points above. On $I$ one sets $f=0$ at $a+1$, so the number of points stays the same. On $H$ one point is lost.}
+
+\subsection{The sign of a sum}
+
+At an exception let $\mu_I=M_X/M_Y$ and $\mu_H=P_X/P_Y$ be the quotients of the partial derivatives. They are weighted means of the points of $I$ and of $H$, but the weights can have both signs. By \cite[Theorem 1.4]{Every} the dimension is five if $M_YP_Y\ne0$ and $\mu_I+\mu_H\ne0$. Then the algebra of the operators $x=X$ and $y=Y-Y(\text{exception})$ on the generalised eigenspace is
+\begin{equation}\label{five}
+ \mathbb C[x,y]\big/\big(y^2+k\,x^2,\;(x,y)^3\big),\qquad k=\mu_I\,\mu_H .
+\end{equation}
+Thus we need information on $\mu_I$. For $h=1$ it comes from the following theorem. It also completes an earlier result.
+
+Let $d\ge0$, $g\ge1$ an integer, $a=d+g$, $c=a+1$, $b\ge a+\half$ and $b-d\le J\le b+d$. These can be real numbers. Put $G=C_b+C_d-C_J$, $D_{-1}=0$, $D_0=1$ and
+\begin{equation}\label{rec}
+ D_k=\big(G-2(d+k)^2\big)D_{k-1}+(k-1)(b-d-k+1)(b+d+k)(2d+k)\,D_{k-2}.
+\end{equation}
+By \cite[Lemma 5.1]{Exceptions} $D_g$ is the moment $\EE(UV-U'V')^g$ for the shapes $b+d-J+1$, $b-a$, $J+1$ and $J-b+d+1$. Suppose that $D_g=0$. Then $g$ is odd. With $x^{\underline k}=x(x-1)\cdots(x-k+1)$ and $(x)_k=x(x+1)\cdots(x+k-1)$ let
+\begin{equation}\label{w}
+ w_k=\frac{(-1)^k\,D_k^2}{k!\;(b-d-1)^{\underline k}\,(2d+2)_k\,(b+d+2)_k},\qquad W(x)=\sum_{k=0}^{g-1}w_k\,\ee^{(d+1+k)x}.
+\end{equation}
+
+\begin{theorem}{A convex sum}{convex}
+If $D_g=0$, then $D_k>0$ for $0\le k<g$, and
+\[
+ W(x)>0,\qquad W'(x)>0,\qquad W''(x)>0\qquad\text{for all real }x .
+\]
+\end{theorem}
+
+The numbers $w_k$ alternate in sign. Still $W$ behaves like a sum of positive exponentials.
+
+\begin{corollary}\label{sign}
+Suppose that $D_g=0$, and let
+\begin{equation}\label{S}
+ S_i=\sum_{k=0}^{g-1}\frac{(d+1+k)^i\,w_k}{c^2-(d+1+k)^2}\qquad(i=0,1).
+\end{equation}
+Then
+\begin{equation}\label{strong}
+ c\,S_0>S_1>\frac{W'(0)}{2c^2}>0 .
+\end{equation}
+In \cite[Theorem 1.4]{Exceptions}, where $c=a+1$, the number $k$ in \eqref{five} satisfies $0<k<c^2$.
+\end{corollary}
+
+Before, only $0<|k|<c^2$ was known. So for $h=1$ and $b\ge c-\half$, and in \cref{thm:two}, both means are always positive.
+
+\subsection{How the proofs go, and what is known}
+
+Under \eqref{section} the operator has a simple form if $d$ and $a$ are replaced by $-d-1$ and $-a-1$. Then $\cD$ at $X=0$ and $Y=Y_0$ kills constants, and it is a product of two operators of the first order. If one exchanges the two factors, one gets the operator for the spins \eqref{step}. This is an old idea. It is called Darboux transformation or commutation \cite{Deift1978}, and for difference operators it was worked out in \cite{OS2009}. That the new operator has the same form with other parameters is called shape invariance. For the polynomials of Wilson and Racah it is the forward shift operator \cite[Chapter 9]{KLS2010}. We use it at two intervals at the same time. On one of them an eigenvalue disappears, and on the other one nothing happens. We also need what it does with the means (\cref{meansec}).
+
+For \cref{thm:convex} we write $W$ as a mean over one random variable. Under the mean there is a polynomial. It satisfies a differential equation of the second order with a right side of one sign. A maximum principle then shows that the function and its second derivative are positive. Maximum principles of this kind are classical \cite{PW1984}. In \cite{Exceptions} we used two more random variables, and this gave only the sign of $W$.
+
+We did not find the theorems in the literature. The search was not exhaustive. The paper gives nothing new on the size of the volume gap.
+
+\Needspace{24\baselineskip}
+\section{Taking differences}\label{diffsec}
+
+We prove \cref{thm:differences}. Here $X=0$.
+
+\subsection{The operator on two intervals}
+
+In a tridiagonal determinant only the diagonal and the products of opposite entries matter. For $\cD$ these products are $\cP_-(j)\cP_+(j+1)=\prod_l(C_j-C_l)$, where $l$ runs over the outer spins. Since $C_{-l-1}=C_l$, no determinant changes if some outer spins $l$ are replaced by $-l-1$. We take
+\[
+ (\rho_1,\rho_2,\rho_3,\rho_4)=(-d-1,\,-a-1,\,c,\,b).
+\]
+By \eqref{section} the sum of these numbers is $J$. Put
+\[
+ A_j=\prod_i(j+\rho_i),\qquad B_j=\prod_i(j-\rho_i).
+\]
+Let $e_i$ be the elementary symmetric functions of the $\rho_i$. Then $\kappa=J^2+J-\sum_i(\rho_i^2+\rho_i)=2e_2$ and $Y_0=2e_4$. So $A_j+B_j=2j^4+\kappa j^2+Y_0$, and for $Y=Y_0+\lambda$ the operator is $L-\lambda$ with
+\begin{equation}\label{L}
+ Lf(j)=B_j\big(f(j+1)-f(j)\big)-A_j\big(f(j)-f(j-1)\big).
+\end{equation}
+We have $A_{d+1}=A_{a+1}=B_c=0$.
+
+\emph{On $H$} no neighbour outside is used, because $A_{a+1}=B_c=0$. \emph{On $I$} the neighbour $d$ is not used, because $A_{d+1}=0$. The neighbour $a+1$ is dropped. This means $f(a+1)=0$.
+
+On $I$ no $B_j$ is zero, because $b\notin I$. So if $Lf=0$ on $I$ with $f(a+1)=0$, then $f(j+1)=f(j)$ for $j=d+1,\dots,a$ one after the other, and $f=0$. This shows $M(0,Y_0)\ne0$.
+
+\subsection{The differences}
+
+For a half-integer step $z=j+\half$ put $u(z)=f(j+1)-f(j)$. Then \eqref{L} gives
+\begin{equation}\label{edge}
+ (Lf)(j+1)-(Lf)(j)=A_j\,u(z-1)+B_{j+1}\,u(z+1)-(A_{j+1}+B_j)\,u(z).
+\end{equation}
+We call the right side $L'u(z)$.
+
+\emph{On $H$} use the $h-1$ points $z=a+\frac32,\dots,c-\half$. The coefficients $A_{a+1}$ and $B_c$ are zero, so $L'$ uses no point outside. The map $f\mapsto u$ is surjective, and its kernel consists of the constants. They have the eigenvalue $0$ of $L$. So $\det(L-\lambda)=-\lambda\det(L'-\lambda)$.
+
+\emph{On $I$} use the $g$ points $z=d+\frac32,\dots,a+\half$, with $f(a+1)=0$. The map $f\mapsto u$ is bijective. At the last point $z=a+\half$ formula \eqref{edge} needs $(Lf)(a+1)=0$. This is right if $u(a+\frac32)$ is set to zero, because $A_{a+1}=0$. At the first point the coefficient $A_{d+1}$ is zero. So $\det(L-\lambda)=\det(L'-\lambda)$, where in $L'$ the neighbour $a+\frac32$ is dropped.
+
+\emph{The new operator.} The points are the intervals $I'$ and $H'$ for the spins \eqref{step}. Replace $d'$ and $a'$ by $-d'-1$ and $-a'-1$. Then the four numbers are $\rho_i-\half$, and the two coefficients of the neighbours in \eqref{baxter} are $\prod_i(z+\rho_i-\half)=A_j$ and $\prod_i(z-\rho_i+\half)=B_{j+1}$, as in \eqref{edge}. Let $\sigma_i=\rho_i+\half$. Then
+\[
+ A_{j+1}+B_j=\prod_i(z+\sigma_i)+\prod_i(z-\sigma_i)=2z^4+2e_2(\sigma)z^2+2e_4(\sigma),
+\]
+and $2e_4(\sigma)=Y_1$. Since $\sum_i\sigma_i=J+2$ and $\sum_i\rho_i=J$,
+\[
+ 2e_2(\sigma)=(J+2)^2-\sum_i\big(\rho_i+\half\big)^2=C_{J+1}-\sum_i\big(\rho_i-\half\big)\big(\rho_i+\half\big)=\kappa' ,
+\]
+where $\kappa'$ is the number $\kappa$ for the spins \eqref{step}. Both sides of the middle equation are $J^2+3J+3-\sum_i\rho_i^2$. So $L'-\lambda$ is the operator $\cD$ for the new spins at $X=0$ and $Y=Y_1+\lambda$. This proves \eqref{same} and \eqref{less}.
+
+\subsection{The conditions}
+
+The first vertex satisfies \eqref{order}. For \eqref{window} we need $2h\ge3$, $b-d\ge1$ and $-d-2\le d-1$, and this is true. For the second vertex $b'-d'=b-d-1>0$, and $b'$ is of the other kind or $b'-c'=b-c\ge0$. Its second interval has $h'=h-1\ge1$ points, and $J'=b'-d'+h'+1$. So \eqref{window} says $2h'\ge0$, $2(b'-d')+1\ge0$ and $2d'\ge2$. The last one is $d\ge\half$. The sum of all five spins is an integer in both cases.
+
+By \cite[Theorem 1.3]{Every} the exceptions are the common zeros of $M(0,Y)$ and $P(0,Y)$. By \eqref{same} and \eqref{less} $Y_0+\lambda$ with $\lambda\ne0$ is a common zero for the first vertex if and only if $Y_1+\lambda$ is one for the second. For $\lambda=0$ neither is, because $M'(0,Y_1)=M(0,Y_0)\ne0$. This completes the proof of \cref{thm:differences}.\qed
+
+\section{What happens to the means}\label{meansec}
+
+Take one of the two intervals, and let $Y_0+\lambda$ be an exception. So $\lambda\ne0$ is an eigenvalue of $L$ and of $L'$. Let $u$ be a right and $t$ a left eigenvector of $L'$ on the interval. We assume that $\sum_zt_zu_z\ne0$, and write
+\[
+ \br{F(z)}=\frac{\sum_zF(z)\,t_zu_z}{\sum_zt_zu_z}.
+\]
+
+\begin{proposition}{The means}{means}
+At the point $(0,Y_0+\lambda)$ the partial derivatives with respect to $X$ and $Y$ of the determinant for the spins $a,b,c,d$ on this interval have the quotient
+\begin{equation}\label{map}
+ \mu=\Big\langle z-\frac{(J+2)\,z^3+e_3(\sigma)\,z}\lambda\Big\rangle ,
+\end{equation}
+and the partial derivative with respect to $Y$ is not zero.
+\end{proposition}
+\begin{proof}
+Let $D$ be the operator that takes differences, and let $R$ map $u$ to the function $B_ju(j+\half)-A_ju(j-\half)$ on the interval. Then $L=RD$ and $L'=DR$, with the rules for the missing points from \cref{diffsec}. So $f=Ru$ and $\ell=t^{\mathsf T}D$ are right and left eigenvectors of $L$ for $\lambda$, and $\ell f=t^{\mathsf T}DRu=\lambda\,t^{\mathsf T}u\ne0$. The entries of $L$ next to the diagonal are not zero on the interval. So the adjugate of $L-\lambda$ is a nonzero multiple of the matrix $(f_i\ell_j)$. The variables $X$ and $Y$ occur only in the diagonal $-\tau(j)$. So $\mu=\sum_jj\,\ell_jf_j\big/\sum_j\ell_jf_j$, and the derivative with respect to $Y$ is not zero.
+
+For the numerator we take differences of $jf(j)$. At $z=j+\half$ this gives $z\,(Df)(z)+\half\big(f(j+1)+f(j)\big)$, and $Df=\lambda u$. Moreover
+\[
+ f(j+1)+f(j)=B_{j+1}\,u(z+1)-A_j\,u(z-1)+(B_j-A_{j+1})\,u(z).
+\]
+Multiply by $t_z$ and sum over $z$. The two first terms cancel. Indeed for a left and a right eigenvector of a tridiagonal matrix with the same eigenvalue, $t_zL'_{z,z+1}u_{z+1}=t_{z+1}L'_{z+1,z}u_z$ for all neighbours $z,z+1$. One gets this by adding the equations up to $z$. Therefore
+\[
+ \mu=\Big\langle z+\frac{B_j-A_{j+1}}{2\lambda}\Big\rangle,\qquad B_j-A_{j+1}=\prod_i(z-\sigma_i)-\prod_i(z+\sigma_i)=-2\big(e_1(\sigma)\,z^3+e_3(\sigma)\,z\big),
+\]
+and $e_1(\sigma)=J+2$.
+\end{proof}
+
+So the mean for the first vertex is not the mean for the second one. There is a correction with a third moment.
+
+\section{A convex sum}\label{convexsec}
+
+We prove \cref{thm:convex,sign}. Put
+\[
+ \ell=d+1,\qquad m=b-d-1,\qquad N=b+d+2,\qquad v=b-a=m+1-g\ge\half .
+\]
+Then $c=\ell+g$ and $b=m+\ell$.
+
+\subsection{The determinants are positive}
+
+For $0\le k\le g$ one has
+\begin{equation}\label{Dk}
+ D_k=\EE\,(UV_k-U'V')^k
+\end{equation}
+with independent gamma variables of the shapes $b+d-J+1$, $v+g-k$, $J+1$ and $J-b+d+1$ \cite[Lemma 5.1]{Exceptions}. There the numbers are spins, but the proof only uses that the shapes are positive. So $D_k>0$ for even $k$, and $g$ is odd. Suppose that $D_k\le0$ for some odd $k<g$, and take the smallest one. In \eqref{rec} the last term is at least zero, and $D_{k-1}>0$. So $G-2(d+k)^2\le0$. For $k+2$ this number is negative, $D_{k+1}>0$, and the last term is at most zero, because $D_k\le0$. So $D_{k+2}<0$. In the same way $D_{k+4}<0$ and so on up to $D_g<0$. This is a contradiction.
+
+\subsection{One random variable}
+
+Let $V$ have the shape $v+g=m+1$, and put
+\begin{equation}\label{R}
+ R=\frac{U-U'V'/V}{U+V'},\qquad F(y)=\sum_{k=0}^{g-1}F_k\,y^k,\qquad F_k=\frac{(-1)^k\,D_k}{k!\,(N)_k}.
+\end{equation}
+By \cite[Section 6]{Exceptions} $\EE R^k=D_k\big/\big(m^{\underline k}\,(2\ell)_k\big)$ for $k<g$. In short: $V^{-k}$ times the density for the shape $m+1$ is the density for $m+1-k$, divided by $m^{\underline k}$, and $U+V'$ has the shape $2\ell$ and is independent of $R$, because it is independent of $U/(U+V')$ \cite{Lukacs1955}. Therefore
+\begin{equation}\label{one}
+ W(x)=\ee^{\ell x}\;\EE\,F(R\,\ee^x).
+\end{equation}
+
+\subsection{A differential equation}
+
+Let $g\ge3$. For $g=1$ we have $W=\ee^{\ell x}$, and there is nothing to prove. Then $m=v+g-1\ge\frac52$. With $\theta=y\frac{\dd}{\dd y}$ the recurrence \eqref{rec} gives
+\begin{equation}\label{forced}
+ \Big(\theta(\theta+N-1)-y\big(2(\theta+\ell)^2-G\big)+y^2(\theta-m)(\theta+2\ell)\Big)F=-\beta\,y^{g+1},\qquad\beta=v\,(2\ell+g-1)\,F_{g-1}>0 .
+\end{equation}
+Indeed multiply the coefficient of $y^k$ by $(-1)^k(k-1)!\,(N)_{k-1}$. For $1\le k\le g-1$ one gets $D_k$ minus the right side of \eqref{rec}. For $k=g$ the term with $D_k$ is missing, and this does not matter because $D_g=0$. For $k=g+1$ only the last term is left.
+
+Let $\epsilon=\pm1$ and
+\[
+ u(x)=\ee^{\ell x}F(\epsilon\,\ee^x),\qquad A(x)=2(\cosh x-\epsilon),\qquad p=b\,\ell,\qquad q(x)=2p\cosh x-\epsilon\,G .
+\]
+Since $N-1-\ell=b$ and $\ell+m=b$, multiplication of \eqref{forced} by $\ee^{(\ell-1)x}$ gives
+\begin{equation}\label{ode}
+ A\,u''-m\,A'\,u'-q\,u=-\beta\,\ee^{cx}.
+\end{equation}
+The right side has the same sign for both $\epsilon$, because $g+1$ is even.
+
+\begin{lemma}[Two minima]\label{minima}
+For both $\epsilon$ the functions $u,u',u''$ are positive on the whole line.
+\end{lemma}
+\begin{proof}
+From $b-d\le J\le b+d$ we get $-2bd\le G\le2d(b+1)$. So
+\begin{equation}\label{qbound}
+ q\ge2b(d+1)-2d(b+1)=2(b-d)=2(m+1)>0 .
+\end{equation}
+
+\emph{The function $u$.} For $x\to-\infty$ it behaves like $\ee^{\ell x}$. For $x\to\infty$ it behaves like $F_{g-1}\,\ee^{ax}$, because $g-1$ is even and $\ell+g-1=a$. So it is positive near both ends. If it were not positive everywhere, it would have a minimum with $u\le0$. There $u'=0$ and $u''\ge0$, and the left side of \eqref{ode} is at least zero. But the right side is negative.
+
+\emph{The function $y=u''$.} Differentiate \eqref{ode} twice, and use $A'''=A'$, $q'=pA'$ and $q''=pA''$. This gives
+\[
+ A\,y''+(2-m)A'y'-\big((2m-1)A''+q\big)y=-c^2\beta\,\ee^{cx}+(m+2p)A'u'+pA''u .
+\]
+By \eqref{ode} $m\,A'u'=Ay-qu+\beta\,\ee^{cx}$. With $r=1+\frac{2p}m$ we get
+\begin{equation}\label{twice}
+ A\,y''+(2-m)A'y'-\big((2m-1)A''+q+rA\big)y=-(c^2-r)\,\beta\,\ee^{cx}-(r\,q-p\,A'')\,u .
+\end{equation}
+Here
+\[
+ m\,(c^2-r)=(m-2)\,\ell^2+2m(g-1)\,\ell+m(g^2-1)>0,
+\]
+because $b=m+\ell$, $c=\ell+g$ and $m>2$. Moreover $r\,q-p\,A''=2p(r-1)\cosh x-r\,\epsilon\,G$ is smallest at $x=0$. By \eqref{qbound} its value there is at least
+\[
+ 2r(m+1)-2p=2(m+1)+\frac{2p\,(m+2)}m>0 .
+\]
+Since $u>0$, the right side of \eqref{twice} is negative. The factor of $y$ in \eqref{twice} is $-((2m-1)A''+q+rA)<0$. Near both ends $y>0$, by the same leading terms. So a minimum with $y\le0$ is impossible as before.
+
+\emph{The function $u'$.} It tends to zero for $x\to-\infty$ and is strictly increasing.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:convex}]
+For a fixed number $R\ne0$ the function $\ee^{\ell x}F(R\ee^x)$ is $|R|^{-\ell}\,u(x+\log|R|)$, where $\epsilon$ is the sign of $R$. So it is positive, and so are its two first derivatives. In \eqref{one} one may differentiate under the mean, because only finitely many moments occur.
+\end{proof}
+
+\begin{proof}[Proof of \cref{sign}]
+Write $j_k=d+1+k$. Then $0<j_k<c$. So
+\begin{align*}
+ c\,S_0-S_1&=\sum_k\frac{w_k}{c+j_k}=\int_0^\infty\ee^{-cx}\,W(-x)\dd x>0,\\
+ S_1&=\frac1{2c}\sum_kj_kw_k\Big(\frac1{c-j_k}+\frac1{c+j_k}\Big)=\frac1{2c}\int_0^\infty\ee^{-cx}\big(W'(x)+W'(-x)\big)\dd x>\frac{W'(0)}{2c^2},
+\end{align*}
+because $W'(x)>W'(0)$ for $x>0$ and $W'(-x)>0$. In \cite[Section 6]{Exceptions} the number $k$ is $c\,S_1/S_0$.
+\end{proof}
+
+\subsection{The first moment}
+
+The number $W'(0)$ has a closed form.
+
+\begin{proposition}{The first moment}{first}
+If $D_g=0$, then
+\begin{equation}\label{last}
+ 2\,C_J\,W'(0)=(C_a-C_d)(C_b-C_a)\,w_{g-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $j\in I$ let $\alpha_j=(j+b)(j+d)$, $\beta_j=(j-b)(j-d)$ and $\gamma_j=G-2j^2$. The matrix with the entries $\alpha_j,\gamma_j,\beta_j$ on $I$ has the determinant $D_g=0$. Let $f$ and $l$ be its right and left null vectors. With $f_{d+1}=l_{d+1}=1$ the product $t_j=l_jf_j$ is $w_{j-d-1}$ \cite[Section 6]{Exceptions}. Put $E_j=l_j\beta_jf_{j+1}$ for $d+1\le j<a$, and $E_d=E_a=0$. As in \cref{meansec} $E_j=l_{j+1}\alpha_{j+1}f_j$. The equation for $f$ gives
+\[
+ E_j+E_{j-1}=-\gamma_j\,t_j .
+\]
+In $\gamma_j(E_j-E_{j-1})=\gamma_jl_j(\beta_jf_{j+1}-\alpha_jf_{j-1})$ insert the equation for $l$. The two mixed terms are equal and cancel, and with $K_j=(C_j-C_b)(C_j-C_d)=\beta_j\alpha_{j+1}$ we get
+\[
+ \gamma_j(E_j-E_{j-1})=K_{j-1}t_{j-1}-K_jt_{j+1}.
+\]
+Here $t_d=t_{a+1}=0$. Since $\gamma_j-\gamma_{j+1}=4j+2$, the sum over $j$ of the left sides is $\sum_j(4j+2)E_j=\sum_j2j(E_j+E_{j-1})=-2\sum_jj\,\gamma_jt_j$. The sum of the right sides is $\sum_j(K_j-K_{j-1})t_j-K_at_a$, because $K_d=0$. Finally $K_j-K_{j-1}=4j^3-2(C_b+C_d)j$. So
+\[
+ K_a\,t_a=\sum_j\big(4j^3-2(C_b+C_d)j+2j\gamma_j\big)t_j=-2\,C_J\sum_jj\,t_j .\qedhere
+\]
+\end{proof}
+
+\section{Two points in the second interval}\label{twosec}
+
+\begin{proof}[Proof of \cref{thm:two}]
+Here $h=2$ and $J=b-d$, so \eqref{section} holds. Since $b-d=g+1+v>1$, and $b\ge c$ if $b$ is of the same kind, \cref{thm:differences} applies.
+
+\emph{The condition.} The spins \eqref{step} satisfy $c'=a'+1$. We write $c_0=c'=a+\frac32$. The second interval is the point $c_0$. There the operator is the number $-\tau'(c_0)$, where $\tau'$ is the polynomial $\tau$ for the spins \eqref{step}. Because of $C_{a'}+C_{c'}=2c_0^2$ it is zero if and only if $Y'=c_0^2\,G'$ with $G'=C_{b'}+C_{d'}-C_{J'}$. For this $Y'$ the first determinant is zero if and only if $D_g=0$ for the spins \eqref{step} \cite[(5.2) and Lemma 5.1]{Exceptions}. The shapes are
+\[
+ b'+d'-J'+1=2d,\qquad b'-a'=v,\qquad J'+1=g+v+3,\qquad J'-b'+d'+1=3 .
+\]
+We also have $b'-d'\le J'\le b'+d'$, since $J'=b'-d'+2$ and $2d'\ge2$. The product of the two last variables does not depend on their order. So there is an exception for $d'$, and by \cref{thm:differences} one for $d$, if and only if \eqref{moment} holds.
+
+\emph{The number $Q$ and the second mean.} On $H$ the operator \eqref{L} has the rows $(-r,r)$ and $(l,-l)$ with
+\[
+ l=A_c=2(g+1)(a+2)(2a+3+v)>0,\qquad r=B_{a+1}=2v(a+1)(a+d+2)>0 .
+\]
+So $\lambda=-\Lambda$ with $\Lambda=l+r$. This gives $2Q=Y_0-\Lambda$. The products of the entries of the left null vector $(1,-1)$ and the right one $(r,-l)$ are $r$ and $l$. So
+\[
+ \mu_H=\frac{(a+1)\,r+(a+2)\,l}\Lambda>0 ,
+\]
+and $P_Y\ne0$.
+
+\emph{The first mean.} We use \cref{prop:means} on both intervals. On $H'$ there is only the point $c_0$, so
+\begin{equation}\label{e3}
+ \mu_H=c_0+\frac{(J+2)\,c_0^3+e_3(\sigma)\,c_0}\Lambda .
+\end{equation}
+On $I'$ we can take the weights of the left times right eigenvectors from \cite[Section 6]{Exceptions}. Up to a common factor they are the numbers in \eqref{S} for the spins \eqref{step}. Let $S_0,S_1,W$ belong to these spins. By \cref{sign} $S_0>0$, so \cref{prop:means} applies, and $\br z=S_1/S_0$. From $z^3=c_0^2z-z(c_0^2-z^2)$ we get $\br{z^3}=\big(c_0^2S_1-W'(0)\big)/S_0$. Insert this in \eqref{map} with $\lambda=-\Lambda$ and use \eqref{e3}. The result is
+\begin{equation}\label{first mean}
+ \mu_I=\frac1{S_0}\Big(\frac{\mu_H}{c_0}\,S_1-\frac{J+2}\Lambda\,W'(0)\Big),
+\end{equation}
+and $M_Y\ne0$. The second term has the wrong sign. But $S_1>W'(0)/(2c_0^2)>0$ by \cref{sign}. So $\mu_I>0$ follows from
+\begin{equation}\label{enough}
+ \Lambda\,\mu_H>2c_0^3\,(J+2).
+\end{equation}
+If one expands, the difference of the two sides is $c_0$ times
+\[
+ 2d^2(g+v-1)+2d\,(2g^2+2gv+3g+v-1)+2g^3+2g^2v+8g^2+6gv+\half(19g+7v+5).
+\]
+This is positive, because $g\ge1$ and $v>0$. So both means are positive, and the dimension is five by \cite[Theorem 1.4]{Every}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:family}]
+Take $v=3$ and $2d=g+6$ in \cref{thm:two}. We saw in \cref{intro} that \eqref{moment} holds for odd $g$ and not for even $g$. The formula for $Q$ becomes \eqref{Q}.
+\end{proof}
+
+The spins \eqref{step} for the family are $d'=\half(g+7)$, $a'=d'+g$, $c'=a'+1$, $b'=c'+2$ and $J'=g+5$. This is the member $r=2$ of the family of \cite[Theorem 1.5]{Exceptions}. So each member with $r=2$ there gives one exception here. For other $r$ the number $J'$ does not have the form $b'-d'+2$.
+
+\section{How many there are}\label{manysec}
+
+\begin{proof}[Proof of \cref{thm:many}]
+For even $g$ the moment \eqref{moment} is positive. Let $g$ be odd, and let $S(u,v)$ be the moment $\EE(UV-U'V')^g$ for the shapes $u$, $v$, $3$, $g+v+3$ with real $u,v>0$. A gamma variable with the shape $u+\delta$ is the sum of two independent ones with the shapes $u$ and $\delta$. So $S$ is strictly increasing in $u$.
+
+\emph{No zero with $u\le3$.} A gamma variable with the shape $g+v+3$ is the sum of two independent ones with the shapes $v$ and $g+3$. So write $V'=V_1+V''$, where $V_1$ and $V''$ are independent of each other and of $U,V,U'$. Then $UV-U'V'<UV-U'V_1$. For $u=3$ the products $UV$ and $U'V_1$ are independent and have the same distribution, so the odd moments of their difference are zero. Hence $S(3,v)<0$, and $2d\ge4$ at each exception.
+
+\emph{No zero for large $v$.} For $v\to\infty$ the number $v^{-g}S(4,v)$ tends to $\EE(U-U')^g$ with the shapes $4$ and $3$, because $(v)_k/v^k$ and $(v+g+3)_k/v^k$ tend to one. This limit is positive, because it is zero for the shapes $3$ and $3$ and increases with the first shape. So there is a number $v_g$ with $S(3,v)<0<S(4,v)$ for all $v\ge v_g$. Then $S(u,v)$ has no zero with an integer $u=2d$. For each of the finitely many smaller $v$ there is at most one zero $u$. This proves that there are only finitely many exceptions.
+
+\emph{The case $g=1$.} Here $S(u,v)=uv-3(v+4)$. So \eqref{moment} says $(2d-3)\cdot2v=24$. The eight divisors of $24$ give eight solutions.
+
+\emph{The cases $3\le g\le101$.} The program \texttt{only.py} finds a number $v_g$ as above and proves it with whole numbers: it writes the polynomial $2^gS(4,v)$ in Newton's form around $2v_g$, all coefficients are at least zero, and the first one is positive. Then it goes through $2v=1,2,\dots,2v_g-1$ and finds the sign change of $S(u,v)$ in $u$ by bisection. The only zero with an integer $u$ is $v=3$, $u=g+6$.
+\end{proof}
+
+For $g=3$ one can take $v_g=23$, and for $g=101$ the program uses $v_g=\frac{5419}2$. The solutions for $g=1$ are $(2d,v)=(27,\half)$, $(15,1)$, $(11,\frac32)$, $(9,2)$, $(7,3)$, $(6,4)$, $(5,6)$ and $(4,12)$.
+
+\section{The numbers and open questions}\label{numbers}
+
+The first members of the family are (the means are rounded):
+\begin{center}\small
+\begin{tabular}{c|cccrr}
+\toprule
+$g$&$d,a,c,b$&$J$&$Q$&$\mu_I$&$\mu_H$\\\midrule
+$1$&$\frac72,\frac92,\frac{13}2,\frac{17}2$&$5$&$\frac{16119}{16}$&$4.5$&$6.0417$\\[2pt]
+$3$&$\frac92,\frac{15}2,\frac{19}2,\frac{23}2$&$7$&$\frac{63239}{16}$&$6.4451$&$9.1909$\\[2pt]
+$5$&$\frac{11}2,\frac{21}2,\frac{25}2,\frac{29}2$&$9$&$\frac{174439}{16}$&$8.3706$&$12.2653$\\[2pt]
+$7$&$\frac{13}2,\frac{27}2,\frac{31}2,\frac{35}2$&$11$&$\frac{391191}{16}$&$10.2858$&$15.3105$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \texttt{family.py} checks the statements of this paper with fractions: \eqref{same} and \eqref{less} in $3\,480$ cases, \cref{thm:family} for all $g\le101$, \cref{thm:two} in both directions in $7\,200$ cases, \eqref{first mean} and \eqref{enough} at the $15$ zeros of the moment among $102\,400$ cases with odd $g\le15$, and \cref{sign} and \eqref{last} at more than $300$ zeros of $D_g$. No proof uses it.
+
+Some questions remain.
+\begin{itemize}
+\item Is the member of the family the only exception of the form \eqref{spins} for \emph{every} odd $g\ge3$?
+\item The step \eqref{step} can be used for every $h\ge2$. Are there infinitely many exceptions in which both intervals have more than two points?
+\item Are both means positive at every exception? We know it now for $h=1$ with $b\ge c-\half$ and in the situation of \cref{thm:two}. It is also true for $g=1$ in the situation of \cite[Theorem 1.2]{Exceptions}.
+\end{itemize}
+
+\section{The programs}\label{programs}
+
+Only \cref{thm:many} uses a program, namely \texttt{only.py} for $3\le g\le101$. It works with whole numbers. The stored output is that of \texttt{python only.py 101}. The program \texttt{family.py} belongs to \cref{numbers}. Both programs and their outputs are in the folder of this paper.
+
+\section{How the results were found, and the use of AI}\label{history}
+
+In the work on \cite{Every} a session of Anthropic's Claude searched for exceptions with two long intervals and found the family \eqref{family} up to $g=41$. I passed it on to the session of OpenAI's Codex that runs on my computer. Codex came back with \cref{thm:differences,prop:means}, \cref{thm:two,thm:family} and \cref{thm:convex}, each with its proof. It also found \eqref{last}. Claude added \cref{thm:many} and its proof when it wrote this paper.
+
+\paragraph{Use of AI.}
+I ran the sessions, directed the work, and decided what this paper claims. I chose to leave Codex free to follow its own questions, and I carried its results to Claude and Claude's remarks back to it. The search for outside references was made at my request. The results were found and first written by the models, as described above.
+
+The Claude session read the drafts of Codex line by line and derived all steps again. It wrote both programs, put the results together into this paper, searched the literature and added the outside references. A second session of Claude, which had not taken part in the writing, checked all proofs line by line and repeated the numbers with programs of its own. For four examples it also built the operators from the spin matrices and found the dimension five. One step in the proof of \cref{thm:many} was wrong: a random variable was split in a way that destroyed the independence of two others. This and some smaller points are corrected. The paper has not yet been read by an independent human expert, and it has not been formalised. Responsibility for the content, and for any error that remains, is mine.
+
+\begin{thebibliography}{99}\small
+\bibitem{Deift1978}
+P.~A. Deift, Applications of a commutation formula, \emph{Duke Math. J.} 45 (1978) 267--310;
+doi:\href{https://doi.org/10.1215/S0012-7094-78-04516-7}{10.1215/S0012-7094-78-04516-7}.
+
+\bibitem{Conserved}
+J.~Z. Fitch, The other conserved quantity, draft (December 2026);\newline
+\url{https://github.com/johnzfitch/five-valent-volume-gap}.
+
+\bibitem{Exceptions}
+J.~Z. Fitch, One state too many, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Rows}
+J.~Z. Fitch, Extra states in rows, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{Every}
+J.~Z. Fitch, Every extra state, draft (January 2027), in the repository of \cite{Conserved}.
+
+\bibitem{KLS2010}
+R.~Koekoek, P.~A. Lesky and R.~F. Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their $q$-Analogues}, Springer 2010;
+doi:\href{https://doi.org/10.1007/978-3-642-05014-5}{10.1007/978-3-642-05014-5}.
+
+\bibitem{Lukacs1955}
+E.~Lukacs, A characterization of the gamma distribution, \emph{Ann. Math. Statist.} 26 (1955) 319--324;
+doi:\href{https://doi.org/10.1214/aoms/1177728549}{10.1214/aoms/1177728549}.
+
+\bibitem{OS2009}
+S.~Odake and R.~Sasaki, Crum's theorem for `discrete' quantum mechanics, \emph{Prog. Theor. Phys.} 122 (2009) 1067--1079;
+doi:\href{https://doi.org/10.1143/PTP.122.1067}{10.1143/PTP.122.1067}.
+
+\bibitem{PW1984}
+M.~H. Protter and H.~F. Weinberger, \emph{Maximum Principles in Differential Equations}, Springer, 1984;
+doi:\href{https://doi.org/10.1007/978-1-4612-5282-5}{10.1007/978-1-4612-5282-5}.
+\end{thebibliography}
+
+\end{document}

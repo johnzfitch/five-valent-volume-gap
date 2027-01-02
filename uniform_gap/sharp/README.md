@@ -8,7 +8,7 @@ Let T = J₁·(J₂×J₃ + J₄×J₅) on the invariant space of five spins, wi
 - **Theorem 1.2.** A phase formula for the low spectrum of this family, and of four equal outer spins at common spin 1. The lowest eigenvalues, in units of M/log M with M = 2j, tend to π and 2π.
 - **Proposition A.1.** The first ratio passes π exactly at M = 10844. The second stays below 2π. This is the only place where a proof uses a computer, for M below 50,000.
 
-The constant for every common spin is still a conjecture. It is proved for common spin ½ here and for common spin 1 in v1.2.0. The proofs take three things from v1.2.0: the symmetry in the outer spins (Section 4), the chain at common spin ½ (Appendix A) and the pencil at common spin 1 (Section 6).
+The constant for every common spin is still a conjecture. It is proved for common spin ½ here and for common spin 1 in v1.2.0. [*The Sharp Gap with a Repeated Outer Spin*](../repeated_spin/README.md) proves it if two outer spins are equal, and in several other cases. The proofs take three things from v1.2.0: the symmetry in the outer spins (Section 4), the chain at common spin ½ (Appendix A) and the pencil at common spin 1 (Section 6).
 
 ## The programs
 

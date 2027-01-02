@@ -13,7 +13,7 @@
 # was:    the draft and the number there. The Lean files and lean/COVERAGE.md use those numbers.
 
 intro = """
-This table covers the twenty-nine current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
+This table covers the thirty-two current papers. For every theorem, proposition, lemma and corollary it says whether Lean 4 has checked it, and under which name. The Lean proofs were written by Anthropic's Claude in December 2026. No independent expert has read the papers or the Lean statements.
 
 - **Proved**: a Lean theorem says it, or something stronger, or the same in other words.
 - **In part**: Lean has a part of it, and the note says which.
@@ -2561,4 +2561,218 @@ status = "open"
 
 [[paper.statement]]
 label = "limit"
+status = "open"
+
+[[paper]]
+key = "repeated-spin"
+title = "The Sharp Gap with a Repeated Outer Spin"
+source = "repeated_spin/repeated_spin.tex"
+guide = "repeated_spin/README.md"
+
+[[paper.statement]]
+label = "thm:main"
+status = "open"
+
+[[paper.statement]]
+label = "thm:line"
+status = "open"
+
+[[paper.statement]]
+label = "thm:grow"
+status = "open"
+
+[[paper.statement]]
+label = "weights"
+status = "open"
+
+[[paper.statement]]
+label = "squares"
+status = "open"
+
+[[paper.statement]]
+label = "commutator"
+status = "open"
+
+[[paper.statement]]
+label = "cost"
+status = "open"
+
+[[paper.statement]]
+label = "thm:pi"
+status = "open"
+
+[[paper.statement]]
+label = "rank"
+status = "open"
+
+[[paper.statement]]
+label = "sixteen"
+status = "open"
+
+[[paper.statement]]
+label = "largeB"
+status = "open"
+
+[[paper.statement]]
+label = "free"
+status = "open"
+
+[[paper.statement]]
+label = "thm:multi"
+status = "open"
+
+[[paper.statement]]
+label = "long"
+status = "open"
+
+[[paper.statement]]
+label = "prop:count"
+status = "open"
+
+[[paper.statement]]
+label = "spread"
+status = "open"
+
+[[paper.statement]]
+label = "moments"
+status = "open"
+
+[[paper.statement]]
+label = "weightlabels"
+status = "open"
+
+[[paper.statement]]
+label = "pairchange"
+status = "open"
+
+[[paper.statement]]
+label = "threelemma"
+status = "open"
+
+[[paper.statement]]
+label = "prop:slice"
+status = "open"
+
+[[paper.statement]]
+label = "thm:pair"
+status = "open"
+
+[[paper.statement]]
+label = "energylemma"
+status = "open"
+
+[[paper.statement]]
+label = "pricelemma"
+status = "open"
+
+[[paper.statement]]
+label = "rows"
+status = "open"
+
+[[paper.statement]]
+label = "site"
+status = "open"
+
+[[paper.statement]]
+label = "newweight"
+status = "open"
+
+[[paper.statement]]
+label = "gainlemma"
+status = "open"
+
+[[paper.statement]]
+label = "thm:further"
+status = "open"
+
+[[paper.statement]]
+label = "prop:bad"
+status = "open"
+
+[[paper]]
+key = "moving-levels"
+title = "How the Levels Move When the Spins Change"
+source = "moving_levels/moving_levels.tex"
+guide = "moving_levels/README.md"
+
+[[paper.statement]]
+label = "thm:four"
+status = "open"
+
+[[paper.statement]]
+label = "thm:equal"
+status = "open"
+
+[[paper.statement]]
+label = "thm:motion"
+status = "open"
+
+[[paper.statement]]
+label = "prop:reduction"
+status = "open"
+
+[[paper.statement]]
+label = "thm:crossing"
+status = "open"
+
+[[paper.statement]]
+label = "thm:slow"
+status = "open"
+
+[[paper.statement]]
+label = "congruence"
+status = "open"
+
+[[paper.statement]]
+label = "axes"
+status = "open"
+
+[[paper.statement]]
+label = "rank"
+status = "open"
+
+[[paper.statement]]
+label = "prop:response"
+status = "open"
+
+[[paper]]
+key = "extra-family"
+title = "An Infinite Family of Extra States"
+source = "growth/patterns/family/family.tex"
+guide = "growth/patterns/family/README.md"
+
+[[paper.statement]]
+label = "thm:family"
+status = "open"
+
+[[paper.statement]]
+label = "thm:two"
+status = "open"
+
+[[paper.statement]]
+label = "thm:many"
+status = "open"
+
+[[paper.statement]]
+label = "thm:differences"
+status = "open"
+
+[[paper.statement]]
+label = "thm:convex"
+status = "open"
+
+[[paper.statement]]
+label = "sign"
+status = "open"
+
+[[paper.statement]]
+label = "prop:means"
+status = "open"
+
+[[paper.statement]]
+label = "minima"
+status = "open"
+
+[[paper.statement]]
+label = "prop:first"
 status = "open"

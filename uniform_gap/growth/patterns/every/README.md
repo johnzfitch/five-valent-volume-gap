@@ -19,7 +19,7 @@ The paper gives nothing new on the size of the volume gap.
 
 - Whether the dimension is always five.
 - Whether the bounds for the common spin in Theorem 1.3 are needed at all. No example is known in which they matter.
-- Whether there are infinitely many extra states in which both intervals have more than two points.
+- Whether there are infinitely many extra states in which both intervals have more than two points. [*An Infinite Family of Extra States*](../family/README.md) has infinitely many in which the second interval has two points.
 
 ## The program
 

@@ -1,0 +1,8 @@
+1. (18,18,47/2,47/2;35): 1637.55253, all four lowered by 1/2: 1637.66179
+2. Lemma 4.1 on random lists: largest error 3e-15
+3. Theorem 1.2: 3000 random steps, 0 exceptions, least quotient 1.0440
+4. The conjecture: 6000 random steps, 0 exceptions, least quotient 1.0410, least exponent of the least level 0.997
+   the identity (5.2): error 1e-08. Logarithmic derivative of the least level: least value 1.004 in 1500 cases
+5. Theorem 1.6: distance of the eigenvalues from the axes 1e-15, 20 crossings, largest error of the speeds at distance 1e-6: 6e-07
+   Theorem 1.7: 867 vertices, the count fails 0 times. Without unused zeros the least q is 1.575 times the bound or larger
+   spins (2,2,2), kappa = 0: speed at s = 4: 766.108 (155520/203 = 766.108); a further change of the number of real levels near s = [4.71]

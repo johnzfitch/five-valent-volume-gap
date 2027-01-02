@@ -1,0 +1,5 @@
+Number of squares: 8  degrees in x = 2(s+1): 16 14
+The product of the squares is 124330067361792/251 times (x^2-4)(x^2-36)(x^2-100)P(x^2).
+Speed at s = 4: 155520/203
+P(121) = -139305312153  P(144) = 487575774208
+A zero with 4.7195 < s < 4.72

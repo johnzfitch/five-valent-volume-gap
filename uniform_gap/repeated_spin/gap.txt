@@ -1,0 +1,39 @@
+Lemma 3.1: largest relative error of the formulas 2e-15. Largest norm of G(1)^2 here 2.0091, pi^2/4 = 2.4674
+           norm of G(1)^2 at B = C = 50.5: 2.2837
+Theorem 1.2: least q/J here 4.963648 at (1/2,1,1,40.5), J = 41. The constant is 4.922956
+           q/J for (1/2,1,1,D), J = D+1/2: D = 10: 5.07095, D = 100: 4.93978, D = 1000: 4.92466
+Theorem 5.2 and Lemma 5.1: 1500 vertices, the bound fails 0 times, largest quotient bound/q 0.564
+Lemma 6.5: errors of the two formulas for the coefficients 5e-15, 2e-15. Largest quotients of the two bounds 0.501, 0.128
+Lemma 2.2 and Lemma 10.1: least relative eigenvalue of the form minus the weights -5e-15, -3e-15
+Section 8: largest quotient of the true cost and the bound (8.8): 0.032
+Theorem 12.1: 1507 vertices, the bound fails 0 times
+Proposition 12.2 at B = 64: norm in the region 4.97e+21, lower bound 2.10e-04
+Section 12.2: kernel of dimension 2, diagonal [-0.6362 -1.1875 -1.5285], limits [-0.6492 -1.1963 -1.5356], off the diagonal 1e-16
+              weight of the least state on these sites 0.0086, value of the form on it 192017
+Least q for outer spins P, P, A, B with 1 <= A <= B <= 9 and half-odd J >= 5/2:
+  P = 1: q = 21.372 at A = 1, B = 1.5, J = 2.5
+  P = 1.5: q = 12.813 at A = 1, B = 1.5, J = 2.5
+  P = 2: q = 14.362 at A = 1.5, B = 2, J = 2.5
+  P = 2.5: q = 15.849 at A = 2, B = 2.5, J = 2.5
+  P = 3: q = 17.283 at A = 2.5, B = 3, J = 2.5
+  P = 3.5: q = 18.669 at A = 3, B = 3.5, J = 2.5
+  P = 4: q = 20.015 at A = 3.5, B = 4, J = 2.5
+  P = 4.5: q = 21.325 at A = 4, B = 4.5, J = 2.5
+  P = 5: q = 22.603 at A = 4.5, B = 5, J = 2.5
+  P = 5.5: q = 23.853 at A = 5, B = 5.5, J = 2.5
+  P = 6: q = 25.078 at A = 5.5, B = 6, J = 2.5
+  P = 6.5: q = 26.279 at A = 6, B = 6.5, J = 2.5
+  P = 7: q = 27.460 at A = 6.5, B = 7, J = 2.5
+Outer spins P-1/2, P, P, P and J = 5/2:
+  P = 1.5: q = 12.813, q log(2P+1)/(2P+1) = 4.441
+  P = 4: q = 20.015, q log(2P+1)/(2P+1) = 4.886
+  P = 16: q = 46.412, q log(2P+1)/(2P+1) = 4.918
+  P = 64: q = 124.424, q log(2P+1)/(2P+1) = 4.687
+  P = 256: q = 364.663, q log(2P+1)/(2P+1) = 4.436
+  P = 1024: q = 1135.646, q log(2P+1)/(2P+1) = 4.226
+Outer spins P, P, 1/2, D, half-odd J from 5/2 to 15/2, D <= P+9: least q
+  P = 1: q = 13.266
+  P = 4: q = 35.094
+  P = 16: q = 142.217
+  P = 64: q = 558.989
+Four different outer spins with 15/2 <= s1 <= 9, s4 <= s1+5, 5/2 <= J <= 10: 3840 vertices, least q = 53.478 at 7.5 8.0 8.5 9.5 2.5

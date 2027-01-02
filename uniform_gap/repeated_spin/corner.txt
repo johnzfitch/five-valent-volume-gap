@@ -1,0 +1,11 @@
+{'leaves': 4751, 'max i': 124, 'max j': 280, 'max r': 43, 'refinements': 164, 'boxes': 20807}
+exceptions 7508
+3 637 16 121
+4 933 16 133
+5 1182 16 138
+6 1234 16 136
+7 1256 16 113
+8 1097 16 65
+9 820 16 67
+10 349 20 67
+inertia passed 7508 total sites 3593048 largest 1575
